@@ -2,12 +2,12 @@
 
 Replace the bracketed fields in the prompts below. Use the same Issue and PR links when handing work to a new session.
 
-1. **Create the project.** Choose **Use this template → Create a new repository** if available, or copy the repository files into a new repository. Follow [GitHub setup](github-setup.md) and verify the [Lean starter](../lean/README.md) if using Lean.
+1. **Orient yourself.** Read the [programme](programme.md), [roadmap](../ROADMAP.md) and [GitHub setup guide](github-setup.md). The current phase uses mathematical notes. Formalisation and its tooling require explicit researcher approval.
 2. **Explore the mathematics.** Work with a planning assistant before commissioning individual investigations.
 
    > Act as my planning assistant for [repository URL]. Read METHODOLOGY.md and AGENTS.md there. Explore [mathematical objective], candidate definitions, library results and dependencies. Use that exploration to develop the initial architecture and roadmap with me and flag decisions that need my mathematical judgement.
 
-3. **Plan and approve the commission.** As researcher, supply the informal claim and sources, review the draft, and resolve open mathematical choices. Use **Issues → New issue** if posting it yourself. Select **Formalisation task** for a bounded result, **Mathematical investigation** for an open question, or **Project review** for a milestone assessment.
+3. **Plan and approve the commission.** As researcher, supply the informal claim and sources, review the draft, and resolve open mathematical choices. Use **Issues → New issue** if posting it yourself. Select **Mathematical investigation** for a mathematical question or bounded exploratory result, or **Project review** for a milestone assessment. Use **Formalisation task** when formalisation is approved.
 
    > Read the methodology and [prior Issue URLs]. Draft an Issue for [objective and sources] with semantic acceptance criteria, allowed scope, verification and a stopping rule. Show me the draft. After I approve the text and authorise posting, post it in [repository] and return its URL.
 

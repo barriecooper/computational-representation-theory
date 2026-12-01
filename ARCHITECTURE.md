@@ -1,7 +1,7 @@
 # Architecture
 
-Replace the starter notes below with the project's mathematical setting, current abstractions, and rationale. Explain how formal definitions relate to the informal mathematics, where major modules and their dependencies live, and what assumptions or trusted base the project uses. Link substantive decisions to their Issues or PRs.
+The [programme](docs/programme.md) is the canonical account of the mathematical design. Use Markdown for exploratory mathematics. Put durable definitions, proofs and counterexamples in focused notes as commissions produce them. State the hypotheses and proof status alongside each result. Record dated observations, failed approaches and decisions in the research notebook, linking to the note or Issue that carries the details. Use the [evidence index](docs/evidence.md) to track sources and verification scope.
 
-## Starter notes to replace
+Keep presentation syntax available alongside semantics so that semantic equivalence can be studied without losing the costs of particular presentations. The programme records the provisional mathematical framework and open design choices. Changes in scope require researcher approval through the [commission and review workflow](docs/walkthrough.md).
 
-The example proves `0 + n = n` for every natural number using Mathlib's `Nat.zero_add`. The [Lean project](lean/README.md) documents the module layout, pinned dependencies and verification policy.
+Lean architecture, implementation, dependency pins and CI require explicit approval.

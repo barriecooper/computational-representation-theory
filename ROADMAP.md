@@ -1,7 +1,7 @@
 # Roadmap
 
-Replace these example milestones with the project's mathematical objectives. Link each commissioned milestone to its tracking Issue. Keep investigation status, decisions and outcomes on the Issues.
+1. Establish the research repository and obtain researcher review of the setup ([#3](https://github.com/barriecooper/computational-representation-theory/issues/3)).
+2. After setup acceptance, investigate the compositional representation functor and quantitative syntax gluing ([#2](https://github.com/barriecooper/computational-representation-theory/issues/2)).
+3. Commission subsequent stages after review. The [programme](docs/programme.md#programme) gives their order and questions.
 
-- Settle the core definitions and their correspondence with the informal setting.
-- Formalise the prerequisite lemmas for the first main result.
-- Formalise and independently review the first main result.
+The Issues track approvals, outcomes and pending work.

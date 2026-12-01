@@ -2,6 +2,10 @@
 
 Read [METHODOLOGY.md](METHODOLOGY.md) and available project context, including architecture, roadmap, relevant Issues, sources and PR discussions. Preserve intent, integrity and confidentiality. Record substantive decisions in the shared record and ask the researcher about missing decisions. If posting is unavailable, supply ready-to-paste text and its destination.
 
+## Current scope
+
+Work in mathematical notes and reviewable arguments. Obtain explicit researcher approval before Lean pinning, builds, CI or implementation.
+
 ## Planning
 
 Explore objectives, definitions, libraries, dependencies, architecture and roadmap with the researcher, including before an Issue exists. Agree significant decisions and use the Issue templates to draft bounded commissions for human approval before implementation. Informal planning can end in discussion.
@@ -10,7 +14,7 @@ Explore objectives, definitions, libraries, dependencies, architecture and roadm
 
 Start from the approved Issue and its discussion. Follow its scope, integrity checks and budget. Start with libraries and native automation, then escalate to a focused attempt, targeted decomposition and mathematical review. Use parallel competing approaches only if justified. Unless the Issue sets a stopping rule, stop after three substantively different failures without new insight. Escalate earlier if a mathematical decision is needed. Before retrying, consult prior failures and identify what changed. Record intermediate checkpoints for substantial investigations.
 
-Open a linked PR for useful, reviewable changes. Run pinned verification and record exact commands, results, limitations and unresolved goals using the PR template.
+Open a linked PR for useful, reviewable changes. Run the checks appropriate to the commission and record exact commands, results, limitations and unresolved goals using the PR template. For approved formal work, use pinned verification.
 
 ## Review
 

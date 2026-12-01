@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Help researchers formalise mathematics with modest resources while retaining mathematical ownership, reproducibility and critical oversight. Choose a proof assistant and AI tools that fit the project.
+Help researchers explore and, when approved, formalise mathematics with modest resources while retaining mathematical ownership, reproducibility and critical oversight. This project begins with exploratory mathematical notes. A proof assistant, dependency pins, builds, CI and implementation require explicit researcher approval.
 
 ## Research principles
 
@@ -25,11 +25,11 @@ Report every commissioned investigation on its originating Issue, including no-P
 - [METHODOLOGY.md](METHODOLOGY.md) holds enduring research principles and methodological requirements.
 - [AGENTS.md](AGENTS.md) gives operational instructions by role. [README.md](README.md) orients newcomers.
 - The [walkthrough](docs/walkthrough.md) is the human-facing workflow. The [review guide](docs/review.md) and [GitHub setup guide](docs/github-setup.md) cover review and repository setup, including optional Projects.
-- Source code holds formal definitions and checked results relative to the trusted base. [ARCHITECTURE.md](ARCHITECTURE.md) records current design and rationale. [ROADMAP.md](ROADMAP.md) tracks milestones linked to Issues.
+- Mathematical notes hold definitions, arguments, examples and counterexamples. Record the status and evidence of each claim. If formalisation is approved, source code holds formal definitions and checked results relative to the trusted base. [ARCHITECTURE.md](ARCHITECTURE.md) records current design and rationale. [ROADMAP.md](ROADMAP.md) tracks milestones linked to Issues.
 - Issues are authoritative for investigations, decisions and outcomes. PRs hold proposed changes, verification evidence and review.
 
 Keep durable documentation current, review it at meaningful milestones, and keep investigation history in the shared record. Avoid parallel proof ledgers, exhaustive theorem inventories and duplicated status tables. Retain relevant prompts and failed approaches in the shared record. Export Issue and PR history separately when archiving.
 
 ## Applying the methodology
 
-Use the walkthrough to establish the project, commission work and review contributions. Adapt the verification guide to your prover while preserving the integrity requirements.
+Use the walkthrough to establish the project, commission work and review contributions. If formalisation is approved, adapt verification to the chosen prover while preserving the integrity requirements.
