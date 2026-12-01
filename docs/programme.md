@@ -41,6 +41,8 @@ Study square polynomial constraints with one complex input on a local branch whe
 
 Keep presentation syntax, internal states and observable functions explicit in each model. An observable-preserving transformation can carry a quantitative cost profile, as in the EML-to-ODE encoding. Functoriality remains open, along with presentation-first versus graph-first organisation and the choice of morphisms and weights. For deformation and KE density, distinguish limits within a fixed graph, growing graphs, border complexity, iteration and effective approximation. Classification and filtered representation categories depend on the morphism choices.
 
+The [admissible block coarsening comparison](admissible-block-coarsenings.md) ends the current lift investigation at a review checkpoint before returning to deformation and representation morphisms. [Issue #64](https://github.com/barriecooper/computational-representation-theory/issues/64)
+
 ## Deferred EML questions
 
 - Determine the cost at $r=1$, where zero lies on the boundary, and certify the local logarithmic upper construction for $0<r<1$.
