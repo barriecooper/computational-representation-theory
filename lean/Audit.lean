@@ -12,7 +12,8 @@ run_cmd do
   let mut missingModules := [`Incidence.PrincipalEML, `Incidence.PrincipalEMLExamples,
     `Incidence.PrincipalEMLFragments, `Incidence.PrincipalEMLArithmetic,
     `Incidence.PrincipalEMLScalars, `Incidence.PrincipalEMLScalarExamples,
-    `Incidence.PrincipalEMLScaleData, `Incidence.PrincipalEMLScaleExamples]
+    `Incidence.PrincipalEMLScaleData, `Incidence.PrincipalEMLScaleExamples,
+    `Incidence.PrincipalEMLDiskPower, `Incidence.PrincipalEMLDiskPowerExamples]
   for (name, _) in entries do
     let some index := env.getModuleIdxFor? name | continue
     let moduleName := env.header.moduleNames[index]!

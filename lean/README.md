@@ -298,3 +298,39 @@ $32 + 4\max(n-2,0) + 22k$ for restoration. The integer bank cost is
 linear in the base magnitude, and the restoration increment is linear
 in $k$. Arbitrary real synthesis, in-circuit sign testing and the
 full disk-power construction are outside the certified scope.
+
+## Principal EML disk powers
+
+[Issue #50](https://github.com/barriecooper/computational-representation-theory/issues/50)
+commissions the [disk-power construction](Incidence/PrincipalEMLDiskPower.lean).
+For every real $0<r\le\pi$ and natural $n$, `diskPower` constructs one
+finite principal EML DAG with fixed valuation `scalarOne`. Its output
+is defined throughout the open disk $\|z-1\|<r$ and equals $z^{2^n}$ there.
+The constructed circuit has exactly $90n+126$ stored gates.
+
+The construction takes $C=5$ and $B=11$ for all radii, using $\pi\le 4$.
+It shifts the coordinate by five with the synthesized log of six and
+zero as the log of one. Even at $r=\pi$, the open disk implies
+$|\operatorname{Im}z|<\pi$, which is sufficient for the shift.
+The shifted coordinate has positive real part and can be scaled by
+$1/11$. The same normalization data scale the synthesized five to
+$5/11$. Direct subtraction gives $w=z/11$, with $\|w\|<1/2$ by the
+triangle inequality. Each squaring selects the same wire at both
+operands of the certified small multiplication and preserves that
+norm bound. The original scale log is doubled $n$ times and restored
+with its shift data. Small scaling multiplies the final small wire by
+$11^{2^n}$.
+
+| Stored producers | Gates |
+| --- | ---: |
+| One integer bank through eleven, with a coordinate leaf | 52 |
+| Scale seed and reciprocal data | 21 |
+| Log of six and coordinate shift | 7 |
+| Scaling the shifted coordinate and five, then subtracting | 21 |
+| Small multiplication and logarithm doubling | $68n + 22n$ |
+| Final scale data and small scaling | 25 |
+
+The count includes all stored producers, including the reciprocal output
+that is unused by positive scaling. The [controls](Incidence/PrincipalEMLDiskPowerExamples.lean)
+cover $r=\pi$, $r=1$, evaluation at zero when $r>1$, and zero, one and
+two squarings. This is an upper bound on minimum stored cost.
