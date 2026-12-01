@@ -34,10 +34,37 @@ presentations and arbitrary type-valued targets.
 | [`Pushout.assignmentEquiv`](Incidence/Pushout.lean) | Set-valued instance of the pushout comparison in the proof of [Representation and finite colimits](https://github.com/barriecooper/computational-representation-theory/blob/228ecd6a35a657d0a993fe5a668bdc1ac2964902/docs/presentations-and-gluing.md#representation-and-finite-colimits). Restriction to the two factors gives the forward map. Quotient descent gives its inverse. Compatibility compares both vertices and occurrence witnesses on the interface. |
 | [`pushout_fold_identifies`, `pushout_repeated_ports`, `pushout_empty_keeps_occurrences_distinct`, `pushout_witness_incompatible`](Incidence/PushoutExamples.lean) | Concrete refinements of the gluing and witness examples in those two sections. A noninjective leg forces two right-hand occurrences to coincide, repeated ports retain their common vertex, the two summands remain distinguishable over an empty interface, and equal vertex values can coexist with incompatible witnesses. |
 
-The quotient construction carries no algorithmic bound. Weighted stored cost,
-including the injective inclusion–exclusion formula, is deferred to a focused
-follow-up. The directed-cycle example and the general categorical comparison
-remain in the prose note.
+The directed-cycle example and the general categorical comparison remain in the prose note.
+
+## Weighted stored cost
+
+The commission uses the baseline that includes the accepted pushout and
+global recursion revisions. [Issue #24](https://github.com/barriecooper/computational-representation-theory/issues/24)
+· [Baseline `8a9bf09`](https://github.com/barriecooper/computational-representation-theory/commit/8a9bf0936bc09bb6b7ce806245a75c990707c0ef)
+· [PR #22](https://github.com/barriecooper/computational-representation-theory/pull/22)
+· [Pushout merge `7ef956a`](https://github.com/barriecooper/computational-representation-theory/commit/7ef956ac558ac92d97be66cf4bc446789620957f)
+· [PR #23](https://github.com/barriecooper/computational-representation-theory/pull/23)
+
+- `Weights` and `storedCost` specialize the stored cost definition to
+  natural-number weights and sum over the finite vertex sorts and occurrence
+  labels. Each occurrence contributes once even when its ordered ports
+  repeat a vertex. [Lean](Incidence/Cost.lean) · [Stored cost under gluing](https://github.com/barriecooper/computational-representation-theory/blob/8a9bf0936bc09bb6b7ce806245a75c990707c0ef/docs/presentations-and-gluing.md#stored-cost-under-gluing)
+- `storedCost_le_of_surjective` verifies the quotient cost inequality.
+  [Lean](Incidence/Cost.lean) · [Folding and finite unfolding](https://github.com/barriecooper/computational-representation-theory/blob/8a9bf0936bc09bb6b7ce806245a75c990707c0ef/docs/folding-and-sections.md#folding-and-finite-unfolding)
+- `Pushout.storedCost_le` uses the surjective quotient map from each
+  disjoint sum. `Pushout.storedCost_add` gives the exact additive identity
+  from separate vertex and occurrence cardinality formulas. An injective
+  right leg suffices because each right interface image has a unique left
+  representative, even if several right representatives map to the same
+  left element. [Lean](Incidence/Cost.lean) · [Stored cost under gluing](https://github.com/barriecooper/computational-representation-theory/blob/8a9bf0936bc09bb6b7ce806245a75c990707c0ef/docs/presentations-and-gluing.md#stored-cost-under-gluing)
+- The examples check zero vertex weight, empty components, strict decreases
+  for a fold and a noninjective pushout, and exact costs for a pushout with
+  injective legs. Two folding legs give a counterexample to the exact
+  discount. The pushout counts come from explicit equivalences for these
+  spans. [Lean examples](Incidence/CostExamples.lean)
+
+These results concern stored incidence counts. They give no executable
+quotient construction or runtime estimate.
 
 ## Reproduce the verification
 
@@ -47,7 +74,7 @@ manifest.
 
 ```sh
 lean --version
-lake exe cache get Mathlib.Basic.Finite.Prod Mathlib.Basic.Finite.Sum
+lake exe cache get Mathlib.Basic.Finite.Prod Mathlib.Basic.Finite.Sum Mathlib.SetTheory.Cardinal.Finite Mathlib.Algebra.Order.BigOperators.Group.Finset
 lake build
 lake env lean Audit.lean
 git diff --exit-code -- lean-toolchain lake-manifest.json
