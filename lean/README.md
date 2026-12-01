@@ -361,3 +361,30 @@ The [controls](Incidence/PrincipalEMLPeriodicityExamples.lean) use the
 coordinate output for $n=0$ at every radius, with an unreachable repeated-port
 gate that is unsafe at zero. They also check reflection periodicity, coordinate nonperiodicity, and
 the open endpoint $r=\pi$ for positive $n$.
+
+## Polynomial ODE for compatible holomorphic EML lifts
+
+[Issue #54](https://github.com/barriecooper/computational-representation-theory/issues/54)
+uses [compatible assignments](Incidence/HolomorphicEMLODE.lean) on an open set
+containing the chosen basepoint. At each reachable gate with ordered operands
+`u, v`, a holomorphic lift `ell` satisfies `exp ell = v` and
+`g = exp u - ell`. A shared producer has one assigned value and one lift.
+Principal-safe evaluation supplies such an assignment on its open safe locus.
+
+The state has the input coordinate and, for each distinct reachable gate,
+the three coordinates `g, H = exp u, R = 1/v`. Each gate's derivative
+polynomial references its producers in their ordered ports. The field uses
+`x' = 1`, `g' = H u' - R v'`, `H' = H u'` and `R' = -R² v'`.
+These are equations for the holomorphic trajectory, and the first component
+makes the field nonsingular. An output projection recovers a gate or input
+output. A scalar output uses a constant polynomial.
+
+With `s` distinct reachable gates, the dimension is exactly `3s+1` because
+fixed scalars are complex coefficients, including in the constant-one case.
+The construction makes no claim about computing arbitrary scalar values.
+The degree induction counts reachable gates at or below each rank. For
+every gate, its own membership witnesses a strict increase in the count
+from either producer. The field has degree at most `2s+1` and the output
+has degree at most one. With zero reachable gates the sole field component
+is the constant one. The dimensions and degree bound are for the original
+DAG and do not use an unfolded tree or count expanded monomials.

@@ -50,17 +50,17 @@ def safe (s : Scalar → ℂ) (v : V) (x : ℂ) : Prop :=
 termination_by (C.dag.rank v).val
 decreasing_by all_goals exact C.dag.operand_lt v _
 
-private theorem value_input {s v x a} (h : C.dag.node v = .input a) :
+theorem value_input {s v x a} (h : C.dag.node v = .input a) :
     C.value s v x = x := by
   rw [value]
   split <;> simp_all
 
-private theorem value_scalar {s v x a} (h : C.dag.node v = .scalar a) :
+theorem value_scalar {s v x a} (h : C.dag.node v = .scalar a) :
     C.value s v x = s a := by
   rw [value]
   split <;> simp_all
 
-private theorem value_gate {s v x n} (h : C.dag.node v = .gate () n) :
+theorem value_gate {s v x n} (h : C.dag.node v = .gate () n) :
     C.value s v x = exp (C.value s (C.dag.operand v (C.port v h 0)) x) -
       log (C.value s (C.dag.operand v (C.port v h 1)) x) := by
   rw [value]
@@ -82,7 +82,7 @@ private theorem safe_scalar {s v x a} (h : C.dag.node v = .scalar a) :
   rw [safe]
   split <;> simp_all
 
-private theorem safe_gate {s v x n} (h : C.dag.node v = .gate () n) :
+theorem safe_gate {s v x n} (h : C.dag.node v = .gate () n) :
     C.safe s v x ↔ C.safe s (C.dag.operand v (C.port v h 0)) x ∧
       C.safe s (C.dag.operand v (C.port v h 1)) x ∧
       C.value s (C.dag.operand v (C.port v h 1)) x ∈ slitPlane := by
