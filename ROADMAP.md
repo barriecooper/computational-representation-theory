@@ -6,6 +6,7 @@
 4. Review quantitative composition, unfolding and local–global complexity ([#8](https://github.com/barriecooper/computational-representation-theory/issues/8)).
 5. Review deformation, obstruction and bounded-cost loci ([#10](https://github.com/barriecooper/computational-representation-theory/issues/10)).
 6. Review the unbounded global cost and regular parameter jet results, then decide whether to commission the proposed formalisation pilot ([#12](https://github.com/barriecooper/computational-representation-theory/issues/12)).
-7. Commission a sharper quantitative lower bound or an encoded jet-cost model separately after review. The [programme](docs/programme.md#programme) gives their order and questions.
+7. Review the global EML obstruction and exact integer synthesis ([#18](https://github.com/barriecooper/computational-representation-theory/issues/18)) after the effective multiplicity work ([#15](https://github.com/barriecooper/computational-representation-theory/issues/15)) and incidence pilot ([PR #17](https://github.com/barriecooper/computational-representation-theory/pull/17)).
+8. Scope further quantitative bounds or an encoded cost model after review. The [programme](docs/programme.md#programme) gives their order and questions.
 
 The Issues track approvals, outcomes and pending work.
