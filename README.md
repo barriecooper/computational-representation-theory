@@ -1,7 +1,10 @@
-# Human–AI mathematical formalisation template
+# Computational representation theory
 
-Set up a mathematical research project, commission bounded work, and carry decisions and results across sessions.
+This private research repository studies how computational presentations and the functions they represent behave under composition, extension and deformation, and what these operations cost.
 
-- [Methodology](METHODOLOGY.md) explains the research principles and shared record.
-- [Newcomer walkthrough](docs/walkthrough.md) covers project setup, planning, commissioning, review and reporting, with copyable prompts.
-- [Lean starter and verification guide](lean/README.md) explains the pinned example, build and audit.
+- [Research programme](docs/programme.md) records the research decisions, proposed mathematics and open questions.
+- [Architecture](ARCHITECTURE.md) and [roadmap](ROADMAP.md) describe where the mathematics belongs and how work is commissioned.
+- [Research notebook](docs/notebook/2026-12-01.md) begins the dated record. The [evidence index](docs/evidence.md) links prior results and literature leads.
+- [Methodology](METHODOLOGY.md), [agent instructions](AGENTS.md) and the [walkthrough](docs/walkthrough.md) describe the approval, review and reporting workflow.
+
+The current phase is exploratory mathematics in Markdown. Lean pinning, tooling, builds, CI and implementation require explicit researcher approval.
