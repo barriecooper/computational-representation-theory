@@ -8,10 +8,10 @@ namespace Incidence.EMLCircuit.Examples
 
 open Complex
 
-private def reflectionNode (v : Fin 4) : OperandNode Unit Unit Unit :=
+def reflectionNode (v : Fin 4) : OperandNode Unit Unit Unit :=
   if v.val < 2 then .gate () 2 else if v.val = 2 then .scalar () else .input ()
 
-private def reflectionOperand (v : Fin 4) (i : Fin (reflectionNode v).arity) : Fin 4 :=
+def reflectionOperand (v : Fin 4) (i : Fin (reflectionNode v).arity) : Fin 4 :=
   if v.val = 0 then (if i.val = 0 then 2 else 1)
   else if i.val = 0 then 3 else 2
 
@@ -31,6 +31,7 @@ def reflection : EMLCircuit (Fin 4) Unit where
       output := fun _ => 0 }
   binary := by
     intro v n h
+    change reflectionNode v = .gate () n at h
     unfold reflectionNode at h
     split at h
     · cases h
@@ -50,7 +51,7 @@ private def reflectionGates : Fin 2 ≃ reflection.dag.Gate where
     have hg := g.property
     change (reflectionNode g.val).isGate = true at hg
     by_contra h
-    simp only [reflectionNode, if_neg h] at hg
+    simp only [reflectionNode, ite_eq_right h] at hg
     split at hg <;> contradiction⟩
   left_inv _ := rfl
   right_inv _ := rfl
@@ -100,6 +101,10 @@ theorem reflection_strip {x : ℂ} (hx : |x.im| < Real.pi) :
   rw [reflection_eval]
   simp [gate, hs, log_exp hi.1 hi.2.le]
 
+theorem reflection_represents_strip :
+    reflection.RepresentsConstantOne oneScalar {x | |x.im| < Real.pi} (fun x => exp 1 - x) :=
+  ⟨oneScalar_constantOne, fun _ hx => reflection_strip hx⟩
+
 theorem reflection_zero : reflection.eval oneScalar 0 = some (exp 1) := by
   simpa using reflection_strip (x := 0) (by simpa using Real.pi_pos)
 
@@ -114,8 +119,16 @@ theorem reflection_pi : reflection.eval oneScalar ((Real.pi : ℂ) * I) = none :
   rw [reflection_eval, exp_pi_mul_I]
   simpa using gate_rejects_negative 1 (r := -1) (neg_lt_zero.mpr zero_lt_one)
 
+theorem reflection_pi_total_log :
+    log (exp ((Real.pi : ℂ) * I)) = (Real.pi : ℂ) * I := by
+  have hi : (((Real.pi : ℂ) * I)).im = Real.pi := by simp [mul_im]
+  apply log_exp
+  · rw [hi]
+    exact (neg_lt_zero.mpr Real.pi_pos).trans Real.pi_pos
+  · rw [hi]
+
 theorem reflection_neg_pi : reflection.eval oneScalar (-((Real.pi : ℂ) * I)) = none := by
-  rw [reflection_eval, exp_neg, exp_pi_mul_I, inv_neg, inv_one]
+  rw [reflection_eval, exp_neg, exp_pi_mul_I, inv_neg_one]
   simpa using gate_rejects_negative 1 (r := -1) (neg_lt_zero.mpr zero_lt_one)
 
 theorem wrong_scalar : ¬ ConstantOne (fun _ : Unit => 0) :=
@@ -133,11 +146,20 @@ def disconnected : EMLCircuit (Fin 2) Unit where
       output := fun _ => 0 }
   binary := by
     intro v n h
+    change (if v = 0 then .input () else .gate () 2 : OperandNode Unit Unit Unit) = .gate () n at h
     split at h
     · contradiction
     · cases h
       rfl
   singleOutput := rfl
+
+theorem disconnected_gate_unreachable : ¬ disconnected.dag.Reachable 1 := by
+  have onlyInput (v : Fin 2) (p : disconnected.dag.Path v) : v = 0 := by
+    cases p with
+    | root j => exact j.property.symm
+    | step _ i => exact i.property.symm
+  rintro ⟨p⟩
+  exact (by decide : (1 : Fin 2) ≠ 0) (onlyInput 1 p)
 
 theorem disconnected_invalid_at_zero :
     disconnected.evalAt oneScalar 1 0 = none ∧ disconnected.eval oneScalar 0 = some 0 := by

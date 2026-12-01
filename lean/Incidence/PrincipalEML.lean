@@ -35,8 +35,8 @@ noncomputable def value (s : Scalar → ℂ) (v : V) (x : ℂ) : ℂ :=
   | .input _ => x
   | .scalar a => s a
   | .gate () _ =>
-    exp (C.value s (C.dag.operand v (C.port v h 0)) x) -
-      log (C.value s (C.dag.operand v (C.port v h 1)) x)
+    exp (value s (C.dag.operand v (C.port v h 0)) x) -
+      log (value s (C.dag.operand v (C.port v h 1)) x)
 termination_by (C.dag.rank v).val
 decreasing_by all_goals exact C.dag.operand_lt v _
 
@@ -44,11 +44,56 @@ def safe (s : Scalar → ℂ) (v : V) (x : ℂ) : Prop :=
   match h : C.dag.node v with
   | .input _ | .scalar _ => True
   | .gate () _ =>
-    C.safe s (C.dag.operand v (C.port v h 0)) x ∧
-    C.safe s (C.dag.operand v (C.port v h 1)) x ∧
+    safe s (C.dag.operand v (C.port v h 0)) x ∧
+    safe s (C.dag.operand v (C.port v h 1)) x ∧
     C.value s (C.dag.operand v (C.port v h 1)) x ∈ slitPlane
 termination_by (C.dag.rank v).val
 decreasing_by all_goals exact C.dag.operand_lt v _
+
+private theorem value_input {s v x a} (h : C.dag.node v = .input a) :
+    C.value s v x = x := by
+  rw [value]
+  split <;> simp_all
+
+private theorem value_scalar {s v x a} (h : C.dag.node v = .scalar a) :
+    C.value s v x = s a := by
+  rw [value]
+  split <;> simp_all
+
+private theorem value_gate {s v x n} (h : C.dag.node v = .gate () n) :
+    C.value s v x = exp (C.value s (C.dag.operand v (C.port v h 0)) x) -
+      log (C.value s (C.dag.operand v (C.port v h 1)) x) := by
+  rw [value]
+  split
+  · simp_all
+  · simp_all
+  · rename_i m hm
+    have he : n = m := OperandNode.gate.inj (h.symm.trans hm) |>.2
+    subst m
+    rfl
+
+private theorem safe_input {s v x a} (h : C.dag.node v = .input a) :
+    C.safe s v x := by
+  rw [safe]
+  split <;> simp_all
+
+private theorem safe_scalar {s v x a} (h : C.dag.node v = .scalar a) :
+    C.safe s v x := by
+  rw [safe]
+  split <;> simp_all
+
+private theorem safe_gate {s v x n} (h : C.dag.node v = .gate () n) :
+    C.safe s v x ↔ C.safe s (C.dag.operand v (C.port v h 0)) x ∧
+      C.safe s (C.dag.operand v (C.port v h 1)) x ∧
+      C.value s (C.dag.operand v (C.port v h 1)) x ∈ slitPlane := by
+  rw [safe]
+  split
+  · simp_all
+  · simp_all
+  · rename_i m hm
+    have he : n = m := OperandNode.gate.inj (h.symm.trans hm) |>.2
+    subst m
+    rfl
 
 noncomputable def evalAt (s : Scalar → ℂ) (v : V) (x : ℂ) : Option ℂ :=
   open Classical in
@@ -70,6 +115,9 @@ theorem eval_eq_some_of_safe {s x} (h : C.safe s C.output x) :
 
 def ConstantOne (s : Scalar → ℂ) : Prop := ∀ a, s a = 1
 
+def RepresentsConstantOne (s : Scalar → ℂ) (U : Set ℂ) (f : ℂ → ℂ) : Prop :=
+  ConstantOne s ∧ C.Represents s U f
+
 noncomputable def gate (left right : Option ℂ) : Option ℂ :=
   open Classical in
   left.bind fun u => right.bind fun v =>
@@ -77,22 +125,22 @@ noncomputable def gate (left right : Option ℂ) : Option ℂ :=
 
 theorem evalAt_input {s v x a} (h : C.dag.node v = .input a) :
     C.evalAt s v x = some x := by
-  simp [evalAt, safe, value, h]
+  simp only [evalAt, ite_eq_left (C.safe_input h), C.value_input h]
 
 theorem evalAt_scalar {s v x a} (h : C.dag.node v = .scalar a) :
     C.evalAt s v x = some (s a) := by
-  simp [evalAt, safe, value, h]
+  simp only [evalAt, ite_eq_left (C.safe_scalar h), C.value_scalar h]
 
 theorem evalAt_gate {s v x n} (h : C.dag.node v = .gate () n) :
     C.evalAt s v x =
       gate (C.evalAt s (C.dag.operand v (C.port v h 0)) x)
         (C.evalAt s (C.dag.operand v (C.port v h 1)) x) := by
   unfold evalAt
-  rw [safe, value]
-  simp only [h]
+  rw [C.safe_gate h, C.value_gate h]
   by_cases hl : C.safe s (C.dag.operand v (C.port v h 0)) x
   · by_cases hr : C.safe s (C.dag.operand v (C.port v h 1)) x
-    · simp [gate, hl, hr]
+    · by_cases hc : C.value s (C.dag.operand v (C.port v h 1)) x ∈ slitPlane <;>
+        simp [gate, hl, hr, hc]
     · simp [gate, hl, hr]
   · simp [gate, hl]
 
@@ -117,8 +165,8 @@ theorem evalAt_eq_of_reachable {s x} (a : V → Option ℂ)
   | gate label n =>
     cases label
     rw [C.evalAt_gate h, hgate v n h hv,
-      C.evalAt_eq_of_reachable a hin hscalar hgate _ (C.operand_reachable hv (C.port v h 0)),
-      C.evalAt_eq_of_reachable a hin hscalar hgate _ (C.operand_reachable hv (C.port v h 1))]
+      evalAt_eq_of_reachable a hin hscalar hgate _ (C.operand_reachable hv (C.port v h 0)),
+      evalAt_eq_of_reachable a hin hscalar hgate _ (C.operand_reachable hv (C.port v h 1))]
 termination_by (C.dag.rank v).val
 decreasing_by all_goals exact C.dag.operand_lt v _
 
@@ -134,26 +182,24 @@ theorem analyticAt_value {s x} (v : V) (hx : C.safe s v x) :
     AnalyticAt ℂ (C.value s v) x := by
   cases h : C.dag.node v with
   | input i =>
-    have he : C.value s v = id := by funext y; rw [value]; simp [h]
+    have he : C.value s v = id := by funext y; exact C.value_input h
     rw [he]
     exact analyticAt_id
   | scalar k =>
-    have he : C.value s v = fun _ => s k := by funext y; rw [value]; simp [h]
+    have he : C.value s v = fun _ => s k := by funext y; exact C.value_scalar h
     rw [he]
     exact analyticAt_const
   | gate label n =>
     cases label
-    rw [safe] at hx
-    simp only [h] at hx
+    have hg := (C.safe_gate h).mp hx
     have he : C.value s v = fun y =>
         exp (C.value s (C.dag.operand v (C.port v h 0)) y) -
         log (C.value s (C.dag.operand v (C.port v h 1)) y) := by
       funext y
-      rw [value]
-      simp only [h]
+      exact C.value_gate h
     rw [he]
-    exact ((C.analyticAt_value _ hx.1).cexp').sub
-      ((C.analyticAt_value _ hx.2.1).clog hx.2.2)
+    exact ((analyticAt_value _ hg.1).cexp').sub
+      ((analyticAt_value _ hg.2.1).clog hg.2.2)
 termination_by (C.dag.rank v).val
 decreasing_by all_goals exact C.dag.operand_lt v _
 
@@ -165,24 +211,20 @@ theorem isOpen_safe (s : Scalar → ℂ) (v : V) : IsOpen {x | C.safe s v x} := 
   | input i =>
     filter_upwards with y
     change C.safe s v y
-    rw [safe]
-    simp [h]
+    exact C.safe_input h
   | scalar k =>
     filter_upwards with y
     change C.safe s v y
-    rw [safe]
-    simp [h]
+    exact C.safe_scalar h
   | gate label n =>
     cases label
-    rw [safe] at hx
-    simp only [h] at hx
-    filter_upwards [(C.isOpen_safe s (C.dag.operand v (C.port v h 0))).mem_nhds hx.1,
-      (C.isOpen_safe s (C.dag.operand v (C.port v h 1))).mem_nhds hx.2.1,
-      (C.analyticAt_value _ hx.2.1).continuousAt (isOpen_slitPlane.mem_nhds hx.2.2)]
+    have hg := (C.safe_gate h).mp hx
+    filter_upwards [(isOpen_safe s (C.dag.operand v (C.port v h 0))).mem_nhds hg.1,
+      (isOpen_safe s (C.dag.operand v (C.port v h 1))).mem_nhds hg.2.1,
+      (C.analyticAt_value _ hg.2.1).continuousAt.eventually_mem (isOpen_slitPlane.mem_nhds hg.2.2)]
         with y hy₀ hy₁ hy₂
     change C.safe s v y
-    rw [safe]
-    simpa only [h] using And.intro hy₀ (And.intro hy₁ hy₂)
+    exact (C.safe_gate h).mpr ⟨hy₀, hy₁, hy₂⟩
 termination_by (C.dag.rank v).val
 decreasing_by all_goals exact C.dag.operand_lt v _
 
@@ -194,17 +236,16 @@ theorem safe_operand {s v x} (hx : C.safe s v x) (i : C.dag.Port v) :
   | gate l n =>
     cases l
     have hn := C.binary v n h
-    rw [safe] at hx
-    simp only [h] at hx
+    have hg := (C.safe_gate h).mp hx
     have hi := i.isLt
     simp only [h, OperandNode.arity, hn] at hi
     by_cases hz : i.val = 0
     · have eq : i = C.port v h 0 := Fin.ext hz
       rw [eq]
-      exact hx.1
+      exact hg.1
     · have eq : i = C.port v h 1 := Fin.ext (show i.val = 1 by omega)
       rw [eq]
-      exact hx.2.1
+      exact hg.2.1
 
 theorem safe_of_reachable {s x v} (hx : C.safe s C.output x)
     (hv : C.dag.Reachable v) : C.safe s v x := by
@@ -214,7 +255,7 @@ theorem safe_of_reachable {s x v} (hx : C.safe s C.output x)
     have eq : j.val = (⟨0, by rw [C.singleOutput]; decide⟩ : Fin C.dag.outputCount) := by
       apply Fin.ext
       have hj := j.val.isLt
-      rw [C.singleOutput] at hj
+      have hc := C.singleOutput
       omega
     simpa [← j.property, eq, output] using hx
   | step p i ih =>
@@ -223,24 +264,23 @@ theorem safe_of_reachable {s x v} (hx : C.safe s C.output x)
 theorem value_im_eq_zero {s x} (hs : ConstantOne s) (hx : x.im = 0)
     (v : V) (hv : C.safe s v x) : (C.value s v x).im = 0 := by
   cases h : C.dag.node v with
-  | input a => rw [value]; simpa [h] using hx
-  | scalar a => rw [value]; simp [h, hs a]
+  | input a => rw [C.value_input h]; exact hx
+  | scalar a => simp [C.value_scalar h, hs a]
   | gate label n =>
     cases label
-    rw [safe] at hv
-    simp only [h] at hv
-    have hleft := C.value_im_eq_zero hs hx _ hv.1
-    have hright := C.value_im_eq_zero hs hx _ hv.2.1
+    have hg := (C.safe_gate h).mp hv
+    have hleft := value_im_eq_zero hs hx _ hg.1
+    have hright := value_im_eq_zero hs hx _ hg.2.1
     let r := C.value s (C.dag.operand v (C.port v h 1)) x
     have hr : 0 < r.re := by
-      rcases mem_slitPlane_iff.mp hv.2 with hp | hp
+      rcases mem_slitPlane_iff.mp hg.2.2 with hp | hp
       · exact hp
       · exact (hp hright).elim
     have hrReal : (r.re : ℂ) = r := Complex.ext rfl hright.symm
     have hlog : (log r).im = 0 := by
       rw [← hrReal, log_im, arg_ofReal_of_nonneg hr.le]
-    rw [value]
-    simp only [h, sub_im, exp_im, hleft, Real.sin_zero, mul_zero]
+    rw [C.value_gate h]
+    simp only [sub_im, exp_im, hleft, Real.sin_zero, mul_zero]
     change 0 - (log r).im = 0
     rw [hlog, sub_zero]
 termination_by (C.dag.rank v).val
