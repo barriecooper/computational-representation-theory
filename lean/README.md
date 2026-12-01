@@ -1,6 +1,6 @@
 # Lean evidence for finite typed incidence
 
-## Accepted quotient pilot
+## Incidence quotient and coherence
 
 Issue [#14](https://github.com/barriecooper/computational-representation-theory/issues/14)
 commissioned this pilot against baseline `292c231529505d93fa18b5e7b791ce3988b20933`.
@@ -85,10 +85,23 @@ It uses the same ordered `Fin` positions as incidence syntax and adds DAG-specif
 hypotheses at the graph level. The upstream binary, single-output
 [`DAG.unfoldAt`, `DAG.fold_unfoldAt` and `DAG.occurrenceTags_unfoldAt`](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/lean/Formalisation/Circuit.lean)
 and [`DAG.evalPointed_unfold`](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/lean/Formalisation/PointedEvaluation.lean)
-provide tree and semantic comparisons. This milestone formalises the
-arbitrary-arity, multiple-output path count. The incidence unfolding
-map and semantic folding adapter are deferred. Classical cardinalities
-express exact counts without an executable complexity claim.
+provide tree and semantic comparisons. The ordered path counts use classical cardinalities.
+
+## Incidence unfolding and assignment descent
+
+[PR #35](https://github.com/barriecooper/computational-representation-theory/pull/35)
+adds the stored, reachable and unfolded incidence presentations in
+[Unfolding.lean](Incidence/Unfolding.lean). The fold lands in the reachable
+presentation. Its inclusion into stored syntax, port and output equations,
+cardinality and weighted cost identities, and value and witness coherence
+are documented in the [claim dependencies](../docs/evidence.md#claim-dependencies).
+The [examples](Incidence/UnfoldingExamples.lean) include a witness
+incompatibility even when vertex assignments coincide.
+
+The claim dependencies link the accepted head, review and CI. The
+[analytic plan](../docs/formalisation-readiness.md) proposes a separate
+domain semantics and leaves changes to pins and audit coverage for explicit
+approval.
 
 ## Reproduce the verification
 
