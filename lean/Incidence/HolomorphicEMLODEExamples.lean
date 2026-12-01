@@ -2,6 +2,7 @@ module
 
 public import Incidence.HolomorphicEMLODE
 public import Incidence.PrincipalEMLExamples
+import Incidence.PrincipalEMLDiskPower
 
 @[expose] public section
 
@@ -127,5 +128,19 @@ theorem scalar_output_polynomial :
     scalarOutput.odeOutput oneScalar = MvPolynomial.C 1 := by
   rw [odeOutput]
   rfl
+
+example : (0 : ℂ) ∉ oneDisk 1 := by
+  simp [oneDisk]
+
+example (estimate : PolynomialMultiplicityEstimate.{0}) {n : ℕ} (hn : 0 < n)
+    (C : EMLCircuit (Fin 4) Unit)
+    (h : C.RepresentsConstantOne scalarOne (oneDisk Real.pi) (fun z => z ^ (2 ^ n : ℕ))) :
+    let g := C.dag.storedGateCount
+    2 ^ n ≤ 2 ^ (3 * g + 2) * (3 * g * (g + 1)) ^ (3 * g + 1) := by
+  have hd : oneDisk Real.pi = Metric.ball (1 : ℂ) Real.pi := by
+    ext z
+    simp [oneDisk, Metric.mem_ball, Complex.dist_eq]
+  exact Represents.disk_power_multiplicity_bound C estimate hn
+    (by linarith [Real.two_le_pi]) (hd ▸ h.2)
 
 end Incidence.EMLCircuit.Examples

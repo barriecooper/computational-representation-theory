@@ -3,6 +3,7 @@ module
 public import Incidence.PrincipalEML
 public import Mathlib.Algebra.MvPolynomial.Degrees
 public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.Analysis.Analytic.Order
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
@@ -10,9 +11,10 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 namespace Incidence.EMLCircuit
 
-open Complex MvPolynomial
+open Complex MvPolynomial Filter Topology
+universe u
 
-variable {V Scalar : Type*} [Fintype V] (C : EMLCircuit V Scalar)
+variable {V : Type u} {Scalar : Type*} [Fintype V] (C : EMLCircuit V Scalar)
 
 /-- Compatibility is imposed only on the output cone. Lift witnesses are indexed
 by the producing gate, independently of how many times its value is used. -/
@@ -248,11 +250,10 @@ private theorem card_gatesThrough_le (v : V) :
   Finset.card_le_univ _
 
 theorem totalDegree_odeField (i : C.ODEIndex) :
-    (C.odeField i).totalDegree ≤ 2 * Fintype.card C.ODEGate + 1 := by
+    (C.odeField i).totalDegree ≤ Fintype.card C.ODEGate + 1 := by
   rcases i with _ | ⟨g, i⟩
   · simp [odeField]
   have h := Classical.choose_spec g.property.2
-  have hs : 0 < Fintype.card C.ODEGate := Fintype.card_pos_iff.mpr ⟨g⟩
   have hg := C.totalDegree_odeDerivative g.val g.property.1
   have hg' := hg.trans (C.card_gatesThrough_le g.val)
   have hp (i : Fin 2) :
@@ -302,5 +303,122 @@ noncomputable def principalCompatible (s : Scalar → ℂ) :
         ((C.safe_gate h).mp (C.safe_of_reachable hz hv)).2.2))
     · intro z _
       exact C.value_gate h
+
+
+/-- Forgetting reachability embeds the distinct reachable gates among the stored producers. -/
+theorem card_odeGate_le_storedGateCount :
+    Fintype.card C.ODEGate ≤ C.dag.storedGateCount := by
+  rw [OperandDAG.storedGateCount, Nat.card_eq_fintype_card]
+  let forget : C.ODEGate → C.dag.Gate := fun g =>
+    ⟨g.val, by
+      obtain ⟨n, hn⟩ := g.property.2
+      simp [hn, OperandNode.isGate]⟩
+  exact Fintype.card_le_of_injective forget (fun _ _ h => Subtype.ext (congrArg (fun g : C.dag.Gate => g.val) h))
+
+/-- The external multiplicity estimate of Binyamini, arXiv:1406.1858v2,
+Corollary 1, equation (4), in local time coordinates centered at zero.
+The finite coordinate type labels the coordinates of complex affine space. -/
+def PolynomialMultiplicityEstimate : Prop :=
+  ∀ {ι : Type u} [Fintype ι] [Nonempty ι]
+    (Q : ι → MvPolynomial ι ℂ) (P : MvPolynomial ι ℂ) (γ : ℂ → ι → ℂ)
+    (U : Set ℂ) (p q : ℕ),
+    IsOpen U → 0 ∈ U →
+    (∀ i, AnalyticOnNhd ℂ (fun z => γ z i) U) →
+    (∀ z ∈ U, ∀ i, HasDerivAt (fun t => γ t i) (MvPolynomial.eval (γ z) (Q i)) z) →
+    (fun i => MvPolynomial.eval (γ 0) (Q i)) ≠ 0 →
+    Fintype.card ι - 1 ≤ p → 1 ≤ q →
+    P.totalDegree ≤ p → (∀ i, (Q i).totalDegree ≤ q) →
+    analyticOrderAt (fun z => MvPolynomial.eval (γ z) P) 0 ≠ ⊤ →
+    analyticOrderNatAt (fun z => MvPolynomial.eval (γ z) P) 0 ≤
+      2 ^ (Fintype.card ι + 1) * (p + (Fintype.card ι - 1) * (q - 1)) ^ Fintype.card ι
+
+private theorem power_order (k : ℕ) :
+    analyticOrderAt (fun z : ℂ => z ^ k) 0 = k := by
+  simpa [Pi.pow_def] using (analyticOrderAt_centeredMonomial (z₀ := (0 : ℂ)) (n := k))
+
+theorem Compatible.odeGate_card_pos_of_power {n : ℕ} (hn : 0 < n)
+    (hU : IsOpen U) (hz : 0 ∈ U)
+    (hPower : A.value C.output =ᶠ[nhds 0] fun z => z ^ (2 ^ n : ℕ)) :
+    0 < Fintype.card C.ODEGate := by
+  by_contra! hcard
+  have hk : 1 < (2 : ℕ) ^ n := one_lt_pow₀ (by decide) hn.ne'
+  have horder := (analyticOrderAt_congr hPower).trans (power_order (2 ^ n))
+  cases h : C.dag.node C.output with
+  | input a =>
+    have he : A.value C.output =ᶠ[nhds 0] id :=
+      Filter.eventually_of_mem (hU.mem_nhds hz) (fun _ hx => A.input _ _ C.output_reachable h hx)
+    have he' := analyticOrderAt_congr he
+    rw [analyticOrderAt_id, horder] at he'
+    exact hk.ne' (by exact_mod_cast he')
+  | scalar a =>
+    have he : A.value C.output =ᶠ[nhds 0] fun _ => s a :=
+      Filter.eventually_of_mem (hU.mem_nhds hz) (fun _ hx => A.scalar _ _ C.output_reachable h hx)
+    have he' := analyticOrderAt_congr he
+    by_cases hs : s a = 0 <;> simp [analyticOrderAt_const, hs, horder] at he'
+  | gate a k =>
+    cases a
+    exact (Nat.not_lt_of_ge hcard) (Fintype.card_pos_iff.mpr ⟨⟨_, C.output_reachable, k, h⟩⟩)
+
+/-- Conditional numerical bound for any compatible lift near zero. -/
+theorem Compatible.power_multiplicity_bound (estimate : PolynomialMultiplicityEstimate.{u})
+    {n : ℕ} (hn : 0 < n) (hU : IsOpen U) (hz : 0 ∈ U)
+    (hPower : A.value C.output =ᶠ[nhds 0] fun z => z ^ (2 ^ n : ℕ)) :
+    let g := Fintype.card C.ODEGate
+    2 ^ n ≤ 2 ^ (3 * g + 2) * (3 * g * (g + 1)) ^ (3 * g + 1) := by
+  let g := Fintype.card C.ODEGate
+  have hg : 0 < g := Compatible.odeGate_card_pos_of_power C A hn hU hz hPower
+  have he : (fun z => MvPolynomial.eval (C.odeTrajectory A z) (C.odeOutput s)) =ᶠ[nhds 0]
+      fun z => z ^ (2 ^ n : ℕ) :=
+    Filter.EventuallyEq.trans
+      (Filter.eventually_of_mem (hU.mem_nhds hz) (fun _ hx => C.eval_odeOutput A hx)) hPower
+  have ho := (analyticOrderAt_congr he).trans (power_order (2 ^ n))
+  have hb := estimate C.odeField (C.odeOutput s) (C.odeTrajectory A) U (3 * g) (g + 1)
+    hU hz (C.analyticOnNhd_trajectory A) (fun _ hx => C.hasDerivAt_trajectory A hU hx)
+    (C.odeField_nonsingular _) (by rw [C.card_odeIndex]; simp [g]) (by omega)
+    ((C.totalDegree_odeOutput (s := s)).trans (by omega)) C.totalDegree_odeField
+    (by rw [ho]; simp)
+  rw [analyticOrderNatAt, ho, ENat.toNat_natCast, C.card_odeIndex] at hb
+  change 2 ^ n ≤ 2 ^ (3 * g + 2) * (3 * g * (g + 1)) ^ (3 * g + 1)
+  have ha : 3 * g + 1 + 1 = 3 * g + 2 := by omega
+  have hd : 3 * g + 1 - 1 = 3 * g := by omega
+  have hq : g + 1 - 1 = g := by omega
+  change 2 ^ n ≤ 2 ^ (3 * g + 1 + 1) *
+    (3 * g + (3 * g + 1 - 1) * (g + 1 - 1)) ^ (3 * g + 1) at hb
+  rw [ha, hd, hq] at hb
+  rwa [Nat.mul_add, Nat.mul_one, Nat.add_comm (3 * g * g)]
+
+/-- A principal representation near zero supplies the trajectory on the full open safe locus. -/
+theorem Represents.power_multiplicity_bound (estimate : PolynomialMultiplicityEstimate.{u})
+    {n : ℕ} (hn : 0 < n) (hU : U ∈ nhds 0)
+    (h : C.Represents s U (fun z => z ^ (2 ^ n : ℕ))) :
+    let g := C.dag.storedGateCount
+    2 ^ n ≤ 2 ^ (3 * g + 2) * (3 * g * (g + 1)) ^ (3 * g + 1) := by
+  have hzero := Represents.definedOn C h 0 (mem_of_mem_nhds hU)
+  have he : (C.principalCompatible s).value C.output =ᶠ[nhds 0] fun z => z ^ (2 ^ n : ℕ) :=
+    Filter.eventually_of_mem hU fun z hz =>
+      Option.some.inj ((C.eval_eq_some_of_safe (Represents.definedOn C h z hz)).symm.trans (h z hz))
+  have hb := Compatible.power_multiplicity_bound C (C.principalCompatible s)
+    estimate hn (C.isOpen_defined s) hzero he
+  have hp := Compatible.odeGate_card_pos_of_power C (C.principalCompatible s)
+    hn (C.isOpen_defined s) hzero he
+  have hg := C.card_odeGate_le_storedGateCount
+  dsimp only at hb ⊢
+  refine hb.trans ?_
+  apply Nat.mul_le_mul (Nat.pow_le_pow_right (by decide) (by omega))
+  let k := C.dag.storedGateCount
+  have hbase : 3 * Fintype.card C.ODEGate * (Fintype.card C.ODEGate + 1) ≤
+      3 * k * (k + 1) := Nat.mul_le_mul (by omega) (by omega)
+  have hexp : 3 * Fintype.card C.ODEGate + 1 ≤ 3 * k + 1 := by omega
+  exact (Nat.pow_le_pow_left hbase _).trans
+    (Nat.pow_le_pow_right (Nat.mul_pos (by omega) (by omega)) hexp)
+
+/-- The open disk about one contains a neighbourhood of zero exactly when its radius exceeds one. -/
+theorem Represents.disk_power_multiplicity_bound (estimate : PolynomialMultiplicityEstimate.{u})
+    {n : ℕ} (hn : 0 < n) {r : ℝ} (hr : 1 < r)
+    (h : C.Represents s (Metric.ball 1 r) (fun z => z ^ (2 ^ n : ℕ))) :
+    let g := C.dag.storedGateCount
+    2 ^ n ≤ 2 ^ (3 * g + 2) * (3 * g * (g + 1)) ^ (3 * g + 1) :=
+  Represents.power_multiplicity_bound C estimate hn
+    (Metric.isOpen_ball.mem_nhds (by simpa [Metric.mem_ball, Complex.dist_eq] using hr)) h
 
 end Incidence.EMLCircuit

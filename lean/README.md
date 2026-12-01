@@ -384,7 +384,47 @@ fixed scalars are complex coefficients, including in the constant-one case.
 The construction makes no claim about computing arbitrary scalar values.
 The degree induction counts reachable gates at or below each rank. For
 every gate, its own membership witnesses a strict increase in the count
-from either producer. The field has degree at most `2s+1` and the output
+from either producer. The field has degree at most `s+1` and the output
 has degree at most one. With zero reachable gates the sole field component
 is the constant one. The dimensions and degree bound are for the original
 DAG and do not use an unfolded tree or count expanded monomials.
+
+## Conditional multiplicity lower bound
+
+[Issue #56](https://github.com/barriecooper/computational-representation-theory/issues/56)
+uses Gal Binyamini’s *Multiplicity Estimates: A Morse-Theoretic Approach*,
+arXiv:1406.1858v2 (13 August 2015), §1.3, Corollary 1, equation (4).
+The title in the issue differs from the title on this version. In the
+paper’s notation, equation (1) uses component degrees at most δ and
+polynomial degree at most d. Corollary 1 assumes d ≥ N−1, a nonsingular
+point and finite multiplicity along its local complex trajectory. The
+Lean proposition `PolynomialMultiplicityEstimate` uses upper bounds
+`p, q` corresponding to d, δ, with q ≥ 1, and labels the complex
+coordinates by a nonempty finite type of cardinality N. The analytic
+solution is parameterized by complex time with basepoint at time zero.
+Finite analytic order expresses that the restriction has a nonzero germ.
+[Source](https://arxiv.org/pdf/1406.1858v2#page=4)
+
+The ODE, dimension, degree and reachable gate count are proved in Lean.
+The numerical bound takes the external estimate as an explicit theorem
+parameter. For n > 0, a coordinate or scalar leaf cannot have order
+2ⁿ at zero, so the count s of distinct reachable gates is positive.
+With N = 3s+1, p = 3s and q = s+1, the estimate gives
+`2^n ≤ 2^(3s+2) * (3s(s+1))^(3s+1)`.
+The principal representation supplies a compatible assignment on
+its open safe locus. A representation on any neighbourhood of zero
+supplies the required germ equality there. The bound increases with
+positive s and thus also holds with the stored gate count. It applies
+for any fixed scalar valuation, including constant one, on open disks
+about one with 1 < r ≤ π. At r = 1 zero lies on the boundary.
+
+The following logarithmic consequence is a prose derivation. If s < n,
+then 3s+2 ≤ 5s, 3s+1 ≤ 4s and 3s(s+1) ≤ (n+2)³. Taking natural
+logarithms gives n log 2 ≤ 17s log(n+2). If s ≥ n, the same inequality
+follows from log(n+2) ≥ log 2. Hence s ≥ (log 2 / 17) n / log(n+2),
+uniformly even when the neighbourhood and scalar valuation vary with n.
+The stored count satisfies the same lower bound.
+
+Future work can assess what the DAG-to-dynamics construction contributes
+to feedback models and deformation arguments. Those connections remain
+exploratory.
