@@ -32,7 +32,7 @@ end OperandNode
 
 /-- The rank strictly decreases along every operand edge. Outputs are indexed
 occurrences and can select the same vertex more than once. -/
-structure OperandDAG (V Input Scalar Label : Type*) where
+structure OperandDAG (V Input Scalar Label : Type*) [Fintype V] where
   rankBound : Nat
   rank : V → Fin rankBound
   node : V → OperandNode Input Scalar Label
@@ -43,7 +43,7 @@ structure OperandDAG (V Input Scalar Label : Type*) where
 
 namespace OperandDAG
 
-variable {V Input Scalar Label : Type*} (D : OperandDAG V Input Scalar Label)
+variable {V Input Scalar Label : Type*} [Fintype V] (D : OperandDAG V Input Scalar Label)
 
 def OutputAt (v : V) := {j : Fin D.outputCount // D.output j = v}
 
@@ -69,8 +69,6 @@ def pathEquiv (v : V) :
   right_inv q := by rcases q with j | ⟨w, i, p⟩ <;> rfl
 
 def Reachable (v : V) : Prop := Nonempty (D.Path v)
-
-variable [Fintype V]
 
 instance (v : V) : Finite (D.OutputAt v) :=
   Finite.of_injective (fun j : D.OutputAt v => j.val) Subtype.val_injective
