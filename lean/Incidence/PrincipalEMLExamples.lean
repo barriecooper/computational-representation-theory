@@ -1,6 +1,6 @@
 module
 
-public import Incidence.PrincipalEML
+public import Incidence.PrincipalEMLFragments
 
 @[expose] public section
 
@@ -170,5 +170,125 @@ theorem disconnected_invalid_at_zero :
     change gate (disconnected.evalAt oneScalar 0 0) (disconnected.evalAt oneScalar 0 0) = none
     rw [hi, gate_rejects_zero]
   · exact hi
+
+/-- A coordinate and three supplied scalars, with no pre-existing gates. -/
+def fragmentInputs : EMLCircuit (Fin 4) (Fin 4) where
+  dag :=
+    { rankBound := 1
+      rank := fun _ => 0
+      node := fun v => if v = 0 then .input () else .scalar v
+      operand := fun v i => Fin.elim0 ⟨i.val, by
+        have hi := i.isLt
+        split at hi <;> exact hi⟩
+      operand_lt := by
+        intro v i
+        have hi := i.isLt
+        split at hi <;> simp [OperandNode.arity] at hi
+      outputCount := 1
+      output := fun _ => 0 }
+  binary := by
+    intro v n h
+    change (if v = 0 then .input () else .scalar v : OperandNode Unit (Fin 4) Unit) =
+      .gate () n at h
+    split at h <;> cases h
+  singleOutput := rfl
+
+noncomputable def fragmentScalars (v : Fin 4) : ℂ :=
+  if v = 1 then 1 else if v = 2 then (↑(Real.exp 1 - 1) : ℂ) else 0
+
+private theorem fragmentInput_eval (x : ℂ) :
+    fragmentInputs.evalAt fragmentScalars 0 x = some x :=
+  fragmentInputs.evalAt_input (v := 0) (show fragmentInputs.dag.node 0 = .input () from rfl)
+
+private theorem fragmentScalar_eval (x : ℂ) (v : Fin 4) (hv : v ≠ 0) :
+    fragmentInputs.evalAt fragmentScalars v x = some (fragmentScalars v) :=
+  fragmentInputs.evalAt_scalar (v := v) (by
+    change (if v = 0 then .input () else .scalar v : OperandNode Unit (Fin 4) Unit) = .scalar v
+    simp [hv])
+
+private theorem log_exp_one : log (exp (1 : ℂ)) = 1 := by
+  exact log_exp (by simpa using Real.pi_pos) (by simpa using Real.pi_pos.le)
+
+private theorem fragmentOne_eval (x : ℂ) :
+    fragmentInputs.evalAt fragmentScalars 1 x = some 1 := by
+  rw [fragmentScalar_eval x 1 (by decide)]
+  rfl
+
+theorem supplied_shift :
+    ((shiftFragment 0 3 1 1).extend fragmentInputs).Represents fragmentScalars
+      {x | |x.im| < Real.pi} (fun x => x + ((Real.exp 1 - 1 : ℝ) : ℂ)) := by
+  refine shift_represents fragmentInputs fragmentScalars _ 0 3 1 1 id
+    (a := 1) (b := Real.exp 1) zero_lt_one (Real.exp_pos _) ?_ ?_ ?_ ?_
+  · exact fun x hx => ⟨fragmentInput_eval x, hx⟩
+  · intro x _
+    rw [fragmentScalar_eval x 3 (by decide)]
+    simp [fragmentScalars]
+  · intro x _
+    simpa [ofReal_exp, log_exp_one] using fragmentOne_eval x
+  · exact fun x _ => fragmentOne_eval x
+
+theorem supplied_shift_rejects_boundaries :
+    let C := (shiftFragment 0 3 1 1).extend fragmentInputs
+    C.eval fragmentScalars ((Real.pi : ℂ) * I) = none ∧
+      C.eval fragmentScalars (-((Real.pi : ℂ) * I)) = none := by
+  dsimp only
+  have hneg : (-1 : ℂ) ∉ slitPlane := by
+    rw [← ofReal_one, ← ofReal_neg, ofReal_mem_slitPlane]
+    norm_num
+  constructor
+  · rw [shift_eval_eq, fragmentInput_eval, fragmentOne_eval]
+    simp [gate, exp_pi_mul_I, hneg]
+  · rw [shift_eval_eq, fragmentInput_eval, fragmentOne_eval]
+    simp [gate, exp_neg, exp_pi_mul_I, hneg]
+
+theorem supplied_log_on_imaginary_axis :
+    ((logFragment 0 1).extend fragmentInputs).eval fragmentScalars I = some (log I) := by
+  apply log_represents fragmentInputs fragmentScalars {I} 0 1 id
+  · intro x hx
+    have he : x = I := hx
+    subst x
+    exact ⟨fragmentInput_eval I, mem_slitPlane_iff.mpr (Or.inr (by simp))⟩
+  · exact fun x _ => fragmentOne_eval x
+  · rfl
+
+theorem supplied_log_rejects_zero :
+    ((logFragment 0 1).extend fragmentInputs).eval fragmentScalars 0 = none := by
+  rw [log_eval_eq, fragmentInput_eval, fragmentOne_eval, gate_rejects_zero]
+  simp [gate]
+
+theorem supplied_zero_minuend :
+    (fragmentInputs.zeroSubtractionCircuit 2 0 1 3 1).Represents fragmentScalars
+      {x | |x.im| < Real.pi} (fun x => -x) := by
+  have hp : 0 < Real.exp 1 - 1 := by
+    apply sub_pos.mpr
+    calc
+      1 = Real.exp 0 := Real.exp_zero.symm
+      _ < Real.exp 1 := Real.exp_lt_exp.mpr zero_lt_one
+  refine zeroSubtraction_represents fragmentInputs fragmentScalars _ 2 0 1 3 1 id hp
+    ?_ ?_ ?_ ?_ ?_
+  · intro x _
+    rw [fragmentScalar_eval x 2 (by decide)]
+    rfl
+  · exact fun x hx => ⟨fragmentInput_eval x, hx⟩
+  · intro x _
+    rw [sub_add_cancel]
+    simpa [ofReal_exp, log_exp_one] using fragmentOne_eval x
+  · intro x _
+    rw [fragmentScalar_eval x 3 (by decide)]
+    rfl
+  · exact fun x _ => fragmentOne_eval x
+
+/-- Both operands select the coordinate wire. The added cost is still five gates. -/
+theorem shared_subtraction :
+    (fragmentInputs.subtractionCircuit 0 0 1).Represents fragmentScalars
+      {x | 0 < x.re ∧ |x.im| < Real.pi} (fun _ => 0) ∧
+    (fragmentInputs.subtractionCircuit 0 0 1).dag.storedGateCount =
+      fragmentInputs.dag.storedGateCount + 5 := by
+  refine ⟨?_, subtraction_stored _ _ _ _⟩
+  simpa only [id_eq, sub_self] using subtraction_represents fragmentInputs fragmentScalars
+    {x | 0 < x.re ∧ |x.im| < Real.pi} 0 0 1 id id
+    (fun x hx => ⟨fragmentInput_eval x, hx.1⟩)
+    (fun x hx => ⟨fragmentInput_eval x, hx.2⟩)
+    (fun x _ => fragmentOne_eval x)
 
 end Incidence.EMLCircuit.Examples

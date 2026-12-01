@@ -14,7 +14,8 @@ run_cmd do
     let some index := env.getModuleIdxFor? name | continue
     let moduleName := env.header.moduleNames[index]!
     if (`Incidence).isPrefixOf moduleName then
-      if [`Incidence.PrincipalEML, `Incidence.PrincipalEMLExamples].contains moduleName &&
+      if [`Incidence.PrincipalEML, `Incidence.PrincipalEMLExamples,
+          `Incidence.PrincipalEMLFragments].contains moduleName &&
           !analyticModules.contains moduleName then
         analyticModules := moduleName :: analyticModules
       count := count + 1
@@ -23,6 +24,6 @@ run_cmd do
           throwError "{name} depends on disallowed axiom {axiomName}"
   if count == 0 then
     throwError "No Incidence declarations found"
-  unless analyticModules.length == 2 do
+  unless analyticModules.length == 3 do
     throwError "Missing principal EML modules in audit coverage"
   logInfo m!"Checked transitive axiom dependencies for {count} Incidence declarations"
