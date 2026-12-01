@@ -1,6 +1,6 @@
 # Principal EML on bounded strips and multiplicity at zero
 
-This note addresses [Issue #33](https://github.com/barriecooper/computational-representation-theory/issues/33). Direct principal EML uses $E(u,v)=\exp(u)-\operatorname{Log}v$, with the holomorphic principal logarithm on $\mathbb C\setminus(-\infty,0]$. Every reachable right operand must stay in that domain. The arguments here are unformalised. Scalar restrictions are stated for each construction.
+This note addresses [Issue #33](https://github.com/barriecooper/computational-representation-theory/issues/33). Direct principal EML uses $E(u,v)=\exp(u)-\operatorname{Log}v$, with the holomorphic principal logarithm on $\mathbb C\setminus(-\infty,0]$. Every reachable right operand must stay in that domain. The [Lean arithmetic and scaling certificates](../lean/README.md#principal-eml-arithmetic-and-scaling) cover the small-wire constructions below. Polynomial representability, injectivity and local multiplicity are presented here as mathematical arguments. Scalar restrictions are stated for each construction.
 
 ## Arithmetic on small wires
 
