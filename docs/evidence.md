@@ -2,7 +2,7 @@
 
 ## Claim index
 
-Project mathematical notes are unformalised. The separate Lean incidence work verifies concrete quotient descent and pushout gluing. The linked merge revisions identify reviewed baselines.
+Project mathematical notes are unformalised. The separate Lean incidence work verifies concrete quotient descent, pushout gluing and weighted stored cost. The linked merge revisions identify reviewed baselines.
 
 | Claim and scope | Dependencies and limits | Evidence |
 | --- | --- | --- |
@@ -17,7 +17,9 @@ Project mathematical notes are unformalised. The separate Lean incidence work ve
 | Lean-checked incidence quotient descent pilot. | Finite incidence syntax and type-valued witnesses. This covers the concrete quotient and coherence result rather than the general categorical theorem. | [Pilot source](../lean/Incidence/Descent.lean), [reviewed revision](https://github.com/barriecooper/computational-representation-theory/commit/228ecd6a35a657d0a993fe5a668bdc1ac2964902) |
 | Lean-checked finite incidence pushouts and assignment gluing. | Concrete type-valued assignments with ordered port compatibility. This formalisation is distinct from the general finitely complete categorical statement. | [Pushout source](../lean/Incidence/Pushout.lean), [reviewed revision](https://github.com/barriecooper/computational-representation-theory/commit/7ef956ac558ac92d97be66cf4bc446789620957f) |
 | Global direct EML recursion and branch accounting. | Algebraic-complement domains, entire extension and exponential independence. The closed principal scalar recipe does not alone give a principal input circuit. | [Recursion note](global-eml-recursion-and-branch-cost.md), [reviewed revision](https://github.com/barriecooper/computational-representation-theory/commit/8a9bf0936bc09bb6b7ce806245a75c990707c0ef) |
-| Principal local powers on a fixed disk with encoded topology. | Constant-one EML, fixed base point, all right operands off the cut. Explicit description and macro decoding have different costs. The finite global comparison uses the enlarged arithmetic/exp/log model. Awaits review. | [Principal power note](principal-local-powers.md), [Issue #25](https://github.com/barriecooper/computational-representation-theory/issues/25) |
+| Principal local powers on a fixed disk with encoded topology. | Constant-one EML, fixed base point, all right operands off the cut. Explicit description and macro decoding have different costs. The finite global comparison uses the enlarged arithmetic/exp/log model. | [Principal power note](principal-local-powers.md), [reviewed revision](https://github.com/barriecooper/computational-representation-theory/commit/84d854caceabccecf2550ff361f7978a6c3cdcfb) |
+| Lean-checked weighted quotient and pushout cost. | Fixed nonnegative natural weights. Either componentwise injective leg suffices for the exact interface discount, with the other leg arbitrary. Two arbitrary folds may fail the equality. | [Cost source](../lean/Incidence/Cost.lean), [reviewed revision](https://github.com/barriecooper/computational-representation-theory/commit/7f020178b777fb1605cac6da72ac4c94d56e6b66) |
+| Principal EML powers on disks and cutoff slit domains. | The disk threshold is specific to fixed principal semantics. The bounded-disk existential construction works past that threshold. The full right half-plane and full slit plane remain open. Awaits review. | [Domain note](principal-power-domains.md), [Issue #29](https://github.com/barriecooper/computational-representation-theory/issues/29) |
 | Upstream Lean-checked pointed unfolding, sharing separation and input jet recovery. | Prescribed lifts, reachable cone and explicit cost models. External certificate transfer remains conditional. These results do not certify the project proofs. | [Pinned upstream revision and scope](#certified-external-results), [external verification issue](https://github.com/barriecooper/eml-theory/issues/24) |
 
 ## Certified external results
