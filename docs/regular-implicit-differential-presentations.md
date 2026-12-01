@@ -65,6 +65,6 @@ There is a serial gluing case with an explicit comparison. Suppose $F(x,y)=0$ an
 
 ## Next questions
 
-A focused follow-up would quantify fill-in for block-triangular systems of strongly connected gate components, measuring separately the expanded monomials and the shared arithmetic circuit. For selective formalisation, the scalar reciprocal invariant and the fold are small targets once approved. The vector-field construction requires determinant and differentiation lemmas and the germ correspondence requires local analytic existence results.
+The proposed [block differential lift note](block-differential-lifts.md) studies strongly connected components, degree propagation, expanded monomials and shared arithmetic circuits. For selective formalisation, the scalar reciprocal invariant and the fold are small targets once approved. The vector-field construction requires determinant and differentiation lemmas and the germ correspondence requires local analytic existence results.
 
 Other open directions include changing charts or parametrisation at singular limits, tracking uniform regularity under deformation, and specifying which topology and resource bounds a KE density question uses. Fixed-graph parameter limits and growing presentations give different approximation questions. A representation category needs explicit choices about observable-preserving maps, witness sharing and regularity under gluing before its compositional structure can be tested.

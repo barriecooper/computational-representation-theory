@@ -104,3 +104,7 @@ The following sources were read for the scope of the [foundational note](present
 ## Bounded strip and local multiplicity sources
 
 - Binyamini’s *Multiplicity Estimates: A Morse-theoretic Approach*, Corollary 1, bounds finite order on a nonsingular complex polynomial trajectory, with polynomial degree parameter at least the ambient dimension minus one. The [bounded-strip note](bounded-strip-polynomials.md#local-multiplicity-bound-at-zero) uses the same degree and dimension bounds as the global multiplicity calculation, but applies them to a trajectory germ at zero. Each reciprocal coordinate is defined locally by nonvanishing of the right operand. [Primary preprint, v2](https://arxiv.org/pdf/1406.1858v2)
+
+## Regular implicit differential presentations
+
+- The researcher accepted the exploratory prose on regular square polynomial systems in [PR #61](https://github.com/barriecooper/computational-representation-theory/pull/61), merged at [477f7f5](https://github.com/barriecooper/computational-representation-theory/commit/477f7f59eca036bcc6bbf9405c8cb5952e4a0cb1). The [accepted note](regular-implicit-differential-presentations.md) covers local germ correspondence, reciprocal and inverse lifts, and the regular serial gluing case. The [block differential lift note](block-differential-lifts.md) is proposed exploratory work under [Issue #62](https://github.com/barriecooper/computational-representation-theory/issues/62), pending independent review.
