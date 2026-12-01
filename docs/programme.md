@@ -23,6 +23,6 @@ EML certified sandwich costed attainable arithmetic witnesses ⊆ constant-one p
 ## Programme
 1. [Contravariant compositional representation functor and quantitative syntax gluing](presentations-and-gluing.md).
 2. [Coherent folding, section transport, observation, fibred extension and bounded gluing](folding-and-sections.md).
-3. Quantitative compositionality and effective local/global complexity.
+3. [Quantitative composition, unfolding and local–global cost](quantitative-composition.md). Effective construction and verification remain separate questions.
 4. Deformation, obstruction and moduli invariants.
 Complexity informs all stages. Running algebraic, analytic and Boolean examples. Begin with mathematical notes, proofs and counterexamples after setup review. See the [roadmap](../ROADMAP.md) for the commission and the [evidence index](evidence.md) for source status.
