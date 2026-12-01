@@ -25,4 +25,25 @@ EML certified sandwich costed attainable arithmetic witnesses ⊆ constant-one p
 2. [Coherent folding, section transport, observation, fibred extension and bounded gluing](folding-and-sections.md).
 3. [Quantitative composition, unfolding and local–global cost](quantitative-composition.md). Effective construction and verification remain separate questions.
 4. [Deformation, obstruction and bounded-cost loci](deformation-and-obstruction.md).
-Complexity informs all stages. Running algebraic, analytic and Boolean examples. The [checkpoint](global-cost-and-parameter-jets.md) strengthens the global cost and regular EML results. The [formalisation proposal](formalisation-readiness.md) identifies a pilot for researcher decision. See the [roadmap](../ROADMAP.md) for the commission and the [evidence index](evidence.md) for source status.
+Complexity informs all stages. Running algebraic, analytic and Boolean examples. The [checkpoint](global-cost-and-parameter-jets.md) strengthens the global cost and regular EML results. The [formalisation plan](formalisation-readiness.md) records the earlier commission sequence. See the [roadmap](../ROADMAP.md) for the commission and the [evidence index](evidence.md) for source status.
+
+## Analytic complexity checkpoint
+
+The researcher approved continuing the broader programme after PR #57 and commissioned documentation consolidation separately from the regular implicit and cyclic investigation. The accepted evidence and revision links are in the [claim dependencies](evidence.md#claim-dependencies). [Project checkpoint](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7328060420) · [Researcher approval](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7328149829) · [Study checkpoint](https://github.com/barriecooper/ai-assisted-formalisation-study/issues/11#issuecomment-7328061151)
+
+The checked structural results cover concrete incidence gluing, cost and unfolding. For the analytic results, the constant-one principal disk construction uses $90n+126$ stored gates for $z^{2^n}$ on the open disk about one of radius $0<r\le\pi$. For $n>0$, the principal radius obstruction gives the matching threshold. With compatible holomorphic lifts, the polynomial ODE encoding preserves the selected output along the trajectory. With $s$ distinct reachable gates its profile is $3s+1$ complex coordinates, vector field degree at most $s+1$, and output degree at most one. The encoding and degree bound hold under the stated lift hypotheses independently of the external multiplicity estimate. [Lean statements and scope](../lean/README.md)
+
+The numerical multiplicity inequality assumes Binyamini’s estimate. It applies to a germ at zero, so the disk application uses $1<r\le\pi$. The resulting lower bound of order $n/\log(n+2)$ is reviewed prose under the same external premise. The logarithmic upper bound for each fixed $0<r<1$ is also reviewed prose. [Conditional inequality and asymptotic derivation](../lean/README.md#conditional-multiplicity-lower-bound) · [Local logarithmic construction](principal-power-domains.md#a-fast-construction-away-from-zero)
+
+## Next exploratory direction
+
+Study square polynomial constraints with one complex input on a local branch where the internal Jacobian is invertible. Investigate the polynomial differential presentation obtained by adjoining a reciprocal determinant coordinate. Compare dimension, degree and sparsity with the DAG case, and distinguish local relational solutions from iterative feedback. Examine how singular points restrict continuation and audit the literature on implicit differential systems and polynomialisation before assessing novelty. [Issue #59](https://github.com/barriecooper/computational-representation-theory/issues/59)
+
+Keep presentation syntax, internal states and observable functions explicit in each model. An observable-preserving transformation can carry a quantitative cost profile, as in the EML-to-ODE encoding. Functoriality remains open, along with presentation-first versus graph-first organisation and the choice of morphisms and weights. For deformation and KE density, distinguish limits within a fixed graph, growing graphs, border complexity, iteration and effective approximation. Classification and filtered representation categories depend on the morphism choices.
+
+## Deferred EML questions
+
+- Determine the cost at $r=1$, where zero lies on the boundary, and certify the local logarithmic upper construction for $0<r<1$.
+- Extend the periodicity analysis to general polynomial outputs and formalise the asymptotic multiplicity consequence.
+- Verify the external multiplicity and exponential independence theorems in the required scope. The [external permanent certificate and adapter](https://github.com/barriecooper/eml-theory/issues/24) remain an independent blocker for the conditional permanent transfer.
+- Analyse effective scalar synthesis and branch description costs alongside gate counts.
