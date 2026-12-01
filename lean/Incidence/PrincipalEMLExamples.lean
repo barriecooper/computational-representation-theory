@@ -1,6 +1,6 @@
 module
 
-public import Incidence.PrincipalEMLFragments
+public import Incidence.PrincipalEMLArithmetic
 
 @[expose] public section
 
@@ -290,5 +290,86 @@ theorem shared_subtraction :
     (fun x hx => ⟨fragmentInput_eval x, hx.1⟩)
     (fun x hx => ⟨fragmentInput_eval x, hx.2⟩)
     (fun x _ => fragmentOne_eval x)
+
+def arithmeticInputs : EMLCircuit (Fin 8) (Fin 8) where
+  dag :=
+    { rankBound := 1
+      rank := fun _ => 0
+      node := fun v => if v = 0 then .input () else .scalar v
+      operand := fun v i => by
+        split at i <;> exact Fin.elim0 i
+      operand_lt := by
+        intro v i
+        split at i <;> exact Fin.elim0 i
+      outputCount := 1
+      output := fun _ => 0 }
+  binary := by
+    intro v n h
+    change (if v = 0 then .input () else .scalar v : OperandNode Unit (Fin 8) Unit) =
+      .gate () n at h
+    split at h <;> cases h
+  singleOutput := rfl
+
+noncomputable def arithmeticValuation (v : Fin 8) : ℂ :=
+  if v = 1 then 1 else if v = 2 then 2 else if v = 3 then log 3 else
+  if v = 4 then log 2 else if v = 5 then log (((1 + Real.log 100 : ℝ) : ℂ)) else
+  if v = 6 then 100 else 0
+
+-- The zero scalar and coordinate have distinct vertices.
+private theorem arithmetic_coord (U : Set ℂ) :
+    arithmeticInputs.WireValue arithmeticValuation U 0 id :=
+  fun x _ => arithmeticInputs.evalAt_input (v := 0) (by rfl)
+
+private theorem arithmetic_scalar (U : Set ℂ) (v : Fin 8) (hv : v ≠ 0) :
+    arithmeticInputs.WireValue arithmeticValuation U v (fun _ => arithmeticValuation v) :=
+  fun _ _ => arithmeticInputs.evalAt_scalar (v := v) (by
+    change (if v = 0 then .input () else .scalar v : OperandNode Unit (Fin 8) Unit) = .scalar v
+    simp [hv])
+
+/-- The same coordinate wire is used twice, including at zero and on both real signs. -/
+theorem arithmetic_shared_controls :
+    let U := {x : ℂ | ‖x‖ < 1 / 2}
+    (arithmeticInputs.shiftedAddition 0 0 2 7 3 1).Represents arithmeticValuation U
+      (fun x => x + x) ∧
+    (arithmeticInputs.shiftedSubtraction 0 0 7 3 1).Represents arithmeticValuation U
+      (fun _ => 0) := by
+  dsimp only
+  constructor
+  · apply smallAddition_represents _ _ _ _ _ _ _ _ _ id id
+    · exact arithmetic_coord _
+    · exact arithmetic_coord _
+    · exact arithmetic_scalar _ 2 (by decide)
+    · exact arithmetic_scalar _ 7 (by decide)
+    · exact arithmetic_scalar _ 3 (by decide)
+    · exact arithmetic_scalar _ 1 (by decide)
+    · exact fun _ hx => hx
+    · exact fun _ hx => hx
+  · simpa only [id_eq, sub_self] using smallSubtraction_represents arithmeticInputs
+      arithmeticValuation {x : ℂ | ‖x‖ < 1 / 2} 0 0 7 3 1 id id
+      (arithmetic_coord _) (arithmetic_coord _) (arithmetic_scalar _ 7 (by decide))
+      (arithmetic_scalar _ 3 (by decide)) (arithmetic_scalar _ 1 (by decide))
+      (fun _ hx => hx) (fun _ hx => hx)
+
+/-- The result at a nonreal input can lie outside the principal strip. -/
+theorem arithmetic_large_scaling_control :
+    (arithmeticInputs.smallScaling 0 7 4 7 5 6 1).eval arithmeticValuation (I / 4) =
+      some (100 * (I / 4)) ∧ Real.pi < |((100 : ℂ) * (I / 4)).im| := by
+  have hnorm : ‖I / (4 : ℂ)‖ < 1 / 2 := by rw [norm_div, norm_I]; norm_num
+  have hlog : 0 ≤ Real.log 100 := Real.log_nonneg (by norm_num)
+  have h := smallScaling_represents arithmeticInputs arithmeticValuation
+    {x : ℂ | ‖x‖ < 1 / 2} 0 7 4 7 5 6 1 id (c := 100) (p := 1)
+    (q := 1 + Real.log 100) (by norm_num) zero_lt_one (by linarith) (by ring)
+    (arithmetic_coord _) (fun _ hx => hx) (arithmetic_scalar _ 7 (by decide))
+    (arithmetic_scalar _ 4 (by decide))
+    (by rw [ofReal_one, log_one]; exact arithmetic_scalar _ 7 (by decide))
+    (arithmetic_scalar _ 5 (by decide)) (arithmetic_scalar _ 6 (by decide))
+    (arithmetic_scalar _ 1 (by decide)) (I / 4) hnorm
+  constructor
+  · simpa using h
+  · have he : ((100 : ℂ) * (I / 4)).im = 25 := by
+      rw [show (100 : ℂ) * (I / 4) = 25 * I by ring]
+      simp [mul_im]
+    rw [he, abs_of_nonneg (by norm_num)]
+    linarith [Real.pi_div_two_le_two]
 
 end Incidence.EMLCircuit.Examples

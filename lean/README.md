@@ -176,3 +176,37 @@ The CI job has a ten-minute limit and runs the same build and audit. The
 audit checks all declarations belonging to the imported `Incidence`
 modules, including generated declarations, and rejects any transitive
 axiom other than `propext`, `Classical.choice` or `Quot.sound`.
+
+## Principal EML arithmetic and scaling
+
+[`PrincipalEMLArithmetic.lean`](Incidence/PrincipalEMLArithmetic.lean) reuses
+the ranked fragments with the original wires embedded in each extension.
+`WireValue` gives the supplied wire values throughout the input domain under
+one fixed scalar valuation. Each `Represents` theorem gives uniform principal
+definedness via `Represents.definedOn`.
+
+| Circuit | Added stored gates | Required supplied wires besides operands |
+| --- | ---: | --- |
+| Small subtraction | 13 | Zero, `Log 3`, one |
+| Small addition | 22 | Two, zero, `Log 3`, one |
+| Positive scaling on the right half-plane | 8 | `Log p`, `Log q`, one, with `p,q > 0` and `q - p = log c` |
+| Positive scaling of a small wire | 17 | Zero, `Log 2`, `Log p`, `Log q`, `c`, one, with the same relation |
+
+Small operands have norm strictly less than one half. Shifting the minuend
+by two makes its real part positive. Subtracting the second operand, or its
+negation for addition, leaves the imaginary part strictly below one in
+magnitude before the downward shift. For scaling, any `c > 0` admits the
+required shift data, for example `p = 1 + max 0 (-log c)` and
+`q = 1 + max 0 (log c)`. The principal logarithm of the right-half-plane
+input has imaginary part strictly below `π/2` in magnitude. For small
+scaling, the initial real shift by one makes the input's real part greater
+than one half. The scaled intermediate still has positive real part, and
+the final subtrahend is the supplied real scale. The scaled result has no
+strip or magnitude bound.
+
+The costs are increments above the supplied circuit. Producing any supplied
+wire, including the scale-dependent logarithms, is outside these increments.
+The results concern principal evaluation. Closed synthesis from one and
+general holomorphic lifts require separate evidence. The examples exercise
+shared input wires on the whole small disk and scaling `i/4` by `100` to
+`25i`, whose imaginary part exceeds `π`. Multiplication is deferred.
