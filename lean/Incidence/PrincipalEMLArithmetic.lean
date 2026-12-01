@@ -271,4 +271,219 @@ theorem smallScaling_represents
   have he : (c : ℂ) * (A x + 1) - (c : ℂ) = (c : ℂ) * A x := by ring
   simpa only [smallScaling, D, F, he] using hs x hx
 
+/-- Vertex type of a shifted addition, including every stored gate. -/
+abbrev AdditionVertices (V : Type*) :=
+  (((((((V ⊕ Fin 3) ⊕ Fin 2) ⊕ Fin 4) ⊕ Fin 4) ⊕ Fin 3) ⊕ Fin 2) ⊕ Fin 4)
+
+/-- The original wire as seen after shifted addition. -/
+def additionInput (w : V) : AdditionVertices V :=
+  .inl (.inl (.inl (.inl (.inl (.inl (.inl w))))))
+
+private theorem additionInput_value
+    {C : EMLCircuit V Scalar} {s : Scalar → ℂ} {U : Set ℂ}
+    {u v two z three o w : V} {W : ℂ → ℂ} (hw : C.WireValue s U w W) :
+    (shiftedAddition C u v two z three o).WireValue s U (additionInput w) W := by
+  simpa [WireValue, shiftedAddition, shiftedSubtraction, zeroSubtractionCircuit,
+    subtractionCircuit, additionInput] using hw
+
+private theorem shiftOne_value
+    {C : EMLCircuit V Scalar} {s : Scalar → ℂ} {U : Set ℂ} {w z twoLog o : V}
+    {W : ℂ → ℂ} (hw : C.WireValue s U w W) (hs : ∀ x ∈ U, |(W x).im| < Real.pi)
+    (hz : C.WireValue s U z (fun _ => 0)) (ht : C.WireValue s U twoLog (fun _ => log 2))
+    (ho : C.WireValue s U o (fun _ => 1)) :
+    ((shiftFragment w z twoLog o).extend C).WireValue s U (.inr 3) (fun x => W x + 1) := by
+  have h := shift_represents C s U w z twoLog o W (a := 1) (b := 2) zero_lt_one
+    (by norm_num) (fun x hx => ⟨hw x hx, hs x hx⟩)
+    (by simpa [WireValue] using hz) (by simpa [WireValue] using ht) ho
+  intro x hx
+  have he := h x hx
+  change ((shiftFragment w z twoLog o).extend C).evalAt s (.inr 3) x =
+    some (W x + ((2 - 1 : ℝ) : ℂ)) at he
+  norm_num at he ⊢
+  exact he
+
+/-- Shift the supplied wire by one, then take its principal logarithm. -/
+def shiftedLog (C : EMLCircuit V Scalar) (w z twoLog o : V) :=
+  (logFragment (.inr 3) (Sum.inl o)).extend ((shiftFragment w z twoLog o).extend C)
+
+private theorem shiftedLog_stored (C : EMLCircuit V Scalar) (w z twoLog o : V) :
+    (shiftedLog C w z twoLog o).dag.storedGateCount = C.dag.storedGateCount + 7 := by
+  unfold shiftedLog
+  rw [Fragment.storedGateCount_extend, Fragment.storedGateCount_extend]
+
+private theorem small_shift_re {w : ℂ} (h : ‖w‖ < 1 / 2) : 1 / 2 < (w + 1).re := by
+  simp
+  linarith [small_re h]
+
+private theorem small_shift_slit {w : ℂ} (h : ‖w‖ < 1 / 2) : w + 1 ∈ slitPlane :=
+  mem_slitPlane_iff.mpr (Or.inl (by linarith [small_shift_re h]))
+
+private theorem shiftedLog_value
+    {C : EMLCircuit V Scalar} {s : Scalar → ℂ} {U : Set ℂ} {w z twoLog o : V}
+    {W : ℂ → ℂ} (hw : C.WireValue s U w W) (hs : ∀ x ∈ U, ‖W x‖ < 1 / 2)
+    (hz : C.WireValue s U z (fun _ => 0)) (ht : C.WireValue s U twoLog (fun _ => log 2))
+    (ho : C.WireValue s U o (fun _ => 1)) :
+    (shiftedLog C w z twoLog o).WireValue s U (.inr 2) (fun x => log (W x + 1)) := by
+  let F := shiftFragment w z twoLog o
+  have hf := shiftOne_value hw (fun x hx => by linarith [small_im (hs x hx), Real.two_le_pi])
+    hz ht ho
+  exact log_represents (F.extend C) s U (.inr 3) (.inl o) (fun x => W x + 1)
+    (fun x hx => ⟨hf x hx, small_shift_slit (hs x hx)⟩) (value_old F ho)
+
+private theorem small_shift_arg {w : ℂ} (h : ‖w‖ < 1 / 2) :
+    |arg (w + 1)| < Real.pi / 4 := by
+  have hp := Real.pi_pos
+  have hre := small_shift_re h
+  have hr : 0 < (w + 1).re := by linarith
+  have him : |(w + 1).im| < (w + 1).re := by
+    simpa using (small_im h).trans hre
+  have ha := abs_arg_lt_pi_div_two_iff.mpr (Or.inl hr)
+  have ht : |Real.tan (arg (w + 1))| < 1 := by
+    rw [tan_arg, abs_div, abs_of_pos hr, div_lt_iff₀ hr]
+    simpa using him
+  have hq : Real.pi / 4 ∈ Set.Ioo (-(Real.pi / 2)) (Real.pi / 2) :=
+    ⟨by linarith, by linarith⟩
+  have hnq : -(Real.pi / 4) ∈ Set.Ioo (-(Real.pi / 2)) (Real.pi / 2) :=
+    ⟨by linarith, by linarith⟩
+  have hm := abs_lt.mp ha
+  refine abs_lt.mpr ⟨?_, ?_⟩
+  · apply (Real.strictMonoOn_tan.lt_iff_lt hnq hm).mp
+    rw [Real.tan_neg, Real.tan_pi_div_four]
+    exact (abs_lt.mp ht).1
+  · apply (Real.strictMonoOn_tan.lt_iff_lt hm hq).mp
+    rw [Real.tan_pi_div_four]
+    exact (abs_lt.mp ht).2
+
+private theorem small_shift_log_re {w : ℂ} (h : ‖w‖ < 1 / 2) :
+    -Real.log 2 < (log (w + 1)).re := by
+  rw [log_re, ← Real.log_inv]
+  apply Real.log_lt_log (by norm_num)
+  have hre := small_shift_re h
+  have hnorm := abs_re_le_norm (w + 1)
+  linarith [le_abs_self (w + 1).re]
+
+private theorem small_shift_log_sum_im {a b : ℂ} (ha : ‖a‖ < 1 / 2) (hb : ‖b‖ < 1 / 2) :
+    |(log (a + 1) + log (b + 1)).im| < Real.pi / 2 := by
+  rw [add_im, log_im, log_im]
+  linarith [abs_add_le (arg (a + 1)) (arg (b + 1)), small_shift_arg ha, small_shift_arg hb]
+
+/-- Construct the final subtrahend `u + v + 1` first, retaining the operand wires. -/
+def multiplicationBase (C : EMLCircuit V Scalar) (u v two z logTwo logThree o : V) :=
+  (shiftFragment (.inr 3) (additionInput z) (additionInput logTwo) (additionInput o)).extend
+    (shiftedAddition C u v two z logThree o)
+
+/-- Append the two shifted logarithms to the same DAG. -/
+def multiplicationLogs (C : EMLCircuit V Scalar) (u v z logTwo o : V) :=
+  shiftedLog (shiftedLog C u z logTwo o)
+    (Sum.inl (Sum.inl v)) (Sum.inl (Sum.inl z))
+    (Sum.inl (Sum.inl logTwo)) (Sum.inl (Sum.inl o))
+
+/-- The original wire as seen after appending both shifted logarithms. -/
+def logsInput (w : V) : (((V ⊕ Fin 4) ⊕ Fin 3) ⊕ Fin 4) ⊕ Fin 3 :=
+  .inl (.inl (.inl (.inl w)))
+
+/-- Compose the two shifted logarithms, shifted addition on the logs, exponentiation,
+and subtraction of the small-input sum shifted by one. -/
+def smallMultiplication (C : EMLCircuit V Scalar) (u v two z logTwo logThree o : V) :=
+  let B := multiplicationBase C u v two z logTwo logThree o
+  let original w : AdditionVertices V ⊕ Fin 4 := Sum.inl (additionInput w)
+  let L := multiplicationLogs B (original u) (original v)
+    (original z) (original logTwo) (original o)
+  let S := shiftedAddition L (.inl (.inl (.inr 2))) (.inr 2)
+    (logsInput (original two)) (logsInput (original z)) (logsInput (original logThree))
+    (logsInput (original o))
+  let one := additionInput (logsInput (original o))
+  let E := (exponentialFragment (.inr 3) one).extend S
+  subtractionCircuit E (.inr 0) (Sum.inl (additionInput (logsInput (.inr 3)))) (Sum.inl one)
+
+theorem smallMultiplication_stored (C : EMLCircuit V Scalar) (u v two z logTwo logThree o : V) :
+    (smallMultiplication C u v two z logTwo logThree o).dag.storedGateCount = C.dag.storedGateCount + 68 := by
+  unfold smallMultiplication
+  dsimp only
+  rw [subtraction_stored, Fragment.storedGateCount_extend, shiftedAddition_stored]
+  unfold multiplicationLogs multiplicationBase
+  rw [shiftedLog_stored, shiftedLog_stored, Fragment.storedGateCount_extend, shiftedAddition_stored]
+
+theorem smallMultiplication_represents
+    (C : EMLCircuit V Scalar) (s : Scalar → ℂ) (U : Set ℂ)
+    (u v two z logTwo logThree o : V) (A B : ℂ → ℂ)
+    (hu : C.WireValue s U u A) (hv : C.WireValue s U v B)
+    (ht : C.WireValue s U two (fun _ => 2)) (hz : C.WireValue s U z (fun _ => 0))
+    (hlt : C.WireValue s U logTwo (fun _ => log 2))
+    (hl : C.WireValue s U logThree (fun _ => log 3))
+    (ho : C.WireValue s U o (fun _ => 1))
+    (hA : ∀ x ∈ U, ‖A x‖ < 1 / 2) (hB : ∀ x ∈ U, ‖B x‖ < 1 / 2) :
+    (smallMultiplication C u v two z logTwo logThree o).Represents s U (fun x => A x * B x) := by
+  let D := shiftedAddition C u v two z logThree o
+  let F := shiftFragment (.inr 3) (additionInput z) (additionInput logTwo) (additionInput o)
+  let base := F.extend D
+  let original (w : V) : AdditionVertices V ⊕ Fin 4 := Sum.inl (additionInput w)
+  have old {w : V} {W : ℂ → ℂ} (h : C.WireValue s U w W) :
+      base.WireValue s U (original w) W :=
+    value_old F (additionInput_value h)
+  have hsum x (hx : x ∈ U) : |(A x + B x).im| < 1 := by
+    rw [add_im]
+    linarith [abs_add_le (A x).im (B x).im, small_im (hA x hx), small_im (hB x hx)]
+  have hd : D.WireValue s U (.inr 3) (fun x => A x + B x) :=
+    smallAddition_represents C s U u v two z logThree o A B hu hv ht hz hl ho hA hB
+  have hbase : base.WireValue s U (.inr 3) (fun x => A x + B x + 1) :=
+    shiftOne_value hd (fun x hx => by linarith [hsum x hx, Real.two_le_pi])
+      (additionInput_value hz) (additionInput_value hlt) (additionInput_value ho)
+  let L₁ := shiftedLog base (original u) (original z) (original logTwo) (original o)
+  let L := multiplicationLogs base (original u) (original v)
+    (original z) (original logTwo) (original o)
+  have old₁ {w W} (h : base.WireValue s U w W) :
+      L₁.WireValue s U (.inl (.inl w)) W := value_old _ (value_old _ h)
+  have logsOld {w W} (h : base.WireValue s U w W) :
+      L.WireValue s U (logsInput w) W := value_old _ (value_old _ (old₁ h))
+  have hq : L₁.WireValue s U (.inr 2) (fun x => log (A x + 1)) :=
+    shiftedLog_value (old hu) hA (old hz) (old hlt) (old ho)
+  have hq' : L.WireValue s U (.inl (.inl (.inr 2))) (fun x => log (A x + 1)) :=
+    value_old _ (value_old _ hq)
+  have hr : L.WireValue s U (.inr 2) (fun x => log (B x + 1)) :=
+    shiftedLog_value (old₁ (old hv)) hB (old₁ (old hz)) (old₁ (old hlt)) (old₁ (old ho))
+  let S := shiftedAddition L (.inl (.inl (.inr 2))) (.inr 2)
+    (logsInput (original two)) (logsInput (original z)) (logsInput (original logThree))
+    (logsInput (original o))
+  let one := additionInput (logsInput (original o))
+  have hlogs : S.WireValue s U (.inr 3) (fun x => log (A x + 1) + log (B x + 1)) := by
+    apply shiftedAddition_represents L s U (.inl (.inl (.inr 2))) (.inr 2)
+      (logsInput (original two)) (logsInput (original z)) (logsInput (original logThree))
+      (logsInput (original o)) (fun x => log (A x + 1)) (fun x => log (B x + 1)) hq' hr
+      (logsOld (old ht)) (logsOld (old hz)) (logsOld (old hl)) (logsOld (old ho))
+    · intro x hx
+      have hlog2 := Real.log_lt_sub_one_of_pos (x := 2) (by norm_num) (by norm_num)
+      exact ⟨by linarith [small_shift_log_re (hA x hx)],
+        by rw [log_im]; linarith [small_shift_arg (hA x hx), Real.pi_pos]⟩
+    · intro x hx
+      rw [log_im]
+      linarith [small_shift_arg (hB x hx), Real.pi_pos]
+    · intro x hx
+      linarith [small_shift_log_sum_im (hA x hx) (hB x hx), Real.pi_pos]
+  let E := exponentialFragment (V := AdditionVertices _) (.inr 3) one
+  have hone : S.WireValue s U one (fun _ => 1) := additionInput_value (logsOld (old ho))
+  have hproduct x (hx : x ∈ U) :
+      exp (log (A x + 1) + log (B x + 1)) = (A x + 1) * (B x + 1) := by
+    rw [exp_add, exp_log (slitPlane_ne_zero (small_shift_slit (hA x hx))),
+      exp_log (slitPlane_ne_zero (small_shift_slit (hB x hx)))]
+  have he : (E.extend S).WireValue s U (.inr 0) (fun x => (A x + 1) * (B x + 1)) := by
+    intro x hx
+    have h := exponential_represents S s U (.inr 3) one _ hlogs hone x hx
+    exact h.trans (congrArg some (hproduct x hx))
+  have hpos x (hx : x ∈ U) : 0 < ((A x + 1) * (B x + 1)).re := by
+    rw [← hproduct x hx, exp_re]
+    apply mul_pos (Real.exp_pos _)
+    exact Real.cos_pos_of_mem_Ioo (abs_lt.mp (small_shift_log_sum_im (hA x hx) (hB x hx)))
+  have hs := subtraction_represents (E.extend S) s U (.inr 0)
+    (Sum.inl (additionInput (logsInput (.inr 3)))) (Sum.inl one)
+    (fun x => (A x + 1) * (B x + 1)) (fun x => A x + B x + 1)
+    (fun x hx => ⟨he x hx, hpos x hx⟩)
+    (fun x hx => ⟨value_old E (additionInput_value (logsOld hbase)) x hx,
+      by rw [add_im, one_im, add_zero]; linarith [hsum x hx, Real.two_le_pi]⟩)
+    (value_old E hone)
+  intro x hx
+  have h : (A x + 1) * (B x + 1) - (A x + B x + 1) = A x * B x := by ring
+  simpa only [smallMultiplication, multiplicationBase, D, F, base, original, L, S, one, E, h]
+    using hs x hx
+
 end Incidence.EMLCircuit

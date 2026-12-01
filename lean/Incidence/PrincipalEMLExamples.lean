@@ -372,4 +372,56 @@ theorem arithmetic_large_scaling_control :
     rw [he, abs_of_nonneg (by norm_num)]
     linarith [Real.pi_div_two_le_two]
 
+
+/-- Both operands share the coordinate. Check zero and a square with nonreal value. -/
+theorem multiplication_square_controls :
+    let C := arithmeticInputs.smallMultiplication 0 0 2 7 4 3 1
+    C.eval arithmeticValuation 0 = some 0 ∧
+      C.eval arithmeticValuation ((1 + I) / 4) = some (I / 8) ∧
+      C.dag.storedGateCount = arithmeticInputs.dag.storedGateCount + 68 := by
+  dsimp only
+  have h := smallMultiplication_represents arithmeticInputs arithmeticValuation
+    {x : ℂ | ‖x‖ < 1 / 2} 0 0 2 7 4 3 1 id id (arithmetic_coord _) (arithmetic_coord _)
+    (arithmetic_scalar _ 2 (by decide)) (arithmetic_scalar _ 7 (by decide))
+    (arithmetic_scalar _ 4 (by decide)) (arithmetic_scalar _ 3 (by decide))
+    (arithmetic_scalar _ 1 (by decide)) (fun _ hx => hx) (fun _ hx => hx)
+  refine ⟨?_, ?_, smallMultiplication_stored _ _ _ _ _ _ _ _⟩
+  · have hzero : ‖(0 : ℂ)‖ < 1 / 2 := by norm_num
+    simpa using h 0 hzero
+  · have hsmall : ‖((1 + I) / 4 : ℂ)‖ < 1 / 2 := by
+      rw [norm_div, show ‖(4 : ℂ)‖ = (4 : ℝ) by norm_num]
+      have hnorm : ‖(1 + I : ℂ)‖ ^ 2 = 2 := by
+        rw [← normSq_eq_norm_sq, normSq_apply]
+        simp
+        norm_num
+      nlinarith [norm_nonneg (1 + I : ℂ)]
+    have he : ((1 + I) / 4 : ℂ) * ((1 + I) / 4) = I / 8 := by
+      linear_combination (1 / 16 : ℂ) * I_mul_I
+    simpa only [id_eq, he] using h ((1 + I) / 4) hsmall
+
+/-- Use the spare scalar wire for a negative operand in the sign control. -/
+noncomputable def multiplicationValuation (v : Fin 8) : ℂ :=
+  if v = 6 then -1 / 4 else arithmeticValuation v
+
+theorem multiplication_opposite_signs :
+    (arithmeticInputs.smallMultiplication 0 6 2 7 4 3 1).eval multiplicationValuation
+      (1 / 4) = some (-1 / 16) := by
+  let U := {x : ℂ | ‖x‖ < 1 / 2}
+  have coord : arithmeticInputs.WireValue multiplicationValuation U 0 id :=
+    fun _ _ => arithmeticInputs.evalAt_input (v := 0) rfl
+  have scalar (v : Fin 8) (hv : v ≠ 0) :
+      arithmeticInputs.WireValue multiplicationValuation U v (fun _ => multiplicationValuation v) :=
+    fun _ _ => arithmeticInputs.evalAt_scalar (v := v) (by
+      change (if v = 0 then .input () else .scalar v : OperandNode Unit (Fin 8) Unit) = .scalar v
+      simp [hv])
+  have hpos : ‖(1 / 4 : ℂ)‖ < 1 / 2 := by rw [norm_div]; norm_num
+  have hneg : ‖(-1 / 4 : ℂ)‖ < 1 / 2 := by rw [norm_div]; norm_num
+  have h := smallMultiplication_represents arithmeticInputs multiplicationValuation
+    U 0 6 2 7 4 3 1 id (fun _ => (-1 / 4 : ℂ))
+    coord (scalar 6 (by decide)) (scalar 2 (by decide)) (scalar 7 (by decide))
+    (scalar 4 (by decide)) (scalar 3 (by decide)) (scalar 1 (by decide))
+    (fun _ hx => hx) (fun _ _ => hneg) (1 / 4) hpos
+  norm_num at h ⊢
+  exact h
+
 end Incidence.EMLCircuit.Examples

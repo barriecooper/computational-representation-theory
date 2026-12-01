@@ -189,6 +189,7 @@ definedness via `Represents.definedOn`.
 | --- | ---: | --- |
 | Small subtraction | 13 | Zero, `Log 3`, one |
 | Small addition | 22 | Two, zero, `Log 3`, one |
+| Small multiplication | 68 | Two, zero, `Log 2`, `Log 3`, one |
 | Positive scaling on the right half-plane | 8 | `Log p`, `Log q`, one, with `p,q > 0` and `q - p = log c` |
 | Positive scaling of a small wire | 17 | Zero, `Log 2`, `Log p`, `Log q`, `c`, one, with the same relation |
 
@@ -209,4 +210,15 @@ wire, including the scale-dependent logarithms, is outside these increments.
 The results concern principal evaluation. Closed synthesis from one and
 general holomorphic lifts require separate evidence. The examples exercise
 shared input wires on the whole small disk and scaling `i/4` by `100` to
-`25i`, whose imaginary part exceeds `π`. Multiplication is deferred.
+`25i`, whose imaginary part exceeds `π`. The multiplication controls cover zero, opposite signs, a nonreal
+product and a square that uses the same input wire twice.
+
+Multiplication forms `A = u + 1` and `B = v + 1`, both with real part
+greater than one half and argument magnitude less than `π/4`. The general
+shifted addition applies to `Q = Log A` and `R = Log B` because
+`Re Q > -log 2 > -2` and the imaginary part of their sum has magnitude
+less than `π/2`. Exponentiating gives `AB` with positive real part.
+The final subtraction uses the separately constructed `u + v + 1`,
+whose imaginary part has magnitude less than one. The gate count includes
+22 for the original sum, 4 to shift that sum, 14 for the two shifted logs,
+22 for their sum, 1 for exponentiation and 5 for the final subtraction.
