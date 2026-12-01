@@ -210,11 +210,9 @@ theorem isOpen_safe (s : Scalar → ℂ) (v : V) : IsOpen {x | C.safe s v x} := 
   cases h : C.dag.node v with
   | input i =>
     filter_upwards with y
-    change C.safe s v y
     exact C.safe_input h
   | scalar k =>
     filter_upwards with y
-    change C.safe s v y
     exact C.safe_scalar h
   | gate label n =>
     cases label
@@ -223,7 +221,6 @@ theorem isOpen_safe (s : Scalar → ℂ) (v : V) : IsOpen {x | C.safe s v x} := 
       (isOpen_safe s (C.dag.operand v (C.port v h 1))).mem_nhds hg.2.1,
       (C.analyticAt_value _ hg.2.1).continuousAt.eventually_mem (isOpen_slitPlane.mem_nhds hg.2.2)]
         with y hy₀ hy₁ hy₂
-    change C.safe s v y
     exact (C.safe_gate h).mpr ⟨hy₀, hy₁, hy₂⟩
 termination_by (C.dag.rank v).val
 decreasing_by all_goals exact C.dag.operand_lt v _
