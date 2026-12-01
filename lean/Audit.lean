@@ -9,21 +9,21 @@ run_cmd do
   let entries := env.constants.toList
   let allowed := [`propext, `Classical.choice, `Quot.sound]
   let mut count : Nat := 0
-  let mut analyticModules : List Name := []
+  let mut missingModules := [`Incidence.PrincipalEML, `Incidence.PrincipalEMLExamples,
+    `Incidence.PrincipalEMLFragments, `Incidence.PrincipalEMLArithmetic,
+    `Incidence.PrincipalEMLScalars, `Incidence.PrincipalEMLScalarExamples,
+    `Incidence.PrincipalEMLScaleData, `Incidence.PrincipalEMLScaleExamples]
   for (name, _) in entries do
     let some index := env.getModuleIdxFor? name | continue
     let moduleName := env.header.moduleNames[index]!
     if (`Incidence).isPrefixOf moduleName then
-      if [`Incidence.PrincipalEML, `Incidence.PrincipalEMLExamples,
-          `Incidence.PrincipalEMLFragments, `Incidence.PrincipalEMLArithmetic].contains moduleName &&
-          !analyticModules.contains moduleName then
-        analyticModules := moduleName :: analyticModules
+      missingModules := missingModules.erase moduleName
       count := count + 1
       for axiomName in ← collectAxioms name do
         unless allowed.contains axiomName do
           throwError "{name} depends on disallowed axiom {axiomName}"
   if count == 0 then
     throwError "No Incidence declarations found"
-  unless analyticModules.length == 4 do
-    throwError "Missing principal EML modules in audit coverage"
+  unless missingModules.isEmpty do
+    throwError "Missing principal EML modules in audit coverage: {missingModules}"
   logInfo m!"Checked transitive axiom dependencies for {count} Incidence declarations"
