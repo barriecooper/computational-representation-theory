@@ -296,8 +296,9 @@ constant-one valuation on all complex inputs. The total stored counts are
 $41 + 4\max(n-2,0)$ for normalization and
 $32 + 4\max(n-2,0) + 22k$ for restoration. The integer bank cost is
 linear in the base magnitude, and the restoration increment is linear
-in $k$. Arbitrary real synthesis, in-circuit sign testing and the
-full disk-power construction are outside the certified scope.
+in $k$. The scale-data module certifies the auxiliary wires and their
+counts for the disk-power construction below. Arbitrary real synthesis
+and in-circuit sign testing remain outside the certified scope.
 
 ## Principal EML disk powers
 
@@ -334,3 +335,29 @@ The count includes all stored producers, including the reciprocal output
 that is unused by positive scaling. The [controls](Incidence/PrincipalEMLDiskPowerExamples.lean)
 cover $r=\pi$, $r=1$, evaluation at zero when $r>1$, and zero, one and
 two squarings. This is an upper bound on minimum stored cost.
+
+## Principal EML periodicity and the sharp radius
+
+[Issue #52](https://github.com/barriecooper/computational-representation-theory/issues/52)
+uses safety at zero to exclude a coordinate leaf at the right port of every
+reachable gate. Rank induction gives equality of reachable non-coordinate
+values at inputs with the same exponential. For a coordinate at a left
+port, the gate only uses its exponential. Repeated ports select the same
+operand independently, and safety is propagated only along reachable paths.
+The partial evaluations agree when both inputs belong to the defined domain.
+
+The [sharp-radius module](Incidence/PrincipalEMLPeriodicity.lean) proves that
+for $r>0$ and $n>0$, a single finite principal EML circuit with a fixed
+complex scalar valuation represents $z^{2^n}$ throughout the open disk
+about one exactly when $r\le\pi$. The same criterion holds with all scalar
+values fixed to one. For $r>\pi$ the overlap with the period translate is
+open and contains $1-\pi i$. Two points above that midpoint and its
+translate have different moduli, so their positive powers differ.
+A scalar output would have to agree at zero and one. A coordinate
+output disagrees at minus one since the exponent is even. The general
+polynomial consequence remains in the prose proof.
+
+The [controls](Incidence/PrincipalEMLPeriodicityExamples.lean) use the
+coordinate output for $n=0$ at every radius, with an unreachable repeated-port
+gate that is unsafe at zero. They also check reflection periodicity, coordinate nonperiodicity, and
+the open endpoint $r=\pi$ for positive $n$.

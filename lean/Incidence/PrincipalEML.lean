@@ -264,6 +264,50 @@ theorem safe_of_reachable {s x v} (hx : C.safe s C.output x)
   | step p i ih =>
     simpa only [i.property] using C.safe_operand ih i.val
 
+/-- Safety at zero excludes a coordinate leaf at every reachable right port. -/
+theorem right_not_input_of_safe_zero {s v n}
+    (hzero : C.safe s C.output 0) (hv : C.dag.Reachable v)
+    (h : C.dag.node v = .gate () n) (a : Unit) :
+    C.dag.node (C.dag.operand v (C.port v h 1)) ≠ .input a := by
+  intro hi
+  have hr := ((C.safe_gate h).mp (C.safe_of_reachable hzero hv)).2.2
+  rw [C.value_input hi] at hr
+  simp at hr
+
+/-- Equal exponentials give equal values at all reachable non-coordinate
+vertices, provided the output is safe at zero. -/
+theorem value_eq_of_exp_eq {s z w}
+    (hzero : C.safe s C.output 0) (hexp : exp z = exp w)
+    (v : V) (hv : C.dag.Reachable v)
+    (hn : ∀ a, C.dag.node v ≠ .input a) :
+    C.value s v z = C.value s v w := by
+  cases h : C.dag.node v with
+  | input a => exact (hn a h).elim
+  | scalar a => rw [C.value_scalar h, C.value_scalar h]
+  | gate g n =>
+    cases g
+    let left := C.dag.operand v (C.port v h 0)
+    have hl : exp (C.value s left z) = exp (C.value s left w) := by
+      by_cases hi : ∃ a, C.dag.node left = .input a
+      · obtain ⟨a, ha⟩ := hi
+        rw [C.value_input ha, C.value_input ha, hexp]
+      · rw [value_eq_of_exp_eq hzero hexp left (C.operand_reachable hv (C.port v h 0))
+          (fun a ha => hi ⟨a, ha⟩)]
+    rw [C.value_gate h, C.value_gate h, hl,
+      value_eq_of_exp_eq hzero hexp _ (C.operand_reachable hv (C.port v h 1))
+        (C.right_not_input_of_safe_zero hzero hv h)]
+termination_by (C.dag.rank v).val
+decreasing_by all_goals exact C.dag.operand_lt v _
+
+theorem evalAt_eq_of_exp_eq {s U z w v}
+    (h : C.DefinedOn s U) (hzero : 0 ∈ U) (hz : z ∈ U) (hw : w ∈ U)
+    (hexp : exp z = exp w) (hv : C.dag.Reachable v)
+    (hn : ∀ a, C.dag.node v ≠ .input a) :
+    C.evalAt s v z = C.evalAt s v w := by
+  simp only [evalAt, ite_eq_left (C.safe_of_reachable (h z hz) hv),
+    ite_eq_left (C.safe_of_reachable (h w hw) hv),
+    C.value_eq_of_exp_eq (h 0 hzero) hexp v hv hn]
+
 theorem value_im_eq_zero {s x} (hs : ConstantOne s) (hx : x.im = 0)
     (v : V) (hv : C.safe s v x) : (C.value s v x).im = 0 := by
   cases h : C.dag.node v with
