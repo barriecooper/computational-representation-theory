@@ -26,9 +26,9 @@ jobs:
           auto-config: 'false'
           use-mathlib-cache: 'false'
           use-github-cache: 'false'
-      - name: Fetch the Mathlib cache for the incidence imports
+      - name: Fetch the Mathlib cache for the Lean imports
         working-directory: lean
-        run: lake exe cache get Mathlib.Basic.Finite.Prod Mathlib.Basic.Finite.Sum Mathlib.Basic.Finite.Sigma Mathlib.SetTheory.Cardinal.Finite Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Algebra.BigOperators.Fin
+        run: lake exe cache get Mathlib.Basic.Finite.Prod Mathlib.Basic.Finite.Sum Mathlib.Basic.Finite.Sigma Mathlib.SetTheory.Cardinal.Finite Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Algebra.BigOperators.Fin Mathlib.Analysis.SpecialFunctions.Complex.Analytic
       - name: Build all modules and audit transitive axioms
         working-directory: lean
         run: |

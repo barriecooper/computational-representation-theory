@@ -103,6 +103,26 @@ The claim dependencies link the accepted head, review and CI. The
 domain semantics and leaves changes to pins and audit coverage for explicit
 approval.
 
+## Principal EML evaluation
+
+The [principal semantics](Incidence/PrincipalEML.lean) interprets a one-output
+binary DAG with one complex coordinate and fixed complex values for its scalar
+labels. `eval_eq_of_reachable` characterizes the partial output by the equations
+on the reachable cone. `isOpen_defined`, `analyticOnNhd_output`, and
+`eval_eq_some_of_safe` give an analytic complex-valued extension on the safe
+locus. `real_on_reachable` applies when all scalar labels have value one, the
+input is real, and the output is defined. The [reflection and controls](Incidence/PrincipalEMLExamples.lean)
+give the two-gate count, exact principal definedness, the strip identity
+`exp 1 - x`, and the excluded cases.
+
+The binary syntax carries no logarithm branch data. In general semantics a
+reachable gate can have an operand-domain branch or a holomorphic lift on the
+input domain that satisfies `exp (ell_g x) = v_g x`. Such a lift need not factor
+through a logarithm on the operand image. Distinct occurrences can have
+different lifts, with one coherent lift at each shared gate. A future
+principal-to-existential inclusion can use the principal log of each reachable
+right operand where the principal evaluator is defined. See [Issue #38](https://github.com/barriecooper/computational-representation-theory/issues/38).
+
 ## Reproduce the verification
 
 With Elan available, run from this directory. Elan reads the toolchain pin
@@ -111,7 +131,7 @@ manifest.
 
 ```sh
 lean --version
-lake exe cache get Mathlib.Basic.Finite.Prod Mathlib.Basic.Finite.Sum Mathlib.Basic.Finite.Sigma Mathlib.SetTheory.Cardinal.Finite Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Algebra.BigOperators.Fin
+lake exe cache get Mathlib.Basic.Finite.Prod Mathlib.Basic.Finite.Sum Mathlib.Basic.Finite.Sigma Mathlib.SetTheory.Cardinal.Finite Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Algebra.BigOperators.Fin Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 lake build
 lake env lean Audit.lean
 git diff --exit-code -- lean-toolchain lake-manifest.json
