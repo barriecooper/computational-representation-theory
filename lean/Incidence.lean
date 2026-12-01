@@ -6,3 +6,4 @@ public import Incidence.OperandDAGExamples
 public import Incidence.UnfoldingExamples
 public import Incidence.PrincipalEMLExamples
 public import Incidence.PrincipalEMLScalarExamples
+public import Incidence.PrincipalEMLScaleExamples
