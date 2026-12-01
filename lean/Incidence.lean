@@ -5,3 +5,4 @@ public import Incidence.CostExamples
 public import Incidence.OperandDAGExamples
 public import Incidence.UnfoldingExamples
 public import Incidence.PrincipalEMLExamples
+public import Incidence.PrincipalEMLScalarExamples

@@ -222,3 +222,60 @@ The final subtraction uses the separately constructed `u + v + 1`,
 whose imaginary part has magnitude less than one. The gate count includes
 22 for the original sum, 4 to shift that sum, 14 for the two shifted logs,
 22 for their sum, 1 for exponentiation and 5 for the final subtraction.
+
+## Closed constant-one scalars
+
+[Issue #46](https://github.com/barriecooper/computational-representation-theory/issues/46)
+commissions [scalar synthesis](Incidence/PrincipalEMLScalars.lean) with
+one scalar leaf under `scalarOne`. The `Closed` predicate rules out
+coordinate vertices throughout the stored graph. Each representation
+theorem uses the same valuation for every complex input.
+
+The bootstrap computes `e = E(1,1)`, `0 = E(1,E(e,1))`,
+`t = E(1,e) = e-1`, and the three-gate principal logarithm of `t`.
+Then `d = E(Log t,e) = e-2` and `2 = E(1,E(d,1))`.
+The log of two and zero supply the two log wires for the shift by one.
+The shift gives three, followed by its principal log. Every right operand
+is one, a positive real, or the exponential of a real, so all branch
+checks use the positive real axis. The bootstrap stores exactly 20 gates.
+
+`positiveIntegers n` supplies all integers from one through `n+1`, using
+the existing one, two and three wires. Each successor above three adds
+four gates and embeds every old vertex once, preserving its ordered
+operand edges and evaluation. `positiveInteger n` selects the last wire
+as output at no added gate cost, for a total of `20 + 4 * (n - 2)`.
+
+`positiveRational m n` selects the positive numerator `m+1` and denominator
+`n+1` from a single bank. Two three-gate logarithms, a 13-gate shifted
+subtraction and a one-gate exponential implement
+`exp(Log(m+1) - Log(n+1))`. Both logs are real and the first is
+nonnegative, which gives the shifted subtraction's half-plane and strip
+hypotheses. The total is `40 + 4 * (max m n - 2)`. `positiveReciprocal n`
+uses numerator one for a total of `40 + 4 * (n - 2)`. These are stored
+counts with natural-number subtraction. The
+[controls](Incidence/PrincipalEMLScalarExamples.lean) also check five,
+one quarter and five thirds.
+
+### Dependencies for disk-power restoration
+
+Positive scaling requires `Log p` and `Log q` for positive `p,q` with
+`q-p = log c`. Given a closed producer for positive real `c`, the
+three-gate logarithm can produce the real `t = Log c`. Choose the
+sign case when constructing the circuit. For `t ≥ 0`, use `p = 1` and
+`q = 1+t`; for `t < 0`, use `p = 1-t` and `q = 1`. The shift by one
+and subtraction from zero with two and `Log 3` suffice to form the
+nontrivial positive wire. Then use the three-gate principal logarithm
+on that wire. The sign choice is an external construction decision
+on a constant. A uniform sign test inside an EML circuit is outside
+this plan.
+
+For a synthesized restoration base `B ≥ 1`, start with the real wire
+`t = Log B ≥ 0`. A future fixed-cost doubling fragment can shift up by
+one, take `Log(1+t)`, and synthesize `-t` with subtraction from zero.
+Then `E(Log(1+t), E(-t,1)) = 1+2t`, and a shift down by one gives
+`2t`. Share the bootstrap wires and iterate this fragment once per
+squaring level. One final exponential yields `B^(2^k)` after `k`
+doublings, with linear added gate count. The scaling-log construction
+can also use the doubled log directly. This is a dependency plan for
+a future certification. The scalar theorems here cover positive
+integers and rationals.
