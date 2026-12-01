@@ -1,3 +1,3 @@
 module
 
-public import Incidence.Examples
+public import Incidence.PushoutExamples
