@@ -123,6 +123,35 @@ different lifts, with one coherent lift at each shared gate. A future
 principal-to-existential inclusion can use the principal log of each reachable
 right operand where the principal evaluator is defined. See [Issue #38](https://github.com/barriecooper/computational-representation-theory/issues/38).
 
+## Principal EML fragments
+
+[Issue #41](https://github.com/barriecooper/computational-representation-theory/issues/41)
+extends a base DAG with [ranked gate fragments](Incidence/PrincipalEMLFragments.lean).
+Each original vertex is embedded once, with its node, ordered operand edges and
+partial evaluation preserved. New gate operands select existing wires or
+earlier new gates. This permits repeated operands and shared constants without
+duplicating their producers. The stored gate count increases by exactly the
+number of appended vertices.
+
+| Fragment | Added stored gates | Hypotheses throughout the domain |
+| --- | ---: | --- |
+| Real shift by `b - a` | 4 | The operand is in the open strip `abs (im w) < π`. Supplied wires give `Log a`, `Log b`, and one, with `a, b > 0` real. |
+| Principal logarithm | 3 | The operand lies in the slit plane. A supplied wire gives one. |
+| Subtraction | 5 | The minuend has positive real part and the subtrahend is in the open strip. A supplied wire gives one. The three-gate logarithm is included. |
+| Subtraction from zero | 9 | The subtrahend is in the open strip. Supplied wires give a real `r > 0`, `Log (r + 1)`, zero, and one. |
+
+The circuit and scalar valuation are fixed throughout the domain. Each
+representation theorem implies uniform definedness via `Represents.definedOn`.
+The counts start above the supplied wires, whose existing producers belong to
+the base circuit. Closed synthesis from one is outside this result. The
+certificates use principal logarithms on the slit plane. General holomorphic
+lifts require their own witnesses and can use different values.
+
+The [controls](Incidence/PrincipalEMLExamples.lean) check a nonzero real shift,
+rejection at both strip boundaries, rejection of zero as the input of the
+logarithm fragment, subtraction from zero using `r = exp 1 - 1`, and subtraction
+with a shared operand wire.
+
 ## Reproduce the verification
 
 With Elan available, run from this directory. Elan reads the toolchain pin

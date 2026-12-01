@@ -109,6 +109,12 @@ def DefinedOn (s : Scalar → ℂ) (U : Set ℂ) : Prop :=
 def Represents (s : Scalar → ℂ) (U : Set ℂ) (f : ℂ → ℂ) : Prop :=
   ∀ x ∈ U, C.eval s x = some (f x)
 
+theorem Represents.definedOn {s U f} (h : C.Represents s U f) : C.DefinedOn s U := by
+  intro x hx
+  have he := h x hx
+  by_contra hs
+  simp [eval, evalAt, hs] at he
+
 theorem eval_eq_some_of_safe {s x} (h : C.safe s C.output x) :
     C.eval s x = some (C.value s C.output x) := by
   simp [eval, evalAt, h]
