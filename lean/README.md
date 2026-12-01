@@ -66,6 +66,30 @@ global recursion revisions. [Issue #24](https://github.com/barriecooper/computat
 These results concern stored incidence counts. They give no executable
 quotient construction or runtime estimate.
 
+## Ordered operand DAGs and unfolding counts
+
+[Issue #28](https://github.com/barriecooper/computational-representation-theory/issues/28)
+uses main at `7f020178b777fb1605cac6da72ac4c94d56e6b66`, the PR #27 merge,
+which includes the PR #26 merge `84d854caceabccecf2550ff361f7978a6c3cdcfb`.
+
+| Declarations in `Incidence.OperandDAG` | Scope |
+| --- | --- |
+| [`OperandNode`, `OperandDAG`, `Path`, `Reachable`, `finitePath`](Incidence/OperandDAG.lean) | A finite vertex type, a bounded rank decreasing along operands, ordered ports, and indexed outputs. Inputs and named scalars have no operands. Gates of arity zero are still gates. The reachable cone consists of vertices with an output-rooted path. |
+| [`pathEquiv`, `multiplicity_recurrence`, `multiplicity_recurrence_ports`, `multiplicity_eq_zero_iff`](Incidence/OperandDAG.lean) | A path is either a root at a designated output occurrence or an extension by its final consumer port. Grouping the sum by consumer multiplies each consumer's multiplicity by the number of its ports targeting the vertex. Multiplicity vanishes exactly outside the cone. |
+| [`GateOccurrence`, `unfoldedGateCount_eq`, `unfoldedGateCost_eq`](Incidence/OperandDAG.lean) | One copy per path ending at a gate. The weighted sum can include both the producing occurrence and its result vertex. Shared leaves, scalar constraints and boundary data have separate costs. |
+| [`Examples.repeatedSquaring_stored`, `Examples.repeatedSquaring_multiplicity`, `Examples.repeatedSquaring_unfolded`, `Examples.sharedExample_counts`, `Examples.nullaryExample_multiplicity`](Incidence/OperandDAGExamples.lean) | The doubling chain has `n` stored multiplication gates and `2^n - 1` gate copies, including `n = 0`. An independent graph checks repeated ports, a shared gate, distinct and repeated output selections, an unused gate and an unused scalar. A second graph checks two copies of a nullary gate. |
+
+The count follows the baseline [exact unfolding counts](https://github.com/barriecooper/computational-representation-theory/blob/7f020178b777fb1605cac6da72ac4c94d56e6b66/docs/quantitative-composition.md#exact-unfolding-counts)
+and the path indexing in [finite unfolding](https://github.com/barriecooper/computational-representation-theory/blob/7f020178b777fb1605cac6da72ac4c94d56e6b66/docs/folding-and-sections.md#folding-and-finite-unfolding).
+It uses the same ordered `Fin` positions as incidence syntax and adds DAG-specific
+hypotheses at the graph level. The upstream binary, single-output
+[`DAG.unfoldAt`, `DAG.fold_unfoldAt` and `DAG.occurrenceTags_unfoldAt`](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/lean/Formalisation/Circuit.lean)
+and [`DAG.evalPointed_unfold`](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/lean/Formalisation/PointedEvaluation.lean)
+provide tree and semantic comparisons. This milestone formalises the
+arbitrary-arity, multiple-output path count. The incidence unfolding
+map and semantic folding adapter are deferred. Classical cardinalities
+express exact counts without an executable complexity claim.
+
 ## Reproduce the verification
 
 With Elan available, run from this directory. Elan reads the toolchain pin
@@ -74,7 +98,7 @@ manifest.
 
 ```sh
 lean --version
-lake exe cache get Mathlib.Basic.Finite.Prod Mathlib.Basic.Finite.Sum Mathlib.SetTheory.Cardinal.Finite Mathlib.Algebra.Order.BigOperators.Group.Finset
+lake exe cache get Mathlib.Basic.Finite.Prod Mathlib.Basic.Finite.Sum Mathlib.Basic.Finite.Sigma Mathlib.SetTheory.Cardinal.Finite Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Algebra.BigOperators.Fin
 lake build
 lake env lean Audit.lean
 git diff --exit-code -- lean-toolchain lake-manifest.json
