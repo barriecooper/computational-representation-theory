@@ -28,3 +28,9 @@ public import Incidence.IndependentPairProfiles
 public import Incidence.IndependentPairDegree
 
 public import Incidence.PresentationContraction
+
+public import Incidence.Sections
+public import Incidence.IntrinsicCost
+public import Incidence.HolomorphicSections
+public import Incidence.PolynomialCircuit
+public import Incidence.PolynomialLocalGlobal

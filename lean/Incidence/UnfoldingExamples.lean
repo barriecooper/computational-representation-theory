@@ -1,6 +1,7 @@
 module
 
 public import Incidence.Unfolding
+public import Incidence.Sections
 public import Incidence.OperandDAGExamples
 
 @[expose] public section
@@ -86,5 +87,24 @@ theorem witness_negative_control :
       (Subsingleton.elim _ _)
   have h := coherent nullaryKind (nullaryCopy 0) (nullaryCopy 1) sameFold
   exact nullary_outputs_distinct (congrArg (nullaryExample.unfolded.port nullaryKind (0 : Fin 1)) h)
+
+/-- The observed vertex value lifts, but the chosen unfolded witnesses do not descend. -/
+theorem witness_section_negative_control :
+    let p : Assignment nullaryExample.unfolded witnessModel → Unit := fun _ => ()
+    let b : Assignment nullaryExample.unfolded witnessModel → Unit :=
+      fun a => a.vertex PUnit.unit (nullaryExample.unfoldedOutput (0 : Fin 2))
+    let s : (nullaryExample.unfoldedSpan witnessModel p b).Section (id : Unit → Unit) :=
+      ⟨fun _ => varyingWitnesses, rfl⟩
+    (nullaryExample.foldedSpan witnessModel p b).Represents id s.observe ∧
+      ¬ ∃ t, (nullaryExample.foldTransport witnessModel p b).transport t = s := by
+  dsimp only
+  constructor
+  · let a : Assignment nullaryExample.reachable witnessModel :=
+      ⟨fun _ _ => (), fun r e => ⟨e.1, nullaryExample.copyOfPath (.root ⟨(0 : Fin 2), Subsingleton.elim _ _⟩)⟩,
+        fun _ _ _ => rfl⟩
+    exact ⟨⟨fun _ => a, rfl⟩, funext fun _ => Subsingleton.elim _ _⟩
+  · intro h
+    have hc := (nullaryExample.unfoldedSection_descends witnessModel _ _ _ _).mp h ()
+    exact witness_negative_control.2 hc.2
 
 end Incidence.OperandDAG.Examples

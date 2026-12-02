@@ -602,3 +602,21 @@ inverses where required. [`ChargedOperation.counts_append`](Incidence/Presentati
 and [`counts_output_sum`](Incidence/PresentationContraction.lean#L245) concern
 operand-erased operation lists. The nonlinear graph comparison and full
 schedules are reviewed prose. [Mathematical scope](../docs/presentation-contraction-composition.md) · [Acceptance](https://github.com/barriecooper/computational-representation-theory/issues/86#issuecomment-7344599900)
+
+## Sections and intrinsic local–global cost
+
+| Declaration | Checked statement |
+| --- | --- |
+| [Sections](Incidence/Sections.lean) | Sections over input maps, observation, restriction and boundary-preserving transport. Pullback over the domain preserves the observation. Fold descent requires both vertex and occurrence-witness coherence. |
+| [Unfolding control](Incidence/UnfoldingExamples.lean) | The unfolded nullary assignment has a folded witness for the same vertex observation, but its chosen occurrence witnesses cannot descend. |
+| [Holomorphic sections](Incidence/HolomorphicSections.lean) | Complex-coordinate sections restrict and transport under differentiability hypotheses and glue on compatible open covers and directed unions. The exponential span has local logarithm lifts on the punctured plane, but a global lift would give $2\pi i=0$ by the fundamental theorem of calculus on the unit circle. The identity span represents the observable globally. The lifts use existential branches. |
+| [Intrinsic cost](Incidence/IntrinsicCost.lean) | Fixed admissible witnesses with domain-independent natural costs give a restriction-monotone extended-natural minimum, finite-budget cuts and a pointwise neighbourhood minimum. The supremum of point costs is at most the global minimum on an open domain. Its finite cuts express uniform local bounds, with a maximum-budget bound on finite covers. [Principal EML table adapter](Incidence/PrincipalEMLExhaustion.lean) |
+| [Total polynomial DAGs](Incidence/PolynomialCircuit.lean) | One input and one output, free complex scalars, and binary addition, subtraction and multiplication. For $s$ stored operation gates, output degree is at most $2^s$. The bound counts unused gates and handles repeated ports and cancellation. The chain of $n$ squarings has exactly $n$ gates and output $X^{2^n}$. |
+| [Polynomial local–global controls](Incidence/PolynomialLocalGlobal.lean) | Two disjoint open disks with input and zero pieces have local cost zero and global cost infinity. The radius $1/4$ disks centred at integers $j\ge 1$ with pieces $x^{2^j}$ have exact point cost $j$ and no uniform finite local budget. A finite global cost equals local cost on every nonempty open domain. Local polynomial circuit realizability gives a global circuit on a nonempty connected open. |
+| [Connected template gap](Incidence/HolomorphicSections.lean) | On the punctured plane the log–exp and three-identity templates give local cost two and global cost three. Admitting the direct identity wire gives cost zero. |
+
+The general sheafification and the larger multiplication, exponential and
+multivalued-logarithm circuit control for $x^8$ remain prose. The latter
+requires a circuit semantics with holomorphic assignments and a separate
+classification of all witnesses with at most two charged gates.
+[Section notes](../docs/folding-and-sections.md) · [Larger circuit class](../docs/deformation-and-obstruction.md#a-connected-domain-gap-with-finite-global-cost) · [Issue #100](https://github.com/barriecooper/computational-representation-theory/issues/100)
