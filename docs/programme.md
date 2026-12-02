@@ -25,7 +25,7 @@ EML certified sandwich costed attainable arithmetic witnesses ⊆ constant-one p
 2. [Coherent folding, section transport, observation, fibred extension and bounded gluing](folding-and-sections.md).
 3. [Quantitative composition, unfolding and local–global cost](quantitative-composition.md). Effective construction and verification remain separate questions.
 4. [Deformation, obstruction and bounded-cost loci](deformation-and-obstruction.md).
-Complexity informs all stages. Running algebraic, analytic and Boolean examples. The [checkpoint](global-cost-and-parameter-jets.md) strengthens the global cost and regular EML results. The [formalisation plan](formalisation-readiness.md) records the earlier commission sequence. See the [roadmap](../ROADMAP.md) for the commission and the [evidence index](evidence.md) for source status.
+Complexity informs all stages. Running algebraic, analytic and Boolean examples. The [checkpoint](global-cost-and-parameter-jets.md) strengthens the global cost and regular EML results. The [formalisation plan](formalisation-readiness.md) records the earlier commission sequence. The post-PR #105 decision prioritises concrete representation and bounded-cost gluing, followed by the connected circuit and radius-one investigations. Deformation, border complexity and KE work require a concrete target serving these questions. [Current priorities](../ROADMAP.md#formalisation-priorities) · [Researcher approval](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7359120638)
 
 ## Analytic complexity checkpoint
 
@@ -35,9 +35,9 @@ The checked structural results cover concrete incidence gluing, cost and unfoldi
 
 The numerical multiplicity inequality assumes Binyamini’s estimate. It applies to a germ at zero, so the disk application uses $1<r\le\pi$. The explicit logarithmic inequality and quotient bound for $1<r\le\pi$ are checked in Lean under the same external premise. The logarithmic upper bound for each fixed $0<r<1$ is also checked in Lean. [Conditional inequality and asymptotic derivation](../lean/README.md#conditional-multiplicity-lower-bound) · [Local logarithmic construction](principal-power-domains.md#a-fast-construction-away-from-zero)
 
-## Next exploratory direction
+## Historical checkpoint on implicit and cyclic presentations
 
-This section records the earlier decision to study regular implicit and cyclic presentations. See the [current priorities](../ROADMAP.md#formalisation-priorities) for the post-PR #91 sequence.
+This section records the earlier decision to study regular implicit and cyclic presentations. The [accepted milestones](../ROADMAP.md#completed-priorities-at-accepted-scope) record the outcome of the post-PR #91 sequence.
 
 Study square polynomial constraints with one complex input on a local branch where the internal Jacobian is invertible. Investigate the polynomial differential presentation obtained by adjoining a reciprocal determinant coordinate. Compare dimension, degree and sparsity with the DAG case, and distinguish local relational solutions from iterative feedback. Examine how singular points restrict continuation and audit the literature on implicit differential systems and polynomialisation before assessing novelty. [Issue #59](https://github.com/barriecooper/computational-representation-theory/issues/59)
 
@@ -47,7 +47,7 @@ The accepted [block coarsening comparison](admissible-block-coarsenings.md) lead
 
 ## Deferred EML questions
 
-- Determine the optimal positive-power cost at $r=1$, where zero lies on the boundary. The accepted exploratory inverse-power bound is logarithmic. [Boundary evidence](evidence.md#radius-one-boundary)
+- Determine the optimal positive-power cost at $r=1$, where zero lies on the boundary. Lean checks the uniform logarithmic inverse-power construction, the restricted final pure-exponential obstruction and fixed-budget exhaustion. Cancellation and most-index counting remain reviewed prose. [Boundary evidence](evidence.md#radius-one-boundary)
 - Extend the periodicity analysis to general polynomial outputs.
 - Verify the external multiplicity and exponential independence theorems in the required scope. The [external permanent certificate and adapter](https://github.com/barriecooper/eml-theory/issues/24) remain an independent blocker for the conditional permanent transfer.
 - Analyse effective scalar synthesis and branch description costs alongside gate counts.
