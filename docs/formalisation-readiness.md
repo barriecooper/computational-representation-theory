@@ -201,3 +201,46 @@ commands, revisions, results and limitations in each proof PR. The
 researcher decides any upstream dependency, licence or audit changes, and
 whether the later incidence bridge or broader strip work justifies a
 separate commission.
+
+## Selective formalisation after PR #73
+
+These are candidate statements in mathematical notation for [Issue #74](https://github.com/barriecooper/computational-representation-theory/issues/74). Source inspection uses the unchanged Lean 4.36.0 toolchain and Mathlib revision listed above. The statements and proposed proofs await independent review and separate implementation approval.
+
+### Principal EML on disks
+
+**Logarithmic upper construction.** For every real $0<r<1$, there exist natural numbers $A_r,B$ (with $B$ independent of $r$) such that for every $n\ge0$ there is a finite ranked principal circuit $C$ with one coordinate input and scalar valuation `scalarOne`, with
+$$
+ C.\mathrm{Represents}(\mathrm{scalarOne},D(1,r),z\mapsto z^{2^n}),
+ \qquad \mathrm{storedGateCount}(C)\le A_r+B(1+\mathrm{Nat.log}_2(n+1)).
+$$
+For uniformity, the statement may quantify $B$ before $r$. The fixed synthesis cost for the shift belongs in $A_r$. There is a coordinate-only case at $n=0$.
+
+Use the [shifted-log proof](principal-power-domains.md#a-fast-construction-away-from-zero) with $a\in\mathbb N_{>0}$ and $a+\log(1-r)>0$. The triangle inequality gives $\|z\|>1-r$ and $\Re z>0$ on the entire disk. `Complex.log_re`, real log monotonicity and the principal argument bounds give the strip and half-plane hypotheses for `log_represents`, `subtraction_represents` and `zeroSubtraction_represents`. Use the latter two to form $S=a+\operatorname{Log}z$. A candidate implementation of $P=2^nS$ reuses the existing eight-gate positive scaling certificate with $p=1$, $q=1+t$ and $t=n\log2$. Build $t$ from the bootstrap wires by binary doubling and addition of $\log2$ with a shared accumulator, replacing the linear iteration in the [scale-data pattern](../lean/README.md#principal-eml-scale-data). All accumulator values are nonnegative reals. The general positive-minuend addition has a strict positivity hypothesis, so start at the highest nonzero bit, or handle zero separately. Use the supplied zero wire for $\log p$ and a shift and log for $\log q$. Construct $2^na$ by applying the same scaling data to the fixed positive wire $a$. Subtract it from $P$ with `subtraction_represents` and exponentiate the resulting $2^n\operatorname{Log}z$ on the left of an EML gate. Its imaginary part can exceed $\pi$. The right input to the final gate is one. The identity follows from the exponential natural-power rule and `Complex.exp_log`.
+
+The [existing fragment interface](../lean/Incidence/PrincipalEMLFragments.lean) preserves old evaluations and adds stored counts. The [shift and scale proofs](../lean/README.md#principal-eml-arithmetic-and-scaling) supply fixed increments; the new cost argument should bound binary iteration length using Mathlib's `Nat.log` and count old wires once. The existing integer bank is suitable for $a$, whose size depends on $r$. Building $2^n$ by that bank or repeatedly doubling $t$ would miss the target. Check $n=0$, a power-of-two boundary, a nonzero trailing bit and a disk near radius one. This is reviewed mathematical construction with an adapted implementation plan and no checked logarithmic count.
+
+**Conditional lower consequence.** Given `PolynomialMultiplicityEstimate`, $n>0$, a principal circuit with any fixed scalar valuation, and `Represents` for $z\mapsto z^{2^n}$ on a neighbourhood of zero, let $s$ be its distinct reachable gate count. Prove
+$$
+ (\log 2)n\le 17s\log(n+2)
+ \quad\text{and hence}\quad
+ s\ge\frac{(\log 2)n}{17\log(n+2)}.
+$$
+Corollaries use the stored count and $1<r\le\pi$. The neighbourhood and valuation may vary with $n$. Use [`Represents.power_multiplicity_bound`](../lean/Incidence/HolomorphicEMLODE.lean) and its positive count. For the numerical lemma split $s<n$ and $s\ge n$. In the first case use $3s+2\le5s$, $3s+1\le4s$, $3s(s+1)\le(n+2)^3$ and $\log 2\le\log(n+2)$. Check positivity before using Mathlib's `Real.log_le_log_iff`, `Real.log_mul`, `Real.log_pow` and dividing. The second case uses $\log 2\le\log(n+2)$ directly. The numerical premise is checked conditionally in Lean, the logarithmic consequence is reviewed prose and the external Binyamini estimate remains a literature dependency. The radius-one problem is a separate investigation. The external permanent certificate and adapter and effective scalar and branch costs remain outside these statements.
+
+Commission the numerical consequence as a small independent arithmetic proof and wrapper. Commission binary scale synthesis and the disk representation together so the same stored count covers both.
+
+### Algebraic polynomial lifts
+
+Work over $\mathbb C$ with $m\ge1$, $F$ an $m$-tuple of polynomials in $x,y$, $J=D_yF$, $\Delta=\det J$. Embed coefficients into the enlarged polynomial ring before introducing independent coordinates $R$ or $B_{ij}$. For a field $U$ let $D_U P=\sum_i U_i\partial_iP$. Propose the following universal polynomial identities, valid throughout the ambient polynomial ring.
+
+- Reciprocal field $U=(1,V,-R^2H)$, $V=-R\operatorname{adj}(J)F_x$, $H=\Delta_x+D_y\Delta\,V$. For $C=R\Delta-1$, $D_U C=-RHC$ and $D_U F=-CF_x$.
+- Inverse field $U=(1,-BF_x,-BKB)$, $K=D_U J$ computed from the $x,y$ components. For $E=BJ-I$, $D_U E=-BKE$. On evaluation at a point with $E=0$, infer $D_U F=0$ using that a square left inverse over $\mathbb C$ is also a right inverse.
+- For component total degrees at most $d\ge2$ set $a=m(d-1)$. Bound the reciprocal profile by $(m+2,2a+2)$ and the inverse profile by $(1+m+m^2,2d)$, with the first coordinate the exact dimension. Intermediate bounds for the reciprocal case are $\deg\Delta\le a$, $\deg V\le a+1$, $\deg H\le2a$. The inverse case has $\deg V\le d$ and $\deg K\le2d-2$. Treat constant nonzero pivots by substitution in separate lemmas, with affine, empty and empty-regular-locus cases as controls. Use upper bounds componentwise, including zero components.
+
+Use pinned Mathlib's `Matrix.mul_adjugate` and `Matrix.adjugate_mul`, `MvPolynomial.pderiv_mul`, `pderiv_monomial`, `totalDegree_add` and `totalDegree_mul`. The derivative degree drop needs a support/monomial argument unless a reusable bound is found. Determinant and adjugate degree bounds need a finite-product bound and a minor expansion, including the $1\times1$ empty minor. Reuse the polynomial-coordinate conventions of the [existing ODE encoding](../lean/Incidence/HolomorphicEMLODE.lean) where they fit. This first commission targets the claims in the [reviewed lift note](regular-implicit-differential-presentations.md#local-correspondence) at the algebraic level. Germ correspondence additionally requires local holomorphic existence and uniqueness and the analytic chain rule. General IFT and singular-locus geometry are outside the first commission. The overlap with Binyamini’s implicit Noetherian systems is recorded in the lift note.
+
+### Block recursion and controls
+
+After the algebraic lift, take a finite topological ordering of nonempty paired square blocks, with each residual depending only on $x$, its own block and earlier parents. For every choice of reciprocal and inverse pivots, build $W_i=F_{i,x}+\sum_{j\in P_i}J_{ij}V_j$ and its velocity by the corresponding single-block formula with $W_i$ in place of $F_x$. Prove the defect identities above blockwise for the assembled field. For nonempty regular locus and residual degree bound $q_i+1$ in block $i$, use weights $w_i=s_iq_i+\epsilon_i$ (reciprocal) and $w_i=q_i+b_i$ (inverse), with $s_i$ the block size and retention indicators $\epsilon_i,b_i$. Prove $\deg V_i\le L_i=w_i+\max(\{0\}\cup\{L_j:j\in P_i\})$ by topological induction, and prove degree bounds $\delta_i+1+L_i$ for retained reciprocal updates and $q_i+1+L_i$ for retained inverse updates, with $\delta_i=\deg\Delta_i$. The coordinate count is $1+\sum_i s_i+\sum_{i\in R}\epsilon_i+\sum_{i\in B}b_is_i^2$. Constant pivots must satisfy the substitution hypotheses of the [reviewed mixed-lift calculation](admissible-block-coarsenings.md#mixed-lifts).
+
+Start with a fixed topological order supplied as data. Verify parent-variable support explicitly and separate ancestor bounds from exact degree after cancellation. The graph algorithm and admissibility of SCC coarsening can follow after this interface stabilises. A subsequent small commission can reproduce the six independent pairs with reciprocal groups of sizes $1,2,3,6$ and exact profiles $(19,5),(16,9),(15,13),(14,25)$. To recover the reviewed mixed-family trade-off, show a nonzero highest coefficient for each reciprocal group and use the auxiliary lower count at each degree cap, including dense inverse groups of size $g$ pairs costing $4g^2$ auxiliaries. This compares a fixed residual system, pairing and construction family. Shared operation costs and optimisation over presentations require separate specifications.
