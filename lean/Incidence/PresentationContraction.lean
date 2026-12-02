@@ -233,6 +233,12 @@ namespace ChargedOperation
 def counts (schedule : List ChargedOperation) : ℕ × ℕ × ℕ :=
   (schedule.count .add, schedule.count .mul, schedule.count .div)
 
+theorem counts_nil : counts [] = (0, 0, 0) := by decide
+
+theorem counts_single_mul : counts [.mul] = (0, 1, 0) := by decide
+
+theorem counts_single_div : counts [.div] = (0, 0, 1) := by decide
+
 /-- Concatenating schedules adds the number of instructions of each kind. -/
 theorem counts_append (xs ys : List ChargedOperation) :
     counts (xs ++ ys) =
