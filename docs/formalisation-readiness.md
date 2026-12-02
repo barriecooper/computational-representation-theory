@@ -208,6 +208,8 @@ These are candidate statements in mathematical notation for [Issue #74](https://
 
 ### Principal EML on disks
 
+Issue #76 implements the two analytic statements below on the pinned toolchain and awaits independent review. See the [Lean evidence](../lean/README.md#logarithmic-disk-power-bounds).
+
 **Logarithmic upper construction.** For every real $0<r<1$, there exist natural numbers $A_r,B$ (with $B$ independent of $r$) such that for every $n\ge0$ there is a finite ranked principal circuit $C$ with one coordinate input and scalar valuation `scalarOne`, with
 $$
  C.\mathrm{Represents}(\mathrm{scalarOne},D(1,r),z\mapsto z^{2^n}),

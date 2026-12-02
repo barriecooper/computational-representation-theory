@@ -428,3 +428,24 @@ The stored count satisfies the same lower bound.
 Future work can assess what the DAG-to-dynamics construction contributes
 to feedback models and deformation arguments. Those connections remain
 exploratory.
+
+### Logarithmic disk-power bounds
+
+`exists_diskPower_log_upper` constructs a ranked principal EML circuit for
+`z ^ (2 ^ n)` on the whole disk `oneDisk r` when `0 < r < 1`. It uses
+`scalarOne` and at most `A + 44 * (1 + Nat.log 2 (n + 1))` stored gates,
+where `A` depends only on the radius. The `n = 0` circuit has one coordinate
+vertex and zero gates. For positive `n`, a binary accumulator builds
+`n * Real.log 2` by recursively halving the index, then doubling the shared
+prefix and adding the shared log-two wire if the low bit is set. The exact
+increment `binaryLogCost n` includes its seed. The construction synthesizes
+the positive integer shift, scales both the shifted logarithm and the shift
+using shared data, subtracts, and exponentiates.
+
+`Represents.reachable_power_log_bound` and
+`Represents.reachable_power_lower_bound` give the logarithmic inequality and
+quotient bound for the distinct reachable gate count, respectively. They
+retain the explicit `PolynomialMultiplicityEstimate` hypothesis, an
+arbitrary fixed scalar valuation, `0 < n` and a neighbourhood of zero. The
+stored-count and disk corollaries follow. The disk versions apply for every
+`r > 1`, including `1 < r ≤ Real.pi`. [Issue #76](https://github.com/barriecooper/computational-representation-theory/issues/76)

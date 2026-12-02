@@ -90,4 +90,12 @@ theorem Represents.disk_power_lower_bound (estimate : PolynomialMultiplicityEsti
   Represents.reachable_power_lower_bound C estimate hn
     (Metric.isOpen_ball.mem_nhds (by simpa [Metric.mem_ball, Complex.dist_eq] using hr)) h
 
+theorem Represents.disk_stored_power_lower_bound (estimate : PolynomialMultiplicityEstimate.{u})
+    (hn : 0 < n) {r : ℝ} (hr : 1 < r)
+    (h : C.Represents s (Metric.ball 1 r) (fun z => z ^ (2 ^ n : ℕ))) :
+    (Real.log 2 * (n : ℝ)) / (17 * Real.log ((n : ℝ) + 2)) ≤
+      (C.dag.storedGateCount : ℝ) :=
+  (Represents.disk_power_lower_bound C estimate hn hr h).trans
+    (by exact_mod_cast C.card_odeGate_le_storedGateCount)
+
 end Incidence.EMLCircuit

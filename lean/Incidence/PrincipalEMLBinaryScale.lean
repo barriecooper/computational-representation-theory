@@ -87,6 +87,10 @@ theorem binaryLogCost_le (n : Nat) : binaryLogCost n ≤ 26 + 44 * Nat.log 2 n :
 termination_by n
 decreasing_by omega
 
+theorem binaryLog_value_pos {n : Nat} (hn : 0 < n) :
+    0 < (n : ℝ) * Real.log 2 :=
+  mul_pos (by exact_mod_cast hn) (Real.log_pos (by norm_num))
+
 /-- Shared scale and shift data for 2^n. -/
 def binaryRestoration (a : ScaleInputs C s U) (n : Nat) :
     ScaleData C s U ((2 : ℝ) ^ n) 1 (1 + (n : ℝ) * Real.log 2) (binaryLogCost n + 8) := by

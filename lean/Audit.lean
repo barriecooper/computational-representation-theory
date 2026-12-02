@@ -16,7 +16,7 @@ run_cmd do
     `Incidence.PrincipalEMLDiskPower, `Incidence.PrincipalEMLDiskPowerExamples,
     `Incidence.PrincipalEMLPeriodicity, `Incidence.PrincipalEMLPeriodicityExamples,
     `Incidence.HolomorphicEMLODE, `Incidence.HolomorphicEMLODEExamples, `Incidence.HolomorphicEMLLogBound,
-    `Incidence.PrincipalEMLBinaryScale]
+    `Incidence.PrincipalEMLBinaryScale, `Incidence.PrincipalEMLLogDiskPower]
   for (name, _) in entries do
     let some index := env.getModuleIdxFor? name | continue
     let moduleName := env.header.moduleNames[index]!
