@@ -1,6 +1,6 @@
 # Bounded-cost loci, border complexity and KE approximation
 
-This exploratory note follows [deformation and obstruction](deformation-and-obstruction.md), [regular specialization](regular-deformation-and-specialization.md), [singular limits](singular-limits-and-observables.md) and [concrete representation morphisms](representation-morphisms.md). It uses the normalized deformation from the first note and the upstream [pointed EML and intrinsic scalar results](https://github.com/barriecooper/eml-theory/blob/main/docs/pointed-germs.md).
+This exploratory note follows [deformation and obstruction](deformation-and-obstruction.md), [regular specialization](regular-deformation-and-specialization.md), [singular limits](singular-limits-and-observables.md) and [concrete representation morphisms](representation-morphisms.md). It uses the normalized deformation from the first note and the upstream [pointed EML and intrinsic scalar results](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/docs/pointed-germs.md).
 
 ## Attainable observables
 
