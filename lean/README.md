@@ -486,9 +486,30 @@ gate whose right wire has value one throughout the disk.
 rules out agreement of a reachable wire with `m * Log z` even on the
 positive radius alone. [`exists_inverse_square_boundary_control`](Incidence/PrincipalEMLBoundary.lean#L244)
 checks the sharp growth exponent using the inverse-square construction.
-The positive-square recipe and cancellation and exhaustion arguments
-remain reviewed prose. [Issue #96](https://github.com/barriecooper/computational-representation-theory/issues/96)
+The positive-square recipe and cancellation argument remain reviewed prose. [Issue #96](https://github.com/barriecooper/computational-representation-theory/issues/96)
 
+
+## Finite principal EML tables and concentric exhaustion
+
+[Bounded tables are finite](Incidence/PrincipalEMLExhaustion.lean#L37). Each
+table has a coordinate leaf, a literal-one leaf, ordered binary gates with
+earlier references, and a designated output. Normalization orders gates by
+rank with a finite tie-breaker, identifies duplicate leaves, and retains the
+exact stored gate count. [`normalize_eval`](Incidence/PrincipalEMLExhaustion.lean#L225)
+preserves the partial result at every complex input, including undefinedness.
+[`realize_storedGateCount`](Incidence/PrincipalEMLExhaustion.lean#L81) and
+[`realize_eval`](Incidence/PrincipalEMLExhaustion.lean#L101) show that the
+realized circuit has exactly the table's count and the same partial evaluation.
+
+[`hasBoundedPrincipalEML_oneDisk_iff`](Incidence/PrincipalEMLExhaustion.lean#L281)
+gives the exact stored-budget equivalence for an arbitrary fixed observable.
+A single circuit on the full open disk restricts to every smaller concentric
+disk. Conversely, if every table failed somewhere on the full disk, one
+smaller concentric disk would contain a counterexample for each table, which
+would contradict its circuit witness at the same budget. The
+[controls](Incidence/PrincipalEMLExhaustion.lean#L315) cover both zero-budget
+leaf outputs and an unused undefined gate with repeated operands.
+[Issue #98](https://github.com/barriecooper/computational-representation-theory/issues/98)
 
 ## Algebraic polynomial lifts
 
