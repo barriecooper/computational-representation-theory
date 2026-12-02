@@ -16,3 +16,5 @@ public import Incidence.HolomorphicEMLLogBound
 
 public import Incidence.PrincipalEMLBinaryScale
 public import Incidence.PrincipalEMLLogDiskPower
+
+public import Incidence.PolynomialLift
