@@ -33,7 +33,7 @@ The researcher approved continuing the broader programme after PR #57 and commis
 
 The checked structural results cover concrete incidence gluing, cost and unfolding. For the analytic results, the constant-one principal disk construction uses $90n+126$ stored gates for $z^{2^n}$ on the open disk about one of radius $0<r\le\pi$. For $n>0$, the principal radius obstruction gives the matching threshold. With compatible holomorphic lifts, the polynomial ODE encoding preserves the selected output along the trajectory. With $s$ distinct reachable gates its profile is $3s+1$ complex coordinates, vector field degree at most $s+1$, and output degree at most one. The encoding and degree bound hold under the stated lift hypotheses independently of the external multiplicity estimate. [Lean statements and scope](../lean/README.md)
 
-The numerical multiplicity inequality assumes Binyamini’s estimate. It applies to a germ at zero, so the disk application uses $1<r\le\pi$. The resulting lower bound of order $n/\log(n+2)$ is reviewed prose under the same external premise. The logarithmic upper bound for each fixed $0<r<1$ is also reviewed prose. [Conditional inequality and asymptotic derivation](../lean/README.md#conditional-multiplicity-lower-bound) · [Local logarithmic construction](principal-power-domains.md#a-fast-construction-away-from-zero)
+The numerical multiplicity inequality assumes Binyamini’s estimate. It applies to a germ at zero, so the disk application uses $1<r\le\pi$. The explicit logarithmic inequality and quotient bound for $1<r\le\pi$ are checked in Lean under the same external premise. The logarithmic upper bound for each fixed $0<r<1$ is also checked in Lean. [Conditional inequality and asymptotic derivation](../lean/README.md#conditional-multiplicity-lower-bound) · [Local logarithmic construction](principal-power-domains.md#a-fast-construction-away-from-zero)
 
 ## Next exploratory direction
 
@@ -46,7 +46,7 @@ The accepted [block coarsening comparison](admissible-block-coarsenings.md) lead
 ## Deferred EML questions
 
 - Determine the optimal positive-power cost at $r=1$, where zero lies on the boundary. The accepted exploratory inverse-power bound is logarithmic. [Boundary evidence](evidence.md#radius-one-boundary)
-- Extend the periodicity analysis to general polynomial outputs and formalise the asymptotic multiplicity consequence.
+- Extend the periodicity analysis to general polynomial outputs.
 - Verify the external multiplicity and exponential independence theorems in the required scope. The [external permanent certificate and adapter](https://github.com/barriecooper/eml-theory/issues/24) remain an independent blocker for the conditional permanent transfer.
 - Analyse effective scalar synthesis and branch description costs alongside gate counts.
 
@@ -64,6 +64,8 @@ Unrestricted-branch border closure, constructible images of finite jets, scalar 
 After PR #79, [Issue #80](https://github.com/barriecooper/computational-representation-theory/issues/80) commissioned the fixed square
 polynomial lift track. The local Lean verification covers reciprocal and
 matrix-inverse consistency, ambient field degree and dimension, and the
-affine case. Independent review is pending. Block recursion and analytic
-germ correspondence require separate formalisation commissions.
-[Lift statements](../lean/README.md#algebraic-polynomial-lifts) · [PR #79 acceptance](https://github.com/barriecooper/computational-representation-theory/issues/78#issuecomment-7339849858)
+affine case. The researcher accepted PR #81 after independent review.
+[Issue #82](https://github.com/barriecooper/computational-representation-theory/issues/82)
+commissions the algebraic block recursion and profile controls. The analytic
+germ correspondence remains at the reviewed mathematical level.
+[Lift statements](../lean/README.md#algebraic-polynomial-lifts) · [PR #81 acceptance](https://github.com/barriecooper/computational-representation-theory/issues/80#issuecomment-7340209546)

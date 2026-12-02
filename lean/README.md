@@ -160,7 +160,7 @@ manifest.
 
 ```sh
 lean --version
-lake exe cache get Mathlib.Basic.Finite.Prod Mathlib.Basic.Finite.Sum Mathlib.Basic.Finite.Sigma Mathlib.SetTheory.Cardinal.Finite Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Algebra.BigOperators.Fin Mathlib.Analysis.SpecialFunctions.Complex.Analytic Mathlib.Algebra.MvPolynomial.PDeriv Mathlib.LinearAlgebra.Matrix.Adjugate Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+lake exe cache get Mathlib.Basic.Finite.Prod Mathlib.Basic.Finite.Sum Mathlib.Basic.Finite.Sigma Mathlib.SetTheory.Cardinal.Finite Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Algebra.BigOperators.Fin Mathlib.Analysis.SpecialFunctions.Complex.Analytic Mathlib.Algebra.MvPolynomial.PDeriv Mathlib.LinearAlgebra.Matrix.Adjugate Mathlib.LinearAlgebra.Matrix.NonsingularInverse Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 lake build
 lake env lean Audit.lean
 git diff --exit-code -- lean-toolchain lake-manifest.json
@@ -484,3 +484,45 @@ includes zero and constant polynomials. The determinant proof starts
 with the empty determinant, which also covers the $1\times1$ adjugate
 minor. For affine residuals, both slopes vanish and each full field has
 degree at most one. General constant-pivot reductions remain deferred.
+
+## Ordered block polynomial lifts
+
+[BlockPolynomialLift.lean](Incidence/BlockPolynomialLift.lean) fixes finitely
+many blocks in a supplied topological order. Coordinates are tagged by block, and
+the input and auxiliary coordinates embed by the two injections into a sum.
+The support condition on each residual permits the input, its own block and
+its declared parents. `jacobian_zero` and `jacobian_zero_above` prove the
+corresponding zero blocks. `velocity_eq` gives the forward recursion with the
+two branch formulas `reciprocal_velocity` and `inverse_velocity`.
+
+The `reciprocal_residual` and `inverse_residual` identities use the forcing
+term with all parent velocities. The `reciprocal_defect` and `inverse_defect`
+identities use the full ambient derivation, including auxiliary directions.
+The two `eval_…_residual` theorems show that the evaluated residual
+derivative vanishes wherever the corresponding evaluated defect vanishes.
+
+[BlockPolynomialLiftDegree.lean](Incidence/BlockPolynomialLiftDegree.lean)
+checks the exact raw coordinate count in `card_ambient`. `degree_velocity`
+bounds each velocity by `bound`, with weights $s_iq_i+1$ or $q_i+1$ and
+parent maximum including zero. Here block $i$ has $s_i$ coordinates and
+residual degrees at most $q_i+1$. `degree_delta` gives the determinant bound.
+The update theorems give the bounds $\delta_i+1+L_i$ for a determinant of
+positive degree $\delta_i$ and $q_i+1+L_i$ for inverse updates when $q_i>0$.
+All auxiliary coordinates are retained in this construction. Omitting a
+constant pivot requires a separate invariant substitution proof.
+
+[IndependentPairProfiles.lean](Incidence/IndependentPairProfiles.lean) checks
+the six-pair counts and nondominance in the mixed group model with the reviewed
+degree labels $4g+1$ and $3$ for reciprocal and inverse groups of $g$ pairs.
+The label comparison quantifies over all lists of nonempty groups covering
+six pairs. Its scope is the stated construction family.
+
+[IndependentPairDegree.lean](Incidence/IndependentPairDegree.lean) proves
+exact degree $4g+1$ for the expanded reciprocal update when $g>0$.
+Specializing one $v$ to zero and all other variables to a single variable
+leaves one term of strictly highest degree. The proof also bounds every
+monomial in the unspecialized update. The link from the expanded expression
+to the recursively assembled field and the exact inverse-group degree
+remain reviewed mathematical calculations.
+[Reviewed block and coarsening calculations](../docs/admissible-block-coarsenings.md) ·
+[Issue #82](https://github.com/barriecooper/computational-representation-theory/issues/82)
