@@ -117,3 +117,15 @@ The following sources were read for the scope of the [foundational note](present
 - The [representation morphisms note](representation-morphisms.md) establishes the exploratory comparison of regular maps on consistent loci and their compatibility with specialization under the relative-locus hypotheses. The researcher accepted the reviewed prose. [PR #71 accepted head](https://github.com/barriecooper/computational-representation-theory/commit/1d7bb8d93456218ee6e6fa573d887c134b563056) · [Independent review](https://github.com/barriecooper/computational-representation-theory/pull/71#issuecomment-7329568313) · [Researcher acceptance](https://github.com/barriecooper/computational-representation-theory/issues/70#issuecomment-7329649128) · [Merge](https://github.com/barriecooper/computational-representation-theory/commit/bd79c33c85c283df39a5b3924447d3f60c691335)
 
 - The [bounded-cost and border complexity note](bounded-cost-and-border-complexity.md) covers budgeted type images, closure controls, pointed constructible tests, rational jets and KE approximation with regularity and branch hypotheses. The Waring example concerns its specified algebraic presentation class. The researcher accepted the exploratory prose of [PR #73 at its reviewed head](https://github.com/barriecooper/computational-representation-theory/commit/c22839169475ee3f39d64c24dd12c91b8b675b46). The review independently retrieved the scalar documentation and left its Lean proofs and the reported checks unaudited. The scalar link now identifies the revision verified during Issue #74. The exact revision retrieved during the historical review is unrecorded. [Independent review](https://github.com/barriecooper/computational-representation-theory/pull/73#issuecomment-7329939443) · [Acceptance](https://github.com/barriecooper/computational-representation-theory/issues/72#issuecomment-7330002076) · [Merge](https://github.com/barriecooper/computational-representation-theory/commit/b51cdef8d3626a6f84df5fb55a46db61a322dcf4)
+
+### Logarithmic principal EML disk-power bounds
+
+The [upper theorem](../lean/Incidence/PrincipalEMLLogDiskPower.lean) provides a
+uniform circuit on each disk of radius below one, with universal logarithmic
+coefficient 44 in the stored count. The
+[lower theorems](../lean/Incidence/HolomorphicEMLLogBound.lean) give the
+reachable and stored lower bounds near zero conditional on
+`PolynomialMultiplicityEstimate`. These results are locally checked on the
+pinned Lean and Mathlib setup and await independent review. The external
+multiplicity estimate and the radius-one case remain outside this commission.
+[Issue #76](https://github.com/barriecooper/computational-representation-theory/issues/76)
