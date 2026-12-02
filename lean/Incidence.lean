@@ -49,3 +49,5 @@ public import Incidence.BasedWitness
 public import Incidence.PartitionWitness
 public import Incidence.ReciprocalKernels
 public import Incidence.ReciprocalCompiler
+
+public import Incidence.Specialization

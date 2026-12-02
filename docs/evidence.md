@@ -198,3 +198,12 @@ the checked scope. [Re-review](https://github.com/barriecooper/computational-rep
 ## Section extension and local–global cost
 
 Issue #100 adds checked evidence for boundary transport, coherent assignment descent, holomorphic gluing and the punctured-plane logarithm obstruction. It checks intrinsic cost in fixed witness classes, including disconnected polynomial examples and the connected two-template gap. The larger connected circuit example and general sheafification remain reviewed prose. [Declaration index](../lean/README.md#sections-and-intrinsic-localglobal-cost) · [Issue #100](https://github.com/barriecooper/computational-representation-theory/issues/100)
+
+## Polynomial specialization controls
+
+The [Issue #104 declaration index](specialization-certification.md) records
+the checked entrywise base-change identities, the scaled and duplicated row
+obstructions, the localization and observable comparison, and the
+reciprocal-required and observable witness classes. The
+[accepted PR #103 evidence](reciprocal-partition-certification.md) covers
+the independent-pair reconstruction budget used as the preceding baseline.
