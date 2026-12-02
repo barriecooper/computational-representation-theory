@@ -444,6 +444,17 @@ increment `binaryLogCost n` includes its seed. The construction synthesizes
 the positive integer shift, scales both the shifted logarithm and the shift
 using shared data, subtracts, and exponentiates.
 
+[`exists_diskInversePower_log_upper`](Incidence/PrincipalEMLLogDiskPower.lean#L183)
+constructs a ranked principal EML circuit for `(z ^ (2 ^ n))⁻¹` on all of
+`oneDisk 1` with `scalarOne` and at most
+`40 + 44 * (1 + Nat.log 2 (n + 1))` stored gates. The circuit forms
+`1 - log z` by principal-safe reflection, shares the binary scale data for
+the shifted log and the constant one, subtracts the scaled constant, and
+exponentiates. Strict positivity of the shifted log's real part follows from
+`‖z‖ < 2`; the argument needs no uniform lower bound on `‖z‖`. The checked
+specializations at `n = 0, 1, 9` give `z⁻¹`, `(z ^ 2)⁻¹`, and
+`(z ^ 512)⁻¹`. [Issue #94](https://github.com/barriecooper/computational-representation-theory/issues/94)
+
 [`Represents.reachable_power_log_bound`](Incidence/HolomorphicEMLLogBound.lean#L61) and
 [`Represents.reachable_power_lower_bound`](Incidence/HolomorphicEMLLogBound.lean#L68) give the logarithmic inequality and
 quotient bound for the distinct reachable gate count, respectively. They

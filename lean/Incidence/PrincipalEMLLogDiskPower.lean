@@ -167,6 +167,125 @@ example :
   obtain ⟨V, finite, C, hC, _⟩ := hA 9
   exact ⟨V, finite, C, hC⟩
 
+private theorem disk_one_bounds {z : ℂ} (hz : z ∈ oneDisk 1) :
+    z ≠ 0 ∧ 0 < z.re ∧ ‖z‖ < 2 := by
+  change ‖z - 1‖ < 1 at hz
+  have hre := (abs_le.mp (abs_re_le_norm (z - 1))).1
+  rw [sub_re, one_re] at hre
+  have hpos : 0 < z.re := by linarith
+  refine ⟨fun h => by simp [h] at hpos, hpos, ?_⟩
+  calc
+    ‖z‖ = ‖z - 1 + 1‖ := by rw [sub_add_cancel]
+    _ ≤ ‖z - 1‖ + ‖(1 : ℂ)‖ := norm_add_le _ _
+    _ < 2 := by rw [norm_one]; linarith
+
+/-- Uniform stored-gate bound for inverse powers on the whole open radius-one disk. -/
+theorem exists_diskInversePower_log_upper (n : Nat) :
+    ∃ (V : Type) (finite : Fintype V) (C : @EMLCircuit V Unit finite),
+      C.RepresentsConstantOne scalarOne (oneDisk 1) (fun z => (z ^ (2 ^ n : Nat))⁻¹) ∧
+        C.dag.storedGateCount ≤ 40 + 44 * (1 + Nat.log 2 (n + 1)) := by
+  let U := oneDisk 1
+  let bank := positiveIntegers 1
+  let C := withCoordinate bank.circuit
+  let a : ScaleInputs C scalarOne U :=
+    ⟨.inl (bank.integer 0), .inl bank.zero, .inl bank.logTwo, .inl bank.logThree,
+      withCoordinate_wire (fun x _ => bank.one_eval x),
+      withCoordinate_wire (fun x _ => bank.zero_eval x),
+      withCoordinate_wire (fun x _ => bank.logTwo_eval x),
+      withCoordinate_wire (fun x _ => bank.logThree_eval x)⟩
+  have hin : C.WireValue scalarOne U (.inr ()) id := fun x _ =>
+    C.evalAt_input (show C.dag.node (.inr ()) = .input () from rfl)
+  let d := binaryRestoration a n
+  let b := d.constants
+  let L := logFragment (d.input (.inr ())) b.one
+  let D := L.extend d.circuit
+  let j := L.scaleInclusion d.circuit
+  have hlog : D.WireValue scalarOne U (.inr 2) log :=
+    log_represents d.circuit scalarOne U _ _ id
+      (fun z hz => ⟨d.inclusion.wire hin z hz,
+        mem_slitPlane_iff.mpr (Or.inl (disk_one_bounds hz).2.1)⟩)
+      b.one_value
+  have hstrip (z : ℂ) (hz : z ∈ U) : |(log z).im| < Real.pi := by
+    rw [log_im]
+    exact (abs_arg_lt_pi_div_two_iff.mpr (Or.inl (disk_one_bounds hz).2.1)).trans
+      (by linarith [Real.pi_pos])
+  let o : d.Vertex ⊕ Fin 3 := Sum.inl b.one
+  let A := subtractionCircuit D o (.inr 2) o
+  let i := subtractionInclusion D o (.inr 2) o
+  have hA : A.Represents scalarOne U (fun z => 1 - log z) :=
+    subtraction_represents D scalarOne U _ _ _ _ _
+      (fun z hz => ⟨j.wire b.one_value z hz, by simp⟩)
+      (fun z hz => ⟨hlog z hz, hstrip z hz⟩) (j.wire b.one_value)
+  have hpos (z : ℂ) (hz : z ∈ U) : 0 < (1 - log z).re := by
+    rw [sub_re, one_re, log_re]
+    have h := disk_one_bounds hz
+    linarith [Real.log_le_sub_one_of_pos (norm_pos_iff.mpr h.1), h.2.2]
+  let ji := j.trans i
+  let shiftedWire (v : d.Vertex) : ((d.Vertex ⊕ Fin 3) ⊕ Fin 3) ⊕ Fin 2 :=
+    .inl (.inl (.inl v))
+  let P := positiveScaling A A.output (shiftedWire d.leftLog)
+    (shiftedWire d.rightLog) (shiftedWire b.one)
+  let p := positiveScalingInclusion A A.output (shiftedWire d.leftLog)
+    (shiftedWire d.rightLog) (shiftedWire b.one)
+  let c : ℝ := 2 ^ n
+  have hc : 0 < c := d.positive.1
+  have hP : P.Represents scalarOne U (fun z => (c : ℂ) * (1 - log z)) :=
+    positiveScaling_represents A scalarOne U _ _ _ _ _ hc d.positive.2.1
+      d.positive.2.2 d.shift hA hpos (ji.wire d.left_value) (ji.wire d.right_value)
+      (ji.wire b.one_value)
+  let all := ji.trans p
+  let e (v : d.Vertex) := positiveScalingEmbedding (shiftedWire v)
+  let Q := positiveScaling P (e b.one) (e d.leftLog) (e d.rightLog) (e b.one)
+  let q := positiveScalingInclusion P (e b.one) (e d.leftLog) (e d.rightLog) (e b.one)
+  have hQ : Q.Represents scalarOne U (fun _ => (c : ℂ) * 1) :=
+    positiveScaling_represents P scalarOne U _ _ _ _ _ hc d.positive.2.1
+      d.positive.2.2 d.shift (all.wire b.one_value)
+      (fun _ _ => by simp) (all.wire d.left_value)
+      (all.wire d.right_value) (all.wire b.one_value)
+  let oq := positiveScalingEmbedding (e b.one)
+  let T := subtractionCircuit Q (positiveScalingEmbedding P.output) Q.output oq
+  let ti := subtractionInclusion Q (positiveScalingEmbedding P.output) Q.output oq
+  have ho := (all.trans q).wire b.one_value
+  have hT : T.Represents scalarOne U (fun z => -((c : ℂ) * log z)) := by
+    intro z hz
+    have hs := subtraction_represents Q scalarOne U _ _ _ _ _
+      (fun y hy => ⟨q.wire hP y hy, by rw [re_ofReal_mul]; exact mul_pos hc (hpos y hy)⟩)
+      (fun y hy => ⟨hQ y hy, by simpa using real_strip c⟩)
+      ho z hz
+    exact hs.trans (congrArg some (by ring))
+  let E := exponentialFragment T.output (.inl (.inl oq))
+  refine ⟨_, inferInstance, E.extend T, ⟨scalarOne_constantOne, ?_⟩, ?_⟩
+  · intro z hz
+    have he := exponential_represents T scalarOne U _ _ _ hT (ti.wire ho) z hz
+    have hcast : (c : ℂ) = ↑(2 ^ n : Nat) := by simp [c]
+    have heq : exp (-((c : ℂ) * log z)) = (z ^ (2 ^ n : Nat))⁻¹ := by
+      rw [exp_neg, hcast, exp_nat_mul, exp_log (disk_one_bounds hz).1]
+    exact he.trans (congrArg some heq)
+  · rw [Fragment.storedGateCount_extend, subtraction_stored, positiveScaling_stored,
+      positiveScaling_stored, subtraction_stored, Fragment.storedGateCount_extend,
+      d.stored, withCoordinate_stored, bank.stored]
+    have hb := binaryLogCost_le n
+    have hlog := Nat.log_mono_right (b := 2) (show n ≤ n + 1 by omega)
+    omega
+
+example :
+    ∃ (V : Type) (finite : Fintype V) (C : @EMLCircuit V Unit finite),
+      C.RepresentsConstantOne scalarOne (oneDisk 1) (fun z => z⁻¹) ∧
+        C.dag.storedGateCount ≤ 84 := by
+  simpa using exists_diskInversePower_log_upper 0
+
+example :
+    ∃ (V : Type) (finite : Fintype V) (C : @EMLCircuit V Unit finite),
+      C.RepresentsConstantOne scalarOne (oneDisk 1) (fun z => (z ^ 2)⁻¹) ∧
+        C.dag.storedGateCount ≤ 128 := by
+  simpa [show Nat.log 2 2 = 1 by decide] using exists_diskInversePower_log_upper 1
+
+example :
+    ∃ (V : Type) (finite : Fintype V) (C : @EMLCircuit V Unit finite),
+      C.RepresentsConstantOne scalarOne (oneDisk 1) (fun z => (z ^ 512)⁻¹) ∧
+        C.dag.storedGateCount ≤ 216 := by
+  simpa [show Nat.log 2 10 = 3 by decide] using exists_diskInversePower_log_upper 9
+
 end
 
 end Incidence.EMLCircuit
