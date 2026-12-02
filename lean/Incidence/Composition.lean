@@ -87,7 +87,7 @@ section Boundary
 
 variable {M : Model S} {I O P U V : Type*}
 
-/-- Both boundaries must agree on compatible assignments. Readouts are paired. -/
+/-- The section comparison requires input agreement on compatible assignments. Readouts are paired. -/
 def gluedSpan (i : Assignment A M → I) (o : Assignment A M → O)
     (p : Assignment B M → P) : BoundarySpan I (O × P) :=
   ⟨Assignment (presentation f g) M, fun k => i (k.restrict (Pushout.left f g)),

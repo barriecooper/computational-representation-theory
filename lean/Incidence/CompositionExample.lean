@@ -83,7 +83,7 @@ theorem shared_cost : storedCost weights (Pushout.presentation sharedPrefix shar
   rw [chain_cost, chain_cost] at h
   omega
 
-/-- The executable arithmetic shares the sharedPrefix multiplication. -/
+/-- The paired arithmetic readout uses one intermediate square. -/
 def evaluate (x : ℕ) : ℕ × ℕ :=
   let y := x * x
   (y * y, y + y)
@@ -155,6 +155,148 @@ def evaluateDuplicated (x : ℕ) : ℕ × ℕ :=
   (leftSquare * leftSquare, rightSquare + rightSquare)
 
 theorem evaluate_duplicated_eq (x : ℕ) : evaluateDuplicated x = evaluate x := rfl
+
+/-- Each instruction reads a previous wire twice and appends its result. Wire
+zero is the input. The Boolean selects addition when true and multiplication
+when false, as in the incidence model. -/
+structure Instruction where
+  operand : ℕ
+  double : Bool
+
+def Instruction.step (wires : List ℕ) (op : Instruction) : Option (List ℕ) := do
+  let a ← wires[op.operand]?
+  return wires ++ [operation op.double a]
+
+def run (code : List Instruction) (x : ℕ) : Option (List ℕ) :=
+  code.foldlM Instruction.step [x]
+
+def execute {n : ℕ} (code : Fin n → Instruction) (left right : Fin (n + 1)) (x : ℕ) :
+    Option (ℕ × ℕ) := do
+  let wires ← run (List.ofFn code) x
+  let a ← wires[left.val]?
+  let b ← wires[right.val]?
+  return (a, b)
+
+def sharedCode : Fin 3 → Instruction :=
+  ![⟨0, false⟩, ⟨1, false⟩, ⟨1, true⟩]
+
+def duplicatedCode : Fin 4 → Instruction :=
+  ![⟨0, false⟩, ⟨1, false⟩, ⟨0, false⟩, ⟨3, true⟩]
+
+theorem execute_shared (x : ℕ) : execute sharedCode 2 3 x = some (evaluate x) := rfl
+
+theorem execute_duplicated (x : ℕ) :
+    execute duplicatedCode 2 4 x = some (evaluateDuplicated x) := rfl
+
+theorem execute_shared_observe (D : Set ℕ) (x : D) :
+    execute sharedCode 2 3 x = some ((gluedSection D).observe x) := by
+  rw [gluedSection_observe]
+  exact execute_shared x.val
+
+def countOperations {n : ℕ} (code : Fin n → Instruction) : ℕ × ℕ :=
+  let choices := List.ofFn fun i => (code i).double
+  (choices.count false, choices.count true)
+
+theorem shared_operation_counts : countOperations sharedCode = (2, 1) := rfl
+
+theorem duplicated_operation_counts : countOperations duplicatedCode = (3, 1) := rfl
+
+theorem shared_operation_cost :
+    (countOperations sharedCode).1 + (countOperations sharedCode).2 =
+      storedCost weights (Pushout.presentation sharedPrefix sharedPrefix) := by
+  rw [shared_operation_counts, shared_cost]
+  rfl
+
+theorem duplicated_operation_cost :
+    (countOperations duplicatedCode).1 + (countOperations duplicatedCode).2 =
+      storedCost weights (Pushout.presentation emptyLeg emptyLeg) := by
+  rw [duplicated_operation_counts, duplicated_cost]
+  rfl
+
+def sharedOccurrence : Fin 3 →
+    (Pushout.presentation sharedPrefix sharedPrefix).Occurrence () :=
+  ![(Pushout.left sharedPrefix sharedPrefix).occurrence () (0 : Fin 2),
+    (Pushout.left sharedPrefix sharedPrefix).occurrence () (1 : Fin 2),
+    (Pushout.right sharedPrefix sharedPrefix).occurrence () (1 : Fin 2)]
+
+def duplicatedOccurrence : Fin 4 → (Pushout.presentation emptyLeg emptyLeg).Occurrence () :=
+  ![(Pushout.left emptyLeg emptyLeg).occurrence () (0 : Fin 2),
+    (Pushout.left emptyLeg emptyLeg).occurrence () (1 : Fin 2),
+    (Pushout.right emptyLeg emptyLeg).occurrence () (0 : Fin 2),
+    (Pushout.right emptyLeg emptyLeg).occurrence () (1 : Fin 2)]
+
+theorem sharedOccurrence_bijective : Function.Bijective sharedOccurrence := by
+  apply (Nat.bijective_iff_surjective_and_card _).mpr
+  constructor
+  · intro e
+    induction e using Quot.inductionOn with
+    | _ e =>
+      rcases e with e | e
+      · change Fin 2 at e
+        exact ⟨e.castSucc, by fin_cases e <;> rfl⟩
+      · change Fin 2 at e
+        fin_cases e
+        · exact ⟨0, congrArg (fun k => k.occurrence () (0 : Fin 1))
+            (Pushout.commutes sharedPrefix sharedPrefix)⟩
+        · exact ⟨2, rfl⟩
+  · have h := Pushout.card_occurrence_add sharedPrefix sharedPrefix ()
+      (Fin.castSucc_injective _)
+    change Nat.card (Fin 3) = _
+    change Nat.card _ + Nat.card (Fin 1) = Nat.card (Fin 2) + Nat.card (Fin 2) at h
+    simp at h ⊢
+    omega
+
+theorem duplicatedOccurrence_bijective : Function.Bijective duplicatedOccurrence := by
+  apply (Nat.bijective_iff_surjective_and_card _).mpr
+  constructor
+  · intro e
+    induction e using Quot.inductionOn with
+    | _ e =>
+      rcases e with e | e
+      · change Fin 2 at e
+        fin_cases e
+        · exact ⟨0, rfl⟩
+        · exact ⟨1, rfl⟩
+      · change Fin 2 at e
+        fin_cases e
+        · exact ⟨2, rfl⟩
+        · exact ⟨3, rfl⟩
+  · have h := Pushout.card_occurrence_add emptyLeg emptyLeg () (fun e => Fin.elim0 e)
+    change Nat.card (Fin 4) = _
+    change Nat.card _ + Nat.card (Fin 0) = Nat.card (Fin 2) + Nat.card (Fin 2) at h
+    simpa using h.symm
+
+/-- Read the operand from the executed prefix and attach the selected tag. -/
+def instructionWitness {n : ℕ} (code : Fin n → Instruction) (x : ℕ) (i : Fin n) :
+    Option (ℕ × Bool × Bool) := do
+  let wires ← run ((List.ofFn code).take i.val) x
+  let op := code i
+  let a ← wires[op.operand]?
+  return (a, op.double, false)
+
+def duplicatedAssignment (x : ℕ) :
+    Assignment (Pushout.presentation emptyLeg emptyLeg) model :=
+  Pushout.glue (branch false false x) (branch true false x) (by
+    apply Hom.ext_components
+    · funext _ v
+      exact Fin.elim0 v
+    · funext _ e
+      exact Fin.elim0 e)
+
+theorem execute_duplicated_observe (x : ℕ) :
+    execute duplicatedCode 2 4 x = some
+      (output ((duplicatedAssignment x).restrict (Pushout.left emptyLeg emptyLeg)),
+       output ((duplicatedAssignment x).restrict (Pushout.right emptyLeg emptyLeg))) := rfl
+
+theorem shared_instruction_witness (D : Set ℕ) (x : D) (i : Fin 3) :
+    instructionWitness sharedCode x.val i =
+      some ((gluedSection D).val x |>.occurrence () (sharedOccurrence i)) := by
+  fin_cases i <;> rfl
+
+theorem duplicated_instruction_witness (x : ℕ) (i : Fin 4) :
+    instructionWitness duplicatedCode x i =
+      some ((duplicatedAssignment x).occurrence () (duplicatedOccurrence i)) := by
+  fin_cases i <;> rfl
 
 theorem no_glued_tag_mismatch (x : ℕ) :
     ¬ ∃ k : Assignment (Pushout.presentation sharedPrefix sharedPrefix) model,
