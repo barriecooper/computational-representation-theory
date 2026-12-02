@@ -133,6 +133,15 @@ theorem dual_graph_derivative (p dp : R) (s : DualNumber R)
         simpa [mul_comm] using h1]
       ring
 
+/-- The ambient velocity discrepancy is the derivative of the uncorrected
+residual multiplied by the reciprocal value. -/
+theorem dual_graph_discrepancy (p dp : R) (s : DualNumber R)
+    (h : p * s.fst = 1) :
+    s.snd - (-(s.fst)^2 * dp) = s.fst * (residual (dual p dp) s).snd := by
+  calc
+    _ = s.snd * (p * s.fst) + s.fst ^ 2 * dp := by rw [h, mul_one]; ring
+    _ = _ := by simp [residual, dual]; ring
+
 /-- The two components give the point and tangent of a dual evaluation. -/
 theorem dual_eq (q : DualNumber R) : q = dual q.fst q.snd := by
   apply TrivSqZeroExt.ext <;> simp [dual]
@@ -169,10 +178,11 @@ theorem correctedForwardPolynomial_derivative {G : Type*} (p : Partition I G) (j
     (h : ∀ i ∈ p.members j, determinant (a (.u i)) (a (.v i)) * a (.reciprocal i) = 1) :
     let d := fun i => determinant (a (.u i)) (a (.v i))
     let dd := fun i => determinantDifferential (a (.u i)) (a (.v i)) (w (.u i)) (w (.v i))
-    let output := eval (fun k => dual (a k) (w k)) (correctedForwardPolynomial p j)
+    let output := eval₂ (TrivSqZeroExt.inlHom R R) (fun k => dual (a k) (w k))
+      (correctedForwardPolynomial p j)
     output.snd = -(output.fst)^2 * (∑ k ∈ p.members j, complement (p.members j) d k * dd k) := by
   dsimp only
-  rw [eval_correctedForwardPolynomial]
+  simp only [eval₂_eq_eval_map, map_correctedForwardPolynomial, eval_correctedForwardPolynomial]
   simp only [dual_det_eq]
   apply dual_graph_derivative
   rw [← dual_product_eq]
@@ -182,11 +192,12 @@ theorem correctedReversePolynomial_derivative {G : Type*} (p : Partition I G)
     (group : I → G) (i : I) (a w : Slot I G → R) (hi : i ∈ p.members (group i))
     (h : product (p.members (group i)) (fun k => determinant (a (.u k)) (a (.v k))) *
       a (.reciprocal (group i)) = 1) :
-    let output := eval (fun k => dual (a k) (w k)) (correctedReversePolynomial p group i)
+    let output := eval₂ (TrivSqZeroExt.inlHom R R) (fun k => dual (a k) (w k))
+      (correctedReversePolynomial p group i)
     output.snd = -(output.fst)^2 *
       determinantDifferential (a (.u i)) (a (.v i)) (w (.u i)) (w (.v i)) := by
   dsimp only
-  rw [eval_correctedReversePolynomial]
+  simp only [eval₂_eq_eval_map, map_correctedReversePolynomial, eval_correctedReversePolynomial]
   simp only [dual_det_eq]
   exact dual_graph_derivative _ _ _ (correctedReverse_dual_graph _ _ _ _ _ h hi)
 

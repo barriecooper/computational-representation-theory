@@ -46,6 +46,12 @@ theorem reverse_rows (A : Finset I) (d r : I → R) (s : R) {i : I} (hi : i ∈ 
   unfold residual
   constructor <;> ring
 
+omit [DecidableEq I] in
+/-- The common determinant-unit domain as a predicate on ring-valued points. -/
+theorem unit_product_iff (A : Finset I) (d : I → R) :
+    IsUnit (product A d) ↔ ∀ i ∈ A, IsUnit (d i) :=
+  IsUnit.prod_iff
+
 def correctedForward (A : Finset I) (d r : I → R) : R :=
   forward A r * (1 - ∑ i ∈ A, residual (d i) (r i))
 
@@ -129,6 +135,18 @@ theorem eval_correctedReversePolynomial (p : Partition I G) (group : I → G)
     eval a (correctedReversePolynomial p group i) =
       correctedReverse (p.members (group i)) (fun k => determinant (a (.u k)) (a (.v k)))
         (a (.reciprocal (group i))) i := by
+  simp [correctedReversePolynomial, correctedReverse, reverse, complement, product,
+    determinant, residual, map_prod]
+
+theorem map_correctedForwardPolynomial {S : Type*} [CommRing S] (f : R →+* S)
+    (p : Partition I G) (j : G) :
+    MvPolynomial.map f (correctedForwardPolynomial p j) = correctedForwardPolynomial p j := by
+  simp [correctedForwardPolynomial, correctedForward, forward, product, determinant,
+    residual, map_prod, map_sum]
+
+theorem map_correctedReversePolynomial {S : Type*} [CommRing S] (f : R →+* S)
+    (p : Partition I G) (group : I → G) (i : I) :
+    MvPolynomial.map f (correctedReversePolynomial p group i) = correctedReversePolynomial p group i := by
   simp [correctedReversePolynomial, correctedReverse, reverse, complement, product,
     determinant, residual, map_prod]
 
