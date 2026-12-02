@@ -45,7 +45,7 @@ The accepted [block coarsening comparison](admissible-block-coarsenings.md) lead
 
 ## Deferred EML questions
 
-- Determine the cost at $r=1$, where zero lies on the boundary, and certify the local logarithmic upper construction for $0<r<1$.
+- Determine the optimal positive-power cost at $r=1$, where zero lies on the boundary. The accepted exploratory inverse-power bound is logarithmic. [Boundary evidence](evidence.md#radius-one-boundary)
 - Extend the periodicity analysis to general polynomial outputs and formalise the asymptotic multiplicity consequence.
 - Verify the external multiplicity and exponential independence theorems in the required scope. The [external permanent certificate and adapter](https://github.com/barriecooper/eml-theory/issues/24) remain an independent blocker for the conditional permanent transfer.
 - Analyse effective scalar synthesis and branch description costs alongside gate counts.
@@ -58,4 +58,12 @@ The [claim-level readiness plan](formalisation-readiness.md#selective-formalisat
 
 Unrestricted-branch border closure, constructible images of finite jets, scalar synthesis, resource-aware morphisms and quantitative local–global gluing remain possible later directions. The first two require control of the realization class and admissible parameters beyond the pointed tests already reviewed. The scalar and external certificate questions remain as above.
 
-[Issue #76](https://github.com/barriecooper/computational-representation-theory/issues/76) commissions the two analytic bounds as one formalisation trial. The implementation supplies the shared binary construction on disks of radius below one and the logarithmic lower consequence of the explicit multiplicity estimate. The independent review of the implementation is pending. [PR #75 acceptance](https://github.com/barriecooper/computational-representation-theory/issues/74#issuecomment-7330355667) · [Researcher approval](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7330127907)
+[Issue #76](https://github.com/barriecooper/computational-representation-theory/issues/76) commissions the two analytic bounds as one formalisation trial. The implementation supplies the shared binary construction on disks of radius below one and the logarithmic lower consequence of the explicit multiplicity estimate. The researcher accepted both bounds after independent review. [PR #77 acceptance](https://github.com/barriecooper/computational-representation-theory/issues/76#issuecomment-7339562277) [PR #75 acceptance](https://github.com/barriecooper/computational-representation-theory/issues/74#issuecomment-7330355667) · [Researcher approval](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7330127907)
+
+
+After PR #79, [Issue #80](https://github.com/barriecooper/computational-representation-theory/issues/80) commissioned the fixed square
+polynomial lift track. The local Lean verification covers reciprocal and
+matrix-inverse consistency, ambient field degree and dimension, and the
+affine case. Independent review is pending. Block recursion and analytic
+germ correspondence require separate formalisation commissions.
+[Lift statements](../lean/README.md#algebraic-polynomial-lifts) · [PR #79 acceptance](https://github.com/barriecooper/computational-representation-theory/issues/78#issuecomment-7339849858)
