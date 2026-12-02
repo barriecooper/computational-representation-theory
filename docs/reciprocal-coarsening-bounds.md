@@ -411,7 +411,7 @@ Baur–Strassen text and the batched implementation passage, which
 also identifies the section of Montgomery's original paper.
 [Montgomery, original reference](https://doi.org/10.1090/S0025-5718-1987-0866113-7) · [Bos, Kleinjung, Niederhagen and Schwabe, §3.3](https://eprint.iacr.org/2010/077.pdf#page=6) · [Baur–Strassen, primary text](https://web.vu.lt/mif/s.jukna/tropical/Baur-Strassen.pdf)
 
-The independent-pair theorem is ready for mathematical review with
+The researcher accepted the reviewed independent-pair theorem with
 the given fixed boundary, explicit partition, determinant-unit
 promise and ring-operation model. The exact pointwise contraction
 exhibits the required witness and the proof supplies its programs
@@ -419,6 +419,6 @@ uniformly. Extending it to coupled SCCs would require bounding
 cross-block derivative and Schur work in the chosen sparse encoding,
 including pivot admissibility and fill. No such extension is used
 here. The unsuccessful ambient-conjugacy and nonunit controls
-delimit the two loci on which the results apply. The new arguments
-are exploratory prose using PR #87's verified block identities.
-[Paper B outline](paper-outlines.md#quantitative-observable-preserving-transformations)
+delimit the two loci on which the results apply. The accepted arguments are prose using PR #87's verified block identities.
+[Re-review](https://github.com/barriecooper/computational-representation-theory/pull/91#issuecomment-7348801619) · [Acceptance](https://github.com/barriecooper/computational-representation-theory/issues/90#issuecomment-7348945915)
+[Transformations reading path](paper-outlines.md#quantitative-observable-preserving-transformations)

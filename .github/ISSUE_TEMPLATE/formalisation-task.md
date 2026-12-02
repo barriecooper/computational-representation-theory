@@ -5,6 +5,7 @@ about: Formalise a bounded mathematical result
 
 ## Mathematical intent and sources
 State the informal result, definitions, hypotheses, and relevant source locations.
+State the original research question served, the concrete theorem or counterexample, and what success or failure would establish.
 
 ## Acceptance criteria
 Describe semantic fidelity, expected deliverables, and verification and proof-integrity checks.

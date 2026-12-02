@@ -154,13 +154,15 @@ with a shared operand wire.
 
 ## Reproduce the verification
 
-With Elan available, run from this directory. Elan reads the toolchain pin
+The accepted baseline pins Lean to `leanprover/lean4:v4.36.0` and Mathlib to
+`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. See the [toolchain file](lean-toolchain)
+and [manifest](lake-manifest.json). With Elan available, run from this directory. Elan reads the toolchain pin
 and Lake materialises Mathlib and its dependencies from the committed
 manifest.
 
 ```sh
 lean --version
-lake exe cache get Mathlib.Basic.Finite.Prod Mathlib.Basic.Finite.Sum Mathlib.Basic.Finite.Sigma Mathlib.SetTheory.Cardinal.Finite Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Algebra.BigOperators.Fin Mathlib.Analysis.SpecialFunctions.Complex.Analytic Mathlib.Algebra.MvPolynomial.PDeriv Mathlib.LinearAlgebra.Matrix.Adjugate Mathlib.LinearAlgebra.Matrix.NonsingularInverse Mathlib.Algebra.MvPolynomial.NoZeroDivisors
+lake exe cache get Mathlib.Basic.Finite.Prod Mathlib.Basic.Finite.Sum Mathlib.Basic.Finite.Sigma Mathlib.SetTheory.Cardinal.Finite Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Algebra.BigOperators.Fin Mathlib.Analysis.SpecialFunctions.Complex.Analytic Mathlib.Algebra.MvPolynomial.PDeriv Mathlib.LinearAlgebra.Matrix.Adjugate Mathlib.LinearAlgebra.Matrix.NonsingularInverse Mathlib.Algebra.MvPolynomial.NoZeroDivisors Mathlib.Data.Matrix.Block
 lake build
 lake env lean Audit.lean
 git diff --exit-code -- lean-toolchain lake-manifest.json
@@ -431,7 +433,7 @@ exploratory.
 
 ### Logarithmic disk-power bounds
 
-`exists_diskPower_log_upper` constructs a ranked principal EML circuit for
+[`exists_diskPower_log_upper`](Incidence/PrincipalEMLLogDiskPower.lean#L139) constructs a ranked principal EML circuit for
 `z ^ (2 ^ n)` on the whole disk `oneDisk r` when `0 < r < 1`. It uses
 `scalarOne` and at most `A + 44 * (1 + Nat.log 2 (n + 1))` stored gates,
 where `A` depends only on the radius. The `n = 0` circuit has one coordinate
@@ -442,8 +444,8 @@ increment `binaryLogCost n` includes its seed. The construction synthesizes
 the positive integer shift, scales both the shifted logarithm and the shift
 using shared data, subtracts, and exponentiates.
 
-`Represents.reachable_power_log_bound` and
-`Represents.reachable_power_lower_bound` give the logarithmic inequality and
+[`Represents.reachable_power_log_bound`](Incidence/HolomorphicEMLLogBound.lean#L61) and
+[`Represents.reachable_power_lower_bound`](Incidence/HolomorphicEMLLogBound.lean#L68) give the logarithmic inequality and
 quotient bound for the distinct reachable gate count, respectively. They
 retain the explicit `PolynomialMultiplicityEstimate` hypothesis, an
 arbitrary fixed scalar valuation, `0 < n` and a neighbourhood of zero. The
@@ -526,3 +528,19 @@ to the recursively assembled field and the exact inverse-group degree
 remain reviewed mathematical calculations.
 [Reviewed block and coarsening calculations](../docs/admissible-block-coarsenings.md) ·
 [Issue #82](https://github.com/barriecooper/computational-representation-theory/issues/82)
+
+
+## Based presentation contractions
+
+[`Contraction`](Incidence/PresentationContraction.lean#L20) packages maps
+in both directions, the two split identities and an endpoint homotopy for
+rectangular matrices over a commutative ring. [`Contraction.trans_assoc`](Incidence/PresentationContraction.lean#L87)
+and [`Contraction.map_trans`](Incidence/PresentationContraction.lean#L116)
+check composition and entrywise base change. The constructors are
+[`rowChange`](Incidence/PresentationContraction.lean#L125),
+[`schur`](Incidence/PresentationContraction.lean#L183) and
+[`append`](Incidence/PresentationContraction.lean#L199), with supplied
+inverses where required. [`ChargedOperation.counts_append`](Incidence/PresentationContraction.lean#L237)
+and [`counts_output_sum`](Incidence/PresentationContraction.lean#L245) concern
+operand-erased operation lists. The nonlinear graph comparison and full
+schedules are reviewed prose. [Mathematical scope](../docs/presentation-contraction-composition.md) · [Acceptance](https://github.com/barriecooper/computational-representation-theory/issues/86#issuecomment-7344599900)

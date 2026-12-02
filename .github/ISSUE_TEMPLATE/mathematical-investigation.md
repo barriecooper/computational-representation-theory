@@ -5,6 +5,7 @@ about: Investigate a conjecture, obstruction, or missing lemma
 
 ## Mathematical intent and sources
 State the question, context, hypotheses, and relevant source locations.
+State the original research question served, the concrete theorem or counterexample, and what success or failure would establish.
 
 ## Acceptance criteria
 Describe useful evidence, such as a checked lemma, counterexample, or documented obstruction. Specify any verification and integrity checks.
