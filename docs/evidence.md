@@ -126,6 +126,28 @@ coefficient 44 in the stored count. The
 [lower theorems](../lean/Incidence/HolomorphicEMLLogBound.lean) give the
 reachable and stored lower bounds near zero conditional on
 `PolynomialMultiplicityEstimate`. These results are locally checked on the
-pinned Lean and Mathlib setup and await independent review. The external
-multiplicity estimate and the radius-one case remain outside this commission.
+pinned Lean and Mathlib setup and were accepted independently at head
+`87f68256dd853349d995d75aa1d35d81deab51ba`, merged as
+`1e2e4e516e2c6ffd736a385232c5a297dacdc1fe`. The lower bound retains the
+external multiplicity estimate. [PR #77 acceptance](https://github.com/barriecooper/computational-representation-theory/issues/76#issuecomment-7339562277)
 [Issue #76](https://github.com/barriecooper/computational-representation-theory/issues/76)
+
+
+### Radius-one boundary
+
+The accepted exploratory results give a uniform logarithmic upper bound for
+inverse powers, a pure-final-exponential obstruction for positive powers above
+two, a cancellation bound, and exhaustion and most-index counting results.
+The optimal positive-power count remains open. PR #79 was accepted at head
+`6da15416e11944beb26b632020c783e61cf187ee` and merged as
+`bca34a9241997d4bd9ceb307c07c80d626940703`.
+[Boundary argument](principal-power-domains.md#the-radius-one-boundary) · [PR #79 acceptance](https://github.com/barriecooper/computational-representation-theory/issues/78#issuecomment-7339849858)
+
+### Algebraic polynomial lift certification
+
+The fixed square residual track checks the ambient derivation and both defect
+identities, the evaluated inverse-locus consequence, both dimension and degree
+profiles, and affine controls on the pinned toolchain. Independent review is
+pending. The analytically reviewed germ correspondence and block comparisons
+remain separate from this Lean evidence.
+[Exact statements and scope](../lean/README.md#algebraic-polynomial-lifts) · [Issue #80](https://github.com/barriecooper/computational-representation-theory/issues/80)

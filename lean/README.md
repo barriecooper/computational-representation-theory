@@ -160,7 +160,7 @@ manifest.
 
 ```sh
 lean --version
-lake exe cache get Mathlib.Basic.Finite.Prod Mathlib.Basic.Finite.Sum Mathlib.Basic.Finite.Sigma Mathlib.SetTheory.Cardinal.Finite Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Algebra.BigOperators.Fin Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+lake exe cache get Mathlib.Basic.Finite.Prod Mathlib.Basic.Finite.Sum Mathlib.Basic.Finite.Sigma Mathlib.SetTheory.Cardinal.Finite Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Algebra.BigOperators.Fin Mathlib.Analysis.SpecialFunctions.Complex.Analytic Mathlib.Algebra.MvPolynomial.PDeriv Mathlib.LinearAlgebra.Matrix.Adjugate Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 lake build
 lake env lean Audit.lean
 git diff --exit-code -- lean-toolchain lake-manifest.json
@@ -449,3 +449,38 @@ retain the explicit `PolynomialMultiplicityEstimate` hypothesis, an
 arbitrary fixed scalar valuation, `0 < n` and a neighbourhood of zero. The
 stored-count and disk corollaries follow. The disk versions apply for every
 `r > 1`, including `1 < r ≤ Real.pi`. [Issue #76](https://github.com/barriecooper/computational-representation-theory/issues/76)
+
+
+## Algebraic polynomial lifts
+
+[PolynomialLift.lean](Incidence/PolynomialLift.lean) fixes a square residual
+$F$ over $\mathbb C$ with variables $x,y_1,\ldots,y_m$. The Jacobian $J=D_yF$,
+determinant $\Delta=\det J$ and partial $F_x$ are formed in the base ring.
+The two ambient rings rename the base variables and adjoin independent
+coordinates $R$ or $B_{ij}$. The derivation sends each generator to its
+field component and agrees with $D_U P=\sum_i U_i\partial_i P$.
+
+| Lift | Field and defect | Checked ambient identities |
+| --- | --- | --- |
+| Reciprocal | $V=-R\operatorname{adj}(J)F_x$, $H=\Delta_x+D_y\Delta\,V$, $U=(1,V,-R^2H)$, $C=R\Delta-1$ | $D_U C=-RHC$, $D_U F=-CF_x$ |
+| Inverse matrix | $V=-BF_x$, $K=D_U J$ computed from $(1,V)$, $U=(1,V,-BKB)$, $E=BJ-I$ | $D_U E=-BKE$, $D_U F=(I-JB)F_x$ |
+
+The inverse-locus theorem evaluates the polynomials at an ambient point
+and uses $BJ=I$ to obtain $JB=I$ over $\mathbb C$, so $D_U F=0$ there.
+Analytic germ correspondence is covered by the
+[reviewed mathematical argument](../docs/regular-implicit-differential-presentations.md#local-correspondence).
+
+[PolynomialLiftDegree.lean](Incidence/PolynomialLiftDegree.lean) bounds
+total degree componentwise. For $m\ge1$ and $\deg F_i\le d$ with $d\ge2$,
+put $a=m(d-1)$. The determinant and adjugate bounds are $a$ and
+$(m-1)(d-1)$, respectively. The reciprocal velocity and slope bounds are
+$a+1$ and $2a$. The inverse velocity and slope bounds are $d$ and $2d-2$.
+The resulting dimension and degree profiles are $(m+2,2a+2)$ and
+$(1+m+m^2,2d)$. A profile lists the exact ambient coordinate count and
+the upper bound for the degree of every field component.
+
+The partial-derivative bound uses truncated natural subtraction and
+includes zero and constant polynomials. The determinant proof starts
+with the empty determinant, which also covers the $1\times1$ adjugate
+minor. For affine residuals, both slopes vanish and each full field has
+degree at most one. General constant-pivot reductions remain deferred.

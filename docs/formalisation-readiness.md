@@ -231,6 +231,8 @@ Corollaries use the stored count and $1<r\le\pi$. The neighbourhood and valuatio
 
 ### Algebraic polynomial lifts
 
+[Issue #80](https://github.com/barriecooper/computational-representation-theory/issues/80) implements the fixed square case with local pinned verification. The [Lean statement index](../lean/README.md#algebraic-polynomial-lifts) records the checked scope and pending independent review.
+
 Work over $\mathbb C$ with $m\ge1$, $F$ an $m$-tuple of polynomials in $x,y$, $J=D_yF$, $\Delta=\det J$. Embed coefficients into the enlarged polynomial ring before introducing independent coordinates $R$ or $B_{ij}$. For a field $U$ let $D_U P=\sum_i U_i\partial_iP$. Propose the following universal polynomial identities, valid throughout the ambient polynomial ring.
 
 - Reciprocal field $U=(1,V,-R^2H)$, $V=-R\operatorname{adj}(J)F_x$, $H=\Delta_x+D_y\Delta\,V$. For $C=R\Delta-1$, $D_U C=-RHC$ and $D_U F=-CF_x$.
