@@ -27,6 +27,55 @@ Here is a constant-size squaring fragment on the invariant region $|W|<1/2$.
 
 Every shift, log and subtraction invoked in these steps meets the stated right-operand conditions, including the inner reflections. After $n$ such steps we have $W_m=(x/B)^m$. Shift by one, scale the resulting right-half-plane wire by the positive constant $B^m$, and subtract $B^m$ using $D$. This gives $x^m$ without ever taking a log of the final output. The constant $B^m$ can be formed by $n$ closed positive-real squarings of $B$. Any additional scalar wires for the final scaling can be built with fixed overhead from $B^m$: take its real log and add $1$ before taking the log of that positive scalar for the shift reflection, using the fixed constants and positive-real fragments above. Thus the total bound is $O(n)$ principal gates for each fixed disk in this range. The construction gives a polynomial even on disks containing zero, including the case $m=2$. At $r=1$ it works throughout the disk as inputs approach zero. It does not match the faster bound proved above for $r<1$.
 
+## The radius-one boundary
+
+This exploration under [Issue #78](https://github.com/barriecooper/computational-representation-theory/issues/78) starts from the [PR #77 merge](https://github.com/barriecooper/computational-representation-theory/commit/1e2e4e516e2c6ffd736a385232c5a297dacdc1fe) and its [independent review](https://github.com/barriecooper/computational-representation-theory/pull/77#issuecomment-7339414349). The results in this section are prose arguments pending independent review. Set $U=D(1,1)$ and write $L=\operatorname{Log}z$. The uniform $O(n)$ upper bound above applies. The accepted logarithmic count on fixed smaller disks and the conditional multiplicity bound at an interior zero are recorded in the [Lean evidence](../lean/README.md#logarithmic-disk-power-bounds).
+
+### Inverse powers and the principal cut
+
+The sign-reversed version of the shifted-log construction gives a uniform $O(\log(n+1))$ circuit for **inverse powers** $z^{-m}$ on $U$. Take the fixed integer $a=1>\log 2$. Then $S=a-L$ has positive real part on all of $U$. Obtain $L$ by the three-gate log, and use the strip reflection $R_a(L)=S$, since $|\operatorname{Im}L|<\pi/2$. Scale $S$ by $m$ with the positive-real scaling fragment, subtract the real scalar $ma$ from the right-half-plane wire $mS$, and exponentiate the result $-mL$ on the left. The fixed-shift scalar recipes above supply the constants from one using $O(\log(n+1))$ gates. The same argument works for any fixed upper bound on $|z|$ in the principal slit domain, with $a$ chosen accordingly.
+
+Reflecting $mS$ to perform the opposite subtraction would use $\exp(mS)$ as a right operand. The angles $\theta$ of $z$ range over $(-\pi/2,\pi/2)$, with $0<|z|<2\cos\theta$ at each angle. At $\theta=\pi/m$ for $m>2$, $\exp(mS)$ lies on the negative real axis. Inverting the final inverse power by the standard log-negate-exp recipe also fails: $z^{-m}$ lies on the cut at the same input. More generally, splitting $m$ into factors cannot justify taking the principal log of an intermediate $z^k$ for $k>2$, since $\theta=\pi/k$ gives the same failure. The case $k=2$ is safe for a single such log but does not remove the need to control later powers. The normalised repeated-squaring construction avoids these log operands by keeping its arithmetic wires small.
+
+### A boundary bound for reachable logarithm operands
+
+Every reachable wire in a defined principal constant-one circuit is real on $0<x<2$, by induction. In particular a reachable right operand $V$ is positive on that interval and is holomorphic with values in the principal slit plane on $U$. Let $b=\sqrt{V(1)}>0$ and $H=\exp(\tfrac12\operatorname{Log}V)$. Then $\Re H>0$. Apply the classical [Schwarz lemma](https://www.iitg.ac.in/rksri/MA547%20Complex%20Analysis%20lecture%20notes%202025.pdf#page=74) to
+$$
+w\longmapsto \frac{H(1+w)-b}{H(1+w)+b}.
+$$
+It is a disk self-map fixing zero. On $0<x<1$, the real quotient has magnitude at most $1-x$. Solving the two inequalities and squaring gives
+$$
+ V(1)\left(\frac{x}{2-x}\right)^2
+ \le V(x) \le
+ V(1)\left(\frac{2-x}{x}\right)^2 .
+$$
+Thus for any gate $Y=E(A,V)$ and $0<x<1$,
+$$
+Y(x)\ge 2\log x-\log(4V(1)).
+$$
+Here $\exp A(x)>0$ and the upper bound on $V$ controls the negative logarithm. For any circuit wire $Y$, including a coordinate or constant leaf, this yields $\exp Y(x)\ge c x^2$ for some $c>0$ depending on the circuit and wire.
+
+Consequently $z^m$ for $m>2$ cannot be returned by a final $E(Y,1)$. In particular $mL$ itself cannot be a wire, regardless of how the shifted-log construction is rearranged. The power-two threshold is attained in both estimates. The inverse construction gives $V=z^{-2}$, which is principal-safe because $|2\arg z|<\pi$. It can be used in $E(1,V)=e+2L$. Subtract the fixed real shift $e$ by the strip shift and exponentiate on the left to produce $z^2$. The right operand $V(x)=x^{-2}$ has the limiting growth exponent two.
+
+For a general final gate $z^m=E(Y,V)$ the bound gives a necessary cancellation when $m>2$. Along $0<x<1$,
+$$
+ \frac{\log V(x)}{\exp Y(x)}
+ =1-\frac{x^m}{\exp Y(x)}=1-O(x^{m-2}).
+$$
+The estimate bounds a single exponential term and requires cancellation with the logarithm. It gives no bound on the order achieved by that cancellation as a function of gate count.
+
+The interior-zero multiplicity argument uses a finite analytic trajectory through zero, including reciprocal coordinates for the right operands. A polynomial output alone gives no such extension. For an explicit example put $T=E(1,z)=e-L$, which has positive real part and diverges on the positive radius. Use its principal log and form $E(\operatorname{Log}T,X(T))=0$, since $|\operatorname{Im}T|<\pi/2$. This gives a reachable zero wire, and exponentiating it gives a wire of value one. Redirect a reachable one reference in a positive-depth polynomial witness to that wire. The output remains the same polynomial, while $T$ is still reachable and the right operand $z$ vanishes at the boundary, so its reciprocal has a pole there. This demonstrates the missing extension hypothesis for a given witness. It leaves open whether a budget-controlled replacement or a boundary multiplicity estimate is possible. Binyamini's [Corollary 1](https://arxiv.org/pdf/1406.1858) estimates order at a point of a nonsingular polynomial trajectory. The disk argument here uses the Schwarz lemma in place of such an initial point, with a conclusion about growth and cancellation.
+
+### Exhaustion and gate counts
+
+For a fixed $n$, the minimum reachable count on $U$ equals the supremum of the minimum reachable counts on the concentric disks $D(1,r)$, $0<r<1$. To see this, suppose the counts on an increasing exhaustion are bounded by $s$. Prune unreachable vertices, identify equal input leaves, and label gates in rank order. Only finitely many such syntax tables with at most $s$ gates remain. One table recurs on an unbounded subsequence of the exhaustion, so its deterministic principal evaluation is defined and equals the target on the union, which is $U$. Restriction gives the other inequality. The same minimum is obtained for stored gates, because pruning preserves definedness of the output and never increases cost.
+
+On the full disk, the original shift $a+L$ has negative real part on $0<x<e^{-a}$ for every fixed $a$. On smaller disks the known $A_r+O(\log(n+1))$ bound has a radius-dependent scalar synthesis term. It does not supply a single budget for this exhaustion argument. Pointwise neighbourhood witnesses are weaker still, since one table recurring on a set of neighbourhoods need not cover any concentric exhaustion. Here the literal one and the principal branch rule need no scalar labels or lift indices. Synthesised scalar gates count in the budget. The finite-table step cannot be used unchanged with arbitrary scalar labels or encoded branch choices, and it gives no bound on arithmetic precision or evaluation time.
+
+A finite-syntax lower bound follows even without boundary estimates. With at most $s$ reachable gates, pad a ranked table to $s$ gates with unused gates, keeping one coordinate and one constant leaf. There are at most $(s+2)^{2s+1}$ choices for the ordered operand pairs and the designated output, an overcount which allows illegal references. Each valid table computes at most one of these distinct powers on $U$. Hence among $1\le n\le N$ at most $(s+2)^{2s+1}$ indices have cost at most $s$. Taking $s=\lfloor\log N/(8\log\log N)\rfloor$ for sufficiently large $N$ bounds this exceptional number by $N^{1/2}$, since $(2s+1)\log(s+2)\le (1/4+o(1))\log N$. This gives an $\Omega(\log N/\log\log N)$ bound for all but $O(\sqrt N)$ indices in the first $N$. It also holds on every fixed smaller disk and gives no comparably growing lower bound for every individual index.
+
+The optimal radius-one count remains open. In particular, these results leave open a uniform $O(\log(n+1))$ positive-power construction using cancellation and a boundary lower bound that would rule it out.
+
 ## Sharp disk obstruction for principal semantics
 
 Let an open domain contain zero. If a reachable gate has the coordinate leaf as its right operand, the circuit is undefined at zero. With that possibility excluded, any use of the input by a gate is through the first argument of EML and hence through $\exp(x)$. For any two points $x,x+2\pi i$ in the domain, all reachable nonleaf wires have the same values at the two points by topological induction. Constant leaves agree and occurrences of the coordinate on the left give equal exponentials. The right operands then agree, so the deterministic principal log gives equal values. The argument would fail for lifts allowed to vary by analytic continuation: on any domain the exponential of the coordinate admits the holomorphic logarithm $x$, whose values at the pair differ.
