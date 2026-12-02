@@ -11,7 +11,9 @@ the list of pair slots, $F$ for the list of pair rows, and $J=D_yF$.
 Its independent diagonal blocks are
 $J_i=(1,-2v_i;-2u_i,1)$ with $\delta_i=1-4u_iv_i$.
 The reading here is the ordered list $y$, so all its coordinate
-projections are preserved. The clock is fixed in the relative Jacobian.
+projections are preserved on solutions. The relative Jacobian fixes the
+clock and varies all internal slots. The reading is an observable, so
+there are no reading-value rows in this complex.
 
 Take an ordered partition $\mathcal G=(G_1,\ldots,G_m)$ of the pair
 indices, with each list in increasing order, the groups ordered by their
@@ -22,8 +24,9 @@ Both presentations keep the original pair order and append their
 reciprocal slots and reciprocal rows in pair or group order, respectively.
 The singleton presentation $S$ has slots $r_i$ and rows $e_i=\delta_i r_i-1$.
 The grouped presentation $G$ has slots $s_j$ and rows $g_j=P_j s_j-1$.
-Their common base is the open locus with coordinate ring $A[y,P^{-1}]$,
-with residual $F$ on that open. In any commutative $A$-algebra $B$, $P$
+The common determinant-unit open has ambient coordinate ring
+$A[y,P^{-1}]$ and carries the residual $F$. The coefficient ring is
+still $A=K[x]$ and the relative derivatives on this open vary $y$. In any commutative $A$-algebra $B$, $P$
 is a unit at $y$ exactly when every $P_j$ is a unit, equivalently when every
 $\delta_i$ is a unit. Multiplying the inverse of a product by the
 complementary factors gives the inverse of an individual factor. The
@@ -93,16 +96,46 @@ chain, split and homotopy equations.
 
 The endpoint chain maps are $i_Gp_S$ and $i_Sp_G$ and the endpoint
 homotopies are $H_S,H_G$, since both $p_Ei_E$ are identities.
-In degree zero these maps also equal the derivatives of the respective
-polynomial reconstructions on the tangent module to the consistent
-locus. More precisely the derivative of $a$ on arbitrary degree-zero
-inputs at a compatible point has group component
-$D_Gw+\sum_{i\in G_j}(\prod_{\ell\ne i}Q_\ell)(z_i-D_Sw_i)$.
-The correction vanishes on the kernel of the source differential.
-The derivative of $b_i$ differs from the chosen section component
-$D_Sw_i$ by $C_i(z_j-D_Gw)$ using the grouped input. These off-graph
-terms explain the choice of based witness. All the evaluated
-formulas and identities survive base change out of $B$. The endpoint free ranks in each degree are $2n+n$ and $2n+m$. The base blocks $J_i$ are invertible and the reciprocal pivots are
+To realize the degree-zero maps by polynomial representatives over $A$
+as required by PR #89, keep $y$ and replace $a,b$ by
+$$
+\widehat a_j=a_j\Bigl(1-\sum_{i\in G_j}e_i\Bigr),\qquad
+\widehat b_i=b_i(1-g_j)\quad(i\in G_j).
+$$
+The corrections vanish on the respective solution functors. For an
+arbitrary source direction $(w,z)$, differentiating $a_j$ at
+consistency gives
+$$
+(D_Gw)_j+\sum_{i\in G_j}\Bigl(\prod_{\ell\in G_j\setminus\{i\}}Q_\ell\Bigr)
+  (z_i-(D_Sw)_i).
+$$
+Indeed $a_j$ restricted to the inverse graph equals $S_j$, and its
+partial derivative in $r_i$ is the displayed complementary product.
+At consistency $de_i=\delta_i(z_i-(D_Sw)_i)$ and
+$a_j\delta_i=\prod_{\ell\in G_j\setminus\{i\}}Q_\ell$.
+The derivative of the correction subtracts exactly the sum. In the
+reverse direction $b_i$ restricted to the inverse graph equals $Q_i$.
+On a grouped direction $(w,z)$ its derivative is
+$(D_Sw)_i+C_i(z_j-(D_Gw)_j)$. Since
+$dg_j=P_j(z_j-(D_Gw)_j)$ and $b_iP_j=C_i$ at consistency, the
+correction subtracts the extra term. Thus $D\widehat a=i_G^0p_S^0$
+and $D\widehat b=i_S^0p_G^0$ at the chosen points on the entire
+degree-zero modules.
+
+In degree one the chain maps select pair rows and append zero on
+the target reciprocal rows. These are evaluated maps. In the ambient
+polynomial rings the pullbacks of the target reciprocal rows under
+the corrected representatives belong to the squares of the source
+reciprocal ideals. For $\widehat a$ the pullback is
+$\prod_{i\in G_j}(1+e_i)(1-\sum_{i\in G_j}e_i)-1$, whose constant
+and linear terms in the $e_i$ vanish. For $\widehat b$ it is
+$(1+g_j)(1-g_j)-1=-g_j^2$. Taking one source reciprocal residual out
+of each term gives residual certificates with coefficients vanishing
+on consistency. The pair rows are unchanged. Evaluating those
+certificates therefore gives the chosen row maps. All these evaluated
+identities survive base change out of $B$. The endpoint free ranks in
+each degree are $2n+n$ and $2n+m$. The base blocks $J_i$ are invertible
+and the reciprocal pivots are
 units on the comparison locus. Thus the evaluated differentials are
 invertible and the differential rank changes by $m-n$ over every
 residue field.
@@ -154,7 +187,14 @@ the running inverse for the shorter prefix. This takes $2(n-1)$
 multiplications. Form $s$ as products of $Q_i$. For generation by group,
 run the same method within each group and keep the inverted total as
 $s_j$. Empty inputs use no divisions. Supplied endpoint reciprocals
-require zero divisions for either conversion. Generating only the
+require zero divisions for either conversion. On consistent inputs the
+corrected representatives use the table's reconstruction schedules.
+For ambient polynomial evaluation of $\widehat a$, given single
+determinants, add $(2n,n+m,0)$ to the forward schedule for the $e_i$,
+group sums, subtractions from one and final products. For $\widehat b$,
+given group totals and complements, first replace each $s_j$ by
+$s_j(1-g_j)$, at $(2m,2m,0)$ above the reverse schedule. Both
+corrected schedules are linear. Generating only the
 group reciprocals, if desired, can batch-invert the group totals at cost
 $(0,n-m+3(m-1),1)$ from the single determinants for $m>0$.
 These alternatives include the admissible input unit condition even
@@ -352,10 +392,9 @@ optimality or an unrestricted dimension–degree frontier.
 
 Montgomery's *Speeding the Pollard and elliptic curve methods of
 factorization*, §10.3.1, is the source for replacing two inversions
-by one inversion and three multiplications. Bernstein et al., §5.3
-of *ECC2K-130 on Cell CPUs*, give the full prefix and backward
-passes and count $3(k-1)$ multiplications, with field representation
-costs specific to their implementation. Here the same arithmetic
+by one inversion and three multiplications. In §3.3 of *ECC2K-130 on
+Cell CPUs*, Bos, Kleinjung, Niederhagen and Schwabe use one inversion
+and $3(k-1)$ multiplications for a batch of $k$ in a binary field. Here the same arithmetic
 uses a promised unit locus in any commutative coefficient algebra.
 Product sharing
 for group totals, complements and graph derivatives also pays for
@@ -370,7 +409,7 @@ scalar function and its partials over a field. Direct shell PDF
 retrieval returned HTTP 403. The web index supplied the
 Baur–Strassen text and the batched implementation passage, which
 also identifies the section of Montgomery's original paper.
-[Montgomery, original reference](https://doi.org/10.1090/S0025-5718-1987-0866113-7) · [Bernstein et al., §5.3](https://www.ece.uvic.ca/~fayez/research/gf3m/hasan_b10.pdf#page=64) · [Baur–Strassen, primary text](https://web.vu.lt/mif/s.jukna/tropical/Baur-Strassen.pdf)
+[Montgomery, original reference](https://doi.org/10.1090/S0025-5718-1987-0866113-7) · [Bos, Kleinjung, Niederhagen and Schwabe, §3.3](https://eprint.iacr.org/2010/077.pdf#page=6) · [Baur–Strassen, primary text](https://web.vu.lt/mif/s.jukna/tropical/Baur-Strassen.pdf)
 
 The independent-pair theorem is ready for mathematical review with
 the given fixed boundary, explicit partition, determinant-unit
