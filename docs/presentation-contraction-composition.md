@@ -1,6 +1,6 @@
 # Composition of based presentation contractions
 
-[Issue #86](https://github.com/barriecooper/computational-representation-theory/issues/86) · [Single-step formulas from PR #85](relative-jacobian-complexes.md#maps-of-based-complexes)
+[Issue #86](https://github.com/barriecooper/computational-representation-theory/issues/86) · [Single-step formulas from PR #85](relative-jacobian-complexes.md#m2-maps-of-based-complexes)
 
 ## M1. Finite-sequence theorem
 
@@ -202,3 +202,5 @@ and the presentation hypotheses. The polynomial comparison assumes
 supplied programs and identities throughout. General implicit solving,
 automatic differentiation, and intrinsic optimality are outside the
 theorem.
+
+[Issue #88](https://github.com/barriecooper/computational-representation-theory/issues/88) studies [resource budgets for witnessed polynomial presentation equivalence](witnessed-presentation-equivalence.md), using these contractions as elementary comparisons.
