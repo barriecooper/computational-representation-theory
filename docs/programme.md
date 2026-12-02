@@ -54,4 +54,6 @@ The accepted [block coarsening comparison](admissible-block-coarsenings.md) lead
 
 The approved sequence starts with readiness for the logarithmic upper bound on fixed disks of radius below one and the conditional asymptotic lower bound on neighbourhoods of zero. The regular polynomial lift track starts with algebraic defect identities and ambient degree bounds for fixed residuals, followed by block recursion and specified trade-off examples if feasible. Each implementation needs a separate commission after independent review. [Approved checkpoint](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7330013036) · [Issue #74](https://github.com/barriecooper/computational-representation-theory/issues/74)
 
+The [claim-level readiness plan](formalisation-readiness.md#selective-formalisation-after-pr-73) and [provisional paper outlines](paper-outlines.md) support the independent checkpoint review.
+
 Unrestricted-branch border closure, constructible images of finite jets, scalar synthesis, resource-aware morphisms and quantitative local–global gluing remain possible later directions. The first two require control of the realization class and admissible parameters beyond the pointed tests already reviewed. The scalar and external certificate questions remain as above.
