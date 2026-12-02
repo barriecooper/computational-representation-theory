@@ -24,7 +24,8 @@ run_cmd do
     `Incidence.PolynomialCircuit, `Incidence.PolynomialLocalGlobal, `Incidence.ReciprocalPartition, `Incidence.ReciprocalResidual, `Incidence.ReciprocalDifferential, `Incidence.ReciprocalSchedule,
     `Incidence.WitnessBudget, `Incidence.ReciprocalBudget, `Incidence.ReciprocalLocalization,
     `Incidence.ReciprocalComparison, `Incidence.ReciprocalEndpoints, `Incidence.PartitionSchedule,
-    `Incidence.BasedWitness, `Incidence.PartitionWitness, `Incidence.ReciprocalKernels]
+    `Incidence.BasedWitness, `Incidence.PartitionWitness, `Incidence.ReciprocalKernels,
+    `Incidence.ReciprocalCompiler]
   for (name, _) in entries do
     let some index := env.getModuleIdxFor? name | continue
     let moduleName := env.header.moduleNames[index]!

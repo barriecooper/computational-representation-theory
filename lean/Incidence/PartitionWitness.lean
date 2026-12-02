@@ -44,6 +44,32 @@ def fiberEquiv (p : Partition I G) (group : I → G)
     funext j
     exact p.forward_reverse group (fun i _ => hg i) d s.val (hG j) (s.property j)
 
+/-- Ordered outputs realize both semantic directions on the whole fibre.
+The group and member labels are the supplied enumerations. -/
+theorem fiberEquiv_runs (p : Partition I G) (o : Orders p) (group : I → G)
+    (hI : ∀ i, i ∈ p.pairs) (hG : ∀ j, j ∈ p.groups)
+    (hg : ∀ i, group i ∈ p.groups ∧ i ∈ p.members (group i)) (d : I → R)
+    (r : SingletonFiber d) (s : GroupedFiber p d) :
+    let e := fiberEquiv p group hI hG hg d
+    o.forwardRun r.val = o.groups.map (fun j => some ((e r).val j)) ∧
+      o.reverseRun d s.val =
+        o.groups.map (fun j => some ((o.members j).map (e.symm s).val)) := by
+  constructor
+  · exact o.forwardRun_eq r.val
+  · rw [o.reverseRun_eq]
+    apply List.map_congr_left
+    intro j _
+    congr 1
+    apply List.map_congr_left
+    intro i hi
+    have hm : i ∈ p.members j := by
+      rw [← o.members_set]
+      exact List.mem_toFinset.mpr hi
+    have he := p.selected_group group (fun k _ => hg k) (hG j) hm
+    change reverse (p.members j) d (s.val j) i =
+      reverse (p.members (group i)) d (s.val (group i)) i
+    rw [he]
+
 variable [Fintype I] [Fintype G]
 
 def singletonObject (u v : I → R)
@@ -80,53 +106,77 @@ def partitionWitness (p : Partition I G) (group : I → G)
     endpointComparison p.members u v r.val _ r.property
       (fiberEquiv p group hI hG hg _ r).property
 
-variable {X Y : BasedObject.{max u v,v,u} R}
+open ReciprocalSchedule (cost accumulate productCode)
 
-/-- The itinerary executes both reciprocal transports with their pivots and
-reciprocals supplied. Representation and preparation are outside this edge's
-itinerary. -/
-def partitionTransportCharge {p : Partition I G} (o : Orders p)
-    (d : I → R) (s : G → R) : Budget
-  | .transport, .mul =>
-    (o.groups.map fun j => (ReciprocalSchedule.cost
-      (ReciprocalSchedule.accumulate (R := R) (o.members j))).2.1).sum +
-      ((o.reverseRun d s).map Prod.snd).sum
+/-- Sum the instruction counts of the forward and reverse programs, with
+determinants and the corresponding source reciprocals supplied for each
+direction. The other ledgers have no scheduled tasks on this edge. -/
+def partitionTransportCharge {p : Partition I G} (o : Orders p) : Budget
+  | .transport, operation =>
+    let component : ℕ × ℕ × ℕ → ℕ := match operation with
+      | .addSub => Prod.fst
+      | .mul => fun c => c.2.1
+      | .inv => fun c => c.2.2
+    (o.groups.map fun j => component (cost (accumulate (R := R) (o.members j))) +
+      component (cost (productCode (R := R) .complement 0 (o.members j).length))).sum
   | _, _ => 0
 
-omit [Fintype I] [Fintype G] in
-theorem partitionTransportCharge_mul {p : Partition I G} (o : Orders p)
-    (d : I → R) (s : G → R) :
-    partitionTransportCharge o d s .transport .mul = 4 * p.pairs.card := by
-  unfold partitionTransportCharge
-  rw [o.forwardCost (R := R), o.reverseCost d s]
-  change p.pairs.card + 3 * p.pairs.card = 4 * p.pairs.card
+omit [Fintype I] [Fintype G] [CommRing R] in
+theorem partitionTransportCharge_mul {p : Partition I G} (o : Orders p) :
+    partitionTransportCharge (R := R) o .transport .mul = 4 * p.pairs.card := by
+  change (o.groups.map fun j => (cost (accumulate (R := R) (o.members j))).2.1 +
+    (cost (productCode (R := R) .complement 0 (o.members j).length)).2.1).sum = _
+  rw [List.sum_map_add, o.forwardCost (R := R), o.reverseCost (R := R)]
   omega
 
-/-- A single checked edge can be used in the joint path filtration. -/
-def singleWitnessInterface (f : X ⟶ Y) (b : Budget) : Interface (BasedObject.{max u v,v,u} R) where
-  Edge A B := PLift (A = X ∧ B = Y)
-  meaning e := by
-    obtain ⟨hA, hB⟩ := e.down
-    subst hA
-    subst hB
-    exact f
-  charge _ := b
+omit [Fintype I] [Fintype G] [CommRing R] in
+theorem partitionTransportCharge_eq {p : Partition I G} (o : Orders p)
+    (ledger : Ledger) (operation : Operation) :
+    partitionTransportCharge (R := R) o ledger operation =
+      match ledger, operation with
+      | .transport, .mul => 4 * p.pairs.card
+      | _, _ => 0 := by
+  cases ledger <;> cases operation
+  all_goals first
+    | exact partitionTransportCharge_mul (R := R) o
+    | simp [partitionTransportCharge, ReciprocalSchedule.cost_accumulate,
+        ReciprocalSchedule.productCode_cost]
 
-theorem singleWitness_feasible (f : X ⟶ Y) (b : Budget) :
-    Feasible (singleWitnessInterface f b) f b := by
-  refine ⟨.cons (PLift.up ⟨rfl, rfl⟩) (.nil Y), ?_, ?_⟩
-  · simp [Path.meaning, singleWitnessInterface]
-  · simp [Path.charge, singleWitnessInterface]
+/-- This edge's budget realizes reciprocal reconstruction. The evaluated
+chain maps and homotopies are retained as mathematical witnesses, with
+their execution outside this itinerary. -/
+def partitionReconstructionInterface (p : Partition I G) (o : Orders p) (group : I → G)
+    (hI : ∀ i, i ∈ p.pairs) (hG : ∀ j, j ∈ p.groups)
+    (hg : ∀ i, group i ∈ p.groups ∧ i ∈ p.members (group i)) (u v : I → R)
+    (r : SingletonFiber fun i => determinant (u i) (v i)) :
+    Interface (BasedObject.{max u v,v,u} R) where
+  Edge X Y := PLift (X = singletonObject u v r ∧
+    Y = groupedObject p u v (fiberEquiv p group hI hG hg _ r))
+  meaning e := by
+    obtain ⟨hX, hY⟩ := e.down
+    subst hX
+    subst hY
+    exact partitionWitness p group hI hG hg u v r
+  charge _ := partitionTransportCharge (R := R) o
 
 theorem partitionWitness_feasible (p : Partition I G) (o : Orders p) (group : I → G)
     (hI : ∀ i, i ∈ p.pairs) (hG : ∀ j, j ∈ p.groups)
     (hg : ∀ i, group i ∈ p.groups ∧ i ∈ p.members (group i)) (u v : I → R)
     (r : SingletonFiber fun i => determinant (u i) (v i)) :
+    let d := fun i => determinant (u i) (v i)
     let f := partitionWitness p group hI hG hg u v r
-    let s := fiberEquiv p group hI hG hg _ r
-    let b := partitionTransportCharge o (fun i => determinant (u i) (v i)) s.val
-    Feasible (singleWitnessInterface f b) f b := by
+    let W := partitionReconstructionInterface p o group hI hG hg u v r
+    Feasible W f (partitionTransportCharge (R := R) o) ∧
+      ∀ (a : SingletonFiber d) (b : GroupedFiber p d),
+        o.forwardRun a.val = o.groups.map (fun j => some ((f.semantic a).val j)) ∧
+        o.reverseRun d b.val =
+          o.groups.map (fun j => some ((o.members j).map (f.semantic.symm b).val)) := by
   dsimp only
-  exact singleWitness_feasible _ _
+  constructor
+  · refine ⟨.cons (PLift.up ⟨rfl, rfl⟩) (.nil _), ?_, ?_⟩
+    · simp [Path.meaning, partitionReconstructionInterface]
+    · simp [Path.charge, partitionReconstructionInterface]
+  · intro a b
+    exact fiberEquiv_runs p o group hI hG hg _ a b
 
 end Incidence.ReciprocalPartition

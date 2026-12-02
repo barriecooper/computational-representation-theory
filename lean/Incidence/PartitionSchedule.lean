@@ -1,7 +1,7 @@
 module
 
 public import Incidence.ReciprocalLocalization
-public import Incidence.ReciprocalSchedule
+public import Incidence.ReciprocalCompiler
 import Mathlib.Tactic.NormNum
 
 @[expose] public section
@@ -53,10 +53,12 @@ reciprocals are supplied separately from preparation. -/
 def Orders.prepare (o : Orders p) (u v : I → R) : List (G × List R) :=
   o.groups.map fun j => (j, (o.members j).map fun i => determinant (u i) (v i))
 
-def Orders.reverseRun (o : Orders p) (d : I → R) (s : G → R) : List (List R × ℕ) :=
-  o.groups.map fun j => reconstruct (s j) ((o.members j).map d)
+/-- Each group runs in a fresh register file, so groups share immutable
+supplied determinants but cannot overwrite one another's scratch. -/
+def Orders.reverseRun (o : Orders p) (d : I → R) (s : G → R) : List (Option (List R)) :=
+  o.groups.map fun j => runComplementCode (s j) ((o.members j).map d)
 
-theorem Orders.reverseRun_at_split (o : Orders p) (d : I → R) (s : G → R) {j : G}
+private theorem Orders.reconstruct_at_split (o : Orders p) (d : I → R) (s : G → R) {j : G}
     {before after : List I} {i : I} (h : o.members j = before ++ i :: after) :
     (reconstruct (s j) ((o.members j).map d)).1[before.length]? =
       some (reverse (p.members j) d (s j) i) := by
@@ -79,11 +81,30 @@ theorem Orders.reverseRun_at_split (o : Orders p) (d : I → R) (s : G → R) {j
     exact List.nodup_append.mpr ⟨hh.1, (List.nodup_cons.mp hh.2.1).2,
       fun a ha b hb => hh.2.2 a ha b (by simp [hb])⟩
   rw [h, List.map_append, List.map_cons]
-  have ht := reconstruct_at_split (s j) (before.map d) (after.map d) (d i)
+  have ht := ReciprocalSchedule.reconstruct_at_split (s j) (before.map d) (after.map d) (d i)
   rw [List.length_map] at ht
   rw [ht]
   simp only [reverse, complement, product, ← he, List.prod_toFinset _ hn,
     List.map_append, List.prod_append, mul_assoc]
+
+theorem Orders.reverseRun_eq (o : Orders p) (d : I → R) (s : G → R) :
+    o.reverseRun d s =
+      o.groups.map fun j => some ((o.members j).map fun i => reverse (p.members j) d (s j) i) := by
+  unfold Orders.reverseRun
+  apply List.map_congr_left
+  intro j _
+  rw [runComplementCode_eq]
+  congr 1
+  apply List.ext_getElem?
+  intro k
+  by_cases hk : k < (o.members j).length
+  · have hsplit : o.members j = (o.members j).take k ++ (o.members j)[k] :: (o.members j).drop (k + 1) := by
+      rw [List.getElem_cons_drop hk, List.take_append_drop]
+    have h := o.reconstruct_at_split d s hsplit
+    rw [List.length_take, min_eq_left (Nat.le_of_lt hk)] at h
+    rw [h, List.getElem?_map, List.getElem?_eq_getElem hk]
+    rfl
+  · simp [hk, reconstruct_length]
 
 omit [CommRing R] in
 theorem Orders.forwardCost (o : Orders p) :
@@ -92,11 +113,12 @@ theorem Orders.forwardCost (o : Orders p) :
   simp only [cost_accumulate]
   exact o.totalLength
 
-theorem Orders.reverseCost (o : Orders p) (d : I → R) (s : G → R) :
-    ((o.reverseRun d s).map Prod.snd).sum = 3 * p.pairs.card := by
-  rw [Orders.reverseRun, List.map_map]
-  change (o.groups.map fun j => (reconstruct (s j) ((o.members j).map d)).2).sum = _
-  simp only [reconstruct_cost, List.length_map]
+omit [CommRing R] in
+theorem Orders.reverseCost (o : Orders p) :
+    (o.groups.map fun j =>
+      (cost (productCode (R := R) .complement 0 (o.members j).length)).2.1).sum =
+      3 * p.pairs.card := by
+  simp only [productCode_cost]
   rw [← o.totalLength]
   induction o.groups with
   | nil => simp
@@ -109,18 +131,46 @@ def Orders.pairOrder (o : Orders p) : List I :=
 theorem Orders.pairOrder_length (o : Orders p) : o.pairOrder.length = p.pairs.card := by
   rw [Orders.pairOrder, List.length_flatMap, o.totalLength]
 
+theorem Orders.pairOrder_prod (o : Orders p) (d : I → R) :
+    (o.pairOrder.map d).prod = product p.pairs d := by
+  rw [p.total_product, Orders.pairOrder]
+  have hflat (groups : List G) :
+      ((groups.flatMap o.members).map d).prod =
+        (groups.map fun j => ((o.members j).map d).prod).prod := by
+    induction groups with
+    | nil => rfl
+    | cons j js ih => simp [List.flatMap_cons, List.prod_append, ih]
+  rw [hflat]
+  unfold product
+  rw [← o.groups_set, List.prod_toFinset _ o.groups_nodup]
+  apply congrArg List.prod
+  apply List.map_congr_left
+  intro j _
+  dsimp only
+  rw [← o.members_set, List.prod_toFinset _ (o.members_nodup j)]
+
 /-- Globally generated singleton inputs, keeping the execution order fixed.
 The forward program can subsequently consume these reciprocals. -/
 def Orders.batchAll (o : Orders p) (inverse : R → Option R) (d : I → R) :
     Option (List R × (ℕ × ℕ × ℕ)) :=
-  batch inverse (o.pairOrder.map d)
+  runBatchCode inverse (o.pairOrder.map d)
 
 theorem Orders.batchAll_spec (o : Orders p) (inverse : R → Option R) (d : I → R)
     (sound : ∀ x q, inverse x = some q → x * q = 1)
     (out : List R) (b : ℕ × ℕ × ℕ) (h : o.batchAll inverse d = some (out, b)) :
     List.Forall₂ (fun x y => x * y = 1) (o.pairOrder.map d) out ∧
       b = (0, 3 * p.pairs.card, if o.pairOrder.isEmpty then 0 else 1) := by
+  rw [Orders.batchAll, runBatchCode_eq] at h
   have hc := batch_spec inverse sound _ _ _ h
   simpa [o.pairOrder_length] using hc
+
+/-- A supplied oracle answer at the partition’s total product guarantees success. -/
+theorem Orders.batchAll_succeeds (o : Orders p) (inverse : R → Option R) (d : I → R)
+    (h : ∃ q, inverse (product p.pairs d) = some q) :
+    ∃ result, o.batchAll inverse d = some result := by
+  obtain ⟨q, hq⟩ := h
+  apply runBatchCode_succeeds
+  rw [o.pairOrder_prod d, hq]
+  simp
 
 end Incidence.ReciprocalPartition

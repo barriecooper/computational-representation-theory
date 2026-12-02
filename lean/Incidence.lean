@@ -48,3 +48,4 @@ public import Incidence.PartitionSchedule
 public import Incidence.BasedWitness
 public import Incidence.PartitionWitness
 public import Incidence.ReciprocalKernels
+public import Incidence.ReciprocalCompiler
