@@ -195,10 +195,10 @@ comparison defined over the puncture.
 | Append, row change and Schur pivot | Lean constructors in M3. Correspondence to evaluated Jacobians in M1 is proved in prose. |
 | Signed append and elimination slot changes in each degree | Lean `block_slot_changes`. Telescoping and differential ranks over fields are argued in M2. |
 | Schedule concatenation and coordinate addition counts | Lean `ChargedOperation.counts_append`, `counts_output_sum`. The instruction lists record the charged operations after erasing operands and free instructions. |
-| Mixed sequences, differential ranks, solution functors, schedule semantics, full budgets and controls | Mathematical arguments in M1, M2 and M4 for independent review. |
+| Mixed sequences, differential ranks, solution functors, schedule semantics, full budgets and controls | Reviewed mathematical arguments in M1, M2 and M4. |
 
-The local certificate is ready for review against its matrix equations
-and the presentation hypotheses. The polynomial comparison assumes
+The researcher accepted the checked matrix certificate and reviewed prose.
+[Review](https://github.com/barriecooper/computational-representation-theory/pull/87#issuecomment-7344521227) · [Acceptance](https://github.com/barriecooper/computational-representation-theory/issues/86#issuecomment-7344599900) The polynomial comparison assumes
 supplied programs and identities throughout. General implicit solving,
 automatic differentiation, and intrinsic optimality are outside the
 theorem.
