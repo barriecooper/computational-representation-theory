@@ -464,6 +464,32 @@ stored-count and disk corollaries follow. The disk versions apply for every
 `r > 1`, including `1 < r ≤ Real.pi`. [Issue #76](https://github.com/barriecooper/computational-representation-theory/issues/76)
 
 
+### Radius-one boundary growth
+
+[`DefinedOn.differentiableOn_reachable`](Incidence/PrincipalEMLBoundary.lean#L103),
+[`DefinedOn.reachable_value_im_eq_zero`](Incidence/PrincipalEMLBoundary.lean#L114),
+[`DefinedOn.mapsTo_right_slitPlane`](Incidence/PrincipalEMLBoundary.lean#L108) and
+[`DefinedOn.right_re_pos`](Incidence/PrincipalEMLBoundary.lean#L120)
+use output definedness to get holomorphicity and real-valuedness of reachable
+wires and positivity of the logarithm operands on the real interval.
+[`slitPlane_boundary_bounds`](Incidence/PrincipalEMLBoundary.lean#L27)
+uses Mathlib's Schwarz lemma to bound a positive real restriction of a
+holomorphic slit-plane map between the two squared ratios in the
+[boundary argument](../docs/principal-power-domains.md#a-boundary-bound-for-reachable-logarithm-operands).
+
+[`DefinedOn.exp_re_ge_boundary`](Incidence/PrincipalEMLBoundary.lean#L130)
+gives a wire-dependent constant `c > 0` with `c * x ^ 2 ≤ exp (Re Y(x))`
+for `0 < x < 1`. [`not_represents_power_final_exp`](Incidence/PrincipalEMLBoundary.lean#L191)
+rules out `z ^ m` for natural `m > 2` on the full disk when the output is a
+gate whose right wire has value one throughout the disk.
+[`DefinedOn.not_reachable_mul_log`](Incidence/PrincipalEMLBoundary.lean#L210)
+rules out agreement of a reachable wire with `m * Log z` even on the
+positive radius alone. [`exists_inverse_square_boundary_control`](Incidence/PrincipalEMLBoundary.lean#L244)
+checks the sharp growth exponent using the inverse-square construction.
+The positive-square recipe and cancellation and exhaustion arguments
+remain reviewed prose. [Issue #96](https://github.com/barriecooper/computational-representation-theory/issues/96)
+
+
 ## Algebraic polynomial lifts
 
 [PolynomialLift.lean](Incidence/PolynomialLift.lean) fixes a square residual
