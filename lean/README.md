@@ -1,4 +1,14 @@
-# Lean evidence for finite typed incidence
+# Theorem map and Lean statements
+
+The checked statements below use the pinned Lean and Mathlib environment. “Checked” here means within the stated hypotheses and without an additional external theorem premise. “Conditional” marks an explicit external premise. The [evidence index](../docs/evidence.md) records reviewed prose, exploratory work and blocked dependencies, with provenance.
+
+| Mathematical question | Main results and dependencies |
+| --- | --- |
+| How does syntax compose? | Finite typed presentations glue by componentwise pushout. In any fixed type-valued model, [`assignmentEquiv`](Incidence/Pushout.lean#L116) identifies assignments with pairs agreeing on interface vertices and occurrence witnesses. With one componentwise injective leg, [`storedCost_add`](Incidence/Cost.lean#L134) gives the exact weighted interface discount. [Incidence and cost](#concrete-pushouts-and-assignment-gluing) |
+| When do sections extend? | Boundary-span transport commutes with restriction. [`glue_holomorphic_sections`](Incidence/HolomorphicSections.lean#L86) glues internally compatible sections on open covers. Local logarithms on the punctured plane read out the identity via exp, but [`no_global_log_section`](Incidence/HolomorphicSections.lean#L38) rules out a global internal logarithm. [Sections and fold descent](#sections-and-intrinsic-localglobal-cost) |
+| When does local cost control global cost? | [`intrinsic_le_iff`](Incidence/IntrinsicCost.lean#L44) identifies budget cuts for a fixed class with domain-independent witness costs. The total polynomial DAG degree bound gives exact squaring costs and disconnected controls. The connected two-template class has local cost two and global cost three. In the larger multiplication, exponential and multivalued-logarithm class, the connected $x^8$ result remains reviewed prose. [Witness classes and declarations](#sections-and-intrinsic-localglobal-cost) |
+| How does the domain affect principal EML powers? | For constant-one ranked principal EML and positive iteration depth, the sharp open-disk threshold for $z^{2^n}$ about one is $\pi$. There are logarithmic upper bounds below radius one, and at radius one for inverse powers. Fixed-budget exhaustion uses finite syntax and deterministic partial evaluation. The [logarithmic lower bound](Incidence/HolomorphicEMLLogBound.lean#L68) near zero is conditional on `PolynomialMultiplicityEstimate`, using the checked holomorphic EML-to-ODE encoding. [Radius](#principal-eml-periodicity-and-the-sharp-radius) · [Logarithmic bounds](#logarithmic-disk-power-bounds) · [Exhaustion](#finite-principal-eml-tables-and-concentric-exhaustion) |
+| What survives transformation and specialization? | Fixed polynomial lifts yield algebraic consistency and degree bounds. Independent-pair reciprocal reconstructions compare fibres and selected evaluated differentials on the determinant-unit open, and charge $4n$ multiplications for the two reconstructions with supplied inputs. Specialization checks fixed polynomial rows and columns, and shows loss of the reciprocal-required witness at zero in a fixed class even though the square reading extends. [Lifts](#algebraic-polynomial-lifts) · [Reciprocal transport](#reciprocal-partition-transport) · [Specialization](#specialization-and-reciprocal-obstructions) |
 
 ## Incidence quotient and coherence
 
@@ -596,10 +606,10 @@ rectangular matrices over a commutative ring. [`Contraction.trans_assoc`](Incide
 and [`Contraction.map_trans`](Incidence/PresentationContraction.lean#L116)
 check composition and entrywise base change. The constructors are
 [`rowChange`](Incidence/PresentationContraction.lean#L125),
-[`schur`](Incidence/PresentationContraction.lean#L183) and
-[`append`](Incidence/PresentationContraction.lean#L199), with supplied
-inverses where required. [`ChargedOperation.counts_append`](Incidence/PresentationContraction.lean#L237)
-and [`counts_output_sum`](Incidence/PresentationContraction.lean#L245) concern
+[`schur`](Incidence/PresentationContraction.lean#L193) and
+[`append`](Incidence/PresentationContraction.lean#L209), with supplied
+inverses where required. [`ChargedOperation.counts_append`](Incidence/PresentationContraction.lean#L291)
+and [`counts_output_sum`](Incidence/PresentationContraction.lean#L299) concern
 operand-erased operation lists. The nonlinear graph comparison and full
 schedules are reviewed prose. [Mathematical scope](../docs/presentation-contraction-composition.md) · [Acceptance](https://github.com/barriecooper/computational-representation-theory/issues/86#issuecomment-7344599900)
 
@@ -620,6 +630,18 @@ multivalued-logarithm circuit control for $x^8$ remain prose. The latter
 requires a circuit semantics with holomorphic assignments and a separate
 classification of all witnesses with at most two charged gates.
 [Section notes](../docs/folding-and-sections.md) · [Larger circuit class](../docs/deformation-and-obstruction.md#a-connected-domain-gap-with-finite-global-cost) · [Issue #100](https://github.com/barriecooper/computational-representation-theory/issues/100)
+
+## Reciprocal partition transport
+
+For a fixed independent-pair partition over a commutative ring with the
+specified determinant units, [`fiberEquiv`](Incidence/PartitionWitness.lean#L23)
+keeps retained pair values fixed. The common localization, corrected
+polynomial representatives and selected evaluated chain maps and homotopies
+have separate certificates. [`partitionTransportCharge_eq`](Incidence/PartitionWitness.lean#L133)
+charges $4n$ multiplications for the two ordered reconstructions with
+supplied determinants and reciprocals. Preparation, inverse generation,
+Jacobian and homotopy application have separate schedules and costs.
+[Definitions, dependencies and scope](../docs/reciprocal-partition-certification.md)
 
 ## Specialization and reciprocal obstructions
 
