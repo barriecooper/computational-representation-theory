@@ -136,6 +136,16 @@ def rowChange (X : Matrix b a R) (U : Matrix d b R) (V : Matrix b d R)
   hom₀ := by simp
   hom₁ := by simp [uv]
 
+theorem rowChange_trans_i₀ (X : Matrix b a R) (Y : Matrix f e R)
+    (U : Matrix d b R) (V : Matrix b d R) (vu : V * U = 1) (uv : U * V = 1)
+    (t : Contraction X Y) : ((rowChange X U V vu uv).trans t).i₀ = t.i₀ := by
+  simp [trans, rowChange]
+
+theorem rowChange_trans_p₀ (X : Matrix b a R) (Y : Matrix f e R)
+    (U : Matrix d b R) (V : Matrix b d R) (vu : V * U = 1) (uv : U * V = 1)
+    (t : Contraction X Y) : ((rowChange X U V vu uv).trans t).p₀ = t.p₀ := by
+  simp [trans, rowChange]
+
 section BlockMultiplication
 
 omit [Fintype a] [Fintype b] [Fintype c] [Fintype d] [Fintype e] [Fintype f]
@@ -210,6 +220,44 @@ def append (X : Matrix b a R) (D : Matrix e a R) :
   hom₀ := by simp [col_row, fromBlocks_multiply, fromBlocks_add]
   hom₁ := by simp [col_row, fromBlocks_multiply, fromBlocks_add]
 
+theorem append_i₀_mulVec (X : Matrix b a R) (D : Matrix e a R) (w : a → R) :
+    (append X D).i₀ *ᵥ w = Sum.elim w (D *ᵥ w) := by
+  ext (i | i) <;> simp [append, blockCol, Matrix.mulVec, dotProduct, Matrix.one_apply, ite_mul]
+
+theorem append_p₀_mulVec (X : Matrix b a R) (D : Matrix e a R) (z : a ⊕ e → R) :
+    (append X D).p₀ *ᵥ z = z ∘ Sum.inl := by
+  ext i
+  simp [append, blockRow, Matrix.mulVec, dotProduct, Matrix.one_apply, ite_mul, Fintype.sum_sum_type]
+
+theorem rowChange_append_p₁_mulVec (X : Matrix b a R) (D : Matrix e a R)
+    (L Q : Matrix e e R)
+    (hQL : fromBlocks (1 : Matrix b b R) 0 0 Q * fromBlocks 1 0 0 L = 1)
+    (hLQ : fromBlocks (1 : Matrix b b R) 0 0 L * fromBlocks 1 0 0 Q = 1)
+    (z : b ⊕ e → R) :
+    ((rowChange (fromBlocks X 0 (-D) 1) (fromBlocks 1 0 0 L) (fromBlocks 1 0 0 Q)
+      hQL hLQ).trans (append X D)).p₁ *ᵥ z = z ∘ Sum.inl := by
+  ext i
+  simp [trans, rowChange, append, row_blocks, blockRow, Matrix.mulVec, dotProduct,
+    Fintype.sum_sum_type, Matrix.one_apply, ite_mul]
+
+theorem rowChange_append_i₁_mulVec (X : Matrix b a R) (D : Matrix e a R)
+    (L Q : Matrix e e R)
+    (hQL : fromBlocks (1 : Matrix b b R) 0 0 Q * fromBlocks 1 0 0 L = 1)
+    (hLQ : fromBlocks (1 : Matrix b b R) 0 0 L * fromBlocks 1 0 0 Q = 1)
+    (z : b → R) :
+    ((rowChange (fromBlocks X 0 (-D) 1) (fromBlocks 1 0 0 L) (fromBlocks 1 0 0 Q)
+      hQL hLQ).trans (append X D)).i₁ *ᵥ z = Sum.elim z 0 := by
+  ext (i | i) <;> simp [trans, rowChange, append, blocks_col, blockCol, Matrix.mulVec,
+    dotProduct, Matrix.one_apply, ite_mul]
+
+theorem rowChange_append_h (X : Matrix b a R) (D : Matrix e a R)
+    (L Q : Matrix e e R)
+    (hQL : fromBlocks (1 : Matrix b b R) 0 0 Q * fromBlocks 1 0 0 L = 1)
+    (hLQ : fromBlocks (1 : Matrix b b R) 0 0 L * fromBlocks 1 0 0 Q = 1) :
+    ((rowChange (fromBlocks X 0 (-D) 1) (fromBlocks 1 0 0 L) (fromBlocks 1 0 0 Q)
+      hQL hLQ).trans (append X D)).h = fromBlocks 0 0 0 Q := by
+  simp [trans, rowChange, append, fromBlocks_multiply]
+
 end Contraction
 /-- Appending a block increases the slot count by its size in each degree.
 The reverse difference is the signed change for elimination. -/
@@ -230,8 +278,14 @@ inductive ChargedOperation
 
 namespace ChargedOperation
 
-def counts (schedule : List ChargedOperation) : ℕ × ℕ × ℕ :=
+@[expose] def counts (schedule : List ChargedOperation) : ℕ × ℕ × ℕ :=
   (schedule.count .add, schedule.count .mul, schedule.count .div)
+
+theorem counts_nil : counts [] = (0, 0, 0) := by decide
+
+theorem counts_single_mul : counts [.mul] = (0, 1, 0) := by decide
+
+theorem counts_single_div : counts [.div] = (0, 0, 1) := by decide
 
 /-- Concatenating schedules adds the number of instructions of each kind. -/
 theorem counts_append (xs ys : List ChargedOperation) :

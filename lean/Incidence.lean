@@ -34,3 +34,18 @@ public import Incidence.IntrinsicCost
 public import Incidence.HolomorphicSections
 public import Incidence.PolynomialCircuit
 public import Incidence.PolynomialLocalGlobal
+
+public import Incidence.ReciprocalPartition
+public import Incidence.ReciprocalResidual
+public import Incidence.ReciprocalDifferential
+public import Incidence.ReciprocalSchedule
+public import Incidence.WitnessBudget
+public import Incidence.ReciprocalBudget
+public import Incidence.ReciprocalLocalization
+public import Incidence.ReciprocalComparison
+public import Incidence.ReciprocalEndpoints
+public import Incidence.PartitionSchedule
+public import Incidence.BasedWitness
+public import Incidence.PartitionWitness
+public import Incidence.ReciprocalKernels
+public import Incidence.ReciprocalCompiler
