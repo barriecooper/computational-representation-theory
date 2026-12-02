@@ -37,3 +37,4 @@ public import Incidence.PolynomialLocalGlobal
 
 public import Incidence.ReciprocalPartition
 public import Incidence.ReciprocalResidual
+public import Incidence.ReciprocalDifferential

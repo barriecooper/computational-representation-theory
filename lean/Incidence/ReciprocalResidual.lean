@@ -101,4 +101,46 @@ theorem corrected_forward_residual (A : Finset I) (d r : I → R) (J : Ideal R)
   convert (J ^ 2).sub_mem hlin hmul using 1
   ring
 
+open MvPolynomial
+
+variable {G : Type*}
+
+/-- The specified corrected ambient polynomial for a group reciprocal. -/
+noncomputable def correctedForwardPolynomial (p : Partition I G) (j : G) :
+    MvPolynomial (Slot I I) R :=
+  correctedForward (p.members j) (fun i => determinant (X (.u i)) (X (.v i)))
+    (fun i => X (.reciprocal i))
+
+/-- The specified corrected ambient polynomial for a singleton reciprocal. -/
+noncomputable def correctedReversePolynomial (p : Partition I G) (group : I → G) (i : I) :
+    MvPolynomial (Slot I G) R :=
+  correctedReverse (p.members (group i)) (fun k => determinant (X (.u k)) (X (.v k)))
+    (X (.reciprocal (group i))) i
+
+theorem eval_correctedForwardPolynomial (p : Partition I G) (a : Slot I I → R) (j : G) :
+    eval a (correctedForwardPolynomial p j) =
+      correctedForward (p.members j) (fun i => determinant (a (.u i)) (a (.v i)))
+        (fun i => a (.reciprocal i)) := by
+  simp [correctedForwardPolynomial, correctedForward, forward, product, determinant,
+    residual, map_prod, map_sum]
+
+theorem eval_correctedReversePolynomial (p : Partition I G) (group : I → G)
+    (a : Slot I G → R) (i : I) :
+    eval a (correctedReversePolynomial p group i) =
+      correctedReverse (p.members (group i)) (fun k => determinant (a (.u k)) (a (.v k)))
+        (a (.reciprocal (group i))) i := by
+  simp [correctedReversePolynomial, correctedReverse, reverse, complement, product,
+    determinant, residual, map_prod]
+
+omit [DecidableEq I] in
+theorem correctedForward_eq_forward (A : Finset I) (d r : I → R)
+    (h : ∀ i ∈ A, d i * r i = 1) : correctedForward A d r = forward A r := by
+  have hs : (∑ i ∈ A, residual (d i) (r i)) = 0 :=
+    Finset.sum_eq_zero fun i hi => by simp [residual, h i hi]
+  simp [correctedForward, hs]
+
+theorem correctedReverse_eq_reverse (A : Finset I) (d : I → R) (s : R) (i : I)
+    (h : product A d * s = 1) : correctedReverse A d s i = reverse A d s i := by
+  simp [correctedReverse, residual, h]
+
 end Incidence.ReciprocalPartition
