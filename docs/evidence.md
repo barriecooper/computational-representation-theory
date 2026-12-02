@@ -231,3 +231,7 @@ reported 3,240 declarations. The scope fixes presentations, evaluation data
 and witness classes. Cyclic rescaling and row swap were deferred. [Review](https://github.com/barriecooper/computational-representation-theory/pull/105#issuecomment-7358612904) ·
 [Exact-head CI 46967710687](https://github.com/barriecooper/computational-representation-theory/actions/runs/46967710687) ·
 [Researcher acceptance](https://github.com/barriecooper/computational-representation-theory/issues/104#issuecomment-7358686104)
+
+### Connected intrinsic circuit gap
+
+Issue #110 starts from the accepted PR #109 merge `1a1c2eba035ad1996c46de3fe7b72adb1540455d`. The certificate uses all finite ranked DAGs in the approved multiplication, exponential and relational-logarithm model. It proves point and local costs two and global cost three for $x^8$ on the punctured plane. The direct identity and total polynomial controls are checked separately. The unbounded-family argument remains in prose. [Issue #110](https://github.com/barriecooper/computational-representation-theory/issues/110) · [Theorem map](../lean/README.md#connected-multiplication-exponential-logarithm-gap)

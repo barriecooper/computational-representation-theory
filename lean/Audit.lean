@@ -22,7 +22,7 @@ run_cmd do
     `Incidence.IndependentPairDegree, `Incidence.PresentationContraction,
     `Incidence.Composition, `Incidence.CompositionCost, `Incidence.CompositionExample,
     `Incidence.Sections, `Incidence.IntrinsicCost, `Incidence.HolomorphicSections,
-    `Incidence.PolynomialCircuit, `Incidence.PolynomialLocalGlobal, `Incidence.ReciprocalPartition, `Incidence.ReciprocalResidual, `Incidence.ReciprocalDifferential, `Incidence.ReciprocalSchedule,
+    `Incidence.PolynomialCircuit, `Incidence.PolynomialLocalGlobal, `Incidence.MulExpLog, `Incidence.ReciprocalPartition, `Incidence.ReciprocalResidual, `Incidence.ReciprocalDifferential, `Incidence.ReciprocalSchedule,
     `Incidence.WitnessBudget, `Incidence.ReciprocalBudget, `Incidence.ReciprocalLocalization,
     `Incidence.ReciprocalComparison, `Incidence.ReciprocalEndpoints, `Incidence.PartitionSchedule,
     `Incidence.BasedWitness, `Incidence.PartitionWitness, `Incidence.ReciprocalKernels,
