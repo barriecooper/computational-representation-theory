@@ -34,3 +34,5 @@ public import Incidence.IntrinsicCost
 public import Incidence.HolomorphicSections
 public import Incidence.PolynomialCircuit
 public import Incidence.PolynomialLocalGlobal
+
+public import Incidence.ReciprocalPartition
