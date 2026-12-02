@@ -16,7 +16,7 @@ run_cmd do
     `Incidence.PrincipalEMLDiskPower, `Incidence.PrincipalEMLDiskPowerExamples,
     `Incidence.PrincipalEMLPeriodicity, `Incidence.PrincipalEMLPeriodicityExamples,
     `Incidence.HolomorphicEMLODE, `Incidence.HolomorphicEMLODEExamples, `Incidence.HolomorphicEMLLogBound,
-    `Incidence.PrincipalEMLBinaryScale, `Incidence.PrincipalEMLLogDiskPower, `Incidence.PolynomialLift]
+    `Incidence.PrincipalEMLBinaryScale, `Incidence.PrincipalEMLLogDiskPower, `Incidence.PolynomialLift, `Incidence.PolynomialLiftDegree]
   for (name, _) in entries do
     let some index := env.getModuleIdxFor? name | continue
     let moduleName := env.header.moduleNames[index]!
@@ -29,5 +29,5 @@ run_cmd do
   if count == 0 then
     throwError "No Incidence declarations found"
   unless missingModules.isEmpty do
-    throwError "Missing required EML modules in audit coverage: {missingModules}"
+    throwError "Missing required Incidence modules in audit coverage: {missingModules}"
   logInfo m!"Checked transitive axiom dependencies for {count} Incidence declarations"

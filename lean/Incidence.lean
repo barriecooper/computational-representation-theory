@@ -18,3 +18,4 @@ public import Incidence.PrincipalEMLBinaryScale
 public import Incidence.PrincipalEMLLogDiskPower
 
 public import Incidence.PolynomialLift
+public import Incidence.PolynomialLiftDegree
