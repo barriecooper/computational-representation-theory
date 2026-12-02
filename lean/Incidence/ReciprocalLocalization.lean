@@ -87,6 +87,24 @@ theorem reciprocal_row_scale (d inverse r : S) (h : d * inverse = 1) :
   rw [mul_sub, h, mul_sub, show inverse * (d * r) = d * inverse * r by ring, h, one_mul, mul_one]
   exact ⟨rfl, rfl⟩
 
+omit [DecidableEq I] in
+/-- The localized forward overlap row change and its inverse keep the
+singleton residual rows as the common coordinates. -/
+theorem forward_overlap_row_inverse (A : Finset I) (d r : I → R) (s q : R)
+    (hq : q * product A d = 1) :
+    let T := product A (fun i => 1 + residual (d i) (r i)) - 1
+    q * (residual (product A d) s - T) = s - forward A r := by
+  dsimp only
+  rw [(forward_rows A d r s).1, add_sub_cancel_right, ← mul_assoc, hq, one_mul]
+
+/-- The localized reverse overlap row change and its inverse keep the group
+residual as the common coordinate. -/
+theorem reverse_overlap_row_inverse (A : Finset I) (d r : I → R) (s q : R)
+    {i : I} (hi : i ∈ A) (hq : q * d i = 1) :
+    q * (residual (d i) (r i) - residual (product A d) s) =
+      r i - reverse A d s i := by
+  rw [(reverse_rows A d r s hi).1, add_sub_cancel_right, ← mul_assoc, hq, one_mul]
+
 /-- Singleton and grouped graph lifts of a base valuation both represent the
 same localization lift. This formulation applies before imposing the pair
 rows or after taking their quotient in the coefficient ring. -/

@@ -41,3 +41,10 @@ public import Incidence.ReciprocalDifferential
 public import Incidence.ReciprocalSchedule
 public import Incidence.WitnessBudget
 public import Incidence.ReciprocalBudget
+public import Incidence.ReciprocalLocalization
+public import Incidence.ReciprocalComparison
+public import Incidence.ReciprocalEndpoints
+public import Incidence.PartitionSchedule
+public import Incidence.BasedWitness
+public import Incidence.PartitionWitness
+public import Incidence.ReciprocalKernels

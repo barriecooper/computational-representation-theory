@@ -181,4 +181,13 @@ theorem endpoint_reverse_derivative [Fintype G] [DecidableEq G]
   rw [endpointComparison, compareDiagonalGraphs_reverse_zero]
   exact (reverse_gradient_is_derivative p group i a w r hi (hr i) (hs (group i))).symm
 
+/-- At the unit graph over the integers, a pure reciprocal velocity is
+inconsistent with a fixed pivot. The uncorrected coordinate retains that
+velocity, whereas the corrected coordinate kills it. -/
+theorem singleton_inconsistent_velocity :
+    let d := fun _ : Unit => dual (1 : ℤ) 0
+    let r := fun _ : Unit => dual (1 : ℤ) 1
+    (forward {()} r).snd = 1 ∧ (correctedForward {()} d r).snd = 0 := by
+  simp [forward, product, correctedForward, residual, dual]
+
 end Incidence.ReciprocalPartition

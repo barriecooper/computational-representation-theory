@@ -142,4 +142,34 @@ theorem Orders.applyGraph_cost (o : Orders p) (weights : Matrix G (Fin 2 × I) R
   | nil => simp
   | cons j js ih => simp [ih, Nat.mul_add]
 
+open Matrix in
+theorem diagonalHomotopy_velocity {B E : Type*} [Fintype B] [Fintype E] [DecidableEq E]
+    (q : E → R) (z : B ⊕ E → R) :
+    (fromBlocks (0 : Matrix B B R) 0 0 (diagonal q)) *ᵥ z =
+      Sum.elim (fun _ : B => (0 : R)) (fun i => q i * z (.inr i)) := by
+  rw [fromBlocks_mulVec]
+  ext (i | i) <;> simp [Matrix.mulVec_diagonal, Function.comp_def]
+
+/-- The sparse homotopy writes one zero for each old slot and one product
+for each reciprocal slot. The old zero rows are emitted by selection. -/
+def runHomotopyRows {E : Type*} (indices : List E) (q t : E → R) : List R × ℕ :=
+  indices.foldr (fun i (out, muls) => (q i * t i :: out, muls + 1)) ([], 0)
+
+theorem runHomotopyRows_spec {E : Type*} (indices : List E) (q t : E → R) :
+    runHomotopyRows indices q t = (indices.map fun i => q i * t i, indices.length) := by
+  induction indices with
+  | nil => rfl
+  | cons i is ih =>
+    change (let (out, muls) := runHomotopyRows is q t; (q i * t i :: out, muls + 1)) = _
+    rw [ih]
+    rfl
+
+/-- Apply a prepared pair Jacobian using its two off-diagonal entries. -/
+def applyPairJacobian (ju jv du dv : R) : (R × R) × (ℕ × ℕ) :=
+  ((du + jv * dv, dv + ju * du), (2, 2))
+
+theorem applyPairJacobian_spec (u v du dv : R) :
+    applyPairJacobian (-2 * u) (-2 * v) du dv = (pairDifferential u v du dv, (2, 2)) := by
+  simp [applyPairJacobian, pairDifferential, sub_eq_add_neg]
+
 end Incidence.ReciprocalPartition
