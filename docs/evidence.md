@@ -147,7 +147,19 @@ The optimal positive-power count remains open. PR #79 was accepted at head
 
 The fixed square residual track checks the ambient derivation and both defect
 identities, the evaluated inverse-locus consequence, both dimension and degree
-profiles, and affine controls on the pinned toolchain. Independent review is
-pending. The analytically reviewed germ correspondence and block comparisons
-remain separate from this Lean evidence.
-[Exact statements and scope](../lean/README.md#algebraic-polynomial-lifts) · [Issue #80](https://github.com/barriecooper/computational-representation-theory/issues/80)
+profiles, and affine controls on the pinned toolchain. The researcher accepted
+PR #81 at head `29f483f55220ece2bf9f2e1c93aa07c0a7b0e4a5`, merged as
+`ab86c14326b2207b292598cf4588199a1e3308f0`. The analytic germ
+correspondence remains a reviewed mathematical argument.
+[Exact statements and scope](../lean/README.md#algebraic-polynomial-lifts) · [PR #81 acceptance](https://github.com/barriecooper/computational-representation-theory/issues/80#issuecomment-7340209546)
+
+
+### Ordered block polynomial lifts
+
+Issue #82 checks the mixed block field for a supplied parent order and explicit
+residual support. The Lean statements give its ambient defect identities,
+evaluated consistency, coordinate count and raw degree recurrence. The
+six-pair comparison uses the reviewed group degree formulas as labels.
+The exact degree of the expanded reciprocal update is also checked in Lean.
+Independent review of this implementation is pending.
+[Statement index](../lean/README.md#ordered-block-polynomial-lifts) · [Issue #82](https://github.com/barriecooper/computational-representation-theory/issues/82)
