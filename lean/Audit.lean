@@ -16,7 +16,8 @@ run_cmd do
     `Incidence.PrincipalEMLDiskPower, `Incidence.PrincipalEMLDiskPowerExamples,
     `Incidence.PrincipalEMLPeriodicity, `Incidence.PrincipalEMLPeriodicityExamples,
     `Incidence.HolomorphicEMLODE, `Incidence.HolomorphicEMLODEExamples, `Incidence.HolomorphicEMLLogBound,
-    `Incidence.PrincipalEMLBinaryScale, `Incidence.PrincipalEMLLogDiskPower, `Incidence.PrincipalEMLBoundary, `Incidence.PolynomialLift, `Incidence.PolynomialLiftDegree, `Incidence.BlockPolynomialLift,
+    `Incidence.PrincipalEMLBinaryScale, `Incidence.PrincipalEMLLogDiskPower, `Incidence.PrincipalEMLBoundary,
+    `Incidence.PrincipalEMLExhaustion, `Incidence.PolynomialLift, `Incidence.PolynomialLiftDegree, `Incidence.BlockPolynomialLift,
     `Incidence.BlockPolynomialLiftDegree, `Incidence.IndependentPairProfiles,
     `Incidence.IndependentPairDegree, `Incidence.PresentationContraction]
   for (name, _) in entries do

@@ -17,6 +17,7 @@ public import Incidence.HolomorphicEMLLogBound
 public import Incidence.PrincipalEMLBinaryScale
 public import Incidence.PrincipalEMLLogDiskPower
 public import Incidence.PrincipalEMLBoundary
+public import Incidence.PrincipalEMLExhaustion
 
 public import Incidence.PolynomialLift
 public import Incidence.PolynomialLiftDegree
