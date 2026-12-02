@@ -19,3 +19,7 @@ public import Incidence.PrincipalEMLLogDiskPower
 
 public import Incidence.PolynomialLift
 public import Incidence.PolynomialLiftDegree
+
+public import Incidence.BlockPolynomialLift
+public import Incidence.BlockPolynomialLiftDegree
+public import Incidence.IndependentPairProfiles

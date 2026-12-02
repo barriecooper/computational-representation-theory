@@ -159,7 +159,7 @@ def inverseField (F : Residual m) : InverseIndex m → Poly (InverseIndex m) :=
 def inverseDefect (F : Residual m) : Matrix (Fin m) (Fin m) (Poly (InverseIndex m)) :=
   inverseMatrix m * embeddedJacobian F - 1
 
-private theorem directional_matrix_mul {ι : Type*} (U : ι → Poly ι)
+theorem directional_matrix_mul {ι : Type*} (U : ι → Poly ι)
     (A B : Matrix (Fin m) (Fin m) (Poly ι)) :
     (A * B).map (directional U) =
       A.map (directional U) * B + A * B.map (directional U) := by

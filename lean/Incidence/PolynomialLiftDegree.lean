@@ -27,12 +27,12 @@ theorem totalDegree_pderiv_le (i : ι) (p : Poly ι) :
     Finsupp.sum_single_index (h := fun _ n => n) rfl] at h
   omega
 
-private theorem degree_add {p q : Poly ι} {n : ℕ}
+theorem degree_add {p q : Poly ι} {n : ℕ}
     (hp : p.totalDegree ≤ n) (hq : q.totalDegree ≤ n) :
     (p + q).totalDegree ≤ n :=
   (totalDegree_add _ _).trans (max_le hp hq)
 
-private theorem degree_mul {p q : Poly ι} {n k : ℕ}
+theorem degree_mul {p q : Poly ι} {n k : ℕ}
     (hp : p.totalDegree ≤ n) (hq : q.totalDegree ≤ k) :
     (p * q).totalDegree ≤ n + k :=
   (totalDegree_mul _ _).trans (Nat.add_le_add hp hq)
@@ -41,7 +41,7 @@ private theorem degree_embed {p : Poly (Base m)} {n : ℕ} (h : p.totalDegree �
     (embed (α := α) p).totalDegree ≤ n :=
   (totalDegree_rename_le _ _).trans h
 
-private theorem degree_det (A : Matrix (Fin m) (Fin m) (Poly ι)) {n : ℕ}
+theorem degree_det (A : Matrix (Fin m) (Fin m) (Poly ι)) {n : ℕ}
     (h : ∀ i j, (A i j).totalDegree ≤ n) :
     A.det.totalDegree ≤ m * n := by
   induction m with
@@ -57,7 +57,7 @@ private theorem degree_det (A : Matrix (Fin m) (Fin m) (Poly ι)) {n : ℕ}
     have hb := degree_mul (degree_mul hsign (h 0 j)) hminor
     simpa [Nat.succ_mul, Nat.add_comm] using hb
 
-private theorem degree_adjugate (A : Matrix (Fin m) (Fin m) (Poly ι)) {n : ℕ}
+theorem degree_adjugate (A : Matrix (Fin m) (Fin m) (Poly ι)) {n : ℕ}
     (h : ∀ i j, (A i j).totalDegree ≤ n) (i j : Fin m) :
     (A.adjugate i j).totalDegree ≤ (m - 1) * n := by
   cases m with
@@ -69,13 +69,13 @@ private theorem degree_adjugate (A : Matrix (Fin m) (Fin m) (Poly ι)) {n : ℕ}
     simpa using degree_mul hsign (degree_det (A.submatrix j.succAbove i.succAbove)
       (fun k l => h (j.succAbove k) (i.succAbove l)))
 
-private theorem degree_mulVec (A : Matrix (Fin m) (Fin m) (Poly ι))
+theorem degree_mulVec {r : ℕ} (A : Matrix (Fin r) (Fin m) (Poly ι))
     (v : Fin m → Poly ι) {n k : ℕ} (hA : ∀ i j, (A i j).totalDegree ≤ n)
-    (hv : ∀ j, (v j).totalDegree ≤ k) (i : Fin m) :
+    (hv : ∀ j, (v j).totalDegree ≤ k) (i : Fin r) :
     ((A *ᵥ v) i).totalDegree ≤ n + k :=
   totalDegree_finsetSum_le fun j _ => degree_mul (hA i j) (hv j)
 
-private theorem degree_matrixMul (A B : Matrix (Fin m) (Fin m) (Poly ι))
+theorem degree_matrixMul (A B : Matrix (Fin m) (Fin m) (Poly ι))
     {n k : ℕ} (hA : ∀ i j, (A i j).totalDegree ≤ n)
     (hB : ∀ i j, (B i j).totalDegree ≤ k) (i j : Fin m) :
     ((A * B) i j).totalDegree ≤ n + k :=
