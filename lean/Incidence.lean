@@ -24,3 +24,5 @@ public import Incidence.BlockPolynomialLift
 public import Incidence.BlockPolynomialLiftDegree
 public import Incidence.IndependentPairProfiles
 public import Incidence.IndependentPairDegree
+
+public import Incidence.PresentationContraction
