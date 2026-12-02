@@ -39,6 +39,8 @@ Reflecting $mS$ to perform the opposite subtraction would use $\exp(mS)$ as a ri
 
 ### A boundary bound for reachable logarithm operands
 
+Lean checks the two-sided estimate in [`slitPlane_boundary_bounds`](../lean/Incidence/PrincipalEMLBoundary.lean#L27), its circuit consequence in [`DefinedOn.exp_re_ge_boundary`](../lean/Incidence/PrincipalEMLBoundary.lean#L130), and the power obstruction in [`not_represents_power_final_exp`](../lean/Incidence/PrincipalEMLBoundary.lean#L191). The final-gate hypothesis requires its right wire to evaluate to one on the whole disk.
+
 Every reachable wire in a defined principal constant-one circuit is real on $0<x<2$, by induction. In particular a reachable right operand $V$ is positive on that interval and is holomorphic with values in the principal slit plane on $U$. Let $b=\sqrt{V(1)}>0$ and $H=\exp(\tfrac12\operatorname{Log}V)$. Then $\Re H>0$. Apply the classical [Schwarz lemma](https://www.iitg.ac.in/rksri/MA547%20Complex%20Analysis%20lecture%20notes%202025.pdf#page=74) to
 $$
 w\longmapsto \frac{H(1+w)-b}{H(1+w)+b}.
@@ -55,7 +57,7 @@ Y(x)\ge 2\log x-\log(4V(1)).
 $$
 Here $\exp A(x)>0$ and the upper bound on $V$ controls the negative logarithm. For any circuit wire $Y$, including a coordinate or constant leaf, this yields $\exp Y(x)\ge c x^2$ for some $c>0$ depending on the circuit and wire.
 
-Consequently $z^m$ for $m>2$ cannot be returned by a final $E(Y,1)$. In particular $mL$ itself cannot be a wire, regardless of how the shifted-log construction is rearranged. The power-two threshold is attained in both estimates. The inverse construction gives $V=z^{-2}$, which is principal-safe because $|2\arg z|<\pi$. It can be used in $E(1,V)=e+2L$. Subtract the fixed real shift $e$ by the strip shift and exponentiate on the left to produce $z^2$. The right operand $V(x)=x^{-2}$ has the limiting growth exponent two.
+Consequently $z^m$ for $m>2$ cannot be returned by a final $E(Y,1)$. In particular $mL$ itself cannot be a wire, regardless of how the shifted-log construction is rearranged. The power-two threshold is attained in both estimates. The inverse construction gives $V=z^{-2}$, which is principal-safe because $|2\arg z|<\pi$. It can be used in $E(1,V)=e+2L$. Subtract the fixed real shift $e$ by the strip shift and exponentiate on the left to produce $z^2$. The right operand $V(x)=x^{-2}$ has the limiting growth exponent two. Lean checks the inverse-square witness, its safety as a right operand, and its exact inverse-quadratic growth. The positive-square recipe above remains reviewed prose. [`exists_inverse_square_boundary_control`](../lean/Incidence/PrincipalEMLBoundary.lean#L244)
 
 For a general final gate $z^m=E(Y,V)$ the bound gives a necessary cancellation when $m>2$. Along $0<x<1$,
 $$
