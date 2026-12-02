@@ -217,4 +217,39 @@ def graphContraction {B E : Type*} [Fintype B] [Fintype E] [DecidableEq B] [Deci
   exact (PresentationContraction.Contraction.rowChange _ U V vu uv).trans
     (PresentationContraction.Contraction.append J D)
 
+theorem graphContraction_i₀_mulVec {B E : Type*} [Fintype B] [Fintype E]
+    [DecidableEq B] [DecidableEq E] (J : Matrix B B R) (D : Matrix E B R) (L Q : Matrix E E R)
+    (hQL : Q * L = 1) (hLQ : L * Q = 1) (w : B → R) :
+    (graphContraction J D L Q hQL hLQ).i₀ *ᵥ w = Sum.elim w (D *ᵥ w) := by
+  simpa [graphContraction, PresentationContraction.Contraction.rowChange_trans_i₀] using
+    PresentationContraction.Contraction.append_i₀_mulVec J D w
+
+theorem graphContraction_p₀_mulVec {B E : Type*} [Fintype B] [Fintype E]
+    [DecidableEq B] [DecidableEq E] (J : Matrix B B R) (D : Matrix E B R) (L Q : Matrix E E R)
+    (hQL : Q * L = 1) (hLQ : L * Q = 1) (z : B ⊕ E → R) :
+    (graphContraction J D L Q hQL hLQ).p₀ *ᵥ z = z ∘ Sum.inl := by
+  simpa [graphContraction, PresentationContraction.Contraction.rowChange_trans_p₀] using
+    PresentationContraction.Contraction.append_p₀_mulVec J D z
+
+theorem graphContraction_p₁_mulVec {B E : Type*} [Fintype B] [Fintype E]
+    [DecidableEq B] [DecidableEq E] (J : Matrix B B R) (D : Matrix E B R) (L Q : Matrix E E R)
+    (hQL : Q * L = 1) (hLQ : L * Q = 1) (z : B ⊕ E → R) :
+    (graphContraction J D L Q hQL hLQ).p₁ *ᵥ z = z ∘ Sum.inl := by
+  unfold graphContraction
+  exact PresentationContraction.Contraction.rowChange_append_p₁_mulVec _ _ _ _ _ _ _
+
+theorem graphContraction_i₁_mulVec {B E : Type*} [Fintype B] [Fintype E]
+    [DecidableEq B] [DecidableEq E] (J : Matrix B B R) (D : Matrix E B R) (L Q : Matrix E E R)
+    (hQL : Q * L = 1) (hLQ : L * Q = 1) (z : B → R) :
+    (graphContraction J D L Q hQL hLQ).i₁ *ᵥ z = Sum.elim z 0 := by
+  unfold graphContraction
+  exact PresentationContraction.Contraction.rowChange_append_i₁_mulVec _ _ _ _ _ _ _
+
+theorem graphContraction_h {B E : Type*} [Fintype B] [Fintype E] [DecidableEq B] [DecidableEq E]
+    (J : Matrix B B R) (D : Matrix E B R) (L Q : Matrix E E R)
+    (hQL : Q * L = 1) (hLQ : L * Q = 1) :
+    (graphContraction J D L Q hQL hLQ).h = fromBlocks 0 0 0 Q := by
+  unfold graphContraction
+  exact PresentationContraction.Contraction.rowChange_append_h _ _ _ _ _ _
+
 end Incidence.ReciprocalPartition
