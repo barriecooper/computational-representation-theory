@@ -6,7 +6,7 @@ public import Incidence.PolynomialCircuit
 
 namespace Incidence
 open Set Polynomial
-open scoped ENat
+open scoped ENat Topology
 
 structure PolynomialTemplate where
   Vertex : Type
@@ -147,6 +147,13 @@ theorem piecewisePower_on_disk (i : ℕ) :
     exact Set.disjoint_left.mp (powerDisk_disjoint hn) (Classical.choose_spec h) hx
   rw [piecewisePower, dite_eq_left h, he]
 
+theorem piecewisePower_holomorphic : DifferentiableOn ℂ piecewisePower (⋃ i, powerDisk i) := by
+  intro x hx
+  obtain ⟨i, hi⟩ := mem_iUnion.mp hx
+  have he : piecewisePower =ᶠ[𝓝 x] (fun y : ℂ => y ^ (2 ^ (i + 1))) :=
+    Filter.mem_of_superset (Metric.isOpen_ball.mem_nhds hi) (piecewisePower_on_disk i).symm
+  exact (((differentiableAt_id : DifferentiableAt ℂ id x).pow _).congr_of_eventuallyEq he).differentiableWithinAt
+
 theorem piecewisePower_pointCost {i : ℕ} {x : ℂ} (hx : x ∈ powerDisk i) :
     polynomialClass.pointCost (⋃ i, powerDisk i) piecewisePower x = ((i + 1 : ℕ) : ℕ∞) := by
   apply le_antisymm
@@ -171,6 +178,12 @@ theorem piecewisePower_no_uniform_budget (n : ℕ) :
   change polynomialClass.pointCost (⋃ i, powerDisk i) piecewisePower (((n + 1 : ℕ) : ℂ)) ≤ _ at hx
   rw [piecewisePower_pointCost (powerDisk_center n)] at hx
   exact (Nat.not_succ_le_self n) (by exact_mod_cast hx)
+
+theorem piecewisePower_pointwise_finite {x : ℂ} (hx : x ∈ ⋃ i, powerDisk i) :
+    polynomialClass.pointCost (⋃ i, powerDisk i) piecewisePower x ≠ ⊤ := by
+  obtain ⟨i, hi⟩ := mem_iUnion.mp hx
+  rw [piecewisePower_pointCost hi]
+  exact ENat.natCast_ne_top _
 
 theorem connected_local_polynomial {U : Set ℂ} {f : ℂ → ℂ}
     (hc : IsPreconnected U) (hn : U.Nonempty)

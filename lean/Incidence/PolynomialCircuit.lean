@@ -45,6 +45,28 @@ noncomputable def polynomialAt (v : V) : ℂ[X] :=
 termination_by (D.dag.rank v).val
 decreasing_by all_goals exact D.dag.operand_lt v _
 
+theorem eval_input {v : V} {a : Unit} (h : D.dag.node v = .input a) (x : ℂ) :
+    (D.polynomialAt v).eval x = x := by
+  rw [polynomialAt]
+  split <;> simp_all
+
+theorem eval_scalar {v : V} {c : ℂ} (h : D.dag.node v = .scalar c) (x : ℂ) :
+    (D.polynomialAt v).eval x = c := by
+  rw [polynomialAt]
+  split <;> simp_all
+
+theorem eval_gate {v : V} {op n} (h : D.dag.node v = .gate op n) (x : ℂ) :
+    (D.polynomialAt v).eval x =
+      op.apply ((D.polynomialAt (D.dag.operand v (D.port v h 0))).eval x)
+        ((D.polynomialAt (D.dag.operand v (D.port v h 1))).eval x) := by
+  rw [polynomialAt]
+  split
+  · simp_all
+  · simp_all
+  · rename_i op' n' he
+    obtain ⟨rfl, rfl⟩ := OperandNode.gate.inj (he.symm.trans h)
+    cases op' <;> simp [PolynomialOp.apply]
+
 noncomputable def polynomial : ℂ[X] := D.polynomialAt D.output
 
 noncomputable def evaluate (x : ℂ) : ℂ := D.polynomial.eval x

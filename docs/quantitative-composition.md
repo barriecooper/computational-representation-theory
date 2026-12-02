@@ -44,6 +44,8 @@ The sheaf colimit may require another sheafification of the presheaf union. In p
 
 ## Strict gaps in total polynomial circuits
 
+Lean checks the degree bound, the two disconnected controls, and the connected-domain and finite-global-cost conclusions for the total polynomial model. The sheaf colimit statement remains prose. [Declaration index](../lean/README.md#sections-and-intrinsic-localglobal-cost)
+
 Allow all finite unary-input, single-output arithmetic DAGs over $\mathbb C$ using binary addition, subtraction and multiplication and arbitrary scalar leaves, with designated output possibly a leaf. Scalar leaves carry no operation-gate charge. This convention gives no bound on scalar description length. Each DAG computes one fixed polynomial uniformly on its domain by topological evaluation. Domains are open subsets of $\mathbb C$, witnesses are holomorphic sections, and cost is the number of stored operation gates. The class permits arbitrary circuit composition and rewrites that yield another circuit of the same kind. For a circuit with $s$ gates the degree is at most $2^s$: after each gate the maximum degree so far can at most double, starting at at most one. This bound holds across all admissible DAGs, including circuits with cancellations, redundant gates or arbitrary scalar coefficients.
 
 Take two disjoint nonempty open disks and set $f(x)=x$ on the first and $f(x)=0$ on the second. Each piece has a zero-gate representation. A global representing polynomial would equal $x$ on the first open and hence everywhere by the polynomial identity principle, which contradicts the values on the second. Thus the uniform local cost is zero and the global cost is infinite.

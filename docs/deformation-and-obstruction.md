@@ -32,6 +32,8 @@ An observable can be globally defined by compatible local outputs even when inte
 
 ## A connected-domain gap with finite global cost
 
+This larger-class example remains reviewed prose. Lean checks the connected gap for the two-template class in the section notes. [Declaration index](../lean/README.md#sections-and-intrinsic-localglobal-cost)
+
 Allow all finite acyclic unary-input circuits over $\mathbb C$ built from binary multiplication, unary exponential and the multivalued unary logarithm (equation $\exp(z)=w$). Leaves are the input $x$ and arbitrary complex scalars. Scalar multiplication by a fixed nonzero constant is free, with its encoding outside this count. Each multiplication, exponential and logarithm costs one. The output may be any designated wire, up to free scalar scaling. A witness is a holomorphic assignment to the reachable gates on the domain. This class is closed under circuit substitution and includes arbitrary sharing. The cost convention concerns exact operation counts and gives no resource bound on scalar descriptions.
 
 On $U=\mathbb C^*$ let $f(x)=x^8$. On every small disk in $U$, use $\exp(8\log x)$ at cost two. Zero gates give a scaled input or a constant, and one gate cannot suffice locally: a product of scaled leaves has degree at most two, an exponential of a scaled leaf is entire and nonvanishing, and a scaled logarithm of a scaled input has derivative a constant multiple of $1/x$. These agree with $x^8$ on no nonempty open. A logarithm of a constant, when defined, is locally constant. For the exponential case equality on an open would extend to the entire plane and contradict the zero at the origin.

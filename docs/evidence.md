@@ -168,7 +168,7 @@ principal-safe operand.
 Issue #98 provides Lean evidence for the fixed stored-budget exhaustion
 statement from PR #79. The table normalization and realization preserve
 the partial principal evaluator, and finiteness yields a single witness at
-the same budget. [Exact Lean declarations](../lean/README.md#finite-principal-eml-tables-and-concentric-exhaustion)
+the same budget. The PR #99 connector query returned no runs, but the GitHub run record verifies a successful pull-request check at head `1e5499ad7ed4a3187f62507e3d561e9d3c896645`. [Exact-head CI](https://github.com/barriecooper/computational-representation-theory/actions/runs/46923231790) · [Exact Lean declarations](../lean/README.md#finite-principal-eml-tables-and-concentric-exhaustion)
 
 ### Algebraic polynomial lift certification
 
@@ -194,3 +194,7 @@ and the exact inverse-group cubic lower bound remain reviewed prose.
 Constant-pivot substitution and analytic germ correspondence remain outside
 the checked scope. [Re-review](https://github.com/barriecooper/computational-representation-theory/pull/83#issuecomment-7340760882) · [Acceptance](https://github.com/barriecooper/computational-representation-theory/issues/82#issuecomment-7340947890) · [CI](https://github.com/barriecooper/computational-representation-theory/actions/runs/46849526434)
 [Statement index](../lean/README.md#ordered-block-polynomial-lifts) · [Issue #82](https://github.com/barriecooper/computational-representation-theory/issues/82)
+
+## Section extension and local–global cost
+
+Issue #100 adds checked evidence for boundary transport, coherent assignment descent, holomorphic gluing and the punctured-plane logarithm obstruction. It checks intrinsic cost in fixed witness classes, including disconnected polynomial examples and the connected two-template gap. The larger connected circuit example and general sheafification remain reviewed prose. [Declaration index](../lean/README.md#sections-and-intrinsic-localglobal-cost) · [Issue #100](https://github.com/barriecooper/computational-representation-theory/issues/100)

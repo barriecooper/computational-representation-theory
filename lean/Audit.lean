@@ -19,7 +19,9 @@ run_cmd do
     `Incidence.PrincipalEMLBinaryScale, `Incidence.PrincipalEMLLogDiskPower, `Incidence.PrincipalEMLBoundary,
     `Incidence.PrincipalEMLExhaustion, `Incidence.PolynomialLift, `Incidence.PolynomialLiftDegree, `Incidence.BlockPolynomialLift,
     `Incidence.BlockPolynomialLiftDegree, `Incidence.IndependentPairProfiles,
-    `Incidence.IndependentPairDegree, `Incidence.PresentationContraction]
+    `Incidence.IndependentPairDegree, `Incidence.PresentationContraction,
+    `Incidence.Sections, `Incidence.IntrinsicCost, `Incidence.HolomorphicSections,
+    `Incidence.PolynomialCircuit, `Incidence.PolynomialLocalGlobal]
   for (name, _) in entries do
     let some index := env.getModuleIdxFor? name | continue
     let moduleName := env.header.moduleNames[index]!
