@@ -36,3 +36,4 @@ public import Incidence.PolynomialCircuit
 public import Incidence.PolynomialLocalGlobal
 
 public import Incidence.ReciprocalPartition
+public import Incidence.ReciprocalResidual
