@@ -1,6 +1,7 @@
 module
 
 public import Incidence.PrincipalEMLDiskPower
+public import Incidence.IntrinsicCost
 public import Mathlib.Data.Fintype.Sort
 public import Mathlib.Order.Prod.Lex.Basic
 
@@ -311,6 +312,23 @@ theorem hasBoundedPrincipalEML_oneDisk_iff (s : ℕ) (f : ℂ → ℂ) :
     obtain ⟨x, hx, hne⟩ := hbad T (Finset.mem_univ T)
     exact hne (hT x hx)
 
+
+/-- The fixed stored budget viewed through the witness class of finite tables. -/
+noncomputable def principalTableClass : WitnessClass ℂ ℂ where
+  Template := Σ n : ℕ, EMLTable n
+  cost := Sigma.fst
+  realizes T U f := ∀ x ∈ U, T.2.eval x = some (f x)
+  restrict hUV h x hx := h x (hUV hx)
+  congr he h x hx := (h x hx).trans (congrArg some (he hx))
+
+theorem principalTableClass_within_iff (s : ℕ) (U : Set ℂ) (f : ℂ → ℂ) :
+    principalTableClass.Within U f s ↔ HasBoundedPrincipalEML s U f := by
+  rw [hasBoundedPrincipalEML_iff_table]
+  constructor
+  · rintro ⟨⟨n, T⟩, hT, hn⟩
+    exact ⟨⟨⟨n, Nat.lt_succ_of_le hn⟩, T⟩, hT⟩
+  · rintro ⟨⟨n, T⟩, hT⟩
+    exact ⟨⟨n.val, T⟩, hT, Nat.le_of_lt_succ n.isLt⟩
 
 section Controls
 
