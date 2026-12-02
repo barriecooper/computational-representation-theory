@@ -11,3 +11,7 @@ public import Incidence.PrincipalEMLDiskPowerExamples
 public import Incidence.PrincipalEMLPeriodicityExamples
 
 public import Incidence.HolomorphicEMLODEExamples
+
+public import Incidence.HolomorphicEMLLogBound
+
+public import Incidence.PrincipalEMLBinaryScale

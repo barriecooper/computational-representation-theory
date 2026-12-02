@@ -388,11 +388,11 @@ theorem Compatible.power_multiplicity_bound (estimate : PolynomialMultiplicityEs
   rwa [Nat.mul_add, Nat.mul_one, Nat.add_comm (3 * g * g)]
 
 /-- A principal representation near zero supplies the trajectory on the full open safe locus. -/
-theorem Represents.power_multiplicity_bound (estimate : PolynomialMultiplicityEstimate.{u})
+theorem Represents.reachable_power_multiplicity_bound (estimate : PolynomialMultiplicityEstimate.{u})
     {n : ℕ} (hn : 0 < n) (hU : U ∈ nhds 0)
     (h : C.Represents s U (fun z => z ^ (2 ^ n : ℕ))) :
-    let g := C.dag.storedGateCount
-    2 ^ n ≤ 2 ^ (3 * g + 2) * (3 * g * (g + 1)) ^ (3 * g + 1) := by
+    let g := Fintype.card C.ODEGate
+    0 < g ∧ 2 ^ n ≤ 2 ^ (3 * g + 2) * (3 * g * (g + 1)) ^ (3 * g + 1) := by
   have hzero := Represents.definedOn C h 0 (mem_of_mem_nhds hU)
   have he : (C.principalCompatible s).value C.output =ᶠ[nhds 0] fun z => z ^ (2 ^ n : ℕ) :=
     Filter.eventually_of_mem hU fun z hz =>
@@ -401,6 +401,15 @@ theorem Represents.power_multiplicity_bound (estimate : PolynomialMultiplicityEs
     estimate hn (C.isOpen_defined s) hzero he
   have hp := Compatible.odeGate_card_pos_of_power C (C.principalCompatible s)
     hn (C.isOpen_defined s) hzero he
+  exact ⟨hp, hb⟩
+
+/-- A principal representation near zero supplies the trajectory on the full open safe locus. -/
+theorem Represents.power_multiplicity_bound (estimate : PolynomialMultiplicityEstimate.{u})
+    {n : ℕ} (hn : 0 < n) (hU : U ∈ nhds 0)
+    (h : C.Represents s U (fun z => z ^ (2 ^ n : ℕ))) :
+    let g := C.dag.storedGateCount
+    2 ^ n ≤ 2 ^ (3 * g + 2) * (3 * g * (g + 1)) ^ (3 * g + 1) := by
+  obtain ⟨hp, hb⟩ := Represents.reachable_power_multiplicity_bound C estimate hn hU h
   have hg := C.card_odeGate_le_storedGateCount
   dsimp only at hb ⊢
   refine hb.trans ?_
