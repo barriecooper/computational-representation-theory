@@ -620,3 +620,14 @@ multivalued-logarithm circuit control for $x^8$ remain prose. The latter
 requires a circuit semantics with holomorphic assignments and a separate
 classification of all witnesses with at most two charged gates.
 [Section notes](../docs/folding-and-sections.md) · [Larger circuit class](../docs/deformation-and-obstruction.md#a-connected-domain-gap-with-finite-global-cost) · [Issue #100](https://github.com/barriecooper/computational-representation-theory/issues/100)
+
+## Specialization and reciprocal obstructions
+
+[Incidence.Specialization](Incidence/Specialization.lean) checks coefficient
+specialization of polynomial readings, residuals and evaluated Jacobians.
+The scaled-row example gives extra solutions at zero and the duplicated row
+has a cokernel obstruction despite identical solutions. The graph append
+contracts in every fibre. The localized reciprocal section loses its witness
+at zero while its square reading extends algebraically. The
+[declaration index](../docs/specialization-certification.md) gives the
+explicit witness classes and schedule assumptions.
