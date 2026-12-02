@@ -46,6 +46,18 @@ presentations and arbitrary type-valued targets.
 
 The directed-cycle example and the general categorical comparison remain in the prose note.
 
+## Compositional representation and charged gluing
+
+| Declarations | Content |
+| --- | --- |
+| [`Composition`](Incidence/Composition.lean) | `Assignment.pullback_id` and `pullback_comp` use whole incidence maps. `Pushout.SpanMap.induced` acts on the pushout, and `pullbackPair` acts on compatible pairs. `assignmentEquiv_natural` and `assignmentEquiv_symm_natural` compare both directions. |
+| [`Composition`](Incidence/Composition.lean) | `Pushout.sectionEquiv` uses the same domain and boundary input on both sides, with paired readouts. `sectionEquiv_restrict` and `sectionEquiv_observe` specify restriction and observation. |
+| [`CompositionCost`](Incidence/CompositionCost.lean) | `Pushout.composed_within` constructs a fixed-template witness from internally compatible sections. `composed_budget` uses the general weighted sum bound and the exact interface discount when one leg is injective on both components. |
+| [`CompositionExample`](Incidence/CompositionExample.lean) | The shared prefix computes $y=x^2$ once. The outputs are $(y^2,y+y)$. The operand-indexed schedules execute the shared and duplicated readouts with respectively two and three multiplications, and one addition each. `sharedOccurrence_bijective` and `duplicatedOccurrence_bijective` match the instructions to the respective pushout occurrences. The instruction witness theorems check the operand value, operation selection and tag. The operation cost theorems identify the schedule totals with stored costs, and `shared_intrinsic` gives the finite cut. `no_glued_tag_mismatch` rules out gluing a specified pair whose occurrence tags differ despite matching vertices and readouts. |
+| [`CompositionCost`](Incidence/CompositionCost.lean) | `polynomial_intrinsic_union_of_overlap` reuses the left total polynomial circuit at the same budget when the overlap is nonempty and open. `holomorphic_readout_gluing` uses compatible differentiable lifts over an open cover. `log_readout_obstruction` and `log_uniform_budget_obstruction` give the punctured-plane controls in the fixed logarithm model. |
+
+The arithmetic count charges one addition or multiplication per occurrence in this serial arithmetic model. The analytic result concerns gluing the same observable across input domains. Its polynomial hypothesis supplies an actual reusable template. The logarithm gap applies to the class with two admitted templates and the direct wire disabled.
+
 ## Weighted stored cost
 
 The commission uses the baseline that includes the accepted pushout and

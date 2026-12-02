@@ -20,6 +20,7 @@ run_cmd do
     `Incidence.PrincipalEMLExhaustion, `Incidence.PolynomialLift, `Incidence.PolynomialLiftDegree, `Incidence.BlockPolynomialLift,
     `Incidence.BlockPolynomialLiftDegree, `Incidence.IndependentPairProfiles,
     `Incidence.IndependentPairDegree, `Incidence.PresentationContraction,
+    `Incidence.Composition, `Incidence.CompositionCost, `Incidence.CompositionExample,
     `Incidence.Sections, `Incidence.IntrinsicCost, `Incidence.HolomorphicSections,
     `Incidence.PolynomialCircuit, `Incidence.PolynomialLocalGlobal, `Incidence.ReciprocalPartition, `Incidence.ReciprocalResidual, `Incidence.ReciprocalDifferential, `Incidence.ReciprocalSchedule,
     `Incidence.WitnessBudget, `Incidence.ReciprocalBudget, `Incidence.ReciprocalLocalization,
