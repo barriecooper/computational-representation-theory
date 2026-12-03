@@ -3,6 +3,7 @@ module
 public import Std.Sat.CNF.Sat
 public import Incidence.Sections
 public import Incidence.EventObserver
+public import Incidence.EventScan
 
 @[expose] public section
 
@@ -317,12 +318,7 @@ inductive Event where
 
 namespace ObserverKernel
 
-def scanWith (stop : Bool) (test : α → σ → Bool × σ) :
-    List α → σ → Bool × σ
-  | [], state => (!stop, state)
-  | a :: as, state =>
-    let (ok, next) := test a state
-    if ok == stop then (stop, next) else scanWith stop test as next
+export Incidence.Instrumentation (scanWith filterWith)
 
 private theorem scanWith_all (test : α → σ → Bool × σ) (p : α → Bool)
     (h : ∀ a s, (test a s).1 = p a) (xs : List α) (state : σ) :
@@ -345,13 +341,6 @@ private theorem scanWith_any (test : α → σ → Bool × σ) (p : α → Bool)
     rw [← h a state]
     cases test a state with
     | mk ok next => cases ok <;> simp [ih]
-
-def filterWith (test : α → σ → Bool × σ) : List α → σ → List α × σ
-  | [], state => ([], state)
-  | a :: as, state =>
-    let (ok, next) := test a state
-    let (rest, final) := filterWith test as next
-    (if ok then a :: rest else rest, final)
 
 private theorem filterWith_rows (test : α → σ → Bool × σ) (p : α → Bool)
     (h : ∀ a s, (test a s).1 = p a) (xs : List α) (state : σ) :

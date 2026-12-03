@@ -24,6 +24,8 @@ run_cmd do
     `Incidence.Sections, `Incidence.IntrinsicCost, `Incidence.HolomorphicSections,
     `Incidence.PolynomialCircuit, `Incidence.PolynomialLocalGlobal, `Incidence.MulExpLog, `Incidence.BooleanCircuit,
     `Incidence.BoundedSAT, `Incidence.BoundedSATCost, `Incidence.BoundedSATExamples,
+    `Incidence.EventScan, `Incidence.EventExecution, `Incidence.EventExecutionExamples,
+    `Incidence.EventResources, `Incidence.EventStaging, `Incidence.BoundedSATObserverLaws,
     `Incidence.EventObserver, `Incidence.BoundedSATObserver, `Incidence.BoundedSATTrace, `Incidence.SATSummary, `Incidence.ReciprocalPartition, `Incidence.ReciprocalResidual, `Incidence.ReciprocalDifferential, `Incidence.ReciprocalSchedule,
     `Incidence.WitnessBudget, `Incidence.ReciprocalBudget, `Incidence.ReciprocalLocalization,
     `Incidence.ReciprocalComparison, `Incidence.ReciprocalEndpoints, `Incidence.PartitionSchedule,

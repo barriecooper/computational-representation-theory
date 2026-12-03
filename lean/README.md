@@ -720,3 +720,11 @@ The declarations are under `Incidence.BooleanCircuit`. The model, binary seriali
 - `SATSummary.eval_compile`, `pinned_query`, `card_relations` and `summary_bits` certify the pinning lower bound. `equality_clause_count`, `equality_clauses_binary`, `eval_equality` and `rectangle_count` certify the compact equality control.
 
 See the [representation, costs and benchmark](../docs/bounded-interface-sat.md).
+
+## Certified event observers and execution
+
+Import `Incidence.EventObserver`, `Incidence.EventExecution`, `Incidence.EventScan`,
+`Incidence.EventResources` and `Incidence.EventStaging` as needed for the generic
+laws. These modules build against Lean core. The Euclid example and the actual
+SAT instantiation are separate modules. The [module and theorem map](../docs/event-observer-laws.md)
+also records the runner boundary convention, source provenance and benchmark.

@@ -1,6 +1,7 @@
 import Incidence.BoundedSATExamples
 import Incidence.BoundedSATObserver
 import Std.Sat.CNF.Relabel
+import Incidence.EventStaging
 
 open Incidence.BoundedSAT Incidence.Instrumentation Std.Sat
 
@@ -148,7 +149,93 @@ def runCase (c : Case) (trials : Nat) : IO Unit := do
         toString trace.retainedRows, toString trace.largestTable,
         toString trace.peakRetainedBound, toString clockStep])
 
-def main : IO Unit := do
+/-- Alternate order for each pair so both paths run first equally often. -/
+def timedPair (reverseOrder : Bool) (a : Unit → α) (b : Unit → β) :
+    IO ((α × Nat) × (β × Nat)) := do
+  if reverseOrder then
+    let y ← timed b
+    let x ← timed a
+    return (x, y)
+  else
+    let x ← timed a
+    let y ← timed b
+    return (x, y)
+
+def comparisonRow (name : String) (trial : Nat) (pair : String)
+    (reverseOrder : Bool) (a b : Nat) : IO Unit :=
+  if trial < 2 then pure () else
+    IO.println s!"{name},{trial - 1},{pair},{reverseOrder},{a},{b}"
+
+private def stagedIteration : StagedStep Nat (Nat × List Nat) where
+  next n := some (n + 1)
+  emit n _ := (n, (List.range 24).map (n + ·))
+
+private def projectEven (event : Nat × List Nat) : Option Nat :=
+  if event.1 % 2 == 0 then some event.1 else none
+
+private def stagedEven : stagedIteration.Projection projectEven where
+  emit n _ := if n % 2 == 0 then some n else none
+  correct _ _ _ := rfl
+
+private abbrev sumEvents : EventObserver Nat :=
+  ⟨Nat, 0, (· + ·)⟩
+
+def stagedComparison : IO Unit := do
+  for trial in [:10] do
+    let swap := trial % 2 == 1
+    let fuel := 10000
+    let ((afterProjection, ta), (earlyProjection, tb)) ← timedPair swap
+      (fun _ => runObserved stagedIteration.step (sumEvents.project projectEven) fuel 0 0)
+      (fun _ => runObserved stagedEven.step (sumEvents.project id) fuel 0 0)
+    unless afterProjection == earlyProjection && afterProjection.1 == fuel do
+      throw (IO.userError "Selective projection disagrees")
+    comparisonRow "staged_iteration" trial "post_projection_vs_selective" swap ta tb
+    let (((observed, _), tc), (erased, td)) ← timedPair swap
+      (fun _ => runObserved stagedIteration.step (EventObserver.noOp _) fuel 0 ())
+      (fun _ => StagedStep.runErased stagedIteration.next fuel 0)
+    unless observed == erased && erased == fuel do
+      throw (IO.userError "Staged erasure disagrees")
+    comparisonRow "staged_iteration" trial "rich_noop_vs_erased" swap tc td
+
+def observerComparison : IO Unit := do
+  IO.println "case,trial,pair,reversed,first_variant_ns,second_variant_ns"
+  for c in cases do
+    let t := c.tree
+    unless t.validCheck do throw (IO.userError s!"Invalid case: {c.label}")
+    for trial in [:10] do
+      let swap := trial % 2 == 1
+      let ((a, ta), (b, tb)) ← timedPair swap (fun _ => legacyDecide t) (fun _ => t.decideSAT)
+      unless a == c.expected && a == b do
+        throw (IO.userError s!"Decision disagrees: {c.label}")
+      comparisonRow c.label trial "legacy_vs_noop" swap ta tb
+      let (((rows, counts), tc), ((bothRows, bothCounts, events), tp)) ← timedPair swap
+        (fun _ => t.observedCounts)
+        (fun _ => t.runWithObserver (Tree.countObserver.product (EventObserver.trace Tree.Event)))
+      unless rows.length == bothRows.length && observedCounters counts == observedCounters bothCounts &&
+          observedCounters (events.reverse.foldl Tree.countObserver.observe Tree.countObserver.initial)
+            == observedCounters counts do
+        throw (IO.userError s!"Product disagrees: {c.label}")
+      comparisonRow c.label trial "count_vs_product_trace" swap tc tp
+  let step (n : Nat) : AlgorithmStep Nat Nat := .event (n + 1) n
+  for trial in [:10] do
+    let swap := trial % 2 == 1
+    let fuel := 100000
+    let ((a, ta), ((b, _), tb)) ← timedPair swap
+      (fun _ => runPlain step fuel 0)
+      (fun _ => runObserved step (EventObserver.noOp Nat) fuel 0 ())
+    unless a == fuel && a == b do throw (IO.userError "Iterative result disagrees")
+    comparisonRow "iterate" trial "legacy_vs_noop" swap ta tb
+    let (((_, count), tc), ((_, (both, events)), tp)) ← timedPair swap
+      (fun _ => runObserved step (transitionCount Nat) fuel 0 0)
+      (fun _ => runObserved step ((transitionCount Nat).product (EventObserver.trace Nat))
+        fuel 0 (0, []))
+    unless count == fuel && count == both && count == events.length do
+      throw (IO.userError "Iterative count disagrees")
+    comparisonRow "iterate" trial "count_vs_product_trace" swap tc tp
+  stagedComparison
+
+def main (args : List String) : IO Unit := do
+  if args == ["--observer-comparison"] then return ← observerComparison
   IO.println ("case,trial,result,nodes,width,declared_variables,active_variables,validation_ns,legacy_solver_ns,total_solver_ns,legacy_count_ns,observer_count_ns,validated_solver_ns,intersections_ns," ++
     "rows_ns,local_filter_ns,joins_ns,root_ns,brute_ns,candidates,clause_checks,empty_clause_checks," ++
     "literal_inspections,pair_tests,bit_comparisons,retained_rows,largest_table,peak_retained_bound,observed_clock_step_ns")
