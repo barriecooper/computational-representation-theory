@@ -58,5 +58,10 @@ public def start : Config 4 1 := initial [1]
 #guard (runCompiledCosted walk rightDisplacements displacement 4 start 10).2 ==
   ⟨5, 4, 20, 2, 2, 2⟩
 
+#guard (runCompiledCosted walk Support.empty (transitionCount Packet) 0 start 7).2 ==
+  ⟨1, 0, 0, 0, 0, 0⟩
+#guard (runCompiledCosted walk rightDisplacements displacement 5 start 10).2 ==
+  ⟨6, 4, 20, 2, 2, 2⟩
+
 end Examples
 end Incidence.BoundedTM0

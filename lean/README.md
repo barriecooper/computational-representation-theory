@@ -735,7 +735,10 @@ also records the runner boundary convention, source provenance and benchmark.
 correspondence (`next_relative_iff`), bounded acceptance (`accepts_iff`),
 chronological trace certificate (`observed_legal`), observer specialisation
 (`compiled_agrees`, `compiled_count`, `compiled_add`), operational charges
-(`runFullCosted_charge`, `runCompiledCosted_eq`, `compiled_probe_bound`) and
+(`runFullCosted_result`, `runFullCosted_charge`, `runCompiledCosted_eq`,
+`compiled_transitions_eq_trace_length`, `compiled_transitions_le_fuel`,
+`compiled_transitions_independent`, `compiled_probe_bound`,
+`compiled_lookup_tape_bound`) and
 finite window (`Legal.window`, `window_at_horizon`, `window_width`).
 `Incidence.BoundedTM0Examples` checks fuel boundaries, tape extension and
 observer variants. [Model and tariff](../docs/bounded-tm0.md)

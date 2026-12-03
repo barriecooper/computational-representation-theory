@@ -48,7 +48,9 @@ granular proof replay remain separate projects.
 ## Operational tariff
 
 The operational cost interpreters return the machine and observer result
-alongside charges. `runFullCosted_charge` gives the full tariff, and
+alongside charges. `runFullCosted_result` identifies the full result with
+canonical observed execution for any incoming state. `runFullCosted_charge`
+gives the full tariff, and
 `runCompiledCosted_eq` gives the selected or erased tariff and its result
 agreement. The generic empty-support branch omits tags, masks, producers,
 packets and observer updates. Product observers share emission according to
@@ -61,6 +63,12 @@ additional classification probe with no tape update or packet creation.
 `compiled_probe_bound` bounds total probes between successful steps plus one
 and successful steps plus two, and by fuel plus one. The extra probe beyond
 the final classification is the failed successor test at early halt.
+`compiled_transitions_eq_trace_length` identifies the actual compiled
+transition charge with the chronological legal trace length.
+`compiled_transitions_le_fuel` bounds that count by fuel, and
+`compiled_transitions_independent` gives equality across support, observer and
+incoming state choices. `compiled_lookup_tape_bound` bounds the sum of state
+reads, the symbol-read upper bound and tape operations by `3 * fuel + 2`.
 
 Full emission charges one tag dispatch, the two producer units, one packet
 and one observer invocation per transition. The tag uses at most two
