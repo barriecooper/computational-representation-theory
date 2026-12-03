@@ -45,3 +45,34 @@ done
 ```
 
 Both source files include transitive axiom audits, including the upstream tableau root. The local controls use kernel-checked reductions. Frontier's actual deterministic `step` selects the unique action noncomputably, so the external controls use the checked step equation.
+
+## Ordered circuit and incidence transport
+
+[Issue #139](https://github.com/barriecooper/computational-representation-theory/issues/139) follows the accepted [PR #138](https://github.com/barriecooper/computational-representation-theory/pull/138). [CircuitTransport.lean](CircuitTransport.lean) maps the Frontier input prefix and gate suffix to local rows at the same wire numbers, with wire number as rank. Frontier's constants, NOT, AND and OR each translate to one row. The port-number list agrees exactly, including order and repetitions. Every stored entry gets a row, so fanout uses the same wire number and unused gates retain their rows. The selected output can be any in-range wire.
+
+The adapter requires `Program.IsCodeFrom signature n 0 gs` and an in-range output. Frontier's raw evaluator defaults to false for an absent argument slot, an out-of-range operand in the current prefix or an out-of-range output. The validity hypotheses exclude those cases. Frontier's gate and input equations make its trace a solution of the local row equations. The local rank-based uniqueness theorem identifies every wire with the local assignment, and the existing incidence equivalence transports that assignment to the typed presentation.
+
+For a fixed table, input length `n` and fuel `f`, the adapter uses the actual Frontier tableau at horizon `T = 2 * n + f + 3`. Its length-indexed input `x : Fin n → Bool` becomes `List.ofFn x` in Frontier and in the accepted local simulation theorem. Each wire evaluation is preserved, and local output true is equivalent to a legal accepting execution within fuel. Frontier's well-formedness and output-range theorems discharge the adapter's hypotheses on this circuit.
+
+With `G` upstream gate entries there are exactly `n + G` local rows, including the `n` input leaves. `G` includes constant entries, which become leaves under the local gate-count convention. Each translated gate entry has its original operand slots, with at most two per entry. For the writable tableau, `G = 2 + (T + 1) * blockSize 1 (Control q f) T`. The checked closed form expands the block size in the horizon and the exact control cardinality, which depends on fuel. Wire numbers and framing still need an encoding and charged serializer. The [local Tseitin theorem](../../docs/mathematics/boolean-sat/boolean-circuits.md#translation-and-encoding) applies to the resulting circuit. Frontier's succinct CNF comparison and effective generation remain separate.
+
+### Reproduce the circuit adapter
+
+Run from the same disposable Frontier workspace after the [pinned build and cache steps](#reproduce). Keep its Lake environment, and set `PROJECT` to the absolute repository path. The Lake invocation checks the earlier read-only source and compiles the writable source into the isolated module directory. The final check imports that exact writable object. The files themselves live outside the production Lake package.
+
+```sh
+export PROJECT
+export EXPERIMENT="$PROJECT/experiments/frontier-transport"
+export ARTIFACTS="$PWD/experiment-build"
+mkdir -p "$ARTIFACTS"
+lake env bash -c '
+  set -e
+  export LEAN_PATH="$ARTIFACTS:$LEAN_PATH:$PROJECT/lean/.lake/build/lib/lean"
+  cd "$EXPERIMENT"
+  time lean -DwarningAsError=true Transport.lean
+  time lean -DwarningAsError=true -o "$ARTIFACTS/WritableTransport.olean" WritableTransport.lean
+  time lean -DwarningAsError=true CircuitTransport.lean
+'
+```
+
+See the [validation record](../../docs/research/machine-foundation-validation.md#ordered-tableau-circuit-transport) for the measurements and audit scope.
