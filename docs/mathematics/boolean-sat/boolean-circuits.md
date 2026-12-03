@@ -30,6 +30,8 @@ For a binary serialization, encode `n + 1` with the Elias gamma code. Encode eac
 `2⌊log₂(n + 1)⌋ + 1 + 2(c + 1) + L(1 + w)`.
 The checked list bounds give `O((n + g + 1) log(n + 2))` bits. This is a prose derivation for the specified serialization. The Lean translation emits the CNF data structure. It visits every row and may scan up to `n` rows for each input representative lookup, with input-index comparisons and row access charged separately. Neither the output-length calculation nor the stored gate count gives a machine-model time bound for this implementation.
 
+For the writable Frontier tableau, the fixed-input theorem composes with the local legal-trace theorem for every finite table over the Boolean-coded alphabet. The declared range has size `V = n + G` for input length `n` and stored gate-entry count `G`. The exact polynomial for `G` includes the fuel-dependent control cardinality and both initial constants. The clause and literal bounds above apply with `V` as the row count. The isolated experiment checks the framing inequality at a supplied index width. Adding explicit input-fixing clauses and proving a charged encoded writer remain separate tasks. [Tableau CNF statements](../../../experiments/frontier-transport/README.md#local-tseitin-composition)
+
 Deterministic circuit evaluation takes a circuit and a specified input. Circuit satisfiability asks whether there exists an input with true output. Witness verification takes a proposed assignment and checks its local constraints and the output unit. A polynomial-time Turing reduction requires an effective encoding of circuit instances and a charged translation on that encoding.
 
 ## Limits and next milestones
