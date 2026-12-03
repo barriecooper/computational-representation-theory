@@ -26,6 +26,7 @@ run_cmd do
     `Incidence.BoundedSAT, `Incidence.BoundedSATCost, `Incidence.BoundedSATExamples,
     `Incidence.EventScan, `Incidence.EventExecution, `Incidence.EventExecutionExamples,
     `Incidence.EventResources, `Incidence.EventStaging, `Incidence.BoundedSATObserverLaws,
+    `Incidence.EventErasure, `Incidence.EventErasureCost, `Incidence.EventErasureExamples,
     `Incidence.EventObserver, `Incidence.BoundedSATObserver, `Incidence.BoundedSATTrace, `Incidence.SATSummary, `Incidence.ReciprocalPartition, `Incidence.ReciprocalResidual, `Incidence.ReciprocalDifferential, `Incidence.ReciprocalSchedule,
     `Incidence.WitnessBudget, `Incidence.ReciprocalBudget, `Incidence.ReciprocalLocalization,
     `Incidence.ReciprocalComparison, `Incidence.ReciprocalEndpoints, `Incidence.PartitionSchedule,
