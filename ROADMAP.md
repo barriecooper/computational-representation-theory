@@ -31,7 +31,7 @@ The researcher approved the post-PR #113 sequence. Each later stage needs a boun
 3. Pilot shared execution with the no-op and additive observers on bounded-interface SAT in Issue #119. Use the source assessment and checked laws when commissioning machine stepping. [Observer record](docs/certified-event-observers.md)
 4. Issue #121 checks observer transport, fusion and replay for transition and structural execution, with fuel segmentation, checked live resources and a staged instrumentation example. [Observer laws and extraction boundary](docs/event-observer-laws.md)
 5. Issue #123 derives event-kind and typed-field erasure from declared observer support. Check semantic equivalence, explicit instrumentation costs and native controls before machine formalisation. [Commission and evidence](docs/event-erasure.md)
-6. Develop deterministic machine configurations and tableau adjacency, and relate fuel to acceptance. Then specify effective uniform generators and bound their work, retaining the distinction between P and P/poly.
+6. Review the reuse-first assessment in Issue #125 and approve a machine foundation before implementation. The proposed order is bounded deterministic execution with certified observers, finite window and tableau adjacency, then effective uniform generation with explicit work bounds. Retain the distinction between P and P/poly. [Foundation assessment](docs/machine-foundation-assessment.md) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/125)
 7. Pursue proof complexity after the machine and uniformity foundations. Check relativization, natural proofs and algebrization where applicable before extrapolating lower bounds. The Boolean bridge gives no P versus NP inference.
 
 ## A+B commission

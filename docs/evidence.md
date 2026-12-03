@@ -1,5 +1,9 @@
 # Evidence index
 
+## Machine foundation assessment
+
+Issue #125 recommends a bounded observer adapter over pinned Mathlib TM0 and a review of CSLib/Frontier for later tableau transport. The pinned Mathlib executable smoke check passed. External Cook–Levin and uniform generation declarations have source evidence, with compatibility and transitive trust checks pending any adoption. Researcher approval precedes implementation. [Assessment](machine-foundation-assessment.md) · [Issue #125](https://github.com/barriecooper/computational-representation-theory/issues/125)
+
 ## Claim dependencies
 
 The statuses below apply to the exact scope in each row. “Checked” refers to the accepted Lean baseline or the separately identified upstream record. Checked results retain their stated model hypotheses. A conditionally checked result also assumes an external theorem, such as the multiplicity estimate. Reviewed prose has mathematical review and acceptance. Exploratory material proposes further results or comparisons, and a blocked claim depends on evidence still missing. See the [analytic source audit and proposed commissions](formalisation-readiness.md) for the earlier dependency audit and commission sequence.
