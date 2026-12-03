@@ -1,6 +1,6 @@
 # Global EML recursion, domains and branch cost
 
-This note addresses [Issue #21](https://github.com/barriecooper/computational-representation-theory/issues/21), extending the [global polynomial obstruction and integer synthesis](global-eml-and-integer-exponents.md). The new arguments are unformalised. Costs count reachable EML gates unless stated otherwise.
+This note addresses [Issue #21](https://github.com/barriecooper/computational-representation-theory/issues/21), extending the [global polynomial obstruction and integer synthesis](global-eml-and-integer-exponents.md). The unrestricted holomorphic-witness and description-cost arguments here remain prose. The separate checked principal evaluator and its disk bounds use one fixed branch. [Principal statements](../lean/statements/eml.md#principal-eml-evaluation) Costs count reachable EML gates unless stated otherwise.
 
 ## Exact recursion
 

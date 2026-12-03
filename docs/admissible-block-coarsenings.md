@@ -1,6 +1,6 @@
 # Admissible block coarsenings and resource profiles
 
-Exploratory prose for [Issue #64](https://github.com/barriecooper/computational-representation-theory/issues/64), building on the reviewed [SCC differential lifts](block-differential-lifts.md). All degrees below are total degrees in the retained ambient coordinates, before imposing consistency relations.
+Exploratory prose for [Issue #64](https://github.com/barriecooper/computational-representation-theory/issues/64), building on the reviewed [SCC differential lifts](block-differential-lifts.md). All degrees below are total degrees in the retained ambient coordinates, before imposing consistency relations. The mixed analytic profiles remain reviewed prose. Later Lean work certifies selected fixed ordered blocks and independent-pair reciprocal transports, with their own hypotheses and tariffs. [Checked blocks](../lean/statements/transformations.md#ordered-block-polynomial-lifts) · [Checked transports](reciprocal-partition-certification.md)
 
 ## Which blocks can be merged?
 

@@ -1,6 +1,6 @@
 # Effective multiplicity bounds and direct EML circuits
 
-This note extends the [global cost and parameter jet results](global-cost-and-parameter-jets.md) in the scope of [Issue #15](https://github.com/barriecooper/computational-representation-theory/issues/15). The project arguments are unformalised. Bounds imported from the multiplicity literature and the upstream Lean-checked gadget are identified where used.
+This note extends the [global cost and parameter jet results](global-cost-and-parameter-jets.md) in the scope of [Issue #15](https://github.com/barriecooper/computational-representation-theory/issues/15). This note records the prose treatment. The separate checked holomorphic EML encoding and near-zero lower bound retain the lift hypotheses and the explicit external multiplicity premise respectively. [Checked conditional bound](../lean/statements/eml.md#conditional-multiplicity-lower-bound) Bounds imported from the multiplicity literature and the upstream Lean-checked gadget are identified where used.
 
 ## Addition, subtraction and free affine wires
 

@@ -1,6 +1,6 @@
 # Finite presentations, representation spaces and gluing
 
-This note addresses the first stage of the [research programme](programme.md). The propositions below have elementary, unformalised proofs. They concern a fixed signature and a fixed semantic model. The choices of syntax, morphisms and cost are working choices for this note.
+This note addresses the first stage of the [research programme](programme.md). The concrete finite incidence, type-valued assignment and weighted gluing results have Lean counterparts. The broader categorical formulation and feedback discussion remain prose. [Checked incidence statements](../lean/statements/incidence.md#concrete-pushouts-and-assignment-gluing) They concern a fixed signature and a fixed semantic model. The choices of syntax, morphisms and cost are working choices for this note.
 
 ## Presentations and maps
 

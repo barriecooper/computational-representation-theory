@@ -1,6 +1,6 @@
 # Principal local powers with an explicit encoding
 
-This note addresses [Issue #25](https://github.com/barriecooper/computational-representation-theory/issues/25). Work with the direct constant-one EML gate $E(u,v)=\exp(u)-\operatorname{Log}v$, where $\operatorname{Log}$ is the holomorphic principal logarithm off the nonpositive real axis. The input base point is $1$, and $m=2^n$ for an integer $n\ge1$. The new arguments are unformalised.
+This note addresses [Issue #25](https://github.com/barriecooper/computational-representation-theory/issues/25). Work with the direct constant-one EML gate $E(u,v)=\exp(u)-\operatorname{Log}v$, where $\operatorname{Log}$ is the holomorphic principal logarithm off the nonpositive real axis. The input base point is $1$, and $m=2^n$ for an integer $n\ge1$. The new arguments are unformalised. The encoding and explicit decoding argument here remain prose. Separate Lean developments check principal fragments and fixed-disk power bounds with the stated gate costs. [Checked principal statements](../lean/statements/eml.md#principal-eml-fragments)
 
 ## Pinned multiplication at the base point
 

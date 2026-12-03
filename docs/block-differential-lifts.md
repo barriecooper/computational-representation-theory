@@ -1,6 +1,6 @@
 # Polynomial differential lifts by strongly connected components
 
-Exploratory prose for [Issue #62](https://github.com/barriecooper/computational-representation-theory/issues/62), building on the [regular implicit lift](regular-implicit-differential-presentations.md) accepted in [PR #61](https://github.com/barriecooper/computational-representation-theory/pull/61). The arguments were independently reviewed and accepted in [PR #63](https://github.com/barriecooper/computational-representation-theory/pull/63).
+Exploratory prose for [Issue #62](https://github.com/barriecooper/computational-representation-theory/issues/62), building on the [regular implicit lift](regular-implicit-differential-presentations.md) accepted in [PR #61](https://github.com/barriecooper/computational-representation-theory/pull/61). The arguments were independently reviewed and accepted in [PR #63](https://github.com/barriecooper/computational-representation-theory/pull/63). The later Lean development checks fixed ordered block recursion, consistency and degree bounds. The analytic correspondence and general construction discussion here remain reviewed prose. [Checked ordered blocks](../lean/statements/transformations.md#ordered-block-polynomial-lifts)
 
 ## Graph and regularity
 

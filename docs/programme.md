@@ -40,7 +40,7 @@ The [original checkpoint](https://github.com/barriecooper/computational-represen
 
 ## Deferred EML questions
 
-- Determine the optimal positive-power cost at $r=1$, where zero lies on the boundary. Lean checks the uniform logarithmic inverse-power construction, the restricted final pure-exponential obstruction and fixed-budget exhaustion. Cancellation and most-index counting remain reviewed prose. [Boundary evidence](evidence.md#radius-one-boundary)
+- Determine the optimal positive-power cost at $r=1$, where zero lies on the boundary. Lean checks the uniform logarithmic inverse-power construction, the restricted final pure-exponential obstruction and fixed-budget exhaustion. Lean also checks final-gate cancellation and a finite most-index inequality in the constant-one stored-budget class. The asymptotic most-index corollary is derived in prose. [Checked finite statements and scope](../lean/statements/eml.md#radius-one-boundary-growth) [Boundary evidence](evidence.md#radius-one-boundary)
 - Extend the periodicity analysis to general polynomial outputs.
 - Verify the external multiplicity and exponential independence theorems in the required scope. The [external permanent certificate and adapter](https://github.com/barriecooper/eml-theory/issues/24) remain an independent blocker for the conditional permanent transfer.
 - Analyse effective scalar synthesis and branch description costs alongside gate counts.

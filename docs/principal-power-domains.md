@@ -1,6 +1,6 @@
 # Domains of principal EML power circuits
 
-This note addresses [Issue #29](https://github.com/barriecooper/computational-representation-theory/issues/29). Use direct EML with only the scalar $1$, no free affine wires, and holomorphic principal log off the nonpositive real axis. A circuit on an open domain must be defined at every reachable gate. The arguments below are unformalised. Write $m=2^n$ with $n\ge1$ unless otherwise stated.
+This note addresses [Issue #29](https://github.com/barriecooper/computational-representation-theory/issues/29). Use direct EML with only the scalar $1$, no free affine wires, and holomorphic principal log off the nonpositive real axis. A circuit on an open domain must be defined at every reachable gate. The prose includes earlier constructions and exploratory boundary arguments. Lean checks the positive-power radius threshold, fixed-radius positive and radius-one inverse upper bounds, and the specific boundary cancellation and finite counting statements linked below. The optimal radius-one positive-power rate remains open. [Current Lean statements](../lean/statements/eml.md#principal-eml-periodicity-and-the-sharp-radius) Write $m=2^n$ with $n\ge1$ unless otherwise stated.
 
 ## A fast construction away from zero
 

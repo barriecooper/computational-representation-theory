@@ -1,6 +1,6 @@
 # Quantitative composition and local–global cost
 
-This note develops stage 3 of the [research programme](programme.md). The proofs are elementary and unformalised. Gate counts refer to the indicated exact arithmetic model or the fixed weighted incidence syntax.
+This note develops stage 3 of the [research programme](programme.md). Lean checks the ordered unfolding counts, finite-budget cuts and the indicated total polynomial controls. The checked charged gluing comparison requires compatible witnesses and explicit cost hypotheses. General cost presheaf and sheaf claims remain prose. [Checked gluing](../lean/statements/incidence.md#compositional-representation-and-charged-gluing) · [Checked unfolding](../lean/statements/incidence.md#ordered-operand-dags-and-unfolding-counts) Gate counts refer to the indicated exact arithmetic model or the fixed weighted incidence syntax.
 
 ## Exact unfolding counts
 

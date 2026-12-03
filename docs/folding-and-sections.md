@@ -1,6 +1,6 @@
 # Coherent folding, sections and extension
 
-This note develops stage 2 of the [research programme](programme.md), using the finite incidence presentations of the [foundational note](presentations-and-gluing.md). Its propositions have elementary, unformalised proofs. The chosen domains and admissible cost class are specified below.
+This note develops stage 2 of the [research programme](programme.md), using the finite incidence presentations of the [foundational note](presentations-and-gluing.md). Lean checks the concrete finite fold and assignment descent, boundary restriction and transport, and compatible holomorphic gluing. General sheafification and the category of extensions remain prose. [Checked section statements](../lean/statements/incidence.md#sections-and-intrinsic-localglobal-cost) The chosen domains and admissible cost class are specified below.
 
 ## Folding and finite unfolding
 

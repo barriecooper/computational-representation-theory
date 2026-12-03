@@ -1,6 +1,6 @@
 # Global circuit cost and regular EML parameter jets
 
-This checkpoint strengthens two results of the [deformation note](deformation-and-obstruction.md). Both proofs are unformalised.
+This checkpoint strengthens two results of the [deformation note](deformation-and-obstruction.md). The unbounded-gap argument and all-orders jet calculation remain prose. Lean separately checks the finite connected $x^8$ gap in the specified MEL model. [Finite checked gap](../lean/statements/incidence.md#connected-multiplication-exponential-logarithm-gap)
 
 ## Unbounded global cost on the punctured plane
 

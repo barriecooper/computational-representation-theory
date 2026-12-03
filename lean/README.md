@@ -1,4 +1,81 @@
-# Lean statements and verification
+# Use and verify the Lean library
+
+## Reproduce the verification
+
+Install [Elan](https://github.com/leanprover/elan) and make its `lean` and `lake` shims available on your shell path. With GitHub access to this repository, start from a fresh checkout. Elan selects Lean 4.36.0 from the [toolchain file](lean-toolchain). Lake resolves Mathlib at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` and its dependencies from the [committed manifest](lake-manifest.json).
+
+```sh
+git clone https://github.com/barriecooper/computational-representation-theory.git
+cd computational-representation-theory/lean
+lean --version
+lake exe cache get \
+  Mathlib.Basic.Finite.Prod \
+  Mathlib.Basic.Finite.Sum \
+  Mathlib.Basic.Finite.Sigma \
+  Mathlib.SetTheory.Cardinal.Finite \
+  Mathlib.Algebra.Order.BigOperators.Group.Finset \
+  Mathlib.Algebra.BigOperators.Fin \
+  Mathlib.Analysis.SpecialFunctions.Complex.Analytic \
+  Mathlib.Analysis.Complex.Schwarz \
+  Mathlib.Computability.TuringMachine.PostTuringMachine \
+  Mathlib.Algebra.DualNumber \
+  Mathlib.CategoryTheory.Category.Basic \
+  Mathlib.Algebra.Order.Pi \
+  Mathlib.RingTheory.Localization.Away.Basic \
+  Mathlib.Algebra.MvPolynomial.PDeriv \
+  Mathlib.LinearAlgebra.Matrix.Adjugate \
+  Mathlib.LinearAlgebra.Matrix.NonsingularInverse \
+  Mathlib.Algebra.MvPolynomial.NoZeroDivisors \
+  Mathlib.Data.Matrix.Block
+lake build
+lake env lean Audit.lean
+git diff --exit-code -- lean-toolchain lake-manifest.json
+```
+
+For an exact historical reproduction, check out the commit being reviewed before running the commands in `lean/`. The [CI workflow](../.github/workflows/lean.yml) uses the same cache roots and build and audit. The audit checks transitive axioms for imported Incidence declarations, including generated declarations, allowing `propext`, `Classical.choice` and `Quot.sound`. The cache fetch is separate from the source build. Record setup and cache acquisition separately from compilation, incremental checks and proof development.
+
+## Run a small example
+
+Save this as `ObserverDemo.lean` and run `lake env lean ObserverDemo.lean` from the directory containing your Lake project. Both runs use the same Euclidean divisions. One returns the greatest common divisor and the division count, and the other reads the quotients in chronological order.
+
+```lean
+import Incidence.EventExecutionExamples
+
+open Incidence.Instrumentation
+
+#eval euclidCount 21 13
+#guard euclidCount 21 13 == (1, 6)
+#eval (runEuclid quotientObserver 21 13).2.reverse
+#guard (runEuclid quotientObserver 21 13).2.reverse == [1, 1, 1, 1, 1, 2]
+```
+
+Explore the [Euclid proof and controls](Incidence/EventExecutionExamples.lean), the [selected and erased countdown](Incidence/EventErasureExamples.lean) or the [Boolean circuit examples](Incidence/BooleanCircuit.lean). The [erasure benchmark](../docs/event-erasure.md#native-comparison) and [SAT benchmark](../docs/bounded-interface-sat.md#benchmark) describe source tariffs and measured native runs.
+
+## Use a module from another Lean project
+
+Use a checkout at the revision you want to depend on. Copy its `lean/lean-toolchain` into a separate consumer directory and create this `lakefile.toml`, substituting the absolute path to the producer’s `lean/` directory.
+
+```toml
+name = "observer_consumer"
+
+[[require]]
+name = "incidence"
+path = "/absolute/path/to/computational-representation-theory/lean"
+```
+
+From the consumer, run the following and save the example above there. The consumer and producer must agree on the dependency pins. The Lake commands can acquire missing dependencies or build missing modules.
+
+```sh
+lake update
+lake build Incidence.EventExecutionExamples
+lake env lean ObserverDemo.lean
+```
+
+The example was tested in a new consumer project with the matching dependencies and build cache already available, using `MATHLIB_NO_CACHE_ON_UPDATE=1 lake update` to skip Mathlib’s automatic cache download. For a read-only home, point `MATHLIB_CACHE_DIR` at a writable cache directory when fetching.
+
+This is same-pin source reuse through a local Lake dependency. An `import` selects a module once Lake can resolve its package. Reusing distributed prebuilt modules and installing independently replayable certificates require the separate [downstream release checks](../docs/release-readiness.md#downstream-reuse).
+
+## Statement reference
 
 The statement references describe the accepted scope at [the post-PR #128 baseline](https://github.com/barriecooper/computational-representation-theory/commit/1bf2363a34ed8c1101c9b4eb9e980af6cf5ccfff). Checked claims retain their model hypotheses. Conditional checked claims also take an explicit external premise. Use the [mathematical reading paths](../docs/paper-outlines.md) for examples and the [evidence record](../docs/evidence.md) for review and source provenance.
 
@@ -7,31 +84,6 @@ The statement references describe the accepted scope at [the post-PR #128 baseli
 - [Quantitative transformations](statements/transformations.md)
 - [Boolean circuits and bounded-interface SAT](statements/boolean-sat.md)
 - [Certified observers and bounded TM0](statements/execution.md)
-
-## Reproduce the verification
-
-The accepted baseline pins Lean to `leanprover/lean4:v4.36.0` and Mathlib to
-`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. See the [toolchain file](lean-toolchain)
-and [manifest](lake-manifest.json). With Elan available, run from this directory. Elan reads the toolchain pin
-and Lake materialises Mathlib and its dependencies from the committed
-manifest.
-
-```sh
-lean --version
-lake build
-lake env lean Audit.lean
-git diff --exit-code -- lean-toolchain lake-manifest.json
-```
-
-For a Codex Cloud workspace with a read-only home, place the Lean v4.36.0
-release under a writable workspace directory, add its `bin` directory to
-`PATH`, and set `MATHLIB_CACHE_DIR` to a writable directory. The same
-commands then work with the release binaries directly. For a cold checkout, use the cache command in the [Lean workflow](../.github/workflows/lean.yml) before building. Its module list is the maintained list of pinned Mathlib cache entry points.
-
-Record toolchain setup and cache retrieval, cold compilation, incremental checks, audit and proof development separately. The CI job has a ten-minute limit and runs the same build and audit. The
-audit checks all declarations belonging to the imported `Incidence`
-modules, including generated declarations, and rejects any transitive
-axiom other than `propext`, `Classical.choice` or `Quot.sound`.
 
 ## Links from the earlier theorem map
 

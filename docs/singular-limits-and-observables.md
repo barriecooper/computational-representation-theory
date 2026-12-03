@@ -1,6 +1,6 @@
 # Singular limits of differential lifts and extension of observables
 
-Exploratory, unformalised proofs for [Issue #68](https://github.com/barriecooper/computational-representation-theory/issues/68). We use the fixed raw block construction of [regular deformation and specialization](regular-deformation-and-specialization.md). For the distinction between sections and special fibres, see [deformation and obstruction](deformation-and-obstruction.md).
+Exploratory, unformalised proofs for [Issue #68](https://github.com/barriecooper/computational-representation-theory/issues/68). We use the fixed raw block construction of [regular deformation and specialization](regular-deformation-and-specialization.md). For the distinction between sections and special fibres, see [deformation and obstruction](deformation-and-obstruction.md). Later Lean work checks specific specialization examples, including the loss of a reciprocal witness while its square reading extends. The analytic limit arguments below remain prose. [Checked specialization](specialization-certification.md)
 
 ## States, fields and limits
 

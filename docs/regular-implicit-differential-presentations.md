@@ -1,6 +1,6 @@
 # Regular implicit presentations as polynomial differential systems
 
-Exploratory mathematics for [Issue #59](https://github.com/barriecooper/computational-representation-theory/issues/59). State coordinates and polynomial degrees refer to a chosen presentation and a chosen regular germ.
+Reviewed prose on analytic regular germs for [Issue #59](https://github.com/barriecooper/computational-representation-theory/issues/59). State coordinates and polynomial degrees refer to a chosen presentation and a chosen regular germ. Later Lean work checks the algebraic defect, consistency and dimension/degree statements for fixed square polynomial systems. The analytic germ correspondence below is a reviewed argument. [Checked polynomial lifts](../lean/statements/transformations.md#algebraic-polynomial-lifts)
 
 ## Local correspondence
 
@@ -58,7 +58,7 @@ There is a serial gluing case with an explicit comparison. Suppose $F(x,y)=0$ an
 
 | Claim | Dependencies | Status |
 | --- | --- | --- |
-| Local branch and trajectory correspondence | Holomorphic implicit function and ODE theorems, adjugate identity, scalar linear uniqueness | Prose proof, pending independent review |
+| Local branch and trajectory correspondence | Holomorphic implicit function and ODE theorems, adjugate identity, scalar linear uniqueness | Reviewed prose proof at the regular germ scope |
 | State and degree bounds, inverse lift | Determinant expansion, product rule, matrix linear uniqueness | Prose derivations, pending review |
 | Restriction, observables and serial gluing | Regular graph correspondence, block determinant, chain rule | Proved for the stated case |
 | General incidence transformations, cyclic analytic closure and global extension | Admissible morphisms, closure hypotheses and continuation data | Open beyond the cases described |
