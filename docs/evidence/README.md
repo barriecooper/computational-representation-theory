@@ -4,7 +4,7 @@ Use this record to trace checked claims to their accepted revisions and to disti
 
 ## Machine foundation assessment
 
-Issue #131 checks a concrete same-pin CSLib single-tape to local TM0 transport, including the exact and insufficient fuel boundaries and both terminal outcomes. Both legacy tableau satisfiability equivalences passed a same-pin axiom audit. The wider Frontier and effective generator evidence remains partial, with the required declaration audits open. [Validation and reproduction](../research/machine-foundation-validation.md) · [Issue #131](https://github.com/barriecooper/computational-representation-theory/issues/131)
+Issue #131 checks a concrete same-pin CSLib single-tape to local TM0 transport, including the exact and insufficient fuel boundaries and both terminal outcomes. Both legacy tableau satisfiability equivalences passed a same-pin axiom audit. In the follow-up, standard Lake cache restoration let the project-pin Frontier build reach a concrete CSLib probability prerequisite failure. The target tableau and effective generator declaration audits remain open. [Validation and reproduction](../research/machine-foundation-validation.md) · [Issue #131](https://github.com/barriecooper/computational-representation-theory/issues/131)
 
 Issue #127 adds a finite table over pinned Mathlib TM0, bounded legal acceptance, certified observer selection and absolute tape-window invariance. The operational tariff separates transition, probe and instrumentation work. [Pilot evidence](../mathematics/execution/bounded-tm0.md) · [Issue #127](https://github.com/barriecooper/computational-representation-theory/issues/127)
 

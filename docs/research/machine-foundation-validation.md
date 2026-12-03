@@ -2,7 +2,178 @@
 
 [Issue #131](https://github.com/barriecooper/computational-representation-theory/issues/131) · [Source assessment](machine-foundation-assessment.md) · [Local machine semantics](../mathematics/execution/bounded-tm0.md)
 
-Lean 4.36.0 checks a finite two-input control from CSLib’s single-tape transition to the local bounded TM0 runner. The same project pin also checks the legacy V1 tableau satisfiability equivalences for its own nondeterministic model. Frontier’s deterministic tableau consumes a different, multitape machine and remains a candidate pending its build and declaration audits. A representation theorem and researcher approval gate any dependency choice.
+Lean 4.36.0 checks a finite two-input control from CSLib’s single-tape transition to the local bounded TM0 runner. The same project pin also checks the legacy V1 tableau satisfiability equivalences for its own nondeterministic model. Frontier’s deterministic tableau consumes a different, multitape machine. A Lake trial on the project pin reached a specific Mathlib API mismatch before the target could build. A representation theorem and researcher approval gate any dependency choice.
+
+## Follow-up tableau import checkpoint
+
+PR #132 was accepted and merged at `1577d4643aeb755b75b8ad59cb68a49e0a9f90e0`. The follow-up targets only the module containing `evalOutput_gates`. [Researcher acceptance and commission](https://github.com/barriecooper/computational-representation-theory/issues/131#issuecomment-7388690869)
+
+The same running Cloud instance and configuration version persisted from the previous trial. The workspace still held the original Lean 4.36.0 executable outside PATH, the prebuilt project Mathlib cache, and the previous disposable checkouts. There was no refreshed native Frontier toolchain. The current configuration version matched the published version. At the start, overlay space was 1.9 GiB and the CPU quota was two cores. The former temporary legacy toolchain was archived and verified locally to make 3.6 GiB available, without a new toolchain download.
+
+| Route | Acquisition decision |
+| --- | --- |
+| Native Frontier, Lean 4.37.0-rc1 and its unchanged manifest | The archived native checkout retained 393 Mathlib object files in the estimated target closure, with 2,378 missing. Its two configured artifact-cache origins still failed at the proxy with `curl: (56) CONNECT tunnel failed, response 403`. The prior native toolchain had taken about 3.3 GiB unpacked. A 659,694,066-byte download and another partial native build had no new cache or resource basis. |
+| Project Lean 4.36.0, disposable Lake manifest | The estimated target closure contained 2,769 Mathlib modules, of which 2,517 had object files in the project cache. The standard cache service returned HTTP 200 for the exact missing `PFunctor.Univariate.Basic` artifact, and the explicit root request downloaded all 3,060 archives in 25.9 seconds (184 MiB), including Mathlib dependency archives. Lake restored the archives in the isolated checkout. The extraction phase reported 15.3 seconds. |
+
+Coverage counts come from walking imports transitively from `CslibFrontier.Computability.Circuit.Boolean.Tableau.Correct` in each pinned source tree, excluding block comments and counting existing `.olean` files at the matching pin. They are estimates of coverage. Lake determines actual compatibility and freshness. The cache was already configured for the project, but requesting the explicit Mathlib roots and narrowing the Frontier target changed the inputs to this trial.
+
+### Result and next decision
+
+The project-pin Lake build exited 1 after 67.9 seconds, with 69 external module artifacts present. The first required failure was:
+
+```text
+error: Cslib/Probability/PMF.lean:59:8: Unknown constant `Finset.ne_empty_iff_nonempty`
+Some required targets logged failures:
+- Cslib.Probability.PMF
+error: build failed
+```
+
+The dependency path runs through `Tableau.Correct` → Boolean `EvaluationTime` → encoding `EvaluationTime` → multitape `Complexity.PolyTime.List` → `Internal.DegreeClosure` → `Internal.KernelAppend` → `Machine.Sequential` → Frontier `Probability.PMF.Bind` and `Probability.PMF` → CSLib `Probability.PMF`. Thus the deterministic tableau currently imports a probability prerequisite. [Failing CSLib source](https://github.com/leanprover/cslib/blob/5d861be63267a0680e6123f6a0e90a56b4c9fc22/Cslib/Probability/PMF.lean#L59)
+
+A 2.63-second `lake env lean NameCheck.lean` diagnostic imported `Mathlib.Data.Finset.Empty` and checked both names. Lean printed `Finset.nonempty_iff_ne_empty : s.Nonempty ↔ s ≠ ∅`, then returned `unknownIdentifier` for `Finset.ne_empty_iff_nonempty`. The latter name exists in Frontier’s native Mathlib revision. In a future approved disposable compatibility test, the exact candidate replacement for `Finset.ne_empty_iff_nonempty.2 hs` is `Finset.nonempty_iff_ne_empty.mp hs`. The build identifies the first incompatibility of this source and manifest combination. Resolving it leaves later dependencies to check. [Project Mathlib lemma](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Finset/Empty.lean#L144) · [Native Mathlib lemma](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Data/Finset/Empty.lean#L145)
+
+The workspace occupied 3.2 GiB after the trial, plus the 184 MiB compressed Mathlib cache and 14 MiB Lake cache. About 806 MiB remained free. Based on the source walk, about 197 external modules in the target closure still lacked artifacts. At the observed build growth of about 75 MiB for the first 69 artifacts, proportional growth would be about 215 MiB more. This is a storage planning estimate. It excludes transient build space and differences in module size and compile time. The native alternative would need a larger workspace for the approximately 3.3 GiB toolchain and dependency artifacts, with access to an exact supported Frontier cache. A fresh workspace with at least 8 GiB free is a starting allocation to measure, subject to researcher approval.
+
+The root did not build. Its elaborated signature and axiom audit therefore remain open, as do the nearby succinct CNF roots. The trial stopped at the first required failure without patching or retrying. Retain the accepted legacy V1 tableau evidence for bounded CNF correctness. If the researcher chooses to continue the Frontier route, the narrowest measured next option is a disposable one-lemma compatibility trial against the existing cache, followed by the same target and axiom check if it builds. A native audit with a supported cache remains a separate way to assess the published pins.
+
+### Reproduce the Lake trial
+
+Use the immutable Frontier and CSLib revisions in the native manifest below. At the accepted producer checkout, use its Lean 4.36.0 toolchain, put the actual toolchain binaries on PATH and set `PROBE_PRODUCER` to its `lean/` directory. In a disposable Frontier checkout at `eb7faf65e4cc45c81ec0eedc8d0932e394342066`, use the project toolchain file and construct the experimental manifest as follows.
+
+```sh
+cp "$PROBE_PRODUCER/lean-toolchain" lean-toolchain
+jq --slurpfile producer "$PROBE_PRODUCER/lake-manifest.json" \
+  '.packages = ([(.packages[] | select(.name == "cslib"))] +
+    ($producer[0].packages | map(.inherited = true)))' \
+  lake-manifest.json > same-manifest.json
+mv same-manifest.json lake-manifest.json
+sha256sum lake-manifest.json
+```
+
+The manifest SHA-256 was `3e813378884078b471d5a3036d8032bc0ce779a46c3d363f90a1890a15b007f0`. CSLib remains at `5d861be63267a0680e6123f6a0e90a56b4c9fc22`. Mathlib and every other dependency are taken from the producer’s committed manifest. Populate `.lake/packages` with writable checkouts at those exact revisions. The trial cloned the existing verified checkouts with `git clone --shared`, then set each clone’s `origin` to the URL in the experimental manifest. Only the disposable Frontier toolchain and manifest were edited.
+
+Set `XDG_CACHE_HOME`, `LAKE_CACHE_DIR` and `MATHLIB_CACHE_DIR` to writable paths in the disposable workspace. The trial used the existing project-built Mathlib cache executable, `$PROBE_PRODUCER/.lake/packages/mathlib/.lake/build/bin/cache`. In the producer, `lake env <cache-executable> get- $(cat "$ROOTS")` downloaded archives only. In the disposable Frontier checkout, `lake env <cache-executable> get $(cat "$ROOTS")` restored them. Here `ROOTS` is the absolute path to the following module list.
+
+<details>
+<summary>Explicit Mathlib cache roots</summary>
+
+```text
+Mathlib.Algebra.BigOperators.Fin
+Mathlib.Algebra.BigOperators.Group.Finset.Basic
+Mathlib.Algebra.BigOperators.Group.Finset.Defs
+Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+Mathlib.Algebra.BigOperators.Intervals
+Mathlib.Algebra.BigOperators.Module
+Mathlib.Algebra.BigOperators.Ring.Finset
+Mathlib.Algebra.Module.Defs
+Mathlib.Algebra.Order.Archimedean.Real.Basic
+Mathlib.Algebra.Order.BigOperators.Group.Finset
+Mathlib.Algebra.Order.Group.Abs
+Mathlib.Algebra.Order.Group.Int
+Mathlib.Algebra.Order.Group.Nat
+Mathlib.Algebra.Order.Monoid.Unbundled.Pow
+Mathlib.Algebra.Order.Ring.GeomSum
+Mathlib.Algebra.Order.Ring.Nat
+Mathlib.Algebra.Order.Ring.Pow
+Mathlib.Algebra.Polynomial.Eval.Defs
+Mathlib.Algebra.Ring.BooleanRing
+Mathlib.Algebra.Ring.Int.Defs
+Mathlib.Algebra.Ring.Nat
+Mathlib.Analysis.Asymptotics.Lemmas
+Mathlib.Basic.Finite.Prod
+Mathlib.Basic.Finite.Sum
+Mathlib.Basic.Real.Basic
+Mathlib.Basic.Sign.Defs
+Mathlib.Data.Fin.Basic
+Mathlib.Data.Fin.Tuple.Basic
+Mathlib.Data.Fin.Tuple.Embedding
+Mathlib.Data.Fin.VecNotation
+Mathlib.Data.Finset.Image
+Mathlib.Data.Finset.Insert
+Mathlib.Data.Finset.Piecewise
+Mathlib.Data.Finset.SDiff
+Mathlib.Data.Finset.Sort
+Mathlib.Data.Finset.Union
+Mathlib.Data.Fintype.Basic
+Mathlib.Data.Fintype.BigOperators
+Mathlib.Data.Fintype.Card
+Mathlib.Data.Fintype.EquivFin
+Mathlib.Data.Fintype.Inv
+Mathlib.Data.Fintype.Option
+Mathlib.Data.Fintype.Order
+Mathlib.Data.Fintype.Pi
+Mathlib.Data.Fintype.Powerset
+Mathlib.Data.Fintype.Prod
+Mathlib.Data.Fintype.Sum
+Mathlib.Data.Int.Interval
+Mathlib.Data.List.Basic
+Mathlib.Data.List.DropRight
+Mathlib.Data.List.Forall2
+Mathlib.Data.List.GetD
+Mathlib.Data.List.Induction
+Mathlib.Data.List.Infix
+Mathlib.Data.List.Lex
+Mathlib.Data.List.MinMax
+Mathlib.Data.List.OfFn
+Mathlib.Data.List.TakeDrop
+Mathlib.Data.Matrix.Mul
+Mathlib.Data.Nat.Basic
+Mathlib.Data.Nat.Bits
+Mathlib.Data.Nat.Bitwise
+Mathlib.Data.Nat.Choose.Basic
+Mathlib.Data.Nat.Choose.Sum
+Mathlib.Data.Nat.Factorial.Basic
+Mathlib.Data.Nat.Log
+Mathlib.Data.Nat.ModEq
+Mathlib.Data.Nat.Pairing
+Mathlib.Data.Nat.Size
+Mathlib.Data.PFunctor.Univariate.Basic
+Mathlib.Data.Set.Card
+Mathlib.Data.Set.Function
+Mathlib.Data.ZMod.Basic
+Mathlib.InformationTheory.Hamming
+Mathlib.Init
+Mathlib.Logic.Embedding.Basic
+Mathlib.Logic.Equiv.Fin.Basic
+Mathlib.Logic.Function.DependsOn
+Mathlib.Order.Interval.Finset.Fin
+Mathlib.Order.Interval.Finset.Nat
+Mathlib.Order.Lattice.Nat
+Mathlib.Order.Nat
+Mathlib.Order.PiLex
+Mathlib.Order.RelSeries
+Mathlib.Probability.ProbabilityMassFunction.Constructions
+Mathlib.Probability.ProbabilityMassFunction.Monad
+Mathlib.Tactic.Abel
+Mathlib.Tactic.Common
+Mathlib.Tactic.DeriveFintype
+Mathlib.Tactic.FieldSimp
+Mathlib.Tactic.FinCases
+Mathlib.Tactic.FunProp
+Mathlib.Tactic.GCongr
+Mathlib.Tactic.Lemma
+Mathlib.Tactic.Linarith
+Mathlib.Tactic.NormNum
+Mathlib.Tactic.Positivity
+Mathlib.Tactic.Ring
+Mathlib.Tactic.SplitIfs
+Mathlib.Tactic.TypeStar
+```
+
+</details>
+
+The bounded compilation command was `timeout -k 5 590 lake --no-cache --fail-fast build CslibFrontier.Computability.Circuit.Boolean.Tableau.Correct`. The build wrapper monitored free disk with `df -Pk /tmp` and set a 235,000 KiB floor.
+
+Save this as `TableauAudit.lean` and run `timeout 45 lake env lean TableauAudit.lean` inside the experimental Lake workspace after the target build.
+
+```lean
+import CslibFrontier.Computability.Circuit.Boolean.Tableau.Correct
+
+#check @Cslib.Circuits.Boolean.Tableau.evalOutput_gates
+#print axioms Cslib.Circuits.Boolean.Tableau.evalOutput_gates
+```
+
+The target concerns the exact output list `[true]` at a finite horizon for `x.length < 2 * T`. Frontier’s halted configurations persist under later steps, and the output can already equal `[true]` in a live configuration. A later commission needs an explicit terminal-status invariant or a certified terminal-only output discipline, plus the initialization, work-tape and head mapping, padded-row correspondence and circuit wire interpretation described below. Legacy V1’s checked nondeterministic tableau equivalences remain the fallback at their existing scope.
 
 ## Provenance and probe setup
 
