@@ -4,6 +4,8 @@ Use this record to trace checked claims to their accepted revisions and to disti
 
 ## Machine foundation assessment
 
+Issue #141 composes the actual transported tableau with local Tseitin CNF. Fixed-input agreement gives existence and uniqueness on the declared wires exactly for bounded legal acceptance. The emitted formula alone characterizes acceptance of some input of the specified length. The audit also covers closed polynomial clause and literal bounds and the specified framing arithmetic. [Validation and reproduction](../research/machine-foundation-validation.md#local-tseitin-composition)
+
 Issue #139 transports well-formed Frontier gate lists and the actual writable machine tableau to the local ordered Boolean circuit. The same wire numbering preserves all rows and ordered operand occurrences, and the checked correspondence identifies the selected local output with bounded legal acceptance. [Validation and reproduction](../research/machine-foundation-validation.md#ordered-tableau-circuit-transport)
 
 The researcher accepted PR #138 for Issue #137, which checks writable bidirectional transport for all Boolean-coded bounded TM0 tables. The isolated experiment checks real input copying and rewinding, one action per legal Post microstep, the first halted horizon and the actual tableau acceptance wire. [Validation and reproduction](../research/machine-foundation-validation.md#writable-bidirectional-transport)

@@ -58,7 +58,7 @@ With `G` upstream gate entries there are exactly `n + G` local rows, including t
 
 ### Reproduce the circuit adapter
 
-Run from the same disposable Frontier workspace after the [pinned build and cache steps](#reproduce). Keep its Lake environment, and set `PROJECT` to the absolute repository path. The Lake invocation checks the earlier read-only source and compiles the writable source into the isolated module directory. The final check imports that exact writable object. The files themselves live outside the production Lake package. Run the block in Bash to retain both output streams in the replay log and propagate a failed Lean check through `tee`. The approved PMF patch makes Lake report `warning: cslib: repository has local changes:` followed by the package path. See the [warning inventory](../../docs/research/machine-foundation-validation.md#warning-inventory) for the scope of that diagnostic.
+Run from the same disposable Frontier workspace after the [pinned build and cache steps](#reproduce). Keep its Lake environment, and set `PROJECT` to the absolute repository path. The Lake invocation checks the earlier read-only source and compiles the writable source into the isolated module directory. The circuit adapter imports that writable object and is compiled into the same directory. The CNF check imports the resulting circuit adapter object. The files themselves live outside the production Lake package. Run the block in Bash to retain both output streams in the replay log and propagate a failed Lean check through `tee`. The approved PMF patch makes Lake report `warning: cslib: repository has local changes:` followed by the package path. See the [warning inventory](../../docs/research/machine-foundation-validation.md#warning-inventory) for the scope of that diagnostic.
 
 ```bash
 set -e -o pipefail
@@ -72,8 +72,17 @@ lake env bash -c '
   cd "$EXPERIMENT"
   time lean -DwarningAsError=true Transport.lean
   time lean -DwarningAsError=true -o "$ARTIFACTS/WritableTransport.olean" WritableTransport.lean
-  time lean -DwarningAsError=true CircuitTransport.lean
+  time lean -DwarningAsError=true -o "$ARTIFACTS/CircuitTransport.olean" CircuitTransport.lean
+  time lean -DwarningAsError=true TableauCNF.lean
 ' 2>&1 | tee "$ARTIFACTS/source-checks.log"
 ```
 
 See the [validation record](../../docs/research/machine-foundation-validation.md#ordered-tableau-circuit-transport) for the measurements and audit scope.
+
+## Local Tseitin composition
+
+[Issue #141](https://github.com/barriecooper/computational-representation-theory/issues/141) follows the accepted [PR #140 baseline](https://github.com/barriecooper/computational-representation-theory/commit/54ebe6fd8f3bcb540ffac3179e7d522a87bc10c6). [TableauCNF.lean](TableauCNF.lean) emits the existing local Tseitin CNF from the actual transported tableau. For specified input `x : Fin n → Bool`, a satisfying assignment agreeing with `x` exists exactly when a local accepting legal trace uses at most `f` moves. The satisfying extension is unique on `Fin V` under that agreement condition. Agreement remains an external predicate. Emitting input-fixing clauses is separate work. Satisfiability of the emitted formula alone means that some length-`n` input accepts. The checked controls include one formula that is satisfiable even though it has no satisfying extension for the false input, an insufficient-fuel case, and acceptance at empty input and zero fuel.
+
+For `T = 2*n + f + 3` and `S = (q+1)*(f+1)+2`, let `B = 94*(2*T+1) + 18*S + (S+14)*(9*S+1) + 16*(S+5)`. The exact number of gate entries is `G = 2+(T+1)*B` and the declared variable range has `V = n+G` elements. Frontier gate entries include constants. Local nonleaf gates are the AND, OR and NOT rows. The variable range counts all rows, including rows whose variables might not occur. The formula has at most `3*V+1` clauses and `7*V+1` literal occurrences, including repetitions. These explicit polynomial bounds are in numeric `n,f,q`. Binary fuel uses only logarithmically many bits in the numeric budget.
+
+The [specified encoding](../../docs/mathematics/boolean-sat/boolean-circuits.md#translation-and-encoding) gives a length bound of `2*floor(log₂(V+1))+1 + 2*(3*V+2) + (7*V+1)*(1+w)` at index width `w = ceil(log₂(V+1))`. The Lean inequality checks that arithmetic for the supplied width. Effective generation still needs charged construction of the budget-dependent machine, enumeration of the tableau and local CNF, a correct encoded writer, and the chosen input conditions. See [validation](../../docs/research/machine-foundation-validation.md#local-tseitin-composition) for the dependency and replay record.
