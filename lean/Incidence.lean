@@ -46,6 +46,9 @@ public import Incidence.BoundedSATObserverLaws
 public import Incidence.EventExecutionExamples
 public import Incidence.EventResources
 public import Incidence.EventStaging
+public import Incidence.EventErasure
+public import Incidence.EventErasureCost
+public import Incidence.EventErasureExamples
 public import Incidence.SATSummary
 
 public import Incidence.ReciprocalPartition
