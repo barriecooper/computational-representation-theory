@@ -49,7 +49,7 @@ open Incidence.Instrumentation
 #guard (runEuclid quotientObserver 21 13).2.reverse == [1, 1, 1, 1, 1, 2]
 ```
 
-Explore the [Euclid proof and controls](Incidence/EventExecutionExamples.lean), the [selected and erased countdown](Incidence/EventErasureExamples.lean) or the [Boolean circuit examples](Incidence/BooleanCircuit.lean). The [erasure benchmark](../docs/event-erasure.md#native-comparison) and [SAT benchmark](../docs/bounded-interface-sat.md#benchmark) describe source tariffs and measured native runs.
+Explore the [Euclid proof and controls](Incidence/EventExecutionExamples.lean), the [selected and erased countdown](Incidence/EventErasureExamples.lean) or the [Boolean circuit examples](Incidence/BooleanCircuit.lean). The [erasure benchmark](../docs/mathematics/execution/event-erasure.md#native-comparison) and [SAT benchmark](../docs/mathematics/boolean-sat/bounded-interface-sat.md#benchmark) describe source tariffs and measured native runs.
 
 ## Use a module from another Lean project
 
@@ -73,11 +73,13 @@ lake env lean ObserverDemo.lean
 
 The example was tested in a new consumer project with the matching dependencies and build cache already available, using `MATHLIB_NO_CACHE_ON_UPDATE=1 lake update` to skip Mathlib’s automatic cache download. For a read-only home, point `MATHLIB_CACHE_DIR` at a writable cache directory when fetching.
 
-This is same-pin source reuse through a local Lake dependency. An `import` selects a module once Lake can resolve its package. Reusing distributed prebuilt modules and installing independently replayable certificates require the separate [downstream release checks](../docs/release-readiness.md#downstream-reuse).
+This is same-pin source reuse through a local Lake dependency. An `import` selects a module once Lake can resolve its package. Reusing distributed prebuilt modules and installing independently replayable certificates require the separate [downstream release checks](../docs/contributing/release-readiness.md#downstream-reuse).
 
 ## Statement reference
 
-The statement references describe the accepted scope at [the post-PR #128 baseline](https://github.com/barriecooper/computational-representation-theory/commit/1bf2363a34ed8c1101c9b4eb9e980af6cf5ccfff). Checked claims retain their model hypotheses. Conditional checked claims also take an explicit external premise. Use the [mathematical reading paths](../docs/paper-outlines.md) for examples and the [evidence record](../docs/evidence.md) for review and source provenance.
+Browse [thematic source references](statements/README.md) for direct module and example links. The Lean source paths follow the public `Incidence.*` import names.
+
+The statement references describe the accepted scope at [the post-PR #128 baseline](https://github.com/barriecooper/computational-representation-theory/commit/1bf2363a34ed8c1101c9b4eb9e980af6cf5ccfff). Checked claims retain their model hypotheses. Conditional checked claims also take an explicit external premise. Use the [mathematical reading paths](../docs/mathematics/README.md) for examples and the [evidence record](../docs/evidence/README.md) for review and source provenance.
 
 - [Incidence, gluing and extension](statements/incidence.md)
 - [Domain-dependent EML complexity](statements/eml.md)

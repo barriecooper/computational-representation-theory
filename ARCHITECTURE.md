@@ -12,6 +12,6 @@ The Lean package exposes the aggregate [`Incidence` import](lean/Incidence.lean)
 | Circuit equations and SAT | `Incidence.BooleanCircuit`, `Incidence.BoundedSAT`, `Incidence.SATSummary` |
 | Observer laws, specialization and machine pilot | `Incidence.EventExecution`, `Incidence.EventScan`, `Incidence.EventErasure`, `Incidence.EventErasureCost`, `Incidence.BoundedTM0` |
 
-For executable presentations, define semantic events in the authoritative implementation and derive specialized runners from observer support where the checked staging interfaces apply. Distinguish fuelled transition runs from structural scans. Keep declared tariffs, native measurements and bit-complexity claims separate. [Observer laws](docs/event-observer-laws.md)
+For executable presentations, define semantic events in the authoritative implementation and derive specialized runners from observer support where the checked staging interfaces apply. Distinguish fuelled transition runs from structural scans. Keep declared tariffs, native measurements and bit-complexity claims separate. [Observer laws](docs/mathematics/execution/event-observer-laws.md)
 
-The [programme](docs/programme.md) contains proposed designs and open choices. The [roadmap](ROADMAP.md) contains current priorities. Lean implementation outside an approved commission, new pins and CI scope changes require researcher approval.
+The [programme](docs/research/programme.md) contains proposed designs and open choices. The [roadmap](ROADMAP.md) contains current priorities. Lean implementation outside an approved commission, new pins and CI scope changes require researcher approval.

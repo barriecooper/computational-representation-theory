@@ -1,6 +1,6 @@
 # Domain-dependent EML complexity
 
-[Statement index and pinned verification](../README.md) · [Mathematical reading paths](../../docs/paper-outlines.md)
+[Statement index and pinned verification](../README.md) · [Topic exposition](../../docs/mathematics/eml/README.md)
 
 ## Principal EML evaluation
 
@@ -347,7 +347,7 @@ wires and positivity of the logarithm operands on the real interval.
 [`slitPlane_boundary_bounds`](../Incidence/PrincipalEMLBoundary.lean#L28)
 uses Mathlib's Schwarz lemma to bound a positive real restriction of a
 holomorphic slit-plane map between the two squared ratios in the
-[boundary argument](../../docs/principal-power-domains.md#a-boundary-bound-for-reachable-logarithm-operands).
+[boundary argument](../../docs/mathematics/eml/principal-power-domains.md#a-boundary-bound-for-reachable-logarithm-operands).
 
 [`DefinedOn.exp_re_ge_boundary`](../Incidence/PrincipalEMLBoundary.lean#L131)
 gives a wire-dependent constant `c > 0` with `c * x ^ 2 ≤ exp (Re Y(x))`
@@ -401,5 +401,5 @@ use `EMLTable.pad_eval` to preserve partial evaluation under padding and
 output. `card_boundedPowerIndices_le` injects budget-feasible indices into
 these tables by evaluation at a point in `(0,1)`. The disk corollary works at
 every positive radius about one. `most_powerIndices_beyond_budget` certifies
-the finite threshold and the [boundary note](../../docs/principal-power-domains.md#exhaustion-and-gate-counts)
+the finite threshold and the [boundary note](../../docs/mathematics/eml/principal-power-domains.md#exhaustion-and-gate-counts)
 derives the most-index asymptotic in prose.

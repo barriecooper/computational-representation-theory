@@ -18,8 +18,8 @@ Open a linked PR for useful, reviewable changes. Run the checks appropriate to t
 
 ## Review
 
-Assess the reviewed commit independently against the Issue and informal intent. Use the [review guide](docs/review.md), post findings in the PR and recheck revisions. Implementers reply with changes, evidence or blockers. Leave acceptance and merge to the researcher.
+Assess the reviewed commit independently against the Issue and informal intent. Use the [review guide](docs/contributing/review.md), post findings in the PR and recheck revisions. Implementers reply with changes, evidence or blockers. Leave acceptance and merge to the researcher.
 
 ## Reporting
 
-Follow the [completion-report guide](docs/completion-report.md) for every commissioned investigation, including commissioned planning or review and outcomes without a PR.
+Follow the [completion-report guide](docs/contributing/completion-report.md) for every commissioned investigation, including commissioned planning or review and outcomes without a PR.

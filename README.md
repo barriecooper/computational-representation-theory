@@ -10,14 +10,14 @@ The same questions recur across the project. Can assignments be glued where grap
 
 ## Read the mathematics
 
-- [Gluing and extension](docs/paper-outlines.md#from-presentations-to-observable-extension) follows the shared square and a logarithm that can be chosen locally but cannot be chosen globally.
-- [Domain-dependent circuit complexity](docs/paper-outlines.md#domain-dependent-eml-complexity) compares separate multiplication, exponential and logarithm gates with the single exp-minus-log gate $E(x,y)=\exp(x)-\operatorname{Log}y$. Here $\operatorname{Log}$ is the principal branch off the nonpositive real axis.
-- [Quantitative transformations](docs/paper-outlines.md#quantitative-observable-preserving-transformations) uses an implicit curve to show how a new coordinate can make differentiation polynomial.
-- [Boolean circuits and satisfiability](docs/paper-outlines.md#boolean-circuits-and-bounded-interface-sat) solves a small constraint problem by matching possible values on a shared variable.
-- [Observers and bounded machines](docs/paper-outlines.md#certified-observers-and-bounded-machines) explains how one checked execution can count, record or omit events.
+- [Gluing and extension](docs/mathematics/incidence/README.md) follows the shared square and a logarithm that can be chosen locally but cannot be chosen globally.
+- [Domain-dependent circuit complexity](docs/mathematics/eml/README.md) compares separate multiplication, exponential and logarithm gates with the single exp-minus-log gate $E(x,y)=\exp(x)-\operatorname{Log}y$. Here $\operatorname{Log}$ is the principal branch off the nonpositive real axis.
+- [Quantitative transformations](docs/mathematics/transformations/README.md) uses an implicit curve to show how a new coordinate can make differentiation polynomial.
+- [Boolean circuits and satisfiability](docs/mathematics/boolean-sat/README.md) solves a small constraint problem by matching possible values on a shared variable.
+- [Observers and bounded machines](docs/mathematics/execution/README.md) explains how one checked execution can count, record or omit events.
 
 [Lean statements and pinned verification](lean/README.md) gives the source modules and reproduction commands. Import `Incidence` for the full library or the named modules for a narrower entry point. The [architecture](ARCHITECTURE.md) explains how those entry points fit together.
 
-The [roadmap](ROADMAP.md) records current priorities, the [programme](docs/programme.md) holds open research questions, and the [evidence record](docs/evidence.md) links results, reviews and prior work. Some research records require repository access.
+The [roadmap](ROADMAP.md) records current priorities, the [research area](docs/research/README.md) holds open research questions, and the [evidence record](docs/evidence/README.md) links results, reviews and prior work. Some research records require repository access.
 
-See the [documentation guide](docs/README.md) for the reading, Lean and research records, and the [contributor guide](docs/walkthrough.md) for corrections, examples and independent use. [Release design and access decisions](docs/release-readiness.md) describes the proposed public research and reuse model.
+See the [documentation guide](docs/README.md) for the reading, Lean and research records, and the [contribution area](docs/contributing/README.md) for corrections, examples and independent use. [Release design and access decisions](docs/contributing/release-readiness.md) describes the proposed public research and reuse model.

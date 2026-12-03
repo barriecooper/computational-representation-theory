@@ -1,6 +1,6 @@
 # Incidence, gluing and extension
 
-[Statement index and pinned verification](../README.md) · [Mathematical reading paths](../../docs/paper-outlines.md)
+[Statement index and pinned verification](../README.md) · [Topic exposition](../../docs/mathematics/incidence/README.md)
 
 ## Incidence quotient and coherence
 
@@ -108,12 +108,12 @@ adds the stored, reachable and unfolded incidence presentations in
 [Unfolding.lean](../Incidence/Unfolding.lean). The fold lands in the reachable
 presentation. Its inclusion into stored syntax, port and output equations,
 cardinality and weighted cost identities, and value and witness coherence
-are documented in the [claim dependencies](../../docs/evidence.md#claim-dependencies).
+are documented in the [claim dependencies](../../docs/evidence/README.md#claim-dependencies).
 The [examples](../Incidence/UnfoldingExamples.lean) include a witness
 incompatibility even when vertex assignments coincide.
 
 The claim dependencies link the accepted head, review and CI. The
-[analytic plan](../../docs/formalisation-readiness.md) proposes a separate
+[analytic plan](../../docs/research/formalisation-readiness.md) proposes a separate
 domain semantics and leaves changes to pins and audit coverage for explicit
 approval.
 
@@ -131,11 +131,11 @@ approval.
 
 General sheafification remains prose. The full-class connected $x^8$ gap
 is certified at the scope below.
-[Section notes](../../docs/folding-and-sections.md) · [Larger circuit class](../../docs/deformation-and-obstruction.md#a-connected-domain-gap-with-finite-global-cost) · [Issue #100](https://github.com/barriecooper/computational-representation-theory/issues/100)
+[Section notes](../../docs/mathematics/incidence/folding-and-sections.md) · [Larger circuit class](../../docs/mathematics/incidence/deformation-and-obstruction.md#a-connected-domain-gap-with-finite-global-cost) · [Issue #100](https://github.com/barriecooper/computational-representation-theory/issues/100)
 
 ## Connected multiplication-exponential-logarithm gap
 
-[Issue #110](https://github.com/barriecooper/computational-representation-theory/issues/110) checks the [connected finite-cost gap](../../docs/deformation-and-obstruction.md#a-connected-domain-gap-with-finite-global-cost) in the full ranked DAG class.
+[Issue #110](https://github.com/barriecooper/computational-representation-theory/issues/110) checks the [connected finite-cost gap](../../docs/mathematics/incidence/deformation-and-obstruction.md#a-connected-domain-gap-with-finite-global-cost) in the full ranked DAG class.
 
 | Declarations | Role |
 | --- | --- |

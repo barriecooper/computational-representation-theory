@@ -1,13 +1,13 @@
 # Certified observers and bounded TM0
 
-[Statement index and pinned verification](../README.md) · [Mathematical reading paths](../../docs/paper-outlines.md)
+[Statement index and pinned verification](../README.md) · [Topic exposition](../../docs/mathematics/execution/README.md)
 
 ## Certified event observers and execution
 
 Import `Incidence.EventObserver`, `Incidence.EventExecution`, `Incidence.EventScan`,
 `Incidence.EventResources` and `Incidence.EventStaging` as needed for the generic
 laws. These modules build against Lean core. The Euclid example and the actual
-SAT instantiation are separate modules. The [module and theorem map](../../docs/event-observer-laws.md)
+SAT instantiation are separate modules. The [module and theorem map](../../docs/mathematics/execution/event-observer-laws.md)
 also records the runner boundary convention, source provenance and benchmark.
 
 ### Declared support and erasure
@@ -17,7 +17,7 @@ Import [`Incidence.EventErasure`](../Incidence/EventErasure.lean) for `Program`,
 - [`Program.run_correct`](../Incidence/EventErasure.lean#L188) equates the selected runner with full execution followed by support projection.
 - [`Program.compile_correct`](../Incidence/EventErasure.lean#L212) connects executable compilation to that runner. [`Program.compile_factorised`](../Incidence/EventErasure.lean#L226) uses the factorization witness to recover the full observer’s result.
 - Import [`Incidence.EventErasureCost`](../Incidence/EventErasureCost.lean) for [`Program.compileCosted_eq`](../Incidence/EventErasureCost.lean#L350) and [`Program.compiled_zero_instrumentation`](../Incidence/EventErasureCost.lean#L401). The former connects the costed interpreter to the executable path and the latter gives zero instrumentation charge for empty support.
-- The [countdown controls](../Incidence/EventErasureExamples.lean) instantiate the compiler with full, selected and erased observations. The [erasure notes](../../docs/event-erasure.md#interface-and-theorem-map) give the projection, product and tariff statements.
+- The [countdown controls](../Incidence/EventErasureExamples.lean) instantiate the compiler with full, selected and erased observations. The [erasure notes](../../docs/mathematics/execution/event-erasure.md#interface-and-theorem-map) give the projection, product and tariff statements.
 
 ## Bounded Mathlib TM0
 
@@ -31,4 +31,4 @@ chronological trace certificate (`observed_legal`), observer specialisation
 `compiled_lookup_tape_bound`) and
 finite window (`Legal.window`, `window_at_horizon`, `window_width`).
 `Incidence.BoundedTM0Examples` checks fuel boundaries, tape extension and
-observer variants. [Model and tariff](../../docs/bounded-tm0.md)
+observer variants. [Model and tariff](../../docs/mathematics/execution/bounded-tm0.md)

@@ -18,13 +18,13 @@ GitHub Issues and PR discussions are the shared record across researchers, agent
 
 Recover context from repository guidance, the Issue discussion, linked sources and prior reports, and any active PR reviews and replies. Ask the researcher for missing decisions and record the answers. If posting is unavailable, supply ready-to-paste text and its destination.
 
-Report every commissioned investigation on its originating Issue, including no-PR and interrupted outcomes. Use the [completion report](docs/completion-report.md) for timing and fields.
+Report every commissioned investigation on its originating Issue, including no-PR and interrupted outcomes. Use the [completion report](docs/contributing/completion-report.md) for timing and fields.
 
 ## Information architecture
 
 - [METHODOLOGY.md](METHODOLOGY.md) holds enduring research principles and methodological requirements.
 - [AGENTS.md](AGENTS.md) gives operational instructions by role. [README.md](README.md) orients newcomers.
-- The [walkthrough](docs/walkthrough.md) is the human-facing workflow. The [review guide](docs/review.md) and [GitHub setup guide](docs/github-setup.md) cover review and repository setup, including optional Projects.
+- The [walkthrough](docs/contributing/walkthrough.md) is the human-facing workflow. The [review guide](docs/contributing/review.md) and [GitHub setup guide](docs/contributing/github-setup.md) cover review and repository setup, including optional Projects.
 - Mathematical notes hold definitions, arguments, examples and counterexamples. Record the status and evidence of each claim. If formalisation is approved, source code holds formal definitions and checked results relative to the trusted base. [ARCHITECTURE.md](ARCHITECTURE.md) records current design and rationale. [ROADMAP.md](ROADMAP.md) tracks milestones linked to Issues.
 - Issues are authoritative for investigations, decisions and outcomes. PRs hold proposed changes, verification evidence and review.
 
@@ -32,7 +32,7 @@ Keep durable documentation current, review it at meaningful milestones, and keep
 
 ## Open research and reuse
 
-For this project, the researcher favours versioned public research outputs after explicit release approval, including readable mathematical accounts, checked source and reusable artifacts where feasible. Keep hypotheses and maturity labels close to individual claims and preserve failed investigations as research evidence. Facilitate voluntary forks, pull requests and independent extensions. A project can adopt this approach according to its aims and rights constraints. [Publication and reuse decisions](docs/release-readiness.md)
+For this project, the researcher favours versioned public research outputs after explicit release approval, including readable mathematical accounts, checked source and reusable artifacts where feasible. Keep hypotheses and maturity labels close to individual claims and preserve failed investigations as research evidence. Facilitate voluntary forks, pull requests and independent extensions. A project can adopt this approach according to its aims and rights constraints. [Publication and reuse decisions](docs/contributing/release-readiness.md)
 
 ## Applying the methodology
 

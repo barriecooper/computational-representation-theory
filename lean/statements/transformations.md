@@ -1,6 +1,6 @@
 # Quantitative transformations
 
-[Statement index and pinned verification](../README.md) · [Mathematical reading paths](../../docs/paper-outlines.md)
+[Statement index and pinned verification](../README.md) · [Topic exposition](../../docs/mathematics/transformations/README.md)
 
 ## Algebraic polynomial lifts
 
@@ -19,7 +19,7 @@ field component and agrees with $D_U P=\sum_i U_i\partial_i P$.
 The inverse-locus theorem evaluates the polynomials at an ambient point
 and uses $BJ=I$ to obtain $JB=I$ over $\mathbb C$, so $D_U F=0$ there.
 Analytic germ correspondence is covered by the
-[reviewed mathematical argument](../../docs/regular-implicit-differential-presentations.md#local-correspondence).
+[reviewed mathematical argument](../../docs/mathematics/transformations/regular-implicit-differential-presentations.md#local-correspondence).
 
 [PolynomialLiftDegree.lean](../Incidence/PolynomialLiftDegree.lean) bounds
 total degree componentwise. For $m\ge1$ and $\deg F_i\le d$ with $d\ge2$,
@@ -75,7 +75,7 @@ leaves one term of strictly highest degree. The proof also bounds every
 monomial in the unspecialized update. The link from the expanded expression
 to the recursively assembled field and the exact inverse-group degree
 remain reviewed mathematical calculations.
-[Reviewed block and coarsening calculations](../../docs/admissible-block-coarsenings.md) ·
+[Reviewed block and coarsening calculations](../../docs/mathematics/transformations/admissible-block-coarsenings.md) ·
 [Issue #82](https://github.com/barriecooper/computational-representation-theory/issues/82)
 
 
@@ -92,7 +92,7 @@ check composition and entrywise base change. The constructors are
 inverses where required. [`ChargedOperation.counts_append`](../Incidence/PresentationContraction.lean#L291)
 and [`counts_output_sum`](../Incidence/PresentationContraction.lean#L299) concern
 operand-erased operation lists. The nonlinear graph comparison and full
-schedules are reviewed prose. [Mathematical scope](../../docs/presentation-contraction-composition.md) · [Acceptance](https://github.com/barriecooper/computational-representation-theory/issues/86#issuecomment-7344599900)
+schedules are reviewed prose. [Mathematical scope](../../docs/mathematics/transformations/presentation-contraction-composition.md) · [Acceptance](https://github.com/barriecooper/computational-representation-theory/issues/86#issuecomment-7344599900)
 
 ## Reciprocal partition transport
 
@@ -104,7 +104,7 @@ have separate certificates. [`partitionTransportCharge_eq`](../Incidence/Partiti
 charges $4n$ multiplications for the two ordered reconstructions with
 supplied determinants and reciprocals. Preparation, inverse generation,
 Jacobian and homotopy application have separate schedules and costs.
-[Definitions, dependencies and scope](../../docs/reciprocal-partition-certification.md)
+[Definitions, dependencies and scope](../../docs/mathematics/transformations/reciprocal-partition-certification.md)
 
 ## Specialization and reciprocal obstructions
 
@@ -114,5 +114,5 @@ The scaled-row example gives extra solutions at zero and the duplicated row
 has a cokernel obstruction despite identical solutions. The graph append
 contracts in every fibre. The localized reciprocal section loses its witness
 at zero while its square reading extends algebraically. The
-[declaration index](../../docs/specialization-certification.md) gives the
+[declaration index](../../docs/mathematics/transformations/specialization-certification.md) gives the
 explicit witness classes and schedule assumptions.
