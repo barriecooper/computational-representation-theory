@@ -15,10 +15,8 @@ abbrev Bits (k : Nat) := Fin k → Bool
 abbrev Relation (k : Nat) := Bits k → Bool
 
 theorem eval_literals (x : V → Bool) (c : CNF.Clause V) :
-    c.eval x = c.literals.any (fun (i, p) => x i == p) := by
-  induction c using CNF.Clause.inductionOn with
-  | empty => simp
-  | add c i p ih => simp [CNF.Clause.literals_add, ih, Bool.or_comm]
+    c.eval x = c.literals.any (fun (i, p) => x i == p) :=
+  BoundedSAT.clause_eval_literals x c
 
 /-- A clause is false at exactly the row it excludes. -/
 def exclude (row : Bits k) : CNF.Clause (Fin k) :=

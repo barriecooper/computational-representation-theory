@@ -1,8 +1,8 @@
 import Incidence.BoundedSATExamples
-import Incidence.BoundedSATTrace
+import Incidence.BoundedSATObserver
 import Std.Sat.CNF.Relabel
 
-open Incidence.BoundedSAT Std.Sat
+open Incidence.BoundedSAT Incidence.Instrumentation Std.Sat
 
 structure Case where
   label : String
@@ -85,6 +85,14 @@ def brute (t : Tree n) (vs : Bag n) : Bool :=
 
 def result (b : Bool) : String := if b then "SAT" else "UNSAT"
 
+def counterOrder : List Tree.Counter := [.candidates, .clauses, .emptyClauses, .literals, .pairs, .bits]
+
+def counters (t : Tree.Trace) : List Nat := counterOrder.map (·.read t)
+
+def observedCounters (t : Tree.Counts) : List Nat := counterOrder.map (·.readCounts t)
+
+def legacyDecide (t : Tree n) : Bool := !t.table.isEmpty
+
 def runCase (c : Case) (trials : Nat) : IO Unit := do
   let t := c.tree
   unless t.validCheck && t.decideSAT == c.expected do
@@ -92,6 +100,13 @@ def runCase (c : Case) (trials : Nat) : IO Unit := do
   let (observed, trace) := t.countedTable
   unless !observed.isEmpty == c.expected do
     throw (IO.userError s!"Observer disagrees: {c.label}")
+  let (rows, (online, events)) :=
+    t.runWithObserver (Tree.countObserver.product (EventObserver.trace Tree.Event))
+  unless rows.length == observed.length && observedCounters online == counters trace &&
+      events.reverse == t.observedTrace &&
+      observedCounters (events.reverse.foldl Tree.countObserver.observe Tree.countObserver.initial) ==
+        observedCounters online do
+    throw (IO.userError s!"Product observer or trace disagrees: {c.label}")
   let budget := t.work
   unless trace.candidateRows == budget.candidates &&
       trace.literalInspections ≤ budget.literalInspections &&
@@ -105,7 +120,13 @@ def runCase (c : Case) (trials : Nat) : IO Unit := do
   let clockStep := ((clockSamples.filter (· > 0)).mergeSort).headD 0
   for trial in [:trials + 2] do
     let (valid, validation) ← timed fun _ => t.validCheck
+    let (previous, legacyTotal) ← timed fun _ => legacyDecide t
     let (answer, total) ← timed fun _ => t.decideSAT
+    let ((oldRows, oldCounts), legacyCountTime) ← timed fun _ => t.countedTable
+    let ((newRows, newCounts), countTime) ← timed fun _ => t.observedCounts
+    unless previous == answer && oldRows.length == newRows.length &&
+        counters oldCounts == observedCounters newCounts && observedCounters newCounts == counters trace do
+      throw (IO.userError s!"Timed counts disagree: {c.label}")
     let (validatedAnswer, validatedTotal) ← timed fun _ => t.validCheck && t.decideSAT
     let (table, phase) ← timedTable t
     let (root, rootTime) ← timed fun _ => !table.isEmpty
@@ -119,7 +140,8 @@ def runCase (c : Case) (trials : Nat) : IO Unit := do
     if trial ≥ 2 then
       IO.println (String.intercalate "," [
         c.label, toString (trial - 1), result answer, toString t.nodes, toString t.width,
-        toString c.n, toString vs.length, toString validation, toString total, toString validatedTotal, toString phase.intersections, toString phase.rows,
+        toString c.n, toString vs.length, toString validation, toString legacyTotal, toString total, toString legacyCountTime,
+        toString countTime, toString validatedTotal, toString phase.intersections, toString phase.rows,
         toString phase.localFiltering, toString phase.joins, toString rootTime, bruteTime,
         toString trace.candidateRows, toString trace.clauseChecks, toString trace.emptyClauseChecks,
         toString trace.literalInspections, toString trace.pairTests, toString trace.bitComparisons,
@@ -127,7 +149,7 @@ def runCase (c : Case) (trials : Nat) : IO Unit := do
         toString trace.peakRetainedBound, toString clockStep])
 
 def main : IO Unit := do
-  IO.println ("case,trial,result,nodes,width,declared_variables,active_variables,validation_ns,total_solver_ns,validated_solver_ns,intersections_ns," ++
+  IO.println ("case,trial,result,nodes,width,declared_variables,active_variables,validation_ns,legacy_solver_ns,total_solver_ns,legacy_count_ns,observer_count_ns,validated_solver_ns,intersections_ns," ++
     "rows_ns,local_filter_ns,joins_ns,root_ns,brute_ns,candidates,clause_checks,empty_clause_checks," ++
     "literal_inspections,pair_tests,bit_comparisons,retained_rows,largest_table,peak_retained_bound,observed_clock_step_ns")
   for c in cases do
