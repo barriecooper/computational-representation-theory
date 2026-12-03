@@ -37,6 +37,11 @@ public import Incidence.PolynomialCircuit
 public import Incidence.PolynomialLocalGlobal
 public import Incidence.MulExpLog
 public import Incidence.BooleanCircuit
+public import Incidence.BoundedSAT
+public import Incidence.BoundedSATCost
+public import Incidence.BoundedSATExamples
+public import Incidence.BoundedSATTrace
+public import Incidence.SATSummary
 
 public import Incidence.ReciprocalPartition
 public import Incidence.ReciprocalResidual

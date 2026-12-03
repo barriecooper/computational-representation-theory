@@ -28,6 +28,6 @@ Deterministic circuit evaluation takes a circuit and a specified input. Circuit 
 
 ## Limits and next milestones
 
-The next commissioned algorithm should consume a supplied bounded-interface decomposition, justify the cost in the size of the decomposition and interface, and state a restricted lower bound for the chosen summary model. Machine tableaux and effective uniform circuit families come next, with a distinction between uniform P and nonuniform P/poly. Proof-complexity work follows.
+Issue #117 supplies the [bounded-interface SAT algorithm and restricted summary bounds](bounded-interface-sat.md). Machine tableaux and effective uniform circuit families come next, with a distinction between uniform P and nonuniform P/poly. Proof-complexity work follows.
 
 Before extrapolating any future lower bound, check its witness class, uniformity, input encoding, and whether it extends beyond the chosen decomposition or proof system. Check relativization, natural proofs where applicable, and algebrization before claiming a general separation. This bridge establishes no P versus NP inference.
