@@ -2,6 +2,8 @@
 
 ## Machine foundation assessment
 
+Issue #127 adds a finite table over pinned Mathlib TM0, bounded legal acceptance, certified observer selection and absolute tape-window invariance. The operational tariff separates transition, probe and instrumentation work. [Pilot evidence](bounded-tm0.md) · [Issue #127](https://github.com/barriecooper/computational-representation-theory/issues/127)
+
 Issue #125 recommends a bounded observer adapter over pinned Mathlib TM0 and a review of CSLib/Frontier for later tableau transport. The pinned Mathlib executable smoke check passed. External Cook–Levin and uniform generation declarations have source evidence, with compatibility and transitive trust checks pending any adoption. Researcher approval precedes implementation. [Assessment](machine-foundation-assessment.md) · [Issue #125](https://github.com/barriecooper/computational-representation-theory/issues/125)
 
 ## Claim dependencies
