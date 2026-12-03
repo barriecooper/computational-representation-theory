@@ -35,37 +35,79 @@ theorem local_log_section {z : ℂ} (hz : z ≠ 0) :
       rw [exp_add, exp_log hz, exp_log (slitPlane_ne_zero hw)]
       field_simp
 
-theorem no_global_log_section : ¬ HasLogSection ({0}ᶜ : Set ℂ) := by
-  rintro ⟨l, hl, he⟩
-  have hd (z : ℂ) (hz : z ≠ 0) : HasDerivAt l z⁻¹ z := by
-    have ho : IsOpen ({0}ᶜ : Set ℂ) := isClosed_singleton.isOpen_compl
-    have hm : z ∈ ({0}ᶜ : Set ℂ) := hz
-    have h := ((hl z hm).differentiableAt (ho.mem_nhds hm)).hasDerivAt
-    have hcomp := (Complex.hasDerivAt_exp (l z)).comp z h
-    have heq : exp ∘ l =ᶠ[𝓝 z] (id : ℂ → ℂ) :=
-      Filter.mem_of_superset (ho.mem_nhds hm) he
-    have hm' := (hcomp.congr_of_eventuallyEq heq.symm).unique (hasDerivAt_id z)
-    rw [show exp (l z) = z from he hm] at hm'
-    have hv : deriv l z = z⁻¹ := by
-      rw [← one_div]
-      apply (eq_div_iff hz).2
-      simpa [mul_comm] using hm'
-    simpa only [hv] using h
-  have hpath (t : ℝ) : HasDerivAt (l ∘ circleMap 0 1) I t := by
+abbrev punctured : Set ℂ := {0}ᶜ
+
+theorem punctured_open : IsOpen punctured := isClosed_singleton.isOpen_compl
+
+theorem punctured_one : (1 : ℂ) ∈ punctured := one_ne_zero
+
+/-- Differentiate a relational logarithm, using only its equation on the open. -/
+theorem log_mul_deriv {U : Set ℂ} {l g : ℂ → ℂ} {x b : ℂ}
+    (ho : IsOpen U) (hx : x ∈ U) (hl : DifferentiableAt ℂ l x)
+    (he : EqOn (exp ∘ l) g U) (hg : HasDerivAt g b x) :
+    g x * deriv l x = b := by
+  have h := (Complex.hasDerivAt_exp (l x)).comp x hl.hasDerivAt
+  have he' : exp ∘ l =ᶠ[𝓝 x] g := Filter.mem_of_superset (ho.mem_nhds hx) he
+  have hh : exp (l x) = g x := he hx
+  simpa only [hh] using (h.congr_of_eventuallyEq he'.symm).unique hg
+
+/-- On a punctured open, a logarithm of a monomial has logarithmic derivative
+given by the monomial exponent. -/
+theorem log_monomial_deriv {U : Set ℂ} {c z : ℂ} {k : ℕ} {l : ℂ → ℂ}
+    (ho : IsOpen U) (hz : z ∈ U) (hnz : z ≠ 0)
+    (hl : DifferentiableAt ℂ l z) (he : EqOn (exp ∘ l) (fun x => c * x ^ k) U) :
+    HasDerivAt l ((k : ℂ) / z) z := by
+  have hc : c ≠ 0 := by
+    intro hc
+    have hh : exp (l z) = c * z ^ k := he hz
+    simp [hc, exp_ne_zero] at hh
+  have hm := log_mul_deriv ho hz hl he ((hasDerivAt_pow k z).const_mul c)
+  have hd : deriv l z = (k : ℂ) / z := by
+    apply (eq_div_iff hnz).2
+    have ha := congrArg (fun y : ℂ => y * z) hm
+    have hp : (↑k : ℂ) * z ^ (k - 1) * z = ↑k * z ^ k := by
+      cases k with
+      | zero => simp
+      | succ k => simp [pow_succ, mul_assoc]
+    rw [show c * z ^ k * deriv l z * z = c * z ^ k * (deriv l z * z) by ring,
+      mul_assoc c (↑k * z ^ (k - 1)) z, hp] at ha
+    apply mul_left_cancel₀ (mul_ne_zero hc (pow_ne_zero k hnz))
+    calc
+      c * z ^ k * (deriv l z * z) = c * (↑k * z ^ k) := ha
+      _ = c * z ^ k * ↑k := by ring
+  simpa only [hd] using hl.hasDerivAt
+
+/-- A nonzero winding monomial admits no holomorphic logarithm on the punctured plane. -/
+theorem log_monomial_exponent_zero {c : ℂ} {k : ℕ} {l : ℂ → ℂ}
+    (hl : DifferentiableOn ℂ l punctured)
+    (he : EqOn (exp ∘ l) (fun x => c * x ^ k) punctured) : k = 0 := by
+  by_contra hk
+  have hd (z : ℂ) (hz : z ≠ 0) : HasDerivAt l ((k : ℂ) / z) z :=
+    log_monomial_deriv punctured_open hz hz
+      ((hl z hz).differentiableAt (punctured_open.mem_nhds hz)) he
+  have hpath (t : ℝ) : HasDerivAt (l ∘ circleMap 0 1) ((k : ℂ) * I) t := by
     have hn : circleMap 0 1 t ≠ 0 := by
       intro h
       simpa [h] using norm_circleMap_zero 1 t
     have h := (hd _ hn).scomp t (hasDerivAt_circleMap 0 1 t)
-    simpa [smul_eq_mul, ← mul_assoc, hn, mul_comm, mul_left_comm] using h
+    convert h using 1
+    simp only [smul_eq_mul]
+    field_simp
   have hperiod : circleMap 0 1 (2 * Real.pi) = circleMap 0 1 0 := by
     simp [circleMap_zero, Complex.exp_mul_I]
-  have hint : IntervalIntegrable (fun _ : ℝ => I) MeasureTheory.volume 0 (2 * Real.pi) :=
+  have hi : IntervalIntegrable (fun _ : ℝ => (k : ℂ) * I) MeasureTheory.volume 0 (2 * Real.pi) :=
     continuous_const.intervalIntegrable _ _
-  have h := intervalIntegral.integral_eq_sub_of_hasDerivAt (fun t _ => hpath t) hint
+  have h := intervalIntegral.integral_eq_sub_of_hasDerivAt (fun t _ => hpath t) hi
   rw [intervalIntegral.integral_const] at h
-  have hzero : ((2 * Real.pi : ℝ) : ℂ) * I = 0 := by
-    simp [Function.comp_apply, hperiod, Algebra.smul_def] at h
-  exact (mul_ne_zero (by exact_mod_cast (mul_pos (by norm_num) Real.pi_pos).ne') I_ne_zero) hzero
+  have hzero : ((2 * Real.pi : ℝ) : ℂ) * ((k : ℂ) * I) = 0 := by
+    simpa [Function.comp_apply, hperiod, Algebra.smul_def] using h
+  exact (mul_ne_zero (by exact_mod_cast (mul_pos (by norm_num) Real.pi_pos).ne')
+    (mul_ne_zero (by exact_mod_cast hk) I_ne_zero)) hzero
+
+theorem no_global_log_section : ¬ HasLogSection ({0}ᶜ : Set ℂ) := by
+  rintro ⟨l, hl, he⟩
+  have hk := log_monomial_exponent_zero (c := 1) (k := 1) hl (fun x hx => by simpa using he hx)
+  omega
 
 /-- Coordinate sections with holomorphic lifts on an open domain. -/
 def IsHolomorphicSection (p : ℂ → ℂ) (U : Set ℂ) (s : ℂ → ℂ) : Prop :=

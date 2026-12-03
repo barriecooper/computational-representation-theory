@@ -643,6 +643,20 @@ requires a circuit semantics with holomorphic assignments and a separate
 classification of all witnesses with at most two charged gates.
 [Section notes](../docs/folding-and-sections.md) · [Larger circuit class](../docs/deformation-and-obstruction.md#a-connected-domain-gap-with-finite-global-cost) · [Issue #100](https://github.com/barriecooper/computational-representation-theory/issues/100)
 
+## Connected multiplication–exponential–logarithm gap
+
+[Issue #110](https://github.com/barriecooper/computational-representation-theory/issues/110) checks the [connected finite-cost gap](../docs/deformation-and-obstruction.md#a-connected-domain-gap-with-finite-global-cost) in the full ranked DAG class.
+
+| Declarations | Role |
+| --- | --- |
+| `MELCircuit`, `MELCircuit.Assignment`, `melClass` | Ordered DAG ports and free nonzero scaling. Holomorphic witnesses for the reachable cone, with stored gate count over the entire DAG. Restriction and observable congruence hold on every domain. |
+| `MELCircuit.reachable_gate_count_le_stored`, `MELCircuit.layer_le_stored`, `MELCircuit.operand_layer_lt`, `MELCircuit.operand_leaf_of_layer_le_one` | Coverage for arbitrary DAGs, using decreasing counts of stored gates along operand edges. |
+| `log_monomial_deriv`, `log_monomial_exponent_zero`, `log_scaled_exponential_affine` | Logarithmic derivative, the punctured-plane obstruction by circle integration, and the affine form of a logarithm of a scaled exponential of a linear function. |
+| `MELCircuit.first_layer_form`, `MELCircuit.second_layer_form` | Symbolic first-layer form and the global zero-order bound for all reachable second-layer values. |
+| `mel_power8_local_lower`, `mel_power8_global_lower` | Exclude budgets one on any nonempty punctured open and two on the whole punctured plane. |
+| `mel_power8_local_upper`, `mel_power8_global_upper`, `mel_power8_connected_gap` | Actual DAG witnesses for the local logarithm construction and global squaring chain, and exact costs on the connected open domain. |
+| `mel_identity_cost`, `polynomial_power8_comparison` | Zero-cost direct readout and the separate polynomial class comparison. |
+
 ## Reciprocal partition transport
 
 For a fixed independent-pair partition over a commutative ring with the
