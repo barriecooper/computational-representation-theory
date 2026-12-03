@@ -58,9 +58,10 @@ With `G` upstream gate entries there are exactly `n + G` local rows, including t
 
 ### Reproduce the circuit adapter
 
-Run from the same disposable Frontier workspace after the [pinned build and cache steps](#reproduce). Keep its Lake environment, and set `PROJECT` to the absolute repository path. The Lake invocation checks the earlier read-only source and compiles the writable source into the isolated module directory. The final check imports that exact writable object. The files themselves live outside the production Lake package.
+Run from the same disposable Frontier workspace after the [pinned build and cache steps](#reproduce). Keep its Lake environment, and set `PROJECT` to the absolute repository path. The Lake invocation checks the earlier read-only source and compiles the writable source into the isolated module directory. The final check imports that exact writable object. The files themselves live outside the production Lake package. Run the block in Bash to retain both output streams in the replay log and propagate a failed Lean check through `tee`. The approved PMF patch makes Lake report `warning: cslib: repository has local changes:` followed by the package path. See the [warning inventory](../../docs/research/machine-foundation-validation.md#warning-inventory) for the scope of that diagnostic.
 
-```sh
+```bash
+set -e -o pipefail
 export PROJECT
 export EXPERIMENT="$PROJECT/experiments/frontier-transport"
 export ARTIFACTS="$PWD/experiment-build"
@@ -72,7 +73,7 @@ lake env bash -c '
   time lean -DwarningAsError=true Transport.lean
   time lean -DwarningAsError=true -o "$ARTIFACTS/WritableTransport.olean" WritableTransport.lean
   time lean -DwarningAsError=true CircuitTransport.lean
-'
+' 2>&1 | tee "$ARTIFACTS/source-checks.log"
 ```
 
 See the [validation record](../../docs/research/machine-foundation-validation.md#ordered-tableau-circuit-transport) for the measurements and audit scope.
