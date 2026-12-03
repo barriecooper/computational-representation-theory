@@ -45,7 +45,7 @@ def Variant.label : Variant → String
   let finish ← IO.monoNanosNow
   return (finish - start, checksum)
 
-def main : IO Unit := do
+def sweep : IO Unit := do
   let variants := #[Variant.fullProject, .selective, .product, .separate, .erased]
   IO.println "steps,width,trial,position,variant,elapsed_ns,checksum"
   for (steps, width) in [(512, 512), (2000, 0), (2000, 32), (2000, 256),
@@ -61,3 +61,28 @@ def main : IO Unit := do
         let (elapsed, checksum) ← measureVariant variant width steps
         if trial >= 2 then
           IO.println s!"{steps},{width},{trial - 2},{position},{variant.label},{elapsed},{checksum}"
+
+@[noinline] def fullCount (steps : Nat) : Nat × Nat :=
+  runObserved (exampleProgram steps).full.step (count.project (Packet.project occurrences))
+    steps steps 7
+
+@[noinline] def compiledCount (steps : Nat) : Nat × Nat :=
+  (exampleProgram steps).compile occurrences count steps steps 7
+
+def occurrenceControl : IO Unit := do
+  IO.println "steps,width,trial,position,variant,elapsed_ns,count"
+  for steps in [128, 512, 1024] do
+    for trial in [:8] do
+      for position in [:2] do
+        let compiled := (trial + position) % 2 == 1
+        let start ← IO.monoNanosNow
+        let result := if compiled then compiledCount steps else fullCount steps
+        let finish ← IO.monoNanosNow
+        unless result == (0, steps + 7) do
+          throw (IO.userError "occurrence count check failed")
+        if trial >= 2 then
+          let variant := if compiled then "compiled" else "full-project"
+          IO.println s!"{steps},{steps},{trial - 2},{position},{variant},{finish - start},{result.2}"
+
+def main (args : List String) : IO Unit :=
+  if args == ["--occurrence-counter"] then occurrenceControl else sweep

@@ -298,6 +298,21 @@ def runProduct (p : Program S A B) (a b : Support n) (o q : EventObserver (Packe
   p.compile (a.union b) ((o.project (Packet.project a)).product (q.project (Packet.project b)))
     fuel s (x, y)
 
+/-- Tabulating support changes the representation of the lookup only. -/
+theorem runProduct_eq_compile (p : Program S A B) (a b : Support n)
+    (o q : EventObserver (Packet A B)) (fuel : Nat) (s : S) (x : o.State) (y : q.State) :
+    p.runProduct a b o q fuel s x y =
+      p.compile (a.union b) ((o.project (Packet.project a)).product (q.project (Packet.project b)))
+        fuel s (x, y) := by
+  have tables : (Support.lookup (Vector.ofFn a), Support.lookup (Vector.ofFn b)) = (a, b) :=
+    Prod.ext (Support.lookup_ofFn a) (Support.lookup_ofFn b)
+  have untable := congrArg (fun needs : Support n × Support n =>
+    show S × (o.State × q.State) from
+    p.compile (needs.1.union needs.2)
+      ((o.project (Packet.project needs.1)).product (q.project (Packet.project needs.2)))
+      fuel s (x, y)) tables
+  exact untable
+
 theorem runProduct_correct (p : Program S A B) (a b : Support n)
     (o q : EventObserver (Packet A B)) (fuel : Nat) (s : S) (x : o.State) (y : q.State) :
     p.runProduct a b o q fuel s x y =
@@ -321,14 +336,7 @@ theorem runProduct_correct (p : Program S A B) (a b : Support n)
   have left := p.run_project (a.union b) a (Support.union_left a b) o fuel s x
   have right := p.run_project (a.union b) b (Support.union_right a b) q fuel s y
   rw [run_correct] at left right
-  have tables : (Support.lookup (Vector.ofFn a), Support.lookup (Vector.ofFn b)) = (a, b) :=
-    Prod.ext (Support.lookup_ofFn a) (Support.lookup_ofFn b)
-  have untable := congrArg (fun needs : Support n × Support n =>
-    show S × (o.State × q.State) from
-    p.compile (needs.1.union needs.2)
-      ((o.project (Packet.project needs.1)).product (q.project (Packet.project needs.2)))
-      fuel s (x, y)) tables
-  refine untable.trans ?_
+  rw [runProduct_eq_compile]
   rw [compile_correct, run_correct]
   change runObserved p.full.step ((l.product r).project union) fuel s (x, y) = _
   rw [distribute, runObserved_product]

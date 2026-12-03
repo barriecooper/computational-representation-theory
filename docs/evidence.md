@@ -36,7 +36,7 @@ The statuses below apply to the exact scope in each row. “Checked” refers to
 
 ## Observer-directed erasure
 
-Issue #123 supplies a checked comparison between a shared staged execution and a runner derived from finite support. Its cost evidence counts source-level instrumentation under explicit tariffs. Native controls and extraction limits are recorded with the theorem map. [Issue #123 evidence](event-erasure.md)
+Issue #123 supplies a checked comparison between a shared staged execution and a runner derived from finite support. The costed interpreter recovers the compiled single and product results with source-level tariffs tied to the emission branches, including zero instrumentation for empty support. Native controls and extraction limits are recorded with the theorem map. [Issue #123 evidence](event-erasure.md)
 
 ## Certified external results
 

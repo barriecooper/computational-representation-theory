@@ -111,6 +111,9 @@ theorem Mask.productCharge_bound (m a b : Mask) (x y : Nat) :
     simp [Mask.productCharge, Mask.charge, Cost.add, Cost.total, h] at *
   omega
 
+@[simp] theorem Cost.add_zero (c : Cost) : c.add {} = c := by
+  cases c <;> rfl
+
 namespace Program
 
 /-- Call-branch recurrence for the same successor and fuel boundary as
@@ -204,6 +207,189 @@ theorem product_cost_bound (p : Program S A B) (a b : Support n)
       simp only [productCost, specialisedCost, executionCost, hnext, Cost.add, Cost.total,
         Nat.zero_add] at step rest ⊢
       omega
+
+
+/-- Evaluate each field and its producer charge together in the selected branch.
+The tariff includes the optional update dispatch of the consuming runner. -/
+def emitCosted (p : Program S A B) (need : Support n) (w : Weights S n)
+    (s t : S) : Option (Packet A B) × Cost :=
+  let k := p.kind s t
+  let m := need k
+  if m.occurrence then
+    let first := if m.first then (some (p.first k s t), w.first k s t) else (none, 0)
+    let second := if m.second then (some (p.second k s t), w.second k s t) else (none, 0)
+    (some ⟨k, first.1, second.1⟩,
+      { selection := 6, payload := first.2 + second.2, updates := 1, packets := 1 })
+  else (none, { selection := 4 })
+
+/-- One success exposes exactly the selected packet and the existing tariff. -/
+theorem emitCosted_eq (p : Program S A B) (need : Support n) (w : Weights S n)
+    (s t : S) :
+    p.emitCosted need w s t = (p.emit need s t,
+      (need (p.kind s t)).charge (w.first (p.kind s t) s t) (w.second (p.kind s t) s t)) := by
+  unfold emitCosted emit packet Mask.charge Mask.payload
+  repeat' split <;> simp_all
+
+/-- Operational execution with an optional event and its local charge.
+An update can add work after inspecting a retained packet. -/
+def runCosted (next : S → Option S) (emit : S → S → Option E × Cost)
+    (update : X → E → X × Cost) : Nat → S → X → (S × X) × Cost
+  | 0, s, x => ((s, x), {})
+  | fuel + 1, s, x =>
+    match next s with
+    | none => ((s, x), { tests := 1 })
+    | some t =>
+      let (packet, charge) := emit s t
+      let (y, extra) := match packet with
+        | none => (x, ({} : Cost))
+        | some event => update x event
+      let (result, rest) := runCosted next emit update fuel t y
+      (result, ({ tests := 1, transitions := 1 } : Cost).add ((charge.add extra).add rest))
+
+theorem runCosted_result (next : S → Option S) (emit : S → S → Option E × Cost)
+    (update : X → E → X × Cost) (initial : X) (fuel : Nat) (s : S) (x : X) :
+    (runCosted next emit update fuel s x).1 =
+      runObserved (fun s => (next s).map fun t => (t, (emit s t).1))
+        ((⟨X, initial, fun x e => (update x e).1⟩ : EventObserver E).project id) fuel s x := by
+  induction fuel generalizing s x with
+  | zero => rfl
+  | succ fuel ih =>
+    cases h : next s with
+    | none => simp [runCosted, runObserved, h]
+    | some t =>
+      cases he : (emit s t).1 with
+      | none => simpa [runCosted, runObserved, EventObserver.project, h, he] using ih t x
+      | some e => simpa [runCosted, runObserved, EventObserver.project, h, he] using ih t (update x e).1
+
+theorem runCosted_charge (next : S → Option S) (emit : S → S → Option E × Cost)
+    (update : X → E → X × Cost) (extra : E → Cost)
+    (hupdate : ∀ x e, (update x e).2 = extra e) (fuel : Nat) (s : S) (x : X) :
+    (runCosted next emit update fuel s x).2 =
+      executionCost next (fun s t => (emit s t).2.add (((emit s t).1.map extra).getD {})) fuel s := by
+  induction fuel generalizing s x with
+  | zero => rfl
+  | succ fuel ih =>
+    cases h : next s with
+    | none => simp [runCosted, executionCost, h]
+    | some t =>
+      cases he : (emit s t).1 with
+      | none => simp [runCosted, executionCost, h, he, ih]
+      | some e => simp [runCosted, executionCost, h, he, hupdate, ih]
+
+/-- Execution tariff selected by the actual compiled dispatch. -/
+def compiledCost (p : Program S A B) (need : Support n) (w : Weights S n) : Nat → S → Cost :=
+  if need.isEmpty then p.erasedCost else p.specialisedCost need w
+
+def compiledProductCost (p : Program S A B) (a b : Support n) (w : Weights S n) :
+    Nat → S → Cost :=
+  if (a.union b).isEmpty then p.erasedCost else p.productCost a b w
+
+/-- The empty path incurs no execution instrumentation. Setup is excluded. -/
+theorem compiledCost_empty (p : Program S A B) (need : Support n)
+    (w : Weights S n) (h : need.isEmpty = true) :
+    p.compiledCost need w = p.erasedCost := by simp [compiledCost, h]
+
+theorem compiledProductCost_empty (p : Program S A B) (a b : Support n)
+    (w : Weights S n) (h : (a.union b).isEmpty = true) :
+    p.compiledProductCost a b w = p.erasedCost := by simp [compiledProductCost, h]
+
+theorem compiledCost_nonempty (p : Program S A B) (need : Support n)
+    (w : Weights S n) (h : need.isEmpty = false) :
+    p.compiledCost need w = p.specialisedCost need w := by simp [compiledCost, h]
+
+theorem compiledProductCost_nonempty (p : Program S A B) (a b : Support n)
+    (w : Weights S n) (h : (a.union b).isEmpty = false) :
+    p.compiledProductCost a b w = p.productCost a b w := by simp [compiledProductCost, h]
+
+def compileCostedWith (p : Program S A B) (need : Support n) (w : Weights S n)
+    (o : EventObserver (Packet A B)) (extra : Packet A B → Cost)
+    (fuel : Nat) (s : S) (x : o.State) : (S × o.State) × Cost :=
+  if need.isEmpty then ((StagedStep.runErased p.next fuel s, x), p.erasedCost fuel s)
+  else
+    let table := Vector.ofFn need
+    runCosted p.next (p.emitCosted (Support.lookup table) w)
+      (fun x e => (o.observe x e, extra e)) fuel s x
+
+theorem compileCostedWith_result (p : Program S A B) (need : Support n) (w : Weights S n)
+    (o : EventObserver (Packet A B)) (extra : Packet A B → Cost)
+    (fuel : Nat) (s : S) (x : o.State) :
+    (p.compileCostedWith need w o extra fuel s x).1 = p.compile need o fuel s x := by
+  by_cases h : need.isEmpty = true
+  · simp [compileCostedWith, compile, h]
+  · simp [compileCostedWith, compile, h, Support.lookup_ofFn]
+    simpa only [emitCosted_eq, run] using
+      (runCosted_result p.next (p.emitCosted need w) (fun x e => (o.observe x e, extra e))
+        o.initial fuel s x)
+
+def compileCosted (p : Program S A B) (need : Support n) (w : Weights S n)
+    (o : EventObserver (Packet A B)) (fuel : Nat) (s : S) (x : o.State) :
+    (S × o.State) × Cost :=
+  p.compileCostedWith need w o (fun _ => {}) fuel s x
+
+theorem compileCosted_eq (p : Program S A B) (need : Support n) (w : Weights S n)
+    (o : EventObserver (Packet A B)) (fuel : Nat) (s : S) (x : o.State) :
+    p.compileCosted need w o fuel s x = (p.compile need o fuel s x, p.compiledCost need w fuel s) := by
+  refine Prod.ext (p.compileCostedWith_result need w o (fun _ => {}) fuel s x) ?_
+  by_cases h : need.isEmpty = true
+  · simp [compileCosted, compileCostedWith, compiledCost, h]
+  · have hz (e : Option (Packet A B)) : (e.map (fun _ => ({} : Cost))).getD {} = {} := by
+      cases e <;> rfl
+    simp [compileCosted, compileCostedWith, compiledCost, h, Support.lookup_ofFn]
+    simpa [emitCosted_eq, specialisedCost, hz] using
+      (runCosted_charge p.next (p.emitCosted need w) (fun x e => (o.observe x e, {}))
+        (fun _ => {}) (fun _ _ => rfl) fuel s x)
+
+def productCosted (p : Program S A B) (a b : Support n) (w : Weights S n)
+    (o q : EventObserver (Packet A B)) (fuel : Nat) (s : S) (x : o.State) (y : q.State) :
+    (S × (o.State × q.State)) × Cost :=
+  p.compileCostedWith (a.union b) w
+    ((o.project (Packet.project a)).product (q.project (Packet.project b)))
+    (fun e => (a e.kind).projectionCharge.add (b e.kind).projectionCharge) fuel s (x, y)
+
+theorem productCosted_eq (p : Program S A B) (a b : Support n) (w : Weights S n)
+    (o q : EventObserver (Packet A B)) (fuel : Nat) (s : S) (x : o.State) (y : q.State) :
+    p.productCosted a b w o q fuel s x y =
+      (p.runProduct a b o q fuel s x y, p.compiledProductCost a b w fuel s) := by
+  let observer := (o.project (Packet.project a)).product (q.project (Packet.project b))
+  let extra := fun e : Packet A B => (a e.kind).projectionCharge.add (b e.kind).projectionCharge
+  apply Prod.ext
+  · rw [runProduct_eq_compile]
+    exact p.compileCostedWith_result (a.union b) w observer extra fuel s (x, y)
+  · change (p.compileCostedWith (a.union b) w observer extra fuel s (x, y)).2 = _
+    by_cases h : (a.union b).isEmpty = true
+    · simp [compileCostedWith, compiledProductCost, h]
+    · have localCharge (s t : S) :
+          (p.emitCosted (a.union b) w s t).2.add
+            (((p.emitCosted (a.union b) w s t).1.map extra).getD {}) =
+          let k := p.kind s t
+          (a.union b k).productCharge (a k) (b k) (w.first k s t) (w.second k s t) := by
+        rw [emitCosted_eq]
+        by_cases he : (a.union b (p.kind s t)).occurrence = true <;>
+          simp [emit, he, Mask.productCharge, packet, extra]
+      simp [compileCostedWith, compiledProductCost, h, Support.lookup_ofFn]
+      simpa only [localCharge, productCost] using
+        (runCosted_charge p.next (p.emitCosted (a.union b) w)
+          (fun z e => (observer.observe z e, extra e)) extra (fun _ _ => rfl) fuel s (x, y))
+
+private theorem zeroInstrument_of_erased (p : Program S A B) (fuel : Nat) (s : S) :
+    let c := p.erasedCost fuel s
+    c.selection + c.payload + c.updates + c.packets = 0 := by
+  obtain ⟨hs, hp, hu, hc⟩ := p.erased_instrumentation fuel s
+  simp [hs, hp, hu, hc]
+
+theorem compiled_zero_instrumentation (p : Program S A B) (need : Support n) (w : Weights S n)
+    (h : need.isEmpty = true) (fuel : Nat) (s : S) :
+    let c := p.compiledCost need w fuel s
+    c.selection + c.payload + c.updates + c.packets = 0 := by
+  rw [compiledCost_empty p need w h]
+  exact zeroInstrument_of_erased p fuel s
+
+theorem compiledProduct_zero_instrumentation (p : Program S A B) (a b : Support n)
+    (w : Weights S n) (h : (a.union b).isEmpty = true) (fuel : Nat) (s : S) :
+    let c := p.compiledProductCost a b w fuel s
+    c.selection + c.payload + c.updates + c.packets = 0 := by
+  rw [compiledProductCost_empty p a b w h]
+  exact zeroInstrument_of_erased p fuel s
 
 end Program
 end Incidence.Instrumentation.EventErasure

@@ -75,6 +75,33 @@ theorem occurrence_improves (width n : Nat) (hw : 4 < width) (hn : 0 < n) :
   rw [full_total, occurrence_total, Nat.mul_comm 10 n]
   exact Nat.mul_lt_mul_of_pos_left (by omega) hn
 
+/-- With the same counter and incoming state, the operational compiled run
+agrees with full construction followed by projection, at the linear tariff. -/
+theorem compiled_occurrence_profile (width n incoming : Nat) :
+    (exampleProgram width).compileCosted occurrences (weights width) count n n incoming =
+      (runObserved (exampleProgram width).full.step (count.project (Packet.project occurrences))
+        n n incoming, ⟨n, n, 6 * n, 0, n, n⟩) := by
+  rw [Program.compileCosted_eq, Program.compile_correct, Program.run_correct,
+    Program.compiledCost_nonempty _ _ _ (by decide), occurrence_profile]
+
+theorem compiled_occurrence_total (width n incoming : Nat) :
+    ((exampleProgram width).compileCosted occurrences (weights width) count n n incoming).2.total =
+      10 * n := by
+  rw [Program.compileCosted_eq, Program.compiledCost_nonempty _ _ _ (by decide)]
+  exact occurrence_total width n
+
+example :
+    (exampleProgram 2).compileCosted Support.empty (weights 2) count 5 4 7 =
+      ((0, 7), ⟨5, 4, 0, 0, 0, 0⟩) := by decide
+
+example :
+    (exampleProgram 2).productCosted Support.empty Support.empty (weights 2) count count 5 4 7 10 =
+      ((0, 7, 10), ⟨5, 4, 0, 0, 0, 0⟩) := by decide
+
+example :
+    (exampleProgram 2).productCosted evenScalar scalar (weights 2) sumScalar sumScalar 5 4 7 10 =
+      ((0, 11, 20), ⟨5, 4, 60, 4, 10, 10⟩) := by decide
+
 example : (exampleProgram 2).run evenScalar sumScalar 0 4 7 = (4, 7) := by decide
 example : (exampleProgram 2).run evenScalar sumScalar 4 0 7 = (0, 7) := by decide
 example : (exampleProgram 2).run evenScalar sumScalar 5 4 7 = (0, 11) := by decide
