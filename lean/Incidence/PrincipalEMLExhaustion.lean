@@ -52,6 +52,56 @@ decreasing_by all_goals apply T.earlier
 
 noncomputable def eval (x : ℂ) : Option ℂ := T.evalAt x T.output
 
+def widen {s : ℕ} (h : n ≤ s) : EMLIndex n → EMLIndex s
+  | .inl l => .inl l
+  | .inr g => .inr (Fin.castLE h g)
+
+private theorem rank_widen {s : ℕ} (h : n ≤ s) (v : EMLIndex n) :
+    (widen h v).rank.val = v.rank.val := by
+  cases v <;> rfl
+
+/-- Add unused gates with two literal-one operands, preserving the output reference. -/
+def pad {s : ℕ} (h : n ≤ s) : EMLTable s where
+  operand g p := if hg : g.val < n then widen h (T.operand ⟨g.val, hg⟩ p) else .inl 1
+  earlier g p := by
+    split
+    · rename_i hg
+      change (widen h (T.operand ⟨g.val, hg⟩ p)).rank.val < g.val + 2
+      rw [rank_widen]
+      exact T.earlier ⟨g.val, hg⟩ p
+    · change 1 < g.val + 2
+      omega
+  output := widen h T.output
+
+private theorem pad_evalAt {s : ℕ} (h : n ≤ s) (x : ℂ) (v : EMLIndex n) :
+    (T.pad h).evalAt x (widen h v) = T.evalAt x v := by
+  cases v with
+  | inl l => rw [widen, evalAt, evalAt]
+  | inr g =>
+    have hop (p : Fin 2) :
+        (T.pad h).operand (Fin.castLE h g) p = widen h (T.operand g p) := by
+      simp [pad, g.isLt]
+    rw [widen, evalAt, evalAt, hop, hop, pad_evalAt h x, pad_evalAt h x]
+termination_by v.rank.val
+decreasing_by all_goals apply T.earlier
+
+/-- Padding preserves the entire partial evaluation, including undefined outputs. -/
+theorem pad_eval {s : ℕ} (h : n ≤ s) (x : ℂ) : (T.pad h).eval x = T.eval x :=
+  T.pad_evalAt h x T.output
+
+/-- Ignoring the earlier-reference constraints gives an upper bound on the
+number of tables at a fixed storage size. -/
+theorem card_le (n : ℕ) [Fintype (EMLTable n)] :
+    Fintype.card (EMLTable n) ≤ (n + 2) ^ (2 * n + 1) := by
+  have hinj : Function.Injective
+      (fun T : EMLTable n => (T.operand, T.output)) := by
+    rintro ⟨a, ha, o⟩ ⟨b, hb, p⟩ h
+    obtain ⟨rfl, rfl⟩ := Prod.mk.inj h
+    rfl
+  have h := Fintype.card_le_of_injective _ hinj
+  simpa [Fintype.card_prod, Fintype.card_fun, Fintype.card_sum, add_comm n 2,
+    ← pow_mul, ← pow_succ] using h
+
 def node : EMLIndex n → OperandNode Unit Unit Unit
   | .inl leaf => if leaf = 0 then .input () else .scalar ()
   | .inr _ => .gate () 2
@@ -276,6 +326,72 @@ theorem hasBoundedPrincipalEML_iff_table (s : ℕ) (U : Set ℂ) (f : ℂ → �
     · rw [T.realize_storedGateCount]
       exact Nat.le_of_lt_succ n.isLt
     · exact fun x hx => (T.realize_eval x).trans (h x hx)
+
+open scoped Classical in
+/-- Count the budget-feasible indices in the first N positive exponents.
+Any domain containing an evaluation point strictly between zero and one works. -/
+noncomputable def boundedPowerIndices (U : Set ℂ) (N s : ℕ) : Finset ℕ :=
+  (Finset.Icc 1 N).filter fun n => HasBoundedPrincipalEML s U (fun z => z ^ (2 ^ n : ℕ))
+
+theorem card_boundedPowerIndices_le {U : Set ℂ} {x : ℝ} (hx : 0 < x) (hx₁ : x < 1)
+    (hxU : (x : ℂ) ∈ U) (N s : ℕ) :
+    (boundedPowerIndices U N s).card ≤ (s + 2) ^ (2 * s + 1) := by
+  classical
+  let _ := Fintype.ofFinite (EMLTable s)
+  have hw (n : ↥(boundedPowerIndices U N s)) :
+      ∃ T : EMLTable s, T.eval x = some ((x : ℂ) ^ (2 ^ (n : ℕ) : ℕ)) := by
+    have hn := (Finset.mem_filter.mp n.property).2
+    obtain ⟨⟨k, T⟩, ht⟩ := (hasBoundedPrincipalEML_iff_table s U _).mp hn
+    let hk : k.val ≤ s := Nat.le_of_lt_succ k.isLt
+    exact ⟨T.pad hk, (T.pad_eval hk x).trans (ht x hxU)⟩
+  have hi : Function.Injective (fun n => (hw n).choose) := by
+    intro a b hab
+    apply Subtype.ext
+    have he := Option.some.inj ((hw a).choose_spec.symm.trans
+      ((congrArg (fun T : EMLTable s => T.eval x) hab).trans (hw b).choose_spec))
+    rw [← Complex.ofReal_pow, ← Complex.ofReal_pow] at he
+    have hp := Complex.ofReal_injective he
+    rcases lt_trichotomy (a : ℕ) (b : ℕ) with h | h | h
+    · exact (pow_lt_pow_right_of_lt_one₀ hx hx₁
+        (pow_lt_pow_right₀ (by norm_num : (1 : ℕ) < 2) h)).ne hp.symm |>.elim
+    · exact h
+    · exact (pow_lt_pow_right_of_lt_one₀ hx hx₁
+        (pow_lt_pow_right₀ (by norm_num : (1 : ℕ) < 2) h)).ne hp |>.elim
+  calc
+    _ = Fintype.card ↥(boundedPowerIndices U N s) := (Fintype.card_coe _).symm
+    _ ≤ Fintype.card (EMLTable s) := Fintype.card_le_of_injective _ hi
+    _ ≤ _ := EMLTable.card_le s
+
+/-- The same finite bound holds at every positive radius about one,
+including the full radius-one disk and every fixed smaller disk. -/
+theorem card_boundedPowerIndices_oneDisk_le {r : ℝ} (hr : 0 < r) (N s : ℕ) :
+    (boundedPowerIndices (oneDisk r) N s).card ≤ (s + 2) ^ (2 * s + 1) := by
+  let d := min (r / 2) (1 / 2)
+  have hd : 0 < d := lt_min (by positivity) (by norm_num)
+  have hdr : d < r := (min_le_left _ _).trans_lt (by linarith)
+  have hd₁ : d ≤ 1 / 2 := min_le_right _ _
+  refine card_boundedPowerIndices_le (x := 1 - d) (by linarith) (by linarith) ?_ N s
+  change ‖((1 - d : ℝ) : ℂ) - 1‖ < r
+  rw [← Complex.ofReal_one, ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs,
+    sub_sub_cancel_left, abs_neg, abs_of_pos hd]
+  exact hdr
+
+/-- A finite most-index threshold. At most floor(sqrt N) of the first N
+indices have budget at most s when the squared syntax bound fits within N. -/
+theorem card_boundedPowerIndices_oneDisk_le_sqrt {r : ℝ} (hr : 0 < r) {N s : ℕ}
+    (h : ((s + 2) ^ (2 * s + 1)) ^ 2 ≤ N) :
+    (boundedPowerIndices (oneDisk r) N s).card ≤ N.sqrt :=
+  (card_boundedPowerIndices_oneDisk_le hr N s).trans (Nat.le_sqrt.mpr (by simpa [pow_two] using h))
+
+/-- At least N minus floor(sqrt N) positive indices exceed the threshold.
+The conclusion holds for every positive radius, including radius one. -/
+theorem most_powerIndices_beyond_budget {r : ℝ} (hr : 0 < r) {N s : ℕ}
+    (h : ((s + 2) ^ (2 * s + 1)) ^ 2 ≤ N) :
+    N - N.sqrt ≤ ((Finset.Icc 1 N) \ boundedPowerIndices (oneDisk r) N s).card := by
+  classical
+  have hs : boundedPowerIndices (oneDisk r) N s ⊆ Finset.Icc 1 N := Finset.filter_subset _ _
+  rw [Finset.card_sdiff_of_subset hs, Nat.card_Icc, Nat.add_sub_cancel]
+  exact Nat.sub_le_sub_left (card_boundedPowerIndices_oneDisk_le_sqrt hr h) N
 
 /-- A fixed stored budget on every smaller concentric disk is equivalent to
 the same budget on the full open disk, for any fixed observable. -/

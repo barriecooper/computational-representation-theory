@@ -235,3 +235,17 @@ and witness classes. Cyclic rescaling and row swap were deferred. [Review](https
 ### Connected intrinsic circuit gap
 
 Issue #110 starts from the accepted PR #109 merge `1a1c2eba035ad1996c46de3fe7b72adb1540455d`. The certificate uses all finite ranked DAGs in the approved multiplication, exponential and relational-logarithm model. It proves point and local costs two and global cost three for $x^8$ on the punctured plane. The direct identity and total polynomial controls are checked separately. The unbounded-family argument remains in prose. [Issue #110](https://github.com/barriecooper/computational-representation-theory/issues/110) · [Theorem map](../lean/README.md#connected-multiplication-exponential-logarithm-gap)
+
+### Principal EML cancellation and finite counting on the radius-one disk
+
+Issue #112 starts from the accepted PR #111 merge
+`c797b8ba600b4f2b1dfa9984749b019042d65b16`. The checked evidence gives
+real-radius final-gate bounds, convergence of the relative cancellation
+ratio above degree two, a pure-exponential square witness and the
+finite most-index inequality for the full stored-budget class. The
+asymptotic consequence is derived in prose. The analytic counterexample
+shows why the growth estimates alone cannot bound nonzero cancellation
+order. A bound using the stored syntax remains open.
+[Issue #112](https://github.com/barriecooper/computational-representation-theory/issues/112) ·
+[Theorem map](../lean/README.md#radius-one-boundary-growth) ·
+[Investigation record](notebook/2026-12-03.md)

@@ -1,6 +1,7 @@
 module
 
 public import Incidence.PrincipalEMLLogDiskPower
+import Incidence.PrincipalEMLExhaustion
 import Mathlib.Analysis.Complex.Schwarz
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 
@@ -174,6 +175,174 @@ theorem DefinedOn.exp_re_ge_boundary (h : C.DefinedOn s (oneDisk 1))
       div_le_iff₀ hfour, one_mul, mul_comm (x ^ 2)]
     simpa [mul_comm] using hmul
 
+open Filter Topology
+
+/-- Representation of a power of degree at least two excludes both leaf outputs. -/
+theorem Represents.power_output_gate {m : ℕ} (hm : 2 ≤ m) (hs : ConstantOne s)
+    (h : C.Represents s (oneDisk 1) (fun z => z ^ m)) :
+    ∃ n, C.dag.node C.output = .gate () n := by
+  let x : ℝ := 1 / 2
+  have hx : 0 < x := by norm_num [x]
+  have hx₁ : x < 1 := by norm_num [x]
+  have hz := ofReal_mem_oneDisk hx (hx₁.trans (by norm_num))
+  have he := Option.some.inj ((C.eval_eq_some_of_safe (h.definedOn C _ hz)).symm.trans (h _ hz))
+  change C.value s C.output x = (x : ℂ) ^ m at he
+  have hp : x ^ m < x := pow_lt_self_of_lt_one₀ hx hx₁ (by omega)
+  cases hg : C.dag.node C.output with
+  | input a =>
+    rw [C.value_input hg, ← ofReal_pow] at he
+    exact (hp.ne (ofReal_injective he).symm).elim
+  | scalar a =>
+    rw [C.value_scalar hg, hs a, ← ofReal_one, ← ofReal_pow] at he
+    exact ((hp.trans hx₁).ne (ofReal_injective he).symm).elim
+  | gate label n =>
+    cases label
+    exact ⟨n, rfl⟩
+
+/-- Along the real radius the final gate has the real exponential-minus-log
+identity, and the exponential has both a quadratic lower bound and a logarithmic
+upper bound. These bounds also apply at the threshold degree two. -/
+theorem Represents.final_power_boundary_bounds {m n : ℕ} (hs : ConstantOne s)
+    (h : C.Represents s (oneDisk 1) (fun z => z ^ m))
+    (hg : C.dag.node C.output = .gate () n) :
+    let Y := C.value s (C.dag.operand C.output (C.port C.output hg 0))
+    let V := C.value s (C.dag.operand C.output (C.port C.output hg 1))
+    ∃ c : ℝ, 0 < c ∧ ∀ x : ℝ, 0 < x → x < 1 →
+      (Y x).im = 0 ∧ (V x).im = 0 ∧ 0 < (V x).re ∧
+      Real.exp (Y x).re - Real.log (V x).re = x ^ m ∧
+      c * x ^ 2 ≤ Real.exp (Y x).re ∧
+      Real.exp (Y x).re ≤ 1 + Real.log (4 * (V 1).re) + 2 * Real.log (1 / x) := by
+  dsimp only
+  let Y := C.value s (C.dag.operand C.output (C.port C.output hg 0))
+  let V := C.value s (C.dag.operand C.output (C.port C.output hg 1))
+  have hd := h.definedOn C
+  have hy := C.operand_reachable C.output_reachable (C.port C.output hg 0)
+  have hv := C.operand_reachable C.output_reachable (C.port C.output hg 1)
+  have hvr (x : ℝ) (hx : 0 < x) (hx₂ : x < 2) : (V x).im = 0 :=
+    hd.reachable_value_im_eq_zero C hs hv (ofReal_mem_oneDisk hx hx₂)
+  have hM : 0 < (V 1).re := hd.right_re_pos C hs C.output_reachable hg (by simp [oneDisk])
+  obtain ⟨c, hc, hl⟩ := hd.exp_re_ge_boundary C hs hy
+  refine ⟨c, hc, fun x hx hx₁ => ?_⟩
+  have hx₂ : x < 2 := by linarith
+  have hz := ofReal_mem_oneDisk hx hx₂
+  have hr : (Y x).im = 0 := hd.reachable_value_im_eq_zero C hs hy hz
+  have hp : 0 < (V x).re := hd.right_re_pos C hs C.output_reachable hg hz
+  have he := congrArg Complex.re
+    (Option.some.inj ((C.eval_eq_some_of_safe (hd _ hz)).symm.trans (h _ hz)))
+  change (C.value s C.output x).re = ((x : ℂ) ^ m).re at he
+  rw [C.value_gate hg, ← ofReal_pow, ofReal_re, sub_re] at he
+  change (exp (Y x)).re - (log (V x)).re = _ at he
+  have hcast : ((V x).re : ℂ) = V x := Complex.ext rfl (hvr x hx hx₂).symm
+  rw [exp_re, hr, Real.cos_zero, mul_one, ← hcast, log_ofReal_re] at he
+  refine ⟨hr, hvr x hx hx₂, hp, he, hl x hx hx₁, ?_⟩
+  have hu := (slitPlane_boundary_bounds (hd.differentiableOn_reachable C hv)
+    (hd.mapsTo_right_slitPlane C C.output_reachable hg) hvr hx hx₁).2
+  have hratio : (2 - x) / x ≤ 2 / x := div_le_div_of_nonneg_right (by linarith) hx.le
+  have hsq := pow_le_pow_left₀ (show 0 ≤ (2 - x) / x by positivity) hratio 2
+  have hupper : (V x).re ≤ (4 * (V 1).re) * (1 / x) ^ 2 := by
+    refine hu.trans ((mul_le_mul_of_nonneg_left hsq hM.le).trans_eq ?_)
+    rw [show 2 / x = 2 * (1 / x) by ring, mul_pow]
+    ring
+  have hlog := Real.log_le_log hp hupper
+  rw [Real.log_mul (by positivity) (by positivity), Real.log_pow] at hlog
+  have hpow : x ^ m ≤ 1 := pow_le_one₀ hx.le hx₁.le
+  linarith
+
+/-- An explicit logarithmic growth bound by a constant multiple of
+log(1/x) on the subinterval where log(1/x) is at least one. -/
+theorem Represents.final_power_exp_le_log {m n : ℕ} (hs : ConstantOne s)
+    (h : C.Represents s (oneDisk 1) (fun z => z ^ m))
+    (hg : C.dag.node C.output = .gate () n) :
+    let Y := C.value s (C.dag.operand C.output (C.port C.output hg 0))
+    let V := C.value s (C.dag.operand C.output (C.port C.output hg 1))
+    ∀ x : ℝ, 0 < x → x ≤ Real.exp (-1) →
+      Real.exp (Y x).re ≤ (2 + |1 + Real.log (4 * (V 1).re)|) * Real.log (1 / x) := by
+  dsimp only
+  let A := 1 + Real.log (4 * (C.value s (C.dag.operand C.output (C.port C.output hg 1)) 1).re)
+  obtain ⟨_, _, hb⟩ := h.final_power_boundary_bounds C hs hg
+  intro x hx hx₁
+  have hlt : x < 1 := hx₁.trans_lt (Real.exp_lt_one_iff.mpr (by norm_num))
+  have hlog : 1 ≤ Real.log (1 / x) := by
+    have hl := Real.log_le_log hx hx₁
+    rw [Real.log_exp] at hl
+    rw [Real.log_div one_ne_zero hx.ne', Real.log_one]
+    linarith
+  have hupper := (hb x hx hlt).2.2.2.2.2
+  change _ ≤ A + 2 * Real.log (1 / x) at hupper
+  calc
+    _ ≤ A + 2 * Real.log (1 / x) := hupper
+    _ ≤ (2 + |A|) * Real.log (1 / x) := by
+      nlinarith [le_abs_self A, mul_le_mul_of_nonneg_left hlog (abs_nonneg A)]
+
+/-- Relative cancellation at every point on the positive radius. The power
+two case provides a bounded error but no decay from this estimate. -/
+theorem Represents.final_power_relative_error {m n : ℕ} (hm : 2 ≤ m)
+    (hs : ConstantOne s) (h : C.Represents s (oneDisk 1) (fun z => z ^ m))
+    (hg : C.dag.node C.output = .gate () n) :
+    let Y := C.value s (C.dag.operand C.output (C.port C.output hg 0))
+    let V := C.value s (C.dag.operand C.output (C.port C.output hg 1))
+    ∃ c : ℝ, 0 < c ∧ ∀ x : ℝ, 0 < x → x < 1 →
+      Real.log (V x).re / Real.exp (Y x).re = 1 - x ^ m / Real.exp (Y x).re ∧
+      0 < 1 - Real.log (V x).re / Real.exp (Y x).re ∧
+      1 - Real.log (V x).re / Real.exp (Y x).re ≤ (1 / c) * x ^ (m - 2) := by
+  dsimp only
+  obtain ⟨c, hc, hb⟩ := h.final_power_boundary_bounds C hs hg
+  refine ⟨c, hc, fun x hx hx₁ => ?_⟩
+  obtain ⟨_, _, _, he, hl, _⟩ := hb x hx hx₁
+  let E := Real.exp (C.value s (C.dag.operand C.output (C.port C.output hg 0)) x).re
+  have hp : 0 < E := Real.exp_pos _
+  change E - _ = _ at he
+  have hr : Real.log (C.value s (C.dag.operand C.output (C.port C.output hg 1)) x).re / E =
+      1 - x ^ m / E := by
+    have heq : Real.log (C.value s (C.dag.operand C.output (C.port C.output hg 1)) x).re =
+        E - x ^ m := by linarith
+    rw [heq, sub_div, div_self hp.ne']
+  have hbound : x ^ m / E ≤ (1 / c) * x ^ (m - 2) := by
+    rw [div_le_iff₀ hp]
+    calc
+      x ^ m = x ^ (m - 2) * x ^ 2 := by rw [← pow_add, Nat.sub_add_cancel hm]
+      _ = ((1 / c) * x ^ (m - 2)) * (c * x ^ 2) := by field_simp
+      _ ≤ _ := mul_le_mul_of_nonneg_left hl (by positivity)
+  exact ⟨hr, by rw [hr, sub_sub_cancel]; exact div_pos (pow_pos hx m) hp,
+    by rwa [hr, sub_sub_cancel]⟩
+
+/-- Above degree two the ratio tends to one, and the final logarithm
+operand is eventually greater than one along the positive radius. -/
+theorem Represents.final_power_ratio_tendsto {m n : ℕ} (hm : 2 < m)
+    (hs : ConstantOne s) (h : C.Represents s (oneDisk 1) (fun z => z ^ m))
+    (hg : C.dag.node C.output = .gate () n) :
+    let Y := C.value s (C.dag.operand C.output (C.port C.output hg 0))
+    let V := C.value s (C.dag.operand C.output (C.port C.output hg 1))
+    Tendsto (fun x : ℝ => Real.log (V x).re / Real.exp (Y x).re)
+      (𝓝[>] (0 : ℝ)) (𝓝 1) ∧ ∀ᶠ x : ℝ in 𝓝[>] (0 : ℝ), 1 < (V x).re := by
+  dsimp only
+  let Y := C.value s (C.dag.operand C.output (C.port C.output hg 0))
+  let V := C.value s (C.dag.operand C.output (C.port C.output hg 1))
+  obtain ⟨c, hc, hb⟩ := h.final_power_relative_error C hm.le hs hg
+  obtain ⟨_, _, hgrowth⟩ := h.final_power_boundary_bounds C hs hg
+  have hnear := Ioo_mem_nhdsGT (show (0 : ℝ) < 1 by norm_num)
+  have hlim : Tendsto (fun x : ℝ => (1 / c) * x ^ (m - 2)) (𝓝[>] 0) (𝓝 0) := by
+    have ht : Tendsto (fun x : ℝ => (1 / c) * x ^ (m - 2)) (𝓝 0)
+        (𝓝 ((1 / c) * (0 : ℝ) ^ (m - 2))) :=
+      (continuous_const.mul (continuous_id.pow _)).continuousAt
+    simpa [zero_pow (show m - 2 ≠ 0 by omega)] using ht.mono_left nhdsWithin_le_nhds
+  have herror : Tendsto (fun x : ℝ => x ^ m / Real.exp (Y x).re) (𝓝[>] 0) (𝓝 0) :=
+    squeeze_zero'
+      (Filter.Eventually.mono hnear fun x hx => div_nonneg
+        (pow_nonneg hx.1.le _) (Real.exp_pos _).le)
+      (Filter.Eventually.mono hnear fun x hx => by
+        obtain ⟨he, _, hbnd⟩ := hb x hx.1 hx.2
+        rwa [he, sub_sub_cancel] at hbnd) hlim
+  have hratio : Tendsto (fun x : ℝ => Real.log (V x).re / Real.exp (Y x).re)
+      (𝓝[>] 0) (𝓝 1) := by
+    apply Tendsto.congr' _ (show Tendsto (fun x : ℝ => 1 - x ^ m / Real.exp (Y x).re)
+      (𝓝[>] 0) (𝓝 1) by simpa using tendsto_const_nhds.sub herror)
+    exact Filter.Eventually.mono hnear fun _ hx => (hb _ hx.1 hx.2).1.symm
+  refine ⟨hratio, ?_⟩
+  filter_upwards [hratio.eventually (eventually_gt_nhds zero_lt_one), hnear] with x hx hxx
+  exact (Real.log_pos_iff (hgrowth x hxx.1 hxx.2).2.2.1.le).mp
+    ((div_pos_iff_of_pos_right (Real.exp_pos _)).mp hx)
+
 private theorem impossible_boundary_power {m : ℕ} (hm : 2 < m) {c : ℝ} (hc : 0 < c)
     (h : ∀ x : ℝ, 0 < x → x < 1 → c * x ^ 2 ≤ x ^ m) : False := by
   let x := min (c / 2) (1 / 2)
@@ -217,13 +386,100 @@ theorem DefinedOn.not_reachable_mul_log {m : ℕ} (h : C.DefinedOn s (oneDisk 1)
   simpa [hlog x hx hx₁, mul_re, natCast_re, natCast_im,
     log_ofReal_re, Real.exp_nat_mul, Real.exp_log hx] using he
 
-/-- The inverse square stays off the principal cut throughout the radius-one disk. -/
-theorem inverse_square_mem_slitPlane {z : ℂ} (hz : z ∈ oneDisk 1) :
-    (z ^ 2)⁻¹ ∈ slitPlane := by
+private theorem re_pos_of_mem_oneDisk {z : ℂ} (hz : z ∈ oneDisk 1) : 0 < z.re := by
   change ‖z - 1‖ < 1 at hz
   have hre := (abs_le.mp (abs_re_le_norm (z - 1))).1
   rw [sub_re, one_re] at hre
-  have hpos : 0 < z.re := by linarith
+  linarith
+
+private theorem exp_mem_slitPlane_of_im {w : ℂ} (hl : -Real.pi < w.im)
+    (hu : w.im < Real.pi) : exp w ∈ slitPlane := by
+  rw [mem_slitPlane_iff_arg]
+  have harg : arg (exp w) = w.im := by
+    simpa only [log_im] using congrArg Complex.im (log_exp hl hu.le)
+  exact ⟨harg.trans_ne hu.ne, exp_ne_zero w⟩
+
+private theorem square_mem_slitPlane {z : ℂ} (hz : z ∈ oneDisk 1) : z ^ 2 ∈ slitPlane := by
+  have hp := re_pos_of_mem_oneDisk hz
+  have hz₀ : z ≠ 0 := fun he => by simp [he] at hp
+  have ha := abs_lt.mp (abs_arg_lt_pi_div_two_iff.mpr (Or.inl hp))
+  let w : ℂ := (2 : ℂ) * log z
+  have hw : w.im = 2 * arg z := by simp [w, mul_im, log_im]
+  have he : exp w = z ^ 2 := by
+    change exp ((2 : ℂ) * log z) = _
+    rw [show (2 : ℂ) = (2 : ℕ) by norm_num, exp_nat_mul, exp_log hz₀]
+  rw [← he]
+  exact exp_mem_slitPlane_of_im (by rw [hw]; linarith [ha.1]) (by rw [hw]; linarith [ha.2])
+
+/-- The degree-two threshold is attainable by a final pure exponential.
+Take the principal log of the checked square and append the exponential fragment. -/
+theorem exists_square_final_exp :
+    ∃ (V : Type) (finite : Fintype V) (C : @EMLCircuit V Unit finite)
+      (hg : C.dag.node C.output = .gate () 2),
+      C.RepresentsConstantOne scalarOne (oneDisk 1) (fun z => z ^ 2) ∧
+      ∀ z ∈ oneDisk 1, C.value scalarOne (C.dag.operand C.output (C.port C.output hg 1)) z = 1 := by
+  obtain ⟨a, b, hb⟩ := exists_diskPower_upper 1 (by norm_num) (by linarith [Real.two_le_pi])
+  obtain ⟨V, finite, C, hC, _⟩ := hb 1
+  let T := C.normalize
+  let D := T.realize
+  let o : EMLIndex C.dag.storedGateCount := .inl 1
+  have ho (z : ℂ) : D.evalAt scalarOne o z = some 1 :=
+    D.evalAt_scalar (show D.dag.node o = .scalar () from rfl)
+  have hD (z : ℂ) (hz : z ∈ oneDisk 1) : D.evalAt scalarOne D.output z = some (z ^ 2) :=
+    (T.realize_eval z).trans ((C.normalize_eval hC.1 z).trans (by simpa using hC.2 z hz))
+  let L := logFragment D.output o
+  have hL := log_represents D scalarOne (oneDisk 1) D.output o (fun z => z ^ 2)
+    (fun z hz => ⟨hD z hz, square_mem_slitPlane hz⟩) (fun z _ => ho z)
+  let E := exponentialFragment (V := EMLIndex C.dag.storedGateCount ⊕ Fin 3) (.inr 2) (.inl o)
+  let P := E.extend (L.extend D)
+  have hg : P.dag.node P.output = .gate () 2 := rfl
+  have hout : P.Represents scalarOne (oneDisk 1) (fun z => z ^ 2) := by
+    intro z hz
+    have he := exponential_represents (L.extend D) scalarOne (oneDisk 1) (.inr 2) (.inl o)
+      (fun z => log (z ^ 2)) hL (fun z _ => (L.evalAt_old D scalarOne z o).trans (ho z)) z hz
+    change P.eval scalarOne z = some (exp (log (z ^ 2))) at he
+    rwa [exp_log (slitPlane_ne_zero (square_mem_slitPlane hz))] at he
+  refine ⟨_, inferInstance, P, hg, ⟨fun _ => rfl, hout⟩, fun z _ => ?_⟩
+  exact P.value_scalar (show P.dag.node (.inl (.inl o)) = .scalar () from rfl)
+
+/-- Analytic growth and the slit-plane condition alone permit arbitrarily
+high nonzero cancellation order. The pair here is analytic data without a
+stored-syntax cost hypothesis. -/
+theorem slit_growth_allows_scaled_power (m : ℕ) :
+    ∃ V : ℂ → ℂ, DifferentiableOn ℂ V (oneDisk 1) ∧ MapsTo V (oneDisk 1) slitPlane ∧
+      (∀ x : ℝ, (V x).im = 0) ∧ ∀ z ∈ oneDisk 1, exp 0 - log (V z) = (z / 2) ^ m := by
+  let W (z : ℂ) := 1 - (z / 2) ^ m
+  have hstrip (z : ℂ) (hz : z ∈ oneDisk 1) : |(W z).im| ≤ 1 := by
+    have h := show ‖z - 1‖ < 1 from hz
+    have hn : ‖z‖ < 2 := by
+      calc
+        ‖z‖ = ‖z - 1 + 1‖ := by rw [sub_add_cancel]
+        _ ≤ ‖z - 1‖ + ‖(1 : ℂ)‖ := norm_add_le _ _
+        _ < 2 := by rw [norm_one]; linarith
+    have hq : ‖z / (2 : ℂ)‖ ≤ 1 := by
+      rw [norm_div, show ‖(2 : ℂ)‖ = 2 by norm_num]
+      linarith
+    simp only [W, sub_im, one_im, zero_sub, abs_neg]
+    exact (abs_im_le_norm _).trans (by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) hq)
+  have hbounds (z : ℂ) (hz : z ∈ oneDisk 1) : -Real.pi < (W z).im ∧ (W z).im < Real.pi := by
+    have hw := abs_le.mp (hstrip z hz)
+    constructor <;> linarith [hw.1, hw.2, Real.two_le_pi]
+  have hc : DifferentiableOn ℂ (fun _ : ℂ => (1 : ℂ)) (oneDisk 1) := differentiableOn_const 1
+  have hid : DifferentiableOn ℂ (fun z : ℂ => z) (oneDisk 1) := differentiableOn_id
+  refine ⟨fun z => exp (W z), (hc.sub ((hid.div_const 2).pow m)).cexp,
+    fun z hz => exp_mem_slitPlane_of_im (hbounds z hz).1 (hbounds z hz).2, ?_, ?_⟩
+  · intro x
+    change (exp (1 - ((x : ℂ) / 2) ^ m)).im = 0
+    rw [← ofReal_ofNat, ← ofReal_div, ← ofReal_pow, ← ofReal_one, ← ofReal_sub, ← ofReal_exp, ofReal_im]
+  · intro z hz
+    change exp 0 - log (exp (W z)) = _
+    rw [exp_zero, log_exp (hbounds z hz).1 (hbounds z hz).2.le]
+    exact sub_sub_cancel _ _
+
+/-- The inverse square stays off the principal cut throughout the radius-one disk. -/
+theorem inverse_square_mem_slitPlane {z : ℂ} (hz : z ∈ oneDisk 1) :
+    (z ^ 2)⁻¹ ∈ slitPlane := by
+  have hpos := re_pos_of_mem_oneDisk hz
   have hz₀ : z ≠ 0 := fun he => by simp [he] at hpos
   have ha := abs_lt.mp (abs_arg_lt_pi_div_two_iff.mpr (Or.inl hpos))
   let w : ℂ := -((2 : ℂ) * log z)
@@ -234,10 +490,8 @@ theorem inverse_square_mem_slitPlane {z : ℂ} (hz : z ∈ oneDisk 1) :
   have he : exp w = (z ^ 2)⁻¹ := by
     simp only [w, exp_neg]
     rw [show (2 : ℂ) = (2 : ℕ) by norm_num, exp_nat_mul, exp_log hz₀]
-  rw [← he, mem_slitPlane_iff_arg]
-  have harg : arg (exp w) = w.im := by
-    simpa only [log_im] using congrArg Complex.im (log_exp hlow hupp.le)
-  exact ⟨harg.trans_ne hupp.ne, exp_ne_zero w⟩
+  rw [← he]
+  exact exp_mem_slitPlane_of_im hlow hupp
 
 /-- The inverse square from the checked construction is a principal-safe right operand
 with exact inverse-quadratic growth on the positive real radius. -/
