@@ -258,3 +258,12 @@ Issue #114 uses baseline `dc7693f0a3e22c745f6b9a657ddd31859053f053`. The checked
 
 Issue #117 uses finite owned clauses on a supplied decomposition. The checked results cover the recurrence, executable bottom-up decision, loop capacities, observer agreement and universal bounds on actual observer counts, exact-summary bits and accepting rectangles for compact equality. The [theorem map](../lean/README.md#bounded-interface-sat-and-semantic-summaries) links to the declarations. The [technical and empirical record](bounded-interface-sat.md) gives the encoding assumptions, operation boundaries, controls and conditional transformation consequence. [Commission](https://github.com/barriecooper/computational-representation-theory/issues/117)
 Issue #119 adds the shared execution kernel, exact counter equality and transported bounds. The [observer record](certified-event-observers.md) documents both sources, the compatibility check, storage scope and native timings. [Commission](https://github.com/barriecooper/computational-representation-theory/issues/119)
+
+## Compositional event observation
+
+Issue #121 checks observer transport, product fusion and trace replay for the
+fuelled runner and actual SAT kernel. The generic transition results include
+segmentation, halt classification and event counts. Resource proofs give
+checked releases and prefix peak bounds. Staged transition proofs certify
+selective projection and erasure at a pure emission boundary.
+[Theorem map and evidence](event-observer-laws.md)

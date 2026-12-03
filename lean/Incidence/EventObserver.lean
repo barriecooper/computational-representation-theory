@@ -72,3 +72,84 @@ theorem fold_trace {EventType : Type} (events state : List EventType) :
 end EventObserver
 
 end Incidence.Instrumentation
+
+namespace Incidence.Instrumentation.EventObserver
+
+/-- A map of interpretations that preserves both initialization and each update. -/
+structure Hom {E : Type} (source target : EventObserver E) where
+  map : source.State → target.State
+  initial : map source.initial = target.initial
+  update : ∀ s e, map (source.observe s e) = target.observe (map s) e
+
+def Hom.id {E : Type} (o : EventObserver E) : Hom o o :=
+  ⟨fun s => s, rfl, fun _ _ => rfl⟩
+
+def Hom.comp {E : Type} {a b c : EventObserver E} (g : Hom b c) (f : Hom a b) :
+    Hom a c where
+  map := g.map ∘ f.map
+  initial := by simp [f.initial, g.initial]
+  update s e := by simp [f.update, g.update]
+
+@[simp] theorem Hom.comp_id {E : Type} {a b : EventObserver E} (f : Hom a b) :
+    f.comp (Hom.id a) = f := by cases f; rfl
+
+@[simp] theorem Hom.id_comp {E : Type} {a b : EventObserver E} (f : Hom a b) :
+    (Hom.id b).comp f = f := by cases f; rfl
+
+theorem Hom.comp_assoc {E : Type} {a b c d : EventObserver E}
+    (h : Hom c d) (g : Hom b c) (f : Hom a b) :
+    (h.comp g).comp f = h.comp (g.comp f) := rfl
+
+theorem Hom.fold {E : Type} {a b : EventObserver E} (f : Hom a b)
+    (events : List E) (s : a.State) :
+    f.map (events.foldl a.observe s) = events.foldl b.observe (f.map s) := by
+  induction events generalizing s with
+  | nil => rfl
+  | cons e es ih => simp only [List.foldl_cons, ih, f.update]
+
+def productLeft {E : Type} (a b : EventObserver E) : Hom (a.product b) a :=
+  ⟨Prod.fst, rfl, fun _ _ => rfl⟩
+
+def productRight {E : Type} (a b : EventObserver E) : Hom (a.product b) b :=
+  ⟨Prod.snd, rfl, fun _ _ => rfl⟩
+
+def toNoOp {E : Type} (o : EventObserver E) : Hom o (noOp E) :=
+  ⟨fun _ => (), rfl, fun _ _ => rfl⟩
+
+theorem toNoOp_unique {E : Type} (o : EventObserver E) (f : Hom o (noOp E)) :
+    f = toNoOp o := by
+  cases f
+  congr
+
+/-- Interpret a reverse trace from any incoming state. -/
+theorem replay_update {E : Type} (o : EventObserver E) (s : o.State)
+    (events : List E) (event : E) :
+    (event :: events).reverse.foldl o.observe s =
+      o.observe (events.reverse.foldl o.observe s) event := by
+  simp [List.reverse_cons, List.foldl_append]
+
+def fromTrace {E : Type} (o : EventObserver E) : Hom (trace E) o :=
+  ⟨fun events => events.reverse.foldl o.observe o.initial, rfl,
+    fun events event => replay_update o o.initial events event⟩
+
+theorem fromTrace_unique {E : Type} (o : EventObserver E) (f : Hom (trace E) o) :
+    f = fromTrace o := by
+  have h (events : List E) : f.map events = (fromTrace o).map events := by
+    induction events with
+    | nil => exact f.initial
+    | cons e es ih => exact (f.update es e).trans ((congrArg (fun s => o.observe s e) ih).trans ((fromTrace o).update es e).symm)
+  cases f
+  congr
+  exact funext h
+
+theorem fold_append {E : Type} (o : EventObserver E) (xs ys : List E) (s : o.State) :
+    (xs ++ ys).foldl o.observe s = ys.foldl o.observe (xs.foldl o.observe s) :=
+  List.foldl_append
+
+theorem project_comp_update {E F G : Type} (o : EventObserver G)
+    (p : E → Option F) (q : F → Option G) (s : o.State) (e : E) :
+    ((o.project q).project p).observe s e =
+      (o.project (fun x => (p x).bind q)).observe s e := by
+  cases h : p e <;> simp [project, h]
+
+end Incidence.Instrumentation.EventObserver
