@@ -1,11 +1,23 @@
 # Computational representation theory
 
-How do computational presentations compose and extend? How does the cost of representing a function depend on its domain? This repository develops those questions through algebraic and analytic examples, with Lean statements alongside the mathematical arguments.
+How do finite presentations with shared subexpressions determine the functions we can observe? When can local witnesses be glued, and what does it cost to turn one presentation into another? This project studies those questions through typed incidence diagrams, analytic circuits, Boolean computation and bounded machine execution.
 
-- Begin with [presentations and gluing](docs/presentations-and-gluing.md) and [folding and sections](docs/folding-and-sections.md) to see how syntax, assignments and observables interact.
-- For complexity, start with [local and global cost](docs/quantitative-composition.md) and [principal EML power domains](docs/principal-power-domains.md).
-- For transformations, start with [regular lifts](docs/regular-implicit-differential-presentations.md), [reciprocal coarsenings](docs/reciprocal-coarsening-bounds.md) and [singular limits](docs/singular-limits-and-observables.md).
+## Start with a shared square
 
-The [theorem map and Lean statement index](lean/README.md) give hypotheses, declaration links and [pinned reproduction instructions](lean/README.md#reproduce-the-verification). The [thematic reading paths](docs/paper-outlines.md) connect the arguments and examples. The [evidence index](docs/evidence.md) and [notebook](docs/notebook/2026-12-02.md) preserve review and acceptance history.
+To compute $x^4$, introduce two wires $u,v$ and impose $u=x\cdot x$ and $v=u\cdot u$. The graph records two multiplication occurrences. Each has two ordered input ports, even when both ports point to the same wire. An assignment gives values to the wires and witnesses that the constraints hold. For input $2$, the wire values are $(2,4,16)$ and the two multiplication equations supply the witnesses. Reading just $v$ gives the observable $16$. Eliminating the internal wire gives the same input–output function, while an expression tree that writes $(x\cdot x)\cdot(x\cdot x)$ without sharing uses three multiplication occurrences instead of two.
 
-The [programme](docs/programme.md) records the research questions, and the [roadmap](ROADMAP.md) records completed milestones and proposed commissions. See the [architecture](ARCHITECTURE.md), [methodology](METHODOLOGY.md) and [walkthrough](docs/walkthrough.md) for contribution guidance, and the [release inventory](docs/release-readiness.md) for the status of public release.
+The same questions recur across the project. Can assignments be glued where graphs meet? Can different local computations produce one function even when a cheap global computation is impossible? Can a change of coordinates or a translation preserve the observable with a predictable cost? Can we compute by agreeing only on shared Boolean variables, or run the same machine with different records of its activity?
+
+## Read the mathematics
+
+- [Gluing and extension](docs/mathematics/incidence/README.md) follows shared squaring to the exact exponential unfolding count and studies when local witnesses glue.
+- [Domain-dependent circuit complexity](docs/mathematics/eml/README.md) includes the exact two-gate local and three-gate global costs for $x^8$ on the punctured plane. It compares separate multiplication, exponential and logarithm gates with the single exp-minus-log gate $E(x,y)=\exp(x)-\operatorname{Log}y$. Here $\operatorname{Log}$ is the principal branch off the nonpositive real axis.
+- [Quantitative transformations](docs/mathematics/transformations/README.md) checks a $4n$ reciprocal reconstruction charge and shows how specialization can destroy a witness while preserving its observable.
+- [Boolean circuits and satisfiability](docs/mathematics/boolean-sat/README.md) checks the join algorithm and work counts for supplied decompositions and proves a rectangle lower bound for equality at a specified cut.
+- [Observers and bounded machines](docs/mathematics/execution/README.md) checks when an execution can skip constructing event data and connects charged machine steps to a legal bounded trace.
+
+[Lean statements and pinned verification](lean/README.md) gives the source modules and reproduction commands. Import `Incidence` for the full library or the named modules for a narrower entry point. The [architecture](ARCHITECTURE.md) explains how those entry points fit together.
+
+The [roadmap](ROADMAP.md) records current priorities, the [research area](docs/research/README.md) holds open research questions, and the [evidence record](docs/evidence/README.md) links results, reviews and prior work. Some research records require repository access.
+
+See the [documentation guide](docs/README.md) for the reading, Lean and research records, and the [contribution area](docs/contributing/README.md) for corrections, examples and independent use. [Release design and access decisions](docs/contributing/release-readiness.md) describes the proposed public research and reuse model.

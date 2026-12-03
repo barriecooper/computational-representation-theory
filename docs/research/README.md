@@ -1,0 +1,9 @@
+# Research questions and notebooks
+
+The [programme](programme.md) records the questions that remain open, including effective uniformity, local-to-global cost and what survives deformation. The next machine commission concerns compatibility, proof trust and transport across existing libraries. The [foundation assessment](machine-foundation-assessment.md) records which interfaces were inspected and which checks still precede reuse. [Current roadmap](../../ROADMAP.md)
+
+- **Frontiers.** The [analytic readiness note](formalisation-readiness.md) is the historical Issue #74 planning record. Follow the [current EML topic](../mathematics/eml/README.md) for the later checked bounds.
+- **Exploratory mathematics.** [Regular families](regular-deformation-and-specialization.md), [singular limits](singular-limits-and-observables.md), [representation morphisms](representation-morphisms.md) and [border complexity](bounded-cost-and-border-complexity.md) develop prose arguments and open questions. The [transformations topic](../mathematics/transformations/README.md) identifies the fixed algebraic cases that have Lean counterparts.
+- **Dated record.** The [notebook](notebook/README.md) records decisions and evidence available at each date.
+
+[Documentation guide](../README.md) · [Evidence and verification](../evidence/README.md)

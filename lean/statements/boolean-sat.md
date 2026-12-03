@@ -1,0 +1,25 @@
+# Boolean circuits and bounded-interface SAT
+
+[Statement index and pinned verification](../README.md) · [Topic exposition](../../docs/mathematics/boolean-sat/README.md)
+
+## Boolean circuits and Tseitin CNF
+
+| Statement | Checked declarations |
+| --- | --- |
+| Full fixed-basis ranked DAG adapter and ordered ports | `Circuit.ofOperandDAG`, `decodeRow_operands`, `Node.operands_map` |
+| Whole-assignment existence and uniqueness, incidence equivalence, section | `Circuit.existsUnique_equations`, `Circuit.incidenceEquiv`, `Circuit.incidence_occurrence`, `Circuit.evaluationSection_observe`, `Examples.sharing_restriction` |
+| All-row schedule and stored gate budget | `Circuit.order_perm`, `Circuit.execute_correct`, `Circuit.charged_execution_count`, `Examples.sharing_cost`, `Examples.sharing_within` |
+| Tseitin clauses, fixed inputs and existential projection | `Node.clauses_correct`, `Circuit.cnf_correct`, `Circuit.fixedInput_correct`, `Circuit.fixedInput_exists`, `Circuit.fixedInput_unique`, `Circuit.equisatisfiable` |
+| Declared variable universe, clause and literal bounds, controls | `Circuit.variable_count`, `Circuit.emitted_bounds`, `Examples.sharing_satisfiable`, `Examples.constantLeaf_unused_gate`, `Examples.constantLeaf_false_unsat`, `Examples.contradiction_unsat` |
+
+The declarations are under `Incidence.BooleanCircuit`. The model, binary serialization bound and cost distinctions are in the [Boolean circuit notes](../../docs/mathematics/boolean-sat/boolean-circuits.md).
+
+## Bounded-interface SAT and semantic summaries
+
+- `BoundedSAT.Tree.validCheck_iff`, `extends_fork` and `extends_fork_pullback` certify the decomposition checks and the semantic join on shared positions.
+- `BoundedSAT.Tree.rows_distinct`, `mem_table` and `decideSAT_correct` certify candidate filtering and root nonemptiness. `BoundedSAT.Examples.tseitinTree_correct` connects the solver to circuit satisfiability.
+- `BoundedSAT.Tree.runWithObserver_rows` and `runWithObserver_independent` certify the ordered result for arbitrary observers. `observedCounts_eq` identifies each additive counter with the accepted `countedTable` specification. `observedCounts_work`, `observedCounts_width` and `observedCounts_logarithmic_width` transport the six bounds. The storage readouts still use `countedTable`.
+- `Instrumentation.EventObserver.fold_product`, `fold_project` and `fold_trace` give the generic stream interpretation laws. See the [observer source and benchmark record](../../docs/mathematics/execution/certified-event-observers.md).
+- `SATSummary.eval_compile`, `pinned_query`, `card_relations` and `summary_bits` certify the pinning lower bound. `equality_clause_count`, `equality_clauses_binary`, `eval_equality` and `rectangle_count` certify the compact equality control.
+
+See the [representation, costs and benchmark](../../docs/mathematics/boolean-sat/bounded-interface-sat.md).
