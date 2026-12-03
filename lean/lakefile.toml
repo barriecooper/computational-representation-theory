@@ -11,3 +11,7 @@ name = "Incidence"
 
 [[lean_lib]]
 name = "Audit"
+
+[[lean_exe]]
+name = "satbench"
+root = "SATBenchmark"

@@ -710,3 +710,12 @@ explicit witness classes and schedule assumptions.
 | Declared variable universe, clause and literal bounds, controls | `Circuit.variable_count`, `Circuit.emitted_bounds`, `Examples.sharing_satisfiable`, `Examples.constantLeaf_unused_gate`, `Examples.constantLeaf_false_unsat`, `Examples.contradiction_unsat` |
 
 The declarations are under `Incidence.BooleanCircuit`. The model, binary serialization bound and cost distinctions are in the [Boolean circuit notes](../docs/boolean-circuits.md).
+
+## Bounded-interface SAT and semantic summaries
+
+- `BoundedSAT.Tree.validCheck_iff`, `extends_fork` and `extends_fork_pullback` certify the decomposition checks and the semantic join on shared positions.
+- `BoundedSAT.Tree.rows_distinct`, `mem_table` and `decideSAT_correct` certify candidate filtering and root nonemptiness. `BoundedSAT.Examples.tseitinTree_correct` connects the solver to circuit satisfiability.
+- `BoundedSAT.Tree.work_bounds`, `logarithmic_width_bounds` and `countedTable_rows` give the loop capacities and the observer's agreement with the solver.
+- `SATSummary.eval_compile`, `pinned_query`, `card_relations` and `summary_bits` certify the pinning lower bound. `equality_clause_count`, `equality_clauses_binary`, `eval_equality` and `rectangle_count` certify the compact equality control.
+
+See the [representation, costs and benchmark](../docs/bounded-interface-sat.md).

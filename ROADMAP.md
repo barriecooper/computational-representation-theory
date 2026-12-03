@@ -27,7 +27,7 @@ Effective scalar synthesis and branch-description cost remain open. The permanen
 The researcher approved the post-PR #113 sequence. Each later stage needs a bounded commission with a specified model and cost. [Researcher approval](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7372778910)
 
 1. Issue #114 certifies finite ranked Boolean circuits, whole-assignment evaluation, stored gate charges and Tseitin CNF. [Commission](https://github.com/barriecooper/computational-representation-theory/issues/114) · [Evidence](docs/evidence.md#boolean-circuits-and-tseitin-translation)
-2. Give an algorithm for a supplied bounded-interface decomposition with an explicit cost bound and a lower bound in a restricted summary model.
+2. Issue #117 implements SAT for supplied bounded-interface decompositions and certifies the loop capacities and restricted semantic-summary lower bounds. See the [representation and evidence](docs/bounded-interface-sat.md) and [commission](https://github.com/barriecooper/computational-representation-theory/issues/117).
 3. Develop machine tableaux and effective uniform families, with precise machine encodings and the distinction between P and P/poly.
 4. Pursue proof complexity after the machine and uniformity foundations. Check relativization, natural proofs and algebrization where applicable before extrapolating lower bounds. The Boolean bridge gives no P versus NP inference.
 
