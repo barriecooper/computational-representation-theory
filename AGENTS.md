@@ -1,6 +1,12 @@
 # Agent instructions
 
-Read the [architecture](ARCHITECTURE.md), [roadmap](ROADMAP.md), relevant Issues, sources and PR discussions. Preserve intent, integrity and confidentiality. Record substantive decisions in the shared record and ask the researcher about missing decisions. If posting is unavailable, supply ready-to-paste text and its destination.
+## Recover context before work
+
+Before planning, implementation, review or release, read the latest relevant researcher-approved decisions in [standing Issue #1 and its comments](https://github.com/barriecooper/computational-representation-theory/issues/1#comments). Read the originating Issue discussion for the approved commission and its limits. Read prior PR reviews and replies for outstanding findings and acceptance at the reviewed revision.
+
+Use the [roadmap and decision map](ROADMAP.md#current-decision-map) for priorities and topical sources, the [architecture](ARCHITECTURE.md) for repository design, and the [thematic statements](lean/README.md), [evidence](docs/evidence/README.md) and [dated notebook](docs/research/notebook/README.md) for claims, verification and historical context. Follow only the cross-repository records relevant to the task. Before publication or reuse decisions, read [release readiness](docs/contributing/release-readiness.md) and the [researcher’s latest publication and reuse decision](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7388259409).
+
+Give recorded researcher approval precedence over newer summaries. Record access gaps and ask the researcher to resolve genuine conflicts or missing decisions. Preserve intent, integrity and confidentiality.
 
 ## Current scope
 
@@ -28,4 +34,4 @@ Assess the reviewed commit independently against the Issue and informal intent. 
 
 Post an outcome on the originating Issue when work stops or is handed over, including planning, review, interruptions and outcomes without a PR. Give the objective and outcome, baseline and revision, exact checks and results, approaches and informative failures, outstanding goals, observed costs and stopping reason. Link the PR or identify any recoverable artifacts. If posting is unavailable, provide the report and its intended destination.
 
-Preserve research decisions and evidence. Release, licensing, visibility and distribution require separate researcher approval. [Release and rights decisions](docs/contributing/release-readiness.md)
+At closeout, check whether a substantive decision changed. Update the canonical topical guidance or roadmap, link the exact originating decision, and mark superseded policy as historical. Preserve research decisions and evidence. Release, licensing, visibility and distribution require separate researcher approval. [Release and rights decisions](docs/contributing/release-readiness.md)

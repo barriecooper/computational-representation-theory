@@ -2,7 +2,7 @@
 
 [Issue #131](https://github.com/barriecooper/computational-representation-theory/issues/131) · [Source assessment](machine-foundation-assessment.md) · [Local machine semantics](../mathematics/execution/bounded-tm0.md)
 
-Lean 4.36.0 checks a two-input transport from CSLib’s single-tape transition to the local bounded TM0 runner. The same project pin also checks the legacy V1 tableau satisfiability equivalences for its own nondeterministic model. Frontier’s deterministic tableau consumes a different, multitape machine and remains a candidate pending its build and declaration audits. A representation theorem and researcher approval gate any dependency choice.
+Lean 4.36.0 checks a finite two-input control from CSLib’s single-tape transition to the local bounded TM0 runner. The same project pin also checks the legacy V1 tableau satisfiability equivalences for its own nondeterministic model. Frontier’s deterministic tableau consumes a different, multitape machine and remains a candidate pending its build and declaration audits. A representation theorem and researcher approval gate any dependency choice.
 
 ## Provenance and probe setup
 
@@ -117,7 +117,7 @@ import Complexitylib.Classes.PPoly.Uniform.Unrolling.Containment
 
 ## Transport and cost obligations
 
-The pilot writes the opposite of the initial bit at absolute cell zero and moves right onto blank cell one. CSLib uses `none` for blank and `some false` and `some true` for input symbols. The local encoding is 0, 1 and 2 respectively. Both inputs start with the head at zero. The split machine selects a private intermediate row on the write and enters an accept or reject row on the move. The external step enters the absent state on that very transition. The terminal convention interprets the bit in the cell just left of the head as an inverted outcome code. The theorem checks the external terminal flag, the two tape observations, the local status and absolute head and the insufficient local fuel boundary. Lean evaluation guards also check both initial configurations. The table handles these two starts. Its missing blank entry would be stuck, whereas the external transition is total on active states.
+The pilot writes the opposite of the initial bit at absolute cell zero and moves right onto blank cell one. CSLib uses `none` for blank and `some false` and `some true` for input symbols. The local encoding is 0, 1 and 2 respectively. Both inputs start with the head at zero. The split machine selects a private intermediate row on the write and enters an accept or reject row on the move. The external step enters the absent state on that very transition. The external machine halts on either input. The example interprets the bit in the cell just left of the head as an inverted outcome code for the local classification. External halt alone carries no accept/reject predicate. The theorem checks the external terminal flag, the two tape observations, the local status and absolute head and the insufficient local fuel boundary. Lean evaluation guards also check both initial configurations. The table handles these two starts. Its missing blank entry would be stuck, whereas the external transition is total on active states.
 
 For a restricted single-tape adapter, prove the following next, with the machine and encoding explicit.
 
@@ -131,11 +131,13 @@ Each local window contains `max(1,L)+2*T` cells with `T+1` potential rows. Relat
 
 ## Reuse decision
 
-- **Frontier Boolean tableau as the primary target.** Seek `evalOutput_gates`, `satisfiable_succinctCNF_iff`, the clause count, width and label bounds, and a halted-outcome specialization. The external output view `.one true` can occur before halt. Fix either a certified stable terminal output discipline or an explicit halted-accept flag. Frontier's width-three clauses and label width give a payload bound proportional to the clause count times label bit width under a specified literal encoding, plus sign and framing. The serializer requires a separate effective computation theorem. The separate Cook–Levin reduction has a verifier witness of a prescribed length and a halted-output hypothesis. The source of `SAT_npComplete` combines `SAT.mem_NP` with `SAT_npHard`, which calls both `computableInPolyTime_reduce` and `reduce_mem_SAT_iff`. The emitter composes parameter formation, tableau emission and relabeling. Keep that workflow distinct from deterministic acceptance. [Tableau](https://github.com/cslib-community/cslib-frontier/tree/eb7faf65e4cc45c81ec0eedc8d0932e394342066/CslibFrontier/Computability/Circuit/Boolean/Tableau) · [Cook–Levin](https://github.com/cslib-community/cslib-frontier/tree/eb7faf65e4cc45c81ec0eedc8d0932e394342066/CslibFrontier/Computability/Complexity/CookLevin)
+- **Frontier Boolean tableau as a source-level candidate.** Its deterministic local update, width-three CNF, bit-label bounds and circuit-value writer fit the intended deterministic adapter. Its import cost and unresolved trust audit weigh against immediate adoption. Seek `evalOutput_gates`, `satisfiable_succinctCNF_iff`, the clause count, width and label bounds, and a halted-outcome specialization. The external output view `.one true` can occur before halt. Fix either a certified stable terminal output discipline or an explicit halted-accept flag. Frontier's width-three clauses and label width give a payload bound proportional to the clause count times label bit width under a specified literal encoding, plus sign and framing. The serializer requires a separate effective computation theorem. The separate Cook–Levin reduction has a verifier witness of a prescribed length and a halted-output hypothesis. The source of `SAT_npComplete` combines `SAT.mem_NP` with `SAT_npHard`, which calls both `computableInPolyTime_reduce` and `reduce_mem_SAT_iff`. The emitter composes parameter formation, tableau emission and relabeling. Keep that workflow distinct from deterministic acceptance. [Tableau](https://github.com/cslib-community/cslib-frontier/tree/eb7faf65e4cc45c81ec0eedc8d0932e394342066/CslibFrontier/Computability/Circuit/Boolean/Tableau) · [Cook–Levin](https://github.com/cslib-community/cslib-frontier/tree/eb7faf65e4cc45c81ec0eedc8d0932e394342066/CslibFrontier/Computability/Complexity/CookLevin)
 - **Effective generation.** Frontier's `computableInLogSpace_tableauInstance` targets framed full input words and emits a circuit-value instance including the input bits. Its writer uses length and gate index for gate chunks, and length for the trailer. It gives a specific route to a length-only generator: feed a canonical word of unary-specified length and prove logspace extraction of the circuit component, or specialize the writer directly to length. Audit the writer theorem and its actual transitive dependencies before transport. The succinct decoder's `ofFn_eval_decoder` and `size_decoder_le` concern a circuit decoding clause indices. The noncomputable `decoderCode` definition and these statements leave effective generation of that decoder to be checked separately. `isLogspaceUniform_toFanInTwo` assumes an already uniform source. [Circuit-value writer](https://github.com/cslib-community/cslib-frontier/blob/eb7faf65e4cc45c81ec0eedc8d0932e394342066/CslibFrontier/Computability/Complexity/Problems/CircuitValue/Completeness.lean#L229) · [Decoder assembly](https://github.com/cslib-community/cslib-frontier/blob/eb7faf65e4cc45c81ec0eedc8d0932e394342066/CslibFrontier/Computability/Circuit/Boolean/Tableau/Decoder/Assembly.lean) · [Fan-in transport](https://github.com/cslib-community/cslib-frontier/blob/eb7faf65e4cc45c81ec0eedc8d0932e394342066/CslibFrontier/Computability/Circuit/Boolean/UniformFanIn.lean)
 - **Legacy serializer as the fallback.** The direct unrolling correctness and size results give a family of small circuits for a bounded decider. The padded generator is an additional single logspace machine operating on unary lengths, including zero, with normalized polynomial horizon and advance knowledge of the gate count. Audit `paddedDirectUnrollingCode_mem_FL`, `TM.DecidesInTime.mem_UniformPPoly` and `UniformPPoly_eq_P` at the historical pin. Use the padded route when investigating uniformity. Legacy’s checked tableau equivalences already provide a reference for the reduction correctness, with a separate emission-cost and deterministic transport obligation. The conditional unpadded seam asks for a separate generator hypothesis. The CNF emitter's `reductionFn_mem_FP` and `emitTime_polyBnd` address the legacy model and coding. Descriptive complexity remains a same-pin relational lead. [Legacy unrolling](https://github.com/SamuelSchlesinger/complexitylib-v1/tree/1d31cd7627ebca5290ae808c15ed74a49d227baa/Complexitylib/Classes/PPoly/Uniform/Unrolling) · [Legacy emitter](https://github.com/SamuelSchlesinger/complexitylib-v1/blob/1d31cd7627ebca5290ae808c15ed74a49d227baa/Complexitylib/SAT/CookLevin/Assembly.lean)
 
-The next bounded commission should aim for one admissible tableau import and one theorem converting its output-at-horizon result to local deterministic acceptance under a stated initialization and stable output discipline. Use an explicit wire map preserving ordered operand slots, topological order, repeated input indices, the output selection and Boolean evaluation. Prove separate stored vertex and serialized bit bounds. The local Tseitin result is equisatisfiability with matching input values, and requires a valuation map if composed with Frontier's labeled CNF. A `P/poly` size family permits separate circuit choices at each length. A uniform claim needs one length generator and verified encoding, decoding and composition costs. [Local circuit and Tseitin interface](../mathematics/boolean-sat/boolean-circuits.md)
+Keep Issue #131 open at this partial outcome. The next bounded gate is a narrow import and audit of an exact root, initially Frontier’s `evalOutput_gates`. Check the refreshed environment and standard Lake/cache acquisition route before allocating further build resources. The direct compiler overlay is an exploratory diagnostic. Agree a resource budget before retrying the wider closures. Legacy V1 already provides admissible same-pin evidence for the two CNF correctness statements in its nondeterministic model, with the generator and package-level interoperability still open. Frontier remains the better semantic fit if its import and trust gate succeeds.
+
+Only after an admissible import and root audit, commission a restricted adapter theorem converting output at the horizon to local deterministic acceptance under a stated initialization and stable output discipline. Use an explicit wire map preserving ordered operand slots, topological order, repeated input indices, the output selection and Boolean evaluation. Prove separate stored vertex and serialized bit bounds. The local Tseitin result is equisatisfiability with matching input values, and requires a valuation map if composed with Frontier's labeled CNF. A `P/poly` size family permits separate circuit choices at each length. A uniform claim needs one length generator and verified encoding, decoding and composition costs. [Local circuit and Tseitin interface](../mathematics/boolean-sat/boolean-circuits.md)
 
 Prefer dependency reuse once trust, compatible closure and downstream reproducibility are established. Frontier and CSLib carry Apache-2.0 provenance, with a Frontier NOTICE. Legacy V1 carries Apache-2.0. Preserve notices and attribution if redistributing or porting. Consider an upstream narrow adapter if it belongs with the upstream machine models. An isolated port should target the first measured compatibility obstruction with an exact fresh consumer check. A project-local adapter should cover the semantics and code boundary only. Dependency, redistribution and license choices remain for researcher approval. [Frontier LICENSE](https://github.com/cslib-community/cslib-frontier/blob/eb7faf65e4cc45c81ec0eedc8d0932e394342066/LICENSE) · [Frontier NOTICE](https://github.com/cslib-community/cslib-frontier/blob/eb7faf65e4cc45c81ec0eedc8d0932e394342066/NOTICE) · [CSLib LICENSE](https://github.com/leanprover/cslib/blob/5d861be63267a0680e6123f6a0e90a56b4c9fc22/LICENSE) · [Legacy LICENSE](https://github.com/SamuelSchlesinger/complexitylib-v1/blob/1d31cd7627ebca5290ae808c15ed74a49d227baa/LICENSE)
 
@@ -196,7 +198,60 @@ for name in sys.argv[1:]:
     compile_module(name)
 ```
 
-To reproduce the legacy model probe, use a separate disposable directory, with `cslib-same` pointing at legacy CSLib `311d27ad8458b61e9b7461fc83a480e4be97aef2` and `legacy-src` at the legacy checkout. In the script, replace the `frontier` source entry with `legacy-src`, replace the `CslibFrontier.` prefix check with `Complexitylib.`, and use `options = []`. Invoke it with `Complexitylib.Models.TuringMachine`. With the same search path as below, import the module, then run `#check @Complexity.TM.step`, `#check @Complexity.NTM.DecidesInTime` and `#print axioms` on each.
+### Reproduce the checked legacy tableau roots
+
+In a separate disposable directory, point `cslib-same` at legacy CSLib `311d27ad8458b61e9b7461fc83a480e4be97aef2` and `legacy-src` at legacy V1 `1d31cd7627ebca5290ae808c15ed74a49d227baa`. Use the same `PROBE_LEAN` and `PROBE_PRODUCER` as above. In `closure.py`, use:
+
+```python
+sources = [Path("cslib-same"), Path("legacy-src"), mathlib]
+# In the missing-source check
+if name.startswith(("Cslib.", "Complexitylib.", "Mathlib.")):
+    raise RuntimeError(f"Missing source for {name}")
+# In the compiler invocation
+options = []
+```
+
+Create the Mathlib link overlay shown above in this legacy workspace. The model probe used a fresh external artifact tree against the existing pinned Mathlib cache. The combined invocation then reused the model artifact and compiled the previously unbuilt `CookLevin` root before failing in the unrolling closure. For a repeat limited to the checked tableau, omit the unrolling target from the second command.
+
+```sh
+time timeout 120 python closure.py Complexitylib.Models.TuringMachine
+time timeout 180 python closure.py Complexitylib.SAT.CookLevin Complexitylib.Classes.PPoly.Uniform.Unrolling
+export LEAN_PATH="$PWD/same-oleans:$PROBE_PRODUCER/.lake/build/lib/lean:$(find "$PROBE_PRODUCER/.lake/packages" -path '*/.lake/build/lib/lean' -type d | paste -sd:)"
+time "$PROBE_LEAN" TableauAudit.lean
+```
+
+Save this independent audit input as `TableauAudit.lean`. It consumes the successfully built tableau artifact.
+
+```lean
+import Complexitylib.SAT.CookLevin
+#check @Complexity.SAT.tableauCNF_satisfiable_iff
+#print axioms Complexity.SAT.tableauCNF_satisfiable_iff
+#check @Complexity.SAT.tableauCNFFlat_satisfiable_iff
+#print axioms Complexity.SAT.tableauCNFFlat_satisfiable_iff
+```
+
+The successful invocation took 7.09 seconds. Its output was:
+
+```text
+Complexity.SAT.tableauCNF_satisfiable_iff : ∀ (N : Complexity.NTM 1) (steps : ℕ) (x : List Bool),
+  (Complexity.SAT.tableauCNF N steps x).Satisfiable ↔ N.AcceptsInTime x steps
+'Complexity.SAT.tableauCNF_satisfiable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Complexity.SAT.tableauCNFFlat_satisfiable_iff : ∀ (N : Complexity.NTM 1) (steps : ℕ) (x : List Bool),
+  (Complexity.SAT.tableauCNFFlat N steps x).Satisfiable ↔ N.AcceptsInTime x steps
+'Complexity.SAT.tableauCNFFlat_satisfiable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+The separate circuit prerequisite diagnostic used this complete source change in a disposable copy of `Complexitylib/Circuits/Basic.lean`:
+
+```diff
+ public import Mathlib.Order.Lattice.Nat
++public import Mathlib.Order.ConditionallyCompleteLattice.WithTop
+ public import Complexitylib.Circuits.Basis.Defs
+```
+
+The tableau audit used the unmodified legacy source. The repaired module supplied only a circuit prerequisite for the later unrolling attempt.
+
+### Reproduce the finite two-input control
 
 Save the following as `Transport.lean`. Run it from the disposable directory.
 
