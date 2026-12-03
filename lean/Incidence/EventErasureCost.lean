@@ -301,10 +301,31 @@ theorem compiledProductCost_nonempty (p : Program S A B) (a b : Support n)
     (w : Weights S n) (h : (a.union b).isEmpty = false) :
     p.compiledProductCost a b w = p.productCost a b w := by simp [compiledProductCost, h]
 
+/-- The erased operational interpreter visits each successor once and carries
+only its mathematical state and the core charge. -/
+def runErasedCosted (next : S → Option S) : Nat → S → S × Cost
+  | 0, s => (s, {})
+  | fuel + 1, s =>
+    match next s with
+    | none => (s, { tests := 1 })
+    | some t =>
+      let (result, rest) := runErasedCosted next fuel t
+      (result, ({ tests := 1, transitions := 1 } : Cost).add rest)
+
+theorem runErasedCosted_eq (next : S → Option S) (fuel : Nat) (s : S) :
+    runErasedCosted next fuel s =
+      (StagedStep.runErased next fuel s, executionCost next (fun _ _ => {}) fuel s) := by
+  induction fuel generalizing s with
+  | zero => rfl
+  | succ fuel ih =>
+    cases h : next s <;> simp [runErasedCosted, StagedStep.runErased, executionCost, Cost.add, h, ih]
+
 def compileCostedWith (p : Program S A B) (need : Support n) (w : Weights S n)
     (o : EventObserver (Packet A B)) (extra : Packet A B → Cost)
     (fuel : Nat) (s : S) (x : o.State) : (S × o.State) × Cost :=
-  if need.isEmpty then ((StagedStep.runErased p.next fuel s, x), p.erasedCost fuel s)
+  if need.isEmpty then
+    let (result, cost) := runErasedCosted p.next fuel s
+    ((result, x), cost)
   else
     let table := Vector.ofFn need
     runCosted p.next (p.emitCosted (Support.lookup table) w)
@@ -315,7 +336,7 @@ theorem compileCostedWith_result (p : Program S A B) (need : Support n) (w : Wei
     (fuel : Nat) (s : S) (x : o.State) :
     (p.compileCostedWith need w o extra fuel s x).1 = p.compile need o fuel s x := by
   by_cases h : need.isEmpty = true
-  · simp [compileCostedWith, compile, h]
+  · simp [compileCostedWith, compile, h, runErasedCosted_eq]
   · simp [compileCostedWith, compile, h, Support.lookup_ofFn]
     simpa only [emitCosted_eq, run] using
       (runCosted_result p.next (p.emitCosted need w) (fun x e => (o.observe x e, extra e))
@@ -331,7 +352,7 @@ theorem compileCosted_eq (p : Program S A B) (need : Support n) (w : Weights S n
     p.compileCosted need w o fuel s x = (p.compile need o fuel s x, p.compiledCost need w fuel s) := by
   refine Prod.ext (p.compileCostedWith_result need w o (fun _ => {}) fuel s x) ?_
   by_cases h : need.isEmpty = true
-  · simp [compileCosted, compileCostedWith, compiledCost, h]
+  · simp [compileCosted, compileCostedWith, compiledCost, h, runErasedCosted_eq, erasedCost]
   · have hz (e : Option (Packet A B)) : (e.map (fun _ => ({} : Cost))).getD {} = {} := by
       cases e <;> rfl
     simp [compileCosted, compileCostedWith, compiledCost, h, Support.lookup_ofFn]
@@ -357,7 +378,7 @@ theorem productCosted_eq (p : Program S A B) (a b : Support n) (w : Weights S n)
     exact p.compileCostedWith_result (a.union b) w observer extra fuel s (x, y)
   · change (p.compileCostedWith (a.union b) w observer extra fuel s (x, y)).2 = _
     by_cases h : (a.union b).isEmpty = true
-    · simp [compileCostedWith, compiledProductCost, h]
+    · simp [compileCostedWith, compiledProductCost, h, runErasedCosted_eq, erasedCost]
     · have localCharge (s t : S) :
           (p.emitCosted (a.union b) w s t).2.add
             (((p.emitCosted (a.union b) w s t).1.map extra).getD {}) =
