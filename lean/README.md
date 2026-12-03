@@ -442,7 +442,7 @@ positive s and thus also holds with the stored gate count. It applies
 for any fixed scalar valuation, including constant one, on open disks
 about one with 1 < r ≤ π. At r = 1 zero lies on the boundary.
 
-The following logarithmic consequence is a prose derivation. If s < n,
+The logarithmic consequence is checked in `HolomorphicEMLLogBound.lean`. If s < n,
 then 3s+2 ≤ 5s, 3s+1 ≤ 4s and 3s(s+1) ≤ (n+2)³. Taking natural
 logarithms gives n log 2 ≤ 17s log(n+2). If s ≥ n, the same inequality
 follows from log(n+2) ≥ log 2. Hence s ≥ (log 2 / 17) n / log(n+2),
@@ -488,50 +488,71 @@ stored-count and disk corollaries follow. The disk versions apply for every
 
 ### Radius-one boundary growth
 
-[`DefinedOn.differentiableOn_reachable`](Incidence/PrincipalEMLBoundary.lean#L103),
-[`DefinedOn.reachable_value_im_eq_zero`](Incidence/PrincipalEMLBoundary.lean#L114),
-[`DefinedOn.mapsTo_right_slitPlane`](Incidence/PrincipalEMLBoundary.lean#L108) and
-[`DefinedOn.right_re_pos`](Incidence/PrincipalEMLBoundary.lean#L120)
+[`DefinedOn.differentiableOn_reachable`](Incidence/PrincipalEMLBoundary.lean#L104),
+[`DefinedOn.reachable_value_im_eq_zero`](Incidence/PrincipalEMLBoundary.lean#L115),
+[`DefinedOn.mapsTo_right_slitPlane`](Incidence/PrincipalEMLBoundary.lean#L109) and
+[`DefinedOn.right_re_pos`](Incidence/PrincipalEMLBoundary.lean#L121)
 use output definedness to get holomorphicity and real-valuedness of reachable
 wires and positivity of the logarithm operands on the real interval.
-[`slitPlane_boundary_bounds`](Incidence/PrincipalEMLBoundary.lean#L27)
+[`slitPlane_boundary_bounds`](Incidence/PrincipalEMLBoundary.lean#L28)
 uses Mathlib's Schwarz lemma to bound a positive real restriction of a
 holomorphic slit-plane map between the two squared ratios in the
 [boundary argument](../docs/principal-power-domains.md#a-boundary-bound-for-reachable-logarithm-operands).
 
-[`DefinedOn.exp_re_ge_boundary`](Incidence/PrincipalEMLBoundary.lean#L130)
+[`DefinedOn.exp_re_ge_boundary`](Incidence/PrincipalEMLBoundary.lean#L131)
 gives a wire-dependent constant `c > 0` with `c * x ^ 2 ≤ exp (Re Y(x))`
-for `0 < x < 1`. [`not_represents_power_final_exp`](Incidence/PrincipalEMLBoundary.lean#L191)
+for `0 < x < 1`. [`not_represents_power_final_exp`](Incidence/PrincipalEMLBoundary.lean#L360)
 rules out `z ^ m` for natural `m > 2` on the full disk when the output is a
 gate whose right wire has value one throughout the disk.
-[`DefinedOn.not_reachable_mul_log`](Incidence/PrincipalEMLBoundary.lean#L210)
+[`DefinedOn.not_reachable_mul_log`](Incidence/PrincipalEMLBoundary.lean#L379)
 rules out agreement of a reachable wire with `m * Log z` even on the
-positive radius alone. [`exists_inverse_square_boundary_control`](Incidence/PrincipalEMLBoundary.lean#L244)
+positive radius alone. [`exists_inverse_square_boundary_control`](Incidence/PrincipalEMLBoundary.lean#L498)
 checks the sharp growth exponent using the inverse-square construction.
-The positive-square recipe and cancellation argument remain reviewed prose. [Issue #96](https://github.com/barriecooper/computational-representation-theory/issues/96)
+The original shifted inverse-square recipe for the positive square is a prose argument. [Issue #96](https://github.com/barriecooper/computational-representation-theory/issues/96)
 
+
+[Issue #112](https://github.com/barriecooper/computational-representation-theory/issues/112)
+adds the following radius-one checks in [PrincipalEMLBoundary.lean](Incidence/PrincipalEMLBoundary.lean).
+
+| Declaration | Checked statement |
+| --- | --- |
+| `Represents.power_output_gate` | The coordinate and literal-one leaves cannot represent `z ^ m` for `m ≥ 2`. |
+| `Represents.final_power_boundary_bounds`, `Represents.final_power_exp_le_log` | On `0 < x < 1`, both final operands are real, the right operand is positive, and the represented power gives the real exponential-minus-log identity. The left exponential lies between `c * x ^ 2` and `1 + log (4 * V(1)) + 2 * log (1/x)`. A constant multiple of `log (1/x)` bounds it on `0 < x ≤ exp (-1)`. |
+| `Represents.final_power_relative_error`, `Represents.final_power_ratio_tendsto` | The ratio `log(V)/exp(Y)` has positive error from one at most `(1/c) * x ^ (m-2)` for `m ≥ 2`. For `m > 2` the ratio tends to one from below and the right operand is eventually greater than one. |
+| `exists_square_final_exp` | Degree two is attained by a final pure-exponential gate. The checked square, its principal log and the exponential fragment give the witness. |
+| `slit_growth_allows_scaled_power` | Slit-plane holomorphic data and the real-axis growth estimates allow residuals of arbitrarily high nonzero order, given by `(z/2)^m`. The data carry no stored-syntax hypothesis. |
 
 ## Finite principal EML tables and concentric exhaustion
 
-[Bounded tables are finite](Incidence/PrincipalEMLExhaustion.lean#L37). Each
+[Bounded tables are finite](Incidence/PrincipalEMLExhaustion.lean#L38). Each
 table has a coordinate leaf, a literal-one leaf, ordered binary gates with
 earlier references, and a designated output. Normalization orders gates by
 rank with a finite tie-breaker, identifies duplicate leaves, and retains the
-exact stored gate count. [`normalize_eval`](Incidence/PrincipalEMLExhaustion.lean#L225)
+exact stored gate count. [`normalize_eval`](Incidence/PrincipalEMLExhaustion.lean#L276)
 preserves the partial result at every complex input, including undefinedness.
-[`realize_storedGateCount`](Incidence/PrincipalEMLExhaustion.lean#L81) and
-[`realize_eval`](Incidence/PrincipalEMLExhaustion.lean#L101) show that the
+[`realize_storedGateCount`](Incidence/PrincipalEMLExhaustion.lean#L132) and
+[`realize_eval`](Incidence/PrincipalEMLExhaustion.lean#L152) show that the
 realized circuit has exactly the table's count and the same partial evaluation.
 
-[`hasBoundedPrincipalEML_oneDisk_iff`](Incidence/PrincipalEMLExhaustion.lean#L281)
+[`hasBoundedPrincipalEML_oneDisk_iff`](Incidence/PrincipalEMLExhaustion.lean#L397)
 gives the exact stored-budget equivalence for an arbitrary fixed observable.
 A single circuit on the full open disk restricts to every smaller concentric
 disk. Conversely, if every table failed somewhere on the full disk, one
 smaller concentric disk would contain a counterexample for each table, which
 would contradict its circuit witness at the same budget. The
-[controls](Incidence/PrincipalEMLExhaustion.lean#L315) cover both zero-budget
+[controls](Incidence/PrincipalEMLExhaustion.lean#L476) cover both zero-budget
 leaf outputs and an unused undefined gate with repeated operands.
 [Issue #98](https://github.com/barriecooper/computational-representation-theory/issues/98)
+
+The [finite counting declarations](Incidence/PrincipalEMLExhaustion.lean) in
+[Issue #112](https://github.com/barriecooper/computational-representation-theory/issues/112)
+use `EMLTable.pad_eval` to preserve partial evaluation under padding and
+`EMLTable.card_le` to count the padded tables by their ordered operands and
+output. `card_boundedPowerIndices_le` injects budget-feasible indices into
+these tables by evaluation at a point in `(0,1)`. The disk corollary works at
+every positive radius about one. `most_powerIndices_beyond_budget` certifies
+the finite threshold and the [boundary note](../docs/principal-power-domains.md#exhaustion-and-gate-counts)
+derives the most-index asymptotic in prose.
 
 ## Algebraic polynomial lifts
 
@@ -637,10 +658,8 @@ schedules are reviewed prose. [Mathematical scope](../docs/presentation-contract
 | [Polynomial local–global controls](Incidence/PolynomialLocalGlobal.lean) | Two disjoint open disks with input and zero pieces have local cost zero and global cost infinity. The radius $1/4$ disks centred at integers $j\ge 1$ with pieces $x^{2^j}$ have exact point cost $j$ and no uniform finite local budget. A finite global cost equals local cost on every nonempty open domain. Local polynomial circuit realizability gives a global circuit on a nonempty connected open. |
 | [Connected template gap](Incidence/HolomorphicSections.lean) | On the punctured plane the log–exp and three-identity templates give local cost two and global cost three. Admitting the direct identity wire gives cost zero. |
 
-The general sheafification and the larger multiplication, exponential and
-multivalued-logarithm circuit control for $x^8$ remain prose. The latter
-requires a circuit semantics with holomorphic assignments and a separate
-classification of all witnesses with at most two charged gates.
+General sheafification remains prose. The full-class connected $x^8$ gap
+is certified at the scope below.
 [Section notes](../docs/folding-and-sections.md) · [Larger circuit class](../docs/deformation-and-obstruction.md#a-connected-domain-gap-with-finite-global-cost) · [Issue #100](https://github.com/barriecooper/computational-representation-theory/issues/100)
 
 ## Connected multiplication–exponential–logarithm gap
