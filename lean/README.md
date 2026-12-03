@@ -698,3 +698,15 @@ contracts in every fibre. The localized reciprocal section loses its witness
 at zero while its square reading extends algebraically. The
 [declaration index](../docs/specialization-certification.md) gives the
 explicit witness classes and schedule assumptions.
+
+## Boolean circuits and Tseitin CNF
+
+| Statement | Checked declarations |
+| --- | --- |
+| Full fixed-basis ranked DAG adapter and ordered ports | `Circuit.ofOperandDAG`, `decodeRow_operands`, `Node.operands_map` |
+| Whole-assignment existence and uniqueness, incidence equivalence, section | `Circuit.existsUnique_equations`, `Circuit.incidenceEquiv`, `Circuit.incidence_occurrence`, `Circuit.evaluationSection_observe`, `Examples.sharing_restriction` |
+| All-row schedule and stored gate budget | `Circuit.order_perm`, `Circuit.execute_correct`, `Circuit.charged_execution_count`, `Examples.sharing_cost`, `Examples.sharing_within` |
+| Tseitin clauses, fixed inputs and existential projection | `Node.clauses_correct`, `Circuit.cnf_correct`, `Circuit.fixedInput_correct`, `Circuit.fixedInput_exists`, `Circuit.fixedInput_unique`, `Circuit.equisatisfiable` |
+| Declared variable universe, clause and literal bounds, controls | `Circuit.variable_count`, `Circuit.emitted_bounds`, `Examples.sharing_satisfiable`, `Examples.constantLeaf_unused_gate`, `Examples.constantLeaf_false_unsat`, `Examples.contradiction_unsat` |
+
+The declarations are under `Incidence.BooleanCircuit`. The model, binary serialization bound and cost distinctions are in the [Boolean circuit notes](../docs/boolean-circuits.md).

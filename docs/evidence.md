@@ -249,3 +249,7 @@ order. A bound using the stored syntax remains open.
 [Issue #112](https://github.com/barriecooper/computational-representation-theory/issues/112) ·
 [Theorem map](../lean/README.md#radius-one-boundary-growth) ·
 [Investigation record](notebook/2026-12-03.md)
+
+## Boolean circuits and Tseitin translation
+
+Issue #114 uses baseline `dc7693f0a3e22c745f6b9a657ddd31859053f053`. The checked bridge covers all stored Boolean wires, ordered ports, incidence witnesses, exact charged gate execution, CNF satisfaction and equisatisfiability. The binary-length calculation is a prose consequence of the checked emitted-list sizes. The complexity of effective uniform families and machine-model translations remains a separate milestone. [Issue #114](https://github.com/barriecooper/computational-representation-theory/issues/114) · [Theorem map](../lean/README.md#boolean-circuits-and-tseitin-cnf) · [Model and costs](boolean-circuits.md)
