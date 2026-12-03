@@ -1,10 +1,10 @@
-# Restricted TM0 transport to the Frontier tableau
+# Bounded TM0 transport to the Frontier tableau
 
 [Issue #135](https://github.com/barriecooper/computational-representation-theory/issues/135) commissioned this isolated experiment from the accepted [PR #134 baseline](https://github.com/barriecooper/computational-representation-theory/commit/db2f9500c5a331112fffc7d8bcea246b789b9299). The consumer uses [the exact patched Frontier closure](../../docs/research/machine-foundation-validation.md#one-lemma-lake-trial).
 
-## Statement and representation
+## Accepted read-only transport
 
-Take any local finite table over the blank and two Boolean codes whose successful entries all move right. The table may have arbitrarily many finite states, may branch on either Boolean value or blank, and may keep advancing on blank indefinitely. Local input is the Boolean word with false encoded as 1 and true as 2. Code 0 is blank. Frontier reads the original Boolean word, using `none` for blank. Initialization takes zero external steps because the fragment reads the original input through the read-only tape. There are zero work tapes. Supporting writes or left moves needs a different representation proof.
+Take any local finite table over the blank and two Boolean codes whose successful entries all move right. The table may have arbitrarily many finite states, may branch on either Boolean value or blank, and may keep advancing on blank indefinitely. Local input is the Boolean word with false encoded as 1 and true as 2. Code 0 is blank. Frontier reads the original Boolean word, using `none` for blank. Initialization takes zero external steps because the fragment reads the original input through the read-only tape. There are zero work tapes. The writable experiment below uses a separate representation.
 
 At a live simulation point the local absolute head is a natural coordinate `p` and the local tape still agrees with the initialized tape. The source's relative head symbol is the symbol at `p`. Frontier's shifted position is `min p x.length + 1`, including its right boundary for empty input or when the local head runs past the word. It reads blank at that boundary. Frontier's finite state stores the local control and the remaining fuel as an element of `Fin (fuel + 1)`. The compiler's transition depends only on that state and the symbol read. Its state space and transition function are independent of the input word.
 
@@ -13,6 +13,18 @@ Each successful Post move uses one external step and decrements the counter. `si
 For each finite table in this fragment, Boolean word `x` and local fuel `f`, the simulator halts by `f + 1`. Its output is `[true]` exactly when the local bounded run classifies as accepted. At external horizon `T = f + 1 + x.length` the corresponding Frontier tableau output wire equals the decision of that local proposition. The length condition `x.length < 2 * T` holds even when both input length and fuel are zero. The extra horizon cannot enable a late local acceptance because the simulator has already halted. The source uses `evalOutput_gates` directly and proves that a live simulator output is empty. A separate running machine provides a checked negative control for inferring halt from the tableau output alone.
 
 The exact model comes from CSLib’s pinned [configuration and action](https://github.com/leanprover/cslib/blob/5d861be63267a0680e6123f6a0e90a56b4c9fc22/Cslib/Computability/Machines/Turing/MultiTape/Configuration.lean) and [deterministic step](https://github.com/leanprover/cslib/blob/5d861be63267a0680e6123f6a0e90a56b4c9fc22/Cslib/Computability/Machines/Turing/MultiTape/Deterministic.lean), and Frontier's [run decomposition](https://github.com/cslib-community/cslib-frontier/blob/eb7faf65e4cc45c81ec0eedc8d0932e394342066/CslibFrontier/Computability/Machines/Turing/MultiTape/Deterministic.lean) and [tableau correctness](https://github.com/cslib-community/cslib-frontier/blob/eb7faf65e4cc45c81ec0eedc8d0932e394342066/CslibFrontier/Computability/Circuit/Boolean/Tableau/Correct.lean).
+
+## Writable bidirectional transport
+
+[Issue #137](https://github.com/barriecooper/computational-representation-theory/issues/137) extends the experiment from the accepted [PR #136](https://github.com/barriecooper/computational-representation-theory/pull/136) merge at `0e7a0fe`. [WritableTransport.lean](WritableTransport.lean) covers every `Table q 2`, including writes of blank and both head directions. The encoding is a bijection between the three local codes and `Option Bool`. The work tape stores the same symbol at every absolute integer coordinate, and its head uses the local absolute coordinate. This includes negative cells, blank cells and cells beyond the original input.
+
+CSLib initializes the read-only input head at shifted position 1, with boundary blanks and an entirely blank work tape at cell zero. The copy state advances both heads for each input bit and writes it into the work tape. The right input boundary triggers one left work-head movement into the rewind state. The rewind scans left over the copied bits. The first work blank is at cell -1, which also handles empty input. It triggers one right movement into simulation at cell zero, with the original fuel. No marker is written and the input head stays at the right boundary. The copy invariant records the shifted input position, work position, exactly the copied prefix and empty output. The rewind invariant preserves the whole copied tape and counts the bits left to cross. These phases take exactly `2 * x.length + 2` actual machine actions.
+
+Every successful Post microstep takes one external action and consumes one unit of local fuel. The legal-prefix theorem preserves control, head, all cells, remaining fuel and empty output. The first halt after a completed prefix of length `j` occurs at `initTime x + j + 1`. The last action inspects the endpoint. Accept and reject take priority at zero fuel. A missing entry and a move or write with no remaining fuel halt silently. Only local acceptance appends true, and all later horizons preserve the halted configuration. The checked live-output counterexample in [Transport.lean](Transport.lean) applies to the same upstream tableau semantics.
+
+At horizon `T = initTime x + fuel + 1`, the actual Frontier output wire equals the local bounded classification's acceptance bit. The horizon satisfies `x.length < 2 * T` for every input, including empty input at zero fuel. The wire is true exactly when a local accepting legal trace of length at most fuel exists. Controls check copying an empty word and a two-bit word, crossing the origin to write and revisit a negative cell, passing the right end, rejection, stuckness, and exact, insufficient and zero fuel. The zero-fuel terminal accept case reaches a true tableau wire.
+
+The translated finite control has exactly `(q + 1) * (fuel + 1) + 2` states, including the two initialization states. The action count concerns the mathematical compiled machine. An effective construction would need an encoding for states, counters and the transition table, together with costs for enumerating and writing them. Bit-time simulation and effective tableau generation are separate statements. In particular, the budget changes the machine and state-space size, so this result gives no fixed-machine uniformity bound. The remaining adoption, CNF and generator checks are recorded in [validation](../../docs/research/machine-foundation-validation.md#writable-bidirectional-transport).
 
 ## Reproduce
 
@@ -24,7 +36,12 @@ printf '%s  lake-manifest.json\n' \
 lake env "$PROJECT/lean/.lake/packages/mathlib/.lake/build/bin/cache" get \
   Mathlib.Computability.TuringMachine.PostTuringMachine
 lake --no-cache --fail-fast build CslibFrontier.Computability.Circuit.Boolean.Tableau.Correct
-lake env sh -c 'export LEAN_PATH="$LEAN_PATH:$1/lean/.lake/build/lib/lean"; exec lean -DwarningAsError=true "$1/experiments/frontier-transport/Transport.lean"' sh "$PROJECT"
+for source in Transport WritableTransport; do
+  lake env sh -c '
+    export LEAN_PATH="$LEAN_PATH:$1/lean/.lake/build/lib/lean"
+    exec lean -DwarningAsError=true "$1/experiments/frontier-transport/$2.lean"
+  ' sh "$PROJECT" "$source"
+done
 ```
 
-The source file includes the transitive axiom audit, including the upstream tableau root. Its local controls are kernel-checked reductions. Frontier's actual deterministic `step` selects the unique action noncomputably, so the external controls use the checked step equation.
+Both source files include transitive axiom audits, including the upstream tableau root. The local controls use kernel-checked reductions. Frontier's actual deterministic `step` selects the unique action noncomputably, so the external controls use the checked step equation.

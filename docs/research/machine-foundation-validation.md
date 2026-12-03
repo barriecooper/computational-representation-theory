@@ -16,6 +16,25 @@ The final `lake env` source check ran in 2.64 seconds and kernel-verified the pr
 
 Supporting writes and left moves requires a writable-work-tape representation and an input copy protocol or another certified representation. Before production adoption, seek a supported compatible upstream revision or correction and reproduce a normal downstream Lake installation. The unmodified native audit, succinct CNF and emitter or serializer roots remain open. The checked legacy V1 CNF equivalences remain available as a fallback.
 
+## Writable bidirectional transport
+
+The researcher accepted [PR #136](https://github.com/barriecooper/computational-representation-theory/pull/136) for the right-moving read-only fragment, merged at `0e7a0fe32279835346a1a7e03e646a71b1a70bb1`. [Issue #137](https://github.com/barriecooper/computational-representation-theory/issues/137) checks the writable successor experiment from that merge. The [representation and reproduction instructions](../../experiments/frontier-transport/README.md#writable-bidirectional-transport) specify the bijective symbol mapping and two initialization phases. The development uses the existing local tape frame and legal relation, CSLib's action application and Frontier's run decomposition. It proves exact initialization time, one external action per legal local step, first halt after the completed legal prefix, and the actual tableau wire equivalence for every `Table q 2`. The budget-dependent control has exactly `(q + 1) * (fuel + 1) + 2` states.
+
+The Cloud checkout initially had the producer artifacts, Lean 4.36.0 and the standard Mathlib archive cache. The external build was absent. The experiment fetched the accepted merge, acquired pinned source archives, and reconstructed the [disposable manifest](#reproduce-the-lake-trial) with SHA-256 `3e813378884078b471d5a3036d8032bc0ce779a46c3d363f90a1890a15b007f0`. Lake's first attempt to materialize CSLib collided with the unpacked files. Checking out the verified Git revision in that disposable package and reapplying the approved PMF line resolved it. The other package checkouts came from the producer at its committed revisions. The combined cache command used the documented roots plus `Mathlib.Computability.TuringMachine.PostTuringMachine`. It restored 2,810 retained archives and fetched 254 more in 21.89 seconds wall time including Lake setup.
+
+```sh
+time lake env "$PROJECT/lean/.lake/packages/mathlib/.lake/build/bin/cache" get \
+  $(cat "$ROOTS") Mathlib.Computability.TuringMachine.PostTuringMachine
+time setsid timeout -k 5 480 lake --no-cache --fail-fast build \
+  CslibFrontier.Computability.Circuit.Boolean.Tableau.Correct
+```
+
+The cold external build took 205.30 seconds wall time. Free disk was 7,783,392 KiB at initial inspection, 4,070,004 KiB at a build checkpoint and 3,796,368 KiB after compilation. Disk was sampled during the build. Early source probes against the narrower deterministic-run import identified coercion and dependent-rewrite issues in the step, input prefix and rewind proofs. The full import exposed a concrete-wire rewrite issue at literal lengths. Specializing the generic theorem before applying each local control resolved it.
+
+The final [standalone checks](../../experiments/frontier-transport/README.md#reproduce) use `lean -DwarningAsError=true`. The writable source check took 3.08 seconds and the read-only check took 2.89 seconds. The 16 audited writable roots, including `evalOutput_gates`, use only `propext`, `Classical.choice` and `Quot.sound`. The 17 read-only roots pass the same audit, including the negative live-output control. The cumulative targeted build and Lean probes took under five minutes. Relative Markdown links, the Git diff and package revisions were checked against the accepted baseline and disposable manifest. The isolated source and documentation fall outside the production Lean workflow's path filter. These are implementation checks in the reconstructed patched consumer. Independent replay and an unmodified native upstream audit remain open.
+
+Production adoption requires a supported compatible revision or upstream correction and a standard downstream installation. The existing Legacy V1 CNF fallback remains available. Succinct CNF, effective encoded construction, bit-time and effective tableau generation require separate proofs and audits.
+
 ## One-lemma Lake trial
 
 The researcher accepted PR #133 at `4c789e1c487f82f0163358eb3ac4796e226b1547` and authorized a single disposable source change and targeted build. [Commission](https://github.com/barriecooper/computational-representation-theory/issues/131#issuecomment-7389335333)
