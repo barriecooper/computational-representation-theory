@@ -4,7 +4,9 @@ Use this record to trace checked claims to their accepted revisions and to disti
 
 ## Machine foundation assessment
 
-Issue #135 checks one external step per legal right-moving Post microstep and exact acceptance at the padded Frontier tableau horizon for arbitrary Boolean input and local fuel. The isolated audit covers the transport, the tableau root, finite acceptance and cutoff controls, and a live machine whose tableau output is true. [Validation and reproduction](../research/machine-foundation-validation.md#restricted-multitape-transport)
+Issue #137 checks writable bidirectional transport for all Boolean-coded bounded TM0 tables. The isolated experiment checks real input copying and rewinding, one action per legal Post microstep, the first halted horizon and the actual tableau acceptance wire. [Validation and reproduction](../research/machine-foundation-validation.md#writable-bidirectional-transport)
+
+The researcher accepted PR #136 for Issue #135, which checks one external step per legal right-moving Post microstep and exact acceptance at the padded Frontier tableau horizon for arbitrary Boolean input and local fuel. The isolated audit covers the transport, the tableau root, finite acceptance and cutoff controls, and a live machine whose tableau output is true. [Validation and reproduction](../research/machine-foundation-validation.md#restricted-multitape-transport)
 
 Issue #131 checks a concrete same-pin CSLib single-tape to local TM0 transport, including the exact and insufficient fuel boundaries and both terminal outcomes. Both legacy tableau satisfiability equivalences passed a same-pin axiom audit. In the follow-up, standard Lake cache restoration let the project-pin Frontier build reach a concrete CSLib probability prerequisite failure. The subsequent disposable one-lemma trial built Frontier’s `Tableau.Correct` and audited `evalOutput_gates` at the project pin with the three allowed axioms. Adjacent CNF roots and effective generation remain unaudited. [Validation and reproduction](../research/machine-foundation-validation.md) · [Issue #131](https://github.com/barriecooper/computational-representation-theory/issues/131)
 
