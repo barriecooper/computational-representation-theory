@@ -62,9 +62,10 @@ accepted counter specification and continues to provide the storage profile.
 for retained rows, largest table and the abstract peak retained row bound.
 
 The kernel computes the left and right child tables before testing parent
-candidates in row order. Each candidate emits one event before checks start.
+candidates in row order. Each fork precomputes both bag intersections once
+before its candidate filter. Each candidate emits one event before checks start.
 A clause emits an event before its first literal, including for an empty
-clause. Each literal evaluation, join pair and shared-bit comparison emits an
+clause. The emptiness check and scan share one literal-list view. Each literal evaluation, join pair and shared-bit comparison emits an
 event. Literal scans and join scans stop at their first success. Local clause
 scans and bit comparisons stop at their first failure. For a parent candidate,
 local checks, the left join and the right join short-circuit in that order.
@@ -83,6 +84,8 @@ for each of the six counters. The three transported bounds apply directly to
 the new interpreter. Generic product and projection fold laws are in
 `EventObserver.lean`. The native control also compares the count/trace
 product against separate counts, separate traces and the chronological fold.
+These are concrete controls. General fusion and trace replay for the SAT
+runner remain follow-up proof work.
 
 ## Reuse in later commissions
 
@@ -102,6 +105,16 @@ product against separate counts, separate traces and the chronological fold.
   `runBatchCode`. Keep exact instruction tallies distinct from allocation
   and bit costs. The symbolic polynomial denotation over complex scalars
   supplies no executable scalar timing model.
+
+## Follow-up observer theory
+
+Prove runner fusion and observer morphism laws for updates that commute with
+event interpretation, including replay from arbitrary incoming observer state.
+For transition systems, specify segmented execution across fuel boundaries
+and track halting separately from fuel exhaustion. State resource semantics
+with explicit allocation, release and peak usage. Keep IO timing separate
+from pure resource observations. A future benchmark can balance the order of
+old and new runs to test sensitivity to fixed-order effects.
 
 ## Native benchmark
 
@@ -133,18 +146,18 @@ storage accounting, so the count ratio compares the two shipped passes.
 
 The [raw CSV](bounded-sat-observer-benchmark.csv) records all 133 trials.
 Across cases, the median of the per-case median time ratios (shared divided
-by legacy) was 2.77 for solver decision and 1.02 for counting. The observed
-ranges were 1.67–3.57 and 0.69–1.28 respectively. The smallest cases are close
+by legacy) was 2.36 for solver decision and 0.93 for counting. The observed
+ranges were 1.67–3.26 and 0.70–1.05 respectively. The smallest cases are close
 to the observed 20 ns clock granularity. On `width_large`, the median
-decision time increased from 8.51 ms to 28.44 ms, while the median count pass
-decreased from 35.95 ms to 31.46 ms. These measurements show overhead in the
-no-op path on this harness. They do not isolate event dispatch from the change
-in traversal. All answers, six operation counters and three storage fields
-also matched the archived Issue #117 CSV row for row.
+decision time increased from 8.67 ms to 28.27 ms, while the median count pass
+decreased from 36.24 ms to 30.88 ms. The no-op path still has measurable
+overhead. This comparison measures the full traversal and does not isolate
+the cost of event dispatch. All answers, six operation counters and three
+storage fields matched the archived Issue #117 CSV row for row.
 
-After the final count-record change, warm-cache wall times were 3.044 s for
-the focused build, 5.729 s for the full build, 3.420 s for the standalone audit,
-4.581 s for the incremental native build and 2.157 s for the executable run.
-The audit covered 4,390 declarations. Earlier in this worktree, the first full
-build and the first native build took 91.665 s and 237.074 s respectively.
+After the review revision, warm-cache wall times were 8.151 s for the focused
+build, 6.873 s for the full build, 3.262 s for the standalone audit, 4.585 s
+for the incremental native build and 2.135 s for the executable run. The audit
+covered 4,390 declarations. Earlier in this worktree, the first full build
+and the first native build took 91.665 s and 237.074 s respectively.
 Development time by milestone was not measured.

@@ -366,8 +366,9 @@ private theorem filterWith_rows (test : α → σ → Bool × σ) (p : α → Bo
 
 def clauseWith (o : EventObserver Event) (x : Assignment n)
     (c : CNF.Clause (Fin n)) (state : o.State) : Bool × o.State :=
+  let literals := c.literals
   scanWith true (fun (v, p) s => (x v == p, o.observe s .literal))
-    c.literals (o.observe state (.clause c.literals.isEmpty))
+    literals (o.observe state (.clause literals.isEmpty))
 
 theorem clauseWith_ok (o : EventObserver Event) (x : Assignment n)
     (c : CNF.Clause (Fin n)) (state : o.State) :
@@ -437,8 +438,10 @@ def tableWith (o : EventObserver Event) :
   | .fork b cs l r, state =>
     let (lt, next) := tableWith o l state
     let (rt, after) := tableWith o r next
-    filterWith (fun x s => forkWith o cs (shared b l.bag) (shared b r.bag)
-      lt rt x (o.observe s .candidate)) (rows b) after
+    let lb := shared b l.bag
+    let rb := shared b r.bag
+    filterWith (fun x s => forkWith o cs lb rb lt rt x (o.observe s .candidate))
+      (rows b) after
 
 theorem tableWith_rows (o : EventObserver Event) (t : Tree n) (state : o.State) :
     (tableWith o t state).1 = t.table := by
