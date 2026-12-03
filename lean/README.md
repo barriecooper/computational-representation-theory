@@ -36,7 +36,7 @@ For an exact historical reproduction, check out the commit being reviewed before
 
 ## Run a small example
 
-Save this as `ObserverDemo.lean` and run `lake env lean ObserverDemo.lean` from the directory containing your Lake project. Both runs use the same Euclidean divisions. One returns the greatest common divisor and the division count, and the other reads the quotients in chronological order.
+Save this as `ObserverDemo.lean` and run `lake env lean ObserverDemo.lean` from the directory containing your Lake project. This small core-only smoke test uses Euclid’s algorithm. Both runs use the same divisions. One returns the greatest common divisor and the division count, and the other reads the quotients in chronological order.
 
 ```lean
 import Incidence.EventExecutionExamples

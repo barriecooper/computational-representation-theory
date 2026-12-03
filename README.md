@@ -10,11 +10,11 @@ The same questions recur across the project. Can assignments be glued where grap
 
 ## Read the mathematics
 
-- [Gluing and extension](docs/mathematics/incidence/README.md) follows the shared square and a logarithm that can be chosen locally but cannot be chosen globally.
-- [Domain-dependent circuit complexity](docs/mathematics/eml/README.md) compares separate multiplication, exponential and logarithm gates with the single exp-minus-log gate $E(x,y)=\exp(x)-\operatorname{Log}y$. Here $\operatorname{Log}$ is the principal branch off the nonpositive real axis.
-- [Quantitative transformations](docs/mathematics/transformations/README.md) uses an implicit curve to show how a new coordinate can make differentiation polynomial.
-- [Boolean circuits and satisfiability](docs/mathematics/boolean-sat/README.md) solves a small constraint problem by matching possible values on a shared variable.
-- [Observers and bounded machines](docs/mathematics/execution/README.md) explains how one checked execution can count, record or omit events.
+- [Gluing and extension](docs/mathematics/incidence/README.md) follows shared squaring to the exact exponential unfolding count and studies when local witnesses glue.
+- [Domain-dependent circuit complexity](docs/mathematics/eml/README.md) includes the exact two-gate local and three-gate global costs for $x^8$ on the punctured plane. It compares separate multiplication, exponential and logarithm gates with the single exp-minus-log gate $E(x,y)=\exp(x)-\operatorname{Log}y$. Here $\operatorname{Log}$ is the principal branch off the nonpositive real axis.
+- [Quantitative transformations](docs/mathematics/transformations/README.md) checks a $4n$ reciprocal reconstruction charge and shows how specialization can destroy a witness while preserving its observable.
+- [Boolean circuits and satisfiability](docs/mathematics/boolean-sat/README.md) checks the join algorithm and work counts for supplied decompositions and proves a rectangle lower bound for equality at a specified cut.
+- [Observers and bounded machines](docs/mathematics/execution/README.md) checks when an execution can skip constructing event data and connects charged machine steps to a legal bounded trace.
 
 [Lean statements and pinned verification](lean/README.md) gives the source modules and reproduction commands. Import `Incidence` for the full library or the named modules for a narrower entry point. The [architecture](ARCHITECTURE.md) explains how those entry points fit together.
 

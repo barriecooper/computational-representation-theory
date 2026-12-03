@@ -31,7 +31,7 @@ Issue #123 supplies a checked comparison between a shared staged execution and a
 
 The [AI-assisted formalisation study](https://github.com/barriecooper/ai-assisted-formalisation-study) is retained for methodology, including its [methodology notebook commission](https://github.com/barriecooper/ai-assisted-formalisation-study/issues/5), and for the migration history recorded in the [research notebook](../research/notebook/2026-12-01.md).
 
-The project’s [initial commit](https://github.com/barriecooper/computational-representation-theory/commit/955b69a2d2f36465c24d5f50e2fa641c1581fada) and the [AI math formalisation template revision `32dedb79c7c9388ee28f90f188caa11dec7fe4a9`](https://github.com/barriecooper/ai-math-formalisation-template/tree/32dedb79c7c9388ee28f90f188caa11dec7fe4a9) share tree `532144299f9c52ee4af5b6d0b7748e00026fdc8f`. The template supplies the methodology, agent instructions, walkthrough, review and reporting guides, and GitHub templates. Project-specific adaptations reflect the exploratory phase. The pinned tree contains no licence or notice file. Publication and licence selection require researcher approval.
+The project’s [initial commit](https://github.com/barriecooper/computational-representation-theory/commit/955b69a2d2f36465c24d5f50e2fa641c1581fada) and the [AI math formalisation template revision `32dedb79c7c9388ee28f90f188caa11dec7fe4a9`](https://github.com/barriecooper/ai-math-formalisation-template/tree/32dedb79c7c9388ee28f90f188caa11dec7fe4a9) share tree `532144299f9c52ee4af5b6d0b7748e00026fdc8f`. The [public upstream template](https://github.com/barriecooper/ai-math-formalisation-template) supplied the original methodology and workflow materials. The inherited generic guides were retired in Issue #129. The repository retains the adapted Issue and PR templates and records operative project policy in [AGENTS.md](../../AGENTS.md). The pinned tree contains no licence or notice file. Publication and licence selection require researcher approval.
 
 ## Foundational literature audit
 
@@ -179,7 +179,7 @@ the checked scope. [Re-review](https://github.com/barriecooper/computational-rep
 
 ## Section extension and local–global cost
 
-Issue #100 adds checked evidence for boundary transport, coherent assignment descent, holomorphic gluing and the punctured-plane logarithm obstruction. It checks intrinsic cost in fixed witness classes, including disconnected polynomial examples and the connected two-template gap. The larger connected circuit example and general sheafification remain reviewed prose. [Declaration index](../../lean/README.md#sections-and-intrinsic-localglobal-cost) · [PR #101 reviewed head `a5faf163b01ea1e3f11e03833776c59713ad94d8`](https://github.com/barriecooper/computational-representation-theory/commit/a5faf163b01ea1e3f11e03833776c59713ad94d8) · [Exact-head CI](https://github.com/barriecooper/computational-representation-theory/actions/runs/46949067913) · [Researcher acceptance](https://github.com/barriecooper/computational-representation-theory/issues/100#issuecomment-7356473264)
+Issue #100 adds checked evidence for boundary transport, coherent assignment descent, holomorphic gluing and the punctured-plane logarithm obstruction. It checks intrinsic cost in fixed witness classes, including disconnected polynomial examples and the connected two-template gap. At the PR #101 baseline, the larger connected circuit example and general sheafification were reviewed prose. PR #111 subsequently certified the full-class connected $x^8$ gap. General sheafification remains prose. [Later certification](#connected-intrinsic-circuit-gap) · [Declaration index](../../lean/README.md#sections-and-intrinsic-localglobal-cost) · [PR #101 reviewed head `a5faf163b01ea1e3f11e03833776c59713ad94d8`](https://github.com/barriecooper/computational-representation-theory/commit/a5faf163b01ea1e3f11e03833776c59713ad94d8) · [Exact-head CI](https://github.com/barriecooper/computational-representation-theory/actions/runs/46949067913) · [Researcher acceptance](https://github.com/barriecooper/computational-representation-theory/issues/100#issuecomment-7356473264)
 
 ## Compositional representation and charged gluing
 
@@ -252,7 +252,7 @@ selective projection and erasure at a pure emission boundary.
 
 ## Issue #129 documentation disposition
 
-The audit uses the [accepted PR #128 merge](https://github.com/barriecooper/computational-representation-theory/commit/1bf2363a34ed8c1101c9b4eb9e980af6cf5ccfff). The [reading paths](../paper-outlines.md) link statements at that scope and identify the witness class or external premise near each claim. Reachability of GitHub issue, review and archived source links depends on repository access.
+The audit uses the [accepted PR #128 merge](https://github.com/barriecooper/computational-representation-theory/commit/1bf2363a34ed8c1101c9b4eb9e980af6cf5ccfff). The [mathematical topics](../mathematics/README.md) link statements at that scope and identify the witness class or external premise near each claim. Reachability of GitHub issue, review and archived source links depends on repository access.
 
 | Earlier location | Disposition and rationale |
 | --- | --- |
@@ -272,7 +272,7 @@ Checked the status language in the destination notes against their corresponding
 
 - **Mathematician.** Follow the README shared square to the gluing path, then the two- and three-gate constructions and their exact [local](../../lean/Incidence/MulExpLog.lean#L543) and [global](../../lean/Incidence/MulExpLog.lean#L435) cost statements.
 - **Lean user.** Follow the [checkout commands](../../lean/README.md#reproduce-the-verification), run the [Euclid example](../../lean/README.md#run-a-small-example), and use the [erasure API](../../lean/statements/execution.md#declared-support-and-erasure) to reach the checked countdown example. The Euclid code was also run from a new same-pin source consumer with the existing cache.
-- **Contributor.** Start at the [documentation guide](../README.md), follow the [contributor guide](../contributing/walkthrough.md) to the requirements for a correction or example, and continue to the [review guide](../contributing/review.md) for commissioned work. Independent use and rights are covered separately in the contributor guide.
+- **Contributor.** Start at the [documentation guide](../README.md), follow the [contributor guide](../contributing/README.md) to the requirements for a correction or example and the commissioned review workflow. Independent use and rights are covered separately in the contributor guide.
 
 The second pass checked the named live claims and status boundaries. Historical proofs and external citations did not all receive independent review. Clean installation from distributed modules and independently replayed certificates remain release tests.
 
@@ -289,13 +289,19 @@ The previous layout is preserved at the [immutable reviewed tree](https://github
 | Certified observers, observer laws, erasure and bounded TM0, with the three `event-*.csv` files | [Execution](../mathematics/execution/README.md) |
 | Programme, readiness and foundation assessments, exploratory regular deformation, singular limits, morphisms and border complexity | [Research](../research/README.md) |
 | `docs/notebook/<date>.md` | [Research notebooks](../research/notebook/README.md), under `docs/research/notebook/` |
-| Walkthrough, setup, review, completion reports, workflow examples and release readiness | [Contributing](../contributing/README.md) |
+| Release readiness | [Contributing](../contributing/README.md) |
+| Generic methodology, walkthrough, setup, review, completion report and fictional workflow examples | Retired. Local operating rules are in [AGENTS.md](../../AGENTS.md) and [Contributing](../contributing/README.md). |
+| `docs/paper-outlines.md` | Retired. Use the [mathematical topic folders](../mathematics/README.md) or the [immutable historical reading page](https://github.com/barriecooper/computational-representation-theory/blob/2530c57f6bc934173e28fd4e15c1a6cfe8a64121/docs/paper-outlines.md) for former anchors. |
 | `evidence.md` | This page, `docs/evidence/README.md` |
 
-The [old reading path](../paper-outlines.md) preserves the five topic anchors. The [old observer laws path](../event-observer-laws.md#source-provenance) preserves the attribution link named in the Lean source. The [Lean theorem-map anchors](../../lean/README.md#links-from-the-earlier-theorem-map) continue to lead to the statement references. Other outside links to current-branch paths may need the table above. Links to a specific commit remain readable at that commit with repository access.
+The [old observer laws path](../event-observer-laws.md#source-provenance) preserves the attribution link named in the Lean source. The [Lean theorem-map anchors](../../lean/README.md#links-from-the-earlier-theorem-map) continue to lead to the statement references. Other outside links to current-branch paths may need the table above. Links to a specific commit remain readable at that commit with repository access.
 
 ### Browse from the repository tree
 
 - A mathematician can open [Mathematics](../mathematics/README.md), choose [EML](../mathematics/eml/README.md), and read the two- and three-gate (x^8) constructions in the folder landing page. Its direct Lean links give the local and global declarations.
 - A Lean user can open [`lean/`](../../lean/README.md), run the [Euclid example](../../lean/README.md#run-a-small-example), and browse [`lean/statements/`](../../lean/statements/README.md) for the implementation and controls. The same-pin source consumer procedure is unchanged.
 - A contributor can open [`docs/contributing/`](../contributing/README.md) and find the correction, example and extension workflow alongside the review and rights guidance.
+
+## Example scope
+
+The topic introductions lead from small onboarding calculations to checked theorem demonstrations: shared circuit versus unfolding, the full-class connected gap and principal disk bounds, reciprocal reconstruction and specialization, and the SAT join and fixed-cut rectangle bound. The Euclid consumer is a core-only smoke test. The matched countdown is a synthetic producer-cost control, and the four-step TM0 walk exercises fuel and tape boundaries. These controls provide no application performance claim. A richer selective SAT case study would require a separate bounded commission with matched observers and measured or justified producer cost. [Researcher clarification](https://github.com/barriecooper/computational-representation-theory/pull/130#issuecomment-7387440008)

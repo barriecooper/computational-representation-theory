@@ -1,9 +1,11 @@
 # Contributing
 
-With repository access, a contribution can start with a focused correction, an executable example or an extension proposal. Identify the claim or declaration, give the expected outcome and include the steps needed to reproduce any executable change. Independent work can use a separate repository subject to the applicable access and reuse permissions. [Contributor guide](walkthrough.md) · [Lean quick start](../../lean/README.md)
+With repository access, you can propose a focused correction, a worked example or an extension. For a prose correction, give the location, proposed wording and mathematical evidence. For a checked example, name the relevant declaration, expected result and reproduction commands. Use a fork and pull request where available. A small correction can be reviewed directly. [Mathematical topics](../mathematics/README.md) · [Lean quick start](../../lean/README.md)
 
-- [Setup](github-setup.md) explains GitHub roles and project configuration.
-- [Commission and review workflow](walkthrough.md#commission-and-review-workflow) covers approval and handoffs. Use the [review guide](review.md) and [completion report](completion-report.md) for commissioned work. The [worked examples](examples.md) illustrate those records.
-- [Release readiness](release-readiness.md) describes rights, access and provenance decisions, and distinguishes source reuse, matched-pin build artifacts and proof replay.
+## Commission and review workflow
+
+For a new mathematical direction or formalisation, agree the model, scope and stopping conditions with the researcher in a bounded Issue. Link the Issue from the PR. Record exact commands and results, changed hypotheses, unresolved goals and the evidence for review. Use the repository’s Issue and PR templates where applicable. The researcher decides acceptance and merge. [Project requirements and reporting](../../AGENTS.md) · [Current priorities](../../ROADMAP.md)
+
+Independent work can use a separate repository. The [same-pin source example](../../lean/README.md#use-a-module-from-another-lean-project) shows how to import a selected module when you have source access and permission. Access and redistribution rights are separate decisions. [Release readiness and rights](release-readiness.md)
 
 [Documentation guide](../README.md) · [Repository home](../../README.md)
