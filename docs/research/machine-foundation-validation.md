@@ -35,6 +35,37 @@ The final [standalone checks](../../experiments/frontier-transport/README.md#rep
 
 Production adoption requires a supported compatible revision or upstream correction and a standard downstream installation. The existing Legacy V1 CNF fallback remains available. Succinct CNF, effective encoded construction, bit-time and effective tableau generation require separate proofs and audits.
 
+## Ordered tableau circuit transport
+
+The researcher accepted [PR #138](https://github.com/barriecooper/computational-representation-theory/pull/138) at merge `0e3358be7756db7a9cac3dae36d8bf9358964765`, after review at `eaadcad75d6bfd2d3e12e77853939d34a5e4b299`. [Issue #139](https://github.com/barriecooper/computational-representation-theory/issues/139) composes that bounded acceptance result with the [ordered circuit and incidence adapter](../../experiments/frontier-transport/README.md#ordered-circuit-and-incidence-transport). The upstream roots are `Program.IsCodeFrom.getElem`, `getD_evalCode_of_lt`, `getD_evalCode`, `isCodeFrom_gates`, `outWire_lt` and `evalOutput_gates`. The narrow upstream import for raw Boolean evaluation is `Boolean.EvaluationTime`. The actual tableau application also uses `Tableau.Correct` through the writable experiment. The [pinned evaluator](https://github.com/cslib-community/cslib-frontier/blob/eb7faf65e4cc45c81ec0eedc8d0932e394342066/CslibFrontier/Computability/Circuit/Encoding/Evaluation.lean) appends one result per gate and keeps the input prefix.
+
+The Lean count uses Frontier's actual block size and includes both initial constants. The checked closed form uses `S = (q + 1) * (f + 1) + 2`. Each one-work-tape block has `94 * (2 * T + 1)` scan and column entries, `18 * S + (S + 14) * (9 * S + 1)` global entries, and `16 * (S + 5)` global-feature entries. These terms come from Frontier's [layout](https://github.com/cslib-community/cslib-frontier/blob/eb7faf65e4cc45c81ec0eedc8d0932e394342066/CslibFrontier/Computability/Circuit/Boolean/Tableau/Layout.lean) and [situations](https://github.com/cslib-community/cslib-frontier/blob/eb7faf65e4cc45c81ec0eedc8d0932e394342066/CslibFrontier/Computability/Machines/Turing/MultiTape/Feature.lean). For the global entries, the situation count is `9 * S` and the attribute count is `S + 14`. These counts concern stored entries and operand occurrences. A serializer still needs index widths, framing and correctness and cost theorems.
+
+The checkout retained Lean 4.36.0 and the producer objects. The disposable consumer was rebuilt at Frontier `eb7faf65e4cc45c81ec0eedc8d0932e394342066`, CSLib `5d861be63267a0680e6123f6a0e90a56b4c9fc22` and Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`, with the documented PMF substitution as the sole source patch. The manifest hash was again `3e813378884078b471d5a3036d8032bc0ce779a46c3d363f90a1890a15b007f0`. The cache command above restored 2,810 archives and fetched 254 in 41.591 seconds wall time, including Lake environment setup. The same bounded `Tableau.Correct` target above built 266 modules in 436 seconds wall time. Free space started at 7,783,392 KiB, stayed above the monitored 235,000 KiB floor and ended at 4,108,464 KiB after the final checks.
+
+The [three-file replay](../../experiments/frontier-transport/README.md#reproduce-the-circuit-adapter) passed with `-DwarningAsError=true` in 3.367 seconds for the read-only experiment, 3.273 seconds for the writable module build and 3.136 seconds for the adapter. The 17, 16 and 30 transitive axiom reports, respectively, contain only `propext`, `Classical.choice` and `Quot.sound` where axioms are present. Intermediate probes exposed dependent index simplification, warning-as-error diagnostics and indentation for a tableau bound. Applying congruence to the finite index equality and correcting the syntax resolved these checks. Cumulative targeted compilation stayed within ten minutes. The diff, local Markdown links and exact pins were checked. The production Lean workflow path filter excludes this experiment and its documentation.
+
+Independent replay, unmodified native verification and normal downstream installation remain open. The legacy V1 CNF fallback is available. Effective generation, succinct CNF comparison, serialized bit costs and encoded machine time remain separate obligations.
+
+### Warning inventory
+
+The retained cold build log and final three-file replay log each contain one Lake warning. The focused review replay reproduced it once per command below.
+
+```text
+warning: cslib: repository has local changes:
+  /workspace/scratch/issue139/.lake/packages/cslib
+```
+
+| Command | Observed diagnostics |
+| --- | --- |
+| `lake env "$PROJECT/lean/.lake/packages/mathlib/.lake/build/bin/cache" get Mathlib.Computability.TuringMachine.PostTuringMachine` | Lake reported the dirty checkout while loading the environment. The cache command reported `No files to download` and `Already decompressed 721 file(s)`. |
+| `lake --no-cache --fail-fast build CslibFrontier.Computability.Circuit.Boolean.Tableau.Correct` | Lake reported the same warning in the retained cold build and the incremental review build. The dependency target used normal Lake warning policy. |
+| [Three-file replay](../../experiments/frontier-transport/README.md#reproduce-the-circuit-adapter) | The outer `lake env` reported the same warning before invoking Lean. All three Lean invocations passed with `-DwarningAsError=true`, with zero Lean warnings and all 63 axiom reports. |
+
+The package's only dirty file is `Cslib/Probability/PMF.lean:59`, where the approved substitution uses `Finset.nonempty_iff_ne_empty.mp hs` at the producer's Mathlib pin. Eliminating the warning requires an approved compatible upstream revision or upstream correction and a clean standard downstream installation. That decision remains open. The expected Lake warning stays visible in the replay log. The manifest hash and checkout revisions matched. The captured final build, cache probe and final source replay showed no additional manifest, cache, deprecation, linter, unused-variable or compiler warnings. The narrow cache probe reused the retained archives. The incremental build took 4.348 seconds. The read-only, writable and adapter checks took 7.033, 2.669 and 2.544 seconds during that replay.
+
+Historical `lean -DwarningAsError=true` diagnostics were resolved before the final replay. In the scratch `CoreProbe.lean`, the first check reported `This simp argument is unused:` at 77:57 and 110:57, and `` `simp` already closes the goal `` at 106:49. The second check reported `This simp argument is unused:` at 56:29. The first full adapter check reported `` `dif_neg` has been deprecated: Use `dite_eq_right` instead `` at `CircuitTransport.lean:56:6` and `This simp argument is unused:` at 77:26. The final source uses `dite_eq_right` and removes the redundant tactic arguments. That same intermediate check reported a parser error at 183:88 and a downstream `` declaration uses `sorry` `` at 186:8 after the tableau bound failed to parse. Fixing the indentation removed both diagnostics. The final replay uses the existing linter and axiom policies.
+
 ## One-lemma Lake trial
 
 The researcher accepted PR #133 at `4c789e1c487f82f0163358eb3ac4796e226b1547` and authorized a single disposable source change and targeted build. [Commission](https://github.com/barriecooper/computational-representation-theory/issues/131#issuecomment-7389335333)

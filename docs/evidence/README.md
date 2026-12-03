@@ -4,7 +4,9 @@ Use this record to trace checked claims to their accepted revisions and to disti
 
 ## Machine foundation assessment
 
-Issue #137 checks writable bidirectional transport for all Boolean-coded bounded TM0 tables. The isolated experiment checks real input copying and rewinding, one action per legal Post microstep, the first halted horizon and the actual tableau acceptance wire. [Validation and reproduction](../research/machine-foundation-validation.md#writable-bidirectional-transport)
+Issue #139 transports well-formed Frontier gate lists and the actual writable machine tableau to the local ordered Boolean circuit. The same wire numbering preserves all rows and ordered operand occurrences, and the checked correspondence identifies the selected local output with bounded legal acceptance. [Validation and reproduction](../research/machine-foundation-validation.md#ordered-tableau-circuit-transport)
+
+The researcher accepted PR #138 for Issue #137, which checks writable bidirectional transport for all Boolean-coded bounded TM0 tables. The isolated experiment checks real input copying and rewinding, one action per legal Post microstep, the first halted horizon and the actual tableau acceptance wire. [Validation and reproduction](../research/machine-foundation-validation.md#writable-bidirectional-transport)
 
 The researcher accepted PR #136 for Issue #135, which checks one external step per legal right-moving Post microstep and exact acceptance at the padded Frontier tableau horizon for arbitrary Boolean input and local fuel. The isolated audit covers the transport, the tableau root, finite acceptance and cutoff controls, and a live machine whose tableau output is true. [Validation and reproduction](../research/machine-foundation-validation.md#restricted-multitape-transport)
 
