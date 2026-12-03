@@ -22,6 +22,15 @@ The researcher accepted the post-PR #91 priorities at their commissioned scope a
 
 Effective scalar synthesis and branch-description cost remain open. The permanent transfer still requires the external certificate and a checked adapter for the exact witness model. [External blocker](https://github.com/barriecooper/eml-theory/issues/24)
 
+## Classical complexity programme
+
+The researcher approved the post-PR #113 sequence. Each later stage needs a bounded commission with a specified model and cost. [Researcher approval](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7372778910)
+
+1. Issue #114 certifies finite ranked Boolean circuits, whole-assignment evaluation, stored gate charges and Tseitin CNF. [Commission](https://github.com/barriecooper/computational-representation-theory/issues/114) · [Evidence](docs/evidence.md#boolean-circuits-and-tseitin-translation)
+2. Give an algorithm for a supplied bounded-interface decomposition with an explicit cost bound and a lower bound in a restricted summary model.
+3. Develop machine tableaux and effective uniform families, with precise machine encodings and the distinction between P and P/poly.
+4. Pursue proof complexity after the machine and uniformity foundations. Check relativization, natural proofs and algebrization where applicable before extrapolating lower bounds. The Boolean bridge gives no P versus NP inference.
+
 ## A+B commission
 
 The researcher approved this scope in Issue #108 on the accepted PR #107 baseline. The implementation uses a shared input and paired readouts. See the checked declarations and model boundaries in the [theorem map](lean/README.md#compositional-representation-and-charged-gluing). [Issue #108](https://github.com/barriecooper/computational-representation-theory/issues/108) · [PR #109](https://github.com/barriecooper/computational-representation-theory/pull/109)
