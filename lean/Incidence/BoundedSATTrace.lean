@@ -282,6 +282,20 @@ private theorem fork_row_charge (m : Counter) (cs : List (CNF.Clause (Fin n)))
       omega
     · split <;> simp only [Counter.add, Counter.zero, Nat.add_zero] <;> omega
 
+theorem localFilter_candidates (cs : List (CNF.Clause (Fin n)))
+    (xs : List (Assignment n)) :
+    (observeFilter (observeLocal cs) xs).2.candidateRows = 0 := by
+  have h := filter_charge .candidates (observeLocal cs) (localCap .candidates cs) xs
+    (fun x _ => observeLocal_charge .candidates cs x)
+  simpa [Counter.read, localCap] using h
+
+theorem forkFilter_candidates (cs : List (CNF.Clause (Fin n)))
+    (lb rb : Bag n) (lt rt xs : List (Assignment n)) :
+    (observeFilter (fun x => scan false (fun test => test x)
+      [observeLocal cs, observeJoin lb lt, observeJoin rb rt]) xs).2.candidateRows = 0 := by
+  have h := filter_charge .candidates _ _ xs (fun x _ => fork_row_charge .candidates cs lb rb lt rt x)
+  simpa [Counter.read, localCap, pairCap] using h
+
 /-- Bounds for the actual short-circuit counters, with separate clause-level charges. -/
 theorem countedTable_work (t : Tree n) (k : Nat) (h : t.width ≤ k) :
     t.countedTable.2.candidateRows = t.work.candidates ∧

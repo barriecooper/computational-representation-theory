@@ -2,12 +2,13 @@ module
 
 public import Std.Sat.CNF.Sat
 public import Incidence.Sections
+public import Incidence.EventObserver
 
 @[expose] public section
 
 namespace Incidence.BoundedSAT
 
-open Std.Sat
+open Std.Sat Incidence.Instrumentation
 
 abbrev Assignment (n : Nat) := Fin n → Bool
 abbrev Bag (n : Nat) := List (Fin n)
@@ -16,6 +17,12 @@ abbrev Bag (n : Nat) := List (Fin n)
 inductive Tree (n : Nat)
   | leaf (bag : Bag n) (localClauses : List (CNF.Clause (Fin n)))
   | fork (bag : Bag n) (localClauses : List (CNF.Clause (Fin n))) (left right : Tree n)
+
+theorem clause_eval_literals {V : Type*} (x : V → Bool) (c : CNF.Clause V) :
+    c.eval x = c.literals.any (fun (i, p) => x i == p) := by
+  induction c using CNF.Clause.inductionOn with
+  | empty => simp
+  | add c i p ih => simp [CNF.Clause.literals_add, ih, Bool.or_comm]
 
 namespace Tree
 
@@ -299,7 +306,177 @@ theorem mem_table (t : Tree n) (h : t.Valid) (x : Assignment n) :
       join_iff l b x (fun y => ihl h.2.2.1 y), join_iff r b x (fun y => ihr h.2.2.2.1 y),
       extends_fork b cs l r h, and_assoc]
 
-def decideSAT (t : Tree n) : Bool := !t.table.isEmpty
+/-- Events occur at the actual short-circuit boundaries in the table computation. -/
+inductive Event where
+  | candidate
+  | clause (empty : Bool)
+  | literal
+  | pair
+  | bit
+  deriving Repr, DecidableEq
+
+namespace ObserverKernel
+
+def scanWith (stop : Bool) (test : α → σ → Bool × σ) :
+    List α → σ → Bool × σ
+  | [], state => (!stop, state)
+  | a :: as, state =>
+    let (ok, next) := test a state
+    if ok == stop then (stop, next) else scanWith stop test as next
+
+private theorem scanWith_all (test : α → σ → Bool × σ) (p : α → Bool)
+    (h : ∀ a s, (test a s).1 = p a) (xs : List α) (state : σ) :
+    (scanWith false test xs state).1 = xs.all p := by
+  induction xs generalizing state with
+  | nil => rfl
+  | cons a as ih =>
+    simp only [scanWith, List.all_cons]
+    rw [← h a state]
+    cases test a state with
+    | mk ok next => cases ok <;> simp [ih]
+
+private theorem scanWith_any (test : α → σ → Bool × σ) (p : α → Bool)
+    (h : ∀ a s, (test a s).1 = p a) (xs : List α) (state : σ) :
+    (scanWith true test xs state).1 = xs.any p := by
+  induction xs generalizing state with
+  | nil => rfl
+  | cons a as ih =>
+    simp only [scanWith, List.any_cons]
+    rw [← h a state]
+    cases test a state with
+    | mk ok next => cases ok <;> simp [ih]
+
+def filterWith (test : α → σ → Bool × σ) : List α → σ → List α × σ
+  | [], state => ([], state)
+  | a :: as, state =>
+    let (ok, next) := test a state
+    let (rest, final) := filterWith test as next
+    (if ok then a :: rest else rest, final)
+
+private theorem filterWith_rows (test : α → σ → Bool × σ) (p : α → Bool)
+    (h : ∀ a s, (test a s).1 = p a) (xs : List α) (state : σ) :
+    (filterWith test xs state).1 = xs.filter p := by
+  induction xs generalizing state with
+  | nil => rfl
+  | cons a as ih =>
+    simp only [filterWith, List.filter_cons]
+    rw [← h a state]
+    cases test a state with
+    | mk ok next => cases ok <;> simp [ih]
+
+def clauseWith (o : EventObserver Event) (x : Assignment n)
+    (c : CNF.Clause (Fin n)) (state : o.State) : Bool × o.State :=
+  scanWith true (fun (v, p) s => (x v == p, o.observe s .literal))
+    c.literals (o.observe state (.clause c.literals.isEmpty))
+
+theorem clauseWith_ok (o : EventObserver Event) (x : Assignment n)
+    (c : CNF.Clause (Fin n)) (state : o.State) :
+    (clauseWith o x c state).1 = c.eval x := by
+  rw [clauseWith, clause_eval_literals]
+  apply scanWith_any
+  rintro ⟨v, p⟩ state
+  rfl
+
+def localWith (o : EventObserver Event) (cs : List (CNF.Clause (Fin n)))
+    (x : Assignment n) (state : o.State) : Bool × o.State :=
+  scanWith false (clauseWith o x) cs state
+
+theorem localWith_ok (o : EventObserver Event) (cs : List (CNF.Clause (Fin n)))
+    (x : Assignment n) (state : o.State) :
+    (localWith o cs x state).1 = cs.all (CNF.Clause.eval x) :=
+  scanWith_all _ _ (clauseWith_ok o x) cs state
+
+def pairWith (o : EventObserver Event) (keys : Bag n) (x y : Assignment n)
+    (state : o.State) : Bool × o.State :=
+  scanWith false (fun v s => (x v == y v, o.observe s .bit)) keys (o.observe state .pair)
+
+theorem pairWith_ok (o : EventObserver Event) (keys : Bag n) (x y : Assignment n)
+    (state : o.State) : (pairWith o keys x y state).1 = compatible keys x y := by
+  unfold pairWith compatible
+  apply scanWith_all
+  intros
+  rfl
+
+def joinWith (o : EventObserver Event) (keys : Bag n) (child : List (Assignment n))
+    (x : Assignment n) (state : o.State) : Bool × o.State :=
+  scanWith true (pairWith o keys x) child state
+
+theorem joinWith_ok (o : EventObserver Event) (keys : Bag n)
+    (child : List (Assignment n)) (x : Assignment n) (state : o.State) :
+    (joinWith o keys child x state).1 = child.any (compatible keys x) :=
+  scanWith_any _ _ (pairWith_ok o keys x) _ _
+
+def forkWith (o : EventObserver Event) (cs : List (CNF.Clause (Fin n)))
+    (lb rb : Bag n) (lt rt : List (Assignment n)) (x : Assignment n)
+    (state : o.State) : Bool × o.State :=
+  scanWith false (fun test s => test s)
+    [localWith o cs x, joinWith o lb lt x, joinWith o rb rt x] state
+
+private theorem forkWith_ok (o : EventObserver Event) (cs : List (CNF.Clause (Fin n)))
+    (lb rb : Bag n) (lt rt : List (Assignment n)) (x : Assignment n) (state : o.State) :
+    (forkWith o cs lb rb lt rt x state).1 =
+      (cs.all (CNF.Clause.eval x) && lt.any (compatible lb x) && rt.any (compatible rb x)) := by
+  unfold forkWith
+  cases hl : localWith o cs x state with
+  | mk ok next =>
+    have hlocal := localWith_ok o cs x state
+    simp only [hl] at hlocal
+    cases ok
+    · simp [scanWith, hl, ← hlocal]
+    · cases hj : joinWith o lb lt x next with
+      | mk ok after =>
+        have hjoin := joinWith_ok o lb lt x next
+        simp only [hj] at hjoin
+        cases ok <;> simp [scanWith, hl, hj, ← hlocal, ← hjoin, ← joinWith_ok o rb rt x after]
+        cases (joinWith o rb rt x after).1 <;> rfl
+
+def tableWith (o : EventObserver Event) :
+    Tree n → o.State → List (Assignment n) × o.State
+  | .leaf b cs, state =>
+    filterWith (fun x s => localWith o cs x (o.observe s .candidate)) (rows b) state
+  | .fork b cs l r, state =>
+    let (lt, next) := tableWith o l state
+    let (rt, after) := tableWith o r next
+    filterWith (fun x s => forkWith o cs (shared b l.bag) (shared b r.bag)
+      lt rt x (o.observe s .candidate)) (rows b) after
+
+theorem tableWith_rows (o : EventObserver Event) (t : Tree n) (state : o.State) :
+    (tableWith o t state).1 = t.table := by
+  induction t generalizing state with
+  | leaf b cs =>
+    exact filterWith_rows _ _ (fun x s => localWith_ok o cs x (o.observe s .candidate)) _ _
+  | fork b cs l r ihl ihr =>
+    simp only [tableWith, table]
+    rw [filterWith_rows _ _ (fun x s => forkWith_ok o cs _ _ _ _ x
+      (o.observe s .candidate)), ihl, ihr]
+
+end ObserverKernel
+
+open ObserverKernel
+
+/-- Run the ordered table computation with an arbitrary interpreter. -/
+def runWithObserver (t : Tree n) (o : EventObserver Event) :
+    List (Assignment n) × o.State :=
+  tableWith o t o.initial
+
+theorem runWithObserver_rows (t : Tree n) (o : EventObserver Event) :
+    (t.runWithObserver o).1 = t.table :=
+  tableWith_rows o t o.initial
+
+theorem runWithObserver_independent (t : Tree n) (left right : EventObserver Event) :
+    (t.runWithObserver left).1 = (t.runWithObserver right).1 := by
+  rw [runWithObserver_rows, runWithObserver_rows]
+
+def observedTable (t : Tree n) : List (Assignment n) :=
+  (t.runWithObserver (EventObserver.noOp Event)).1
+
+theorem observedTable_eq (t : Tree n) : t.observedTable = t.table :=
+  t.runWithObserver_rows _
+
+def decideSAT (t : Tree n) : Bool := !t.observedTable.isEmpty
+
+theorem decideSAT_eq (t : Tree n) : t.decideSAT = !t.table.isEmpty := by
+  rw [decideSAT, observedTable_eq]
 
 def Covers (t : Tree n) (f : CNF (Fin n)) : Prop :=
   ∀ c, c ∈ t.clauses ↔ c ∈ f.clauses
@@ -314,7 +491,7 @@ theorem decideSAT_correct (t : Tree n) (h : t.Valid) (f : CNF (Fin n)) (hc : t.C
       exact he i hi
     · intro he i hi
       exact he _ ((hc _).mpr (Array.getElem_mem hi))
-  simp only [eval_iff, decideSAT, Bool.not_eq_true', List.isEmpty_eq_false_iff_exists_mem]
+  simp only [eval_iff, decideSAT_eq, Bool.not_eq_true', List.isEmpty_eq_false_iff_exists_mem]
   constructor
   · rintro ⟨x, hx⟩
     obtain ⟨y, _, hy⟩ := ((t.mem_table h x).mp hx).2

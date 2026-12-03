@@ -41,6 +41,7 @@ public import Incidence.BoundedSAT
 public import Incidence.BoundedSATCost
 public import Incidence.BoundedSATExamples
 public import Incidence.BoundedSATTrace
+public import Incidence.BoundedSATObserver
 public import Incidence.SATSummary
 
 public import Incidence.ReciprocalPartition

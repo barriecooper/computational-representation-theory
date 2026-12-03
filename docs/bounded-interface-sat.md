@@ -45,7 +45,7 @@ PR #115's rank-bucket scheduler scans the stored rows once per bucket. `rankBoun
 
 ## Benchmark
 
-Build and run the compiled benchmark from `lean/`.
+The Issue #117 CSV was produced from `lean/` at commit `1b1c1575e16046ce78baf296bd15a9eb1d0a81f6`. See the [Issue #119 benchmark](certified-event-observers.md#native-benchmark) for the current harness.
 
 ```sh
 lake build satbench
