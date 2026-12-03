@@ -1,5 +1,7 @@
 # Analytic formalisation frontier
 
+This is the historical Issue #74 planning and inspection record. Follow the [current analytic statements](../lean/statements/eml.md) for outcomes of later commissions and the [roadmap](../ROADMAP.md) for priorities.
+
 [Issue #36](https://github.com/barriecooper/computational-representation-theory/issues/36)
 implements the planning portion of the [strategic checkpoint](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7313051394).
 The [claim dependencies](evidence.md#claim-dependencies) identify accepted

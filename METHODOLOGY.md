@@ -2,13 +2,13 @@
 
 ## Purpose
 
-Help researchers explore and, when approved, formalise mathematics with modest resources while retaining mathematical ownership, reproducibility and critical oversight. This project begins with exploratory mathematical notes. A proof assistant, dependency pins, builds, CI and implementation require explicit researcher approval.
+Help researchers explore and, when approved, formalise mathematics with modest resources while retaining mathematical ownership, reproducibility and critical oversight. This project combines mathematical notes with a pinned Lean library. Use approved commissions to delimit implementation and verification. Changes to the trusted base, dependency pins and CI require explicit researcher approval.
 
 ## Research principles
 
 - Researchers own mathematical intent, definitions, assumptions, architecture and acceptance. Obtain explicit human approval for changes to mathematical scope or the trusted base.
 - A checked proof may prove the wrong statement. Check definitions, hypotheses, vacuity, dependencies and correspondence with the informal mathematics. Preserve the intended statement, disclose unfinished proofs and reject unjustified axioms. Verification must use the pinned toolchain and an explicit integrity policy covering unfinished proofs and theorem axioms, including transitive dependencies. Never bypass checks or report unverified work as certified.
-- Start with libraries and native automation. Bound attempts and escalate when they stop yielding insight. Prompt budgets are advisory and cannot enforce compute limits. Report actual resource usage when known and mark unknowns. Verification and AI reasoning have separate costs.
+- Start with libraries and native automation. Bound attempts and escalate when they stop yielding insight. Prompt budgets are advisory and cannot enforce compute limits. Report actual resource usage when known and mark unknowns. Record environment setup and cache acquisition, cold compilation, incremental checks, verification and proof development costs separately when measured.
 - Treat informative failure as a research outcome. A failed proof search does not establish a disproof, and a suspected missing lemma does not establish a necessary condition. Preserve useful certified partial results and identify unresolved goals.
 - Keep implementation and critical review separate. Independent review provides a separate critical assessment without guaranteeing correctness or statistical independence. Required checks and human acceptance govern merge.
 
@@ -29,6 +29,10 @@ Report every commissioned investigation on its originating Issue, including no-P
 - Issues are authoritative for investigations, decisions and outcomes. PRs hold proposed changes, verification evidence and review.
 
 Keep durable documentation current, review it at meaningful milestones, and keep investigation history in the shared record. Avoid parallel proof ledgers, exhaustive theorem inventories and duplicated status tables. Retain relevant prompts and failed approaches in the shared record. Export Issue and PR history separately when archiving.
+
+## Open research and reuse
+
+For this project, the researcher favours versioned public research outputs after explicit release approval, including readable mathematical accounts, checked source and reusable artifacts where feasible. Keep hypotheses and maturity labels close to individual claims and preserve failed investigations as research evidence. Facilitate voluntary forks, pull requests and independent extensions. A project can adopt this approach according to its aims and rights constraints. [Publication and reuse decisions](docs/release-readiness.md)
 
 ## Applying the methodology
 

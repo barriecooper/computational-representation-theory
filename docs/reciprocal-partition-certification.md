@@ -14,7 +14,7 @@ The certificates use commutative rings and the independent pairs and reciprocal 
 
 The compiler generates operand-bearing instruction lists from the arity alone. Separate indexed register families hold inputs, forward prefixes, backward accumulators and outputs. For each group the caller supplies determinants and its group reciprocal. The latter initializes the first forward prefix and the terminal backward register starts at one. Batch inversion initializes the first prefix to one and the single inverse supplies the terminal backward value. Groups use separate register files, and the decoder reads outputs in the supplied member order. The graph-derivative kernel charges two multiplications and two additions per pair with prepared weights. The pair kernel charges four subtractions and six multiplications per pair for the combined residual, determinant and off-diagonal Jacobian tasks. The batch cost is an arithmetic count of successful runs, with the inverse charged at the oracle boundary.
 
-The larger connected (x^8) holomorphic-circuit example and general sheafification retain their reviewed-prose status from PR #101. This commission does not extend to coupled blocks or general specialization.
+At the Issue #102 baseline, the connected $x^8$ example was reviewed prose. PR #111 later checked it in the specified ranked multiplication–exponential–relational-logarithm class. General sheafification, coupled blocks and general specialization lie outside these reciprocal certificates. [Checked connected gap](../lean/statements/incidence.md#connected-multiplication-exponential-logarithm-gap)
 
 ## Verification commands
 
