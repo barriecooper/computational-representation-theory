@@ -14,6 +14,8 @@ Use mathematical notes for exploration and the pinned Lean library for approved 
 
 ## Planning
 
+Recover the relevant methodological decisions as well as the mathematical ones. Choose commission, PR, commit and thread boundaries independently. When continuing an existing thread, verify the accepted baseline, clean source and retained artifacts. Record internal verification milestones and useful partial outcomes. [Commission and thread decision](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7395624929)
+
 Explore objectives, definitions, libraries, dependencies, architecture and roadmap with the researcher, including before an Issue exists. Agree significant decisions and use the Issue templates to draft bounded commissions for human approval before implementation. Informal planning can end in discussion.
 
 ## Implementation and investigation
