@@ -2,6 +2,8 @@
 
 [Research overview](README.md)
 
+Issue #131 follows this source assessment with a same-pin single-tape transport and an isolated compatibility and trust study. The validation records the exact build routes and which claims have declaration-level evidence. [Validation](machine-foundation-validation.md)
+
 Issue #125 compares existing Lean foundations before stage 6 integration. The assessment starts at `fc6d5d1439f49045a601115cb3b867b4924e0200` (PR #124). Use pinned Mathlib for the initial executable observer adapter. Use CSLib and Frontier as the first alternative if that adapter needs a machine model with a combined write/move transition or if importing an existing local tableau materially reduces the work. Keep the legacy Complexitylib uniformity proofs as a second reference for the later circuit milestone. [Commission](https://github.com/barriecooper/computational-representation-theory/issues/125) · [Theorem map](../../lean/README.md) · [Architecture](../../ARCHITECTURE.md)
 
 ## Comparison
