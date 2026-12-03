@@ -49,6 +49,8 @@ public import Incidence.EventStaging
 public import Incidence.EventErasure
 public import Incidence.EventErasureCost
 public import Incidence.EventErasureExamples
+public import Incidence.BoundedTM0
+public import Incidence.BoundedTM0Examples
 public import Incidence.SATSummary
 
 public import Incidence.ReciprocalPartition
