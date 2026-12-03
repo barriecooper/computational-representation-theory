@@ -24,8 +24,10 @@ Let `B` be the number of tree nodes and `L` the total literal occurrences in the
 | Local predicate literal inspections | `L * 2^k` |
 | Compatibility pair tests | `(B - 1) * 4^k` |
 | Shared-bit comparisons | `k * (B - 1) * 4^k` |
+| Clause checks | `C * 2^k` |
+| Empty clause checks | `E * 2^k` |
 
-`countedTable` also records the operations actually visited by short-circuiting, including clause checks and empty clause checks. `countedTable_rows` proves it returns the same ordered rows as the solver. Each node can run all its local clause checks once per row, including at most one empty-clause check per encountered empty clause. `Std.Sat.CNF.Clause.eval` materializes the literal-list view as separate work before running its predicate. This can traverse literals skipped by the predicate and is bounded by the total local literal count per candidate. Each position comparison has two vector reads. The count leaves list traversal, indexing and allocation separate. The nested list membership scans to compute shared positions cost at most `k²` index comparisons per edge. The validator materializes subtree bags and checks membership by list scans. Its repeated traversal and copying are polynomial in the explicit input size. Index comparison and vector access costs depend on their representation.
+`countedTable` also records the operations actually visited by short-circuiting, including clause checks and empty clause checks. `countedTable_rows` proves it returns the same ordered rows as the solver. The generic `scan_charge` and `filter_charge` lemmas bound the charges that those loops actually accumulate, including early exits. Tree induction in `countedTable_work` proves equality for generated candidates and bounds actual literal, pair and bit counts by `work`. It also bounds clause and empty-clause checks, with `C` and `E` the stored clause and empty-clause occurrence counts. `countedTable_width` gives all six explicit bounds for the observer and `countedTable_logarithmic_width` gives the finite polynomial form. `Std.Sat.CNF.Clause.eval` materializes the literal-list view as separate work before running its predicate. This can traverse literals skipped by the predicate and is bounded by the total local literal count per candidate. Each position comparison has two vector reads. The count leaves list traversal, indexing and allocation separate. The nested list membership scans to compute shared positions cost at most `k²` index comparisons per edge. The validator materializes subtree bags and checks membership by list scans. Its repeated traversal and copying are polynomial in the explicit input size. Index comparison and vector access costs depend on their representation.
 
 A vector has `n` Boolean slots. Generation initializes an all-false vector and schedules at most `2^(|bag|+1) - 2` vector updates per node. Each update can incur a vector copy. A conservative allocation allowance is `O(n B 2^k)` slots plus list cells, clauses, intersections and traversal stacks. A compact declared variable range matters. An input format with a binary bound naming very many unused indices needs an assumption on `n`, or polynomial-time renumbering of active variables, for this dense implementation's polynomial-time consequence. For explicit encodings with polynomially bounded `n` and other representation overhead, logarithmic width gives polynomial candidate, clause and join bounds. These counts distinguish abstract operations from bit time.
 
@@ -50,26 +52,32 @@ lake build satbench
 .lake/build/bin/satbench > ../docs/bounded-interface-sat-benchmark.csv
 ```
 
-The harness is deterministic. Every case performs two warmups and seven recorded trials, with checks against the expected answer and a brute-force baseline when the number of bag variables in the union is at most twelve. There are separate validation, uninstrumented solver and phase passes. The phase pass times intersection preprocessing, row generation, local filtering, joins and root nonemptiness. It materializes a separate local-filter list, so the phase times include timer and instrumentation costs and need not sum to the solver total. The exact operation counters come from a separate observer pass. `largest_table` counts one accepted table. `peak_retained_bound` bounds concurrently retained accepted rows in the schedule that holds both child results during the join. Candidate rows and temporary allocation are additional. `observed_clock_step_ns` records the minimum positive difference across 128 consecutive monotonic-clock pairs per case. It measures observable call granularity on that run. All timing columns use nanoseconds.
+The harness is deterministic. Every case performs two warmups and seven recorded trials, with checks against the expected answer and a brute-force baseline when the number of bag variables in the union is at most twelve. The harness measures validation alone, the uninstrumented solver alone, and validation followed by the solver in one timed pass. The phase pass is separate. The CSV records both the declared variable range and the number of distinct variables in the bag union. The phase pass times intersection preprocessing, row generation, local filtering, joins and root nonemptiness. It materializes a separate local-filter list, so the phase times include timer and instrumentation costs and need not sum to the solver total. The exact operation counters come from a separate observer pass. `largest_table` counts one accepted table. `peak_retained_bound` bounds concurrently retained accepted rows in the schedule that holds both child results during the join. Candidate rows and temporary allocation are additional. `observed_clock_step_ns` records the minimum positive difference across 128 consecutive monotonic-clock pairs per case. It measures observable call granularity on that run. All timing columns use nanoseconds.
 
-The [raw CSV](bounded-interface-sat-benchmark.csv) records 105 trials on 3 December 2026. The machine was a KVM Linux 6.18.64 x86-64 VM on AMD EPYC 9V74, with a two-CPU quota and an 8 GiB memory limit. The pinned Lean 4.36.0 release compiler used its bundled Clang 23.1.1 for native code. The observed clock step was 20–20 ns. The native executable completed in 0.394 s of wall time, including warmups, observer runs and I/O. The focused proof build took 2.348 s, the full build took 5.555 s, the standalone audit took 3.144 s and the incremental executable build took 2.616 s. These are warm-cache runs. Development time was not tracked separately by milestone.
+The [revised raw CSV](bounded-interface-sat-benchmark.csv) records 133 trials on 3 December 2026. The machine was a KVM Linux 6.18.64 x86-64 VM on AMD EPYC 9V74, with a two-CPU quota and an 8 GiB memory limit. The pinned Lean 4.36.0 release compiler used bundled Clang 23.1.1. The observed clock step was 20 ns in every case. The executable took 0.627 s of wall time, including warmups, observer runs and I/O. Warm-cache wall times were 3.442 s for the focused proof build, 5.970 s for the full build, 3.429 s for the standalone audit and 5.346 s for the incremental executable build. Development time was not tracked separately by milestone.
 
-| Case | Answer | Nodes | Width | Solver median, µs | Solver min–max, µs | Pair tests |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| `nodes_small` | SAT | 7 | 5 | 31.937 | 31.697–32.658 | 456 |
-| `nodes_medium` | SAT | 31 | 5 | 171.375 | 170.994–215.580 | 2280 |
-| `nodes_large` | SAT | 127 | 5 | 1155.578 | 1109.259–1543.154 | 9576 |
-| `width_small` | SAT | 15 | 3 | 10.596 | 10.496–72.177 | 98 |
-| `width_medium` | SAT | 15 | 6 | 199.817 | 199.106–216.973 | 3920 |
-| `width_large` | SAT | 15 | 9 | 8725.802 | 7913.243–11066.361 | 232064 |
-| `sparse_overlap` | SAT | 15 | 6 | 73.950 | 72.958–102.913 | 448 |
-| `dense_unsat` | UNSAT | 15 | 6 | 70.224 | 68.832–85.627 | 0 |
-| `parity_sat` | SAT | 3 | 3 | 2.544 | 2.433–3.055 | 9 |
-| `parity_unsat` | UNSAT | 3 | 3 | 2.784 | 2.724–2.854 | 4 |
-| `empty_formula` | SAT | 1 | 0 | 0.070 | 0.070–0.080 | 0 |
-| `empty_clause` | UNSAT | 1 | 0 | 0.091 | 0.080–0.100 | 0 |
-| `tseitin_sat` | SAT | 1 | 5 | 7.201 | 7.091–7.351 | 0 |
-| `tseitin_unsat` | UNSAT | 1 | 4 | 3.626 | 3.535–6.820 | 0 |
-| `equality` | SAT | 1 | 8 | 64.496 | 63.695–252.245 | 0 |
+| Case | Nodes | Width | Declared / active | Solver median (range), µs | Validation median, µs | Validated solver median, µs | Brute median, µs |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `nodes_small` | 7 | 5 | 21 / 5 | 29.795 (29.224–30.065) | 3.645 | 33.009 | 2.714 |
+| `nodes_medium` | 31 | 5 | 81 / 5 | 166.718 (152.837–333.054) | 92.658 | 261.879 | 5.518 |
+| `nodes_large` | 127 | 5 | 321 / 5 | 1232.711 (1105.812–1349.874) | 4097.214 | 5016.489 | 22.083 |
+| `compact_nodes_small` | 7 | 5 | 5 / 5 | 28.643 (28.492–36.895) | 3.406 | 31.977 | 2.273 |
+| `compact_nodes_medium` | 31 | 5 | 5 / 5 | 109.783 (109.142–125.186) | 91.847 | 202.500 | 3.294 |
+| `compact_nodes_large` | 127 | 5 | 5 / 5 | 476.508 (456.758–509.818) | 3926.370 | 4679.979 | 12.539 |
+| `sparse_small` | 7 | 3 | 13 / 9 | 4.186 (4.036–4.316) | 1.813 | 5.738 | 31.967 |
+| `width_small` | 15 | 3 | 25 / 3 | 10.846 (10.586–11.217) | 7.992 | 18.568 | 1.422 |
+| `width_medium` | 15 | 6 | 49 / 6 | 189.200 (187.017–199.045) | 23.665 | 223.712 | 6.960 |
+| `width_large` | 15 | 9 | 73 / 9 | 7920.562 (7745.822–8581.143) | 50.154 | 8344.461 | 64.085 |
+| `sparse_overlap` | 15 | 6 | 49 / 41 | 72.017 (71.746–72.778) | 22.774 | 94.941 | — |
+| `dense_unsat` | 15 | 6 | 49 / 6 | 69.303 (68.873–84.205) | 21.962 | 91.206 | 17.215 |
+| `parity_sat` | 3 | 3 | 4 / 3 | 2.494 (2.384–2.634) | 0.590 | 3.025 | 1.132 |
+| `parity_unsat` | 3 | 3 | 4 / 3 | 2.774 (2.734–2.854) | 0.681 | 3.345 | 2.113 |
+| `empty_formula` | 1 | 0 | 0 / 0 | 0.051 (0.050–0.060) | 0.050 | 0.080 | 0.050 |
+| `empty_clause` | 1 | 0 | 0 / 0 | 0.070 (0.060–0.110) | 0.060 | 0.110 | 0.080 |
+| `tseitin_sat` | 1 | 5 | 5 / 5 | 7.291 (7.160–7.471) | 0.791 | 8.011 | 3.445 |
+| `tseitin_unsat` | 1 | 4 | 4 / 4 | 3.586 (3.555–3.676) | 0.711 | 4.246 | 3.595 |
+| `equality` | 1 | 8 | 8 / 8 | 66.528 (66.238–69.843) | 1.052 | 67.861 | 15.473 |
 
-At fixed width five, the three dense SAT cases grow in both nodes and total solver time. At fixed node count fifteen, increasing width increases candidate counts and pair tests. The sparse overlap and dense UNSAT cases use the same width as the dense SAT middle case but visit fewer pairs. These observations depend on the input and short-circuit order. The brute-force pass was skipped only for the sparse case because its variable union exceeded twelve. All timed decisions, observer outputs and eligible brute-force decisions agreed. The recorded matrix had no timeout or memory failure.
+The original dense series increases the declared variable range with height or width even though only one bag's variables are active. This increases the size of the vector allocations alongside the operation counts. The compact width-five controls hold the declared and active counts at five while varying node count. At 127 nodes, the compact case had a median solver time of 0.477 ms versus 1.233 ms in the original dense case. Validation still dominated both. In the original case it took a median of 4.097 ms and the directly timed validated solve took 5.016 ms. In the compact case those medians were 3.926 ms and 4.680 ms. Validation repeatedly traverses subtree bag lists, so reducing vector size alone does little to its cost on these chains.
+
+Brute force was faster on these dense synthetic cases, where it enumerated only the globally active bits, which fit in a single bag. The small sparse chain had width three and nine active variables. Its validated solve was faster than brute force on this machine and input. The larger sparse chain had 41 active variables, so its brute-force pass was skipped under the cap of twelve. These measurements describe the tested cases and the observed short-circuit order. All decisions agreed with their expected answers and eligible brute-force results. There were no timeout or memory failures.

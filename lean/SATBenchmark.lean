@@ -10,9 +10,9 @@ structure Case where
   tree : Tree n
   expected : Bool
 
-def synthetic (label : String) (height width : Nat) (dense unsat : Bool) : Case :=
-  let n := (height + 1) * width + 1
-  let var (i : Nat) : Fin n := ⟨i % n, Nat.mod_lt _ (by omega)⟩
+def synthetic (label : String) (height width : Nat) (dense unsat : Bool) (compact : Bool := false) : Case :=
+  let n := if compact && dense then max 1 width else (height + 1) * width + 1
+  let var (i : Nat) : Fin n := ⟨i % n, Nat.mod_lt _ (by dsimp [n]; split <;> omega)⟩
   let bag (i : Nat) := (List.range width).map fun j =>
     var (if dense || j == 0 then j else i * width + j)
   let pin := CNF.Clause.unit (var 0) true
@@ -31,6 +31,10 @@ def cases : List Case :=
   [synthetic "nodes_small" 3 5 true false,
    synthetic "nodes_medium" 15 5 true false,
    synthetic "nodes_large" 63 5 true false,
+   synthetic "compact_nodes_small" 3 5 true false true,
+   synthetic "compact_nodes_medium" 15 5 true false true,
+   synthetic "compact_nodes_large" 63 5 true false true,
+   synthetic "sparse_small" 3 3 false false,
    synthetic "width_small" 7 3 true false,
    synthetic "width_medium" 7 6 true false,
    synthetic "width_large" 7 9 true false,
@@ -102,9 +106,10 @@ def runCase (c : Case) (trials : Nat) : IO Unit := do
   for trial in [:trials + 2] do
     let (valid, validation) ← timed fun _ => t.validCheck
     let (answer, total) ← timed fun _ => t.decideSAT
+    let (validatedAnswer, validatedTotal) ← timed fun _ => t.validCheck && t.decideSAT
     let (table, phase) ← timedTable t
     let (root, rootTime) ← timed fun _ => !table.isEmpty
-    unless valid && answer == c.expected && root == answer do
+    unless valid && answer == c.expected && root == answer && validatedAnswer == answer do
       throw (IO.userError s!"Timed pass disagrees: {c.label}")
     let bruteTime ← if vs.length ≤ 12 then do
         let (check, elapsed) ← timed fun _ => brute t vs
@@ -114,7 +119,7 @@ def runCase (c : Case) (trials : Nat) : IO Unit := do
     if trial ≥ 2 then
       IO.println (String.intercalate "," [
         c.label, toString (trial - 1), result answer, toString t.nodes, toString t.width,
-        toString validation, toString total, toString phase.intersections, toString phase.rows,
+        toString c.n, toString vs.length, toString validation, toString total, toString validatedTotal, toString phase.intersections, toString phase.rows,
         toString phase.localFiltering, toString phase.joins, toString rootTime, bruteTime,
         toString trace.candidateRows, toString trace.clauseChecks, toString trace.emptyClauseChecks,
         toString trace.literalInspections, toString trace.pairTests, toString trace.bitComparisons,
@@ -122,7 +127,7 @@ def runCase (c : Case) (trials : Nat) : IO Unit := do
         toString trace.peakRetainedBound, toString clockStep])
 
 def main : IO Unit := do
-  IO.println ("case,trial,result,nodes,width,validation_ns,total_solver_ns,intersections_ns," ++
+  IO.println ("case,trial,result,nodes,width,declared_variables,active_variables,validation_ns,total_solver_ns,validated_solver_ns,intersections_ns," ++
     "rows_ns,local_filter_ns,joins_ns,root_ns,brute_ns,candidates,clause_checks,empty_clause_checks," ++
     "literal_inspections,pair_tests,bit_comparisons,retained_rows,largest_table,peak_retained_bound,observed_clock_step_ns")
   for c in cases do
