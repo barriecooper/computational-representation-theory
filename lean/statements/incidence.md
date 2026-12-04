@@ -148,6 +148,16 @@ is certified at the scope below.
 | `mel_identity_cost`, `polynomial_power8_comparison` | Zero-cost direct readout and the separate polynomial class comparison. |
 
 
+
+## Global MEL degree filtration
+
+- `extend_punctured_log` and `MELCircuit.extend_reachable` extend the specified holomorphic logarithm and the actual reachable wire assignment across zero.
+- `PolynomialExponentialIndependence` is the explicit classical premise in `MELFiltration.evaluate_unique`, `log_mem` and `polynomial_degree`. The finite representation algebra precedes that premise.
+- `MELCircuit.polynomial_degree_bound` bounds the natural degree by two raised to the number of distinct reachable multiplication vertices. `polynomial_degree_le_stored` uses the existing stored gate metric.
+- `mel_iterated_square_global_cost` and `mel_iterated_square_connected_gap` give exact global costs and the unbounded gap under the same premise. `mel_power_point_cost` and `mel_power_local_cost` are unconditional for exponents above two. `mel_square_local_and_global_cost` checks the one-squaring endpoint. `mel_power16_connected_gap` is a conditional control alongside the unconditional `mel_power8_connected_gap`.
+
+[Proof, premise and scope](../../docs/mathematics/eml/global-mel-degree-filtration.md)
+
 ## Affine constraints and interface obstructions
 
 `AffineGraph.Graph.solutionEquivAssignment` identifies prescribed binary edge differences with incidence assignments, including ordered occurrence tuples. For an interface consisting of common vertices and no common edges, `incidence_existsUnique` proves the pushout property of the actual labelled union. The mismatch quotient removes changes of local solutions by homogeneous shifts. `obstruction_zero_iff_incidence` characterizes existence of compatible assignments, and `interfaceEquivLocallyTrivial` identifies the quotient with the kernel of restriction of global classes to the two pieces. [Scope and controls](../../docs/mathematics/incidence/affine-interface.md)
