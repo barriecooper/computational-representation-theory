@@ -1,5 +1,10 @@
-import Incidence.BooleanCircuit
-import Init.Data.BitVec.Lemmas
+module
+
+public import Incidence.BooleanCircuit
+public import Init.Data.BitVec.Lemmas
+import all Std.Sat.CNF.Sat
+
+@[expose] public section
 
 namespace NativePost.Bits
 

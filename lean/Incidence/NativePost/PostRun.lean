@@ -1,4 +1,9 @@
-import PostLayer
+module
+
+public import Incidence.NativePost.PostLayer
+import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 namespace NativePost
 

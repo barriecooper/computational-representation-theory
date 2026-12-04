@@ -1,6 +1,10 @@
-import PostNet
-import Incidence.BoundedTM0
-import Mathlib.Logic.Equiv.Fin.Basic
+module
+
+public import Incidence.NativePost.PostNet
+public import Incidence.BoundedTM0
+public import Mathlib.Logic.Equiv.Fin.Basic
+
+@[expose] public section
 
 namespace NativePost
 

@@ -32,3 +32,8 @@ chronological trace certificate (`observed_legal`), observer specialisation
 finite window (`Legal.window`, `window_at_horizon`, `window_width`).
 `Incidence.BoundedTM0Examples` checks fuel boundaries, tape extension and
 observer variants. [Model and tariff](../../docs/mathematics/execution/bounded-tm0.md)
+
+
+## Native bounded Post construction
+
+`NativePost.reached_refines` relates the actual layered circuit to the bounded interpreter at every named coordinate. `NativePost.final_status` identifies acceptance, rejection, stuckness and fuel exhaustion at cutoff. The canonical request decoder validates the table, Boolean word and unary fuel. For each valid request, `NativePost.Request.construct_valid` gives the accepted encoded formula and its SAT equivalence with a bounded legal accepting run. `construct_erases` gives exact result equality with the reference reduction on all bit lists, and `construct_bound` bounds the charged word/record construction by a polynomial in input bit length, including rejection. [Circuit and controls](../../docs/mathematics/execution/native-post/README.md) · [Cost theorem](../Incidence/NativePost/PostConstructionCost.lean)

@@ -1,4 +1,8 @@
-import PostRun
+module
+
+public import Incidence.NativePost.PostRun
+
+@[expose] public section
 
 namespace NativePost
 
@@ -28,6 +32,11 @@ theorem inputUnits_sat (C : Circuit n v) (x : Fin n → Bool) (s : Fin v → Boo
 
 def fixed (C : Circuit n v) (x : Fin n → Bool) : CNF (Fin v) :=
   C.cnf ++ CNF.mk (inputUnits C x).toArray
+
+theorem fixed_clauses (C : Circuit n v) (x : Fin n → Bool) :
+    (fixed C x).clauses = C.emitted.toArray ++ (inputUnits C x).toArray := by
+  rw [fixed, CNF.Internal.clauses_append]
+  rfl
 
 theorem fixed_sat (C : Circuit n v) (x : Fin n → Bool) (s : Fin v → Bool) :
     (fixed C x).Sat s ↔ C.cnf.Sat s ∧ C.Agrees x s := by

@@ -1,5 +1,6 @@
 name = "incidence"
 defaultTargets = ["Incidence", "Audit"]
+leanOptions = { warningAsError = true }
 
 [[require]]
 name = "mathlib"

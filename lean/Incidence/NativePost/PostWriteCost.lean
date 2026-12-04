@@ -1,5 +1,9 @@
-import PostReduction
-import Incidence.EventObserver
+module
+
+public import Incidence.NativePost.PostReduction
+public import Incidence.EventObserver
+
+@[expose] public section
 
 namespace NativePost.WriteCost
 

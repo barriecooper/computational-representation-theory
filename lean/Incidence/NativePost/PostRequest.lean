@@ -1,4 +1,9 @@
-import PostEncoding
+module
+
+public import Incidence.NativePost.PostEncoding
+import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 namespace NativePost.Request
 

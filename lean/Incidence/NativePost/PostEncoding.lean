@@ -1,5 +1,10 @@
-import PostCNF
-import PostBits
+module
+
+public import Incidence.NativePost.PostCNF
+public import Incidence.NativePost.PostBits
+meta import Incidence.NativePost.PostBits
+
+@[expose] public section
 
 namespace NativePost
 
@@ -8,7 +13,7 @@ open Incidence.BoundedTM0 Incidence.BooleanCircuit Std.Sat
 theorem fixed_widths (C : Circuit n v) (x : Fin n → Bool)
     (c : CNF.Clause (Fin v)) (h : c ∈ (fixed C x).clauses.toList) :
     1 ≤ c.size ∧ c.size ≤ 3 := by
-  change c ∈ (C.emitted.toArray ++ (inputUnits C x).toArray).toList at h
+  rw [fixed_clauses] at h
   simp only [Array.toList_append, List.mem_append] at h
   rcases h with h | h
   · simp only [Circuit.emitted, List.mem_cons,

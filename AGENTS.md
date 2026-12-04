@@ -28,7 +28,7 @@ Open a linked PR for useful, reviewable changes. Run the checks appropriate to t
 
 ## Lean integrity and cost
 
-Use the committed Lean and dependency pins. Reject unfinished proofs (`sorry` or `admit`), custom axioms and any weakening of the audit. Run the pinned build and transitive axiom audit. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. Require successful exact-head CI when the workflow applies and report any checks that did not run. Keep mathematical hypotheses, witness classes and semantic equivalences explicit. Separate source-level counts from native measurements and from time or space claims in a different model. Record environment refresh and cache acquisition separately from cold builds, incremental checks and proof work. [Verification commands](lean/README.md#reproduce-the-verification)
+Use the committed Lean and dependency pins. Reject unfinished proofs (`sorry` or `admit`), custom axioms and any weakening of the audit. Run the pinned build and transitive axiom audit. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. Require successful relevant GitHub Lean CI on the exact reviewed head before merging every PR that changes Lean source or its build configuration, including new modules and experimental code. Local checks are required alongside CI. Report any checks that did not run. Keep mathematical hypotheses, witness classes and semantic equivalences explicit. Separate source-level counts from native measurements and from time or space claims in a different model. Record environment refresh and cache acquisition separately from cold builds, incremental checks and proof work. [Verification commands](lean/README.md#reproduce-the-verification)
 
 ## Review
 

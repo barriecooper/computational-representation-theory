@@ -1,5 +1,9 @@
-import PostRequest
-import PostSize
+module
+
+public import Incidence.NativePost.PostRequest
+public import Incidence.NativePost.PostSize
+
+@[expose] public section
 
 namespace NativePost.Request
 

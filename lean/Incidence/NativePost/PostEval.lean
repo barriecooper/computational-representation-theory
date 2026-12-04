@@ -1,4 +1,8 @@
-import PostNet
+module
+
+public import Incidence.NativePost.PostNet
+
+@[expose] public section
 
 namespace NativePost.Net
 

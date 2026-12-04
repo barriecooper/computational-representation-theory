@@ -1,5 +1,9 @@
-import PostReduction
-import Incidence.EventObserver
+module
+
+public import Incidence.NativePost.PostReduction
+public import Incidence.EventObserver
+
+@[expose] public section
 
 namespace NativePost.CNFCost
 
@@ -168,7 +172,7 @@ def run (o : EventObserver Event) (C : Circuit n v) (x : Fin n → Bool) : Outpu
 
 theorem erasure (o : EventObserver Event) (C : Circuit n v) (x : Fin n → Bool) :
     (run o C x).1 = (fixed C x).clauses.toList := by
-  change (run o C x).1 = (C.emitted.toArray ++ (inputUnits C x).toArray).toList
+  rw [fixed_clauses]
   simp [run, putRows_result, units_result, inputUnits, Circuit.emitted]
   rfl
 

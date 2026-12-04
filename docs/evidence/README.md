@@ -4,9 +4,9 @@ Use this record to trace checked claims to their accepted revisions and to disti
 
 ## Machine foundation assessment
 
-Issue #151 certifies the canonical input round trip, encoded reduction and actual output length bound. Two executable observed workers emit the same clause list and bits as the accepted generator, with polynomial word/record charges for those stages. The decoder and graph-construction charges and bit-machine simulation remain open. [Encoded execution and charge evidence](../../experiments/native-post/encoded-requests.md)
+Issue #151 certifies the canonical input round trip, encoded reduction and actual output length bound. The observed reduction agrees with the accepted decoder and generator, and its total word/record charge is polynomial for every input stream. Native Post is included in the standard Lake build and coverage-checked axiom audit. Bit-machine simulation, symbolic uniformity and the observer proofs are deferred under the strategic pause. [Encoded reduction](../mathematics/execution/native-post/encoded-requests.md) · [Construction-cost evidence](../mathematics/execution/native-post/construction-cost.md)
 
-Issue #149 checks a shared native Post layer against the existing interpreter and composes it to a legal-acceptance theorem for the actual fixed CNF and encoded bitstring. The experiment records matching controls, checked representation bounds and the remaining encoded-input and charged-construction goals. [Native construction and verification](../../experiments/native-post/README.md)
+Issue #149 checks a shared native Post layer against the existing interpreter and composes it to a legal-acceptance theorem for the actual fixed CNF and encoded bitstring. The experiment records matching controls, checked representation bounds and the remaining encoded-input and charged-construction goals. [Native construction and verification](../mathematics/execution/native-post/README.md)
 
 Issue #147 compares a native bounded Post layer, selective Frontier reuse and continued development of the accepted executable Frontier representation. The recommendation is a native first layer for researcher approval, with the accepted semantics and numbering results retained as reference evidence. [Architecture assessment](../research/machine-to-circuit-architecture.md)
 

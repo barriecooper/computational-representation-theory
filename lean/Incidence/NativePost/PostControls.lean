@@ -1,5 +1,17 @@
-import PostEncoding
-import PostEval
+module
+
+public import Incidence.NativePost.PostEncoding
+public import Incidence.NativePost.PostEval
+meta import Incidence.NativePost.PostEncoding
+meta import Incidence.NativePost.PostBits
+meta import Incidence.NativePost.PostEval
+meta import Incidence.NativePost.PostRun
+meta import Incidence.NativePost.PostLayer
+meta import Incidence.NativePost.PostCNF
+meta import Incidence.NativePost.PostNet
+meta import Incidence.BoundedTM0
+
+@[expose] public section
 
 namespace NativePost.Controls
 

@@ -1,5 +1,9 @@
-import PostCNFCost
-import PostWriteCost
+module
+
+public import Incidence.NativePost.PostCNFCost
+public import Incidence.NativePost.PostWriteCost
+
+@[expose] public section
 
 namespace NativePost.Request
 

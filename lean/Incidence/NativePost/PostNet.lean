@@ -1,4 +1,8 @@
-import Incidence.BooleanCircuit
+module
+
+public import Incidence.BooleanCircuit
+
+@[expose] public section
 
 namespace NativePost
 
@@ -282,7 +286,7 @@ private theorem batchCore_values (N : Net m) (wire : V → Fin N.rows.size)
 
 /-- Materialize each batch boundary once, so consumers index an array instead
 of repeatedly traversing a chain of output closures from earlier layers. -/
-def batch (N : Net m) (wire : V → Fin N.rows.size)
+@[no_expose] def batch (N : Net m) (wire : V → Fin N.rows.size)
     (k : Nat) (e : Fin k → Expr V) : N.Block k :=
   let B := batchCore N wire k e
   let outputs := Array.ofFn B.output
@@ -390,6 +394,192 @@ theorem batch_inputPrefix (N : Net m) (h : N.InputPrefix) (wire : V → Fin N.ro
   | succ k ih =>
     let B := single (e 0) N wire
     exact ih B.net (single_inputPrefix (e 0) N h wire) _ _
+
+/-- Lower one expression, counting wire lookup depth and charging
+each append enough to copy the entire preceding row array. -/
+def lower (e : Expr V) (N : Net m) (wire : V → Fin N.rows.size) (depth : Nat) :
+    N.Block 1 × Nat :=
+  match e with
+  | .ref v =>
+    let index := wire v
+    (⟨N, N.prefix_refl, fun _ => index⟩, depth + 2)
+  | .const b => (N.emit (.constant b), N.rows.size + 8)
+  | .not a =>
+    let (A, cost) := lower a N wire depth
+    let B := A.net.emit (.not (A.output 0))
+    (⟨B.net, prefix_trans A.extension B.extension, B.output⟩, cost + A.net.rows.size + 8)
+  | .and a b =>
+    let (A, costA) := lower a N wire depth
+    let (B, costB) := lower b A.net (fun v => A.keep (wire v)) (depth+1)
+    let C := B.net.emit (.and (B.keep (A.output 0)) (B.output 0))
+    (⟨C.net, prefix_trans (prefix_trans A.extension B.extension) C.extension, C.output⟩,
+      costA + costB + B.net.rows.size + 8)
+  | .or a b =>
+    let (A, costA) := lower a N wire depth
+    let (B, costB) := lower b A.net (fun v => A.keep (wire v)) (depth+1)
+    let C := B.net.emit (.or (B.keep (A.output 0)) (B.output 0))
+    (⟨C.net, prefix_trans (prefix_trans A.extension B.extension) C.extension, C.output⟩,
+      costA + costB + B.net.rows.size + 8)
+
+@[simp] theorem lower_erasure (e : Expr V) (N : Net m) (wire : V → Fin N.rows.size) (depth : Nat) :
+    (lower e N wire depth).1 = single e N wire := by
+  induction e generalizing N depth with
+  | ref | const => rfl
+  | not a ih =>
+    let assemble (A : N.Block 1) : N.Block 1 :=
+      let B := A.net.emit (.not (A.output 0))
+      ⟨B.net, prefix_trans A.extension B.extension, B.output⟩
+    exact congrArg assemble (ih N wire depth)
+  | and a b ihA ihB =>
+    let assemble (A : N.Block 1) (B : A.net.Block 1) : N.Block 1 :=
+      let C := B.net.emit (.and (B.keep (A.output 0)) (B.output 0))
+      ⟨C.net, prefix_trans (prefix_trans A.extension B.extension) C.extension, C.output⟩
+    let A := (lower a N wire depth).1
+    let move (P : N.Block 1) := fun v => P.keep (wire v)
+    change assemble A (lower b A.net (move A) (depth+1)).1 = _
+    calc
+      _ = assemble A (single b A.net (move A)) :=
+        congrArg (assemble A) (ihB A.net (move A) (depth+1))
+      _ = _ := congrArg (fun P => assemble P (single b P.net (move P))) (ihA N wire depth)
+  | or a b ihA ihB =>
+    let assemble (A : N.Block 1) (B : A.net.Block 1) : N.Block 1 :=
+      let C := B.net.emit (.or (B.keep (A.output 0)) (B.output 0))
+      ⟨C.net, prefix_trans (prefix_trans A.extension B.extension) C.extension, C.output⟩
+    let A := (lower a N wire depth).1
+    let move (P : N.Block 1) := fun v => P.keep (wire v)
+    change assemble A (lower b A.net (move A) (depth+1)).1 = _
+    calc
+      _ = assemble A (single b A.net (move A)) :=
+        congrArg (assemble A) (ihB A.net (move A) (depth+1))
+      _ = _ := congrArg (fun P => assemble P (single b P.net (move P))) (ihA N wire depth)
+
+private def lowerMany (N : Net m) (wire : V → Fin N.rows.size) (depth : Nat) :
+    (k : Nat) → (Fin k → Expr V) → N.Block k × Nat
+  | 0, _ => (Block.empty N, 1)
+  | k+1, expressions =>
+    let (A, costA) := lower (expressions 0) N wire depth
+    let (B, costB) := lowerMany A.net (fun v => A.keep (wire v)) (depth+1)
+      k (expressions ∘ Fin.succ)
+    (A.cons B, costA + costB + 4)
+
+private theorem lowerMany_erasure (N : Net m) (wire : V → Fin N.rows.size) (depth k : Nat)
+    (e : Fin k → Expr V) : (lowerMany N wire depth k e).1 = batchCore N wire k e := by
+  induction k generalizing N depth with
+  | zero => rfl
+  | succ k ih =>
+    let A := (lower (e 0) N wire depth).1
+    let move (P : N.Block 1) := fun v => P.keep (wire v)
+    change A.cons (lowerMany A.net (move A) (depth+1) k (e ∘ Fin.succ)).1 = _
+    calc
+      _ = A.cons (batchCore A.net (move A) k (e ∘ Fin.succ)) :=
+        congrArg A.cons (ih A.net (move A) (depth+1) (e ∘ Fin.succ))
+      _ = _ := congrArg (fun P => P.cons (batchCore P.net (move P) k (e ∘ Fin.succ)))
+        (lower_erasure (e 0) N wire depth)
+
+
+/-- The input wire resolver must cost at most one indexed query. Returned
+block outputs are materialized again in an array rather than exposing the
+batch's chain of predecessor lookups to later layers. -/
+@[no_expose] def lowerBatch (N : Net m) (wire : V → Fin N.rows.size)
+    (k : Nat) (e : Fin k → Expr V) : N.Block k × Nat :=
+  let (B, charge) := lowerMany N wire 0 k e
+  let outputs := Array.ofFn B.output
+  (⟨B.net, B.extension, fun i => outputs[i.val]'(by simp [outputs])⟩,
+    charge + (k + 1) * (k + 4))
+
+theorem lowerBatch_erasure (N : Net m) (wire : V → Fin N.rows.size)
+    (k : Nat) (e : Fin k → Expr V) : (lowerBatch N wire k e).1 = batch N wire k e := by
+  exact congrArg (fun B : N.Block k =>
+    let outputs := Array.ofFn B.output
+    (⟨B.net, B.extension, fun i => outputs[i.val]'(by simp [outputs])⟩ : N.Block k))
+    (lowerMany_erasure N wire 0 k e)
+
+private theorem lower_size (e : Expr V) (N : Net m) (wire : V → Fin N.rows.size) (d : Nat) :
+    (lower e N wire d).1.net.rows.size = N.rows.size + e.rows := by
+  rw [lower_erasure, single_size]
+
+theorem lower_bound (e : Expr V) (N : Net m) (wire : V → Fin N.rows.size) (d S D : Nat)
+    (hs : N.rows.size + e.rows ≤ S) (hd : d + e.rows ≤ D) :
+    (lower e N wire d).2 ≤ (2 * e.rows + 1) * (S + D + 8) := by
+  let K := S + D + 8
+  induction e generalizing N d with
+  | ref v =>
+    change d + 2 ≤ _
+    simp only [Expr.rows] at hd ⊢
+    omega
+  | const b =>
+    change N.rows.size + 8 ≤ _
+    simp only [Expr.rows] at hs ⊢
+    omega
+  | not a ih =>
+    simp only [Expr.rows] at hs hd ⊢
+    let A := lower a N wire d
+    have ha : A.2 ≤ (2 * a.rows + 1) * K := ih N wire d (by omega) (by omega)
+    have hsize := lower_size a N wire d
+    change A.1.net.rows.size = _ at hsize
+    have happ : A.1.net.rows.size + 8 ≤ K := by dsimp [K]; omega
+    change A.2 + A.1.net.rows.size + 8 ≤ (2 * (a.rows + 1) + 1) * K
+    rw [Nat.add_assoc]
+    exact (Nat.add_le_add ha happ).trans (by
+      rw [← Nat.succ_mul]
+      exact Nat.mul_le_mul_right _ (by omega))
+  | and a b ihA ihB | or a b ihA ihB =>
+    simp only [Expr.rows] at hs hd ⊢
+    let A := lower a N wire d
+    let B := lower b A.1.net (fun v => A.1.keep (wire v)) (d+1)
+    have hA := lower_size a N wire d
+    have hB := lower_size b A.1.net (fun v => A.1.keep (wire v)) (d+1)
+    change A.1.net.rows.size = _ at hA
+    change B.1.net.rows.size = _ at hB
+    have ha : A.2 ≤ (2 * a.rows + 1) * K := ihA N wire d (by omega) (by omega)
+    have hb : B.2 ≤ (2 * b.rows + 1) * K :=
+      ihB A.1.net (fun v => A.1.keep (wire v)) (d+1) (by omega) (by omega)
+    have happ : B.1.net.rows.size + 8 ≤ K := by dsimp [K]; omega
+    change A.2 + B.2 + B.1.net.rows.size + 8 ≤ (2 * (a.rows + b.rows + 1) + 1) * K
+    rw [Nat.add_assoc (A.2 + B.2)]
+    exact (Nat.add_le_add (Nat.add_le_add ha hb) happ).trans (by
+      rw [← Nat.add_mul, ← Nat.succ_mul]
+      exact Nat.mul_le_mul_right _ (by omega))
+
+private theorem lowerMany_bound (N : Net m) (wire : V → Fin N.rows.size) (d k : Nat)
+    (e : Fin k → Expr V) (g S D : Nat) (h : ∀ i, (e i).rows ≤ g)
+    (hs : N.rows.size + k*g ≤ S) (hd : d+k+g ≤ D) :
+    (lowerMany N wire d k e).2 ≤ 1 + k * ((2*g + 1)*(S+D+8) + 4) := by
+  let K := ((2*g + 1)*(S+D+8) + 4)
+  induction k generalizing N d with
+  | zero => simp [lowerMany]
+  | succ k ih =>
+    let A := lower (e 0) N wire d
+    let B := lowerMany A.1.net (fun v => A.1.keep (wire v)) (d+1) k (e ∘ Fin.succ)
+    have hA := lower_size (e 0) N wire d
+    change A.1.net.rows.size = _ at hA
+    have h0 := h 0
+    rw [Nat.succ_mul] at hs
+    have ha : A.2 ≤ (2*g+1)*(S+D+8) :=
+      (lower_bound (e 0) N wire d S D (by omega) (by omega)).trans
+        (Nat.mul_le_mul_right _ (by omega))
+    have hb : B.2 ≤ 1 + k*K :=
+      ih A.1.net (fun v => A.1.keep (wire v)) (d+1) (e ∘ Fin.succ)
+        (fun i => h i.succ) (by omega) (by omega)
+    change A.2 + B.2 + 4 ≤ 1 + (k+1)*K
+    rw [Nat.succ_mul]
+    have hc := Nat.add_le_add_right (Nat.add_le_add ha hb) 4
+    change A.2 + B.2 + 4 ≤ (2*g+1)*(S+D+8) + (1+k*K)+4 at hc
+    unfold K at *
+    omega
+
+def lowerBatchBudget (start k g : Nat) :=
+  1 + k * ((2*g+1)*(start+k*g+(k+g)+8)+4) + (k+1)*(k+4)
+
+theorem lowerBatch_bound (N : Net m) (wire : V → Fin N.rows.size)
+    (k : Nat) (e : Fin k → Expr V) (g : Nat) (h : ∀ i, (e i).rows ≤ g) :
+    (lowerBatch N wire k e).2 ≤ lowerBatchBudget N.rows.size k g :=
+  Nat.add_le_add_right
+    (lowerMany_bound N wire 0 k e g (N.rows.size+k*g) (k+g) h le_rfl (by simp)) _
+
+#print axioms lowerBatch
+#print axioms lowerBatch_erasure
+#print axioms lowerBatch_bound
 
 end Net
 end NativePost

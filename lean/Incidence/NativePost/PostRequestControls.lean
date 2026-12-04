@@ -1,5 +1,18 @@
-import PostChargedReduction
-import PostControls
+module
+
+public import Incidence.NativePost.PostChargedReduction
+public import Incidence.NativePost.PostControls
+meta import Incidence.NativePost.PostChargedReduction
+meta import Incidence.NativePost.PostCNFCost
+meta import Incidence.NativePost.PostWriteCost
+meta import Incidence.NativePost.PostControls
+meta import Incidence.NativePost.PostReduction
+meta import Incidence.NativePost.PostRequest
+meta import Incidence.NativePost.PostBits
+meta import Incidence.NativePost.PostRun
+meta import Incidence.EventObserver
+
+@[expose] public section
 
 namespace NativePost.Request
 
