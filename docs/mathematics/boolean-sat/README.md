@@ -17,3 +17,5 @@ The exhibited CNF for equality of two $k$-bit blocks uses $2k$ binary clauses. A
 [Circuit evaluation and encoding](boolean-circuits.md) · [Decomposition algorithm and counts](bounded-interface-sat.md) · [Checked SAT controls](../../../lean/Incidence/BoundedSATExamples.lean) · [SAT benchmark](bounded-interface-sat-benchmark.csv) · [Observer timings](bounded-sat-observer-benchmark.csv) · [Lean statements](../../../lean/statements/boolean-sat.md)
 
 [Mathematics](../README.md) · [Repository home](../../../README.md)
+
+[Compact affine boundary summaries](affine-boundary-summaries.md) give a constructive comparison with arbitrary boundary relations.

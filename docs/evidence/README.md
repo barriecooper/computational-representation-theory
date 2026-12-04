@@ -2,6 +2,10 @@
 
 Use this record to trace checked claims to their accepted revisions and to distinguish source inspection, review and pinned verification. Browse the [mathematical topics](../mathematics/README.md) for exposition and the [research notebook](../research/notebook/README.md) for dated decisions. [Documentation guide](../README.md)
 
+## Compact affine boundary summaries
+
+Issue #159 checks executable construction, membership, witness reconstruction, projection and composition for the boundary restrictions of binary graph difference solutions. The compact root-and-offset bit format has a checked exact length and round trip. [Statements, counts and controls](../mathematics/boolean-sat/affine-boundary-summaries.md)
+
 ## Affine interface obstructions
 
 Issue #157 identifies the actual affine polynomial Jacobian with the graph coboundary. The glued residual class is the negative of the interface connecting class. Two simultaneously scaled edge rows give a checked rank drop at zero and a parameter-torsion class over the base ring. [Statements, controls and specialization scope](../mathematics/transformations/affine-jacobian-comparison.md)
