@@ -4,7 +4,9 @@ Use this record to trace checked claims to their accepted revisions and to disti
 
 ## Machine foundation assessment
 
-Issue #143 adds actual fixed-input clauses, certified decoding of the ordered clauses emitted by the bit writer, and polynomial per-length size bounds. Its executable gate-code conversion rejects malformed arities, references and output indices. A finite indexed table decodes to the same compiled transitions. The link from those transitions to effective tableau gate enumeration remains open. [Validation and reproduction](../research/machine-foundation-validation.md#effective-representation-checkpoint)
+The Issue #143 continuation checks the actual Frontier gate list and output through a parameterized executable enumerator at Frontier's numbering. A separate computable numbering has checked action lookup, completed attribute-fold invariance and a control showing why pointwise wire equality cannot be assumed. The encoded SAT interpretation now recovers the declared wire count from the bitstring. [Validation and reproduction](../research/machine-foundation-validation.md#explicit-numbering-checkpoint)
+
+Issue #143 adds actual fixed-input clauses, certified decoding of the ordered clauses emitted by the bit writer, and polynomial per-length size bounds. Its executable gate-code conversion rejects malformed arities, references and output indices. A finite indexed table decodes to the same compiled transitions. At the PR #144 checkpoint the link from those transitions to effective tableau gate enumeration was open. [Validation and reproduction](../research/machine-foundation-validation.md#effective-representation-checkpoint)
 
 Issue #141 composes the actual transported tableau with local Tseitin CNF. Fixed-input agreement gives existence and uniqueness on the declared wires exactly for bounded legal acceptance. The emitted formula alone characterizes acceptance of some input of the specified length. The audit also covers closed polynomial clause and literal bounds and the specified framing arithmetic. [Validation and reproduction](../research/machine-foundation-validation.md#local-tseitin-composition)
 
