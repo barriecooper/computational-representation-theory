@@ -214,12 +214,13 @@ private theorem rowWidths (C : Circuit n v) (i : Fin v) (c : CNF.Clause (Fin v))
     simp [Circuit.rowClauses, hr, Node.clauses] at h
     rcases h with rfl | rfl <;> simp [unitClause]
 
-theorem fixedWidths (m : Table q 2) (n f : Nat) (x : Fin n → Bool)
-    (c : CNF.Clause (Fin (wireCount m n f))) (h : c ∈ (fixedFormula m n f x).clauses.toList) :
+theorem circuit_input_widths (C : Circuit n (n + extra)) (x : Fin n → Bool)
+    (c : CNF.Clause (Fin (n + extra)))
+    (h : c ∈ (C.cnf ++ CNF.mk (inputUnits extra x).toArray).clauses.toList) :
     1 ≤ c.size ∧ c.size ≤ 3 := by
-  change c ∈ ((machineCircuit m n f).emitted.toArray ++ (inputUnits _ x).toArray).toList at h
+  change c ∈ (C.emitted.toArray ++ (inputUnits _ x).toArray).toList at h
   rw [Array.toList_append] at h
-  change c ∈ ((machineCircuit m n f).emitted ++ inputUnits _ x) at h
+  change c ∈ (C.emitted ++ inputUnits _ x) at h
   rcases List.mem_append.mp h with h | h
   · rw [Circuit.emitted, List.mem_cons, List.mem_flatMap] at h
     rcases h with rfl | ⟨i, _, hi⟩
@@ -227,6 +228,11 @@ theorem fixedWidths (m : Table q 2) (n f : Nat) (x : Fin n → Bool)
     · exact rowWidths _ i c hi
   · obtain ⟨i, _, rfl⟩ := List.mem_map.mp h
     simp [unitClause]
+
+theorem fixedWidths (m : Table q 2) (n f : Nat) (x : Fin n → Bool)
+    (c : CNF.Clause (Fin (wireCount m n f))) (h : c ∈ (fixedFormula m n f x).clauses.toList) :
+    1 ≤ c.size ∧ c.size ≤ 3 :=
+  circuit_input_widths (machineCircuit m n f) x c h
 
 def bitsFromCode (gs : List CircuitTransport.Gate) (out : Nat) (x : Fin n → Bool) :
     Option (List Bool) :=
@@ -331,6 +337,7 @@ theorem bit_controls :
 #print axioms writeBits
 #print axioms writeBits_length
 #print axioms readBits_write
+#print axioms circuit_input_widths
 #print axioms fixedWidths
 #print axioms bitsFromCode
 #print axioms bitsFromCode_tableau

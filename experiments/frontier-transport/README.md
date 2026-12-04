@@ -78,7 +78,12 @@ lake env bash -c '
   time lean -DwarningAsError=true -o "$ARTIFACTS/ExecutableCNF.olean" ExecutableCNF.lean
   time lean -DwarningAsError=true -o "$ARTIFACTS/ControlTable.olean" ControlTable.lean
   time lean -DwarningAsError=true -o "$ARTIFACTS/IndexedTableau.olean" IndexedTableau.lean
-  time lean -DwarningAsError=true CNFHeader.lean
+  time lean -DwarningAsError=true -o "$ARTIFACTS/CNFHeader.olean" CNFHeader.lean
+  time lean -DwarningAsError=true -o "$ARTIFACTS/NumberedLayout.olean" NumberedLayout.lean
+  time lean -DwarningAsError=true -o "$ARTIFACTS/NumberedCircuit.olean" NumberedCircuit.lean
+  time lean -DwarningAsError=true -o "$ARTIFACTS/NumberedSemantics.olean" NumberedSemantics.lean
+  time lean -DwarningAsError=true -o "$ARTIFACTS/NumberingTransport.olean" NumberingTransport.lean
+  time lean -DwarningAsError=true -o "$ARTIFACTS/ConcreteTableauSAT.olean" ConcreteTableauSAT.lean
 ' 2>&1 | tee "$ARTIFACTS/source-checks.log"
 ```
 
@@ -111,8 +116,21 @@ The [validation record](../../docs/research/machine-foundation-validation.md#eff
 
 The [Issue #143 continuation](https://github.com/barriecooper/computational-representation-theory/issues/143#issuecomment-7396185072) separates Frontier's three finite numberings from the arithmetic and the transition calls. [IndexedTableau.lean](IndexedTableau.lean) takes explicit bijections for situations, action attributes and optional control states. It checks position decoding, wire offsets, guard resolution, the actual gate at every index, the complete ordered list and the distinguished output against Frontier when the three bijections are its own. It reuses the upstream feature terms, guards and layout constants. In the writable machine, the executable transition table decodes to Frontier's action on every situation. The result therefore covers every action attribute test with the same interpretation.
 
-The new mixed-radix order is independently executable. It uses the control-table row index for situations, follows the attribute constructors and their finite fields for attributes, and gives the halted state its own optional-state slot. A checked control swaps state slots and changes a constant at a fixed gate index. The completed attribute fold is invariant under situation permutations and selects the recorded attribute when exactly one situation is enabled. The full block invariant for this executable order remains to be proved. Acceptance of the numbered construction is currently proved at Frontier's order.
+The new mixed-radix order is independently executable. It uses the control-table row index for situations, follows the attribute constructors and their finite fields for attributes, and gives the halted state its own optional-state slot. A checked control swaps state slots and changes a constant at a fixed gate index. The completed attribute fold is invariant under situation permutations and selects the recorded attribute when exactly one situation is enabled. PR #145 proved acceptance at Frontier’s order. The [next checkpoint](#semantic-invariance-and-concrete-sat-generation) extends acceptance to the executable order.
 
 Constructing the records and querying the ordered gate list accounts for exactly `9*S + (V-n)` enumeration calls under a one-call-per-record and one-call-per-gate tariff. A gate-term query depends on at most one action record, selected by its position. This tariff leaves the costs of arithmetic, list structures, validation and bit emission open. The gate-list function takes the table, numeric input length and fuel, and the numbering. The word enters the later fixed-input CNF construction.
 
 [CNFHeader.lean](CNFHeader.lean) recovers the declared wire count from the binary gamma header. The SAT predicate then uses the existing typed reader to check and interpret the payload. Its theorem for the numbered writer at Frontier's order gives bounded legal acceptance from the bitstring alone. The checked public writer wrapper rejects any clause with fewer than one or more than three literals. The raw bit writer assumes this bound, which the fixed formula satisfies. The remaining construction and cost obligations are in [validation](../../docs/research/machine-foundation-validation.md#explicit-numbering-checkpoint).
+
+
+## Semantic invariance and concrete SAT generation
+
+The [continuation after PR #145](https://github.com/barriecooper/computational-representation-theory/issues/143#issuecomment-7396548096) verifies the generated tableau for arbitrary supplied bijections. [NumberedLayout.lean](NumberedLayout.lean) proves both layout inverses on valid positions and offsets. [NumberedCircuit.lean](NumberedCircuit.lean) proves that every gate has the right arity, that each operand is an earlier wire and that the output is in range. Its guard analysis uses the same reference classes for validity and semantic transport.
+
+[NumberedSemantics.lean](NumberedSemantics.lean) gives equations for the actual ordered evaluator. Situation gates conjoin the state and the symbols under the heads. Each attribute gate gives the OR over its numbered situation prefix. The completed gate selects the enabled action under the one-hot condition and gives false when all situation gates are false.
+
+[NumberingTransport.lean](NumberingTransport.lean) compares arbitrary orders at named positions through every time block. It compares scan values at their columns, relates situations by their decoded names and uses permutation invariance at the completed attribute folds. Feature conjunctions and disjunctions then agree at their named positions. Comparing against Frontier's order reuses its theorem for the actual configuration, including persistence of halted state, output and tape features. Halted blocks have no enabled situations and every attribute prefix is false. No equality of the intermediate prefixes across orders is required.
+
+[ConcreteTableauSAT.lean](ConcreteTableauSAT.lean) defines `generate` on a typed local table, numeric input length and fuel, and a word of that length. The generator uses the concrete mixed-radix numbering and returns a self-describing CNF bitstring. The correctness theorem identifies its satisfiability with bounded local legal acceptance. The fixed formula has a unique satisfying assignment when it accepts. The concrete gate list depends on the table, length and fuel. The word is used for the input units. The theorem covers moves, writes, rejection, fuel exhaustion and empty zero-fuel inputs through checked controls.
+
+The exact gate and variable counts are unchanged across numberings. Clause and literal bounds are proved on the actual numbered formula. The bit-size envelope is polynomial for fixed tables and polynomially bounded numeric fuel schedules. The abstract representation tariff charges each materialized action record, gate, operand, clause, literal and output bit and has a checked polynomial bound. A native runtime or bit-machine cost theorem needs additional charges for arithmetic, list lookup and input decoding. See the [validation record](../../docs/research/machine-foundation-validation.md#numbering-invariance-and-concrete-generator).
