@@ -91,6 +91,10 @@ on the nonempty path. These setup costs are outside the run charges. This
 model does not bound native integer bit costs, compiler allocations,
 reference-counting behaviour or native elapsed time.
 
+## Shared bounded circuit
+
+The native experiment encodes the state, absolute head and symbols inside the finite window as one-hot wires. One circuit layer scans the current symbol, shares the selected action, and updates the named features. The checked simulation stutters after a terminal or missing row. The last decoder inspects status at the fuel cutoff without advancing the machine. Boolean word coordinates remain symbolic until the fixed-input CNF units are emitted. [Native circuit and SAT refinement](../../../experiments/native-post/README.md)
+
 ## Next decision
 
 Before commissioning tableau, CNF or uniform circuit generation, check the

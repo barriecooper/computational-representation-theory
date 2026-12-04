@@ -4,6 +4,8 @@ Use this record to trace checked claims to their accepted revisions and to disti
 
 ## Machine foundation assessment
 
+Issue #149 checks a shared native Post layer against the existing interpreter and composes it to a legal-acceptance theorem for the actual fixed CNF and encoded bitstring. The experiment records matching controls, checked representation bounds and the remaining encoded-input and charged-construction goals. [Native construction and verification](../../experiments/native-post/README.md)
+
 Issue #147 compares a native bounded Post layer, selective Frontier reuse and continued development of the accepted executable Frontier representation. The recommendation is a native first layer for researcher approval, with the accepted semantics and numbering results retained as reference evidence. [Architecture assessment](../research/machine-to-circuit-architecture.md)
 
 The concrete generator now has a checked SAT theorem on its output bitstring. Arbitrary numbering preserves the named tableau features, including halted blocks, and the exact wire count. The proof validates the actual operand order and the emitted formula bounds. [Validation and reproduction](../research/machine-foundation-validation.md#numbering-invariance-and-concrete-generator)
