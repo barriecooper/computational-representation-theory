@@ -2,14 +2,8 @@ name: Lean verification
 
 on:
   pull_request:
-    paths:
-      - 'lean/**'
-      - '.github/workflows/lean.yml'
   push:
     branches: [main]
-    paths:
-      - 'lean/**'
-      - '.github/workflows/lean.yml'
 
 permissions:
   contents: read
@@ -20,24 +14,43 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
         with:
           lake-package-directory: lean
           auto-config: 'false'
           use-mathlib-cache: 'false'
           use-github-cache: 'false'
+      - name: Check Lean source layout
+        shell: bash
+        run: |
+          while IFS= read -r -d '' source; do
+            case "$source" in
+              lean/Incidence/*.lean|lean/Incidence.lean|lean/Audit.lean|lean/SATBenchmark.lean|lean/EventErasureBenchmark.lean) ;;
+              *) echo "Lean source outside verified targets: $source" >&2; exit 1 ;;
+            esac
+          done < <(git ls-files -z -- '*.lean')
       - name: Fetch the Mathlib cache for the Lean imports
         working-directory: lean
         run: >-
           lake exe cache get
           Mathlib.Basic.Finite.Prod Mathlib.Basic.Finite.Sum Mathlib.Basic.Finite.Sigma Mathlib.SetTheory.Cardinal.Finite Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Algebra.BigOperators.Fin Mathlib.Analysis.SpecialFunctions.Complex.Analytic
           Mathlib.Analysis.Complex.Schwarz
-          Mathlib.Computability.TuringMachine.PostTuringMachine
+          Mathlib.Computability.TuringMachine.PostTuringMachine Mathlib.Logic.Equiv.Fin.Basic
           Mathlib.Algebra.DualNumber Mathlib.CategoryTheory.Category.Basic Mathlib.Algebra.Order.Pi Mathlib.RingTheory.Localization.Away.Basic
           Mathlib.Algebra.MvPolynomial.PDeriv Mathlib.LinearAlgebra.Matrix.Adjugate Mathlib.LinearAlgebra.Matrix.NonsingularInverse Mathlib.Algebra.MvPolynomial.NoZeroDivisors Mathlib.Data.Matrix.Block
       - name: Build all modules and audit transitive axioms
         working-directory: lean
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          lake --version
+          lake env lean --version
           lake build
-          lake env lean Audit.lean
+          lake env lean -DwarningAsError=true Audit.lean
+          lake env lean -DwarningAsError=true SATBenchmark.lean
+          lake env lean -DwarningAsError=true EventErasureBenchmark.lean
           git diff --exit-code -- lean-toolchain lake-manifest.json

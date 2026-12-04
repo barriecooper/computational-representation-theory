@@ -18,6 +18,7 @@ lake exe cache get \
   Mathlib.Analysis.SpecialFunctions.Complex.Analytic \
   Mathlib.Analysis.Complex.Schwarz \
   Mathlib.Computability.TuringMachine.PostTuringMachine \
+  Mathlib.Logic.Equiv.Fin.Basic \
   Mathlib.Algebra.DualNumber \
   Mathlib.CategoryTheory.Category.Basic \
   Mathlib.Algebra.Order.Pi \
@@ -28,11 +29,13 @@ lake exe cache get \
   Mathlib.Algebra.MvPolynomial.NoZeroDivisors \
   Mathlib.Data.Matrix.Block
 lake build
-lake env lean Audit.lean
+lake env lean -DwarningAsError=true Audit.lean
+lake env lean -DwarningAsError=true SATBenchmark.lean
+lake env lean -DwarningAsError=true EventErasureBenchmark.lean
 git diff --exit-code -- lean-toolchain lake-manifest.json
 ```
 
-For an exact historical reproduction, check out the commit being reviewed before running the commands in `lean/`. The [CI workflow](../.github/workflows/lean.yml) uses the same cache roots and build and audit. The audit checks transitive axioms for imported Incidence declarations, including generated declarations, allowing `propext`, `Classical.choice` and `Quot.sound`. The cache fetch is separate from the source build. Record setup and cache acquisition separately from compilation, incremental checks and proof development.
+For an exact historical reproduction, check out the commit being reviewed before running the commands in `lean/`. The [CI workflow](../.github/workflows/lean.yml) uses the same cache roots and checks the exact PR head. Lake treats warnings as errors and runs Native Post controls as it compiles their modules. The audit compares the current Incidence source inventory with the imported module graph and checks transitive axioms for declarations by defining module, including private and generated declarations, allowing `propext`, `Classical.choice` and `Quot.sound`. The cache fetch is separate from the source build. Record setup and cache acquisition separately from compilation, incremental checks and proof development.
 
 ## Run a small example
 
@@ -202,6 +205,10 @@ The original section links resolve here. Each points to the corresponding detail
 ## Certified event observers and execution
 
 [Read the statements](statements/execution.md#certified-event-observers-and-execution).
+
+## Native bounded Post circuits and charged construction
+
+[Read the statements](statements/execution.md#native-bounded-post-construction).
 
 ## Bounded Mathlib TM0
 
