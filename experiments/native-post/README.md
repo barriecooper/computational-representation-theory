@@ -61,6 +61,11 @@ The nine fresh experiment compilations took 7.065, 40.023, 3.200, 1.882, 4.728, 
 
 In that run construction plus counts took 1.545 ms for the empty instance and 85.550, 82.606 and 52.216 ms for the three revisit cases in table order. Serialization plus bit length took 0.583 ms for the empty case and 199.968, 211.407 and 152.840 ms for the revisit cases. These are single-run in-process samples on the retained cloud machine.
 
-## Next decision
+## Encoded-request continuation
+
+Issue #151 adds a checked request codec, the encoded SAT reduction and an observed clause/bit construction path with exact output erasure. [Encoded requests and charges](encoded-requests.md)
+
+## Recommendation at Issue #149
+
 
 Continue the native experiment at the encoded table, length and fuel boundary, subject to researcher review. The direct window representation and observed sizes support that choice. Before a charged bound, choose the operation model and account for the actual indexing, finite-table, allocation, and bit-emission operations. Effective uniformity and the correspondence between circuit event features and the existing selectively erased observer packets also remain open. Keep the accepted Frontier proof as the independent reference. [Issue #149](https://github.com/barriecooper/computational-representation-theory/issues/149) · [Researcher transfer decision](https://github.com/barriecooper/computational-representation-theory/issues/143#issuecomment-7404263704)

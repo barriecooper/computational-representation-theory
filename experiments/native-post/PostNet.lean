@@ -326,5 +326,70 @@ theorem batch_size_le (N : Net m) (wire : V → Fin N.rows.size) (k : Nat)
     (batch N wire k e).net.rows.size ≤ N.rows.size + k * b :=
   batchCore_size_le N wire k e b h
 
+/-- Exactly one row at each declared input coordinate. -/
+structure InputPrefix (N : Net m) : Prop where
+  size_le : m ≤ N.rows.size
+  input_at (j : Fin N.rows.size) (i : Fin m) : N.rows[j] = .input i ↔ j.val = i.val
+
+theorem append_inputPrefix (N : Net m) (h : N.InputPrefix) (r : Node (Fin m) Nat)
+    (safe : ∀ j ∈ r.operands, j < N.rows.size) (internal : ∀ i, r ≠ .input i) :
+    (N.append r safe).InputPrefix := by
+  let P := N.append r safe
+  have ext := N.append_prefix r safe
+  refine ⟨h.size_le.trans ext.size_le, ?_⟩
+  intro j i
+  by_cases hj : j.val < N.rows.size
+  · change P.rows[j.val]'j.isLt = _ ↔ _
+    rw [ext.row_eq j.val hj]
+    exact h.input_at ⟨j.val, hj⟩ i
+  · have hsize : P.rows.size = N.rows.size + 1 := by simp [P, append]
+    have hlt := j.isLt
+    change j.val < P.rows.size at hlt
+    have he : j.val = N.rows.size := by omega
+    have hi := i.isLt.trans_le h.size_le
+    have neq : j.val ≠ i.val := by omega
+    have hpush : j.val < (N.rows.push r).size := hlt
+    change (N.rows.push r)[j.val]'hpush = _ ↔ _
+    rw [Array.getElem_push hpush]
+    simp [hj, internal i, neq]
+
+theorem emit_inputPrefix (N : Net m) (h : N.InputPrefix)
+    (r : Node (Fin m) (Fin N.rows.size)) (internal : ∀ i, r ≠ .input i) :
+    (N.emit r).net.InputPrefix := by
+  have safe : ∀ j ∈ (r.map Fin.val).operands, j < N.rows.size := by
+    intro j hj
+    rw [map_operands] at hj
+    obtain ⟨v, _, rfl⟩ := List.mem_map.mp hj
+    exact v.isLt
+  refine N.append_inputPrefix h _ safe ?_
+  intro i hi
+  cases r <;> simp_all [Node.map]
+
+theorem single_inputPrefix (e : Expr V) (N : Net m) (h : N.InputPrefix)
+    (wire : V → Fin N.rows.size) : (single e N wire).net.InputPrefix := by
+  induction e generalizing N with
+  | ref v => exact h
+  | const b => exact N.emit_inputPrefix h _ (by intro i hi; cases hi)
+  | not a ih =>
+    let A := single a N wire
+    exact A.net.emit_inputPrefix (ih N h wire) _ (by intro i hi; cases hi)
+  | and a b ihA ihB =>
+    let A := single a N wire
+    let B := single b A.net (fun v => A.keep (wire v))
+    exact B.net.emit_inputPrefix (ihB A.net (ihA N h wire) _) _ (by intro i hi; cases hi)
+  | or a b ihA ihB =>
+    let A := single a N wire
+    let B := single b A.net (fun v => A.keep (wire v))
+    exact B.net.emit_inputPrefix (ihB A.net (ihA N h wire) _) _ (by intro i hi; cases hi)
+
+theorem batch_inputPrefix (N : Net m) (h : N.InputPrefix) (wire : V → Fin N.rows.size)
+    (k : Nat) (e : Fin k → Expr V) : (batch N wire k e).net.InputPrefix := by
+  change (batchCore N wire k e).net.InputPrefix
+  induction k generalizing N with
+  | zero => exact h
+  | succ k ih =>
+    let B := single (e 0) N wire
+    exact ih B.net (single_inputPrefix (e 0) N h wire) _ _
+
 end Net
 end NativePost
