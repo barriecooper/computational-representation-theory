@@ -53,6 +53,7 @@ public import Incidence.BoundedTM0
 public import Incidence.BoundedTM0Examples
 public import Incidence.NativePost.PostConstructionControls
 public import Incidence.NativePost.PostInputPrefix
+public import Incidence.NativePost.PostJoinControls
 public import Incidence.SATSummary
 
 public import Incidence.ReciprocalPartition
