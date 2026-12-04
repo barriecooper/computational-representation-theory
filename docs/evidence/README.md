@@ -2,6 +2,10 @@
 
 Use this record to trace checked claims to their accepted revisions and to distinguish source inspection, review and pinned verification. Browse the [mathematical topics](../mathematics/README.md) for exposition and the [research notebook](../research/notebook/README.md) for dated decisions. [Documentation guide](../README.md)
 
+## Affine interface obstructions
+
+Issue #154 checks the affine graph constraint model, its vertices-only incidence pushout, and the choice-independent mismatch class. The interface quotient is linearly isomorphic to the global classes that restrict to zero on both pieces. The parallel-edge and path checks compute compatibility on the stated control shapes. [Theorems and controls](../mathematics/incidence/affine-interface.md)
+
 ## Machine foundation assessment
 
 Issue #151 certifies the canonical input round trip, encoded reduction and actual output length bound. The observed reduction agrees with the accepted decoder and generator, and its total word/record charge is polynomial for every input stream. Native Post is included in the standard Lake build and coverage-checked axiom audit. Bit-machine simulation, symbolic uniformity and the observer proofs are deferred under the strategic pause. [Encoded reduction](../mathematics/execution/native-post/encoded-requests.md) · [Construction-cost evidence](../mathematics/execution/native-post/construction-cost.md)

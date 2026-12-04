@@ -19,6 +19,9 @@ lake exe cache get \
   Mathlib.Analysis.Complex.Schwarz \
   Mathlib.Computability.TuringMachine.PostTuringMachine \
   Mathlib.Logic.Equiv.Fin.Basic \
+  Mathlib.Data.ZMod.Basic \
+  Mathlib.LinearAlgebra.Quotient.Basic \
+  Mathlib.Tactic.Abel \
   Mathlib.Algebra.DualNumber \
   Mathlib.CategoryTheory.Category.Basic \
   Mathlib.Algebra.Order.Pi \
