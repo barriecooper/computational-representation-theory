@@ -141,6 +141,7 @@ theorem fixed_counts_prefix (m : Table q 2) (x : Fin n → Bool) (f : Nat) :
     simp [List.map_map, Function.comp_def, unitClause]
   have hc : (inputUnits C x).length = n := inputUnits_count m x f
   obtain ⟨baseC, baseL⟩ := C.emitted_bounds
+  change (fixed C x).clauses.size ≤ _ ∧ ((fixed C x).clauses.toList.map CNF.Clause.size).sum ≤ _
   rw [fixed_clauses]
   simp only [Array.size_append, List.size_toArray, hc, Array.toList_append,
     List.map_append, List.sum_append, hl]
