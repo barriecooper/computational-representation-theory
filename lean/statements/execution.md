@@ -37,3 +37,8 @@ observer variants. [Model and tariff](../../docs/mathematics/execution/bounded-t
 ## Native bounded Post construction
 
 `NativePost.reached_refines` relates the actual layered circuit to the bounded interpreter at every named coordinate. `NativePost.final_status` identifies acceptance, rejection, stuckness and fuel exhaustion at cutoff. The canonical request decoder validates the table, Boolean word and unary fuel. For each valid request, `NativePost.Request.construct_valid` gives the accepted encoded formula and its SAT equivalence with a bounded legal accepting run. `construct_erases` gives exact result equality with the reference reduction on all bit lists, and `construct_bound` bounds the charged word/record construction by a polynomial in input bit length, including rejection. [Circuit and controls](../../docs/mathematics/execution/native-post/README.md) · [Cost theorem](../Incidence/NativePost/PostConstructionCost.lean)
+
+
+### Shared-prefix joins
+
+Two independent extensions of the same stored Native Post prefix have an executable join with the base stored once. The actual ordered rows give an incidence presentation isomorphic to the existing span pushout. Compatible incidence assignments correspond to assignments on the join. Fixed-input evaluation preserves each named output, including repetitions. The exact additive stored-cost discount is the cost of the common prefix. [Shared-prefix joins](../../docs/mathematics/execution/native-post/shared-prefix.md)
