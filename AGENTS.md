@@ -20,6 +20,8 @@ Explore objectives, definitions, libraries, dependencies, architecture and roadm
 
 ## Implementation and investigation
 
+Before significant external integration, assess concrete proof savings, mathematical fit and the actual computational dependency cone. Reassess when noncomputable data or costly adapters change the case for reuse. [Standing decision](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7396790002) · [Suitability criteria](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7396916685)
+
 Start from the approved Issue and its discussion. Follow its scope, integrity checks and budget. Assess existing libraries and prior art before building standard infrastructure. Start with library results and native automation, then escalate to a focused attempt, targeted decomposition and mathematical review. Use parallel competing approaches only if justified. Unless the Issue sets a stopping rule, stop after three substantively different failures without new insight. Escalate earlier if a mathematical decision is needed. Before retrying, consult prior failures and identify what changed. Record intermediate checkpoints for substantial investigations.
 
 Open a linked PR for useful, reviewable changes. Run the checks appropriate to the commission and record exact commands, results, limitations and unresolved goals using the PR template.
