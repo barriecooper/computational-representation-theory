@@ -27,4 +27,6 @@ See the [representation, costs and benchmark](../../docs/mathematics/boolean-sat
 
 ## Compact affine boundary summaries
 
+`AffineSummary.canonical_option_unique` identifies optional canonical records from their boundary relations. `relationEquiv` classifies actual graph relations, `relation_count` gives the weighted count, and `even4_not_graph` separates graph summaries from affine relations invariant under complement. [Classification and controls](../../docs/mathematics/boolean-sat/affine-summary-classification.md)
+
 `AffineSummary.summarize_correct` characterizes the rows that extend to a full binary edge-difference solution. The solved partition agrees with connectivity, and the compact summary contributes one independent bit per represented component. `compose_correct` characterizes conjunction under the supplied slot maps followed by existential projection. The specialized graph-union bridge agrees with incidence assignment projection and tests vanishing of the interface obstruction. [Representation, verification and SAT comparison](../../docs/mathematics/boolean-sat/affine-boundary-summaries.md)
