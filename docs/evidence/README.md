@@ -106,7 +106,7 @@ The following sources were read for the scope of the [foundational note](../math
 
 ## Global MEL degree filtration
 
-Issue #165 applies polynomial-coefficient exponential independence to the span of earlier entire wire values in the actual ranked MEL class. It proves the degree bound and exact iterated-squaring minima on paper, while PR #111 remains the checked finite case. The external input is the one-variable polynomial-coefficient form stated by Eremenko and Rubel on p. 2402. Henson, Rubel and Singer, Theorem 1.1, give its normalized finite-sum normal form. [Proof and premise ledger](../mathematics/eml/global-mel-degree-filtration.md) · [Independence statement](https://www.math.purdue.edu/~eremenko/dvi/rubel.pdf#page=2) · [Normal form](https://singer.math.ncsu.edu/papers/Henson_Rubel_Singer.pdf#page=3)
+Issue #165 applies polynomial-coefficient exponential independence to the span of earlier entire wire values in the actual ranked MEL class. The follow-up Lean proof checks the degree bound and global iterated-squaring minima with independence as an explicit premise. It checks branch extension and local costs unconditionally. PR #111 remains the unconditional finite global case. The external input is the one-variable polynomial-coefficient form stated by Eremenko and Rubel on p. 2402. Henson, Rubel and Singer, Theorem 1.1, give its normalized finite-sum normal form. [Proof and premise ledger](../mathematics/eml/global-mel-degree-filtration.md) · [Independence statement](https://www.math.purdue.edu/~eremenko/dvi/rubel.pdf#page=2) · [Normal form](https://singer.math.ncsu.edu/papers/Henson_Rubel_Singer.pdf#page=3)
 
 ## Effective multiplicity sources
 

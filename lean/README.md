@@ -17,6 +17,7 @@ lake exe cache get \
   Mathlib.Algebra.BigOperators.Fin \
   Mathlib.Analysis.SpecialFunctions.Complex.Analytic \
   Mathlib.Analysis.Complex.Schwarz \
+  Mathlib.Analysis.Complex.HasPrimitives \
   Mathlib.Computability.TuringMachine.PostTuringMachine \
   Mathlib.Logic.Equiv.Fin.Basic \
   Mathlib.Data.ZMod.Basic \
@@ -39,6 +40,8 @@ git diff --exit-code -- lean-toolchain lake-manifest.json
 ```
 
 For an exact historical reproduction, check out the commit being reviewed before running the commands in `lean/`. The [CI workflow](../.github/workflows/lean.yml) uses the same cache roots and checks the exact PR head. Lake treats warnings as errors and runs Native Post controls as it compiles their modules. The audit compares the current Incidence source inventory with the imported module graph and checks transitive axioms for declarations by defining module, including private and generated declarations, allowing `propext`, `Classical.choice` and `Quot.sound`. The cache fetch is separate from the source build. Record setup and cache acquisition separately from compilation, incremental checks and proof development.
+
+The MEL extension proof uses the same-pin `Mathlib.Analysis.Complex.HasPrimitives` cache root for the entire primitive of the logarithmic derivative.
 
 ## Run a small example
 

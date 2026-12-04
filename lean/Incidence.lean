@@ -35,7 +35,7 @@ public import Incidence.IntrinsicCost
 public import Incidence.HolomorphicSections
 public import Incidence.PolynomialCircuit
 public import Incidence.PolynomialLocalGlobal
-public import Incidence.MulExpLog
+public import Incidence.MELPowerCost
 public import Incidence.BooleanCircuit
 public import Incidence.BoundedSAT
 public import Incidence.BoundedSATCost

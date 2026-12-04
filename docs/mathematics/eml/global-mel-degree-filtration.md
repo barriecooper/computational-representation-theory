@@ -6,7 +6,7 @@ A globally admissible circuit in the ranked multiplication, exponential and rela
 $$
 \deg P\le 2^s.
 $$
-For $z^{2^n}$ the minimum global stored cost is therefore $n$. The pointwise and uniform local costs are two for $n\ge2$, so the exact additive gap is $n-2$. This is a paper proof using classical exponential independence. The existing Lean result checks the full-class $z^8$ case independently. [Checked circuit class and finite case](../../../lean/statements/incidence.md#connected-multiplication-exponential-logarithm-gap)
+For $z^{2^n}$ the minimum global stored cost is therefore $n$. The pointwise and uniform local costs are two for $n\ge2$, so the exact additive gap is $n-2$. The argument below is also certified in Lean with classical exponential independence as an explicit premise of the degree and global cost theorems. Branch extension and the local cost argument are unconditional. The earlier Lean result checks the full-class $z^8$ case independently. [Checked circuit class and finite case](../../../lean/statements/incidence.md#connected-multiplication-exponential-logarithm-gap)
 
 ## Model and extension of a specified witness
 
@@ -65,34 +65,12 @@ If the lone stored gate is unreachable, its readout is a leaf. The exclusions th
 - Henson, Rubel and Singer prove the normalized polynomial-coefficient normal form for arbitrary entire exponents in Theorem 1.1, and discuss its group-ring interpretation. The repository already uses the polynomial-coefficient independence result from Brownawell’s Theorem 1, whose introduction attributes that case to Narasimhan. Here the application is to the increasing span of the actual predecessor wires and a shared-gate resource count. The cited normal-form work is classical. This source comparison does not establish priority for the circuit consequence. [Henson–Rubel–Singer, §1](https://singer.math.ncsu.edu/papers/Henson_Rubel_Singer.pdf#page=3) · [Brownawell, pp. 968–969](https://doi.org/10.4153/CJM-1976-094-9) · [Existing independence ledger](../../evidence/README.md#global-eml-sources)
 - The earlier differential-ideal proof gives a uniform vanishing-order bound at each fixed budget even for nonpolynomial outputs. The degree filtration gives exact minima for the polynomial power family without replacing that multiplicity result. PR #111 remains the independently checked finite full-class case. The bound here concerns the precise MEL witness model and gate metric. Principal constant-one EML, other domains, stronger addition-chain bounds, bit complexity and the permanent certificate are separate questions. [Earlier multiplicity proof](global-cost-and-parameter-jets.md#unbounded-global-cost-on-the-punctured-plane) · [PR #111](https://github.com/barriecooper/computational-representation-theory/pull/111)
 
-## Proposed conditional Lean certification
+## Conditional Lean certification
 
-Keep the normalized independence implication as the sole external premise. The following proposition definitions elaborate against the pinned library in the `Incidence` namespace. Their elaboration checks the interface.
+The certification keeps the normalized independence implication as the sole external premise. [Statement index](../../../lean/statements/incidence.md#global-mel-degree-filtration)
 
-```lean
-open scoped BigOperators
+1. `extend_punctured_log` removes the possible zero of the operand using analytic factorization, the local chart and a small circle. After this step it uses Mathlib's entire primitive of the logarithmic derivative and fixes the constant by matching the specified branch at one. Derivative equality on the connected punctured plane gives agreement everywhere there. `MELCircuit.extend_reachable` chooses each reachable extension by rank and checks all entire equations and the readout by continuity. [Branch extension](../../../lean/Incidence/MELHolomorphicExtension.lean)
+2. `MELFiltration.HasRep` stores a finite coefficient function on normalized exponents. Addition groups equal exponents by coefficient addition, products add normalized exponents, and a single exponential absorbs its constant into the coefficient. `evaluate_unique`, `log_mem`, and `polynomial_degree` are conditional on `PolynomialExponentialIndependence`. [Finite-sum certification](../../../lean/Incidence/MELExponentialFiltration.lean)
+3. `MELCircuit.polynomial_degree_bound` uses rank prefixes of reachable wires and counts multiplication vertices in finite sets. It proves the stated bound, including the zero polynomial under Lean's natural-degree convention. `polynomial_degree_le_stored` compares with the existing witness cost. `mel_iterated_square_global_cost` and `mel_iterated_square_connected_gap` give the conditional exact global formula and the gap, and the local cost theorem is unconditional. The path-depth refinement remains a paper proof. [Circuit degree bound](../../../lean/Incidence/MELDegree.lean) · [Intrinsic cost](../../../lean/Incidence/MELPowerCost.lean)
 
-def PolynomialExponentialIndependence : Prop :=
-  ∀ (m : ℕ) (p : Fin m → Polynomial ℂ) (g : Fin m → ℂ → ℂ),
-    (∀ i, Differentiable ℂ (g i)) →
-    Function.Injective g →
-    (∀ i, g i 0 = 0) →
-    (∀ z, ∑ i, (p i).eval z * Complex.exp (g i z) = 0) →
-    ∀ i, p i = 0
-
-def MELDegreeTarget : Prop :=
-  PolynomialExponentialIndependence →
-    ∀ {V : Type} [Fintype V] (D : MELCircuit V) (p : Polynomial ℂ),
-      p ≠ 0 →
-      D.Assignment punctured (fun z => p.eval z) →
-      p.natDegree ≤ 2 ^ Nat.card {v : V //
-        D.dag.Reachable v ∧ ∃ n, D.dag.node v = .gate .mul n}
-```
-
-A bounded first certification would prove `MELDegreeTarget` in three stages.
-
-1. Extend the reachable wires by rank. Use `AnalyticAt.exists_eventuallyEq_pow_smul_ne_zero_iff` for the local factorization, `AnalyticAt.clog` and the existing `local_log_section` for the chart, and adapt `log_monomial_deriv` and the existing circle argument to a circle of arbitrary sufficiently small positive radius. Then patch the actual branch inside the disk using the exponential period theorem. This leaves the analytic extension as a proof obligation and avoids requiring a separately formalized global primitive.
-2. Use a finite family of polynomial coefficients and entire normalized exponents in a submodule of functions. Normalize and group by equal exponents under classical choice. Derive logarithm recovery and polynomial extraction from the premise. Polynomial degree inequalities and span induction cover the algebraic operations. The resulting theorem is existential, with no requirement for an effective test of equality between entire functions.
-3. Transfer rank induction to the actual output cone using `operand_lt` and `MELCircuit.operand_reachable`. Relate the multiplication subtype cardinality to stored cost using the existing gate inclusion. A later corollary can reuse `MELCircuit.chain_within`, `intrinsic_le_iff` and `pointCost_le_iff` for the exact cost formulas. Leave the path-depth refinement until the charged-count theorem is in place.
-
-The pinned source contains analytic factorization, identity, exponential period and circle derivative lemmas. The targeted library search did not locate the required Borel independence theorem. This checkpoint records the proof and a conditional certification target. It leaves new Lean declarations and any Nevanlinna formalization for a separate decision.
+The targeted search of the pinned library found the analytic and algebraic infrastructure. It did not locate the normalized independence statement. The `HasPrimitives` cache root covers the same-pin entire primitive used to match the branch. Nevanlinna theory beyond the explicit premise lies outside this certification.
