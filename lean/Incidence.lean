@@ -56,6 +56,8 @@ public import Incidence.NativePost.PostInputPrefix
 public import Incidence.NativePost.PostJoinControls
 public import Incidence.AffineComparison
 public import Incidence.AffineControls
+public import Incidence.AffineDegeneration
+public import Incidence.AffineResidualControls
 public import Incidence.SATSummary
 
 public import Incidence.ReciprocalPartition
