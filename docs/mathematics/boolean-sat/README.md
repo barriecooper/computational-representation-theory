@@ -18,4 +18,4 @@ The exhibited CNF for equality of two $k$-bit blocks uses $2k$ binary clauses. A
 
 [Mathematics](../README.md) · [Repository home](../../../README.md)
 
-[Compact affine boundary summaries](affine-boundary-summaries.md) give a constructive comparison with arbitrary boundary relations.
+[Compact affine boundary summaries](affine-boundary-summaries.md) give a constructive comparison with arbitrary boundary relations. [Canonical classification and affine expressivity](affine-summary-classification.md) give the exact graph relation count and the comparison with general affine relations.
