@@ -146,3 +146,8 @@ is certified at the scope below.
 | `mel_power8_local_lower`, `mel_power8_global_lower` | Exclude budgets one on any nonempty punctured open and two on the whole punctured plane. |
 | `mel_power8_local_upper`, `mel_power8_global_upper`, `mel_power8_connected_gap` | Actual DAG witnesses for the local logarithm construction and global squaring chain, and exact costs on the connected open domain. |
 | `mel_identity_cost`, `polynomial_power8_comparison` | Zero-cost direct readout and the separate polynomial class comparison. |
+
+
+## Affine constraints and interface obstructions
+
+`AffineGraph.Graph.solutionEquivAssignment` identifies prescribed binary edge differences with incidence assignments, including ordered occurrence tuples. For an interface consisting of common vertices and no common edges, `incidence_existsUnique` proves the pushout property of the actual labelled union. The mismatch quotient removes changes of local solutions by homogeneous shifts. `obstruction_zero_iff_incidence` characterizes existence of compatible assignments, and `interfaceEquivLocallyTrivial` identifies the quotient with the kernel of restriction of global classes to the two pieces. [Scope and controls](../../docs/mathematics/incidence/affine-interface.md)

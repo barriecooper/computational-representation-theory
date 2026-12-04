@@ -1,0 +1,26 @@
+# Affine interface obstructions
+
+An ordered graph has a vertex type, an edge type and two endpoint maps. The finite incidence presentation has one vertex sort and an edge relation labelled by the prescribed difference `b(e)` in `ZMod 2`. Its two ports are source and target, even for a loop. Parallel edges remain distinct occurrences. An assignment is exactly a vertex function `x` with `δx = b`, where `δx(e) = x(target e) - x(source e)`. The ordered port values determine the tuple witnessing each relation. The class of `b` in `H¹ = C¹ / range δ` is zero exactly when an assignment exists. Translating by one solution identifies the solution set with the kernel. A homogeneous solution has equal values at the ends of each edge, hence is constant on each connected component. A loop requires its own label to be zero. [Graph, quotient and assignment equivalence](../../../lean/Incidence/AffineGraph.lean)
+
+## A vertices-only interface
+
+The pieces have vertices `I ⊕ L` and `I ⊕ R`. The two copies of `I` are identified, the private vertices stay disjoint, and the edge set is the disjoint union of the edges of the two pieces. The inclusions keep ordered endpoints and labels, and restriction commutes with the coboundary. The concrete labelled union satisfies the existing incidence pushout universal property for the interface presentation with vertices `I` and no edges. Assignments in any incidence model form the corresponding pullback under restriction. [Concrete union and maps](../../../lean/Incidence/AffineInterface.lean) · [Incidence pushout and pullback](../../../lean/Incidence/AffineIncidence.lean)
+
+Suppose both pieces admit local solutions `xL` and `xR`. Their difference on the shared vertices is `d = xL|I - xR|I`. In the quotient of interface functions by the image of `(kL,kR) ↦ kL|I - kR|I` for homogeneous solutions, the class of `d` is independent of the local choices. Vanishing means a suitable pair of local solutions agrees on the interface. By the assignment pullback, this is equivalent to a global assignment. This criterion permits the original pair to disagree. [Mismatch class and vanishing theorem](../../../lean/Incidence/AffineInterface.lean)
+
+Extend an interface function by zero on right-private vertices. The connecting map sends it to the global class represented by zero on the left edges and the negative coboundary of that extension on the right edges. Any right lift with the prescribed interface values gives the same global class. The map descends to the interface quotient and is injective. Its image is precisely the kernel of restriction from global `H¹` to the two local `H¹` spaces. Equivalently, the interface quotient is linearly isomorphic to the locally trivial global classes. For locally soluble edge data, the map carries the mismatch class to the original global edge class. This gives a comparison for the indicated interface using an explicit lift. [Connecting map, restriction and isomorphism](../../../lean/Incidence/AffineComparison.lean)
+
+## Executable controls
+
+| Pieces and labels | Compatibility | Separating calculation |
+| --- | --- | --- |
+| Parallel edges labelled 0 and 1 | Incompatible | Left edge label minus right edge label is nonzero |
+| Parallel edges both labelled 0 | Compatible | Both edges prescribe the same endpoint difference |
+| Two length-two paths with labels (0,0) and (0,1) | Incompatible | The path totals differ |
+| Two length-two paths with labels (0,0) and (1,1) | Compatible | Both totals are zero in `ZMod 2` |
+
+Each piece has a solution for every edge label in these shapes. With a starting vertex value fixed, the path solution adds each successive label. The code compares two labels for parallel edges, and uses four coefficient accesses, two field additions and one equality for the two length-two paths under a fixed-record access model. Lean proves each check equivalent to vanishing of the interface class. For parallel edges with both labels zero, the local solutions initially chosen constant one and constant zero disagree at both endpoints. Subtracting a constant on the first piece gives agreement. The general quotient and its isomorphism are used on the proof side. [Checks and adjustment witness](../../../lean/Incidence/AffineControls.lean) · [Pinned verification](../../../lean/README.md#reproduce-the-verification)
+
+## What the comparison detects
+
+The affine quotient forgets each local solution up to homogeneous shifts. It detects exactly whether prescribed edge differences extend to a vertex function. The assignment pullback expresses the same compatibility before passing to classes. Analytic logarithm descent instead considers local holomorphic lifts of a fixed observable and global continuation on a punctured domain. The based Jacobian cokernel concerns first-order lifting for a specified presentation and records residual directions relative to a base solution. A next comparison could fix an affine presentation over a one-parameter base and test when a specialized residual agrees with the interface class. Runtime for general graph instances, shared-edge interfaces and comparisons with arbitrary SAT constraints lie beyond these controls. [Analytic descent and the log control](folding-and-sections.md) · [Based deformation and obstruction](deformation-and-obstruction.md)

@@ -11,6 +11,6 @@ For a section of a boundary span the input is fixed and the readout is evaluated
 
 ## In this folder
 
-[Presentations and pushouts](presentations-and-gluing.md) · [Folding and sections](folding-and-sections.md) · [Quantitative composition](quantitative-composition.md) · [Deformation and obstruction](deformation-and-obstruction.md) · [Checked pushout examples](../../../lean/Incidence/PushoutExamples.lean) · [Lean statements](../../../lean/statements/incidence.md)
+[Presentations and pushouts](presentations-and-gluing.md) · [Folding and sections](folding-and-sections.md) · [Quantitative composition](quantitative-composition.md) · [Deformation and obstruction](deformation-and-obstruction.md) · [Affine interface obstructions](affine-interface.md) · [Checked pushout examples](../../../lean/Incidence/PushoutExamples.lean) · [Lean statements](../../../lean/statements/incidence.md)
 
 [Mathematics](../README.md) · [Repository home](../../../README.md)
