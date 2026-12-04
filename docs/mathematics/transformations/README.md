@@ -8,6 +8,6 @@ For fixed square polynomial residuals the reciprocal determinant coordinate give
 
 ## In this folder
 
-[Implicit differential lifts](regular-implicit-differential-presentations.md) · [Block construction](block-differential-lifts.md) · [Reciprocal certificates](reciprocal-partition-certification.md) · [Specialization controls](specialization-certification.md) · [Checked lift source](../../../lean/Incidence/PolynomialLift.lean) · [Lean statements](../../../lean/statements/transformations.md)
+[Implicit differential lifts](regular-implicit-differential-presentations.md) · [Block construction](block-differential-lifts.md) · [Reciprocal certificates](reciprocal-partition-certification.md) · [Specialization controls](specialization-certification.md) · [Affine Jacobian comparison](affine-jacobian-comparison.md) · [Checked lift source](../../../lean/Incidence/PolynomialLift.lean) · [Lean statements](../../../lean/statements/transformations.md)
 
 [Mathematics](../README.md) · [Repository home](../../../README.md)

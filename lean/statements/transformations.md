@@ -116,3 +116,8 @@ contracts in every fibre. The localized reciprocal section loses its witness
 at zero while its square reading extends algebraically. The
 [declaration index](../../docs/mathematics/transformations/specialization-certification.md) gives the
 explicit witness classes and schedule assumptions.
+
+
+## Affine Jacobian comparison and degeneration
+
+For ordered graph edge residuals, `Graph.jacobian_action` identifies the linear action of actual evaluated partial derivatives with the binary graph coboundary. The cokernel equivalence takes each edge representative to the same graph class. `Graph.eval_dual_residual` computes first-order errors at a solution, and `glued_defect_class` identifies the interface residual class with the negative of the connecting class. In the parallel-edge family, specializing both scaled rows gives rank one away from zero and rank zero at zero, with an explicit base-ring torsion class. [Definitions and controls](../../docs/mathematics/transformations/affine-jacobian-comparison.md)

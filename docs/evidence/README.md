@@ -4,6 +4,8 @@ Use this record to trace checked claims to their accepted revisions and to disti
 
 ## Affine interface obstructions
 
+Issue #157 identifies the actual affine polynomial Jacobian with the graph coboundary. The glued residual class is the negative of the interface connecting class. Two simultaneously scaled edge rows give a checked rank drop at zero and a parameter-torsion class over the base ring. [Statements, controls and specialization scope](../mathematics/transformations/affine-jacobian-comparison.md)
+
 Issue #154 checks the affine graph constraint model, its vertices-only incidence pushout, and the choice-independent mismatch class. The interface quotient is linearly isomorphic to the global classes that restrict to zero on both pieces. The parallel-edge and path checks compute compatibility on the stated control shapes. [Theorems and controls](../mathematics/incidence/affine-interface.md)
 
 ## Machine foundation assessment

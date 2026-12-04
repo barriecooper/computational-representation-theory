@@ -60,20 +60,24 @@ theorem connection_injective : Function.Injective (connection G H) := by
   rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
   exact (connectionRaw_zero G H d).mp hz
 
+theorem glueVertices_right_defect (x : C0 (I ⊕ L)) (y : C0 (I ⊕ R)) :
+    glueVertices x y ∘ rightVertex = y + extendRight (mismatch x y) := by
+  funext v
+  cases v with
+  | inl i =>
+    change x (.inl i) = y (.inl i) + (x (.inl i) - y (.inl i))
+    abel
+  | inr i =>
+    change y (.inr i) = y (.inr i) + 0
+    exact (add_zero _).symm
+
 theorem connection_obstruction {b : C1 EL} {c : C1 ER}
     (x : G.Solution b) (y : H.Solution c) :
     connection G H (obstruction G H x y) = (join G H).classOf (Sum.elim b c) := by
   let d := mismatch x.val y.val
   let z := glueVertices x.val y.val
-  have hR : z ∘ rightVertex = y.val + extendRight d := by
-    funext v
-    cases v with
-    | inl i =>
-      change x.val (.inl i) = y.val (.inl i) + (x.val (.inl i) - y.val (.inl i))
-      abel
-    | inr i =>
-      change y.val (.inr i) = y.val (.inr i) + 0
-      exact (add_zero _).symm
+  have hR : z ∘ rightVertex = y.val + extendRight d :=
+    glueVertices_right_defect x.val y.val
   have hδ : (join G H).delta z = Sum.elim b c + insertRight (H.delta (extendRight d)) := by
     funext e
     cases e with
