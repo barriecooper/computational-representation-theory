@@ -4,6 +4,8 @@ Use this record to trace checked claims to their accepted revisions and to disti
 
 ## Compact affine boundary summaries
 
+Issue #163 checks dense affine elimination with lifting, quadratic summary bounds and a matched witness-fiber comparison. [Calibration, controls and literature](../mathematics/boolean-sat/affine-row-calibration.md)
+
 Issue #161 checks least-slot canonicality, the exact relation count and fixed-length bit bounds, and the strict inclusion into affine relations. [Statements and controls](../mathematics/boolean-sat/affine-summary-classification.md)
 
 Issue #159 checks executable construction, membership, witness reconstruction, projection and composition for the boundary restrictions of binary graph difference solutions. The compact root-and-offset bit format has a checked exact length and round trip. [Statements, counts and controls](../mathematics/boolean-sat/affine-boundary-summaries.md)

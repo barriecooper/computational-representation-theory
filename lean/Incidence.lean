@@ -60,6 +60,7 @@ public import Incidence.AffineDegeneration
 public import Incidence.AffineResidualControls
 public import Incidence.AffineSummaryControls
 public import Incidence.AffineClassificationControls
+public import Incidence.AffineRowControls
 public import Incidence.SATSummary
 
 public import Incidence.ReciprocalPartition
