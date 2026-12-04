@@ -14,7 +14,7 @@ def vertexBound (q n f : Nat) : Nat :=
   let w := width n f
   n + 1 + ((q + 1 + w) + w * 3) + f * stepBound q w + decodeBound q w
 
-private theorem scan_rows_le (a : Symbol) : (scanExpr (q := q) (w := w) a).rows ≤ 2 * w + 1 := by
+theorem scan_rows_le (a : Symbol) : (scanExpr (q := q) (w := w) a).rows ≤ 2 * w + 1 := by
   have h := Expr.any_rows_le
     ((List.finRange w).map fun i => (Expr.and (.ref (headBit (q := q) i)) (.ref (symbolBit i a)))) 1 ?_
   · simpa [scanExpr, Nat.mul_comm] using h
@@ -22,7 +22,7 @@ private theorem scan_rows_le (a : Symbol) : (scanExpr (q := q) (w := w) a).rows 
     obtain ⟨_, _, rfl⟩ := List.mem_map.mp he
     simp [Expr.rows]
 
-private theorem signal_rows_le (table : Table q 2) (sig : Signal q) :
+theorem signal_rows_le (table : Table q 2) (sig : Signal q) :
     (signalExpr table sig).rows ≤ 3 * (q + 1) + 1 := by
   unfold signalExpr
   let sites := (List.finRange ((q + 1) * 3)).map (finProdFinEquiv.symm)
@@ -68,7 +68,7 @@ private theorem neighbor_rows_le (lo i : Int) :
   unfold neighbor
   split <;> simp [Expr.rows]
 
-private theorem update_rows_le (lo : Int) (c : Cell q w) : (updateExpr lo c).rows ≤ 9 := by
+theorem update_rows_le (lo : Int) (c : Cell q w) : (updateExpr lo c).rows ≤ 9 := by
   rcases c with (p | i) | ⟨i, a⟩
   · simp [updateExpr, Expr.rows]
   · have h₁ := neighbor_rows_le (q := q) (w := w) lo (coord lo i + 1)
@@ -90,7 +90,7 @@ theorem step_size (N : Net m) (cells : Cell q w → Fin N.rows.size) (table : Ta
   exact hu.trans (by simpa [stepBound, Nat.add_assoc] using
     Nat.add_le_add_right hd (((q + 1 + w) + w * 3) * 9))
 
-private theorem init_rows_le (lo : Int) (n : Nat) (c : Cell q w) :
+theorem init_rows_le (lo : Int) (n : Nat) (c : Cell q w) :
     (initExpr lo n c).rows ≤ 1 := by
   rcases c with (p | i) | ⟨i, a⟩
   · simp [initExpr, Expr.rows]

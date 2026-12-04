@@ -4,7 +4,7 @@ Use this record to trace checked claims to their accepted revisions and to disti
 
 ## Machine foundation assessment
 
-Issue #151 certifies the canonical input round trip, encoded reduction and actual output length bound. Two executable observed workers emit the same clause list and bits as the accepted generator, with polynomial word/record charges for those stages. The decoder and graph-construction charges and bit-machine simulation remain open. [Encoded execution and charge evidence](../../experiments/native-post/encoded-requests.md)
+Issue #151 certifies the canonical input round trip, encoded reduction and actual output length bound. The observed reduction agrees with the accepted decoder and generator, and its total word/record charge is polynomial for every input stream. Bit-machine simulation and effective symbolic uniformity remain open. [Encoded reduction](../../experiments/native-post/encoded-requests.md) · [Construction-cost evidence](../../experiments/native-post/construction-cost.md)
 
 Issue #149 checks a shared native Post layer against the existing interpreter and composes it to a legal-acceptance theorem for the actual fixed CNF and encoded bitstring. The experiment records matching controls, checked representation bounds and the remaining encoded-input and charged-construction goals. [Native construction and verification](../../experiments/native-post/README.md)
 
