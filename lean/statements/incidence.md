@@ -158,6 +158,10 @@ is certified at the scope below.
 
 [Proof, premise and scope](../../docs/mathematics/eml/global-mel-degree-filtration.md)
 
+## Arithmetic extraction from MEL
+
+`MELFiltration.Augments` relates an entire represented function to the sum of its normalized polynomial coefficients. Its sum, scalar, product and exponential rules are unconditional. `Augments.unique` uses the explicit independence proposition. `MELCircuit.extract_product_program` produces an indexed program of affine-form products with at most the reachable multiplication count and an output form equal to the specified polynomial. `reachable_mul_lower_of_product_lower` transfers lower bounds in that exact model. `Program.slots_with_output` and `Program.gates_with_output` check the dense expansion counts. [Arithmetic extraction evidence](../../docs/mathematics/eml/global-mel-arithmetic-extraction.md)
+
 ## Affine constraints and interface obstructions
 
 `AffineGraph.Graph.solutionEquivAssignment` identifies prescribed binary edge differences with incidence assignments, including ordered occurrence tuples. For an interface consisting of common vertices and no common edges, `incidence_existsUnique` proves the pushout property of the actual labelled union. The mismatch quotient removes changes of local solutions by homogeneous shifts. `obstruction_zero_iff_incidence` characterizes existence of compatible assignments, and `interfaceEquivLocallyTrivial` identifies the quotient with the kernel of restriction of global classes to the two pieces. [Scope and controls](../../docs/mathematics/incidence/affine-interface.md)

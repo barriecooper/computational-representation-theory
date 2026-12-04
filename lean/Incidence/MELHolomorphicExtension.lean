@@ -187,6 +187,18 @@ theorem extend_reachable {f : ℂ → ℂ} (a : D.Assignment punctured f) (hf : 
     exact congrFun (eq_of_eqOn_punctured (hout.1.const_mul _).continuous hf
       (fun w hw => (congrArg (_ * ·) (hout.2 hw)).trans (a.readout w hw))) z
 
+/-- The polynomial readout is continuous, so it extends with the wire equations. -/
+theorem extend_polynomial (p : Polynomial ℂ) (a : D.Assignment punctured (fun z => p.eval z)) :
+    ∃ b : D.Assignment univ (fun z => p.eval z),
+      ∀ v, D.dag.Reachable v → EqOn (b.value v) (a.value v) punctured := by
+  apply D.extend_reachable a
+  clear a
+  induction p using Polynomial.induction_on' with
+  | add p q hp hq => simpa only [Polynomial.eval_add, Pi.add_def] using hp.add hq
+  | monomial k c =>
+    simpa only [Polynomial.eval_monomial, Pi.pow_apply, id_eq] using
+      (continuous_id.pow k).const_mul c
+
 end MELCircuit
 
 #print axioms extend_punctured_log
