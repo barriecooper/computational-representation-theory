@@ -4,6 +4,8 @@ Use this record to trace checked claims to their accepted revisions and to disti
 
 ## Machine foundation assessment
 
+The concrete generator now has a checked SAT theorem on its output bitstring. Arbitrary numbering preserves the named tableau features, including halted blocks, and the exact wire count. The proof validates the actual operand order and the emitted formula bounds. [Validation and reproduction](../research/machine-foundation-validation.md#numbering-invariance-and-concrete-generator)
+
 The Issue #143 continuation checks the actual Frontier gate list and output through a parameterized executable enumerator at Frontier's numbering. A separate computable numbering has checked action lookup, completed attribute-fold invariance and a control showing why pointwise wire equality cannot be assumed. The encoded SAT interpretation now recovers the declared wire count from the bitstring. [Validation and reproduction](../research/machine-foundation-validation.md#explicit-numbering-checkpoint)
 
 Issue #143 adds actual fixed-input clauses, certified decoding of the ordered clauses emitted by the bit writer, and polynomial per-length size bounds. Its executable gate-code conversion rejects malformed arities, references and output indices. A finite indexed table decodes to the same compiled transitions. At the PR #144 checkpoint the link from those transitions to effective tableau gate enumeration was open. [Validation and reproduction](../research/machine-foundation-validation.md#effective-representation-checkpoint)

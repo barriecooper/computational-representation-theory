@@ -25,17 +25,22 @@ theorem transport_input_iff (wf : Program.IsCodeFrom Cslib.Circuits.Boolean.sign
   · rintro rfl
     exact row_input wf i
 
-theorem agrees_prefix (m : Table q 2) (n f : Nat) (x : Fin n → Bool)
-    (s : Fin (wireCount m n f) → Bool) :
-    (machineCircuit m n f).Agrees x s ↔
-      ∀ i, s (Fin.castAdd (gates (WritableTransport.machine m f) n (2 * n + f + 3)).length i) = x i := by
-  unfold machineCircuit
+theorem transport_agrees_prefix
+    (wf : Program.IsCodeFrom Cslib.Circuits.Boolean.signature n 0 gs)
+    (out : Nat) (hout : out < n + gs.length) (x : Fin n → Bool) (s : Fin (n + gs.length) → Bool) :
+    (transport wf out hout).Agrees x s ↔ ∀ i, s (Fin.castAdd gs.length i) = x i := by
   constructor
   · intro h i
     exact h _ i (row_input _ i)
   · intro h v i hv
     rw [(transport_input_iff _ _ _ _ _).mp hv]
     exact h i
+
+theorem agrees_prefix (m : Table q 2) (n f : Nat) (x : Fin n → Bool)
+    (s : Fin (wireCount m n f) → Bool) :
+    (machineCircuit m n f).Agrees x s ↔
+      ∀ i, s (Fin.castAdd (gates (WritableTransport.machine m f) n (2 * n + f + 3)).length i) = x i :=
+  transport_agrees_prefix _ _ _ x s
 
 /-- Emit one unit per input position, in prefix order, independently of the gates. -/
 def inputUnits (extra : Nat) (x : Fin n → Bool) : List (CNF.Clause (Fin (n + extra))) :=
@@ -118,6 +123,7 @@ theorem fixed_controls :
   decide
 
 #print axioms transport_input_iff
+#print axioms transport_agrees_prefix
 #print axioms agrees_prefix
 #print axioms inputUnits
 #print axioms inputUnits_sat
