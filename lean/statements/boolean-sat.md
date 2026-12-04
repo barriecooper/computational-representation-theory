@@ -23,3 +23,8 @@ The declarations are under `Incidence.BooleanCircuit`. The model, binary seriali
 - `SATSummary.eval_compile`, `pinned_query`, `card_relations` and `summary_bits` certify the pinning lower bound. `equality_clause_count`, `equality_clauses_binary`, `eval_equality` and `rectangle_count` certify the compact equality control.
 
 See the [representation, costs and benchmark](../../docs/mathematics/boolean-sat/bounded-interface-sat.md).
+
+
+## Compact affine boundary summaries
+
+`AffineSummary.summarize_correct` characterizes the rows that extend to a full binary edge-difference solution. The solved partition agrees with connectivity, and the compact summary contributes one independent bit per represented component. `compose_correct` characterizes conjunction under the supplied slot maps followed by existential projection. The specialized graph-union bridge agrees with incidence assignment projection and tests vanishing of the interface obstruction. [Representation, verification and SAT comparison](../../docs/mathematics/boolean-sat/affine-boundary-summaries.md)
