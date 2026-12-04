@@ -5,5 +5,6 @@ These entries record decisions, proof attempts and verification at the date of w
 - [1 December](2026-12-01.md)
 - [2 December](2026-12-02.md)
 - [3 December](2026-12-03.md)
+- [4 December](2026-12-04.md)
 
 [Research overview](../README.md)
