@@ -37,7 +37,8 @@ public import Incidence.PolynomialCircuit
 public import Incidence.PolynomialLocalGlobal
 public import Incidence.MELPowerCost
 public import Incidence.MELArithmeticControls
-public import Incidence.WeightedChartOrder
+public import Incidence.WeightedChartLiftCost
+public import Incidence.FilteredProductExamples
 public import Incidence.KleinianA1Programs
 public import Incidence.ProjectiveQuotientPrograms
 public import Incidence.MELMultivariateControls
