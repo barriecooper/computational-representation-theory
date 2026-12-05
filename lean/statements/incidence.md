@@ -194,6 +194,14 @@ The continuation in `MELMaximalExtensions` checks `normalized_log_of_within_two`
 
 `KleinianA1.invariant_surjective` and `invariant_fibres` check the complex-point quotient by sign. `monomial_sign_invariant_iff` and `invariant_monomial_factors` check parity and generation for monomials. `invariant_polynomial_generation` checks formal recovery of every sign-invariant polynomial from the three generators. `chart_cover`, `chart_transition`, `exceptionalFibre` and `fibre_unique` give the corresponding incidence controls. `invariant_chartX` and `invariant_chartY` identify the actual direction-preserving lift in both charts by squaring the transverse coordinate. The exact product costs are two for each chart projection and three for the invariant tuple. [Proofs, literature and scope](../../docs/mathematics/incidence/blowup-product-transport.md)
 
+## Weighted charts and exceptional order
+
+`ProjectiveProductPrograms.card_le_products_sub_prefix` bounds the rank of linear readout images when the projection vanishes on degrees through `2^k`. `rank_degree_lower` gives the homogeneous bound `q + (Nat.clog 2 d - 1)` for a nonempty independent tuple of degree `d > 1`. `cubic_rank_lower` gives `q+2` when the number of independent cubic readouts exceeds the number of inputs.
+
+`WeightedChart.firstProjection_exact` and `secondProjection_exact` give exact cost `n` for the two specified weighted chart tuples. `veronese_lower` gives `n + Nat.clog 2 n` for `n ≥ 2`, `veronese_upper` gives a shared `4*n` upper bound, and `veronese_cubic_exact` gives exact cost six.
+
+`chart_transition` and its inverse check the weighted overlap with projective direction. `order_transverse` checks multiplication of exceptional order under the transverse power substitution, and `coefficient_on_overlap` and `order_on_overlap` check its chart compatibility. `leading_coefficient_lower` gives `q + (Nat.clog 2 (n*k) - 1)` for an independent coefficient family of size `q` at transverse exponent `k` before substitution by an `n`th power, when `n*k > 1`. [Proofs and scope](../../docs/mathematics/incidence/weighted-chart-product-cost.md)
+
 ## Affine constraints and interface obstructions
 
 `AffineGraph.Graph.solutionEquivAssignment` identifies prescribed binary edge differences with incidence assignments, including ordered occurrence tuples. For an interface consisting of common vertices and no common edges, `incidence_existsUnique` proves the pushout property of the actual labelled union. The mismatch quotient removes changes of local solutions by homogeneous shifts. `obstruction_zero_iff_incidence` characterizes existence of compatible assignments, and `interfaceEquivLocallyTrivial` identifies the quotient with the kernel of restriction of global classes to the two pieces. [Scope and controls](../../docs/mathematics/incidence/affine-interface.md)

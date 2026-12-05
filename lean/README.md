@@ -32,7 +32,8 @@ lake exe cache get \
   Mathlib.LinearAlgebra.Matrix.NonsingularInverse \
   Mathlib.Algebra.MvPolynomial.NoZeroDivisors \
   Mathlib.Data.Matrix.Block \
-  Mathlib.Algebra.MvPolynomial.Funext
+  Mathlib.Algebra.MvPolynomial.Funext \
+  Mathlib.Algebra.Polynomial.Expand
 lake build
 lake env lean -DwarningAsError=true Audit.lean
 lake env lean -DwarningAsError=true SATBenchmark.lean
@@ -42,7 +43,7 @@ git diff --exit-code -- lean-toolchain lake-manifest.json
 
 For an exact historical reproduction, check out the commit being reviewed before running the commands in `lean/`. The [CI workflow](../.github/workflows/lean.yml) uses the same cache roots and checks the exact PR head. Lake treats warnings as errors and runs Native Post controls as it compiles their modules. The audit compares the current Incidence source inventory with the imported module graph and checks transitive axioms for declarations by defining module, including private and generated declarations, allowing `propext`, `Classical.choice` and `Quot.sound`. The cache fetch is separate from the source build. Record setup and cache acquisition separately from compilation, incremental checks and proof development.
 
-The MEL extension proof uses the same-pin `Mathlib.Analysis.Complex.HasPrimitives` cache root for the entire primitive of the logarithmic derivative. The multivariate checkpoint uses `Mathlib.Algebra.MvPolynomial.Funext` for injectivity of polynomial evaluation.
+The MEL extension proof uses the same-pin `Mathlib.Analysis.Complex.HasPrimitives` cache root for the entire primitive of the logarithmic derivative. The multivariate checkpoint uses `Mathlib.Algebra.MvPolynomial.Funext` for injectivity of polynomial evaluation. The weighted chart proof uses `Mathlib.Algebra.Polynomial.Expand` to track coefficients under transverse power substitution.
 
 ## Run a small example
 

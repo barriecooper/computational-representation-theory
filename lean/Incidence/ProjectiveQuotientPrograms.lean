@@ -68,7 +68,7 @@ private theorem component_exact_quotient {H F G : Polynomials r}
     rw [component_pow_zero hA (by omega : ij.1 < d + 1), zero_mul]
   rw [hz, sub_zero]
 
-private theorem sum_components_eq {G : Polynomials r} {d : ℕ} (hG : G.totalDegree ≤ d) :
+theorem sum_components_eq {G : Polynomials r} {d : ℕ} (hG : G.totalDegree ≤ d) :
     (∑ k ∈ Finset.range (d + 1), homogeneousComponent k G) = G := by
   ext u
   rw [coeff_sum]
