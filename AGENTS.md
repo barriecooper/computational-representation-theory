@@ -26,6 +26,12 @@ Start from the approved Issue and its discussion. Follow its scope, integrity ch
 
 Open a linked PR for useful, reviewable changes. Run the checks appropriate to the commission and record exact commands, results, limitations and unresolved goals using the PR template.
 
+## Definition of proved and done
+
+A theorem is proved and its commission complete at the stated scope when the intended statement and semantics are formalised, all required checks pass on the exact reviewed head, and the review confirms the integrity of the proof and process. Record paper arguments, partial formalisation, certified implications with named external premises, and unconditional certified theorems distinctly. A certified implication establishes the implication at its named premises. A reviewed paper argument can be accepted as research evidence while certification remains open or explicitly deferred.
+
+Preserve the actual model and resource measure. Reject hidden premises, silent weakening, toy substitutes, unfinished proofs, custom axioms, trust bypasses, suppression of checks and reliance on stale CI. Where work stops, name the precise remaining obligation. Previously deferred paper refinements remain deferred at their recorded scope. [Researcher decision](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7438104768) · [Issue #173 clarification](https://github.com/barriecooper/computational-representation-theory/issues/173#issuecomment-7438105249)
+
 ## Lean integrity and cost
 
 Use the committed Lean and dependency pins. Reject unfinished proofs (`sorry` or `admit`), custom axioms and any weakening of the audit. Run the pinned build and transitive axiom audit. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. Require successful relevant GitHub Lean CI on the exact reviewed head before merging every PR that changes Lean source or its build configuration, including new modules and experimental code. Local checks are required alongside CI. Report any checks that did not run. Keep mathematical hypotheses, witness classes and semantic equivalences explicit. Separate source-level counts from native measurements and from time or space claims in a different model. Record environment refresh and cache acquisition separately from cold builds, incremental checks and proof work. [Verification commands](lean/README.md#reproduce-the-verification)

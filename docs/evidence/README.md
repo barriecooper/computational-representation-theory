@@ -48,6 +48,8 @@ Issue #125 recommends a bounded observer adapter over pinned Mathlib TM0 and a r
 
 ## Claim dependencies
 
+Certified theorems are recorded at their reviewed Lean scope and exact-head verification. Certified implications retain their named external premises. Paper arguments and partial formalisation are research evidence, with outstanding certification obligations recorded explicitly. [Researcher decision](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7438104768)
+
 The [thematic statement references](../../lean/README.md) are the current declaration map. The sections below retain reviews, sources and the scope of individual investigations. The [earlier claim table](https://github.com/barriecooper/computational-representation-theory/blob/1bf2363a34ed8c1101c9b4eb9e980af6cf5ccfff/docs/evidence.md#claim-dependencies) preserves the original detailed dependency comparisons, including upstream pointed lifts, arithmetic fragments and prose status at that checkpoint.
 
 ## Observer-directed erasure
@@ -106,7 +108,7 @@ The following sources were read for the scope of the [foundational note](../math
 
 ## Maximal MEL power domains
 
-Issue #173 checks the following unconditional results for the full stored-gate class. For powers of degree greater than four, exact two-gate cost on a connected punctured open is equivalent to a coordinate log. The principal slit is maximal at this budget. A centered circle obstructs a coordinate log, giving exact cost three for $z^8$ on connected punctured opens that contain one. The paper note treats the stronger gate-shape claim, normalized witness order, other cuts, shifted annulus obstruction and transfer from domains with arbitrarily large circles. The paper exterior extension and cost equality are unconditional. Its general arithmetic and iterated-squaring conclusions use the existing explicit independence premise. [Research note](../mathematics/eml/maximal-mel-domains.md) · [Lean statement index](../../lean/statements/incidence.md#maximal-mel-power-domains)
+Issue #173 checks the following unconditional results for the full stored-gate class. For powers of degree greater than four, exact two-gate cost on a connected punctured open is equivalent to a coordinate log. The principal slit is maximal at this budget. Lean also checks two explicit incomparable rotated slits, agreement of the actual fixed circuit assignments on the right half-plane, disagreement of the internal log wire at $-1$, and directed unions with the same connected seed and normalized branches. A centered circle obstructs a coordinate log, giving exact cost three for $z^8$ on connected punctured opens that contain one. The paper note treats the stronger gate-shape claim, general cut and covering-space descriptions, shifted annulus obstruction and transfer from domains with arbitrarily large circles. The checked annulus control has an actual three-gate assignment with a log wire that cannot extend to the whole plane. The exterior extension and cost equality remain paper arguments without an independence premise. Its general arithmetic and iterated-squaring conclusions use the existing explicit independence premise. [Research note](../mathematics/eml/maximal-mel-domains.md) · [Lean statement index](../../lean/statements/incidence.md#maximal-mel-power-domains)
 
 ## Multivariate MEL arithmetic extraction
 
