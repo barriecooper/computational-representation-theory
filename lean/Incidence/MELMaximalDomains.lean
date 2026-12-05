@@ -101,7 +101,7 @@ private theorem first_layer_without_log (a : D.Assignment U f) (ho : IsOpen U)
     rw [exp_sub, show exp (l z) = c * z ^ 1 from he hz, exp_log hcz, pow_one]
     exact mul_div_cancel_left₀ z hcz
 
-private theorem first_arg_without_log (a : D.Assignment U f) (ho : IsOpen U)
+theorem first_arg_without_log (a : D.Assignment U f) (ho : IsOpen U)
     (hc : IsConnected U) (hU : U ⊆ punctured) (hlog : ¬ HasLogSection U) {v op n}
     (hv : D.dag.Reachable v) (h : D.dag.node v = .gate op n) (hb : D.layer v ≤ 2)
     (i : Fin op.arity) :

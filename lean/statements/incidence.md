@@ -157,6 +157,8 @@ The continuation in `MELMaximalExtensions` checks `normalized_log_of_within_two`
 
 `MELAnnulusControl.assignment_no_entire_extension` checks nonextension of the actual output log of a three-gate chain on an annulus containing a centered circle. [Annulus control](../Incidence/MELAnnulusControl.lean)
 
+`MELCircuit.extend_of_output_layer_le_three` and `extend_polynomial_of_stored_le_three` unconditionally extend the same assignment on a connected punctured open without a coordinate log. `polynomial_degree_le_eight_of_stored_le_three`, `extract_product_program_of_stored_le_three` and `mel_power16_domain_cost` use the named univariate independence premise. `MELAnnulusControl.polynomial_assignment_no_entire_extension` checks the four-gate affine-readout counterexample. [Lean rigidity](../Incidence/MELThreeGateRigidity.lean) · [Annulus control](../Incidence/MELAnnulusControl.lean)
+
 ## Global MEL degree filtration
 
 - `extend_punctured_log` and `MELCircuit.extend_reachable` extend the specified holomorphic logarithm and the actual reachable wire assignment across zero.
