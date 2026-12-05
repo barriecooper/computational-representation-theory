@@ -114,6 +114,10 @@ The three-gate continuation checks unconditional same-circuit extension for poly
 
 For the shifted powers $(z-a)^m$ with $a=2\pi i$, Lean checks the four-gate annulus family with zero reachable multiplications and an unconditional failure of same-assignment extension and zero-product arithmetic extraction for nonlinear readouts. Under the existing premise, annulus cost is exactly four above degree eight. At $m=2^n$ the punctured-plane cost lies between $n$ and $n+2$, yielding an unbounded additive gap. The finite upper construction is unconditional. [Shifted-power evidence](../mathematics/eml/maximal-mel-domains.md#shifted-powers-give-an-unbounded-annulus-to-global-cost-gap)
 
+## Projective product cancellation
+
+The joint product program gives exact costs of `r` for `(H Xᵢ)` with nonzero homogeneous linear `H` and zero for `(Xᵢ)`. The checked cancellation theorem constructs a division-free shared program of at most `(t+d+q) * ((d+1)*(d+2)/2)` products from a joint divisor and numerator program and quotients of degree at most `d`. The sharper homogeneous count, chart transition comparison and residual base point on the projective plane are paper arguments. [Evidence and scope](../mathematics/incidence/projective-product-cancellation.md) · [Statements](../../lean/statements/incidence.md#projective-product-programs)
+
 ## Multivariate MEL arithmetic extraction
 
 Issue #170 checks the existence of a shared multivariate affine-form product program under the explicit univariate independence premise. Lean also checks the multivariate implication, unconditional extension of the given reachable torus assignment, the degree transfer and the dense program tariff formulas. The ordinary binary expansion and homogeneous consequences are paper results. [Theorem and exact cost model](../mathematics/eml/multivariate-mel-arithmetic.md) · [Lean statements](../../lean/statements/incidence.md#multivariate-mel-independence-and-extension)
