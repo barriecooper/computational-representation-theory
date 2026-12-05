@@ -149,6 +149,10 @@ is certified at the scope below.
 
 
 
+## Maximal MEL power domains
+
+`mel_power_within_two_iff_log` and `mel_power_two_cost_iff_log` give the two-gate classification for powers of degree greater than four on connected open subsets of the punctured plane. `no_log_section_of_circle` rules out a coordinate log on any open containing a whole centered circle of positive radius. `mel_power_within_two_slitPlane` and `mel_power_slitPlane_maximal_two` show admissibility and maximality of the principal slit at budget two. `mel_power8_cost_of_circle` gives exact stored cost three in the circle case. These results are unconditional. [Lean declarations](../Incidence/MELMaximalDomains.lean) · [Proofs and scope](../../docs/mathematics/eml/maximal-mel-domains.md)
+
 ## Global MEL degree filtration
 
 - `extend_punctured_log` and `MELCircuit.extend_reachable` extend the specified holomorphic logarithm and the actual reachable wire assignment across zero.
