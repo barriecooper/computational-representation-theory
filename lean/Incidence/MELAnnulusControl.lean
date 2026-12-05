@@ -137,17 +137,17 @@ theorem annulus_connected : IsConnected annulus := by
         rw [smul_smul, mul_inv_cancel₀ hn.ne', one_smul]
   exact eq ▸ (hR.prod hS).image F hF.continuousOn
 
-/-- Append an exponential to the shifted-log chain. The readout is a
-polynomial, although the preceding logarithm still cannot extend. -/
-noncomputable def polynomialCircuit : MELCircuit (Fin 5) :=
-  MELCircuit.chain ![.exp, .log, .log, .exp] ![1, 1, 1, 1]
-
 noncomputable def shiftedPolynomial : Polynomial ℂ := X - C shift
 
-noncomputable def polynomialAssignment :
-    polynomialCircuit.Assignment annulus (fun z => shiftedPolynomial.eval z) := by
-  let a : Fin 5 → ℂ → ℂ := ![id, exp, fun z => z - shift, shiftedLog, fun z => z - shift]
-  unfold polynomialCircuit
+/-- The final port scales the specified logarithm by the positive exponent. -/
+noncomputable def shiftedPowerCircuit {m : ℕ} (hm : m ≠ 0) : MELCircuit (Fin 5) :=
+  MELCircuit.chain ![.exp, .log, .log, .exp]
+    ![1, 1, 1, Units.mk0 (m : ℂ) (by exact_mod_cast hm)]
+
+noncomputable def shiftedPowerAssignment {m : ℕ} (hm : m ≠ 0) :
+    (shiftedPowerCircuit hm).Assignment annulus (fun z => (shiftedPolynomial ^ m).eval z) := by
+  let a : Fin 5 → ℂ → ℂ := ![id, exp, fun z => z - shift, shiftedLog, fun z => (z - shift) ^ m]
+  unfold shiftedPowerCircuit
   apply MELCircuit.chain_assignment _ _ a
   · intro v
     fin_cases v
@@ -155,7 +155,7 @@ noncomputable def polynomialAssignment :
     · exact differentiable_exp.differentiableOn
     · exact differentiableOn_id.sub (differentiableOn_const _)
     · exact shiftedLog_holomorphic
-    · exact differentiableOn_id.sub (differentiableOn_const _)
+    · exact (differentiableOn_id.sub (differentiableOn_const _)).pow _
   · exact fun _ _ => rfl
   · intro i z hz
     fin_cases i
@@ -165,24 +165,46 @@ noncomputable def polynomialAssignment :
       rw [one_mul, exp_sub, show exp shift = 1 from exp_two_pi_mul_I, div_one]
     · change exp (shiftedLog z) = 1 * (z - shift)
       rw [one_mul, shiftedLog_equation hz]
-    · change z - shift = exp (1 * shiftedLog z)
-      rw [one_mul, shiftedLog_equation hz]
+    · change (z - shift) ^ m = exp ((m : ℂ) * shiftedLog z)
+      rw [exp_nat_mul, shiftedLog_equation hz]
   · intro z _
-    change z - shift = shiftedPolynomial.eval z
-    simp [shiftedPolynomial]
+    simp [a, shiftedPolynomial]
+
+theorem shiftedPowerCircuit_cost {m : ℕ} (hm : m ≠ 0) :
+    (shiftedPowerCircuit hm).dag.storedGateCount = 4 :=
+  MELCircuit.chain_cost _ _
+
+theorem shiftedPowerAssignment_no_entire_extension {m : ℕ} (hm : m ≠ 0) :
+    ¬ ∃ b : (shiftedPowerCircuit hm).Assignment univ (fun z => (shiftedPolynomial ^ m).eval z),
+      ∀ v, (shiftedPowerCircuit hm).dag.Reachable v →
+        EqOn (b.value v) ((shiftedPowerAssignment hm).value v) annulus := by
+  rintro ⟨b, hb⟩
+  let D := shiftedPowerCircuit hm
+  have hout : D.dag.node D.output = .gate .exp 1 := rfl
+  have hr : D.dag.Reachable 3 :=
+    D.operand_reachable D.output_reachable (D.port hout 0)
+  exact shiftedLog_no_entire_extension
+    ⟨b.value 3, differentiableOn_univ.mp (b.holo 3 hr), hb 3 hr⟩
+
+noncomputable def polynomialCircuit : MELCircuit (Fin 5) := shiftedPowerCircuit (m := 1) (by decide)
+
+noncomputable def polynomialAssignment :
+    polynomialCircuit.Assignment annulus (fun z => shiftedPolynomial.eval z) := by
+  unfold polynomialCircuit
+  exact { shiftedPowerAssignment (m := 1) (by decide) with
+    readout := fun z hz => by
+      simpa only [pow_one] using (shiftedPowerAssignment (m := 1) (by decide)).readout z hz }
 
 theorem polynomialCircuit_cost : polynomialCircuit.dag.storedGateCount = 4 :=
-  MELCircuit.chain_cost _ _
+  shiftedPowerCircuit_cost _
 
 theorem polynomial_assignment_no_entire_extension :
     ¬ ∃ b : polynomialCircuit.Assignment univ (fun z => shiftedPolynomial.eval z),
       ∀ v, polynomialCircuit.dag.Reachable v → EqOn (b.value v) (polynomialAssignment.value v) annulus := by
   rintro ⟨b, hb⟩
-  have hout : polynomialCircuit.dag.node polynomialCircuit.output = .gate .exp 1 := rfl
-  have hr : polynomialCircuit.dag.Reachable 3 :=
-    polynomialCircuit.operand_reachable polynomialCircuit.output_reachable (polynomialCircuit.port hout 0)
-  exact shiftedLog_no_entire_extension
-    ⟨b.value 3, differentiableOn_univ.mp (b.holo 3 hr), hb 3 hr⟩
+  unfold polynomialCircuit at b
+  exact shiftedPowerAssignment_no_entire_extension (m := 1) (by decide)
+    ⟨{ b with readout := fun z hz => by simpa only [pow_one] using b.readout z hz }, hb⟩
 
 #print axioms assignment_no_entire_extension
 #print axioms polynomial_assignment_no_entire_extension
