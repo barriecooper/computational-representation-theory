@@ -143,42 +143,66 @@ private theorem span_push_le (p : Program r t) (l h : AffineForm r t)
     apply hp
     exact Submodule.subset_span ⟨Fin.natAdd 1 (Fin.natAdd r k), by simp [basis]⟩
 
-/-- Simultaneously substitute affine values for all coordinates in the same
-register program. The original stage count is sufficient for all readouts. -/
-theorem replay_affine (T : Polynomials r →ₐ[ℂ] Polynomials r)
-    (hT : ∀ i, T (X i) ∈ (Program.empty : Program r 0).span) (p : Program r t) :
-    ∃ q : Program r t, ∀ f ∈ p.span, T f ∈ q.span := by
-  induction p with
+theorem eval_substitution (φ : Fin r → Polynomials s) (z : Fin s → ℂ)
+    (P : Polynomials r) : eval z (aeval φ P) = eval (fun i => eval z (φ i)) P := by
+  have h : (aeval z).comp (aeval φ) = aeval (fun i => eval z (φ i)) := by
+    apply MvPolynomial.algHom_ext
+    intro i
+    simp [aeval_X]
+  exact DFunLike.congr_fun h P
+
+/-- Replay each target product after the source block supplying its coordinate
+images. Every source readout stays available in the resulting block. -/
+theorem replay_substitution (source : Program s k) (T : Polynomials r →ₐ[ℂ] Polynomials s)
+    (hT : ∀ i, T (X i) ∈ source.span) (target : Program r t) :
+    ∃ q : Program s (k + t), source.span ≤ q.span ∧ ∀ f ∈ target.span, T f ∈ q.span := by
+  induction target with
   | empty =>
-    refine ⟨Program.empty, ?_⟩
-    change (Program.empty : Program r 0).span ≤
-      (Program.empty : Program r 0).span.comap T.toLinearMap
+    refine ⟨source, le_rfl, ?_⟩
+    change (Program.empty : Program r 0).span ≤ source.span.comap T.toLinearMap
     apply Submodule.span_le.mpr
     rintro _ ⟨i, rfl⟩
     refine Fin.addCases (fun _ => ?_) (Fin.addCases (fun j => ?_) (fun j => j.elim0)) i
     · simp only [basis, Fin.addCases_left]
-      change T 1 ∈ (Program.empty : Program r 0).span
+      change T 1 ∈ source.span
       rw [map_one]
-      exact Program.empty.one_mem
+      exact source.one_mem
     · simp only [basis, Fin.addCases_left, Fin.addCases_right]
-      change T (X j) ∈ (Program.empty : Program r 0).span
       exact hT j
   | @push t p l h ih =>
-    obtain ⟨q, hq⟩ := ih
+    obtain ⟨q, hsource, hq⟩ := ih
     have hl := hq _ ((p.mem_span_iff _).mpr ⟨l, rfl⟩)
     have hh := hq _ ((p.mem_span_iff _).mpr ⟨h, rfl⟩)
     obtain ⟨l', he⟩ := (q.mem_span_iff _).mp hl
     obtain ⟨h', hf⟩ := (q.mem_span_iff _).mp hh
-    refine ⟨q.push l' h', ?_⟩
+    refine ⟨q.push l' h', hsource.trans (q.span_push l' h'), ?_⟩
     apply span_push_le p l h ((q.push l' h').span.comap T.toLinearMap)
     · exact fun _ hmem => q.span_push l' h' (hq _ hmem)
     · change T (p.output l * p.output h) ∈ (q.push l' h').span
       rw [map_mul, ← he, ← hf]
       exact q.product_mem l' h'
 
-theorem affine_tuple_image (T : Polynomials r →ₐ[ℂ] Polynomials r)
-    (hT : ∀ i, T (X i) ∈ (Program.empty : Program r 0).span) (p : TupleProgram r t ι) :
-    ∃ q : TupleProgram r t ι, q.output = fun i => T (p.output i) := by
+/-- One coordinate block serves every output of the target program. -/
+theorem substitute_tuple (source : Program s k) (φ : Fin r → Polynomials s)
+    (hφ : ∀ i, φ i ∈ source.span) (target : TupleProgram r t ι) :
+    ∃ q : TupleProgram s (k + t) ι, q.output = fun i => aeval φ (target.output i) := by
+  obtain ⟨q, _, hq⟩ := replay_substitution source (aeval φ)
+    (fun i => by rw [aeval_X]; exact hφ i) target.program
+  exact tuple_of_mem_span q _ (fun i =>
+    hq _ ((target.program.mem_span_iff _).mpr ⟨target.readout i, rfl⟩))
+
+/-- Affine substitution is replay from an empty coordinate block. -/
+theorem replay_affine (T : Polynomials r →ₐ[ℂ] Polynomials s)
+    (hT : ∀ i, T (X i) ∈ (Program.empty : Program s 0).span) (p : Program r t) :
+    ∃ q : Program s t, ∀ f ∈ p.span, T f ∈ q.span := by
+  have h := replay_substitution Program.empty T hT p
+  rw [Nat.zero_add] at h
+  obtain ⟨q, _, hq⟩ := h
+  exact ⟨q, hq⟩
+
+theorem affine_tuple_image (T : Polynomials r →ₐ[ℂ] Polynomials s)
+    (hT : ∀ i, T (X i) ∈ (Program.empty : Program s 0).span) (p : TupleProgram r t ι) :
+    ∃ q : TupleProgram s t ι, q.output = fun i => T (p.output i) := by
   obtain ⟨q, hq⟩ := replay_affine T hT p.program
   exact tuple_of_mem_span q _ (fun i => hq _ ((p.program.mem_span_iff _).mpr ⟨p.readout i, rfl⟩))
 
