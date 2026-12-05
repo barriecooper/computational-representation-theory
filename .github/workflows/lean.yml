@@ -41,6 +41,7 @@ jobs:
           Mathlib.Data.ZMod.Basic Mathlib.LinearAlgebra.Quotient.Basic Mathlib.Tactic.Abel
           Mathlib.Algebra.DualNumber Mathlib.CategoryTheory.Category.Basic Mathlib.Algebra.Order.Pi Mathlib.RingTheory.Localization.Away.Basic
           Mathlib.Algebra.MvPolynomial.PDeriv Mathlib.LinearAlgebra.Matrix.Adjugate Mathlib.LinearAlgebra.Matrix.NonsingularInverse Mathlib.Algebra.MvPolynomial.NoZeroDivisors Mathlib.Data.Matrix.Block
+          Mathlib.Algebra.MvPolynomial.Funext
       - name: Build all modules and audit transitive axioms
         working-directory: lean
         env:
