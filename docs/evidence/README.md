@@ -104,6 +104,10 @@ The following sources were read for the scope of the [foundational note](../math
 - The Hilbert basis theorem supplies stabilisation of the derivative ideals. Gabrielov, *Multiplicity of a Zero of an Analytic Function on a Trajectory of a Vector Field*, Theorems 2–3, studies multiplicity by iterated derivatives and gives quantitative estimates for polynomial fields. The checkpoint applies the elementary stabilisation argument to a circuit-derived vector field. It does not use Gabrielov's numerical estimate or make a novelty claim. [Hilbert basis theorem](https://stacks.math.columbia.edu/tag/00FN) · [Author preprint](https://arxiv.org/pdf/math/9702229)
 - The normalised parameter jet computation uses the elementary exponential and logarithm series. The [source audit for formalisation](../research/formalisation-readiness.md#source-audit-and-dependency-direction) identifies the exact upstream declaration and library revisions checked and their scope. Broader analytic-algebraic complexity and effective multiplicity literature await review.
 
+## Multivariate MEL arithmetic extraction
+
+Issue #170 proves the existence of a shared multivariate affine-form product program in the paper note. Lean derives multivariate independence from the explicit univariate premise and proves unconditional extension of the given reachable torus assignment. Arithmetic extraction, the multivariate tariff and homogeneous consequences are paper results. [Theorem and exact cost model](../mathematics/eml/multivariate-mel-arithmetic.md) · [Lean statements](../../lean/statements/incidence.md#multivariate-mel-independence-and-extension)
+
 ## Global MEL arithmetic extraction
 
 Issue #168 uses the classical normalized coefficient augmentation to extract a shared product-of-affine-forms program from an actual polynomial MEL witness. Lean checks the instruction bound under the explicit independence premise and separates the ordinary arithmetic allowance from nonuniform coefficient choice. [Proof and evidence](../mathematics/eml/global-mel-arithmetic-extraction.md)
