@@ -153,6 +153,10 @@ is certified at the scope below.
 
 `mel_power_within_two_iff_log` and `mel_power_two_cost_iff_log` give the two-gate classification for powers of degree greater than four on connected open subsets of the punctured plane. `no_log_section_of_circle` rules out a coordinate log on any open containing a whole centered circle of positive radius. `mel_power_within_two_slitPlane` and `mel_power_slitPlane_maximal_two` show admissibility and maximality of the principal slit at budget two. `mel_power8_cost_of_circle` gives exact stored cost three in the circle case. These results are unconditional. [Lean declarations](../Incidence/MELMaximalDomains.lean) · [Proofs and scope](../../docs/mathematics/eml/maximal-mel-domains.md)
 
+The continuation in `MELMaximalExtensions` checks `normalized_log_of_within_two`, `normalized_logs_restrict` and `directed_union_within_two`. The two explicit rotated slits are admissible and maximal at budget two by `rotatedSlit_within_two` and `rotatedSlit_maximal_two`. `cut_union`, `cuts_incomparable` and `cuts_no_common_upper` record their order. `cut_assignments_agree` and `cut_assignments_disagree` work with the actual fixed circuit assignments and distinguish common seed agreement from log-wire agreement on the entire overlap. [Lean declarations](../Incidence/MELMaximalExtensions.lean)
+
+`MELAnnulusControl.assignment_no_entire_extension` checks nonextension of the actual output log of a three-gate chain on an annulus containing a centered circle. [Annulus control](../Incidence/MELAnnulusControl.lean)
+
 ## Global MEL degree filtration
 
 - `extend_punctured_log` and `MELCircuit.extend_reachable` extend the specified holomorphic logarithm and the actual reachable wire assignment across zero.

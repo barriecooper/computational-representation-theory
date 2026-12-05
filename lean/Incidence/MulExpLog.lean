@@ -380,13 +380,13 @@ def ChainStep (op : MELGate) (w z : ℂ) : Prop :=
   | .exp => z = exp w
   | .log => exp z = w
 
-theorem chain_within {n : ℕ} {U : Set ℂ} {f : ℂ → ℂ}
+def chain_assignment {n : ℕ} {U : Set ℂ} {f : ℂ → ℂ}
     (op : Fin n → MELGate) (s : Fin n → ℂˣ) (a : Fin (n + 1) → ℂ → ℂ)
     (hh : ∀ v, DifferentiableOn ℂ (a v) U)
     (hinput : EqOn (a 0) id U)
     (hstep : ∀ i x, x ∈ U → ChainStep (op i) ((s i : ℂ) * a i.castSucc x) (a i.succ x))
-    (hout : EqOn (a (Fin.last n)) f U) : melClass.Within U f n := by
-  refine ⟨⟨_, chain op s⟩, ⟨⟨a, fun v _ => hh v, ?_, ?_⟩⟩, (chain_cost op s).le⟩
+    (hout : EqOn (a (Fin.last n)) f U) : (chain op s).Assignment U f := by
+  refine ⟨a, fun v _ => hh v, ?_, ?_⟩
   · intro v _ x hx
     refine Fin.cases ?_ (fun i => ?_) v
     · have hi : a 0 x = x := hinput hx
@@ -397,28 +397,49 @@ theorem chain_within {n : ℕ} {U : Set ℂ} {f : ℂ → ℂ}
   · intro x hx
     simpa [output, chain] using hout hx
 
+theorem chain_within {n : ℕ} {U : Set ℂ} {f : ℂ → ℂ}
+    (op : Fin n → MELGate) (s : Fin n → ℂˣ) (a : Fin (n + 1) → ℂ → ℂ)
+    (hh : ∀ v, DifferentiableOn ℂ (a v) U)
+    (hinput : EqOn (a 0) id U)
+    (hstep : ∀ i x, x ∈ U → ChainStep (op i) ((s i : ℂ) * a i.castSucc x) (a i.succ x))
+    (hout : EqOn (a (Fin.last n)) f U) : melClass.Within U f n :=
+  ⟨⟨_, chain op s⟩, ⟨chain_assignment op s a hh hinput hstep hout⟩, (chain_cost op s).le⟩
+
 end MELCircuit
 
-/-- A specified holomorphic logarithm of the coordinate supplies a two-gate
-witness on its entire domain. -/
-theorem mel_power_within_two_of_log {m : ℕ} (hm : m ≠ 0) {U : Set ℂ}
-    (h : HasLogSection U) : melClass.Within U (fun z => z ^ m) 2 := by
-  obtain ⟨l, hl, he⟩ := h
-  let scale : ℂˣ := Units.mk0 (m : ℂ) (by exact_mod_cast hm)
+/-- The fixed log-exp circuit for a positive power. -/
+noncomputable def melLogPowerCircuit {m : ℕ} (hm : m ≠ 0) : MELCircuit (Fin 3) :=
+  MELCircuit.chain ![.log, .exp] ![1, Units.mk0 (m : ℂ) (by exact_mod_cast hm)]
+
+/-- An actual assignment of the fixed circuit with the supplied logarithm on wire one. -/
+noncomputable def melLogPowerAssignment {m : ℕ} (hm : m ≠ 0) {U : Set ℂ} {l : ℂ → ℂ}
+    (hl : IsHolomorphicSection exp U l) :
+    (melLogPowerCircuit hm).Assignment U (fun z => z ^ m) := by
   let a : Fin 3 → ℂ → ℂ := ![id, l, fun z => z ^ m]
-  apply MELCircuit.chain_within ![.log, .exp] ![1, scale] a
+  unfold melLogPowerCircuit
+  apply MELCircuit.chain_assignment _ _ a
   · intro v
     fin_cases v
     · exact differentiableOn_id
-    · exact hl
+    · exact hl.1
     · exact differentiableOn_id.pow _
   · exact fun _ _ => rfl
   · intro i z hz
     fin_cases i
-    · simpa [MELCircuit.ChainStep, a] using he hz
+    · simpa [MELCircuit.ChainStep, a] using hl.2 hz
     · change z ^ m = exp ((m : ℂ) * l z)
-      rw [exp_nat_mul, show exp (l z) = z from he hz]
+      rw [exp_nat_mul, show exp (l z) = z from hl.2 hz]
   · exact fun _ _ => rfl
+
+theorem mel_power_within_two_of_log {m : ℕ} (hm : m ≠ 0) {U : Set ℂ}
+    (h : HasLogSection U) : melClass.Within U (fun z => z ^ m) 2 := by
+  obtain ⟨l, hl, he⟩ := h
+  exact ⟨⟨_, melLogPowerCircuit hm⟩, ⟨melLogPowerAssignment hm ⟨hl, he⟩⟩,
+    (MELCircuit.chain_cost _ _).le⟩
+
+theorem melLogPowerAssignment_value {m : ℕ} (hm : m ≠ 0) {U : Set ℂ} {l : ℂ → ℂ}
+    (hl : IsHolomorphicSection exp U l) :
+    (melLogPowerAssignment hm hl).value = ![id, l, fun z => z ^ m] := rfl
 
 theorem mel_power_local_upper {m : ℕ} (hm : m ≠ 0) {x : ℂ} (hx : x ∈ punctured) :
     melClass.LocallyWithin punctured (fun z => z ^ m) x 2 := by
