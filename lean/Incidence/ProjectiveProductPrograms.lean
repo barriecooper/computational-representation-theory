@@ -3,6 +3,7 @@ module
 public import Incidence.MELMultivariateProgram
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 import Mathlib.LinearAlgebra.Dimension.Constructions
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Data.Finset.NatAntidiagonal
 
 @[expose] public section
@@ -27,50 +28,102 @@ theorem tuple_of_mem_span (p : Program r t) (F : ι → Polynomials r)
   choose f hf using fun i => (p.mem_span_iff (F i)).mp (h i)
   exact ⟨⟨p, f⟩, funext hf⟩
 
-private theorem quadratic_output_mem (p : Program r t) (f : AffineForm r t) :
-    homogeneousComponent 2 (p.output f) ∈
-      Submodule.span ℂ (range (fun i : Fin t => homogeneousComponent 2 (p.registers i))) := by
-  let W := Submodule.span ℂ (range (fun i : Fin t => homogeneousComponent 2 (p.registers i)))
-  change _ ∈ W
-  rw [Program.output, AffineForm.eval, map_sum]
-  apply Submodule.sum_mem
-  intro i _
-  rw [LinearMap.map_smul_of_tower]
-  apply W.smul_mem
-  refine Fin.addCases (fun j => ?_) (Fin.addCases (fun j => ?_) (fun j => ?_)) i
+private theorem span_push_le (p : Program r t) (l h : AffineForm r t)
+    (W : Submodule ℂ (Polynomials r)) (hp : p.span ≤ W)
+    (hprod : p.output l * p.output h ∈ W) : (p.push l h).span ≤ W := by
+  apply Submodule.span_le.mpr
+  rintro _ ⟨i, rfl⟩
+  refine Fin.addCases (fun _ => ?_) (Fin.addCases (fun j => ?_) (fun j => ?_)) i
   · simp only [basis, Fin.addCases_left]
-    rw [homogeneousComponent_eq_zero 2 _ (by simp)]
-    exact W.zero_mem
+    change (1 : Polynomials r) ∈ W
+    exact hp p.one_mem
   · simp only [basis, Fin.addCases_left, Fin.addCases_right]
-    rw [homogeneousComponent_eq_zero 2 _ (by simp)]
-    exact W.zero_mem
+    change X j ∈ W
+    exact hp (p.input_mem j)
   · simp only [basis, Fin.addCases_right]
-    exact Submodule.subset_span (mem_range_self j)
+    change (p.push l h).registers j ∈ W
+    refine Fin.cases hprod (fun k => ?_) j
+    change p.registers k ∈ W
+    apply hp
+    exact Submodule.subset_span ⟨Fin.natAdd 1 (Fin.natAdd r k), by simp [basis]⟩
 
-/-- Each product register can contribute at most one independent quadratic
-output direction, even when its full value has higher degree. -/
+private theorem image_span_of_prefix {V : Type*} [AddCommGroup V] [Module ℂ V]
+    (L : Polynomials r →ₗ[ℂ] V) (k : ℕ)
+    (hL : ∀ f : Polynomials r, f.totalDegree ≤ 2 ^ k → L f = 0) (p : Program r t) :
+    ∃ S : Finset V, S.card ≤ t - k ∧
+      p.span ≤ (Submodule.span ℂ (S : Set V)).comap L := by
+  classical
+  have small {j : ℕ} (q : Program r j) (hj : j ≤ k) :
+      q.span ≤ (Submodule.span ℂ (∅ : Set V)).comap L := by
+    intro f hf
+    obtain ⟨g, rfl⟩ := (q.mem_span_iff _).mp hf
+    change L (q.output g) ∈ Submodule.span ℂ (∅ : Set V)
+    rw [hL _ ((q.output_degree_le g).trans (Nat.pow_le_pow_right (by decide) hj))]
+    exact Submodule.zero_mem _
+  induction p with
+  | empty =>
+    exact ⟨∅, by simp, by simpa only [Finset.coe_empty] using small Program.empty (Nat.zero_le _)⟩
+  | @push t p f g ih =>
+    by_cases ht : t + 1 ≤ k
+    · exact ⟨∅, by simp, by simpa only [Finset.coe_empty] using small (p.push f g) ht⟩
+    · obtain ⟨S, hS, hspan⟩ := ih
+      let v := L (p.output f * p.output g)
+      let W := Submodule.span ℂ (↑(insert v S) : Set V)
+      have hcard : (insert v S).card ≤ t + 1 - k := by
+        have hc := Finset.card_insert_le v S
+        omega
+      refine ⟨insert v S, hcard, span_push_le p f g (W.comap L) ?_ ?_⟩
+      · exact hspan.trans (Submodule.comap_mono (Submodule.span_mono (by
+          intro w hw
+          exact Finset.mem_insert_of_mem hw)))
+      · exact Submodule.subset_span (Finset.mem_insert_self v S)
+
+/-- If a linear projection kills every value of degree at most `2^k`, the
+first `k` product stages provide no independent projected readouts. -/
+theorem card_le_products_sub_prefix {V : Type*} [AddCommGroup V] [Module ℂ V] [Fintype ι]
+    (p : TupleProgram r t ι) (L : Polynomials r →ₗ[ℂ] V) (k : ℕ)
+    (hL : ∀ f : Polynomials r, f.totalDegree ≤ 2 ^ k → L f = 0)
+    (hi : LinearIndependent ℂ (fun i => L (p.output i))) : Fintype.card ι ≤ t - k := by
+  obtain ⟨S, hS, hspan⟩ := image_span_of_prefix L k hL p.program
+  let W := Submodule.span ℂ (S : Set V)
+  have hmem (i : ι) : L (p.output i) ∈ W :=
+    hspan ((p.program.mem_span_iff _).mpr ⟨p.readout i, rfl⟩)
+  let _ : Module.Finite ℂ W := Module.Finite.span_of_finite ℂ S.finite_toSet
+  have hli : LinearIndependent ℂ (fun i => (⟨L (p.output i), hmem i⟩ : W)) :=
+    hi.of_comp W.subtype
+  exact hli.fintype_card_le_finrank.trans ((finrank_span_finset_le_card (R := ℂ) S).trans hS)
+
+theorem card_le_products_sub_prefix_of_homogeneous [Fintype ι] (p : TupleProgram r t ι)
+    {d k : ℕ} (hkd : 2 ^ k < d) (hdeg : ∀ i, (p.output i).IsHomogeneous d)
+    (hi : LinearIndependent ℂ p.output) : Fintype.card ι ≤ t - k := by
+  apply card_le_products_sub_prefix p (homogeneousComponent d) k
+  · intro f hf
+    exact homogeneousComponent_eq_zero d f (hf.trans_lt hkd)
+  · have he (i : ι) : homogeneousComponent d (p.output i) = p.output i :=
+      homogeneousComponent_eq_self (hdeg i)
+    simpa only [he] using hi
+
+/-- One product is needed for each independent homogeneous readout after
+the initial stages that cannot yet reach its degree. -/
+theorem rank_degree_lower [Fintype ι] [Nonempty ι] (p : TupleProgram r t ι)
+    {d : ℕ} (hd : 1 < d) (hdeg : ∀ i, (p.output i).IsHomogeneous d)
+    (hi : LinearIndependent ℂ p.output) : Fintype.card ι + (Nat.clog 2 d - 1) ≤ t := by
+  have h := card_le_products_sub_prefix_of_homogeneous p (k := Nat.clog 2 d - 1)
+    (Nat.pow_pred_clog_lt_self 2 hd) hdeg hi
+  have hc := Fintype.card_pos (α := ι)
+  omega
+
 theorem card_le_products_of_independent_quadratics [Fintype ι] (p : TupleProgram r t ι)
     (hdeg : ∀ i, (p.output i).IsHomogeneous 2)
     (hi : LinearIndependent ℂ p.output) : Fintype.card ι ≤ t := by
-  classical
-  let v : Fin t → Polynomials r := fun i => homogeneousComponent 2 (p.program.registers i)
-  let W := Submodule.span ℂ (range v)
-  have hmem (i : ι) : p.output i ∈ W := by
-    have h := quadratic_output_mem p.program (p.readout i)
-    change homogeneousComponent 2 (p.output i) ∈ W at h
-    rwa [homogeneousComponent_eq_self (hdeg i)] at h
-  let _ : Module.Finite ℂ W := Module.Finite.span_of_finite ℂ (finite_range v)
-  have hli : LinearIndependent ℂ (fun i => (⟨p.output i, hmem i⟩ : W)) :=
-    hi.of_comp W.subtype
-  exact hli.fintype_card_le_finrank.trans (by
-    simpa only [Set.finrank, W, Fintype.card_fin] using finrank_range_le_card (R := ℂ) v)
+  simpa using card_le_products_sub_prefix_of_homogeneous p (k := 0) (by decide) hdeg hi
 
 theorem coordinate_tuple_zero_products (r : ℕ) :
     ∃ p : TupleProgram r 0 (Fin r), p.output = X :=
   tuple_of_mem_span Program.empty X Program.empty.input_mem
 
-private theorem linear_factor_mem_affine {H : Polynomials r} (hH : H.IsHomogeneous 1) :
-    H ∈ (Program.empty : Program r 0).span := by
+private theorem linear_homogeneous_mem_inputs {H : Polynomials r} (hH : H.IsHomogeneous 1) :
+    H ∈ Submodule.span ℂ (range (X : Fin r → Polynomials r)) := by
   classical
   nth_rw 1 [H.as_sum]
   apply Submodule.sum_mem
@@ -82,7 +135,16 @@ private theorem linear_factor_mem_affine {H : Polynomials r} (hH : H.IsHomogeneo
     simpa only [Finsupp.degree_eq_weight_one, Pi.one_def] using hd
   obtain ⟨i, rfl⟩ := hmem
   rw [← C_mul_X_eq_monomial, ← MvPolynomial.smul_eq_C_mul]
-  exact (Program.empty : Program r 0).span.smul_mem _ (Program.empty.input_mem i)
+  exact Submodule.smul_mem _ _ (Submodule.subset_span (mem_range_self i))
+
+private theorem linear_factor_mem_affine {H : Polynomials r} (hH : H.IsHomogeneous 1) :
+    H ∈ (Program.empty : Program r 0).span := by
+  have h : Submodule.span ℂ (range (X : Fin r → Polynomials r)) ≤
+      (Program.empty : Program r 0).span := by
+    apply Submodule.span_le.mpr
+    rintro _ ⟨i, rfl⟩
+    exact Program.empty.input_mem i
+  exact h (linear_homogeneous_mem_inputs hH)
 
 /-- A common nonzero linear factor forces one shared product per coordinate. -/
 theorem linear_factor_coordinate_tuple_exact {H : Polynomials r} (hH : H.IsHomogeneous 1)
@@ -123,25 +185,6 @@ theorem tuple_nonzero_iff {H : Polynomials r} {F G : ι → Polynomials r}
     exact ⟨hi, i, hg⟩
   · rintro ⟨hh, i, hg⟩
     exact ⟨i, hh, hg⟩
-
-private theorem span_push_le (p : Program r t) (l h : AffineForm r t)
-    (W : Submodule ℂ (Polynomials r)) (hp : p.span ≤ W)
-    (hprod : p.output l * p.output h ∈ W) : (p.push l h).span ≤ W := by
-  apply Submodule.span_le.mpr
-  rintro _ ⟨i, rfl⟩
-  refine Fin.addCases (fun _ => ?_) (Fin.addCases (fun j => ?_) (fun j => ?_)) i
-  · simp only [basis, Fin.addCases_left]
-    change (1 : Polynomials r) ∈ W
-    exact hp p.one_mem
-  · simp only [basis, Fin.addCases_left, Fin.addCases_right]
-    change X j ∈ W
-    exact hp (p.input_mem j)
-  · simp only [basis, Fin.addCases_right]
-    change (p.push l h).registers j ∈ W
-    refine Fin.cases hprod (fun k => ?_) j
-    change p.registers k ∈ W
-    apply hp
-    exact Submodule.subset_span ⟨Fin.natAdd 1 (Fin.natAdd r k), by simp [basis]⟩
 
 theorem eval_substitution (φ : Fin r → Polynomials s) (z : Fin s → ℂ)
     (P : Polynomials r) : eval z (aeval φ P) = eval (fun i => eval z (φ i)) P := by
@@ -362,6 +405,110 @@ theorem replay_components (d : ℕ) (p : Program r t) :
     rw [Nat.succ_mul]
     rw [componentPairs_card] at hex
     exact hex
+
+private theorem cubic_span_of_one_quadratic (Q : Polynomials r) (p : Program r t)
+    (hQ : p.span ≤ (Submodule.span ℂ {Q}).comap (homogeneousComponent 2)) :
+    p.span ≤ (Submodule.span ℂ (range (fun i : Fin r => Q * X i))).comap (homogeneousComponent 3) := by
+  let W := Submodule.span ℂ (range (fun i : Fin r => Q * X i))
+  let M : Polynomials r →ₗ[ℂ] Polynomials r :=
+    { toFun := fun f => Q * f
+      map_add' := fun _ _ => mul_add ..
+      map_smul' := fun c f => by simp [Algebra.smul_def, mul_left_comm] }
+  have hinput : Submodule.span ℂ (range (X : Fin r → Polynomials r)) ≤ W.comap M := by
+    apply Submodule.span_le.mpr
+    rintro _ ⟨i, rfl⟩
+    exact Submodule.subset_span (mem_range_self i)
+  have hlin (f : Polynomials r) : Q * homogeneousComponent 1 f ∈ W :=
+    hinput (linear_homogeneous_mem_inputs (homogeneousComponent_mem 1 f))
+  have hmix {f g : Polynomials r} (hf : homogeneousComponent 2 f ∈ Submodule.span ℂ {Q}) :
+      homogeneousComponent 2 f * homogeneousComponent 1 g ∈ W := by
+    obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.mp hf
+    rw [← hc, smul_mul_assoc]
+    exact W.smul_mem c (hlin g)
+  have hc (f g : Polynomials r) (hg : homogeneousComponent 3 g ∈ W) :
+      homogeneousComponent 0 f * homogeneousComponent 3 g ∈ W := by
+    rw [homogeneousComponent_zero, ← smul_eq_C_mul]
+    exact W.smul_mem _ hg
+  induction p with
+  | empty =>
+    intro f hf
+    obtain ⟨g, rfl⟩ := (Program.empty.mem_span_iff f).mp hf
+    change homogeneousComponent 3 (Program.empty.output g) ∈ W
+    rw [homogeneousComponent_eq_zero _ _ ((Program.empty.output_degree_le g).trans_lt (by decide))]
+    exact W.zero_mem
+  | @push t p f g ih =>
+    have hpQ := (p.span_push f g).trans hQ
+    have hpW := ih hpQ
+    have hf := (p.mem_span_iff _).mpr ⟨f, rfl⟩
+    have hg := (p.mem_span_iff _).mpr ⟨g, rfl⟩
+    apply span_push_le p f g (W.comap (homogeneousComponent 3)) hpW
+    change homogeneousComponent 3 (p.output f * p.output g) ∈ W
+    rw [component_mul]
+    apply Submodule.sum_mem
+    rintro ⟨i, j⟩ hij
+    have ht := Finset.mem_antidiagonal.mp hij
+    have hcases : (i = 0 ∧ j = 3) ∨ (i = 1 ∧ j = 2) ∨ (i = 2 ∧ j = 1) ∨ (i = 3 ∧ j = 0) := by
+      omega
+    rcases hcases with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · exact hc _ _ (hpW hg)
+    · rw [mul_comm]
+      exact hmix (hpQ hg)
+    · exact hmix (hpQ hf)
+    · rw [mul_comm]
+      exact hc _ _ (hpW hf)
+
+/-- More than r independent cubic outputs require at least two product
+directions beyond the number of outputs. If only one direction is
+available in the quadratic slice, its products with the r linear
+coordinates span every cubic slice. -/
+theorem cubic_rank_lower [Fintype ι] (p : TupleProgram r t ι)
+    (hmany : r < Fintype.card ι) (hdeg : ∀ i, (p.output i).IsHomogeneous 3)
+    (hi : LinearIndependent ℂ p.output) : Fintype.card ι + 2 ≤ t := by
+  by_contra! ht
+  classical
+  let L := (homogeneousComponent (σ := Fin r) (R := ℂ) 2).prod (homogeneousComponent 3)
+  obtain ⟨S, hS, hspan⟩ := image_span_of_prefix L 0 (fun f hf => by
+    change (homogeneousComponent 2 f, homogeneousComponent 3 f) = (0, 0)
+    exact Prod.ext (homogeneousComponent_eq_zero _ _ (hf.trans_lt (by decide)))
+      (homogeneousComponent_eq_zero _ _ (hf.trans_lt (by decide)))) p.program
+  let W := Submodule.span ℂ (S : Set (Polynomials r × Polynomials r))
+  let _ : Module.Finite ℂ W := Module.Finite.span_of_finite ℂ S.finite_toSet
+  let fst := (LinearMap.fst ℂ (Polynomials r) (Polynomials r)).comp W.subtype
+  let second := (LinearMap.snd ℂ (Polynomials r) (Polynomials r)).comp
+    (W.subtype.comp (LinearMap.ker fst).subtype)
+  have hmem (i : ι) : p.output i ∈ p.program.span :=
+    (p.program.mem_span_iff _).mpr ⟨p.readout i, rfl⟩
+  let readout (i : ι) : LinearMap.ker fst :=
+    ⟨⟨L (p.output i), hspan (hmem i)⟩, by
+      change homogeneousComponent 2 (p.output i) = 0
+      rw [homogeneousComponent_of_mem (hdeg i)]
+      simp⟩
+  have hk : Fintype.card ι ≤ Module.finrank ℂ (LinearMap.ker fst) := by
+    apply LinearIndependent.fintype_card_le_finrank (b := readout)
+    apply LinearIndependent.of_comp second
+    change LinearIndependent ℂ (fun i => homogeneousComponent 3 (p.output i))
+    simpa only [fun i => homogeneousComponent_eq_self (hdeg i)] using hi
+  have hw : Module.finrank ℂ W ≤ t := (finrank_span_finset_le_card (R := ℂ) S).trans (by simpa using hS)
+  have hrange : Module.finrank ℂ fst.range ≤ 1 := by
+    have hr := fst.finrank_range_add_finrank_ker
+    omega
+  obtain ⟨Q, hQ⟩ := finrank_le_one_iff.mp hrange
+  have htwo : p.program.span ≤ (Submodule.span ℂ {Q.val}).comap (homogeneousComponent 2) := by
+    intro f hf
+    let w : W := ⟨L f, hspan hf⟩
+    obtain ⟨c, hc⟩ := hQ ⟨fst w, LinearMap.mem_range_self fst w⟩
+    exact Submodule.mem_span_singleton.mpr ⟨c, congrArg Subtype.val hc⟩
+  let V := Submodule.span ℂ (range (fun i : Fin r => Q.val * X i))
+  let _ : Module.Finite ℂ V := Module.Finite.span_of_finite ℂ (finite_range _)
+  have hV (i : ι) : p.output i ∈ V := by
+    have h := cubic_span_of_one_quadratic Q.val p.program htwo (hmem i)
+    change homogeneousComponent 3 (p.output i) ∈ V at h
+    rwa [homogeneousComponent_eq_self (hdeg i)] at h
+  have hl : LinearIndependent ℂ (fun i => (⟨p.output i, hV i⟩ : V)) := hi.of_comp V.subtype
+  have hdim : Module.finrank ℂ V ≤ r := by
+    simpa only [Set.finrank, Fintype.card_fin, V] using
+      finrank_range_le_card (R := ℂ) (fun i : Fin r => Q.val * X i)
+  exact (not_le_of_gt hmany) (hl.fintype_card_le_finrank.trans hdim)
 
 #print axioms cancel_coordinate_of_fixed_quotients
 #print axioms linear_factor_coordinate_tuple_exact
