@@ -28,7 +28,7 @@ theorem tuple_of_mem_span (p : Program r t) (F : ι → Polynomials r)
   choose f hf using fun i => (p.mem_span_iff (F i)).mp (h i)
   exact ⟨⟨p, f⟩, funext hf⟩
 
-private theorem span_push_le (p : Program r t) (l h : AffineForm r t)
+theorem span_push_le (p : Program r t) (l h : AffineForm r t)
     (W : Submodule ℂ (Polynomials r)) (hp : p.span ≤ W)
     (hprod : p.output l * p.output h ∈ W) : (p.push l h).span ≤ W := by
   apply Submodule.span_le.mpr
@@ -47,7 +47,7 @@ private theorem span_push_le (p : Program r t) (l h : AffineForm r t)
     apply hp
     exact Submodule.subset_span ⟨Fin.natAdd 1 (Fin.natAdd r k), by simp [basis]⟩
 
-private theorem image_span_of_prefix {V : Type*} [AddCommGroup V] [Module ℂ V]
+theorem image_span_of_prefix {V : Type*} [AddCommGroup V] [Module ℂ V]
     (L : Polynomials r →ₗ[ℂ] V) (k : ℕ)
     (hL : ∀ f : Polynomials r, f.totalDegree ≤ 2 ^ k → L f = 0) (p : Program r t) :
     ∃ S : Finset V, S.card ≤ t - k ∧
