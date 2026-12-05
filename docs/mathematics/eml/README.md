@@ -10,7 +10,7 @@ Issue #165 proves and conditionally certifies that the degree of any nonzero pol
 
 Issue #168 certifies a stronger transfer under the same independence premise. A global MEL polynomial with $s$ reachable multiplications has a shared arithmetic program with at most $s$ products of affine forms. [Arithmetic extraction and cost model](global-mel-arithmetic-extraction.md)
 
-Issue #170 proves the corresponding multivariate arithmetic transfer in a paper proof. Lean checks the multivariate independence implication and extends the actual torus witness, preserving the values of all reachable wires. [Multivariate proof, certification boundary and projective examples](multivariate-mel-arithmetic.md)
+Issue #170 checks the multivariate arithmetic transfer under the same independence premise and derives the multivariate independence implication. Lean also unconditionally extends the actual torus witness, preserving the values of all reachable wires. [Multivariate proof, certification boundary and projective examples](multivariate-mel-arithmetic.md)
 
 ## Principal EML disk bounds
 
