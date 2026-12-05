@@ -153,13 +153,7 @@ theorem representation_at_rank (hB : PolynomialExponentialIndependence)
 theorem polynomial_degree_bound (hB : PolynomialExponentialIndependence)
     (p : Polynomial ℂ) (a : D.Assignment punctured (fun z => p.eval z)) :
     p.natDegree ≤ 2 ^ Nat.card {v // D.IsReachableMul v} := by
-  have hp : Continuous fun z => p.eval z := by
-    clear a
-    induction p using Polynomial.induction_on' with
-    | add p q hp hq => simpa only [eval_add, Pi.add_def] using hp.add hq
-    | monomial k c =>
-      simpa only [eval_monomial, Pi.pow_apply, id_eq] using (continuous_id.pow k).const_mul c
-  obtain ⟨b, _⟩ := D.extend_reachable a hp
+  obtain ⟨b, _⟩ := D.extend_polynomial p a
   have h := (D.representation_at_rank hB b D.output_reachable).scale (D.outputScale : ℂ)
   have he : (D.outputScale : ℂ) • b.value D.output = fun z => p.eval z :=
     funext fun z => b.readout z (mem_univ z)
