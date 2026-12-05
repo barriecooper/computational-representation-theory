@@ -114,9 +114,13 @@ The three-gate continuation checks unconditional same-circuit extension for poly
 
 For the shifted powers $(z-a)^m$ with $a=2\pi i$, Lean checks the four-gate annulus family with zero reachable multiplications and an unconditional failure of same-assignment extension and zero-product arithmetic extraction for nonlinear readouts. Under the existing premise, annulus cost is exactly four above degree eight. At $m=2^n$ the punctured-plane cost lies between $n$ and $n+2$, yielding an unbounded additive gap. The finite upper construction is unconditional. [Shifted-power evidence](../mathematics/eml/maximal-mel-domains.md#shifted-powers-give-an-unbounded-annulus-to-global-cost-gap)
 
+## Semantic overlap and graded support costs
+
+Lean checks exact support costs of two for each of two maximal spans and their positive-cost intersection, and three for their join. It checks the weighted reciprocal compatibility criterion, padded coefficient reversal, exact support through transverse degree `D`, and the exact overhead for power-of-two transverse transport. The increasing graded spaces have no common finite support. [Evidence and scope](../mathematics/incidence/semantic-overlap-and-graded-support.md) · [Statements](../../lean/statements/incidence.md#semantic-overlap-and-graded-support)
+
 ## Filtered readout spans and bounded extension
 
-Lean checks that a nonempty directed family of attainable readout spans at fixed arity and product budget has a greatest member equal to its union. It checks maximal extension above a seed, separate stabilization of actual prefixes, exact one-product maximal square spans with two-product join, and budgeted replay of a common-prefix suffix. The power-of-two chart lift has exact cost and preserves the exceptional coefficient spaces at scaled exponents. The larger compatible graded spaces and positive-cost semantic-overlap comparison are paper calculations. [Evidence and scope](../mathematics/incidence/filtered-product-spans.md) · [Statements](../../lean/statements/incidence.md#filtered-readout-spans-and-bounded-extension)
+Lean checks that a nonempty directed family of attainable readout spans at fixed arity and product budget has a greatest member equal to its union. It checks maximal extension above a seed, separate stabilization of actual prefixes, exact one-product maximal square spans with two-product join, and budgeted replay of a common-prefix suffix. The power-of-two chart lift has exact cost and preserves the exceptional coefficient spaces at scaled exponents. Issue #186 checks the later compatible graded spaces and positive-cost semantic overlap. [Evidence and scope](../mathematics/incidence/filtered-product-spans.md) · [Statements](../../lean/statements/incidence.md#filtered-readout-spans-and-bounded-extension)
 
 ## Weighted charts and exceptional order
 

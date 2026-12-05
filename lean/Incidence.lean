@@ -38,6 +38,8 @@ public import Incidence.PolynomialLocalGlobal
 public import Incidence.MELPowerCost
 public import Incidence.MELArithmeticControls
 public import Incidence.WeightedChartLiftCost
+public import Incidence.SemanticSupportOverlap
+public import Incidence.GradedChartCompatibility
 public import Incidence.FilteredProductExamples
 public import Incidence.KleinianA1Programs
 public import Incidence.ProjectiveQuotientPrograms

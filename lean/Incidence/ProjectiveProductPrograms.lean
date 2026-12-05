@@ -122,7 +122,7 @@ theorem coordinate_tuple_zero_products (r : ℕ) :
     ∃ p : TupleProgram r 0 (Fin r), p.output = X :=
   tuple_of_mem_span Program.empty X Program.empty.input_mem
 
-private theorem linear_homogeneous_mem_inputs {H : Polynomials r} (hH : H.IsHomogeneous 1) :
+theorem linear_homogeneous_mem_inputs {H : Polynomials r} (hH : H.IsHomogeneous 1) :
     H ∈ Submodule.span ℂ (range (X : Fin r → Polynomials r)) := by
   classical
   nth_rw 1 [H.as_sum]

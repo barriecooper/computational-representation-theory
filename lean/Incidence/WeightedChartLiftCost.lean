@@ -10,7 +10,7 @@ namespace Incidence.WeightedChart
 open MvPolynomial
 open MELMultivariateArithmetic MELMultivariateFiltration ProjectiveProductPrograms
 
-private theorem repeated_square_coordinate (m : ℕ) :
+theorem repeated_square_coordinate (m : ℕ) :
     ∃ p : Program 2 m, X 0 ^ (2 ^ m) ∈ p.span := by
   induction m with
   | zero => exact ⟨Program.empty, by simpa using (Program.empty : Program 2 0).input_mem 0⟩

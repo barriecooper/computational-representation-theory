@@ -210,6 +210,12 @@ The continuation in `MELMaximalExtensions` checks `normalized_log_of_within_two`
 
 `WeightedChart.firstProjection_lifted_power_exact` checks exact cost `2^m+m` for the lifted full tuple. `transverse_coefficient_space` identifies coefficient spaces after scaling the transverse exponent, and `transverse_span_budget` converts their dimensions into support bounds. [Proofs and scope](../../docs/mathematics/incidence/filtered-product-spans.md)
 
+## Semantic overlap and graded support
+
+`SemanticSupportOverlap.intersection_eq` and `join_eq` compute the actual meet and join. `U_exact`, `V_exact`, `I_exact` and `J_exact` give support thresholds of two, two, two and three. `Q_not_one_product` uses polarization on arbitrary affine operands and readouts. `support_not_submodular` refutes subtraction of the semantic meet cost. `U_maximal` and `V_maximal` check maximality at budget two, and `no_full_intersection_prefix` excludes the witness needed for a full two-stage prefix discount.
+
+`GradedChartSupport.compatible_iff_rows` checks the coefficient-degree criterion, and `compatible_row_reflect` checks padded reversal at the prescribed weight. `mem_chartSpan_iff` identifies the compatible truncated span, and `chartSpan_mul` checks that products add truncation degrees. `chartSpan_finrank` and `size_formula` give its dimension. `chartSpan_exact` gives cost `N-2` in truncated natural subtraction. `lifted_chartSpan_exact` gives cost `N-2+m` through positive transverse degree after the `2^m` lift. `no_finite_support_for_union` rules out a common finite budget for the increasing graded spaces. [Proofs and scope](../../docs/mathematics/incidence/semantic-overlap-and-graded-support.md)
+
 ## Affine constraints and interface obstructions
 
 `AffineGraph.Graph.solutionEquivAssignment` identifies prescribed binary edge differences with incidence assignments, including ordered occurrence tuples. For an interface consisting of common vertices and no common edges, `incidence_existsUnique` proves the pushout property of the actual labelled union. The mismatch quotient removes changes of local solutions by homogeneous shifts. `obstruction_zero_iff_incidence` characterizes existence of compatible assignments, and `interfaceEquivLocallyTrivial` identifies the quotient with the kernel of restriction of global classes to the two pieces. [Scope and controls](../../docs/mathematics/incidence/affine-interface.md)
