@@ -159,6 +159,8 @@ The continuation in `MELMaximalExtensions` checks `normalized_log_of_within_two`
 
 `MELCircuit.extend_of_output_layer_le_three` and `extend_polynomial_of_stored_le_three` unconditionally extend the same assignment on a connected punctured open without a coordinate log. `polynomial_degree_le_eight_of_stored_le_three`, `extract_product_program_of_stored_le_three` and `mel_power16_domain_cost` use the named univariate independence premise. `MELAnnulusControl.polynomial_assignment_no_entire_extension` checks the four-gate affine-readout counterexample. [Lean rigidity](../Incidence/MELThreeGateRigidity.lean) · [Annulus control](../Incidence/MELAnnulusControl.lean)
 
+`shiftedPowerAssignment` realizes $(z-a)^m$ on the annulus for every positive $m$ with four stored gates and zero reachable multiplications. `shiftedPowerAssignment_no_entire_extension` and `shiftedPower_extraction_obstruction` check the specified-wire and arithmetic obstructions. With the univariate independence premise, `shiftedPower_annulus_cost`, `shiftedIteratedSquare_global_cost_bounds` and `shiftedIteratedSquare_gap` give exact annulus cost above degree eight, the finite punctured-plane cost interval, and an unbounded additive gap. [Lean declarations](../Incidence/MELShiftedPowers.lean)
+
 ## Global MEL degree filtration
 
 - `extend_punctured_log` and `MELCircuit.extend_reachable` extend the specified holomorphic logarithm and the actual reachable wire assignment across zero.
