@@ -37,7 +37,7 @@ public import Incidence.PolynomialCircuit
 public import Incidence.PolynomialLocalGlobal
 public import Incidence.MELPowerCost
 public import Incidence.MELArithmeticControls
-public import Incidence.MELMultivariateExtension
+public import Incidence.MELMultivariateControls
 public import Incidence.BooleanCircuit
 public import Incidence.BoundedSAT
 public import Incidence.BoundedSATCost

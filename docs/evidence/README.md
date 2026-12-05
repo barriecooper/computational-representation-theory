@@ -106,7 +106,7 @@ The following sources were read for the scope of the [foundational note](../math
 
 ## Multivariate MEL arithmetic extraction
 
-Issue #170 proves the existence of a shared multivariate affine-form product program in the paper note. Lean derives multivariate independence from the explicit univariate premise and proves unconditional extension of the given reachable torus assignment. Arithmetic extraction, the multivariate tariff and homogeneous consequences are paper results. [Theorem and exact cost model](../mathematics/eml/multivariate-mel-arithmetic.md) · [Lean statements](../../lean/statements/incidence.md#multivariate-mel-independence-and-extension)
+Issue #170 checks the existence of a shared multivariate affine-form product program under the explicit univariate independence premise. Lean also checks the multivariate implication, unconditional extension of the given reachable torus assignment, the degree transfer and the dense program tariff formulas. The ordinary binary expansion and homogeneous consequences are paper results. [Theorem and exact cost model](../mathematics/eml/multivariate-mel-arithmetic.md) · [Lean statements](../../lean/statements/incidence.md#multivariate-mel-independence-and-extension)
 
 ## Global MEL arithmetic extraction
 
