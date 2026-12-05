@@ -187,12 +187,14 @@ theorem leaf_arg_monomial (a : D.Assignment U f) {v op n}
   refine ⟨(D.scale v (D.port h i) : ℂ) * c, k, hk, fun x hx => ?_⟩
   simp only [arg, he hx, mul_assoc]
 
-/-- Every reachable value in the first charged layer has this global form.
-The complex coefficients stay symbolic, including a possible zero coefficient. -/
-theorem first_layer_form (a : D.Assignment punctured f) {v : V}
-    (hv : D.dag.Reachable v) (hb : D.layer v ≤ 1) :
+/-- The non-log cases in the first charged layer are independent of the
+domain. The supplied condition handles logarithms of scaled leaf monomials. -/
+theorem first_layer_form_of_constant_logs (a : D.Assignment U f)
+    (hlog : ∀ (c : ℂ) (k : ℕ) (l : ℂ → ℂ), k ≤ 1 → DifferentiableOn ℂ l U →
+      EqOn (exp ∘ l) (fun x => c * x ^ k) U → ∃ b : ℂ, EqOn l (fun _ => b) U)
+    {v : V} (hv : D.dag.Reachable v) (hb : D.layer v ≤ 1) :
     ∃ (c d : ℂ) (k : ℕ), k ≤ 2 ∧
-      EqOn (a.value v) (fun x => c * x ^ k * exp (d * x)) punctured := by
+      EqOn (a.value v) (fun x => c * x ^ k * exp (d * x)) U := by
   have hleaf (hl : D.IsLeaf v) := D.leaf_monomial a hv hl
   have he := a.equation v hv
   cases h : D.dag.node v with
@@ -214,19 +216,27 @@ theorem first_layer_form (a : D.Assignment punctured f) {v : V}
       ring
     | exp =>
       obtain ⟨c, k, hk, hc⟩ := D.leaf_arg_monomial a hv h hb 0
-      have hh (x) (hx : x ∈ punctured) : a.value v x = exp (c * x ^ k) := by
+      have hh (x) (hx : x ∈ U) : a.value v x = exp (c * x ^ k) := by
         simpa only [hc hx] using (he x hx).exp_eq n h
       interval_cases k
       · exact ⟨exp c, 0, 0, by decide, fun x hx => by simpa using hh x hx⟩
       · exact ⟨1, c, 0, by decide, fun x hx => by simpa using hh x hx⟩
     | log =>
-      obtain ⟨c, k, _, hc⟩ := D.leaf_arg_monomial a hv h hb 0
-      have hh : EqOn (exp ∘ a.value v) (fun x => c * x ^ k * exp (0 * x)) punctured := by
-        intro x hx
-        simpa only [Function.comp_apply, zero_mul, exp_zero, mul_one, hc hx]
-          using (he x hx).log_eq n h
-      obtain ⟨b, hconst⟩ := log_scaled_exponential_affine (a.holo v hv) hh
+      obtain ⟨c, k, hk, hc⟩ := D.leaf_arg_monomial a hv h hb 0
+      have hh : EqOn (exp ∘ a.value v) (fun x => c * x ^ k) U :=
+        fun x hx => ((he x hx).log_eq n h).trans (hc hx)
+      obtain ⟨b, hconst⟩ := hlog c k (a.value v) hk (a.holo v hv) hh
       exact ⟨b, 0, 0, by decide, by simpa using hconst⟩
+
+/-- Every reachable value in the first charged layer has this global form.
+The complex coefficients stay symbolic, including a possible zero coefficient. -/
+theorem first_layer_form (a : D.Assignment punctured f) {v : V}
+    (hv : D.dag.Reachable v) (hb : D.layer v ≤ 1) :
+    ∃ (c d : ℂ) (k : ℕ), k ≤ 2 ∧
+      EqOn (a.value v) (fun x => c * x ^ k * exp (d * x)) punctured := by
+  apply D.first_layer_form_of_constant_logs a _ hv hb
+  intro c k l _ hl he
+  simpa using log_scaled_exponential_affine (c := c) (d := 0) (k := k) hl (by simpa using he)
 
 theorem first_layer_arg_form (a : D.Assignment punctured f) {v op n}
     (hv : D.dag.Reachable v) (h : D.dag.node v = .gate op n) (hb : D.layer v ≤ 2)
@@ -389,10 +399,11 @@ theorem chain_within {n : ℕ} {U : Set ℂ} {f : ℂ → ℂ}
 
 end MELCircuit
 
-theorem mel_power_local_upper {m : ℕ} (hm : m ≠ 0) {x : ℂ} (hx : x ∈ punctured) :
-    melClass.LocallyWithin punctured (fun z => z ^ m) x 2 := by
-  obtain ⟨U, ho, hxU, hsub, l, hl, he⟩ := local_log_section hx
-  refine ⟨⟨U, ho, hxU, hsub⟩, ?_⟩
+/-- A specified holomorphic logarithm of the coordinate supplies a two-gate
+witness on its entire domain. -/
+theorem mel_power_within_two_of_log {m : ℕ} (hm : m ≠ 0) {U : Set ℂ}
+    (h : HasLogSection U) : melClass.Within U (fun z => z ^ m) 2 := by
+  obtain ⟨l, hl, he⟩ := h
   let scale : ℂˣ := Units.mk0 (m : ℂ) (by exact_mod_cast hm)
   let a : Fin 3 → ℂ → ℂ := ![id, l, fun z => z ^ m]
   apply MELCircuit.chain_within ![.log, .exp] ![1, scale] a
@@ -406,10 +417,13 @@ theorem mel_power_local_upper {m : ℕ} (hm : m ≠ 0) {x : ℂ} (hx : x ∈ pun
     fin_cases i
     · simpa [MELCircuit.ChainStep, a] using he hz
     · change z ^ m = exp ((m : ℂ) * l z)
-      calc
-        z ^ m = exp (l z) ^ m := congrArg (fun w : ℂ => w ^ m) (he hz).symm
-        _ = exp ((m : ℂ) * l z) := by simpa using (Complex.exp_nat_mul (l z) m).symm
+      rw [exp_nat_mul, show exp (l z) = z from he hz]
   · exact fun _ _ => rfl
+
+theorem mel_power_local_upper {m : ℕ} (hm : m ≠ 0) {x : ℂ} (hx : x ∈ punctured) :
+    melClass.LocallyWithin punctured (fun z => z ^ m) x 2 := by
+  obtain ⟨U, ho, hxU, hsub, h⟩ := local_log_section hx
+  exact ⟨⟨U, ho, hxU, hsub⟩, mel_power_within_two_of_log hm h⟩
 
 theorem mel_power8_local_upper {x : ℂ} (hx : x ∈ punctured) :
     melClass.LocallyWithin punctured (fun z => z ^ 8) x 2 :=
