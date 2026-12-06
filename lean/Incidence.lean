@@ -48,6 +48,7 @@ public import Incidence.ProductWitnessMinimalPath
 public import Incidence.ProductWitnessMinimalRanks
 public import Incidence.ProductWitnessParameter
 public import Incidence.ProductWitnessRanks
+public import Incidence.ProductWitnessQuiverSpecialization
 public import Incidence.MELMultivariateControls
 public import Incidence.MELAnnulusControl
 public import Incidence.MELThreeGateRigidity

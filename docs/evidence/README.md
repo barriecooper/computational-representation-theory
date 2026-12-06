@@ -120,6 +120,10 @@ Issue #188 checks dual-number evaluation of actual indexed product blocks, the c
 
 Issue #190 checks exact regular and ramified paths at the minimal pair, tangent and kernel ranks, the finite-degree target and cokernel ranks, and actual transport by readout matrices and fixed affine coordinates. It includes a specialization that kills a nonzero class. [Continuation commission](https://github.com/barriecooper/computational-representation-theory/issues/190) · [Mathematical evidence](../mathematics/incidence/witness-coefficient-tangents.md#exact-parameter-paths-at-the-minimal-witnesses)
 
+## Register quivers and coefficient response
+
+Issue #192 checks the actual chronological arrow maps and coefficient injections, the nilpotent path transfer that computes the output differential, and the effect of numerical evaluation on the two minimal witnesses. An actual repeated-register product checks a parameter-specialized path relation and separates propagation from direct coefficient injection. [Mathematical evidence](../mathematics/incidence/register-quiver-transfer.md) · [Lean statements](../../lean/statements/incidence.md#register-quivers-and-coefficient-response) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/192)
+
 ## Semantic overlap and graded support costs
 
 Lean checks exact support costs of two for each of two maximal spans and their positive-cost intersection, and three for their join. It checks the weighted reciprocal compatibility criterion, padded coefficient reversal, exact support through transverse degree `D`, and the exact overhead for power-of-two transverse transport. The increasing graded spaces have no common finite support. [Evidence and scope](../mathematics/incidence/semantic-overlap-and-graded-support.md) · [Statements](../../lean/statements/incidence.md#semantic-overlap-and-graded-support)
