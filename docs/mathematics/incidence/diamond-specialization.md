@@ -24,6 +24,8 @@ The coordinate groups give the path-length decomposition. The homogeneous dimens
 
 ## Source simple and dual comparison
 
+[The continuation](diamond-column-homology.md) bundles the actual projective modules and certifies the homology of the scalar-extended source complex.
+
 Use left columns \(P_i=B e_i\). The source column has basis \(e_0,b_L,b_R,p\) and the two middle columns have bases \((e_1,c)\), \((e_2,e)\). For \(A_a\) the checked sequence of column coordinates is
 \[
 0\longrightarrow P_3(-2)\xrightarrow{z\mapsto (azc,ze)}

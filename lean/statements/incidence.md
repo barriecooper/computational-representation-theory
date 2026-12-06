@@ -255,3 +255,18 @@ The continuation in `MELMaximalExtensions` checks `normalized_log_of_within_two`
 | `regular_columns`, `source_column_mul`, `middle_columns_mul`, `sink_column_mul`, `sourceDifferential_right_mul`, `relationDifferential_right_mul`, `relationDifferential_exact`, `sourceDifferential_exact`, `zeroSourceDifferential_exact` | Column actions, right multiplication descriptions, and exact source sequences in coordinates. The source head is surjective, the family relation map is injective, and the shorter zero-image differential is injective. |
 
 The tensor and Tor interpretation, projective-module and Ext conclusions, radical identification, and ordinary Koszul and quadratic-dual comparisons are paper arguments.
+
+## Diamond projective columns and quotient homology
+
+[Issue #198](https://github.com/barriecooper/computational-representation-theory/issues/198) starts from the accepted merge `c27dd7417e10df9040b038e1bd624cef40caaa19`. The declarations are in `Incidence.DiamondRepresentation`. [Mathematical note](../../docs/mathematics/incidence/diamond-column-homology.md)
+
+| Declarations | Checked scope |
+| --- | --- |
+| `regularColumn`, `regularProjection_split`, `regularColumn_projective`, `familyVertex_mul`, `familyVertices_sum`, `familySimple_isSimple`, `imageSimple_isSimple` | Actual regular left columns, orthogonal vertex idempotents summing to the unit, projectivity, and simplicity of the diagonal modules. |
+| `familyRelation_exact`, `familyMiddle_exact`, `imageMiddle_exact`, `familyLeft_resolution`, `familyRight_resolution`, `imageLeft_resolution`, `sourceDifferential_degree`, `relationDifferential_degree` | Bundled linear maps over the actual algebras, exact simple resolutions, and degree compatibility in the shifted column coordinates. Endpoint conditions and projective single-column cases are checked separately. |
+| `compareColumn_kernel`, `compareColumn_universal`, `compareRight_eq_iff`, `comparison_kernel_product_zero`, `imageMiddle_comparison`, `imageMiddle_unique`, `compareSimple_universal`, `quotientHead_commutes`, `extendedRelation_unique` | The exceptional comparison, its square-zero ideal, universal quotient on actual columns and simples, and commuting induced maps. |
+| `extended_degree_two`, `extendedDegreeTwo`, `extended_degree_one`, `extendedDegreeZero` | All degree-two cycles survive as the sink simple with zero boundaries, degree one is exact, and the degree-zero quotient is the source simple. |
+| `columnHomValues`, `familyColumnHom_values`, `imageColumnHom_values`, `familyHom_middle_zero`, `familyHom_relation_zero`, `imageHom_middle_zero` | Actual Hom-to-simple values and vanishing source differentials after precomposition. |
+| `diamond_orthogonal_relation`, `polynomial_hilbert_diamond`, `polynomial_hilbert_tree` | Reversed-path pairing and the vertex-indexed polynomial Hilbert matrix identities. |
+
+The balanced tensor and Tor interpretation, Ext, the quadratic dual algebra construction, and the ordinary Koszul criterion are paper arguments.
