@@ -270,3 +270,16 @@ The tensor and Tor interpretation, projective-module and Ext conclusions, radica
 | `diamond_orthogonal_relation`, `polynomial_hilbert_diamond`, `polynomial_hilbert_tree` | Reversed-path pairing and the vertex-indexed polynomial Hilbert matrix identities. |
 
 The balanced tensor and Tor interpretation, Ext, the quadratic dual algebra construction, and the ordinary Koszul criterion are paper arguments.
+
+## Polynomial replay and coherent copy transport
+
+[Issue #200](https://github.com/barriecooper/computational-representation-theory/issues/200) starts from accepted main `244ba7084f4151352f4da467bca72282f2cf6b7a`. [Mathematical note](../../docs/mathematics/incidence/replay-and-fold-transport.md)
+
+| Declarations | Checked scope |
+| --- | --- |
+| `replayProgram`, `replay_prefix`, `replay_span`, `replay_registers`, `replay_output` | Actual replay from supplied affine readouts of the prefix, a syntactic prefix and \(k+t\) products, and exact baseline substitution for stored registers and outputs. |
+| `replayDirection`, `replay_dualOutput`, `replay_J_square`, `replayObstruction_apply`, `replay_restricted_liftable_iff` | Frozen-prefix dual-number comparison, linear transport of all target coefficient slots, induced obstruction map, and restricted converse when substitution is injective. |
+| `replaySquare_output`, `replaySquare_direction`, `replayZero_kills_direction`, `varying_square_prefix`, `frozen_square_prefix_excludes_linear` | Non-affine square substitution, a vanishing response under the zero substitution, and a response available only when the prefix is allowed to vary in the identity control. |
+| `pathSum_intertwines`, `framed_J`, `squareFold_transfer`, `squareFold_injection`, `squareFold_readoutInjection`, `squareFold_J`, `squareFoldObstruction` | Rectangular transfer intertwiner and actual shared-to-duplicated coefficient comparison on every mapped direction. |
+| `square_state_decomposition`, `squareAverage_difference`, `squareDifference_output_blind`, `squareDifference_transfer`, `squareIndependent_J` | Explicit coherent and anti-diagonal splitting of the duplicated state, and its output-blind transfer. |
+| `log_copy_difference`, `log_copy_coherent_iff` | Constant integral shift on a connected open between holomorphic logarithm sections and the criterion for coherence. |

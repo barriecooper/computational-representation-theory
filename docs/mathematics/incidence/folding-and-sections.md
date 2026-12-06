@@ -21,6 +21,8 @@ Sending each occurrence and vertex to its source preserves all ordered incidence
 
 For a multivalued example use a nonzero complex input $x$ and a gate $\exp(z)=x$ whose output $z$ is used twice in a subtraction gate. The shared output $z-z$ is zero for every lift. In the unfolding the two log gates can choose lifts differing by $2\pi i n$, giving these additional outputs, including as holomorphic functions on a small simply connected domain. Coherence forces the two lifts to agree and recovers zero. The [evidence index](../../evidence/README.md#folding-and-term-graphs) records the precise relation to certified EML unfolding and a separate term-graph reference.
 
+[The transport continuation](replay-and-fold-transport.md) checks the shared-square directions and the integral branch difference for two holomorphic logarithm sections on a connected open.
+
 ## Sections, observables and transport
 
 Fix input and output objects $A,B$. In any category with products, a span is an object $Y$ with maps $p:Y\to A$ and $b:Y\to B$, equivalently an object over $A\times B$. For a domain map $j_U:U\to A$, write $S_Y(U)=\{s:U\to Y\mid p s=j_U\}$ and $F_Y(U)=\{b s\mid s\in S_Y(U)\}\subseteq \mathrm{Hom}(U,B)$. Composition with a domain map over $A$ restricts sections and observables. For a map $h:Y\to Z$ over $A\times B$, postcomposition transports sections and leaves the observable unchanged. For $i:U\to V$ over $A$, the equality $h(t i)=(ht)i$ gives restriction naturality. A boundary-preserving syntax map $G\to H$ acts in the reverse direction $\mathrm{Rep}(H)\to\mathrm{Rep}(G)$ over the input and output objects.
