@@ -52,6 +52,8 @@ public import Incidence.ProductWitnessQuiverSpecialization
 public import Incidence.DiamondHom
 public import Incidence.DiamondPathAlgebra
 public import Incidence.DiamondSourceResolution
+public import Incidence.DiamondSimpleHom
+public import Incidence.DiamondDualChecks
 public import Incidence.MELMultivariateControls
 public import Incidence.MELAnnulusControl
 public import Incidence.MELThreeGateRigidity
