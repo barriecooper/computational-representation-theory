@@ -9,11 +9,12 @@ namespace Incidence.DiamondRepresentation
 open Matrix
 
 /-- Four trivial paths, the four arrows, and the two paths from 0 to 3. -/
-abbrev PathCoordinates := (Fin 4 → ℂ) × (Fin 4 → ℂ) × (Fin 2 → ℂ)
+abbrev PathCoordinatesOver (S : Type*) := (Fin 4 → S) × (Fin 4 → S) × (Fin 2 → S)
+abbrev PathCoordinates := PathCoordinatesOver ℂ
 
 /-- A path acts by its weight times the matrix unit from its source to
 its target. The two length-two paths share the same matrix position. -/
-def action (M : Representation) (u : PathCoordinates) : Matrix (Fin 4) (Fin 4) ℂ :=
+def action {S : Type*} [CommSemiring S] (M : Fin 4 → S) (u : PathCoordinatesOver S) : Matrix (Fin 4) (Fin 4) S :=
   Matrix.of ![![u.1 0, 0, 0, 0],
     ![M 0 * u.2.1 0, u.1 1, 0, 0],
     ![M 1 * u.2.1 1, 0, u.1 2, 0],
@@ -21,28 +22,28 @@ def action (M : Representation) (u : PathCoordinates) : Matrix (Fin 4) (Fin 4) �
 
 /-- Concatenation of paths, extended by distributivity. In a product the
 right path is followed first. -/
-def concatenate (u v : PathCoordinates) : PathCoordinates :=
+def concatenate {S : Type*} [Semiring S] (u v : PathCoordinatesOver S) : PathCoordinatesOver S :=
   (fun i => u.1 i * v.1 i,
     fun e => u.1 (target e) * v.2.1 e + u.2.1 e * v.1 (source e),
     ![u.1 3 * v.2.2 0 + u.2.1 2 * v.2.1 0 + u.2.2 0 * v.1 0,
       u.1 3 * v.2.2 1 + u.2.1 3 * v.2.1 1 + u.2.2 1 * v.1 0])
 
-def pathsOne : PathCoordinates := (1, 0, 0)
+def pathsOne {S : Type*} [Semiring S] : PathCoordinatesOver S := (1, 0, 0)
 
-theorem action_one (M : Representation) : action M pathsOne = 1 := by
+theorem action_one {S : Type*} [CommSemiring S] (M : Fin 4 → S) : action M pathsOne = 1 := by
   apply Matrix.ext
   intro i j
   rw [Matrix.one_apply]
   fin_cases i <;> fin_cases j <;> simp [action, pathsOne]
 
-theorem action_mul (M : Representation) (u v : PathCoordinates) :
+theorem action_mul {S : Type*} [CommSemiring S] (M : Fin 4 → S) (u v : PathCoordinatesOver S) :
     action M (concatenate u v) = action M u * action M v := by
   apply Matrix.ext
   intro i j
   rw [Matrix.mul_apply, Fin.sum_univ_four]
   fin_cases i <;> fin_cases j <;> simp [action, concatenate, source, target] <;> ring
 
-def actionLinear (M : Representation) : PathCoordinates →ₗ[ℂ] Matrix (Fin 4) (Fin 4) ℂ where
+def actionLinear {S : Type*} [CommSemiring S] (M : Fin 4 → S) : PathCoordinatesOver S →ₗ[S] Matrix (Fin 4) (Fin 4) S where
   toFun := action M
   map_add' u v := by
     apply Matrix.ext
@@ -54,7 +55,7 @@ def actionLinear (M : Representation) : PathCoordinates →ₗ[ℂ] Matrix (Fin 
     fin_cases i <;> fin_cases j <;> simp [action, smul_eq_mul]
     all_goals ring
 
-theorem action_zero_iff (M : Representation) (u : PathCoordinates) :
+theorem action_zero_iff {S : Type*} [CommSemiring S] (M : Fin 4 → S) (u : PathCoordinatesOver S) :
     action M u = 0 ↔ u.1 = 0 ∧ (∀ e, M e * u.2.1 e = 0) ∧
        M 0 * M 2 * u.2.2 0 + M 1 * M 3 * u.2.2 1 = 0 := by
   constructor

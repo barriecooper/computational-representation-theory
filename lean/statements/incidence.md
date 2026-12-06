@@ -241,3 +241,17 @@ The continuation in `MELMaximalExtensions` checks `normalized_log_of_within_two`
 ## Affine constraints and interface obstructions
 
 `AffineGraph.Graph.solutionEquivAssignment` identifies prescribed binary edge differences with incidence assignments, including ordered occurrence tuples. For an interface consisting of common vertices and no common edges, `incidence_existsUnique` proves the pushout property of the actual labelled union. The mismatch quotient removes changes of local solutions by homogeneous shifts. `obstruction_zero_iff_incidence` characterizes existence of compatible assignments, and `interfaceEquivLocallyTrivial` identifies the quotient with the kernel of restriction of global classes to the two pieces. [Scope and controls](../../docs/mathematics/incidence/affine-interface.md)
+
+## Polynomial diamond and base change
+
+[Issue #196](https://github.com/barriecooper/computational-representation-theory/issues/196) continues from merge `6dccaafc130ee900ab7ece9079cb513bf88dc551`. All declarations below are in `Incidence.DiamondRepresentation`. [Mathematical scope](../../docs/mathematics/incidence/diamond-specialization.md)
+
+| Declarations | Checked scope |
+| --- | --- |
+| `fixedPathAlgebra`, `fixed_complex_eq`, `fixedPathAction`, `universalStages_specialize` | Faithful ten-path algebra and multiplicative weighted action over a commutative ring, with the complex algebra and the full specialized operand array matched to the accepted construction. |
+| `fixed_polynomial_action_kernel`, `familyBasis`, `polynomialImageBasis`, `polynomialQuotientEquiv`, `familyLinear_mul` | Kernel generated as a module by \(tp+q\), genuine quotient and image algebras, explicit bases and the checked normalized product. |
+| `specialize_surjective`, `specialize_zero_iff`, `evaluationQuotientEquiv`, `specialization_square`, `comparisonEquiv`, `comparison_at_zero_kernel`, `terminal_torsion`, `terminal_class_ne_zero` | Explicit evaluation quotient, commuting comparison to numerical matrices, isomorphism away from zero, exact terminal-arrow kernel at zero, and precise ambient cokernel torsion. |
+| `image_is_actual`, `image_support_iff`, `image_nonzero_eq`, `image_corner_exists_iff`, `zeroImage_finrank`, `homogeneous_mul`, `positive_cube_zero`, `diagonal_surjective` | Exact support and image algebra comparison, rank at zero, and algebraic laws of the path-length decomposition. |
+| `regular_columns`, `source_column_mul`, `middle_columns_mul`, `sink_column_mul`, `sourceDifferential_right_mul`, `relationDifferential_right_mul`, `relationDifferential_exact`, `sourceDifferential_exact`, `zeroSourceDifferential_exact` | Column actions, right multiplication descriptions, and exact source sequences in coordinates. The source head is surjective, the family relation map is injective, and the shorter zero-image differential is injective. |
+
+The tensor and Tor interpretation, projective-module and Ext conclusions, radical identification, and ordinary Koszul and quadratic-dual comparisons are paper arguments.
