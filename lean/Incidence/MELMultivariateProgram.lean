@@ -133,7 +133,7 @@ theorem Program.gates_with_output (p : Program r n) :
     _ = (p.instructionGates + n) + (n + 2 * r) := by ring
     _ = _ := by rw [h]; ring
 
-private theorem AffineForm.degree_le {d : ℕ} (f : AffineForm r n)
+theorem AffineForm.degree_le {d : ℕ} (f : AffineForm r n)
     (rs : Fin n → Polynomials r) (hd : 1 ≤ d) (hr : ∀ i, (rs i).totalDegree ≤ d) :
     (f.eval rs).totalDegree ≤ d := by
   apply MvPolynomial.totalDegree_finsetSum_le
@@ -144,7 +144,7 @@ private theorem AffineForm.degree_le {d : ℕ} (f : AffineForm r n)
   · simpa [basis, MvPolynomial.totalDegree_X] using hd
   · simpa [basis] using hr j
 
-private theorem Program.register_degree_le (p : Program r n) (i : Fin n) :
+theorem Program.register_degree_le (p : Program r n) (i : Fin n) :
     (p.registers i).totalDegree ≤ 2 ^ n := by
   induction p with
   | empty => exact i.elim0
