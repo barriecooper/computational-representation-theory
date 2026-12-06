@@ -114,6 +114,10 @@ The three-gate continuation checks unconditional same-circuit extension for poly
 
 For the shifted powers $(z-a)^m$ with $a=2\pi i$, Lean checks the four-gate annulus family with zero reachable multiplications and an unconditional failure of same-assignment extension and zero-product arithmetic extraction for nonlinear readouts. Under the existing premise, annulus cost is exactly four above degree eight. At $m=2^n$ the punctured-plane cost lies between $n$ and $n+2$, yielding an unbounded additive gap. The finite upper construction is unconditional. [Shifted-power evidence](../mathematics/eml/maximal-mel-domains.md#shifted-powers-give-an-unbounded-annulus-to-global-cost-gap)
 
+## Witness coefficient tangents
+
+Issue #188 checks dual-number evaluation of actual indexed product blocks, the coefficient differential and quotient lift criterion, exact one-product images, polynomial parameter lifts, and the two-product minimum-cost distinction. It also checks the commuting square and residual transport for selection or repetition of readouts. The linked note records the paper and checked scope and provides literature calibration. [Mathematical evidence](../mathematics/incidence/witness-coefficient-tangents.md) · [Statement index](../../lean/statements/incidence.md#witness-coefficient-tangents) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/188)
+
 ## Semantic overlap and graded support costs
 
 Lean checks exact support costs of two for each of two maximal spans and their positive-cost intersection, and three for their join. It checks the weighted reciprocal compatibility criterion, padded coefficient reversal, exact support through transverse degree `D`, and the exact overhead for power-of-two transverse transport. The increasing graded spaces have no common finite support. [Evidence and scope](../mathematics/incidence/semantic-overlap-and-graded-support.md) · [Statements](../../lean/statements/incidence.md#semantic-overlap-and-graded-support)
