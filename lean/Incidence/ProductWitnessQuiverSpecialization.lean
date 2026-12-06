@@ -101,33 +101,98 @@ noncomputable def diamondFirstBranch : Program 1 2 :=
 noncomputable def diamondSecondBranch : Program 1 3 :=
   diamondFirstBranch.push (registerForm 1) (inputForm 2 0)
 
-/-- Two copies of the same intermediate product feed a difference. -/
+/-- Two copies of the same intermediate product feed a weighted difference. -/
+noncomputable def diamondFamily (a : ℂ) : Program 1 4 :=
+  diamondSecondBranch.push (registerForm 1 - a • registerForm 0) (inputForm 3 0)
+
+/-- The weight-one member retains exactly the earlier marked program. -/
 noncomputable def diamond : Program 1 4 :=
   diamondSecondBranch.push (registerForm 1 - registerForm 0) (inputForm 3 0)
 
-private theorem diamond_A10 : propagation diamond 1 0 = X 0 := by
-  change propagation diamond (Fin.castSucc (Fin.castSucc (Fin.last 1)))
+theorem diamondFamily_one : diamondFamily 1 = diamond := by
+  simp [diamondFamily, diamond]
+
+theorem diamondFamily_A10 (a : ℂ) : propagation (diamondFamily a) 1 0 = X 0 := by
+  change propagation (diamondFamily a) (Fin.castSucc (Fin.castSucc (Fin.last 1)))
     (Fin.castSucc (Fin.castSucc (Fin.castSucc (0 : Fin 1)))) = _
-  unfold diamond diamondSecondBranch diamondFirstBranch
+  unfold diamondFamily diamondSecondBranch diamondFirstBranch
   rw [propagation_castSucc_castSucc, propagation_castSucc_castSucc, propagation_last_castSucc]
   simp [arrowWeight, registerForm, inputForm, AffineForm.select, registerSlot, inputSlot, basis, Fin.addCases]
 
-private theorem diamond_A20 : propagation diamond 2 0 = X 0 := by
-  change propagation diamond (Fin.castSucc (Fin.last 2))
+theorem diamondFamily_A20 (a : ℂ) : propagation (diamondFamily a) 2 0 = X 0 := by
+  change propagation (diamondFamily a) (Fin.castSucc (Fin.last 2))
     (Fin.castSucc (Fin.castSucc (0 : Fin 2))) = _
-  unfold diamond diamondSecondBranch
+  unfold diamondFamily diamondSecondBranch
   rw [propagation_castSucc_castSucc, propagation_last_castSucc]
   simp [arrowWeight, registerForm, inputForm, AffineForm.select, registerSlot, inputSlot, basis, Fin.addCases]
 
-private theorem diamond_A31 : propagation diamond 3 1 = X 0 := by
-  change propagation diamond (Fin.last 3) (Fin.castSucc (1 : Fin 3)) = _
-  rw [diamond, propagation_last_castSucc]
+theorem diamondFamily_A31 (a : ℂ) : propagation (diamondFamily a) 3 1 = X 0 := by
+  change propagation (diamondFamily a) (Fin.last 3) (Fin.castSucc (1 : Fin 3)) = _
+  rw [diamondFamily, propagation_last_castSucc]
   simp [arrowWeight, registerForm, inputForm, AffineForm.select, registerSlot, inputSlot, basis, Fin.addCases]
 
-private theorem diamond_A32 : propagation diamond 3 2 = -X 0 := by
-  change propagation diamond (Fin.last 3) (Fin.castSucc (2 : Fin 3)) = _
-  rw [diamond, propagation_last_castSucc]
+theorem diamondFamily_A32 (a : ℂ) : propagation (diamondFamily a) 3 2 = -C a * X 0 := by
+  change propagation (diamondFamily a) (Fin.last 3) (Fin.castSucc (2 : Fin 3)) = _
+  rw [diamondFamily, propagation_last_castSucc]
   simp [arrowWeight, registerForm, inputForm, AffineForm.select, registerSlot, inputSlot, basis, Fin.addCases]
+
+theorem diamondFamily_A21 (a : ℂ) : propagation (diamondFamily a) 2 1 = 0 := by
+  change propagation (diamondFamily a) (Fin.castSucc (Fin.last 2))
+    (Fin.castSucc (Fin.castSucc (1 : Fin 2))) = _
+  unfold diamondFamily diamondSecondBranch
+  rw [propagation_castSucc_castSucc, propagation_last_castSucc]
+  simp [arrowWeight, registerForm, inputForm, AffineForm.select, registerSlot, inputSlot]
+
+theorem diamondFamily_A30 (a : ℂ) : propagation (diamondFamily a) 3 0 = 0 := by
+  change propagation (diamondFamily a) (Fin.last 3) (Fin.castSucc (0 : Fin 3)) = _
+  rw [diamondFamily, propagation_last_castSucc]
+  simp [arrowWeight, registerForm, inputForm, AffineForm.select, registerSlot, inputSlot]
+
+theorem diamondFamily_path_products (a : ℂ) :
+    propagation (diamondFamily a) 3 1 * propagation (diamondFamily a) 1 0 = X 0 ^ 2 ∧
+    propagation (diamondFamily a) 3 2 * propagation (diamondFamily a) 2 0 = -C a * X 0 ^ 2 := by
+  rw [diamondFamily_A31, diamondFamily_A10, diamondFamily_A32, diamondFamily_A20, pow_two, mul_assoc]
+  exact ⟨rfl, rfl⟩
+
+theorem diamondFamily_length_two (a : ℂ) :
+    pathWeight (propagation (diamondFamily a)) 2 3 0 = (1 - C a) * X 0 ^ 2 := by
+  rw [pathWeight_eq_pow _ (propagation_zero_of_le _), pow_two, Matrix.mul_apply]
+  let p := diamondFamily a
+  change (∑ u : Fin 4, propagation p 3 u * propagation p u 0) = _
+  simp only [Fin.sum_univ_four, propagation_zero_of_le p 0 0 le_rfl,
+    propagation_zero_of_le p 3 3 le_rfl, mul_zero, zero_mul, zero_add, add_zero]
+  rw [(diamondFamily_path_products a).1, (diamondFamily_path_products a).2]
+  ring
+
+private theorem diamondFamily_sq20 (a : ℂ) : (propagation (diamondFamily a) ^ 2) 2 0 = 0 := by
+  rw [pow_two, Matrix.mul_apply]
+  let p := diamondFamily a
+  change (∑ i : Fin 4, propagation p 2 i * propagation p i 0) = 0
+  have h21 : propagation p 2 1 = 0 := diamondFamily_A21 a
+  simp only [Fin.sum_univ_four, propagation_zero_of_le p 0 0 le_rfl, h21,
+    propagation_zero_of_le p 2 2 le_rfl, propagation_zero_of_le p 2 3 (by decide),
+    zero_mul, mul_zero, add_zero]
+
+theorem diamondFamily_transfer_first_to_last (a : ℂ) :
+    transfer (diamondFamily a) 3 0 = (1 - C a) * X 0 ^ 2 := by
+  let p := diamondFamily a
+  have h20 : (propagation p ^ 2) 2 0 = 0 := diamondFamily_sq20 a
+  have h00 := pow_zero_of_gap (propagation p) (propagation_zero_of_le p) 2 0 0 (by decide)
+  have h10 := pow_zero_of_gap (propagation p) (propagation_zero_of_le p) 2 1 0 (by decide)
+  have h3 : (propagation p ^ 3) 3 0 = 0 := by
+    change (propagation p ^ (2 + 1)) 3 0 = 0
+    rw [pow_succ', Matrix.mul_apply]
+    change (∑ i : Fin 4, propagation p 3 i * (propagation p ^ 2) i 0) = 0
+    simp only [Fin.sum_univ_four, h00, h10, h20, propagation_zero_of_le p 3 3 le_rfl,
+      zero_mul, mul_zero, add_zero]
+  have h2 : (propagation p ^ 2) 3 0 = (1 - C a) * X 0 ^ 2 := by
+    rw [← pathWeight_eq_pow _ (propagation_zero_of_le _)]
+    exact diamondFamily_length_two a
+  change transfer p 3 0 = _
+  have h30 : propagation p 3 0 = 0 := diamondFamily_A30 a
+  simp only [transfer, pathSum, Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
+    Matrix.add_apply, pow_zero, Matrix.one_apply, pow_one, h2, h3, h30, add_zero, zero_add]
+  rw [ite_eq_right (show (3 : Fin 4) ≠ 0 by decide), zero_add]
 
 /-- Both length-two routes are active, but their signed weights cancel in
 the aggregate response from the first product to the fourth. -/
@@ -135,51 +200,12 @@ theorem diamond_length_two_cancellation :
     propagation diamond 3 1 * propagation diamond 1 0 ≠ 0 ∧
     propagation diamond 3 2 * propagation diamond 2 0 ≠ 0 ∧
     pathWeight (propagation diamond) 2 3 0 = 0 := by
-  refine ⟨?_, ?_, ?_⟩
-  · rw [diamond_A31, diamond_A10]
-    exact mul_ne_zero (X_ne_zero _) (X_ne_zero _)
-  · rw [diamond_A32, diamond_A20]
-    exact mul_ne_zero (neg_ne_zero.mpr (X_ne_zero _)) (X_ne_zero _)
-  · rw [pathWeight_eq_pow (propagation diamond) (propagation_zero_of_le diamond), pow_two,
-      Matrix.mul_apply]
-    change (∑ u : Fin 4, propagation diamond 3 u * propagation diamond u 0) = 0
-    simp only [Fin.sum_univ_four, propagation_zero_of_le diamond 0 0 le_rfl,
-      propagation_zero_of_le diamond 3 3 le_rfl, diamond_A31, diamond_A10, diamond_A32, diamond_A20,
-      mul_zero, zero_mul, zero_add, add_zero, neg_mul, add_neg_cancel]
-
-private theorem diamond_A21 : propagation diamond 2 1 = 0 := by
-  change propagation diamond (Fin.castSucc (Fin.last 2))
-    (Fin.castSucc (Fin.castSucc (1 : Fin 2))) = _
-  unfold diamond diamondSecondBranch
-  rw [propagation_castSucc_castSucc, propagation_last_castSucc]
-  simp [arrowWeight, registerForm, inputForm, AffineForm.select, registerSlot, inputSlot]
-
-private theorem diamond_A30 : propagation diamond 3 0 = 0 := by
-  change propagation diamond (Fin.last 3) (Fin.castSucc (0 : Fin 3)) = _
-  rw [diamond, propagation_last_castSucc]
-  simp [arrowWeight, registerForm, inputForm, AffineForm.select, registerSlot, inputSlot]
-
-private theorem diamond_sq20 : (propagation diamond ^ 2) 2 0 = 0 := by
-  rw [pow_two, Matrix.mul_apply]
-  change (∑ i : Fin 4, propagation diamond 2 i * propagation diamond i 0) = 0
-  simp only [Fin.sum_univ_four, propagation_zero_of_le diamond 0 0 le_rfl, diamond_A21,
-    propagation_zero_of_le diamond 2 2 le_rfl, propagation_zero_of_le diamond 2 3 (by decide),
-    zero_mul, mul_zero, add_zero]
+  rw [← diamondFamily_one, (diamondFamily_path_products 1).1, (diamondFamily_path_products 1).2,
+    diamondFamily_length_two]
+  simp [X_ne_zero]
 
 theorem diamond_transfer_first_to_last : transfer diamond 3 0 = 0 := by
-  have h20 := diamond_sq20
-  have h00 := pow_zero_of_gap (propagation diamond) (propagation_zero_of_le diamond) 2 0 0 (by decide)
-  have h10 := pow_zero_of_gap (propagation diamond) (propagation_zero_of_le diamond) 2 1 0 (by decide)
-  have h3 : (propagation diamond ^ 3) 3 0 = 0 := by
-    change (propagation diamond ^ (2 + 1)) 3 0 = 0
-    rw [pow_succ', Matrix.mul_apply]
-    change (∑ i : Fin 4, propagation diamond 3 i * (propagation diamond ^ 2) i 0) = 0
-    simp only [Fin.sum_univ_four, h00, h10, h20, propagation_zero_of_le diamond 3 3 le_rfl,
-      zero_mul, mul_zero, add_zero]
-  have h2 := diamond_length_two_cancellation.2.2
-  rw [pathWeight_eq_pow (propagation diamond) (propagation_zero_of_le diamond)] at h2
-  simp only [transfer, pathSum, Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
-    Matrix.add_apply, pow_zero, Matrix.one_apply, pow_one, h2, h3, diamond_A30, add_zero]
-  decide
+  rw [← diamondFamily_one, diamondFamily_transfer_first_to_last]
+  simp
 
 end Incidence.ProductWitnessQuiver

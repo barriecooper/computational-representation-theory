@@ -232,6 +232,12 @@ The continuation in `MELMaximalExtensions` checks `normalized_log_of_within_two`
 
 `binary_same_propagation_different_ranks` and `binary_numericalResponse_rank_origin` give the two information-loss checks. `scaledSquare_arrow`, `scaledSquare_upstream_response`, `scaledSquare_direct_response_at_zero` and `scaledSquare_path_kernel_at_one` check the repeated-port and specialization control. `diamond_length_two_cancellation` and `diamond_transfer_first_to_last` check that two nonzero path weights can cancel in a full transfer entry. [Mathematical note](../../docs/mathematics/incidence/register-quiver-transfer.md)
 
+## Diamond quiver invariants
+
+`diamondFamily_full_propagation` and `diamondFamily_transfer_first_to_last` identify the actual weights and transfer. `DiamondRepresentation.fullCommutes_iff` checks the omitted zero arrows. `isomorphic_iff_pathRatio` classifies the nonzero labeled stratum, and `actual_isomorphic_iff` includes zero in the actual family.
+
+`actual_hom_finrank` and `actual_cokernel_finrank` give the Hom complex dimensions. `actual_indecomposable`, `square_idempotents`, and `square_zero_splits` give the decomposition controls. `coordinates_mul` checks path concatenation in the realized algebra. `actual_annihilator_line`, `actual_annihilator_at_zero`, and `pathRelationQuotient_finrank` describe the two-sided relation ideal and quotient dimensions. `annihilator_preserved` and `actual_annihilator_distinguishes` give preservation and separation. [Mathematical note](../../docs/mathematics/incidence/diamond-quiver-invariants.md)
+
 ## Affine constraints and interface obstructions
 
 `AffineGraph.Graph.solutionEquivAssignment` identifies prescribed binary edge differences with incidence assignments, including ordered occurrence tuples. For an interface consisting of common vertices and no common edges, `incidence_existsUnique` proves the pushout property of the actual labelled union. The mismatch quotient removes changes of local solutions by homogeneous shifts. `obstruction_zero_iff_incidence` characterizes existence of compatible assignments, and `interfaceEquivLocallyTrivial` identifies the quotient with the kernel of restriction of global classes to the two pieces. [Scope and controls](../../docs/mathematics/incidence/affine-interface.md)
