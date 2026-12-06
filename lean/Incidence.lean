@@ -44,6 +44,8 @@ public import Incidence.FilteredProductExamples
 public import Incidence.KleinianA1Programs
 public import Incidence.ProjectiveQuotientPrograms
 public import Incidence.ProductWitnessMinimal
+public import Incidence.ProductWitnessMinimalPath
+public import Incidence.ProductWitnessMinimalRanks
 public import Incidence.ProductWitnessParameter
 public import Incidence.ProductWitnessRanks
 public import Incidence.MELMultivariateControls
