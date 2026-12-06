@@ -34,7 +34,7 @@ def AffineCoordinates.pullForm [Semiring S] (T : AffineCoordinates r s S)
     (Fin.addCases (fun j => ∑ i, f (inputSlot t i) * T.linear i j)
       (fun j => f (registerSlot j)))
 
-private theorem evaluateForm_slots [Semiring S] (x : Fin r → S)
+theorem evaluateForm_slots [Semiring S] (x : Fin r → S)
     (f : Fin (1 + (r + t)) → S) (v : Fin t → S) :
     evaluateForm x f v =
       f (constantSlot r t) + (∑ i, f (inputSlot t i) * x i) + ∑ j, f (registerSlot j) * v j := by
@@ -114,7 +114,7 @@ noncomputable def AffineCoordinates.substitution (T : AffineCoordinates r s ℂ)
     Polynomials r →ₐ[ℂ] Polynomials s :=
   aeval ((T.map (C : ℂ →+* Polynomials s)).values X)
 
-private noncomputable def fixedScalar (s : ℕ) : ℂ →+* DualNumber (Polynomials s) :=
+noncomputable def fixedScalar (s : ℕ) : ℂ →+* DualNumber (Polynomials s) :=
   (TrivSqZeroExt.inlHom _ _).comp C
 
 private theorem fixedScalar_apply (s : ℕ) (a : ℂ) :
@@ -124,7 +124,7 @@ private theorem fixedScalar_apply (s : ℕ) (a : ℂ) :
   · change 0 = C (0 : ℂ)
     rw [map_zero]
 
-private theorem jetRightMul (a da b : ℂ) :
+theorem jetRightMul (a da b : ℂ) :
     (liftScalar (r := s) a da) * fixedScalar s b = liftScalar (a * b) (da * b) := by
   apply TrivSqZeroExt.ext
   · change C a * C b = C (a * b)
@@ -133,7 +133,7 @@ private theorem jetRightMul (a da b : ℂ) :
     change C a * 0 + C da * C b = C (da * b)
     rw [mul_zero, zero_add, map_mul]
 
-private theorem jetSum {ι : Type*} (f g : ι → ℂ) (I : Finset ι) :
+theorem jetSum {ι : Type*} (f g : ι → ℂ) (I : Finset ι) :
     (∑ i ∈ I, liftScalar (r := s) (f i) (g i)) =
       liftScalar (∑ i ∈ I, f i) (∑ i ∈ I, g i) := by
   apply TrivSqZeroExt.ext
@@ -142,7 +142,7 @@ private theorem jetSum {ι : Type*} (f g : ι → ℂ) (I : Finset ι) :
   · rw [snd_sum]
     exact (map_sum C _ _).symm
 
-private theorem jetAdd (a b da db : ℂ) :
+theorem jetAdd (a b da db : ℂ) :
     liftScalar (r := s) a da + liftScalar b db = liftScalar (a + b) (da + db) := by
   apply TrivSqZeroExt.ext <;> exact (map_add C _ _).symm
 
