@@ -49,6 +49,8 @@ public import Incidence.ProductWitnessMinimalRanks
 public import Incidence.ProductWitnessParameter
 public import Incidence.ProductWitnessRanks
 public import Incidence.ProductWitnessQuiverSpecialization
+public import Incidence.DiamondHom
+public import Incidence.DiamondPathAlgebra
 public import Incidence.MELMultivariateControls
 public import Incidence.MELAnnulusControl
 public import Incidence.MELThreeGateRigidity
