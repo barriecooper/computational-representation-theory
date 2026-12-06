@@ -126,6 +126,8 @@ Issue #192 checks the actual chronological arrow maps and coefficient injections
 
 Issue #194 checks the diamond parameter family, complete active labeled ratio, concrete decomposition and Hom calculations, and path-algebra annihilators. The mathematical note distinguishes checked invariants from the literature interpretation of the Hom cokernel and paper comparison of abstract quotients. [Evidence](../mathematics/incidence/diamond-quiver-invariants.md) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/194)
 
+Issue #196 certifies the polynomial diamond action kernel, free rank-nine image, evaluation quotient, and the exact terminal-arrow loss in the actual zero image. It checks matrix support and the exact source-column sequences with multiplication compatibility. Tor, Ext, radical identification and the quadratic dual interpretation are paper calculations. [Evidence](../mathematics/incidence/diamond-specialization.md) · [Statement index](../../lean/statements/incidence.md#polynomial-diamond-and-base-change) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/196)
+
 ## Semantic overlap and graded support costs
 
 Lean checks exact support costs of two for each of two maximal spans and their positive-cost intersection, and three for their join. It checks the weighted reciprocal compatibility criterion, padded coefficient reversal, exact support through transverse degree `D`, and the exact overhead for power-of-two transverse transport. The increasing graded spaces have no common finite support. [Evidence and scope](../mathematics/incidence/semantic-overlap-and-graded-support.md) · [Statements](../../lean/statements/incidence.md#semantic-overlap-and-graded-support)
