@@ -218,6 +218,8 @@ The continuation in `MELMaximalExtensions` checks `normalized_log_of_within_two`
 
 ## Witness coefficient tangents
 
+Import `Incidence.Algebraic.Deformation` for the generic slot, differential, transport and replay interfaces. Add the topic-local result modules for named zero-product or square witnesses. [Deformation import map](../../docs/research/issue-210/deformation.md#reading-paths)
+
 `ProductWitnessTangent.dualRegisters_fst` and `dualOutput_fst` identify the baseline parts with the actual program. `registerDerivative_eq_dual` and `J_eq_dual` identify the linear parts with the coefficient differential. `obstruction_zero_iff` checks liftability and `liftFibreEquiv` describes the kernel translation. `J_selectReadouts` and `selectObstruction_apply` give the square and residual transport for actual readout selection.
 
 `zeroZero_image` and `xZero_image` determine the one-product images with variable readout coefficients. `scalarImage_zeroZero_finrank` and `scalarImage_xZero_finrank` give dimensions three and five. `PolynomialFamily.output_coeff_one` identifies the derivative of any based polynomial coefficient path. `no_polynomial_xy_lift_at_zeroZero`, `polynomial_ramified_lift` and `polynomial_unramified_lift` check the contrasting paths. `binaryWitness_output`, `binaryWitness_same_span` and `binaryWitness_minimum` check the matched nonzero witnesses, and `binaryWitness_obstructed` and `binaryWitness_lifts` distinguish their first-order images. [Mathematical scope](../../docs/mathematics/incidence/witness-coefficient-tangents.md)

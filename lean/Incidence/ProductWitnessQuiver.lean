@@ -1,7 +1,7 @@
 module
 
 public import Incidence.PresentationContraction
-public import Incidence.ProductWitnessControls
+public import Incidence.Algebraic.Deformation.SlotForms
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.Algebra.Ring.GeomSum
 

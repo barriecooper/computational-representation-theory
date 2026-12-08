@@ -1,6 +1,7 @@
 module
 
-public import Incidence.ProductWitnessControls
+public import Incidence.Algebraic.Deformation.SlotForms
+public import Incidence.FilteredProductSpans
 
 @[expose] public section
 

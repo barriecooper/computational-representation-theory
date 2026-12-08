@@ -4,7 +4,7 @@ Finite typed syntax and its ordered incidence ports are distinct from assignment
 
 The Lean package exposes the aggregate [`Incidence` import](lean/Incidence.lean). The narrower entry points below are existing modules and carry their ordinary transitive dependencies. [Pinned verification and full statement reference](lean/README.md)
 
-The [Issue #210 assessment](docs/research/issue-210/README.md) records the baseline module map. The [execution migration](docs/research/issue-210/execution.md) records the current observer paths, compatibility decisions and verification.
+The [Issue #210 assessment](docs/research/issue-210/README.md) records the baseline module map. The [execution migration](docs/research/issue-210/execution.md) records the observer paths. The [deformation checkpoint](docs/research/issue-210/deformation.md) records the generic and concrete witness boundaries.
 
 | Use | Import |
 | --- | --- |
@@ -12,7 +12,7 @@ The [Issue #210 assessment](docs/research/issue-210/README.md) records the basel
 | Ranked analytic witnesses and cost | `Incidence.PrincipalEML`, `Incidence.PrincipalEMLLogDiskPower`, `Incidence.MulExpLog` |
 | Polynomial lifts and specialization | `Incidence.PolynomialLift`, `Incidence.PartitionWitness`, `Incidence.Specialization` |
 | Projective charts, graded spans and ramification | [Weighted chart lifts](lean/Incidence/WeightedChartLiftCost.lean), [graded support](lean/Incidence/GradedChartSupport.lean), [input-lift obstructions](lean/Incidence/ProductWitnessRamification.lean) |
-| Coefficient deformation and replay | [Coefficient jets](docs/mathematics/incidence/witness-coefficient-tangents.md), [joint replay](lean/Incidence/ProductWitnessJointReplay.lean), [relative obstructions](lean/Incidence/ProductWitnessRelativeObstruction.lean) |
+| Coefficient deformation and replay | `Incidence.Algebraic.Deformation` for the generic layer · [Coefficient jets](docs/mathematics/incidence/witness-coefficient-tangents.md), [joint replay](lean/Incidence/ProductWitnessJointReplay.lean), [relative obstructions](lean/Incidence/ProductWitnessRelativeObstruction.lean) |
 | Linearized quiver representations and homology | [Register quivers](lean/Incidence/ProductWitnessQuiver.lean), [diamond projective columns](lean/Incidence/DiamondProjectiveColumns.lean), [quotient homology](lean/Incidence/DiamondQuotientHomology.lean) |
 | Circuit equations and SAT | `Incidence.BooleanCircuit`, `Incidence.BoundedSAT`, `Incidence.SATSummary` |
 | Generic observer, runner, scan, resources and staging | `Incidence.Execution.Observers` or its individual leaf modules |
