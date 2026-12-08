@@ -11,7 +11,7 @@ reading value among its coefficients. For $0\le j\le n$ take an ordered
 polynomial presentation $F_j\in A[y_j]^{q_j}$ on $m_j$ internal slots.
 Include reading constraints in $F_j$ when they are held fixed. For a
 reading retained as an observable, require all comparison maps to preserve
-its value on solutions. Write $X_j(C)=\{u\in C^{m_j}:F_j(u)=0\}$ for each
+its value on solutions. Write $`X_j(C)=\{u\in C^{m_j}:F_j(u)=0\}`$ for each
 commutative $A$-algebra $C$.
 
 Allow the following steps, in either direction, with ordered blocks:

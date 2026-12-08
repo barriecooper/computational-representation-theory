@@ -180,7 +180,7 @@ and in-circuit sign testing remain outside the certified scope.
 commissions the [disk-power construction](../Incidence/PrincipalEMLDiskPower.lean).
 For every real $0<r\le\pi$ and natural $n$, `diskPower` constructs one
 finite principal EML DAG with fixed valuation `scalarOne`. Its output
-is defined throughout the open disk $\|z-1\|<r$ and equals $z^{2^n}$ there.
+is defined throughout the open disk $`\|z-1\|<r`$ and equals $z^{2^n}$ there.
 The constructed circuit has exactly $90n+126$ stored gates.
 
 The construction takes $C=5$ and $B=11$ for all radii, using $\pi\le 4$.
@@ -189,7 +189,7 @@ zero as the log of one. Even at $r=\pi$, the open disk implies
 $|\mathop{\mathrm{Im}}z|<\pi$, which is sufficient for the shift.
 The shifted coordinate has positive real part and can be scaled by
 $1/11$. The same normalization data scale the synthesized five to
-$5/11$. Direct subtraction gives $w=z/11$, with $\|w\|<1/2$ by the
+$5/11$. Direct subtraction gives $w=z/11$, with $`\|w\|<1/2`$ by the
 triangle inequality. Each squaring selects the same wire at both
 operands of the certified small multiplication and preserves that
 norm bound. The original scale log is doubled $n$ times and restored
