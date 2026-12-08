@@ -12,6 +12,8 @@ J_{\mathrm{replay}}L=\phi_*J_P .
 \]
 This gives the forward kernel map, the forward map on the obstruction quotients by the corresponding images, and transport of a lift with its specified coefficient direction. If \(\phi\) is injective, the converse kernel and liftability tests hold for the transported directions. The replay program has additional permitted directions, including through the source block. These tests concern the image reached by \(L\).
 
+The [joint replay continuation](joint-replay-obstructions.md) varies the actual prefix and supplied readouts and computes their relative contribution. The claims below record the fixed-prefix comparison.
+
 For a control, a single square supplies \(T=x^2\) to the target square. The two products give \(x^4\). The target input-readout variation has derivative \(X\), transported to \(X^2\). Supplying the zero coordinate instead kills that nonzero target response. For the zero-product identity target, the replay reads the supplied square directly. Varying a constant slot of the prefix square adds the response \(X\). With the prefix frozen, the replay responses in this identity control lie in the span of \(1,X^2\), so this additional direction is distinct.
 
 ## Shared and duplicated squaring

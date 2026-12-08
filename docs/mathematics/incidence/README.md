@@ -15,5 +15,6 @@ For a section of a boundary span the input is fixed and the readout is evaluated
 - [Polynomial diamond and base change](diamond-specialization.md)
 - [Diamond projective columns and quotient homology](diamond-column-homology.md)
 - [Polynomial replay and coherent copy transport](replay-and-fold-transport.md)
+- [Joint replay and relative obstructions](joint-replay-obstructions.md)
 
 [Mathematics](../README.md) · [Repository home](../../../README.md)
