@@ -11,6 +11,7 @@ For a variation $(u,v)$ of $(a,b)$, the source transition has tangent components
 ## The induced transition on obstruction classes
 
 The local geometric quotient is $\mathbb C[a,b]/(a^{n-1})$ in the first transverse output component, with the second chart obtained by relabelling. The direction component lifts freely. The mixed term in the target transition is divisible by $a^n$ and vanishes in this quotient. Write the two classes as sums of transverse powers with coefficient rows $g_j(b)$ and $g'_j(d)$ for $0\le j<n-1$. The actual compatibility equation is
+
 $$
 b^j g'_j(b^{-1})=b^n g_j(b),\qquad
 g_j(b)=b^{j-n}g'_j(b^{-1}).
