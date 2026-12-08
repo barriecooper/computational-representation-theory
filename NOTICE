@@ -1,0 +1,24 @@
+Computational representation theory
+
+See LICENSE for the Apache License, Version 2.0, and
+docs/contributing/source-provenance.md for the scope of source attribution.
+
+The observer modules draw on the author's graph instrumentation work and on
+LeanAIseminar workshop material. The pinned seminar file histories include
+Barrie Cooper and Gihan Marasingha. The source-provenance record identifies
+the files and the material retained in the adaptation.
+
+The historical machine validation note reproduces a modified excerpt of
+Cslib/Probability/PMF.lean from CSLib revision
+5d861be63267a0680e6123f6a0e90a56b4c9fc22:
+Copyright (c) 2026 Samuel Schlesinger. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Josha Dekker, Devon Tuma, Kexing Ying, Samuel Schlesinger.
+The modification substitutes the equivalent Mathlib lemma invocation at
+the producer's pin. See the one-lemma Lake trial in
+docs/research/machine-foundation-validation.md.
+
+The archived Frontier transport compares local programs with the upstream
+CSLib and cslib-frontier APIs. Independently obtained upstream sources retain
+their original licences and any applicable NOTICE. See the pinned sources
+in docs/contributing/source-provenance.md.
