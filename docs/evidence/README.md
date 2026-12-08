@@ -146,6 +146,10 @@ Lean checks exact support costs of two for each of two maximal spans and their p
 
 Lean checks that a nonempty directed family of attainable readout spans at fixed arity and product budget has a greatest member equal to its union. It checks maximal extension above a seed, separate stabilization of actual prefixes, exact one-product maximal square spans with two-product join, and budgeted replay of a common-prefix suffix. The power-of-two chart lift has exact cost and preserves the exceptional coefficient spaces at scaled exponents. Issue #186 checks the later compatible graded spaces and positive-cost semantic overlap. [Evidence and scope](../mathematics/incidence/filtered-product-spans.md) · [Statements](../../lean/statements/incidence.md#filtered-readout-spans-and-bounded-extension)
 
+## Powered chart obstruction gluing
+
+The checked power square, tangent transition and Laurent coefficient transport yield a zero kernel and a Čech quotient of dimension $n(n-1)/2$ for $n$-th power charts. The note gives the exact polynomial compatibility and lift scope, the sign-quotient control and the resource comparison. [Statements and source](../mathematics/incidence/powered-chart-obstruction-gluing.md) · [Issue #205](https://github.com/barriecooper/computational-representation-theory/issues/205)
+
 ## Weighted charts and exceptional order
 
 Lean checks the exact `n`-product cost of each weighted chart tuple from supplied parameters. It checks a prefix-sensitive rank lower bound for arbitrary shared programs, an exact six-product binary cubic control and a linear upper bound for all original Veronese tuples. The transverse substitution scales order and preserves coefficient directions. Across chart overlaps the coefficients transform by their weight; their independence gives a shared product lower bound after transport. The cyclic subgroup of `SL₂` and McKay comparison remain paper calculations. [Evidence and scope](../mathematics/incidence/weighted-chart-product-cost.md) · [Statements](../../lean/statements/incidence.md#weighted-charts-and-exceptional-order)

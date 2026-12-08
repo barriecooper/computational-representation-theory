@@ -295,3 +295,8 @@ The balanced tensor and Tor interpretation, Ext, the quadratic dual algebra cons
 | `jointImage_eq`, `jointImage_le_full`, `joint_response_zero_iff`, `forgetFrozen_kernel`, `forgetJoint_kernel`, `relativePrefixEquiv` | Exact joint image, cancellation criterion, quotient comparisons and their relative kernels. |
 | `square_target_image_iff`, `square_prefix_image_iff`, `square_joint_image_iff`, `square_overlap_iff`, `square_full_image_iff`, `square_joint_image_strict`, `identity_target_image_iff`, `identity_joint_eq_full` | Response forms for the two marked square-prefix controls, including the strict gain of the full two-square replay. |
 | `transverse_substitution_injective`, `power_chart_supplied_exact`, `transverse_inputJacobian_exceptional`, `transverse_liftable_iff`, `transverseObstructionEquiv`, `chart_constant_witness_vs_input` | Actual powered chart tariff, injective substitution, exceptional derivative, truncated geometric lift quotient and separate coefficient lift. |
+
+
+## Powered chart obstruction gluing
+
+The checked weighted chart equations and reciprocal dual-number identity give the tangent square in `transition_tangent_square`. The Laurent coefficient comparison `polynomial_obstruction_compatibility_iff` identifies the Čech kernel condition for chart polynomials, using the local transverse quotients. The kernel is zero and `cechQuotientEquiv` gives the precise missing powers and their total dimension. [Transition source](../Incidence/PoweredChartTransition.lean) · [Overlap source](../Incidence/ChartObstructionGluing.lean) · [Exactness and dimension](../Incidence/ChartObstructionCech.lean) · [Mathematical scope](../../docs/mathematics/incidence/powered-chart-obstruction-gluing.md)
