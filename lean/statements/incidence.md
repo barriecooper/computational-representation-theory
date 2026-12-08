@@ -283,3 +283,15 @@ The balanced tensor and Tor interpretation, Ext, the quadratic dual algebra cons
 | `pathSum_intertwines`, `framed_J`, `squareFold_transfer`, `squareFold_injection`, `squareFold_readoutInjection`, `squareFold_J`, `squareFoldObstruction` | Rectangular transfer intertwiner and actual shared-to-duplicated coefficient comparison on every mapped direction. |
 | `square_state_decomposition`, `squareAverage_difference`, `squareDifference_output_blind`, `squareDifference_transfer`, `squareIndependent_J` | Explicit coherent and anti-diagonal splitting of the duplicated state, and its output-blind transfer. |
 | `log_copy_difference`, `log_copy_coherent_iff` | Constant integral shift on a connected open between holomorphic logarithm sections and the criterion for coherence. |
+
+## Joint replay and relative obstructions
+
+[Issue #202](https://github.com/barriecooper/computational-representation-theory/issues/202) starts from accepted main `6137fbdbd8aa6e03e6099c7452e8577d2795662c`. [Mathematical note](../../docs/mathematics/incidence/joint-replay-obstructions.md)
+
+| Declarations | Checked scope |
+| --- | --- |
+| `inputJacobian`, `inputJet_snd`, `movingSubstitution`, `movingReplay_inputs` | Formal input derivative evaluated by dual numbers, and moving substitution on dual polynomials. |
+| `jointFormDirection`, `jointDirection`, `joint_dualRegisters`, `joint_dualOutput`, `joint_J_square`, `jointDirection_frozen` | Actual joint direction map, register and output transport, coefficient-response sum, and recovery of the frozen-prefix map. |
+| `jointImage_eq`, `jointImage_le_full`, `joint_response_zero_iff`, `forgetFrozen_kernel`, `forgetJoint_kernel`, `relativePrefixEquiv` | Exact joint image, cancellation criterion, quotient comparisons and their relative kernels. |
+| `square_target_image_iff`, `square_prefix_image_iff`, `square_joint_image_iff`, `square_overlap_iff`, `square_full_image_iff`, `square_joint_image_strict`, `identity_target_image_iff`, `identity_joint_eq_full` | Response forms for the two marked square-prefix controls, including the strict gain of the full two-square replay. |
+| `transverse_substitution_injective`, `power_chart_supplied_exact`, `transverse_inputJacobian_exceptional`, `transverse_liftable_iff`, `transverseObstructionEquiv`, `chart_constant_witness_vs_input` | Actual powered chart tariff, injective substitution, exceptional derivative, truncated geometric lift quotient and separate coefficient lift. |

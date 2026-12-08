@@ -51,6 +51,8 @@ public import Incidence.ProductWitnessRanks
 public import Incidence.ProductWitnessQuiverSpecialization
 public import Incidence.ProductWitnessReplayControls
 public import Incidence.ProductWitnessSquareDirections
+public import Incidence.ProductWitnessJointSquare
+public import Incidence.ProductWitnessRamification
 public import Incidence.MELLogCopyCoherence
 public import Incidence.DiamondHom
 public import Incidence.DiamondPathAlgebra
