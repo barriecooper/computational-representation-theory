@@ -3,7 +3,7 @@ module
 public import CRT.Composition
 public import CRT.Cost
 public import CRT.PolynomialLocalGlobal
-public import CRT.HolomorphicSections
+public import CRT.Analytic.Sections.Results.LogIdentity
 
 @[expose] public section
 

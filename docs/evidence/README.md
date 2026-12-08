@@ -215,10 +215,10 @@ Issue #165 applies polynomial-coefficient exponential independence to the span o
 
 ### Logarithmic principal EML disk-power bounds
 
-The [upper theorem](../../lean/CRT/PrincipalEMLLogDiskPower.lean) provides a
+The [upper theorem](../../lean/CRT/Analytic/EML/Results/LogDiskPower.lean) provides a
 uniform circuit on each disk of radius below one, with universal logarithmic
 coefficient 44 in the stored count. The
-[lower theorems](../../lean/CRT/HolomorphicEMLLogBound.lean) give the
+[lower theorems](../../lean/CRT/Analytic/EML/LogBound.lean) give the
 reachable and stored lower bounds near zero conditional on
 `PolynomialMultiplicityEstimate`. These results are locally checked on the
 pinned Lean and Mathlib setup and were accepted independently at head
@@ -240,7 +240,7 @@ The optimal positive-power count remains open. PR #79 was accepted at head
 
 PR #95 checks the uniform logarithmic inverse-power upper bound for
 `(z ^ (2 ^ n))⁻¹` on the full radius-one disk with scalar one.
-[Theorem `exists_diskInversePower_log_upper`](../../lean/CRT/PrincipalEMLLogDiskPower.lean#L183) ·
+[Theorem `exists_diskInversePower_log_upper`](../../lean/CRT/Analytic/EML/Results/LogDiskPower.lean#L183) ·
 [PR #95](https://github.com/barriecooper/computational-representation-theory/pull/95) ·
 [Passing CI](https://github.com/barriecooper/computational-representation-theory/actions/runs/46913756891) ·
 [Researcher acceptance](https://github.com/barriecooper/computational-representation-theory/issues/94#issuecomment-7350549467)
@@ -378,7 +378,7 @@ The open mathematical boundaries include the positive-power radius-one residual-
 
 Checked the status language in the destination notes against their corresponding statement pages and the historical evidence. The incidence, folding and quantitative notes now distinguish concrete checked gluing, descent and cost from categorical prose. The principal power notes distinguish fixed-disk and boundary theorems from the historical constructions. The programme now records finite cancellation and counting as checked, with the asymptotic derivation in prose. The implicit, block and specialization notes distinguish checked fixed algebraic controls from analytic germ and family arguments. The older global EML prose retains its own witness conventions. The erasure note now points to the accepted machine pilot and subsequent reuse gate. The [reviewed documentation revision](https://github.com/barriecooper/computational-representation-theory/tree/6ed0ff7ea6ed2559dc2b878aaaa1230fc3007068) preserves the prior wording.
 
-- **Mathematician.** Follow the README shared square to the gluing path, then the two- and three-gate constructions and their exact [local](../../lean/CRT/MulExpLog.lean#L605) and [global](../../lean/CRT/MulExpLog.lean#L474) cost statements.
+- **Mathematician.** Follow the README shared square to the gluing path, then the two- and three-gate constructions and their exact [local](../../lean/CRT/Analytic/MEL/Results/PowerEight.lean#L61) and [global](../../lean/CRT/Analytic/MEL/Results/PowerEight.lean#L39) cost statements.
 - **Lean user.** Follow the [checkout commands](../../lean/README.md#reproduce-the-verification), run the [Euclid example](../../lean/README.md#run-a-small-example), and use the [erasure API](../../lean/statements/execution.md#declared-support-and-erasure) to reach the checked countdown example. The Euclid code was also run from a new same-pin source consumer with the existing cache.
 - **Contributor.** Start at the [documentation guide](../README.md), follow the [contributor guide](../contributing/README.md) to the requirements for a correction or example and the commissioned review workflow. Independent use and rights are covered separately in the contributor guide.
 

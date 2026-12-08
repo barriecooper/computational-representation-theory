@@ -1,6 +1,6 @@
 module
 
-public import CRT.MELMultivariateAugmentation
+public import CRT.Analytic.MEL.MultivariateAugmentation
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.Algebra.MvPolynomial.Degrees
 

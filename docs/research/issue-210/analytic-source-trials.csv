@@ -1,0 +1,13 @@
+phase,source,initialize_seconds,first_diagnostics_seconds,diagnostics_ready_seconds,open_to_goal_seconds,edit_to_goal_seconds,sampled_rss_kib
+before,MELExponentialFiltration,0.586,0.241,2.042,4.072,0.790,1931904
+before,MELExponentialFiltration,0.626,0.248,2.067,4.384,0.948,1945432
+before,MELExponentialFiltration,0.743,0.255,2.056,4.260,0.825,1943408
+before,MELHolomorphicExtension,0.784,0.272,2.063,5.529,0.943,1994132
+before,MELHolomorphicExtension,0.700,0.238,2.041,5.461,0.977,2015556
+before,MELHolomorphicExtension,0.604,0.236,2.039,4.793,0.938,1994796
+after,MELExponentialFiltration,0.656,0.245,2.045,3.804,0.741,1911900
+after,MELExponentialFiltration,0.609,0.236,2.039,4.188,0.869,1915900
+after,MELExponentialFiltration,0.621,0.238,2.074,4.324,0.988,1934760
+after,MELHolomorphicExtension,0.694,0.236,2.037,4.719,0.808,1974456
+after,MELHolomorphicExtension,0.588,0.259,2.052,4.479,0.842,1986304
+after,MELHolomorphicExtension,0.744,0.240,2.053,4.614,0.971,1973968

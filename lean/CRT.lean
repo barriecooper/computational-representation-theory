@@ -5,20 +5,20 @@ public import CRT.CostExamples
 public import CRT.CompositionExample
 public import CRT.OperandDAGExamples
 public import CRT.UnfoldingExamples
-public import CRT.PrincipalEMLExamples
-public import CRT.PrincipalEMLScalarExamples
-public import CRT.PrincipalEMLScaleExamples
-public import CRT.PrincipalEMLDiskPowerExamples
-public import CRT.PrincipalEMLPeriodicityExamples
+public import CRT.Examples.Analytic.EML.Examples
+public import CRT.Examples.Analytic.EML.ScalarExamples
+public import CRT.Examples.Analytic.EML.ScaleExamples
+public import CRT.Examples.Analytic.EML.DiskPowerExamples
+public import CRT.Examples.Analytic.EML.PeriodicityExamples
 
-public import CRT.HolomorphicEMLODEExamples
+public import CRT.Examples.Analytic.EML.ODEExamples
 
-public import CRT.HolomorphicEMLLogBound
+public import CRT.Analytic.EML.LogBound
 
-public import CRT.PrincipalEMLBinaryScale
-public import CRT.PrincipalEMLLogDiskPower
-public import CRT.PrincipalEMLBoundary
-public import CRT.PrincipalEMLExhaustion
+public import CRT.Analytic.EML.BinaryScale
+public import CRT.Analytic.EML.Results.LogDiskPower
+public import CRT.Analytic.EML.Boundary
+public import CRT.Analytic.EML.Exhaustion
 
 public import CRT.PolynomialLift
 public import CRT.PolynomialLiftDegree
@@ -32,11 +32,13 @@ public import CRT.PresentationContraction
 
 public import CRT.Sections
 public import CRT.IntrinsicCost
-public import CRT.HolomorphicSections
+public import CRT.Analytic.Sections.Results.LogIdentity
 public import CRT.PolynomialCircuit
 public import CRT.PolynomialLocalGlobal
-public import CRT.MELPowerCost
-public import CRT.MELArithmeticControls
+public import CRT.Analytic.MEL.PowerCost
+public import CRT.Analytic.MEL
+public import CRT.Analytic.MEL.Results.PowerEight
+public import CRT.Controls.Analytic.MEL.ArithmeticControls
 public import CRT.Algebraic.Geometry.WeightedChartLiftCost
 public import CRT.Algebraic.Programs.SemanticSupportOverlap
 public import CRT.Algebraic.Geometry.GradedChartCompatibility
@@ -58,16 +60,16 @@ public import CRT.Algebraic.Deformation.Results.SquareDirections
 public import CRT.Algebraic.Deformation.Results.JointSquare
 public import CRT.Algebraic.Deformation.Ramification
 public import CRT.Algebraic.Geometry.Results.ChartObstructionGluing
-public import CRT.MELLogCopyCoherence
+public import CRT.Analytic.MEL.LogCopyCoherence
 public import CRT.DiamondHom
 public import CRT.DiamondPathAlgebra
 public import CRT.DiamondSourceResolution
 public import CRT.DiamondSimpleHom
 public import CRT.DiamondDualChecks
-public import CRT.MELMultivariateControls
-public import CRT.MELAnnulusControl
-public import CRT.MELThreeGateRigidity
-public import CRT.MELShiftedPowers
+public import CRT.Controls.Analytic.MEL.MultivariateControls
+public import CRT.Analytic.MEL.Results.AnnulusControl
+public import CRT.Analytic.MEL.Results.ThreeGateRigidity
+public import CRT.Analytic.MEL.Results.ShiftedPowers
 public import CRT.BooleanCircuit
 public import CRT.BoundedSAT
 public import CRT.BoundedSATCost
