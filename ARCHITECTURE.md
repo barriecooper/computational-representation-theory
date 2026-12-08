@@ -9,8 +9,14 @@ The Lean package exposes the aggregate [`Incidence` import](lean/Incidence.lean)
 | Assignment gluing and boundaries | `Incidence.Pushout`, `Incidence.Sections`, `Incidence.HolomorphicSections` |
 | Ranked analytic witnesses and cost | `Incidence.PrincipalEML`, `Incidence.PrincipalEMLLogDiskPower`, `Incidence.MulExpLog` |
 | Polynomial lifts and specialization | `Incidence.PolynomialLift`, `Incidence.PartitionWitness`, `Incidence.Specialization` |
+| Projective charts, graded spans and ramification | [Weighted chart lifts](lean/Incidence/WeightedChartLiftCost.lean), [graded support](lean/Incidence/GradedChartSupport.lean), [input-lift obstructions](lean/Incidence/ProductWitnessRamification.lean) |
+| Coefficient deformation and replay | [Coefficient jets](docs/mathematics/incidence/witness-coefficient-tangents.md), [joint replay](lean/Incidence/ProductWitnessJointReplay.lean), [relative obstructions](lean/Incidence/ProductWitnessRelativeObstruction.lean) |
+| Linearized quiver representations and homology | [Register quivers](lean/Incidence/ProductWitnessQuiver.lean), [diamond projective columns](lean/Incidence/DiamondProjectiveColumns.lean), [quotient homology](lean/Incidence/DiamondQuotientHomology.lean) |
 | Circuit equations and SAT | `Incidence.BooleanCircuit`, `Incidence.BoundedSAT`, `Incidence.SATSummary` |
 | Observer laws, specialization and machine pilot | `Incidence.EventExecution`, `Incidence.EventScan`, `Incidence.EventErasure`, `Incidence.EventErasureCost`, `Incidence.BoundedTM0` |
+| Native bounded Post and encoded SAT | [Construction cost](lean/Incidence/NativePost/PostConstructionCost.lean), [shared-prefix joins](lean/statements/execution.md#shared-prefix-joins) |
+
+The [dependency atlas](https://github.com/barriecooper/lean-dependency-atlas) may require separate repository access. Use its extracted Lean dependency information to investigate formal imports and dependencies. The [mathematics guide](docs/mathematics/README.md) follows curated connections between models, examples and open questions.
 
 For executable presentations, define semantic events in the authoritative implementation and derive specialized runners from observer support where the checked staging interfaces apply. Distinguish fuelled transition runs from structural scans. Keep declared tariffs, native measurements and bit-complexity claims separate. [Observer laws](docs/mathematics/execution/event-observer-laws.md)
 

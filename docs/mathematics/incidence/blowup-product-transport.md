@@ -9,9 +9,9 @@ Lean checks the following composition. Given a shared block of $k$ products in $
 ## The incidence surface and its charts
 
 After cancelling the factor $x$ from $[x^2:xy]$, the affine chart $z=1$ of the projective plane still has a base point at the origin. Consider the incidence surface
-$$
+```math
 B=\{(x,y,[a:b])\mid xb=ya\},
-$$
+```
 where directions are nonzero pairs modulo nonzero scalar multiplication. The projection forgets the direction and the lifted reading returns it. Off the origin the fibre has the unique direction $[x:y]$. Over the origin the fibre is the whole projective line.
 
 The chart $a\ne0$ has parameters $(s,u)$ and point $((s,su),[1:u])$. The chart $b\ne0$ has parameters $(v,t)$ and point $((vt,t),[v:1])$. On their overlap $v=u^{-1}$ and $t=su$, with inverse $s=vt$ and $u=v^{-1}$. The exceptional locus is $s=0$ or $t=0$ in the respective charts. Each chart projection costs one product, with the matching lower bound from the degree-two output. Each chart direction has a zero-product representative because the chart parameter is a supplied input. Composing a specified $t$-product base program with either chart projection costs at most $t+1$ products.

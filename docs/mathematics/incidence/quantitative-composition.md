@@ -7,9 +7,9 @@ This note develops stage 3 of the [research programme](../../research/programme.
 ## Exact unfolding counts
 
 Use the finite DAG construction of the [folding note](folding-and-sections.md#folding-and-finite-unfolding), with an indexed list of outputs. Let $o(v)$ count output indices selecting $v$. Write the operand positions of the gate producing $w$ as $i$, with source vertex $p(w,i)$. For each vertex, compute
-$$
+```math
 m(v)=o(v)+\sum_{(w,i):\,p(w,i)=v}m(w)
-$$
+```
 in reverse topological order, from outputs towards operands. Each copy starts at an output index or extends a unique path to a gate copy by one ordered operand position. These alternatives are disjoint, proving that $m(v)$ counts the output-indexed paths ending at $v$, with repeated operand positions counted separately. It is zero outside the output cones. For a shared leaf the number counts paths and need not equal the number of stored leaf vertices.
 
 The exact number of unfolded gates is $\sum_{v\text{ a gate result}}m(v)$. In the incidence cost model, let $a(v)$ be the weight of the result vertex and $b(v)$ the weight of its producing occurrence. Their total contribution is $\sum_v m(v)(a(v)+b(v))$ over gate results. Add each retained shared leaf's vertex weight once, and each retained scalar point constraint's occurrence weight once. A literal forest with copied leaves instead contributes $m(v)$ times each copied leaf cost, plus any separately retained interface data. Boundary maps, scalar encodings and any branch or coherence description require their own accounting. The recurrence holds for zero weights, but a weighted budget with zero-weight gates need not bound the number of gates or the depth.
@@ -36,13 +36,13 @@ A useful special case is functional composition. Take compatible typed input, in
 
 ## Observable filtrations
 
-For fixed input and output spaces, allowed presentations, and integer costs as above, let $F_n(U)$ comprise the observables having a witness on $U$ of cost at most $n$. Restriction of a section preserves its presentation, so these are increasing subpresheaves of the ambient sheaf of holomorphic maps. The local cost at $x$ is the infimum of $\kappa(V,f|_V)$ over open neighbourhoods $V$ of $x$ in $U$. It is at most $\kappa(U,f)$ by restriction, and so is its supremum over $x$. Finite local infima are attained as integer costs. Thus uniformly bounded local cost is precisely membership in $F_n^\#$ for some fixed $n$, where $F_n^\#$ is the sheafification. Indeed, maps locally in $F_n$ form a subsheaf of the ambient sheaf. Any map from $F_n$ to a sheaf extends uniquely there by applying it to a local cover and gluing the resulting compatible family.
+For fixed input and output spaces, allowed presentations, and integer costs as above, let $F_n(U)$ comprise the observables having a witness on $U$ of cost at most $n$. Restriction of a section preserves its presentation, so these are increasing subpresheaves of the ambient sheaf of holomorphic maps. The local cost at $x$ is the infimum of $\kappa(V,f|_V)$ over open neighbourhoods $V$ of $x$ in $U$. It is at most $\kappa(U,f)$ by restriction, and so is its supremum over $x$. Finite local infima are attained as integer costs. Thus uniformly bounded local cost is precisely membership in $F_n^{\sharp}$ for some fixed $n$, where $F_n^{\sharp}$ is the sheafification. Indeed, maps locally in $F_n$ form a subsheaf of the ambient sheaf. Any map from $F_n$ to a sheaf extends uniquely there by applying it to a local cover and gluing the resulting compatible family.
 
 The presheaf colimit $F_{\mathrm{fin}}=\bigcup_n F_n$ is evaluated by pointwise union. Its sheafification consists of observables of pointwise finite local cost, allowing the bound to depend on the neighbourhood. Sheafification is left adjoint to inclusion and hence
 $$
-(F_{\mathrm{fin}})^\#\cong \operatorname{colim}^{\mathrm{Sh}}_n F_n^\#.
+(F_{\mathrm{fin}})^{\sharp}\cong \mathop{\mathrm{colim}}\nolimits^{\mathrm{Sh}}_n F_n^{\sharp}.
 $$
-The sheaf colimit may require another sheafification of the presheaf union. In particular the pointwise union $\bigcup_n F_n^\#(U)$ encodes a uniform local bound, while the value of the sheaf colimit can include sections with no uniform bound on $U$. On a quasi-compact domain a finite subcover gives a uniform bound by taking the maximum of the local bounds used. Even then this reasoning does not give a global witness.
+The sheaf colimit may require another sheafification of the presheaf union. In particular the pointwise union $\bigcup_n F_n^{\sharp}(U)$ encodes a uniform local bound, while the value of the sheaf colimit can include sections with no uniform bound on $U$. On a quasi-compact domain a finite subcover gives a uniform bound by taking the maximum of the local bounds used. Even then this reasoning does not give a global witness.
 
 ## Strict gaps in total polynomial circuits
 

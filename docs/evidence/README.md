@@ -2,6 +2,10 @@
 
 Use this record to trace checked claims to their accepted revisions and to distinguish source inspection, review and pinned verification. Browse the [mathematical topics](../mathematics/README.md) for exposition and the [research notebook](../research/notebook/README.md) for dated decisions. [Documentation guide](../README.md)
 
+## Integrated verification baseline
+
+The [accepted PR #204 head](https://github.com/barriecooper/computational-representation-theory/commit/df983d80929cb4a3db198569dc82307da8c86933), integrated in [main revision d4983caa](https://github.com/barriecooper/computational-representation-theory/commit/d4983caa537846819ef8a4218e498a5d65a1324e), includes the five mathematical topics indexed here. Its [Lean verification run](https://github.com/barriecooper/computational-representation-theory/actions/runs/48007990558) is a receipt for that exact PR head. Use the topical records for individual claims and the [Lean guide](../../lean/README.md#use-a-module-from-another-lean-project) for same-pin downstream use.
+
 ## Compact affine boundary summaries
 
 Issue #163 checks dense affine elimination with lifting, quadratic summary bounds and a matched witness-fiber comparison. [Calibration, controls and literature](../mathematics/boolean-sat/affine-row-calibration.md)
@@ -316,7 +320,7 @@ and witness classes. Cyclic rescaling and row swap were deferred. [Review](https
 
 ### Connected intrinsic circuit gap
 
-Issue #110 starts from the accepted PR #109 merge `1a1c2eba035ad1996c46de3fe7b72adb1540455d`. The certificate uses all finite ranked DAGs in the approved multiplication, exponential and relational-logarithm model. It proves point and local costs two and global cost three for $x^8$ on the punctured plane. The direct identity and total polynomial controls are checked separately. The unbounded-family argument remains in prose. [Issue #110](https://github.com/barriecooper/computational-representation-theory/issues/110) · [Theorem map](../../lean/README.md#connected-multiplication-exponential-logarithm-gap)
+Issue #110 starts from the accepted PR #109 merge `1a1c2eba035ad1996c46de3fe7b72adb1540455d`. The certificate uses all finite ranked DAGs in the approved multiplication, exponential and relational-logarithm model. It proves point and local costs two and global cost three for $x^8$ on the punctured plane. The direct identity and total polynomial controls are checked separately. The unbounded-family argument remains in prose. [Issue #110](https://github.com/barriecooper/computational-representation-theory/issues/110) · [Exact-head verification](https://github.com/barriecooper/computational-representation-theory/actions/runs/46996286797) · [Theorem map](../../lean/README.md#connected-multiplication-exponential-logarithm-gap)
 
 ### Principal EML cancellation and finite counting on the radius-one disk
 
@@ -370,7 +374,7 @@ The open mathematical boundaries include the positive-power radius-one residual-
 
 Checked the status language in the destination notes against their corresponding statement pages and the historical evidence. The incidence, folding and quantitative notes now distinguish concrete checked gluing, descent and cost from categorical prose. The principal power notes distinguish fixed-disk and boundary theorems from the historical constructions. The programme now records finite cancellation and counting as checked, with the asymptotic derivation in prose. The implicit, block and specialization notes distinguish checked fixed algebraic controls from analytic germ and family arguments. The older global EML prose retains its own witness conventions. The erasure note now points to the accepted machine pilot and subsequent reuse gate. The [reviewed documentation revision](https://github.com/barriecooper/computational-representation-theory/tree/6ed0ff7ea6ed2559dc2b878aaaa1230fc3007068) preserves the prior wording.
 
-- **Mathematician.** Follow the README shared square to the gluing path, then the two- and three-gate constructions and their exact [local](../../lean/Incidence/MulExpLog.lean#L543) and [global](../../lean/Incidence/MulExpLog.lean#L435) cost statements.
+- **Mathematician.** Follow the README shared square to the gluing path, then the two- and three-gate constructions and their exact [local](../../lean/Incidence/MulExpLog.lean#L605) and [global](../../lean/Incidence/MulExpLog.lean#L474) cost statements.
 - **Lean user.** Follow the [checkout commands](../../lean/README.md#reproduce-the-verification), run the [Euclid example](../../lean/README.md#run-a-small-example), and use the [erasure API](../../lean/statements/execution.md#declared-support-and-erasure) to reach the checked countdown example. The Euclid code was also run from a new same-pin source consumer with the existing cache.
 - **Contributor.** Start at the [documentation guide](../README.md), follow the [contributor guide](../contributing/README.md) to the requirements for a correction or example and the commissioned review workflow. Independent use and rights are covered separately in the contributor guide.
 

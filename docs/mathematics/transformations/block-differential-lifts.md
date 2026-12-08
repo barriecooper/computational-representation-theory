@@ -15,13 +15,13 @@ Simultaneously order the paired rows and columns by a topological ordering of th
 Let $P_i$ be the incoming neighbours of $i$ in the condensation graph. Define polynomial expressions in order by
 $$
 W_i=F_{i,x}+\sum_{j\in P_i}J_{ij}V_j,\qquad
-V_i=-R_i\operatorname{adj}(J_{ii})W_i .
+V_i=-R_i\mathop{\mathrm{adj}}(J_{ii})W_i .
 $$
 After defining the $V_i$, set
-$$
+```math
 H_i=\Delta_{i,x}+\sum_{j\in P_i\cup\{i\}}D_{y_j}\Delta_i\,V_j,
 \qquad (\dot x,\dot y_i,\dot R_i)=(1,V_i,-R_i^2H_i).
-$$
+```
 The determinant depends only on variables already appearing in the block residual, so the listed directions include all contributions. The diagonal term uses the already defined algebraic expression $V_i$. No definition of a velocity requires any $\dot R_j$.
 
 Set $C_i=R_i\Delta_i-1$. Along every ambient trajectory, the chain rule gives $\dot\Delta_i=H_i$, and the product rule and adjugate identity yield
@@ -39,9 +39,9 @@ Count the input coordinate, the $m=\sum_i s_i$ internal coordinates and one reci
 $\dot y_i=p_{i,x}+\sum_{j\in P_i}p_{i,y_j}V_j$. Constant determinant blocks can also have size greater than one.
 
 Assume the residuals in block $i$ have total degree at most $d_i$. On the regular locus $d_i\ge1$. Put $q_i=d_i-1$, $a_i=s_i q_i$, and $w_i=a_i+\epsilon_i$. Use total degree in the retained ambient coordinates, ignoring zero polynomials in upper bounds. Set
-$$
+```math
 M_i=\max(\{0\}\cup\{L_j:j\in P_i\}),\qquad L_i=w_i+M_i .
-$$
+```
 Entries of $J_{ij}$ and $F_{i,x}$ have degree at most $q_i$. The adjugate has degree at most $(s_i-1)q_i$ by minor expansion, including the empty minor $1$. Hence $\deg W_i\le q_i+M_i$ and induction gives $\deg V_i\le L_i$. The recurrence for $L_i$ is the maximum sum of vertex weights on any directed path ending at $i$, allowing a singleton path. For a retained reciprocal let $\delta_i=\deg\Delta_i$, with $1\le\delta_i\le a_i$. Then
 $$
 \deg\dot R_i\le 2+(\delta_i-1)+L_i=\delta_i+1+L_i .
@@ -52,9 +52,9 @@ For the global reciprocal lift the same block row estimates bound the determinan
 
 ## Diagonal block inverse variant
 
-Use $s_i^2$ entries of $B_i$ for each diagonal block and replace $V_i$ by $-B_iW_i$ in the same order. Set $K_i=(J_{ii})_x+\sum_{j\in P_i\cup\{i\}} D_{y_j}J_{ii}[V_j]$, and $\dot B_i=-B_iK_iB_i$. Then $E_i=B_iJ_{ii}-I$ satisfies $\dot E_i=-B_iK_iE_i$, and $\dot F_i=(I-J_{ii}B_i)W_i$. With $E_i=0$, a square left inverse is also a right inverse, so consistency and the same germ correspondence follow.
+Use $s_i^2$ entries of $B_i$ for each diagonal block and replace $V_i$ by $-B_iW_i$ in the same order. Set $`K_i=(J_{ii})_x+\sum_{j\in P_i\cup\{i\}} D_{y_j}J_{ii}[V_j]`$, and $\dot B_i=-B_iK_iB_i$. Then $E_i=B_iJ_{ii}-I$ satisfies $\dot E_i=-B_iK_iE_i$, and $\dot F_i=(I-J_{ii}B_i)W_i$. With $E_i=0$, a square left inverse is also a right inverse, so consistency and the same germ correspondence follow.
 
-The raw dimension is $1+m+\sum_i s_i^2$. Constant invertible diagonal matrices can be substituted and omitted. For degree stratification use $T_i=q_i+b_i+\max(\{0\}\cup\{T_j:j\in P_i\})$ with $b_i=1$ for a stored inverse and $0$ for a substituted constant matrix. Then $\deg V_i\le T_i$. For nonconstant $J_{ii}$, $q_i\ge1$ and $\deg \dot B_i\le q_i+1+T_i$ by differentiating entries and counting the two inverse factors. Stored constant matrices have zero derivative. The full inverse in the preceding note instead uses $1+m+m^2$ coordinates and degree at most $2d$ for $d=\max_i d_i\ge2$, since every velocity uses a single multiplication by the full inverse. Independent blocks satisfy the same degree bound for the block inverse construction with fewer coordinates whenever there is more than one block. Long chains can lose this degree advantage. Storing the full inverse incorporates off-diagonal effects into state, whereas the block inverse still propagates them in the velocity expressions.
+The raw dimension is $1+m+\sum_i s_i^2$. Constant invertible diagonal matrices can be substituted and omitted. For degree stratification use $`T_i=q_i+b_i+\max(\{0\}\cup\{T_j:j\in P_i\})`$ with $b_i=1$ for a stored inverse and $0$ for a substituted constant matrix. Then $\deg V_i\le T_i$. For nonconstant $J_{ii}$, $q_i\ge1$ and $\deg \dot B_i\le q_i+1+T_i$ by differentiating entries and counting the two inverse factors. Stored constant matrices have zero derivative. The full inverse in the preceding note instead uses $1+m+m^2$ coordinates and degree at most $2d$ for $d=\max_i d_i\ge2$, since every velocity uses a single multiplication by the full inverse. Independent blocks satisfy the same degree bound for the block inverse construction with fewer coordinates whenever there is more than one block. Long chains can lose this degree advantage. Storing the full inverse incorporates off-diagonal effects into state, whereas the block inverse still propagates them in the velocity expressions.
 
 ## Representation costs
 

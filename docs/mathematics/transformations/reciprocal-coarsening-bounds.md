@@ -20,7 +20,7 @@ there are no reading-value rows in this complex.
 Take an ordered partition $\mathcal G=(G_1,\ldots,G_m)$ of the pair
 indices, with each list in increasing order, the groups ordered by their
 least elements, and $1\le |G_j|\le h$ for $h\ge1$. Put
-$P_j=\prod_{i\in G_j}\delta_i$, $C_i=\prod_{\ell\in G_j\setminus\{i\}}\delta_\ell$
+$P_j=\prod_{i\in G_j}\delta_i$, $`C_i=\prod_{\ell\in G_j\setminus\{i\}}\delta_\ell`$
 for $i\in G_j$, and $P=\prod_i\delta_i=\prod_jP_j$.
 Both presentations keep the original pair order and append their
 reciprocal slots and reciprocal rows in pair or group order, respectively.
@@ -52,14 +52,14 @@ $$
 send consistent points to consistent points, leaving $y$ unchanged.
 In fact $P_j a_j=\prod_{i\in G_j}(1+e_i)$ and
 $\delta_i b_i=1+g_j$. If $e=0$, substituting $s=a(r)$ gives
-$b_i=r_i\prod_{\ell\ne i,\,\ell\in G_j}(1+e_\ell)=r_i$.
+$`b_i=r_i\prod_{\ell\ne i,\,\ell\in G_j}(1+e_\ell)=r_i`$.
 If $g=0$, substituting $r=b(y,s)$ gives
 $a_j=s_j(P_js_j)^{|G_j|-1}=s_j$. The maps and these identities commute
 with every algebra map.
 
 Here is also a polynomial certificate on the overlap with both sets of
 slots. Put $T_j=\prod_{i\in G_j}(1+e_i)-1$. In the specified order,
-$T_j=\sum_i e_i\prod_{\ell<i,\,\ell\in G_j}(1+e_\ell)$.
+$`T_j=\sum_i e_i\prod_{\ell<i,\,\ell\in G_j}(1+e_\ell)`$.
 Then $g_j=P_j(s_j-a_j)+T_j$ and $s_j-a_j=a_j g_j-s_j T_j$.
 Also $e_i=\delta_i(r_i-b_i)+g_j$ and
 $r_i-b_i=b_i e_i-r_i g_j$. Thus $(F,e,s-a)$, $(F,e,g)$ and
@@ -83,10 +83,10 @@ the derivative of the inverse in the localized coordinate ring.
 At compatible points in $B$, denote either endpoint by $E$. Let $L_E$
 be its diagonal pivot on the reciprocal rows and $D_E$ the derivative
 of its inverse graph, so
-$$
+```math
 D_S w=(-Q_i^2\,d\delta_i(w_i))_i,\qquad
 D_G w=(-S_j^2\sum_{i\in G_j}C_i\,d\delta_i(w_i))_j.
-$$
+```
 The differential is $d_E(w,z)=(Jw,L_E(z-D_Ew))$. In the notation of
 PR #87 the projection $p_E$ selects the pair slots or pair rows in
 either degree. Its section $i_E$ is $(w,D_Ew)$ in degree zero and
@@ -107,14 +107,14 @@ $$
 The corrections vanish on the respective solution functors. For an
 arbitrary source direction $(w,z)$, differentiating $a_j$ at
 consistency gives
-$$
+```math
 (D_Gw)_j+\sum_{i\in G_j}\Bigl(\prod_{\ell\in G_j\setminus\{i\}}Q_\ell\Bigr)
   (z_i-(D_Sw)_i).
-$$
+```
 Indeed $a_j$ restricted to the inverse graph equals $S_j$, and its
 partial derivative in $r_i$ is the displayed complementary product.
 At consistency $de_i=\delta_i(z_i-(D_Sw)_i)$ and
-$a_j\delta_i=\prod_{\ell\in G_j\setminus\{i\}}Q_\ell$.
+$`a_j\delta_i=\prod_{\ell\in G_j\setminus\{i\}}Q_\ell`$.
 The derivative of the correction subtracts exactly the sum. In the
 reverse direction $b_i$ restricted to the inverse graph equals $Q_i$.
 On a grouped direction $(w,z)$ its derivative is

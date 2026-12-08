@@ -13,7 +13,7 @@ field component and agrees with $D_U P=\sum_i U_i\partial_i P$.
 
 | Lift | Field and defect | Checked ambient identities |
 | --- | --- | --- |
-| Reciprocal | $V=-R\operatorname{adj}(J)F_x$, $H=\Delta_x+D_y\Delta\,V$, $U=(1,V,-R^2H)$, $C=R\Delta-1$ | $D_U C=-RHC$, $D_U F=-CF_x$ |
+| Reciprocal | $V=-R\mathop{\mathrm{adj}}(J)F_x$, $`H=\Delta_x+D_y\Delta\,V`$, $U=(1,V,-R^2H)$, $C=R\Delta-1$ | $D_U C=-RHC$, $D_U F=-CF_x$ |
 | Inverse matrix | $V=-BF_x$, $K=D_U J$ computed from $(1,V)$, $U=(1,V,-BKB)$, $E=BJ-I$ | $D_U E=-BKE$, $D_U F=(I-JB)F_x$ |
 
 The inverse-locus theorem evaluates the polynomials at an ambient point

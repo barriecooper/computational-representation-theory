@@ -1,6 +1,6 @@
 # Boolean circuits and bounded-interface SAT
 
-A finite ranked Boolean DAG has a unique full assignment for each input. The Tseitin encoding uses gate constraints and a required output, and existentially projecting auxiliary wires preserves satisfiability. Stored gates and encoding size have separate bounds. [Equisatisfiability](../../../lean/Incidence/BooleanCircuit.lean#L299) · [Representation and counts](boolean-circuits.md)
+A finite ranked Boolean DAG has a unique full assignment for each input. The Tseitin encoding uses gate constraints and a required output, and existentially projecting auxiliary wires preserves satisfiability. Stored gates and encoding size have separate bounds. The rank-bucket interpreter scans the numeric rank bound, which may be exponential in its binary encoding length. [Equisatisfiability](../../../lean/Incidence/BooleanCircuit.lean#L299) · [Representation and counts](boolean-circuits.md)
 
 For a small satisfiability (SAT) example, split $(a\lor b)\land(\neg b\lor c)$ into its two clauses and share only $b$. With $a=\mathrm{false}$, the left part allows only $b=\mathrm{true}$. With $c=\mathrm{false}$, the right part allows only $b=\mathrm{false}$. Both parts are satisfiable on their own, yet their tables have no common row under those boundary choices. The same join on agreed values is the basic operation in the solver. The decomposition is supplied with the input. Finding one of small width is a separate problem.
 
@@ -10,7 +10,7 @@ Given a valid tree covering the formula, the solver joins child tables on shared
 
 ## A lower bound at a fixed cut
 
-The exhibited CNF for equality of two $k$-bit blocks uses $2k$ binary clauses. An accepting rectangle across the block cut can contain at most one diagonal point. Including two would force an off-diagonal point into the rectangle. Lean checks the resulting lower bound of $2^k$ rectangles for an exact cover at that cut. The statement concerns this representation of equality and leaves other decompositions and unrestricted circuit size open. [Checked rectangle bound](../../../lean/Incidence/SATSummary.lean#L126) · [Restricted lower bounds](bounded-interface-sat.md#restricted-lower-bounds)
+The exhibited CNF for equality of two $k$-bit blocks uses $2k$ binary clauses. An accepting rectangle across the block cut can contain at most one diagonal point. Including two would force an off-diagonal point into the rectangle. Lean checks the resulting lower bound of $2^k$ rectangles for an exact cover at that cut. The statement concerns this representation of equality and leaves other decompositions and unrestricted circuit size open. These results give no P versus NP separation. [Checked rectangle bound](../../../lean/Incidence/SATSummary.lean#L126) · [Restricted lower bounds](bounded-interface-sat.md#restricted-lower-bounds)
 
 ## In this folder
 
