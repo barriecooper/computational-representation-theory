@@ -22,9 +22,9 @@ Both starting spans have dimension six and are maximal at budget two. Thus submo
 Use the weighted overlap $c=ab^n$ and $d=b^{-1}$ on $b\ne0$. For $F(a,b)=\sum_j a^j F_j(b)$, a polynomial on the opposite chart exists exactly when $\deg F_j\le nj$ for each nonzero coefficient. Lean checks the equivalent natural-degree statement, which also includes zero coefficients. The opposite row is the reflection of $F_j$ padded in the prescribed degree $nj$. A monomial $a^j b^i$ goes to $c^j d^{nj-i}$. The opposite polynomial is unique because the transition covers the locus with nonzero direction parameter, where polynomial equality determines the polynomial. This is the complex polynomial chart calculation underlying the projective-line graded section ring. [Checked compatibility and reversal](../../../lean/Incidence/GradedChartCompatibility.lean) · [Standard charts](https://stacks.math.columbia.edu/tag/01ND) · [Line bundles on Proj](https://stacks.math.columbia.edu/tag/01MM)
 
 The compatible first-chart polynomials through transverse degree $D$ form $W(n,D)$ with independent monomial basis indexed by $0\le j\le D$ and $0\le i\le nj$. Their dimension is
-$$
+```math
 N=\sum_{j=0}^D(nj+1)=(D+1)+n\,D(D+1)/2.
-$$
+```
 Products of compatible polynomials through degrees $D$ and $E$ lie in the space through degree $D+E$. Each finite space has exact support cost $\max(N-2,0)$. A supporting program also provides the direction input $b$, which is independent of the whole basis. The dimension ceiling $3+t$ therefore gives the lower bound $N+1\le3+t$. For the upper bound, start with $a$ and form one successive transverse power per new row. Within each row multiply by $b$ successively. The constant row costs zero and the row beginning with $a$ uses its supplied input; the other rows have one product per entry. This builds a single shared block. [Exact graded support](../../../lean/Incidence/GradedChartSupport.lean)
 
 ## Power transport and unbounded chains

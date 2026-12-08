@@ -83,10 +83,10 @@ the derivative of the inverse in the localized coordinate ring.
 At compatible points in $B$, denote either endpoint by $E$. Let $L_E$
 be its diagonal pivot on the reciprocal rows and $D_E$ the derivative
 of its inverse graph, so
-$$
+```math
 D_S w=(-Q_i^2\,d\delta_i(w_i))_i,\qquad
 D_G w=(-S_j^2\sum_{i\in G_j}C_i\,d\delta_i(w_i))_j.
-$$
+```
 The differential is $d_E(w,z)=(Jw,L_E(z-D_Ew))$. In the notation of
 PR #87 the projection $p_E$ selects the pair slots or pair rows in
 either degree. Its section $i_E$ is $(w,D_Ew)$ in degree zero and
@@ -107,10 +107,10 @@ $$
 The corrections vanish on the respective solution functors. For an
 arbitrary source direction $(w,z)$, differentiating $a_j$ at
 consistency gives
-$$
+```math
 (D_Gw)_j+\sum_{i\in G_j}\Bigl(\prod_{\ell\in G_j\setminus\{i\}}Q_\ell\Bigr)
   (z_i-(D_Sw)_i).
-$$
+```
 Indeed $a_j$ restricted to the inverse graph equals $S_j$, and its
 partial derivative in $r_i$ is the displayed complementary product.
 At consistency $de_i=\delta_i(z_i-(D_Sw)_i)$ and

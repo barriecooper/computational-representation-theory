@@ -18,10 +18,10 @@ The local coefficient map $B_v$ evaluates the varied forms on the baseline basis
 
 The actual chronological register derivative satisfies $\delta R=A\delta R+B\delta c$, and the actual readout derivative is $C\delta R+D\delta f$. A length-$k$ path must advance by at least $k$ stages. Lean checks the corresponding vanishing of matrix entries, $A^t=0$ including the empty program, and the weighted path recurrence by summing over the last earlier vertex. Length-zero paths act by the identity. Thus
 
-$$
+```math
  S=\sum_{k<t}A^k,\qquad S(I-A)=(I-A)S=I,\qquad
  J(\delta c,\delta f)=CSB\,\delta c+D\,\delta f.
-$$
+```
 
 The existing split-contraction interface checks that the register state residual alone contracts to the empty complex with homotopy `S`. In the earlier based equation complex, $I-A$ solves the homogeneous state residuals once sources are supplied. Here the image of the subsequent map to outputs can still be proper. This explains why elimination of state variables does not eliminate coefficient lifting obstructions. [Checked transfer and path recurrence](../../../lean/Incidence/ProductWitnessQuiver.lean) · [Based equations and contraction](deformation-and-obstruction.md) · [Presentation contractions](../../../lean/Incidence/PresentationContraction.lean)
 

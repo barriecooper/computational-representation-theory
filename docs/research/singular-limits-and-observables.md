@@ -28,9 +28,9 @@ In $A=\mathbb C[t,x,y]$, let $I$ be the residual ideal. The punctured constraint
 
 Let $z=\Phi(t,x,y)$ be a holomorphic change of internal coordinates on the punctured region, with inverse $y=\Psi(t,x,z)$. Along $x'=1,\ t'=0$, an internal velocity $V$ gives
 
-$$
+```math
 z'=\Phi_x(t,x,\Psi)+D_y\Phi(t,x,\Psi)\,V(t,x,\Psi,\text{auxiliaries}).
-$$
+```
 
 In particular $z_i=t^{k_i}y_i$ gives $`z_i'=t^{k_i}V_i(t,x,(t^{-k_j}z_j)_j,\text{auxiliaries})`$. With old auxiliary slots retained, a term $`t^a x^b y^\alpha`$ times an auxiliary monomial in $`V_i`$ acquires exponent $`a+k_i-\sum_j k_j\alpha_j`$. Auxiliary changes obey the same chain rule. The initial values must also change, including $`z(t,x_*)=\Phi(t,x_*,y_t(x_*))`$ and any newly reconstructed reciprocals or inverses. Pullback of the residual gives $D_z(F\circ\Psi)=J D_z\Psi$. In the power rescaling its determinant for the full square system is $t^{-\sum_j k_j}\det J$ at the substituted state, before any row operations. The corresponding full reciprocal acquires the factor $t^{\sum_j k_j}$; multiplying residual rows by additional powers changes this factor accordingly. Negative exponents can survive, and nonlinear changes can introduce nonpolynomial terms or change degree.
 
@@ -49,11 +49,11 @@ Count $n$ with the clock and all internal coordinates and raw reciprocal slots, 
 
 Take $tu=x+v^2,\ v=(tu)^2$ and rescale by $z=tu,\ w=v$. The resulting system $z=x+w^2,\ w=z^2$ is regular at the origin and has a holomorphic branch there by the implicit function theorem. Choose a fixed small $x$-disk on which $1-4zw\ne0$. For $t\ne0$, $u=z/t,\ v=w$ gives a regular branch on that same disk, with initial $(u,v)=(0,0)$ at $x=0$. The two variables form one SCC for every $t\ne0$, with
 
-$$
+```math
 J=\begin{pmatrix}t&-2v\\-2t^2u&1\end{pmatrix},
 \qquad
 \Delta=t(1-4tuv).
-$$
+```
 
 The raw one-block velocities are
 

@@ -11,9 +11,9 @@ The winding argument from the preceding note extends every reachable wire of a g
 Use the following one-variable case of Borel–Narasimhan exponential independence. If $f_1,\ldots,f_m$ are entire and the pairwise differences are nonconstant, the functions $\exp(f_i)$ are linearly independent over $\mathbb C[x]$. In Brownawell's Theorem 1, one takes the order parameter zero, since polynomial coefficients have order zero. The exponent zero may be included as a representative for the constants. Thus a finite sum of exponential terms with constant coefficients and a polynomial part can be compared by grouping exponents modulo additive constants. Within each group, $\exp(f+c)=\exp(c)\exp(f)$ gives the combined coefficient. After this grouping the polynomial part and every remaining nonconstant exponential coefficient are uniquely determined for the chosen representatives. See the [source audit](../../evidence/README.md#global-eml-sources).
 
 Order the reachable wires topologically. Each entire wire has an expansion
-$$
+```math
 b+\sigma x+\sum_j c_j\exp(f_j),\qquad \sigma\in\{0,1,-1\},
-$$
+```
 with constant coefficients and with each $f_j$ an earlier wire. Constant exponents may be absorbed in $b$. The assertion holds for the input and scalar leaves. To prove the gate case, take the expansion of its nowhere-zero right operand $v$ and compare it with $\exp(h)$ for the chosen entire log. If $h$ is constant, the log is itself a constant. If $h$ is nonconstant, the coefficient on its exponential class must cancel against a term in $v$: otherwise the difference $v-\exp(h)=0$ violates independence. Hence $h=f_j+c$ for an earlier wire $f_j$ in the expansion of $v$. This step uses the exact identity and applies to arbitrary entire right operands produced by the circuit, including nested exponentials with cancellation.
 
 The gate output is $\exp(u)-h$. In the constant case its polynomial slope is zero, and in the nonconstant case it is the negative of the slope of $f_j$. Its exponential terms have earlier wire exponents, including $u$ when nonconstant. This completes the induction. If a wire is a polynomial, independence against the constant exponent forces every nonconstant exponential group to cancel. Its polynomial therefore has the form $b+\sigma x$.

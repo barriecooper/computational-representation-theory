@@ -7,9 +7,9 @@ This note develops stage 3 of the [research programme](../../research/programme.
 ## Exact unfolding counts
 
 Use the finite DAG construction of the [folding note](folding-and-sections.md#folding-and-finite-unfolding), with an indexed list of outputs. Let $o(v)$ count output indices selecting $v$. Write the operand positions of the gate producing $w$ as $i$, with source vertex $p(w,i)$. For each vertex, compute
-$$
+```math
 m(v)=o(v)+\sum_{(w,i):\,p(w,i)=v}m(w)
-$$
+```
 in reverse topological order, from outputs towards operands. Each copy starts at an output index or extends a unique path to a gate copy by one ordered operand position. These alternatives are disjoint, proving that $m(v)$ counts the output-indexed paths ending at $v$, with repeated operand positions counted separately. It is zero outside the output cones. For a shared leaf the number counts paths and need not equal the number of stored leaf vertices.
 
 The exact number of unfolded gates is $\sum_{v\text{ a gate result}}m(v)$. In the incidence cost model, let $a(v)$ be the weight of the result vertex and $b(v)$ the weight of its producing occurrence. Their total contribution is $\sum_v m(v)(a(v)+b(v))$ over gate results. Add each retained shared leaf's vertex weight once, and each retained scalar point constraint's occurrence weight once. A literal forest with copied leaves instead contributes $m(v)$ times each copied leaf cost, plus any separately retained interface data. Boundary maps, scalar encodings and any branch or coherence description require their own accounting. The recurrence holds for zero weights, but a weighted budget with zero-weight gates need not bound the number of gates or the depth.

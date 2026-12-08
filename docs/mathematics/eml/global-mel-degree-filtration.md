@@ -19,13 +19,13 @@ On the punctured disk, $\exp(L-K)=z^r$, so differentiation gives $(L-K)'(z)=r/z$
 ## Exponential independence and two consequences
 
 Use the polynomial-coefficient statement given on p. 2402 of Eremenko and Rubel. For nonzero complex polynomials $p_j$ and entire $g_j$, linear dependence over $\mathbb C$ among the functions $p_j\exp(g_j)$ forces two of the exponentials $\exp(g_j)$ to be proportional by a nonzero constant. The exponents may be arbitrary entire functions. Proportionality holds exactly when the exponent difference is constant. In one direction this follows from the exponential addition formula. In the other direction differentiate the nonzero constant $\exp(g_j-g_k)$ to see that $(g_j-g_k)'=0$. An equivalent form sufficient here is
-$$
+```math
 \begin{gathered}
 g_1,\ldots,g_m\text{ entire and pairwise distinct},\qquad g_j(0)=0,\\
 \sum_{j=1}^m p_j(z)\exp(g_j(z))=0\quad\text{for all }z\in\mathbb C
 \quad\Longrightarrow\quad p_j=0\text{ for all }j.
 \end{gathered}
-$$
+```
 To deduce this form, discard any zero coefficients first. The surviving family would otherwise have a nontrivial dependence with scalar coefficients all one, and normalization at zero rules out proportional distinct exponentials. [Eremenko–Rubel, *On the Zero Sets of Certain Entire Functions*, p. 2402](https://www.math.purdue.edu/~eremenko/dvi/rubel.pdf#page=2)
 
 Let $W$ be a complex vector space of entire functions containing the constants. Write $\mathcal E_D(W)$ for the functions admitting a finite sum of terms $p(z)\exp(g(z))$ with $g\in W$ and $\deg p\le D$. Allow zero polynomial coefficients and the empty sum. To put a sum in normal form, replace $g$ by $g-g(0)$ and multiply $p$ by $\exp(g(0))$. Combine equal normalized exponents and discard zero polynomials. The exponents stay in $W$, and grouping preserves the degree cap. Applying independence to the difference of two normal forms shows that at each normalized exponent their polynomial coefficients agree, treating missing terms as zero. In particular the zero function has empty normal form.

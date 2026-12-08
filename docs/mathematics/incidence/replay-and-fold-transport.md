@@ -8,9 +8,9 @@ Let $S$ be a $k$-product source program over $s$ input coordinates. For each of 
 
 Freezing the prefix means its coefficient direction is zero and its supplied readouts stay fixed. The same slot formula defines a linear map $L$ on every target coefficient direction, including variations of baseline zero slots and of readout coefficients. Lean verifies the actual register and tuple baselines and the evaluation identity over dual numbers. In particular, writing $`\phi_*`$ for componentwise substitution on the output polynomial tuple,
 
-$$
+```math
 J_{\mathrm{replay}}L=\phi_*J_P .
-$$
+```
 
 This gives the forward kernel map, the forward map on the obstruction quotients by the corresponding images, and transport of a lift with its specified coefficient direction. If $\phi$ is injective, the converse kernel and liftability tests hold for the transported directions. The replay program has additional permitted directions, including through the source block. These tests concern the image reached by $L$.
 

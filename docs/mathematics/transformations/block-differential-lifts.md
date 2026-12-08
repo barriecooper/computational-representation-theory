@@ -18,10 +18,10 @@ W_i=F_{i,x}+\sum_{j\in P_i}J_{ij}V_j,\qquad
 V_i=-R_i\mathop{\mathrm{adj}}(J_{ii})W_i .
 $$
 After defining the $V_i$, set
-$$
+```math
 H_i=\Delta_{i,x}+\sum_{j\in P_i\cup\{i\}}D_{y_j}\Delta_i\,V_j,
 \qquad (\dot x,\dot y_i,\dot R_i)=(1,V_i,-R_i^2H_i).
-$$
+```
 The determinant depends only on variables already appearing in the block residual, so the listed directions include all contributions. The diagonal term uses the already defined algebraic expression $V_i$. No definition of a velocity requires any $\dot R_j$.
 
 Set $C_i=R_i\Delta_i-1$. Along every ambient trajectory, the chain rule gives $\dot\Delta_i=H_i$, and the product rule and adjugate identity yield
@@ -39,9 +39,9 @@ Count the input coordinate, the $m=\sum_i s_i$ internal coordinates and one reci
 $\dot y_i=p_{i,x}+\sum_{j\in P_i}p_{i,y_j}V_j$. Constant determinant blocks can also have size greater than one.
 
 Assume the residuals in block $i$ have total degree at most $d_i$. On the regular locus $d_i\ge1$. Put $q_i=d_i-1$, $a_i=s_i q_i$, and $w_i=a_i+\epsilon_i$. Use total degree in the retained ambient coordinates, ignoring zero polynomials in upper bounds. Set
-$$
+```math
 M_i=\max(\{0\}\cup\{L_j:j\in P_i\}),\qquad L_i=w_i+M_i .
-$$
+```
 Entries of $J_{ij}$ and $F_{i,x}$ have degree at most $q_i$. The adjugate has degree at most $(s_i-1)q_i$ by minor expansion, including the empty minor $1$. Hence $\deg W_i\le q_i+M_i$ and induction gives $\deg V_i\le L_i$. The recurrence for $L_i$ is the maximum sum of vertex weights on any directed path ending at $i$, allowing a singleton path. For a retained reciprocal let $\delta_i=\deg\Delta_i$, with $1\le\delta_i\le a_i$. Then
 $$
 \deg\dot R_i\le 2+(\delta_i-1)+L_i=\delta_i+1+L_i .

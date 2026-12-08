@@ -7,10 +7,10 @@ Reviewed prose on analytic regular germs for [Issue #59](https://github.com/barr
 ## Local correspondence
 
 Let $F\in\mathbb C[x,y_1,\ldots,y_m]^m$ with $m\ge1$. Put $J=D_y F$, $\Delta=\det J$, and assume $F(x_0,y_0)=0$ and $\Delta(x_0,y_0)\ne0$. The holomorphic implicit function theorem gives a unique local graph $y(x)$ through $(x_0,y_0)$. Differentiating the constraint gives $Jy_x+F_x=0$, hence $y_x=-J^{-1}F_x$. Define the polynomial fields
-$$
+```math
 V=-R\mathop{\mathrm{adj}}(J)F_x,\qquad H=\Delta_x+D_y\Delta\, V,
 \qquad (\dot x,\dot y,\dot R)=(1,V,-R^2H).
-$$
+```
 The graph lifts to an actual holomorphic trajectory with time $t=x-x_0$ and $R(t)=1/\Delta(x(t),y(t))$. The adjugate identity gives the $y$ equation and the reciprocal rule gives the $R$ equation.
 
 Conversely, along any solution define $C=R\Delta-1$. The product and chain rules give $\dot C=-RH C$ and $\dot F=-C F_x$. On a local disk the first scalar equation has a unique solution with $C(0)=0$, namely zero. Thus $C=0$ persists by local uniqueness on each connected continuation, and $F$ stays at its initial value. Consistent data have $C=F=0$, so $\Delta$ stays nonzero wherever the lifted solution is finite. The initial value theorem for holomorphic polynomial ODEs gives existence and uniqueness in the ambient space, and projection gives the implicit graph germ. The lift and projection are inverse on the regular constraint locus and consistent trajectories. In particular, any chosen coordinate or polynomial observable in $(x,y)$ is recovered exactly. The formula is tangent even to other regular levels of $F$ when $C=0$.

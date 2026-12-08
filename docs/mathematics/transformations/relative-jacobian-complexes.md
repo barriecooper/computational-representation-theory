@@ -36,10 +36,10 @@ The chain identities follow from $di^0u=(Ju,0)$ and $p^1d(u,v)=Ju$. The componen
 
 **Schur elimination.** With variables $(y,w)$ and rows $(G,E)$, use $m,r$ variable slots and $q,r$ equation slots respectively. At the evaluation put
 
-$$
+```math
  d=\begin{pmatrix}A_0&M\\N&L\end{pmatrix},\quad L=E_w,\quad
  T=L^{-1}N,\quad Q=ML^{-1},\quad S=A_0-MT.
-$$
+```
 
 Assume $L$ is invertible over $B$. For holomorphic germs at a consistent point the implicit function theorem solves $E=0$ as $w=a(x,y)$; implicit differentiation gives $D_ya=-T$, hence $S$ is the derivative of $G(x,y,a(x,y))$. Substitute into the reading as well. Over a general ring the linear splitting needs only the unit pivot. A polynomial or rational elimination of the nonlinear system also requires a solving formula on the chosen locus.
 
@@ -87,9 +87,9 @@ If the observable is $y$, the full ordinary special fibre of $tu=0$ cannot map t
 
 **Two-block lift.** Restore the clock $x$ and take $t(y-x)=0,\ z-y^2=0$, keeping $t$ frozen and reading $z$ for the comparison of trajectories. The internal Jacobian over the puncture has scalar blocks $t,1$ and lower off-diagonal $-2y$. The appended-coordinate contraction along the section uses $D=2x$ over $\mathbb C[t,x]$, so it extends across $t=0$. Recovering the old regular block uses $R_1=1/t$ and does not extend. Keeping both raw reciprocals, the ambient field is
 
-$$
+```math
  x'=1,\quad y'=tR_1,\quad z'=2y\,tR_1R_2,\quad R_1'=R_2'=0.
-$$
+```
 
 On consistency $R_2=1,\ y=x,\ z=x^2$. The divided system, with $y-x=0$, replaces $tR_1$ by $R_1$ and uses $R_1=1$ on consistency. Both raw fields have dimension five and degree three over the parameter coefficient ring on the puncture. Their regular consistent readings there coincide and extend as $x^2$. At zero the original raw field specializes to degree zero, with empty reciprocal consistency locus, while its underlying ordinary residual scheme has $y$ free and $z=y^2$. The divided system remains regular and its raw field keeps degree three. Over the puncture both fields reduce by constant pivots to the same three-coordinate field of degree one. The divergent reciprocal is separate from the finite state and reading limits.
 
