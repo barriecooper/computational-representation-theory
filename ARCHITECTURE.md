@@ -4,6 +4,8 @@ Finite typed syntax and its ordered incidence ports are distinct from assignment
 
 The Lean package exposes the aggregate [`Incidence` import](lean/Incidence.lean). The narrower entry points below are existing modules and carry their ordinary transitive dependencies. [Pinned verification and full statement reference](lean/README.md)
 
+The [Issue #210 proposal](docs/research/issue-210/README.md) maps present modules to candidate reading paths and records the dependency and interactive timing evidence for review.
+
 | Use | Import |
 | --- | --- |
 | Assignment gluing and boundaries | `Incidence.Pushout`, `Incidence.Sections`, `Incidence.HolomorphicSections` |

@@ -27,10 +27,12 @@ There is also no continuous extension of the original reading to the origin. In 
 For the sign action on $(x,y)$, the invariant morphism is $(u,w,v)=(x^2,xy,y^2)$ with $uv=w^2$. Lean checks that it is onto the cone on complex points and its fibres are precisely the sign orbits. A monomial is invariant exactly when its total degree is even. If its exponents are $m,n$, write $m=2a+e$ and $n=2b+e$ for $e=0$ or $1$. Then it is $(x^2)^a(xy)^e(y^2)^b$. Lean checks this factorization and polynomial generation. Averaging a polynomial over the sign action kills the odd monomials and retains the even ones. Substituting the three generators into the polynomial built from the surviving monomials recovers the invariant polynomial formally. The kernel of the generator substitution remains outside the checked scope. [Checked sign and incidence calculations](../../../lean/Incidence/KleinianA1.lean)
 
 A concrete incidence model over the cone keeps a direction $[A:B]$ with $uB=wA$ and $wB=vA$. A nonzero row of the symmetric matrix with rows $(u,w)$ and $(w,v)$ determines the unique direction away from the vertex. At the vertex every direction occurs. The model is covered by the charts
-$$
+
+```math
 (a,b)\longmapsto (a,ab,ab^2,[1:b]),\qquad
 (c,d)\longmapsto (cd^2,cd,c,[d:1]).
-$$
+```
+
 The checked overlap has $d=b^{-1}$ and $c=ab^2$, giving the inverse $a=cd^2$ when $d\ne0$. The exceptional fibre is given by $a=0$ or $c=0$. The checked lift of the invariant map is surjective and preserves the actual projective direction. In chart coordinates the transverse coordinate squares. For example, $(s,b)$ on the first plane chart gives $(s^2,b)$ on the corresponding cone chart since applying the invariants to $(s,sb)$ gives $(s^2,s^2b,s^2b^2)$. This explains the change from transition weight one to weight two directly in the sign-invariant coordinate. The weight gives the classical description by the total space of $\mathcal O(-2)$. The point-level chart comparison is checked. The bundle identification, minimality and intersection numbers are classical geometric statements at paper scope here. [Checked incidence charts](../../../lean/Incidence/KleinianA1.lean) · [Bertsch, Gyenge and Szendrői, Kleinian Singularities](https://doi.org/10.1365/s13291-024-00291-5)
 
 Each cone chart projection costs exactly two products from its supplied parameters. Compute the shared product $ab$, then multiply by $b$ again. The degree-three coordinate exceeds the degree bound of a one-product block. The invariant tuple on the original coordinates costs exactly three products, by independence of its three quadratic monomials and the existing quadratic lower bound. The counts concern different input presentations and give no reduction in the least cost of the original invariant map. The chart parameters encode a chosen lift. [Checked exact shared costs](../../../lean/Incidence/KleinianA1Programs.lean)

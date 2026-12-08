@@ -5,10 +5,12 @@
 ## Why semantic intersection does not give a cost discount
 
 Let $A$ be the actual empty program span over $\mathbb C$ in three variables. Set
-$$
+
+```math
 U=A+\mathop{\mathrm{span}}(x^2+y^2,z^2),\qquad
 V=A+\mathop{\mathrm{span}}(x^2+z^2,y^2),\qquad Q=x^2+y^2+z^2.
-$$
+```
+
 Lean checks that $U\cap V=A+\mathop{\mathrm{span}}(Q)$ and $U+V=A+\mathop{\mathrm{span}}(x^2,y^2,z^2)$. For the meet, project to degree two and compare square coefficients. Affine terms vanish, and the two decompositions force all three quadratic coefficients to agree. For the join, the two input spans contain $y^2,z^2$ and $x^2+y^2$, so the three squares are available.
 
 The exact support costs of $U,V,U\cap V,U+V$ are $2,2,2,3$. Each summed pair of squares factors over $\mathbb C$, so the factored product and the remaining square use two actual stages. Two independent quadratic directions give the matching lower bound for each starting span. Three independent quadratic directions bound the join from below, attained by the three squares.

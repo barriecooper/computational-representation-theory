@@ -55,9 +55,11 @@ For a split contraction $C\to D$ take chain maps $p:C\to D$,
 $i:D\to C$ with $pi=1_D$, and $H:C^1\to C^0$ with
 $i^0p^0+Hd_C=1_{C^0}$ and $i^1p^1+d_CH=1_{C^1}$. For successive
 contractions with these orientations, set
-$$
+
+```math
 p=p_2p_1,\qquad i=i_1i_2,\qquad H=H_1+i_1^0H_2p_1^1 .
-$$
+```
+
 The chain equations transport the second homotopy through $i_1,p_1$.
 In each degree the two terms of the homotopy give
 $1-i_1p_1+i_1(1-i_2p_2)p_1=1-ip$.
@@ -73,9 +75,11 @@ for $1-g_j f_j, 1-f_j g_j$, respectively. Take
 $(f_j,g_j,h_j,k_j)=(p,i,H,0)$ in contraction order and $(i,p,0,H)$
 in reverse order. After two steps $f=f_2 f_1, g=g_1 g_2$, and the
 endpoint homotopies are
-$$
+
+```math
 h=h_1+g_1^0 h_2 f_1^1,\qquad k=k_2+f_2^0 k_1 g_2^1.
-$$
+```
+
 The identity $1-gf=(1-g_1f_1)+g_1(1-g_2f_2)f_1$ and the corresponding
 target identity verify both homotopies in both degrees. Expanding either
 bracketing gives the same three terms for each homotopy, and inserting
@@ -137,9 +141,11 @@ tuple of the intervening presentation. The operation triple of this
 concatenation is the sum of the triples of the included programs. For
 dimension $m_0$ in degree zero of the source, evaluation of the
 two-step homotopy has a schedule with triple
-$$
+
+```math
 c(H_1)+c(p_1^1)+c(H_2)+c(i_1^0)+(m_0,0,0).
-$$
+```
+
 This executes both branches on the supplied input and sums their
 outputs coordinatewise. Known zero branches and shared wires can
 reduce the bound. The intermediate lengths in the transported branch

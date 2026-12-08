@@ -25,14 +25,16 @@ Winding cannot eliminate all logarithm gates: $\exp(x)$ is a nonconstant winding
 Use the [normalised gate](../incidence/deformation-and-obstruction.md#normalised-eml-at-zero) with the logarithm germ at $1$ taking value zero. Fix a finite acyclic syntax with input coordinates independent of $t$ and scalar leaves holomorphic in $t$ with finite values at zero. At each finite input base point the resulting analytic germs converge near $t=0$ by the finite composition argument. The following recurrence also makes sense formally for arbitrary complex scalar power series and fixed finite syntax, without a convergence assertion for arbitrary formal scalars.
 
 Write the operand series as $A(t)=\sum_i A_i t^i$ and $B(t)=\sum_i B_i t^i$ and the output coefficient at order $k$ as $Z_k$. Expanding the two series in the normalised gate gives
-$$
+
+```math
 Z_k=\sum_{j=1}^{k+1}
 \sum_{i_1+\cdots+i_j=k+1-j}
 \left(
 \frac{A_{i_1}\cdots A_{i_j}}{j!}
 +\frac{(-1)^j B_{i_1}\cdots B_{i_j}}{j}
 \right),
-$$
+```
+
 where all indices are nonnegative. Only finitely many terms contribute at each order, so the formal identity and the extraction from convergent germs agree under the analytic assumptions.
 
 Induct in topological order for all $k$ simultaneously. At an input, the zeroth coefficient is a coordinate and the higher coefficients vanish. All scalar coefficients are constants in the inputs. If the operand coefficients at order $i$ have total input degree at most $i+1$, each product above has degree at most $\sum_\ell(i_\ell+1)=k+1$. Thus every gate coefficient at order $k$ is a polynomial of total input degree at most $k+1$. Its homogeneous part of degree $k+1$ can only come from taking degree $i_\ell+1$ in every operand factor. The top homogeneous parts of all scalar coefficients vanish, even at order zero, so induction shows that these highest allowed homogeneous parts depend only on the syntax and input labels, independently of all scalar Taylor coefficients. They can vanish for a particular syntax.

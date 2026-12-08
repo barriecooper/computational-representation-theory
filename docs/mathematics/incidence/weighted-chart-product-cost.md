@@ -25,9 +25,11 @@ The coefficient projection also yields a joint cost obstruction. If the coeffici
 ## Comparison with the cyclic subgroup of SL₂
 
 The scalar action above has weights $(1,1)$. For the cyclic subgroup of $\mathrm{SL}_2$ the weights are $(1,-1)$, and the invariant hypersurface has $uv=w^n$. For $n>2$ this gives a different quotient. On paper, in the standard chain of monomial charts indexed by $k=0,\ldots,n-1$, the tuple is
-$$
+
+```math
 (u,w,v)=(s^{n-k}t^{n-k-1},st,s^kt^{k+1}).
-$$
+```
+
 The product of the first and last entries equals $w^n$. On the adjacent overlap $s\ne0$, use $s'=s^2t$ and $t'=1/s$. Substitution preserves all three entries, and the inverse is $s=1/t'$, $t=s'(t')^2$. The component cut out by $t=0$ in chart $k$ has the same order vector as $s'=0$ in chart $k+1$. The successive vectors are $V_j=(n-j,1,j)$ and obey $2V_j=V_{j-1}+V_{j+1}$ at inner indices. The recurrence matches the chain incidence pattern. It records valuations of specified coordinates. Independent coefficient directions, which the product bound also needs, require additional data. The rational transition includes a reciprocal, and any proposed budget for a chain needs explicit transport and compatibility maps. These chart and McKay comparisons remain paper calculations. [Reid, cyclic quotients and Hirzebruch–Jung charts](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/reid.pdf) · [Bertsch, Gyenge and Szendrői, Kleinian Singularities](https://doi.org/10.1365/s13291-024-00291-5)
 
 The bounded result leaves a concrete continuation question. On a chain of chart or witness extensions, track which leading coefficient spaces survive each transport and whether a compatible union has a common budget. The present rank estimate controls a fixed polynomial tuple and a fixed transport. The exterior zero count and the affine and Issue #151 commissions remain deferred. [Maximal solutions in filtrations](../../research/programme.md#maximal-solutions-in-filtrations)

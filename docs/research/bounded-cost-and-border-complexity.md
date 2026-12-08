@@ -34,9 +34,11 @@ $$
 It uses two cubes and converges in cubic coefficient topology, hence compact-open, to $x^2y$. The form coefficients in this particular degeneration include cube roots of $1/(3t)$ and $-1/(3t)$. The rescaling is singular even though the observable coefficients extend across zero.
 
 A nonzero single cube has one projective zero of multiplicity three. Two proportional forms also give a single cube or zero. For independent forms $L,M$, the factorization of $L^3+M^3$ into $L+M,L+\omega M,L+\omega^2M$, where $\omega$ is a primitive cube root of unity, gives three distinct projective zeros. The polynomial $x^2y$ has a double and a simple projective zero, so its exact rank exceeds two. The identity
-$$
+
+```math
 x^2y=((x+y)^3-(x-y)^3-2y^3)/6
-$$
+```
+
 gives rank three with six available scalar slots. The border rank is exactly two. If one-cube coefficients converge, the pure coefficients $a^3,b^3$ stay bounded, so the corresponding $(a,b)$ have a convergent subsequence and the limit is a cube. Thus the one-cube image is closed. This gap is for Waring rank in the stated model. In an unrestricted arithmetic circuit $x^2y$ uses two multiplications, and the argument gives no lower bound on EML cost. The singularity is analogous to the rescalings in the [singular limits note](singular-limits-and-observables.md), while the normalized gate's regular specialization concerns a different family.
 
 ## Approximating regular presentations with KE coefficients
@@ -50,9 +52,11 @@ Keep $`x_*`$ fixed. The perturbed initial state is $`Y(a_j,x_*)`$, which need no
 ## Stable perturbation of compatible EML lifts
 
 Fix an ordered EML DAG with free scalar slots and a compatible holomorphic assignment on an open $V$ containing the closure of a relatively compact input domain $U\Subset V$. At each reachable gate let $r$ be its right predecessor and $L$ the assigned lift with $\exp L=r$. The output there is $\exp(u)-L$ for left predecessor $u$. Nonvanishing on $V$ gives a positive minimum of $\lvert r\rvert$ on the compact closure of $U$. Replace scalar leaves by convergent $K_E$ approximants. Induct in topological order, carrying uniform convergence on $U$. For the perturbed right value $r_j$, the ratios $r_j/r$ are eventually uniformly within one half of $1$. Then
-$$
+
+```math
 L_j=L+\log_1(r_j/r)
-$$
+```
+
 uses the power-series logarithm on the disk about $1$ of radius $1$, with value zero at $1$. This is a holomorphic compatible lift on all of $U$, and converges uniformly to $L$. The left values are uniformly bounded for large $j$, so the exponentials converge uniformly as well. Finitely many gates give one common tail of the sequence, and keeping one assigned output per vertex preserves sharing. For a pointed germ, choose $U$ around the base point with closure inside a common domain for the original witnesses. Compact-open convergence of predecessor values on a larger domain alone gives no guarantee that the perturbed logarithms are defined throughout that larger domain.
 
 For principal semantics, require each original right value on the closure of $U$ to have compact image in the slit plane. A positive distance from the cut and uniform convergence keep the perturbed values in that plane. Continuity of the principal logarithm there gives uniform convergence, and the ratio correction agrees with the principal lift by continuity along the short segment joining each pair of right values. Arbitrary compatible lifts can instead use the correction around their selected $L$. When both base inputs and scalar slots are intrinsic, compatible vertex and logarithm base values in the EML argument belong to $K_E$ by induction using upstream field, exp and all-log closure. This statement concerns base values and supplied compatible witnesses.

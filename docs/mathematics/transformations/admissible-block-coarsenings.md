@@ -31,9 +31,11 @@ A shared division-free circuit has a separate operation count. For example, supp
 Use the cyclic pairs $u_i=a_i+v_i^2,\ v_i=u_i^2$, with $a_i$ equal to $x$ or an earlier $u_j$. At the origin the diagonal SCC Jacobians have determinant $\Delta_i=1-4u_iv_i=1$. For a reciprocal group $G$, write $D_G=\prod_{i\in G}\Delta_i$. Forward substitution within the group has the rational rule $V_{u_i}=\dot a_i/\Delta_i$, $V_{v_i}=2u_iV_{u_i}$. The adjugate multiplies the within-group rational solve by $D_G$ before applying the single $R_G$. Across group boundaries use the already computed ambient input velocity.
 
 **Independent pairs.** With $a_i=x$ for every pair, a reciprocal group of size $g$ has $V_{u_i}=R_G\prod_{\ell\ne i}\Delta_\ell$ and
-$$
+
+```math
 \dot R_G=4R_G^3\sum_{i\in G}(v_i+2u_i^2)\prod_{\ell\ne i}\Delta_\ell^2.
-$$
+```
+
 The distinct top monomials give exact field degree $4g+1$. A dense inverse group has $4g^2$ auxiliaries and exact degree three. Its velocities are linear in $B_G$ because $F_x$ is constant. The cubic dependence on $B_G$ in the inverse update gives degree at most three here: the Jacobian is affine and its direction is linear in $B_G$. For equality, restricting $B_G$ to a diagonal matrix on one pair, the off-diagonal Jacobian entry $-2u_i$ has direction $-2(B_G)_{u_i u_i}$, which gives a nonzero cubic term in the corresponding update. Thus the degree-four estimate for general quadratic residuals is loose here.
 
 For six independent pairs, the following are strict dimension–degree trade-offs even among mixed constructions. At a degree cap $4h+1$ for $h=1,2,3,6$, a reciprocal group covers at most $h$ pairs per auxiliary and an inverse group covers at most one per auxiliary, since $4g^2\ge g$. Hence at least $\lceil6/h\rceil$ auxiliaries are needed. Balanced reciprocal groups attain the bounds, with exact $(n,D)$ equal to $(19,5),(16,9),(15,13),(14,25)$, respectively. Lowering each displayed degree forces fewer pairs per reciprocal group (or excludes reciprocal groups entirely for $D<5$), hence strictly increases the required dimension. At each of these nondominated dimension–degree points, a realization of minimum circuit cost among constructions with that pair is nondominated in all three coordinates for a finite family with specified circuit costs. In contrast, for reciprocal-only partitions with four groups of six pairs, the sizes $(3,1,1,1)$ and $(2,2,1,1)$ have equal dimension, and the second has lower degree. An intermediate partition need not give a new dimension–degree frontier point.

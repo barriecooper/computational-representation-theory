@@ -25,9 +25,11 @@ Simple growth arguments would not suffice for this conclusion. With $X(w)=E(w,1)
 ## Exact integers from the sole scalar one
 
 Let $\tau=2\pi i$ and fix a positive integer $m$. In the following closed circuits every wire is a constant function, so any chosen compatible logarithm is a global constant branch. Write $E(u,v;h)=\exp(u)-h$ when $\exp(h)=v$. Define $X(w)=E(w,1;0)$ and $R(w)=E(1,X(w);w)=e-w$, using two gates for $R$. Then
-$$
+
+```math
 R(E(1,1;j\tau))=j\tau
-$$
+```
+
 uses three gates for each $`j\in\{1,m\}`$. The only right operands used so far are $1$ and exponentials.
 
 For any nonzero constant $v$ already constructed, choose a logarithm $\ell$ of $v$. Compute $H=E(1,v;\ell)=e-\ell$, then apply $R(H)$ to recover $\ell$ in three gates total above the cost of $v$. This uses right operands $v$, $1$ and $X(H)$, all nonzero. Apply this to $m\tau$ and $\tau$. Subtract their logarithms using the [pinned 16-gate subtraction gadget](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/lean/Formalisation/PointedSubtraction.lean), then apply $X$. The pinned gadget proves evaluation of the difference on constant input germs, including its exceptional-value shift. Keep the reachable part of that evaluation. By taking the values at the base point and using them as constant functions, each reachable right operand is the exponential of the corresponding constant lift, hence is globally nonzero. The result is $\exp(\log(m\tau)-\log\tau)=m$ for every pair of these chosen logarithms. The total is at most $6+6+16+1=29$ stored gates. All leaves are $1$. This construction computes exact integers, with no density or approximation premise.

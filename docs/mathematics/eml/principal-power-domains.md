@@ -15,9 +15,11 @@ The integer $a$ can be built from $1$ by binary doubling and addition. Both $m$ 
 ## A construction on disks up to radius pi
 
 Two auxiliary operations extend the previous fragments. For a real constant $\delta$, choose positive real constants $A,B$ with $B-A=\delta$. For a wire $W$ in the strip $|\mathop{\mathrm{Im}}W|<\pi$, use
-$$
+
+```math
 R_A(W)=E(\log A,X(W))=A-W,\qquad R_B(R_A(W))=W+\delta.
-$$
+```
+
 The constants are supplied by closed principal computations. Both exponentials used as right operands have arguments in the strip, as reflection negates the imaginary part. This implements a real shift in four gates above the constant wires. For a wire $F$ in the right half-plane and a positive scalar $c$, implement $cF$ by shifting $\mathop{\mathrm{Log}}F$ by the real constant $\log c$ and then exponentiating. The log fragment is valid and its output is in the smaller strip $|\mathop{\mathrm{Im}}\mathop{\mathrm{Log}}F|<\pi/2$. This scaling gadget does not use $cF$ as a right operand. All fixed positive rational scalars needed below can be built from $1$: integers use binary arithmetic, and for the reciprocal of an integer $B>0$ one computes $\exp(D(0,\log B))$ on real constants. Positive real multiplication uses the log-add-exp recipe of [Issue #21](global-eml-recursion-and-branch-cost.md#principal-choices-and-finite-alphabet-bounds) for the positive constants at hand.
 
 Let $0<r\le\pi$. Pick positive integers $C>r$ and $B>2(1+r)$. Shift $x$ to $F=x+C$ using the strip shift: on the open disk $|\mathop{\mathrm{Im}}x|<\pi$ even at $r=\pi$. Now $\mathop{\mathrm{Re}}F>0$. Scale by $1/B$ and compute $D(F/B,C/B)$ to obtain $W=x/B$, with $|W|<1/2$. The minuend has positive real part and the subtrahend is real. This initial normalisation uses no logarithm of $x$ itself, so it remains valid at zero when zero belongs to the disk.
@@ -44,28 +46,36 @@ Reflecting $mS$ to perform the opposite subtraction would use $\exp(mS)$ as a ri
 Lean checks the two-sided estimate in [`slitPlane_boundary_bounds`](../../../lean/Incidence/PrincipalEMLBoundary.lean#L28), its circuit consequence in [`DefinedOn.exp_re_ge_boundary`](../../../lean/Incidence/PrincipalEMLBoundary.lean#L131), and the power obstruction in [`not_represents_power_final_exp`](../../../lean/Incidence/PrincipalEMLBoundary.lean#L360). The final-gate hypothesis requires its right wire to evaluate to one on the whole disk.
 
 Every reachable wire in a defined principal constant-one circuit is real on $0<x<2$, by induction. In particular a reachable right operand $V$ is positive on that interval and is holomorphic with values in the principal slit plane on $U$. Let $b=\sqrt{V(1)}>0$ and $H=\exp(\tfrac12\mathop{\mathrm{Log}}V)$. Then $\mathop{\mathrm{Re}} H>0$. Apply the classical [Schwarz lemma](https://www.iitg.ac.in/rksri/MA547%20Complex%20Analysis%20lecture%20notes%202025.pdf#page=74) to
-$$
+
+```math
 w\longmapsto \frac{H(1+w)-b}{H(1+w)+b}.
-$$
+```
+
 It is a disk self-map fixing zero. On $0<x<1$, the real quotient has magnitude at most $1-x$. Solving the two inequalities and squaring gives
-$$
+
+```math
  V(1)\left(\frac{x}{2-x}\right)^2
  \le V(x) \le
  V(1)\left(\frac{2-x}{x}\right)^2 .
-$$
+```
+
 Thus for any gate $Y=E(A,V)$ and $0<x<1$,
-$$
+
+```math
 Y(x)\ge 2\log x-\log(4V(1)).
-$$
+```
+
 Here $\exp A(x)>0$ and the upper bound on $V$ controls the negative logarithm. For any circuit wire $Y$, including a coordinate or constant leaf, this yields $\exp Y(x)\ge c x^2$ for some $c>0$ depending on the circuit and wire.
 
 Consequently $z^m$ for $m>2$ cannot be returned by a final $E(Y,1)$. In particular $mL$ itself cannot be a wire, regardless of how the shifted-log construction is rearranged. The power-two threshold is attained in both estimates. The inverse construction gives $V=z^{-2}$, which is principal-safe because $|2\arg z|<\pi$. It can be used in $E(1,V)=e+2L$. Subtract the fixed real shift $e$ by the strip shift and exponentiate on the left to produce $z^2$. The right operand $V(x)=x^{-2}$ has the limiting growth exponent two. Lean checks the inverse-square witness, its safety as a right operand, and its exact inverse-quadratic growth. The shifted inverse-square recipe remains a prose argument. Lean checks a separate threshold witness: take the existing circuit for $z^2$, apply the principal log (safe because $|2\arg z|<\pi$), and append a pure exponential with right operand one. Its left exponential equals $x^2$ on the real radius, so the relative error from one is identically one. [Checked boundary declarations](../../../lean/README.md#radius-one-boundary-growth)
 
 A representation of $z^m$ for $m\ge 2$ excludes a leaf output by evaluation at $x=1/2$. For its final gate $E(Y,V)$, the operands are real and $V(x)>0$ on $0<x<1$. Lean checks
-$$
+
+```math
 \frac{\log V(x)}{\exp Y(x)}=1-\frac{x^m}{\exp Y(x)},\qquad
 0<1-\frac{\log V(x)}{\exp Y(x)}\le \frac{x^{m-2}}{c}.
-$$
+```
+
 Here $c>0$ is the left wire’s constant in $\exp Y(x)\ge c x^2$. For $m>2$ the ratio tends to one from below and $V(x)>1$ eventually. Since $x^m\le 1$ and $V(x)\le 4V(1)/x^2$, the same identity gives $\exp Y(x)\le A+2\log(1/x)$ with $A=1+\log(4V(1))$ throughout $0<x<1$. On $0<x\le e^{-1}$ this is at most $(2+|A|)\log(1/x)$. [Checked boundary declarations](../../../lean/README.md#radius-one-boundary-growth)
 
 The boundary estimate needed for a pointwise gate lower bound would bound the vanishing order of a **nonzero** final residual $\exp Y-\mathop{\mathrm{Log}}V$ in terms of the stored gate count. An explicit finite bound would bound the representable exponents at a given budget, while a quantitative rate would determine what lower bound follows for individual indices. The real-axis growth estimates alone permit arbitrary order: with $Y=0$ and $V=\exp(1-(z/2)^m)$, the principal logarithm equals its exponent on $U$, and the residual is exactly $(z/2)^m$. The checked analytic example satisfies the slit-plane and real-axis hypotheses. It makes no assertion about the circuit cost of producing $V$. [Investigation record](../../research/notebook/2026-12-03.md)
@@ -83,9 +93,11 @@ On the full disk, the original shift $a+L$ has negative real part on $0<x<e^{-a}
 Lean certifies the stored-gate counting bound. Pad a ranked table to $s$ gates with unused gates, preserving the entire partial evaluation. Each of the $2s$ ordered operands and the designated output can be encoded by one of $s+2$ indices. This gives an upper bound $B(s)=(s+2)^{2s+1}$ even before enforcing the earlier-reference constraints. Fix a real evaluation point in $(0,1)$ inside the disk. The values of $x^{2^n}$ strictly decrease with $n$, so a padded table can witness at most one index. Thus among $1\le n\le N$ at most $B(s)$ indices have cost at most $s$. For $N\ge2$, whenever $B(s)^2\le N$, at least $N-\lfloor\sqrt N\rfloor$ of the first $N$ indices have cost greater than $s$. For example, $s=1$ satisfies this test from $N=729$ onward. The proof applies at radius one and every fixed smaller positive radius. [Checked counting declarations](../../../lean/README.md#finite-principal-eml-tables-and-concentric-exhaustion)
 
 The asymptotic consequence is a prose derivation from the checked inequality. Put $L=\log N$ and take $s=\lfloor L/(8\log L)\rfloor$ for $L\ge 16$. Then $s+2\le L$ and
-$$
+
+```math
 \log B(s)=(2s+1)\log(s+2)\le L/4+\log L\le L/2.
-$$
+```
+
 For the last step use $\log L=\log 16+\log(L/16)\le \log 16+L/16-1\le L/4$, since $\log 16<4$ and $L\ge16$. Consequently at most $\lfloor\sqrt N\rfloor$ indices have cost at most $s$. The other indices have cost greater than $L/(8\log L)$ because their costs are integers. This yields an $\Omega(\log N/\log\log N)$ bound outside $O(\sqrt N)$ exceptional indices in the first $N$. A growing pointwise lower bound for each index remains open.
 
 The optimal radius-one count remains open. In particular, these results leave open a uniform $O(\log(n+1))$ positive-power construction using cancellation and a boundary lower bound that would rule it out.

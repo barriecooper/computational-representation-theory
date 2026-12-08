@@ -215,10 +215,12 @@ These are candidate statements in mathematical notation for [Issue #74](https://
 The two analytic statements below were checked on the pinned toolchain and accepted in [PR #77](https://github.com/barriecooper/computational-representation-theory/pull/77), at merge commit `1e2e4e516e2c6ffd736a385232c5a297dacdc1fe`. The conditional lower bound retains the external multiplicity premise. Radius one is covered by a separate [exploratory note](../mathematics/eml/principal-power-domains.md#the-radius-one-boundary). [Lean evidence](../../lean/README.md#logarithmic-disk-power-bounds) · [Independent review](https://github.com/barriecooper/computational-representation-theory/pull/77#issuecomment-7339414349)
 
 **Logarithmic upper construction.** For every real $0<r<1$, there exist natural numbers $A_r,B$ (with $B$ independent of $r$) such that for every $n\ge0$ there is a finite ranked principal circuit $C$ with one coordinate input and scalar valuation `scalarOne`, with
-$$
+
+```math
  C.\mathrm{Represents}(\mathrm{scalarOne},D(1,r),z\mapsto z^{2^n}),
  \qquad \mathrm{storedGateCount}(C)\le A_r+B(1+\mathrm{Nat.log}_2(n+1)).
-$$
+```
+
 For uniformity, the statement may quantify $B$ before $r$. The fixed synthesis cost for the shift belongs in $A_r$. There is a coordinate-only case at $n=0$.
 
 Use the [shifted-log proof](../mathematics/eml/principal-power-domains.md#a-fast-construction-away-from-zero) with $a\in\mathbb N_{>0}$ and $a+\log(1-r)>0$. The triangle inequality gives $`\|z\|>1-r`$ and $\mathop{\mathrm{Re}} z>0$ on the entire disk. `Complex.log_re`, real log monotonicity and the principal argument bounds give the strip and half-plane hypotheses for `log_represents`, `subtraction_represents` and `zeroSubtraction_represents`. Use the latter two to form $S=a+\mathop{\mathrm{Log}}z$. A candidate implementation of $P=2^nS$ reuses the existing eight-gate positive scaling certificate with $p=1$, $q=1+t$ and $t=n\log2$. Build $t$ from the bootstrap wires by binary doubling and addition of $\log2$ with a shared accumulator, replacing the linear iteration in the [scale-data pattern](../../lean/README.md#principal-eml-scale-data). All accumulator values are nonnegative reals. The general positive-minuend addition has a strict positivity hypothesis, so start at the highest nonzero bit, or handle zero separately. Use the supplied zero wire for $\log p$ and a shift and log for $\log q$. Construct $2^na$ by applying the same scaling data to the fixed positive wire $a$. Subtract it from $P$ with `subtraction_represents` and exponentiate the resulting $2^n\mathop{\mathrm{Log}}z$ on the left of an EML gate. Its imaginary part can exceed $\pi$. The right input to the final gate is one. The identity follows from the exponential natural-power rule and `Complex.exp_log`.
@@ -226,11 +228,13 @@ Use the [shifted-log proof](../mathematics/eml/principal-power-domains.md#a-fast
 The [existing fragment interface](../../lean/Incidence/PrincipalEMLFragments.lean) preserves old evaluations and adds stored counts. The [shift and scale proofs](../../lean/README.md#principal-eml-arithmetic-and-scaling) supply fixed increments; the new cost argument should bound binary iteration length using Mathlib's `Nat.log` and count old wires once. The existing integer bank is suitable for $a$, whose size depends on $r$. Building $2^n$ by that bank or repeatedly doubling $t$ would miss the target. Check $n=0$, a power-of-two boundary, a nonzero trailing bit and a disk near radius one. The checked construction uses the shared binary accumulator and the universal coefficient $B=44$.
 
 **Conditional lower consequence.** Given `PolynomialMultiplicityEstimate`, $n>0$, a principal circuit with any fixed scalar valuation, and `Represents` for $z\mapsto z^{2^n}$ on a neighbourhood of zero, let $s$ be its distinct reachable gate count. Prove
-$$
+
+```math
  (\log 2)n\le 17s\log(n+2)
  \quad\text{and hence}\quad
  s\ge\frac{(\log 2)n}{17\log(n+2)}.
-$$
+```
+
 Corollaries use the stored count and $1<r\le\pi$. The neighbourhood and valuation may vary with $n$. Use [`Represents.power_multiplicity_bound`](../../lean/Incidence/HolomorphicEMLODE.lean) and its positive count. For the numerical lemma split $s<n$ and $s\ge n$. In the first case use $3s+2\le5s$, $3s+1\le4s$, $3s(s+1)\le(n+2)^3$ and $\log 2\le\log(n+2)$. Check positivity before using Mathlib's `Real.log_le_log_iff`, `Real.log_mul`, `Real.log_pow` and dividing. The second case uses $\log 2\le\log(n+2)$ directly. The logarithmic inequality and the quotient bound are checked in Lean conditional on the external Binyamini estimate. The external permanent certificate and adapter and effective scalar and branch costs remain outside these statements.
 
 ### Algebraic polynomial lifts

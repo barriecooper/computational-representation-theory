@@ -7,9 +7,11 @@ Use the checked free-affine product model over $\mathbb C[X_1,\ldots,X_r]$. A sh
 ## Degree-sensitive cancellation with a supplied divisor
 
 **Paper argument.** Let $F_i=H G_i$ for $1\le i\le q$, where $H\ne0$ is a supplied homogeneous common divisor and each $G_i$ is homogeneous of degree $d$. A joint program computing $(H,F_1,\ldots,F_q)$ in $t$ products yields one shared division-free program for all $G_i$ with at most
-$$
+
+```math
 t\binom{d+2}{2}+\frac{d(d+1)}{2}+q(d+1)
-$$
+```
+
 products. If the divisor runs in a separately supplied program, concatenate its stages and the numerator program, preserving the sharing within each, and use their sum as $t$. This bound depends on the quotient degree even if the supplied divisor or numerator has much higher degree.
 
 Choose $b\in\mathbb C^r$ with $H(b)\ne0$, since evaluation at all points determines a polynomial. Write $u=H(b)$, and substitute $X_j+b_j$ for every input. The normalized translated divisor $D=H(X+b)/u$ has constant term one. The normalized translated numerators $N_i=F_i(X+b)/u$ satisfy $N_i=D G_i(X+b)$. Scalars such as $u^{-1}$ are available as coefficients of affine forms.
@@ -17,9 +19,11 @@ Choose $b\in\mathbb C^r$ with $H(b)\ne0$, since evaluation at all points determi
 For each original register, retain only its components in degrees $0,\ldots,d$ after translation. The inputs already have this representation, and affine forms are evaluated componentwise with constants in degree zero. When a stage multiplies two forms, allocate a register for each component pair of total degree at most $d$ and represent the component sums as affine forms in these registers. There are $\binom{d+2}{2}$ pairs. Induction on stages proves that the computed components are exact, since discarded degrees cannot contribute to lower degrees. This schedules each stage into the actual product format, with both factors of each added product available before it. All numerator and divisor components are read from the same block.
 
 Write $D_j$ for the degree-$j$ component. Construct $R_0=1$ and for $1\le j\le d$ set
-$$
+
+```math
 R_j=-\sum_{i=1}^{j}D_i R_{j-i}.
-$$
+```
+
 The $j$ products at stage $j$ use earlier affine forms. This single inverse block costs at most $d(d+1)/2$. Its product with $D$ is one through degree $d$, by the recurrence and the constant term of $D$. Use $d+1$ products for each sum $\sum_{j=0}^d (N_i)_j R_{d-j}$, computed from the common inverse block. This recovers the degree-$d$ component of $G_i(X+b)$. Homogeneity makes that component exactly $G_i(X)$, so no inverse translation or lower output components are required. The $d=0$ case returns constants, which can instead be read directly with zero products. Zero components cause no distinction, and constant $H\ne0$ can also be handled directly by free scalar rescaling. For quotients of degree *at most* $d$ with mixed degrees, keep all quotient components and apply inverse affine substitution. A general nonhomogeneous quotient therefore uses the full output convolution bound $q\binom{d+2}{2}$.
 
 Lean checks a conservative bound of $(t+d+q)\binom{d+2}{2}$ for arbitrary quotients of degree at most $d$. The theorem takes one program whose affine span contains the supplied divisor and numerator tuple. It replays the program after an affine translation at a nonzero value of the divisor and normalizes by that scalar. It appends one shared geometric sum $1+A+\cdots+A^d$, with $A=1-D$, in $d$ Horner products, then appends $q$ products with the numerators. Replaying the entire block through degree $d$ charges every product. The low-degree components of the resulting products equal those of the translated quotients because $A^{d+1}$ has zero components through degree $d$. The quotient readouts sum these components and inverse translation replays them at the same budget. The theorem also covers $d=0$, constant nonzero divisors and zero outputs. The sharper count above uses a componentwise reciprocal recurrence and homogeneous top-component readout and remains a paper proof. [Checked quotient construction](../../../lean/Incidence/ProjectiveQuotientPrograms.lean)

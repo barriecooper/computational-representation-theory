@@ -13,10 +13,12 @@ Simultaneously order the paired rows and columns by a topological ordering of th
 ## Ambient field and consistent trajectories
 
 Let $P_i$ be the incoming neighbours of $i$ in the condensation graph. Define polynomial expressions in order by
-$$
+
+```math
 W_i=F_{i,x}+\sum_{j\in P_i}J_{ij}V_j,\qquad
 V_i=-R_i\mathop{\mathrm{adj}}(J_{ii})W_i .
-$$
+```
+
 After defining the $V_i$, set
 ```math
 H_i=\Delta_{i,x}+\sum_{j\in P_i\cup\{i\}}D_{y_j}\Delta_i\,V_j,
@@ -25,10 +27,12 @@ H_i=\Delta_{i,x}+\sum_{j\in P_i\cup\{i\}}D_{y_j}\Delta_i\,V_j,
 The determinant depends only on variables already appearing in the block residual, so the listed directions include all contributions. The diagonal term uses the already defined algebraic expression $V_i$. No definition of a velocity requires any $\dot R_j$.
 
 Set $C_i=R_i\Delta_i-1$. Along every ambient trajectory, the chain rule gives $\dot\Delta_i=H_i$, and the product rule and adjugate identity yield
-$$
+
+```math
 \dot C_i=-R_iH_i C_i,\qquad
 \dot F_i=W_i+J_{ii}V_i=-C_i W_i .
-$$
+```
+
 These identities hold even at singular points of the residual system. Scalar linear uniqueness gives $C_i=0$ from consistent initial reciprocals. Each $F_i$ then keeps its initial value. In particular, initial $F=0$ gives a trajectory in the regular constraint locus after projection, since $R_i\Delta_i=1$ forces $\Delta_i\ne0$ at every finite state. The argument applies on connected continuations by local uniqueness.
 
 At a regular zero, the holomorphic implicit function theorem gives the unique graph germ through the specified point. Its derivative solves $JV=-F_x$ by block forward substitution. With $R_i=1/\Delta_i$ along the graph, reciprocal differentiation gives the lifted equation. Conversely the holomorphic ODE theorem gives a unique ambient germ through the consistent lifted point and the defect identities place its projection on the implicit graph. Since $x=x_0+t$, projection and lifting are inverse on these germs. They commute with restriction and recover every chosen coordinate or polynomial observable in $(x,y)$ by projection. The same correspondence holds for the global determinant lift in the preceding note, with paired-order reciprocal $R=\prod_i R_i$ and $R_i=R\prod_{j\ne i}\Delta_j$ on consistent states.
@@ -43,9 +47,11 @@ Assume the residuals in block $i$ have total degree at most $d_i$. On the regula
 M_i=\max(\{0\}\cup\{L_j:j\in P_i\}),\qquad L_i=w_i+M_i .
 ```
 Entries of $J_{ij}$ and $F_{i,x}$ have degree at most $q_i$. The adjugate has degree at most $(s_i-1)q_i$ by minor expansion, including the empty minor $1$. Hence $\deg W_i\le q_i+M_i$ and induction gives $\deg V_i\le L_i$. The recurrence for $L_i$ is the maximum sum of vertex weights on any directed path ending at $i$, allowing a singleton path. For a retained reciprocal let $\delta_i=\deg\Delta_i$, with $1\le\delta_i\le a_i$. Then
-$$
+
+```math
 \deg\dot R_i\le 2+(\delta_i-1)+L_i=\delta_i+1+L_i .
-$$
+```
+
 Indeed the differentiated determinant coefficients have degree at most $\delta_i-1$ and all incoming velocities have bound at most $L_i$. The maximum of $0$ (from $\dot x=1$), these bounds and the $L_i$ bounds the full field. Affine blocks have constant Jacobian entries and zero determinant derivative. An entirely affine regular system reduces to a constant field. The empty system has $\dot x=1$.
 
 For the global reciprocal lift the same block row estimates bound the determinant degree by $A=\sum_i a_i$ and the adjugate times $F_x$ by $A$, by replacement-column determinants. A nonconstant global determinant therefore gives the bound $A+\deg(\prod_i\Delta_i)+2\le2A+2$ in $m+2$ coordinates. With constant nonzero product the reduced bound is $A$ in $m+1$ coordinates. For uniform $d\ge2$ and independent equally sized nonlinear blocks of size $s$, the block bound is $2s(d-1)+2$ compared with the coarse global bound $2m(d-1)+2$. The block construction stores more reciprocals when several determinants vary. The reduced path bound is at most the stated global bound since each retained reciprocal contributes at most its determinant degree, and the degree of the product is the sum of determinant degrees. Equality of bounds is possible for a single SCC, where the lifts coincide. Long chains can still have growing degree, and even a single SCC can contain substantial sparsity. These comparisons concern the stated upper bounds and the specified ambient fields.

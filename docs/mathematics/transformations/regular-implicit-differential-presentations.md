@@ -40,10 +40,12 @@ Even on the fold's regular upper branch at $x=0$, the update $y_{k+1}=x+y_k^2$ h
 ## Analytic constraints and incidence presentations
 
 The differentiating argument works for holomorphic $F$, giving an analytic field locally. Polynomiality requires closure of the quantities used in differentiation. For the single EML relation $b=\exp(\exp(a)-z)$ with analytic input paths, set $p=\exp(a)$ and $r=1/b$ for $b\ne0$. Along a chosen logarithmic germ,
-$$
+
+```math
 \dot p=p\dot a,\qquad \dot r=-r^2\dot b,\qquad
 \dot z=p\dot a-r\dot b.
-$$
+```
+
 With polynomial input derivative expressions these are polynomial in the enlarged state, and consistent initial conditions preserve the EML relation by the chain rule and uniqueness for the auxiliary scalar equations. Applying this in topological order yields the gatewise construction discussed in the [EML note](../eml/effective-multiplicity-and-eml.md). For cyclic EML, differentiating all residuals also requires closing the resulting Jacobian coefficients and their derivatives and checking regularity of the chosen square system. The single-gate calculation gives no such regularity guarantee. General analytic constraints provide no finite polynomial closure by this argument.
 
 [Finite incidence semantics](../incidence/presentations-and-gluing.md) forms compatible assignments by limits, glues by pullback, and identifies feedback ports by equalizers. To apply the theorem one chooses a common input, internal coordinates, polynomial equations and a regular point. The branch lift commutes with restricting its domain and preserves all boundary readings of the chosen branch. A shared vertex can be stored once. Duplicating a constraint on the same coordinates can introduce dependent rows, whereas a copied value with a fresh variable and an equality adds a unit diagonal block. Even changing the residual $y-x$ to $(y-x)^2$ changes applicability while leaving readings identical.

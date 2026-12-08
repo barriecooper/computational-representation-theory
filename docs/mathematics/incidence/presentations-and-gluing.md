@@ -17,17 +17,21 @@ The category admits cycles. Even the one-label directed-edge example shows why t
 Take a locally small finitely complete category $C$. A model $X$ assigns an object $X_s$ to each sort and an object $R_r$ with port maps $R_r\to X_{s(r,i)}$ to each label. It therefore gives a functor $I\to C$. When the combined port map $R_r\to \prod_i X_{s(r,i)}$ is monic, it describes a relation. In general points of $R_r$ supply witnesses, even when their port values coincide.
 
 Define $\mathrm{Rep}_X(G)$ as the limit of one copy of $X_s$ per vertex and of $R_r$ per occurrence, with the port arrows prescribed by $G$. Equivalently, take the equaliser of the two maps from the product of all vertex and occurrence objects to the product of the sort objects over all occurrence ports. One map reads each vertex and the other reads each occurrence's port. Empty products are terminal. For each test object $T$, a map $T\to \mathrm{Rep}_X(G)$ is a family of maps $T\to X_s$ and $T\to R_r$ satisfying the incidence equations. This gives the natural model-functor description
-$$
+
+```math
  C(T,\mathrm{Rep}_X(G)) \cong \mathrm{Nat}(G,C(T,X(-))).
-$$
+```
+
 In sets, taking $T=1$ gives ordinary presentation-to-model maps. With monic relations only the vertex values need to be specified, subject to satisfaction, since their occurrence witnesses are unique when they exist. Arbitrary witnesses for duplicate occurrences remain independently specifiable. For example, a unary label interpreted by the map from a two-element set to a singleton gives four assignments to two duplicate occurrences on one vertex, and two assignments after merging them.
 
 **Proposition.** Restriction defines a functor $\mathrm{Rep}_X:\mathrm{Pres}^{op}\to C$ carrying finite colimits to limits.
 
 **Proof.** A map $G\to H$ reindexes both families of assignments for $H$. Port preservation makes the restricted assignments satisfy the equations for $G$. Identity and composition follow from reindexing, or from uniqueness in the limit. For a pushout $P=G_1\amalg_H G_2$, a pair of $T$-assignments is compatible precisely when its restrictions to $H$ agree on vertices and occurrences. The pushout of sets at each component gives a unique glued family. Every port equation holds on that family's image from either factor, and every glued occurrence comes from a factor. Conversely any assignment on $P$ restricts to a compatible pair. This bijection is natural in $T$, so the restriction maps exhibit
-$$
+
+```math
  \mathrm{Rep}_X(P) \cong \mathrm{Rep}_X(G_1) \times_{\mathrm{Rep}_X(H)} \mathrm{Rep}_X(G_2).
-$$
+```
+
 More generally, compatible assignments along a finite diagram are exactly natural transformations out of its colimit into $C(T,X(-))$, by the colimit universal property in set-valued diagrams. Representability gives the stated comparison isomorphism for every finite diagram. ∎
 
 In particular the empty presentation represents the terminal object, disjoint union gives product, and identifying vertices or occurrences by a coequaliser gives an equaliser. An occurrence with a repeated port imposes the same vertex value at each repetition. Identifying two occurrences with common ports imposes equality of their witnesses. With monic relations that equality is automatic, so merging duplicate occurrences can preserve semantics while changing stored cost.
@@ -45,9 +49,11 @@ For feedback along a boundary $L(D)$, coequalise its two maps into $G$. The repr
 Fix finite nonnegative weights $a_s,b_r$ on vertex sorts and occurrence labels. Set $c(G)=\sum_s a_s|V_s(G)|+\sum_r b_r|E_r(G)|$.
 
 **Proposition.** For inclusions $G_1\leftarrow H\to G_2$,
-$$
+
+```math
  c(G_1\amalg_H G_2)=c(G_1)+c(G_2)-c(H).
-$$
+```
+
 For arbitrary maps in the same fixed signature the pushout cost is at most $c(G_1)+c(G_2)$.
 
 **Proof.** For inclusions the identified pairs in each component are disjoint, one pair per interface element. Each identification removes one element of that component. For arbitrary maps the pushout component is a quotient of the disjoint union and can only lose elements. Summing with the fixed nonnegative weights gives both assertions. ∎

@@ -15,19 +15,25 @@ This particular pinned circuit has no fixed disk about $1$ on which all reachabl
 ## An explicit circuit on one common disk
 
 Write $X(B)=E(B,1)=\exp(B)$. The three-gate logarithm gadget is
-$$
+
+```math
 H=E(1,A),\qquad X(H),\qquad E(1,X(H))=\mathop{\mathrm{Log}}A .
-$$
+```
+
 On any domain where $\mathop{\mathrm{Re}} A>0$, the first log is principal and $|\mathop{\mathrm{Im}}H|<\pi/2$. The inverse identity $\mathop{\mathrm{Log}}(\exp H)=H$ holds there because the imaginary part lies in $(-\pi,\pi)$. The right operands in this gadget are $A,1,X(H)$ and all stay in the principal domain.
 
 When $\mathop{\mathrm{Re}}A>0$ and $|\mathop{\mathrm{Im}} B|<\pi$, define
-$$
+
+```math
 D(A,B)=E(\mathop{\mathrm{Log}}A,X(B))=A-B .
-$$
+```
+
 The log in this formula is produced by the preceding gadget. The final right operand $X(B)$ stays off the cut and its principal log is $B$. This costs five gates. To produce $D(0,B)$, first use $D(e-1,B)$ and then shift down by $e-1$ via the two reflections $R_e(W)=E(1,X(W))$ and $R_1(W)=E(0,X(W))$ in that order. The scalar $0$ is supplied by the constant-one prelude. The scalar $e-1=R_e(1)$ is positive. Shifts and reflections keep the absolute imaginary part of their operands, so all right operands are still allowed when $|\mathop{\mathrm{Im}} B|<\pi$. This gives nine gates above the fixed constants. Thus
-$$
+
+```math
 \mathop{\mathrm{Add}}(A,B)=D(A,D(0,B))=A+B
-$$
+```
+
 costs fourteen gates under the same two hypotheses on $A,B$. It handles real signs or zeros in $B$, and the special $A=0$ case can instead use the same shifted subtraction on the outer call. The circuits below use the positive-real-part case for the outer call.
 
 Take the fixed disk $|x-1|<1/4$. There $\mathop{\mathrm{Re}}x>0$ and the power series at $1$ gives $|L|=|\mathop{\mathrm{Log}}x|<-\log(3/4)<1/3$. Use the following gates or fixed fragments, with all scalar computations shared:

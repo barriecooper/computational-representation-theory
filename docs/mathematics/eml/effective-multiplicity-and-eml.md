@@ -21,19 +21,23 @@ Take $d\ge1$ to bound the total degrees of all current polynomial derivative exp
 Now use the binary EML relation $\exp(\exp(u)-z)=v$, with unary input and either arbitrary complex scalar leaves or only the scalar $1$. There are no free affine wires in this model. Count reachable EML gates and require a holomorphic witness on $`\mathbb C^*`$ for all of them. Assume the predecessors of a gate have already extended to entire functions. The right predecessor $v$ is nonzero on $`\mathbb C^*`$ and its logarithm there is $\exp(u)-z$. As above, winding zero forces $v(0)\ne0$. Choose an entire logarithm $L$ of $v$ agreeing with $\exp(u)-z$ on $`\mathbb C^*`$, and extend $z$ by $\exp(u)-L$. This preserves the selected gate equation and works even when $u$ or the gate output has zeros.
 
 For each gate include its output $Z$ and two auxiliary coordinates $H=\exp(u)$ and $R=1/v$. The differential rules are
-$$
+
+```math
 H'=Hu',\qquad R'=-R^2v',\qquad Z'=Hu'-Rv'.
-$$
+```
+
 Starting at degree one, each gate adds at most two to the maximum degree of the derivative polynomials, so the final bound is $2s+1$. The output polynomial has degree at most one. With arbitrary scalars, at most $2s+1$ scalar leaves can be reachable, by counting their references at operand ports or the output. Use a constant coordinate of derivative zero for each, giving dimension at most $5s+2$ including $x$ and the three coordinates per gate. For the constant-one model use $1$ directly as a polynomial constant instead. This gives dimension at most $3s+1$. Both encodings have finitely many patterns at fixed budget and give uniform multiplicity bounds across all admissible global witnesses, with separate bounds below.
 
 ## Explicit bounds
 
 Work over $\mathbb C$. For a polynomial vector field of degree at most $q\ge1$ on $\mathbb C^N$, consider an analytic trajectory through a nonsingular point of the field, and a polynomial $P$ of degree at most $p$ with $p\ge N-1$. Assume its restriction to the trajectory is nonzero as a germ. The estimates of Gabrielov (Theorem 3, equation (7)) and Binyamini (Corollary 1, equation (4)) bound the order of the restriction by
-$$
+
+```math
 G(N,p,q)=2^{2N-1}\sum_{j=1}^{N}(p+(j-1)(q-1))^{2N},
 \qquad
 B(N,p,q)=2^{N+1}(p+(N-1)(q-1))^N,
-$$
+```
+
 respectively. See the [source audit](../../evidence/README.md#effective-multiplicity-sources). Constant coordinates and padding to a larger stated dimension by zero coordinates are permitted: the input component is always one, so the padded field is nonsingular at the initial point, even at $x=0$. Translation to that point preserves degree bounds. Our analytic parameter is the input coordinate, and the polynomial restriction is the extended output. Thus the multiplicity is precisely its order at the puncture.
 
 With $p=N-1$ in all the padded cases below, the displayed Binyamini bound simplifies to $2^{N+1}((N-1)q)^N$:
