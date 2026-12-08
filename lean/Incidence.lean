@@ -49,7 +49,9 @@ public import Incidence.ProductWitnessMinimalRanks
 public import Incidence.ProductWitnessParameter
 public import Incidence.ProductWitnessRanks
 public import Incidence.ProductWitnessQuiverSpecialization
-public import Incidence.ProductWitnessReplayControls
+public import Incidence.Algebraic.Deformation
+public import Incidence.Algebraic.Deformation.Results.SquareReplay
+public import Incidence.Algebraic.Deformation.Results.BinaryQuiverComparisons
 public import Incidence.ProductWitnessSquareDirections
 public import Incidence.ProductWitnessJointSquare
 public import Incidence.ProductWitnessRamification

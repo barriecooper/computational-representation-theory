@@ -1,7 +1,7 @@
 module
 
 public import Incidence.ProductWitnessInputJet
-public import Incidence.ProductWitnessReplayControls
+public import Incidence.Algebraic.Deformation.ReadoutDirections
 public import Mathlib.LinearAlgebra.Isomorphisms
 public import Incidence.WeightedChartLiftCost
 public import Mathlib.Algebra.Polynomial.Div

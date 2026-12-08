@@ -1,6 +1,6 @@
 module
 
-public import Incidence.ProductWitnessControls
+public import Incidence.Algebraic.Deformation.Results.ZeroProduct
 
 @[expose] public section
 

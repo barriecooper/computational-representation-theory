@@ -1,0 +1,196 @@
+/- Compare two same-pin compiled Incidence roots. Run with `lake env lean --run`. -/
+import Lean
+
+open Lean
+
+private structure Move where
+  oldModule : Name
+  newModule : Name
+  declaration : Name
+  generated : Bool
+
+private def readMoves (file : System.FilePath) : IO (Array Move) := do
+  let rows ← IO.FS.lines file
+  rows[1:].toArray.mapM fun row =>
+    match row.splitOn "," with
+    | [old, new, decl, origin] => pure ⟨old.toName, new.toName, decl.toName, origin == "generated"⟩
+    | _ => throw (IO.userError s!"Invalid declaration migration row: {row}")
+
+private def moveType (names : NameMap Name) (type : Expr) : Expr :=
+  type.replace fun
+    | .const name levels => (names.find? name).map (.const · levels)
+    | _ => none
+
+private def binderLabels : Expr → List (Name × BinderInfo)
+  | .forallE name _ body info => (name.eraseMacroScopes, info) :: binderLabels body
+  | _ => []
+
+private partial def unlabelBinders (type : Expr) : Expr :=
+  type.replace fun
+    | .forallE _ domain body info =>
+      some (.forallE Name.anonymous (unlabelBinders domain) (unlabelBinders body) info)
+    | .lam _ domain body info =>
+      some (.lam Name.anonymous (unlabelBinders domain) (unlabelBinders body) info)
+    | .letE _ domain value body nondep =>
+      some (.letE Name.anonymous (unlabelBinders domain) (unlabelBinders value)
+        (unlabelBinders body) nondep)
+    | _ => none
+
+private def canonicalType (info : ConstantInfo) (type : Expr) : Expr :=
+  let levels := (List.range info.levelParams.length).map
+    (fun i => Level.param (.num (Name.mkSimple "universe") i))
+  unlabelBinders (type.instantiateLevelParams info.levelParams levels)
+
+private def kind : ConstantInfo → Nat
+  | .axiomInfo _ => 0
+  | .defnInfo _ => 1
+  | .thmInfo _ => 2
+  | .opaqueInfo _ => 3
+  | .quotInfo _ => 4
+  | .inductInfo _ => 5
+  | .ctorInfo _ => 6
+  | .recInfo _ => 7
+
+private def owner (env : Environment) (name : Name) : Option Name := do
+  let idx ← env.getModuleIdxFor? name
+  env.header.moduleNames[idx]?
+
+private def inProject (env : Environment) (name : Name) : Bool :=
+  (owner env name).any ((`Incidence).isPrefixOf ·)
+
+private def declarationTarget (moves : Array Move) (after : Environment) (source name : Name) :
+    IO (Name × Name) := do
+  let candidates := moves.filter (·.oldModule == source)
+  if candidates.isEmpty then return (name, source)
+  let userName := (privateToUserName? name).getD name
+  let choices := candidates.filter (fun move => move.declaration.isPrefixOf userName)
+  let some move := (choices.find? (·.declaration == userName)).orElse (fun _ => choices[0]?) |
+    throw (IO.userError s!"No owning declaration in migration map: {name}")
+  let target := if isPrivateName name then
+    name.replacePrefix (Name.mkSimple "_private" ++ source)
+      (Name.mkSimple "_private" ++ move.newModule)
+    else name
+  unless (owner after target) == some move.newModule do
+    throw (IO.userError s!"Wrong split owner or missing declaration: {name} -> {target}")
+  return (target, move.newModule)
+
+private def check (before after : Environment) (moves : Array Move) : IO Unit := do
+  let mut targets : NameMap (Name × Name) := {}
+  let mut privateNames : NameMap Name := {}
+  let mut privateCount := 0
+  let mut publicCount := 0
+  let mut binderCount := 0
+  let mut typeMetadata := 0
+  let mut typeDefEq := #[]
+  let mut bodyCount := 0
+  let mut bodyMetadata := 0
+  let mut bodyDefEq := #[]
+  for (name, _) in before.constants.toList do
+    unless inProject before name do continue
+    let some source := owner before name | throw (IO.userError s!"No owner: {name}")
+    let (target, expectedOwner) ← declarationTarget moves after source name
+    targets := targets.insert name (target, expectedOwner)
+    if name != target then privateNames := privateNames.insert name target
+  let beforePublic := before.setExporting true
+  let afterPublic := after.setExporting true
+  for (name, old) in before.constants.toList do
+    let some (target, expectedOwner) := targets.find? name | continue
+    let some new := after.find? target | throw (IO.userError s!"Missing declaration: {name}")
+    unless owner after target == some expectedOwner do
+      throw (IO.userError s!"Unexpected owner: {target}")
+    unless old.levelParams.length == new.levelParams.length && kind old == kind new do
+      throw (IO.userError s!"Changed parameter arity or kind: {name}")
+    unless (beforePublic.find? name).isSome == (afterPublic.find? target).isSome do
+      throw (IO.userError s!"Changed root visibility: {name}")
+    if isPrivateName name then privateCount := privateCount + 1
+    else
+      publicCount := publicCount + 1
+      if moves.any (fun move => !move.generated && move.declaration == name) then
+        unless binderLabels old.type == binderLabels new.type do
+          throw (IO.userError s!"Changed named binder or annotation: {name}")
+        binderCount := binderCount + 1
+    unless old.levelParams == new.levelParams && old.type.equal new.type do
+      let adjusted := moveType privateNames old.type
+      let oldCanonical := canonicalType old adjusted
+      let newCanonical := canonicalType new new.type
+      if oldCanonical.equal newCanonical then
+        typeMetadata := typeMetadata + 1
+      else if name == `Incidence.ProductWitnessTangent.inputReadoutDirection.eq_1 &&
+          Kernel.isDefEqGuarded after {} oldCanonical newCanonical then
+        typeDefEq := typeDefEq.push name
+      else
+        throw (IO.userError s!"Changed type: {name}")
+    if kind old == 1 || kind old == 3 then
+      let some oldBody := old.value? true | throw (IO.userError s!"Missing baseline body: {name}")
+      let some newBody := new.value? true | throw (IO.userError s!"Missing successor body: {name}")
+      unless old.levelParams == new.levelParams && oldBody.equal newBody do
+        let adjusted := moveType privateNames oldBody
+        let oldCanonical := canonicalType old adjusted
+        let newCanonical := canonicalType new newBody
+        if oldCanonical.equal newCanonical then
+          bodyMetadata := bodyMetadata + 1
+        else if name == `Incidence.ProductWitnessTangent.inputReadoutDirection &&
+            Kernel.isDefEqGuarded after {} oldCanonical newCanonical then
+          bodyDefEq := bodyDefEq.push name
+        else
+          throw (IO.userError s!"Changed definition body: {name}")
+      bodyCount := bodyCount + 1
+  let knownExtra := `Incidence.ProductWitnessTangent.inputReadoutDirection._proof_1
+  let mut afterCount := 0
+  for (name, _) in after.constants.toList do
+    if inProject after name then afterCount := afterCount + 1
+  let some proof := after.find? knownExtra | throw (IO.userError "Missing generated readout proof")
+  unless (before.find? knownExtra).isNone && kind proof == 2 &&
+      owner after knownExtra == some `Incidence.Algebraic.Deformation.ReadoutDirections &&
+      afterCount == publicCount + privateCount + 1 do
+    throw (IO.userError s!"Unexpected additional declarations: {afterCount}")
+  IO.println s!"Additional generated proof: {knownExtra}"
+  IO.println s!"Compared {publicCount} public and {privateCount} private declarations."
+  IO.println s!"Checked {binderCount} moved public binder lists and {bodyCount} definition bodies."
+  IO.println s!"Canonical forms used for {typeMetadata} types and {bodyMetadata} bodies."
+  IO.println s!"Kernel-checked generated type equivalence: {typeDefEq}"
+  IO.println s!"Kernel-checked definition body equivalence: {bodyDefEq}"
+  IO.println s!"Mapped {privateNames.toList.length} private names."
+
+private partial def closure (edges : NameMap (Array Import)) (pending : List Name)
+    (seen : NameSet := {}) : NameSet :=
+  match pending with
+  | [] => seen
+  | name :: tail =>
+    if seen.contains name then closure edges tail seen
+    else
+      let direct := (edges.find? name).getD #[]
+      closure edges (direct.toList.map (·.module) ++ tail) (seen.insert name)
+
+private def printClosures (env : Environment) (roots : List Name) : IO Unit := do
+  let mut edges : NameMap (Array Import) := {}
+  for i in [:env.header.moduleNames.size] do
+    edges := edges.insert env.header.moduleNames[i]! env.header.moduleData[i]!.imports
+  for root in roots do
+    let reached := (closure edges [root]).toList.filter (· != root)
+    let project := reached.countP ((`Incidence).isPrefixOf ·)
+    let mathlib := reached.countP ((`Mathlib).isPrefixOf ·)
+    let results := reached.filter (fun n =>
+      [`Incidence.ProductWitnessControls, `Incidence.ProductWitnessReplayControls,
+        `Incidence.ProductWitnessQuiverControls].contains n ||
+        (`Incidence.Algebraic.Deformation.Results).isPrefixOf n)
+    let direct := ((edges.find? root).getD #[]).toList.map (·.module) |>.filter ((`Incidence).isPrefixOf ·)
+    if root != `Incidence then IO.println s!"{root} direct project imports: {direct}"
+    IO.println s!"{root}: {project} project, {reached.length} total, {mathlib} Mathlib, results/controls {results}"
+
+def main (args : List String) : IO Unit := do
+  let [beforeDir, movesFile] := args |
+    throw (IO.userError "Expected the baseline olean directory and the migration CSV")
+  let moves ← readMoves movesFile
+  let path ← searchPathRef.get
+  searchPathRef.set (System.FilePath.mk beforeDir :: path)
+  let before ← importModules #[{ module := `Incidence }] {}
+  searchPathRef.set path
+  let after ← importModules #[{ module := `Incidence }] {}
+  check before after moves
+  let common := [`Incidence.ProductWitnessAffineTransport, `Incidence.ProductWitnessReplay,
+    `Incidence.ProductWitnessQuiver, `Incidence.ProductWitnessRamification,
+    `Incidence.ProductWitnessParameter, `Incidence.ProductWitnessRanks, `Incidence.ProductWitnessSquareFold,
+    `Incidence.ProductWitnessJointSquare, `Incidence.ChartObstructionGluing, `Incidence]
+  printClosures before common
+  printClosures after (common ++ [`Incidence.Algebraic.Deformation])

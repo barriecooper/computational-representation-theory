@@ -1,7 +1,8 @@
 module
 
 public import Incidence.ProductWitnessRelativeObstruction
-public import Incidence.ProductWitnessReplayControls
+public import Incidence.ProductWitnessDegree
+public import Incidence.Algebraic.Deformation.Results.SquareReplay
 public import Incidence.ProductWitnessSquareDirections
 
 @[expose] public section

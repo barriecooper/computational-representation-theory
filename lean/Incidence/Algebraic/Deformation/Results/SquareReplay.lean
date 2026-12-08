@@ -1,7 +1,8 @@
 module
 
 public import Incidence.ProductWitnessReplay
-public import Incidence.ProductWitnessQuiverControls
+public import Incidence.Algebraic.Deformation.ReadoutDirections
+public import Incidence.Algebraic.Deformation.Results.SquarePrograms
 
 @[expose] public section
 
@@ -28,20 +29,6 @@ theorem replaySquare_output :
   change replaySubstitution firstSquare suppliedSquare (firstSquare.output (registerForm 0)) = _
   rw [Program.output, eval_registerForm, firstSquare_register, map_pow, replaySquare_substitution]
   ring
-
-def inputReadoutDirection : Direction 1 t Unit := (0, fun _ => inputForm t 0)
-
-theorem J_readout_only (p : TupleProgram r t ι) (d : ι → AffineForm r t) (i : ι) :
-    J p (0, d) i = (d i).eval p.program.registers := by
-  rw [J_apply]
-  change formVariation (p.readout i) (d i) p.program.registers (registerDerivative p.program 0) = _
-  rw [map_zero]
-  simp [formVariation, tangentBasis, Fin.sum_univ_add]
-
-theorem inputReadout_J (p : TupleProgram 1 t Unit) :
-    J p inputReadoutDirection () = X 0 := by
-  rw [inputReadoutDirection, J_readout_only]
-  exact eval_inputForm _ _
 
 theorem replaySquare_direction :
     J (replayTuple firstSquare suppliedSquare squareTarget)

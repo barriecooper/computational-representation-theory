@@ -1,7 +1,7 @@
 module
 
 public import Incidence.ProductWitnessIntertwiner
-public import Incidence.ProductWitnessQuiverControls
+public import Incidence.Algebraic.Deformation.Results.SquareTransfer
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
 public import Incidence.ProductWitnessSquareFold
+public import Incidence.ProductWitnessAffineTransport
 
 @[expose] public section
 

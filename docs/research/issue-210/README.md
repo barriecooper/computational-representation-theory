@@ -2,7 +2,7 @@
 
 This proposal uses accepted main at aa18703b1942fcaa0addc15cd14e9ba2833813b2, the merge of PR #209. The publication checkpoint stays under Issue #206. This review changes documentation and display formatting. Paths and splits below are proposals for researcher approval under Issue #210. [Commission](https://github.com/barriecooper/computational-representation-theory/issues/210) · [Current architecture](../../../ARCHITECTURE.md)
 
-The baseline paths, timings and CSVs below are historical. The [execution migration](execution.md) records the first implementation checkpoint and live paths.
+The baseline paths, timings and CSVs below are historical. The [execution migration](execution.md) records the first implementation checkpoint and live paths. See the [deformation checkpoint](deformation.md) for the next batch.
 
 ## What the inventory covers
 
