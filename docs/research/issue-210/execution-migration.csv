@@ -1,0 +1,10 @@
+old_module,new_module,role
+Incidence.EventObserver,Incidence.Execution.Observers.EventObserver,reusable theory
+Incidence.EventExecution,Incidence.Execution.Observers.EventExecution,reusable theory
+Incidence.EventScan,Incidence.Execution.Observers.EventScan,reusable theory
+Incidence.EventResources,Incidence.Execution.Observers.EventResources,reusable theory
+Incidence.EventStaging,Incidence.Execution.Observers.EventStaging,reusable theory
+Incidence.EventErasure,Incidence.Execution.Observers.EventErasure,reusable theory
+Incidence.EventErasureCost,Incidence.Execution.Observers.EventErasureCost,reusable theory
+Incidence.EventExecutionExamples,Incidence.Examples.Execution.EventExecutionExamples,worked example and boundary controls
+Incidence.EventErasureExamples,Incidence.Examples.Execution.EventErasureExamples,worked cost comparison and shared benchmark fixture

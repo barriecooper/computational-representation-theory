@@ -12,7 +12,7 @@ The decoder carries dimensions and range proofs in the resulting typed request. 
 
 ## Operational charges
 
-`reduceObserved` parses the request and constructs the accepted graph, then uses two observed workers to produce its clause list and bitstream. The workers use the existing [event observer](../../../../lean/Incidence/EventObserver.lean). The returned bits are independent of both observers and equal the original encoded reduction. Events occur as the worker performs the operation. An observer can count, keep a trace or ignore the events. The erasure theorem refers to the emitted result and the original reduction. It does not assign a runtime saving to an arbitrary observer. [Observed reduction and bounds](../../../../lean/Incidence/NativePost/PostChargedReduction.lean)
+`reduceObserved` parses the request and constructs the accepted graph, then uses two observed workers to produce its clause list and bitstream. The workers use the existing [event observer](../../../../lean/Incidence/Execution/Observers/EventObserver.lean). The returned bits are independent of both observers and equal the original encoded reduction. Events occur as the worker performs the operation. An observer can count, keep a trace or ignore the events. The erasure theorem refers to the emitted result and the original reduction. It does not assign a runtime saving to an arbitrary observer. [Observed reduction and bounds](../../../../lean/Incidence/NativePost/PostChargedReduction.lean)
 
 | Worker | Operations and storage | Proven charge |
 | --- | --- | --- |

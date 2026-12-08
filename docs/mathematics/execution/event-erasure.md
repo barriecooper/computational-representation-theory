@@ -71,7 +71,7 @@ The focused `--occurrence-counter` run uses the same count and incoming state fo
 With the pinned Lean toolchain on PATH, run from `lean/`.
 
 ```sh
-lake build Incidence.EventErasureExamples eventerasebench
+lake build Incidence.Examples.Execution.EventErasureExamples eventerasebench
 .lake/build/bin/eventerasebench > ../docs/mathematics/execution/event-erasure-benchmark.csv
 .lake/build/bin/eventerasebench --occurrence-counter > ../docs/mathematics/execution/event-erasure-occurrence-control.csv
 lake build

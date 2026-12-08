@@ -8,4 +8,8 @@ For a new mathematical direction or formalisation, agree the model, scope and st
 
 Independent work can use a separate repository. The [same-pin source example](../../lean/README.md#use-a-module-from-another-lean-project) shows how to import a selected module when you have source access and permission. Access and redistribution rights are separate decisions. [Release readiness and rights](release-readiness.md)
 
+## Markdown mathematics
+
+Use a fenced `math` block with blank lines around displayed equations. Check the authenticated GitHub Preview or rendered file for the display, nearby prose and table formulas containing bars or pipes. When checking via the Markdown API, compare source displays with the math payload before typesetting it. A missing math node can leave the typesetter with zero errors. [Rendering evidence and examples](../research/issue-210/README.md#display-math-findings)
+
 [Documentation guide](../README.md) · [Repository home](../../README.md)

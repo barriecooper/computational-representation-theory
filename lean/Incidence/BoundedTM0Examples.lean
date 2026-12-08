@@ -2,10 +2,10 @@ module
 
 public import Incidence.BoundedTM0
 meta import Incidence.BoundedTM0
-meta import Incidence.EventObserver
-meta import Incidence.EventExecution
-meta import Incidence.EventErasure
-meta import Incidence.EventErasureCost
+meta import Incidence.Execution.Observers.EventObserver
+meta import Incidence.Execution.Observers.EventExecution
+meta import Incidence.Execution.Observers.EventErasure
+meta import Incidence.Execution.Observers.EventErasureCost
 
 namespace Incidence.BoundedTM0
 namespace Examples

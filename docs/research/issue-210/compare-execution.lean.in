@@ -1,0 +1,125 @@
+/- Compare two same-pin compiled Incidence roots. Run with `lake env lean --run`. -/
+import Lean
+
+open Lean
+
+private def readMoves (file : System.FilePath) : IO (Array (Name × Name)) := do
+  let rows ← IO.FS.lines file
+  rows[1:].toArray.mapM fun row =>
+    match row.splitOn "," with
+    | old :: new :: _ => pure (old.toName, new.toName)
+    | _ => throw (IO.userError s!"Invalid migration row: {row}")
+
+private def movePrivate (moves : Array (Name × Name)) (name : Name) : Name :=
+  moves.foldl (fun n (old, new) =>
+    n.replacePrefix (Name.mkSimple "_private" ++ old) (Name.mkSimple "_private" ++ new)) name
+
+private def moveType (moves : Array (Name × Name)) (type : Expr) : Expr :=
+  type.replace fun
+    | .const name levels =>
+      if isPrivateName name then some (.const (movePrivate moves name) levels) else none
+    | _ => none
+
+private partial def unlabelBinders (type : Expr) : Expr :=
+  type.replace fun
+    | .forallE _ domain body info =>
+      some (.forallE Name.anonymous (unlabelBinders domain) (unlabelBinders body) info)
+    | .lam _ domain body info =>
+      some (.lam Name.anonymous (unlabelBinders domain) (unlabelBinders body) info)
+    | .letE _ domain value body nondep =>
+      some (.letE Name.anonymous (unlabelBinders domain) (unlabelBinders value)
+        (unlabelBinders body) nondep)
+    | _ => none
+
+private def canonicalType (info : ConstantInfo) (type : Expr) : Expr :=
+  let levels := (List.range info.levelParams.length).map
+    (fun i => Level.param (.num (Name.mkSimple "universe") i))
+  unlabelBinders (type.instantiateLevelParams info.levelParams levels)
+
+private def kind : ConstantInfo → Nat
+  | .axiomInfo _ => 0
+  | .defnInfo _ => 1
+  | .thmInfo _ => 2
+  | .opaqueInfo _ => 3
+  | .quotInfo _ => 4
+  | .inductInfo _ => 5
+  | .ctorInfo _ => 6
+  | .recInfo _ => 7
+
+private def owner (env : Environment) (name : Name) : Option Name := do
+  let idx ← env.getModuleIdxFor? name
+  env.header.moduleNames[idx]?
+
+private def inProject (env : Environment) (name : Name) : Bool :=
+  (owner env name).any ((`Incidence).isPrefixOf ·)
+
+private def check (before after : Environment) (moves : Array (Name × Name)) : IO Unit := do
+  let mut publicCount := 0
+  let mut privateCount := 0
+  let mut renamed := 0
+  let mut typeRenames := 0
+  let mut alphaOnly := 0
+  for (name, old) in before.constants.toList do
+    unless inProject before name do continue
+    let target := if isPrivateName name then movePrivate moves name else name
+    let some new := after.find? target | throw (IO.userError s!"Missing declaration: {name}")
+    let source ← (owner before name).getDM (throw (IO.userError s!"No owner: {name}"))
+    let expectedOwner := (moves.find? (·.1 == source)).map Prod.snd |>.getD source
+    unless owner after target == some expectedOwner do
+      throw (IO.userError s!"Unexpected owner: {target}")
+    unless old.levelParams.length == new.levelParams.length && kind old == kind new do
+      throw (IO.userError s!"Changed parameter or kind: {name}")
+    unless old.levelParams == new.levelParams && old.type.equal new.type do
+      let adjusted := moveType moves old.type
+      if old.levelParams == new.levelParams && adjusted.equal new.type then
+        typeRenames := typeRenames + 1
+      else if (canonicalType old adjusted).equal (canonicalType new new.type) then
+        alphaOnly := alphaOnly + 1
+      else
+        throw (IO.userError s!"Changed type: {name}")
+    if isPrivateName name then privateCount := privateCount + 1
+    else publicCount := publicCount + 1
+    if target != name then renamed := renamed + 1
+  let afterCount := after.constants.toList.foldl
+    (fun count (name, _) => if inProject after name then count + 1 else count) 0
+  unless afterCount == publicCount + privateCount do
+    throw (IO.userError s!"Declaration count changed: {afterCount}")
+  IO.println s!"Compared {publicCount} public and {privateCount} private names, types, kinds and owners."
+  IO.println s!"Normalized {renamed} private names and {typeRenames} types referencing them. Alpha-equivalent comparisons: {alphaOnly}."
+
+private partial def closure (edges : NameMap (Array Import)) (pending : List Name)
+    (seen : NameSet := {}) : NameSet :=
+  match pending with
+  | [] => seen
+  | name :: tail =>
+    if seen.contains name then closure edges tail seen
+    else
+      let direct := (edges.find? name).getD #[]
+      closure edges (direct.toList.map (·.module) ++ tail) (seen.insert name)
+
+private def printClosures (env : Environment) (roots : List Name) : IO Unit := do
+  let mut edges : NameMap (Array Import) := {}
+  for i in [:env.header.moduleNames.size] do
+    edges := edges.insert env.header.moduleNames[i]! env.header.moduleData[i]!.imports
+  for root in roots do
+    let reached := (closure edges [root]).toList.filter (· != root)
+    let project := reached.countP ((`Incidence).isPrefixOf ·)
+    let mathlib := reached.countP ((`Mathlib).isPrefixOf ·)
+    let examples := reached.countP ((`Incidence.Examples).isPrefixOf ·)
+    IO.println s!"{root}: {project} project, {reached.length} total, {mathlib} Mathlib, {examples} Examples"
+
+def main (args : List String) : IO Unit := do
+  let [beforeDir, movesFile] := args |
+    throw (IO.userError "Expected the baseline olean directory and the migration CSV")
+  let moves ← readMoves movesFile
+  let path ← searchPathRef.get
+  searchPathRef.set (System.FilePath.mk beforeDir :: path)
+  let before ← importModules #[{ module := `Incidence }] {}
+  searchPathRef.set path
+  let after ← importModules #[{ module := `Incidence }] {}
+  check before after moves
+  printClosures before [`Incidence.EventObserver, `Incidence.EventExecution,
+    `Incidence.EventExecutionExamples, `Incidence.EventErasureCost, `Incidence]
+  printClosures after [`Incidence.Execution.Observers.EventObserver, `Incidence.Execution.Observers.EventExecution,
+    `Incidence.Examples.Execution.EventExecutionExamples, `Incidence.Execution.Observers.EventErasureCost,
+    `Incidence.Execution.Observers, `Incidence.Examples.Execution, `Incidence]

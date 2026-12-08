@@ -10,7 +10,7 @@ meta import Incidence.NativePost.PostReduction
 meta import Incidence.NativePost.PostRequest
 meta import Incidence.NativePost.PostBits
 meta import Incidence.NativePost.PostRun
-meta import Incidence.EventObserver
+meta import Incidence.Execution.Observers.EventObserver
 
 @[expose] public section
 
