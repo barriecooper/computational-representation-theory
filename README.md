@@ -25,3 +25,7 @@ The same questions recur across the project. Can assignments be glued where grap
 The [roadmap](ROADMAP.md) records current priorities, the [research area](docs/research/README.md) holds open research questions, and the [evidence record](docs/evidence/README.md) links results, reviews and prior work. Some research records require repository access.
 
 See the [documentation guide](docs/README.md) for the reading, Lean and research records, and the [contribution area](docs/contributing/README.md) for corrections, examples and independent use. [Release design and access decisions](docs/contributing/release-readiness.md) describes the proposed public research and reuse model.
+
+## Licence and citation
+
+[Apache-2.0](LICENSE) covers material the project is entitled to license under those terms. See the [source-provenance guide](docs/contributing/source-provenance.md) and [NOTICE](NOTICE) for adapted and historical material. When citing this AI-assisted research, give the exact release tag or commit and use the project’s [citation metadata](CITATION.cff).

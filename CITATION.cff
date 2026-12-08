@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this research, please cite the project and identify the exact release tag or commit you used."
+title: Computational representation theory
+type: software
+authors:
+  - family-names: Cooper
+    given-names: Barrie
+repository-code: "https://github.com/barriecooper/computational-representation-theory"
+abstract: "An ongoing research project with AI-assisted development that studies computational presentations, observable functions, and their resource costs through mathematical exposition and Lean formalization."
