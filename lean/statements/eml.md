@@ -186,7 +186,7 @@ The constructed circuit has exactly $90n+126$ stored gates.
 The construction takes $C=5$ and $B=11$ for all radii, using $\pi\le 4$.
 It shifts the coordinate by five with the synthesized log of six and
 zero as the log of one. Even at $r=\pi$, the open disk implies
-$|\operatorname{Im}z|<\pi$, which is sufficient for the shift.
+$|\mathop{\mathrm{Im}}z|<\pi$, which is sufficient for the shift.
 The shifted coordinate has positive real part and can be scaled by
 $1/11$. The same normalization data scale the synthesized five to
 $5/11$. Direct subtraction gives $w=z/11$, with $\|w\|<1/2$ by the

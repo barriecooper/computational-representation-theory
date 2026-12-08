@@ -15,7 +15,7 @@ Simultaneously order the paired rows and columns by a topological ordering of th
 Let $P_i$ be the incoming neighbours of $i$ in the condensation graph. Define polynomial expressions in order by
 $$
 W_i=F_{i,x}+\sum_{j\in P_i}J_{ij}V_j,\qquad
-V_i=-R_i\operatorname{adj}(J_{ii})W_i .
+V_i=-R_i\mathop{\mathrm{adj}}(J_{ii})W_i .
 $$
 After defining the $V_i$, set
 $$

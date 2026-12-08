@@ -18,7 +18,7 @@ Let $F(a,z,t)=0$ be a finite system of scalar holomorphic or polynomial equation
 $$
 J_z\delta z=-J_a\delta a-J_t\delta t.
 $$
-For fixed inputs and parameters, the space of first-order internal motions is $\ker J_z$. For specified $\delta a,\delta t$, the class of the right-hand side in $\operatorname{coker}J_z$ vanishes exactly when a first-order lift exists. Its lifts, when nonempty, differ by $\ker J_z$.
+For fixed inputs and parameters, the space of first-order internal motions is $\ker J_z$. For specified $\delta a,\delta t$, the class of the right-hand side in $\mathop{\mathrm{coker}}J_z$ vanishes exactly when a first-order lift exists. Its lifts, when nonempty, differ by $\ker J_z$.
 
 The residual space uses the chosen list of equations. Duplicating the equation $z=0$ changes $J_z$ from the identity to the diagonal into a two-dimensional residual space, creating a one-dimensional cokernel without changing the solution space. The conormal sequence explains how differentials of equations enter the intrinsic differentials of a closed subspace. The raw residual cokernel here carries no intrinsic cotangent-complex or higher obstruction claim. See the [source notes](../../evidence/README.md#deformation-sources).
 

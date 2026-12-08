@@ -46,6 +46,8 @@ In that run construction plus counts took 1.545 ms for the empty instance and 85
 
 ## Encoded-request continuation
 
+The original isolated-only and local-only instructions in Issue #151 are historical. Native Post now uses the standard library, build, audit and exact-head CI. Its remaining encoded bit-machine uniformity work is paused. [Integration and verification decision](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7413093762)
+
 Issue #151 adds a checked request codec, the encoded SAT reduction and an observed clause/bit construction path with exact output erasure. [Encoded requests and charges](encoded-requests.md)
 
 ## Historical recommendation at Issue #149

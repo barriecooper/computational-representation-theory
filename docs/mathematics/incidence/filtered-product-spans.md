@@ -20,10 +20,10 @@ If spans are individually supported by $s$ and $t$ products, identity-coordinate
 
 Issue #186 checks the stronger semantic-overlap control below. In three variables let $A$ be the affine span and take
 $$
-U=A+\operatorname{span}(x^2+y^2,z^2),\qquad
-V=A+\operatorname{span}(x^2+z^2,y^2).
+U=A+\mathop{\mathrm{span}}(x^2+y^2,z^2),\qquad
+V=A+\mathop{\mathrm{span}}(x^2+z^2,y^2).
 $$
-Each needs two products. The summed squares factor over $\mathbb C$, and their quadratic directions are independent of the other square. The intersection is $A+\operatorname{span}(x^2+y^2+z^2)$ and needs two products. Its quadratic has rank three, while the quadratic part of a one-product readout is a scalar times a product of two linear forms and has symmetric-matrix rank at most two. The join contains the three independent squares and needs exactly three products, attained by computing the three squares. Subtracting the cost of the semantic intersection from the sum of costs would predict two. The two-product meet has a checked polarization obstruction. [Exact semantic support thresholds](semantic-overlap-and-graded-support.md#why-semantic-intersection-does-not-give-a-cost-discount)
+Each needs two products. The summed squares factor over $\mathbb C$, and their quadratic directions are independent of the other square. The intersection is $A+\mathop{\mathrm{span}}(x^2+y^2+z^2)$ and needs two products. Its quadratic has rank three, while the quadratic part of a one-product readout is a scalar times a product of two linear forms and has symmetric-matrix rank at most two. The join contains the three independent squares and needs exactly three products, attained by computing the three squares. Subtracting the cost of the semantic intersection from the sum of costs would predict two. The two-product meet has a checked polarization obstruction. [Exact semantic support thresholds](semantic-overlap-and-graded-support.md#why-semantic-intersection-does-not-give-a-cost-discount)
 
 ## Transport and exceptional coefficient spaces
 

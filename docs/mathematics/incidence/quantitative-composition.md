@@ -36,13 +36,13 @@ A useful special case is functional composition. Take compatible typed input, in
 
 ## Observable filtrations
 
-For fixed input and output spaces, allowed presentations, and integer costs as above, let $F_n(U)$ comprise the observables having a witness on $U$ of cost at most $n$. Restriction of a section preserves its presentation, so these are increasing subpresheaves of the ambient sheaf of holomorphic maps. The local cost at $x$ is the infimum of $\kappa(V,f|_V)$ over open neighbourhoods $V$ of $x$ in $U$. It is at most $\kappa(U,f)$ by restriction, and so is its supremum over $x$. Finite local infima are attained as integer costs. Thus uniformly bounded local cost is precisely membership in $F_n^\#$ for some fixed $n$, where $F_n^\#$ is the sheafification. Indeed, maps locally in $F_n$ form a subsheaf of the ambient sheaf. Any map from $F_n$ to a sheaf extends uniquely there by applying it to a local cover and gluing the resulting compatible family.
+For fixed input and output spaces, allowed presentations, and integer costs as above, let $F_n(U)$ comprise the observables having a witness on $U$ of cost at most $n$. Restriction of a section preserves its presentation, so these are increasing subpresheaves of the ambient sheaf of holomorphic maps. The local cost at $x$ is the infimum of $\kappa(V,f|_V)$ over open neighbourhoods $V$ of $x$ in $U$. It is at most $\kappa(U,f)$ by restriction, and so is its supremum over $x$. Finite local infima are attained as integer costs. Thus uniformly bounded local cost is precisely membership in $F_n^{\sharp}$ for some fixed $n$, where $F_n^{\sharp}$ is the sheafification. Indeed, maps locally in $F_n$ form a subsheaf of the ambient sheaf. Any map from $F_n$ to a sheaf extends uniquely there by applying it to a local cover and gluing the resulting compatible family.
 
 The presheaf colimit $F_{\mathrm{fin}}=\bigcup_n F_n$ is evaluated by pointwise union. Its sheafification consists of observables of pointwise finite local cost, allowing the bound to depend on the neighbourhood. Sheafification is left adjoint to inclusion and hence
 $$
-(F_{\mathrm{fin}})^\#\cong \operatorname{colim}^{\mathrm{Sh}}_n F_n^\#.
+(F_{\mathrm{fin}})^{\sharp}\cong \mathop{\mathrm{colim}}\nolimits^{\mathrm{Sh}}_n F_n^{\sharp}.
 $$
-The sheaf colimit may require another sheafification of the presheaf union. In particular the pointwise union $\bigcup_n F_n^\#(U)$ encodes a uniform local bound, while the value of the sheaf colimit can include sections with no uniform bound on $U$. On a quasi-compact domain a finite subcover gives a uniform bound by taking the maximum of the local bounds used. Even then this reasoning does not give a global witness.
+The sheaf colimit may require another sheafification of the presheaf union. In particular the pointwise union $\bigcup_n F_n^{\sharp}(U)$ encodes a uniform local bound, while the value of the sheaf colimit can include sections with no uniform bound on $U$. On a quasi-compact domain a finite subcover gives a uniform bound by taking the maximum of the local bounds used. Even then this reasoning does not give a global witness.
 
 ## Strict gaps in total polynomial circuits
 
