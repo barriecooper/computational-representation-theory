@@ -3,9 +3,11 @@
 [EML overview](README.md) · [Issue #165](https://github.com/barriecooper/computational-representation-theory/issues/165)
 
 A globally admissible circuit in the ranked multiplication, exponential and relational-logarithm (MEL) class on $`\mathbb C^*`$ has the following degree bound. If its output is a nonzero polynomial $P$ and its output cone contains $s$ multiplication vertices, then
-$$
+
+```math
 \deg P\le 2^s.
-$$
+```
+
 For $z^{2^n}$ the minimum global stored cost is therefore $n$. The pointwise and uniform local costs are two for $n\ge2$, so the exact additive gap is $n-2$. The argument below is also certified in Lean with classical exponential independence as an explicit premise of the degree and global cost theorems. Branch extension and the local cost argument are unconditional. The earlier Lean result checks the full-class $z^8$ case independently. [Checked circuit class and finite case](../../../lean/statements/incidence.md#connected-multiplication-exponential-logarithm-gap)
 
 ## Model and extension of a specified witness

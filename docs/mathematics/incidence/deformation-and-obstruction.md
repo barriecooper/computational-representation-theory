@@ -15,9 +15,11 @@ For a chosen domain family and an observable family, define admissibility at a p
 ## Linearised constraints
 
 Let $F(a,z,t)=0$ be a finite system of scalar holomorphic or polynomial equations near a solution, with input coordinates $a$, internal coordinates $z$ (including gate outputs), and parameter coordinates $t$. Substitute $(a+\epsilon\delta a,z+\epsilon\delta z,t+\epsilon\delta t)$ with $\epsilon^2=0$. The coefficient of $\epsilon$ vanishes exactly when
-$$
+
+```math
 J_z\delta z=-J_a\delta a-J_t\delta t.
-$$
+```
+
 For fixed inputs and parameters, the space of first-order internal motions is $\ker J_z$. For specified $\delta a,\delta t$, the class of the right-hand side in $\mathop{\mathrm{coker}}J_z$ vanishes exactly when a first-order lift exists. Its lifts, when nonempty, differ by $\ker J_z$.
 
 The residual space uses the chosen list of equations. Duplicating the equation $z=0$ changes $J_z$ from the identity to the diagonal into a two-dimensional residual space, creating a one-dimensional cokernel without changing the solution space. The conormal sequence explains how differentials of equations enter the intrinsic differentials of a closed subspace. The raw residual cokernel here carries no intrinsic cotangent-complex or higher obstruction claim. See the [source notes](../../evidence/README.md#deformation-sources).
@@ -55,9 +57,11 @@ For one topology computing $a(x+b)$, the map to the slope and intercept is $(a,b
 ## Normalised EML at zero
 
 Use the holomorphic logarithm germ at $1$ with value zero. Near $(t,x,y)=(0,x_0,y_0)$ for any finite $x_0,y_0$,
-$$
+
+```math
 E_t(x,y)=\frac{\exp(tx)-1-\log(1+ty)}{t}
-$$
+```
+
 has a holomorphic extension: the convergent numerator series has zero constant term in $t$ and its linear coefficient is $x-y$. Thus $E_0(x,y)=x-y$. In a fixed finite DAG made of these normalised gates, let scalar leaves be fixed finite scalars or vary holomorphically in $t$ with finite limits. Induct in topological order near any fixed finite input base point. Each pair of predecessor functions is holomorphic near $t=0$ and finite there, so its substitution into the extended gate is holomorphic after shrinking the neighbourhood. There are finitely many such shrinkings. At $t=0$ scalar leaves are constants, input leaves are coordinate functions, and subtraction preserves affine-linearity. The entire gate evaluation therefore specialises to an affine-linear output.
 
 The coefficient of $t$ in a gate output is the difference of its operand $t$-coefficients plus half the sum of the squares of its two operand values at $t=0$. This follows from the quadratic numerator term $(x^2+y^2)t^2/2$ and substitution. Consequently the first parameter derivative of the whole output has input degree at most two: scalar derivatives are constant, input derivatives vanish, and the values being squared are affine-linear. Both specialisation and first derivative can be computed by one topological pass in this symbolic recurrence.

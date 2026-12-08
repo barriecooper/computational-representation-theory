@@ -23,11 +23,13 @@ For multivalued gates the same counts describe syntax. The folding equaliser sel
 ## Costs of composing sections
 
 Fix a signature, weights and a class of presentations with specified boundaries and a fixed model. Consider sequential gluing $P=G_1\amalg_H G_2$ where the outgoing and incoming boundary maps have common interface $H$. Assume the class admits this pushout with its outer boundaries. Over a common domain, assume the two internal section maps agree as maps into $\mathrm{Rep}(H)$ and induce the required external input assignment. The [pullback comparison](presentations-and-gluing.md#representation-and-finite-colimits) then gives a section of $P$, with the outer observable given by its output restriction. The actual presentation costs satisfy
-$$
+
+```math
 c(P)\le c(G_1)+c(G_2),
 \qquad
 c(P)=c(G_1)+c(G_2)-c(H)\quad\text{if both legs are injective componentwise}.
-$$
+```
+
 Parallel gluing with disjoint boundaries uses the coproduct and adds costs exactly, with sections paired over the domain (or pulled back to a common domain from the two input domains). Both estimates use the same component weights throughout. Runtime for writing and identifying syntax requires explicit, indexed incidence and interface maps as in the [foundational note](presentations-and-gluing.md#stored-cost-under-gluing). Scalar specialisations, selected branches and their domains, and any work to verify interface agreement are separate from this count.
 
 For intrinsic cost $\kappa$ as in the [folding note](folding-and-sections.md#a-bounded-cost-example), a compatible pair of witnesses provides an upper bound by its two costs, with the interface discount if applicable. One may minimise this bound over compatible pairs in the specified class. An inequality in terms of the separate minima follows if some minimisers are compatible and their composite is admissible. Matching observables alone may leave hidden interface values or occurrence witnesses unmatched.
@@ -39,9 +41,11 @@ A useful special case is functional composition. Take compatible typed input, in
 For fixed input and output spaces, allowed presentations, and integer costs as above, let $F_n(U)$ comprise the observables having a witness on $U$ of cost at most $n$. Restriction of a section preserves its presentation, so these are increasing subpresheaves of the ambient sheaf of holomorphic maps. The local cost at $x$ is the infimum of $\kappa(V,f|_V)$ over open neighbourhoods $V$ of $x$ in $U$. It is at most $\kappa(U,f)$ by restriction, and so is its supremum over $x$. Finite local infima are attained as integer costs. Thus uniformly bounded local cost is precisely membership in $F_n^{\sharp}$ for some fixed $n$, where $F_n^{\sharp}$ is the sheafification. Indeed, maps locally in $F_n$ form a subsheaf of the ambient sheaf. Any map from $F_n$ to a sheaf extends uniquely there by applying it to a local cover and gluing the resulting compatible family.
 
 The presheaf colimit $F_{\mathrm{fin}}=\bigcup_n F_n$ is evaluated by pointwise union. Its sheafification consists of observables of pointwise finite local cost, allowing the bound to depend on the neighbourhood. Sheafification is left adjoint to inclusion and hence
-$$
+
+```math
 (F_{\mathrm{fin}})^{\sharp}\cong \mathop{\mathrm{colim}}\nolimits^{\mathrm{Sh}}_n F_n^{\sharp}.
-$$
+```
+
 The sheaf colimit may require another sheafification of the presheaf union. In particular the pointwise union $\bigcup_n F_n^{\sharp}(U)$ encodes a uniform local bound, while the value of the sheaf colimit can include sections with no uniform bound on $U$. On a quasi-compact domain a finite subcover gives a uniform bound by taking the maximum of the local bounds used. Even then this reasoning does not give a global witness.
 
 ## Strict gaps in total polynomial circuits

@@ -19,10 +19,12 @@ In the plane, add $x^2$ to the affine span by one square, or add $y^2$ instead. 
 If spans are individually supported by $s$ and $t$ products, identity-coordinate replay supports their sum in $s+t$. There is a sharper checked rule for an actual common prefix of length $k$. Reuse that prefix and the rest of the first program, then replay only the second program's suffix, for $s+(t-k)$. The source program itself is a prefix of the resulting witness. Mere semantic intersection supplies no specified shared prefix. [Checked suffix replay](../../../lean/Incidence/FilteredProductSpans.lean) · [Representation morphisms and resources](../../research/representation-morphisms.md#resources)
 
 Issue #186 checks the stronger semantic-overlap control below. In three variables let $A$ be the affine span and take
-$$
+
+```math
 U=A+\mathop{\mathrm{span}}(x^2+y^2,z^2),\qquad
 V=A+\mathop{\mathrm{span}}(x^2+z^2,y^2).
-$$
+```
+
 Each needs two products. The summed squares factor over $\mathbb C$, and their quadratic directions are independent of the other square. The intersection is $A+\mathop{\mathrm{span}}(x^2+y^2+z^2)$ and needs two products. Its quadratic has rank three, while the quadratic part of a one-product readout is a scalar times a product of two linear forms and has symmetric-matrix rank at most two. The join contains the three independent squares and needs exactly three products, attained by computing the three squares. Subtracting the cost of the semantic intersection from the sum of costs would predict two. The two-product meet has a checked polarization obstruction. [Exact semantic support thresholds](semantic-overlap-and-graded-support.md#why-semantic-intersection-does-not-give-a-cost-discount)
 
 ## Transport and exceptional coefficient spaces

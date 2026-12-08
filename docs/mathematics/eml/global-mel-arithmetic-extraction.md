@@ -9,9 +9,11 @@ The source is the existing `MELCircuit.Assignment` model with coordinate and sca
 ## Augmentation and wire equations
 
 Write a represented entire function in normalized form $F=\sum_g p_g(X)e^g$, where each exponent is entire and $g(0)=0$, and the coefficient function has finite support. Combine equal normalized exponents and remove zero coefficients. The independence premise gives uniqueness of the coefficient function, including the empty representation of zero. Define
-$$
+
+```math
 \varepsilon(F)=\sum_g p_g(X).
-$$
+```
+
 It fixes polynomial readouts because $P e^0$ represents $P$. Addition and complex scaling act coefficientwise. For a product of two such sums, distribute over both finite supports. The term with exponents $g,h$ has coefficient $p_gq_h$ at exponent $g+h$, which is still normalized. Grouping equal sums of exponents adds their coefficients and leaves the total unchanged. Thus $\varepsilon(FG)=(\sum_g p_g)(\sum_h q_h)$. This is the group-ring augmentation. Taking only the coefficient at exponent zero would give zero for each of $e^z,e^{-z}$, while their product is one.
 
 Each reachable wire has a representation from the degree filtration. Process vertices by increasing rank, using any order among ties. On input and scalar wires augmentation gives $X$ and the given scalar. It preserves port scalings and multiplication. For an exp wire with scaled operand $G$, its normalized exponent is $G-G(0)$ and the coefficient is $\exp(G(0))$. Thus the exp wire maps to that constant. At a log wire, the prior log recovery theorem puts the specified entire branch in the complex span of one and the strictly earlier reachable wire values. Linearity puts its augmentation in the span of their polynomial images and one. This step includes branch periods in the allowed scalar data. It uses only predecessors whose representations have already been supplied.

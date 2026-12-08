@@ -9,9 +9,11 @@ This note addresses [Issue #21](https://github.com/barriecooper/computational-re
 Let $U=\mathbb C^d\setminus V$, where $d\ge1$ and $V$ is a proper algebraic subset, possibly empty. This includes the punctured plane and $`(\mathbb C^*)^d`$. Consider direct EML DAGs with input coordinate leaves and either arbitrary complex scalar leaves or only $1$. A global witness assigns holomorphic wires on $U$ with $\exp(\exp(u)-z)=v$ at every gate. In the arbitrary-scalar model let $K=\mathbb C$. In the constant-one model let $K$ be the upstream field $K_E$ of values of closed constant-one tables with existential lifts. Those values have globally defined constant witnesses: assign every reachable wire its closed value, and keep the same compatible logarithm values. Field closure and the lift-to-constant-germ operation are described in the [pinned scalar notes](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/docs/pointed-germs.md#intrinsic-constant-one-scalars).
 
 **Proposition.** The global outputs are exactly the restrictions to $U$ of finite recursions with coordinate and $K$-constant leaves and steps of either form
-$$
+
+```math
 z=\exp(u)-c,\qquad z=\exp(u)-w+c,\qquad c\in K,
-$$
+```
+
 where each referenced wire is earlier. The scalar costs of the recursion are separate from its step count. The conversion of a witness into this form is a statement about existence, with no algorithm assumed for detecting equality of entire exponent classes.
 
 **Entire extension.** Induct over the gates. If the input wires of a gate extend entire, then the extended right operand $v$ is zero-free on $U$ and has there the logarithm $\exp(u)-z$. At any point $a\in V$, choose a complex affine line joining $a$ to a point of $U$. Its intersection with $V$ is finite, since the line is not contained in the algebraic set. The restricted entire $v$ is nonzero off that finite set. Its winding on a small circle about $a$ is zero by the given log on $U$, so its order at $a$ is zero. Thus $v$ is nowhere zero on $\mathbb C^d$ and has an entire log by the exponential covering and simple connectivity. The complement $U$ is path-connected: two points in it lie on a line with only finitely many deleted points. The log differs from the specified one by a single constant period on $U$, so it can be chosen to extend it. Subtract it from $\exp(u)$ to extend the output. In the constant-one model, evaluating any extended witness at $(1,\ldots,1)$ gives closed values in $K_E$ by replacing the coordinate leaves with $1$. Any chosen logarithm value of a nonzero member of $K_E$ is also in $K_E$, via the three-gate [log construction](global-eml-and-integer-exponents.md#exact-integers-from-the-sole-scalar-one).

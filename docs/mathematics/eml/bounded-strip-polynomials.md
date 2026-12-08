@@ -23,9 +23,11 @@ First suppose we can produce $x/M$ for a sufficiently large positive integer $M$
 For $h=0$, shift $x$ by an integer $C$ large enough that $x+C$ has positive real part, scale that wire by $1/M$ using its log and a real shift, and subtract the real constant $C/M$ via $D$. The first shift uses $|\mathop{\mathrm{Im}}x|<\pi$. This gives $x/M$, with only closed real rational data and their real logs. In particular this construction applies even when $0\in U$. Complex coefficients cannot generally be dropped into the constant-one principal model: on real inputs every defined wire is real, so on a domain containing a real point it cannot represent, for example, the constant $i$.
 
 For a translated strip one cannot begin with the same shift of $x$, since its imaginary part may lie outside the principal strip. Instead produce $F=\exp(x)+C$ by the single gate $E(x,\exp(-C))$, with a positive real $C>\sup_U|\exp x|$. Its right operand is a positive closed constant and $\mathop{\mathrm{Re}}F>0$. For a positive integer $B$ sufficiently large, scale $F$ by $1/B$ and use $D(F/B,C/B)$ to obtain $\exp(x)/B$ of modulus less than $1/2$. Multiply by the small scalar leaf $\exp(-ih)/4$ using the safe multiplication. The result $T=\exp(x-ih)/(4B)$ stays on the principal domain because $|\mathop{\mathrm{Im}}(x-ih)|<\pi$. Consequently
-$$
+
+```math
 \mathop{\mathrm{Log}}T=x-ih-\log(4B).
-$$
+```
+
 This wire lies in the centred strip. Normalise it by a real shift, positive scaling and real subtraction as above, using the same $M$ enlarged if needed. Add the small scalar leaf $(ih+\log(4B))/M$ to recover $x/M$. Each phase-sensitive operation uses only a fixed scalar leaf or a wire proven to lie in the appropriate strip. This translated construction assumes exact availability of the complex leaves used for rotation and restoration. It does not give such scalars in the constant-one principal model. The centred and translated results concern open strips; no principal value on a boundary ray is used.
 
 ## Injectivity and the choice of cut
@@ -37,9 +39,11 @@ On a connected exponential-injective domain the inverse of $\exp$ on its image i
 ## Local multiplicity bound at zero
 
 Let a direct EML circuit of at most $s$ reachable gates, with arbitrary complex scalars or only $1$, have a holomorphic witness on a neighbourhood of $0$. Even for existential lifts, every right operand $v$ is nonzero there by $\exp(\exp(u)-z)=v$. No entire extension or winding argument is needed. Augment its analytic trajectory with the input, gate values, and $H=\exp(u)$ and $R=1/v$ for each gate. Arbitrary scalar values can be coordinates with derivative zero. The equations
-$$
+
+```math
 x'=1,\qquad H'=Hu',\qquad R'=-R^2 v',\qquad z'=Hu'-Rv'
-$$
+```
+
 give polynomial derivative expressions in topological order. They have degree at most $2s+1$, increasing the current degree bound by at most two per gate. The output is a polynomial of degree at most one in the coordinates, including when it is a leaf. As in the [global multiplicity calculation](effective-multiplicity-and-eml.md#explicit-bounds), use ambient dimension $N=5s+2$ with arbitrary scalars and $N=3s+2$ with only $1$ (zero padding if necessary). Indeed the gate coordinates contribute at most $3s$, and arbitrary scalar leaves contribute at most $2s+1$ reachable references after merging equal leaves. The input derivative makes the complex polynomial field nonsingular at the base point.
 
 For a nonzero output germ, apply Binyamini's Corollary 1 for finite multiplicity along a trajectory through a nonsingular point, with polynomial degree upper bound $p=N-1$ and vector-field degree upper bound $q=2s+1$. Its hypotheses are local and the trajectory above satisfies them at zero. The order is at most $2^{N+1}((N-1)(2s+1))^N$. In particular if the output is $x^{2^n}$ this bounds $2^n$, yielding $n=O((s+1)\log(s+2))$ and therefore $s=\Omega(n/\log(n+2))$. This lower bound rules out an $O(\log(n+1))$ family on any domains containing a neighbourhood of zero, even when their sizes vary with $n$ and their scalars and lifts are free. It concerns gate count, without evaluation or bit-cost consequences.

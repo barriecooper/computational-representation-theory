@@ -1,0 +1,50 @@
+path,baseline opener line,first TeX line
+docs/mathematics/eml/bounded-strip-polynomials.md,26,\mathop{\mathrm{Log}}T=x-ih-\log(4B).
+docs/mathematics/eml/bounded-strip-polynomials.md,40,"x'=1,\qquad H'=Hu',\qquad R'=-R^2 v',\qquad z'=Hu'-Rv'"
+docs/mathematics/eml/effective-multiplicity-and-eml.md,24,"H'=Hu',\qquad R'=-R^2v',\qquad Z'=Hu'-Rv'."
+docs/mathematics/eml/effective-multiplicity-and-eml.md,32,"G(N,p,q)=2^{2N-1}\sum_{j=1}^{N}(p+(j-1)(q-1))^{2N},"
+docs/mathematics/eml/global-cost-and-parameter-jets.md,28,Z_k=\sum_{j=1}^{k+1}
+docs/mathematics/eml/global-eml-and-integer-exponents.md,28,"R(E(1,1;j\tau))=j\tau"
+docs/mathematics/eml/global-eml-recursion-and-branch-cost.md,12,"z=\exp(u)-c,\qquad z=\exp(u)-w+c,\qquad c\in K,"
+docs/mathematics/eml/global-mel-arithmetic-extraction.md,12,\varepsilon(F)=\sum_g p_g(X).
+docs/mathematics/eml/global-mel-degree-filtration.md,6,\deg P\le 2^s.
+docs/mathematics/eml/multivariate-mel-arithmetic.md,24,H_y(y_i)=K(y)+L(y[i:=t_0])-K(y[i:=t_0]).
+docs/mathematics/eml/multivariate-mel-arithmetic.md,44,2\sum_{j=0}^{t-1}(j+r+1)+(t+r+1)=t^2+(2r+2)t+r+1.
+docs/mathematics/eml/multivariate-mel-arithmetic.md,48,\sum_{j=0}^{t-1}(4(j+r)+1)+2(t+r)=2t^2+(4r+1)t+2r
+docs/mathematics/eml/principal-local-powers.md,18,"H=E(1,A),\qquad X(H),\qquad E(1,X(H))=\mathop{\mathrm{Log}}A ."
+docs/mathematics/eml/principal-local-powers.md,24,"D(A,B)=E(\mathop{\mathrm{Log}}A,X(B))=A-B ."
+docs/mathematics/eml/principal-local-powers.md,28,"\mathop{\mathrm{Add}}(A,B)=D(A,D(0,B))=A+B"
+docs/mathematics/eml/principal-power-domains.md,18,"R_A(W)=E(\log A,X(W))=A-W,\qquad R_B(R_A(W))=W+\delta."
+docs/mathematics/eml/principal-power-domains.md,47,w\longmapsto \frac{H(1+w)-b}{H(1+w)+b}.
+docs/mathematics/eml/principal-power-domains.md,51,V(1)\left(\frac{x}{2-x}\right)^2
+docs/mathematics/eml/principal-power-domains.md,57,Y(x)\ge 2\log x-\log(4V(1)).
+docs/mathematics/eml/principal-power-domains.md,65,"\frac{\log V(x)}{\exp Y(x)}=1-\frac{x^m}{\exp Y(x)},\qquad"
+docs/mathematics/eml/principal-power-domains.md,86,\log B(s)=(2s+1)\log(s+2)\le L/4+\log L\le L/2.
+docs/mathematics/incidence/blowup-product-transport.md,30,"(a,b)\longmapsto (a,ab,ab^2,[1:b]),\qquad"
+docs/mathematics/incidence/deformation-and-obstruction.md,18,J_z\delta z=-J_a\delta a-J_t\delta t.
+docs/mathematics/incidence/deformation-and-obstruction.md,58,"E_t(x,y)=\frac{\exp(tx)-1-\log(1+ty)}{t}"
+docs/mathematics/incidence/filtered-product-spans.md,22,"U=A+\mathop{\mathrm{span}}(x^2+y^2,z^2),\qquad"
+docs/mathematics/incidence/folding-and-sections.md,12,\mathrm{Rep}(G)\longrightarrow\mathrm{Rep}(T)
+docs/mathematics/incidence/presentations-and-gluing.md,20,"C(T,\mathrm{Rep}_X(G)) \cong \mathrm{Nat}(G,C(T,X(-)))."
+docs/mathematics/incidence/presentations-and-gluing.md,28,\mathrm{Rep}_X(P) \cong \mathrm{Rep}_X(G_1) \times_{\mathrm{Rep}_X(H)} \mathrm{Rep}_X(G_2).
+docs/mathematics/incidence/presentations-and-gluing.md,48,c(G_1\amalg_H G_2)=c(G_1)+c(G_2)-c(H).
+docs/mathematics/incidence/projective-product-cancellation.md,10,t\binom{d+2}{2}+\frac{d(d+1)}{2}+q(d+1)
+docs/mathematics/incidence/projective-product-cancellation.md,20,R_j=-\sum_{i=1}^{j}D_i R_{j-i}.
+docs/mathematics/incidence/quantitative-composition.md,26,"c(P)\le c(G_1)+c(G_2),"
+docs/mathematics/incidence/quantitative-composition.md,42,(F_{\mathrm{fin}})^{\sharp}\cong \mathop{\mathrm{colim}}\nolimits^{\mathrm{Sh}}_n F_n^{\sharp}.
+docs/mathematics/incidence/semantic-overlap-and-graded-support.md,8,"U=A+\mathop{\mathrm{span}}(x^2+y^2,z^2),\qquad"
+docs/mathematics/incidence/weighted-chart-product-cost.md,28,"(u,w,v)=(s^{n-k}t^{n-k-1},st,s^kt^{k+1})."
+docs/mathematics/transformations/admissible-block-coarsenings.md,34,\dot R_G=4R_G^3\sum_{i\in G}(v_i+2u_i^2)\prod_{\ell\ne i}\Delta_\ell^2.
+docs/mathematics/transformations/block-differential-lifts.md,16,"W_i=F_{i,x}+\sum_{j\in P_i}J_{ij}V_j,\qquad"
+docs/mathematics/transformations/block-differential-lifts.md,28,"\dot C_i=-R_iH_i C_i,\qquad"
+docs/mathematics/transformations/block-differential-lifts.md,46,\deg\dot R_i\le 2+(\delta_i-1)+L_i=\delta_i+1+L_i .
+docs/mathematics/transformations/presentation-contraction-composition.md,58,"p=p_2p_1,\qquad i=i_1i_2,\qquad H=H_1+i_1^0H_2p_1^1 ."
+docs/mathematics/transformations/presentation-contraction-composition.md,76,"h=h_1+g_1^0 h_2 f_1^1,\qquad k=k_2+f_2^0 k_1 g_2^1."
+docs/mathematics/transformations/presentation-contraction-composition.md,140,"c(H_1)+c(p_1^1)+c(H_2)+c(i_1^0)+(m_0,0,0)."
+docs/mathematics/transformations/reciprocal-coarsening-bounds.md,49,"a_j(r)=\prod_{i\in G_j}r_i,\qquad b_i(y,s)=s_j C_i"
+docs/mathematics/transformations/reciprocal-coarsening-bounds.md,103,"\widehat a_j=a_j\Bigl(1-\sum_{i\in G_j}e_i\Bigr),\qquad"
+docs/mathematics/transformations/regular-implicit-differential-presentations.md,43,"\dot p=p\dot a,\qquad \dot r=-r^2\dot b,\qquad"
+docs/research/bounded-cost-and-border-complexity.md,37,x^2y=((x+y)^3-(x-y)^3-2y^3)/6
+docs/research/bounded-cost-and-border-complexity.md,53,L_j=L+\log_1(r_j/r)
+docs/research/formalisation-readiness.md,218,"C.\mathrm{Represents}(\mathrm{scalarOne},D(1,r),z\mapsto z^{2^n}),"
+docs/research/formalisation-readiness.md,229,(\log 2)n\le 17s\log(n+2)

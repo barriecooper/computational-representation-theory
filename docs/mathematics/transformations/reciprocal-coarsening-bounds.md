@@ -46,9 +46,11 @@ use partitions with nonempty groups.
 ## M2. Polynomial reconstruction and the based comparison
 
 Over every $A$-algebra the formulas
-$$
+
+```math
 a_j(r)=\prod_{i\in G_j}r_i,\qquad b_i(y,s)=s_j C_i
-$$
+```
+
 send consistent points to consistent points, leaving $y$ unchanged.
 In fact $P_j a_j=\prod_{i\in G_j}(1+e_i)$ and
 $\delta_i b_i=1+g_j$. If $e=0$, substituting $s=a(r)$ gives
@@ -100,10 +102,12 @@ The endpoint chain maps are $i_Gp_S$ and $i_Sp_G$ and the endpoint
 homotopies are $H_S,H_G$, since both $p_Ei_E$ are identities.
 To realize the degree-zero maps by polynomial representatives over $A$
 as required by PR #89, keep $y$ and replace $a,b$ by
-$$
+
+```math
 \widehat a_j=a_j\Bigl(1-\sum_{i\in G_j}e_i\Bigr),\qquad
 \widehat b_i=b_i(1-g_j)\quad(i\in G_j).
-$$
+```
+
 The corrections vanish on the respective solution functors. For an
 arbitrary source direction $(w,z)$, differentiating $a_j$ at
 consistency gives

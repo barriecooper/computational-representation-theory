@@ -21,9 +21,11 @@ For a subset $`S\subseteq\{1,\ldots,r\}`$, let $U_S$ require $z_i\ne0$ for all i
 At any newly added point choose a small open polydisc $B$ about it, contained in $`U_{S\setminus\{i\}}`$. Shrink $B$ so the image of $G$ lies in a disc with a holomorphic scalar logarithm. Composing with $G$ gives a jointly holomorphic log $K$ on $B$. The intersection $B\cap U_S$ is a product of discs with just the $i$-disc punctured at its center. It is nonempty and connected. On that intersection $L-K$ is continuous and takes values in $2\pi i\mathbb Z$, so it is constant. Shifting $K$ by this constant preserves the actual branch $L$. On the overlap of any two such charts, both extensions agree on its dense intersection with $U_S$ and therefore everywhere. This patches one jointly holomorphic branch on the larger domain with the original equation. Repeat until $S=\varnothing$.
 
 Lean uses an equivalent local comparison with a fixed nonzero anchor $t_0$ in the coordinate disk. For a nearby tuple $y$, denote by $H_y$ the entire extension of its unary slice and by $y[i:=t]$ the tuple with coordinate $i$ set to $t$. On the disk, the functions $H_y(t)$ and $K(y[i:=t])$ have the same exponential, so their difference has zero derivative. Comparing at $t_0$ and $y_i$ gives
-$$
+
+```math
 H_y(y_i)=K(y)+L(y[i:=t_0])-K(y[i:=t_0]).
-$$
+```
+
 The right side is jointly holomorphic near the point since the anchor is fixed and the anchored tuple lies in $U_S$. The left side is the extended branch, specified by the slice extensions. [Checked joint extension](../../../lean/Incidence/MELMultivariateExtension.lean)
 
 The iteration reaches simultaneous coordinate zeros. For instance with $r=2$, after filling $z_1$ on $`\mathbb C\times\mathbb C^*`$, the next slice at $z_1=0$ is available and fills $z_2=0$ there as well. The same argument excludes a global torus log of any $z_i$. It remains valid after nonzero scaling of $G$, preserves arbitrary compatible periods and permits zero wires wherever they are unused as log operands. For a concrete branch with nonzero period shift, take $G(z)=c\exp(z_1+z_2)$ with $c\ne0$. Each choice $L(z)=z_1+z_2+b$, where $\exp b=c$, extends with its original $b$. Local logs still realize arbitrary coordinate powers by $\exp(m\log z_i)$, so the domain hypothesis is essential.
@@ -41,13 +43,17 @@ After augmentation, each input is its coordinate variable, each exp becomes a sc
 ## Resource bounds and homogeneous consequences
 
 At stage $j$ with $j$ preceding products each affine form uses $j+r+1$ slots, including the constant. Summing two such forms per product and one final form gives
-$$
+
+```math
 2\sum_{j=0}^{t-1}(j+r+1)+(t+r+1)=t^2+(2r+2)t+r+1.
-$$
+```
+
 Starting the dense sum at its constant term uses $j+r$ scalar multiplications and $j+r$ additions. Counting also each stage product, a dense expansion with shared registers therefore uses at most
-$$
+
+```math
 \sum_{j=0}^{t-1}(4(j+r)+1)+2(t+r)=2t^2+(4r+1)t+2r
-$$
+```
+
 ordinary binary gates. Lean checks both tariff formulas on the indexed program, including agreement with the univariate counts at $r=1$. The ordinary binary gate expansion is the argument given here. Each product at most doubles the largest available total degree, giving $\deg P\le2^t$. Any lower bound in the same division-free free-affine multiplication metric transfers to $s$. These are existential resource bounds over arbitrary complex scalars. Recovering those scalars effectively, encoding them and comparing the reverse simulation use separate models.
 
 For $r\ge2$, the homogeneous form $X_1X_2$ has exact product cost one in both models. One multiplication of the two input wires gives a global witness and a product program. A program with no products is affine, so the extraction excludes a global MEL witness with no reachable products.
