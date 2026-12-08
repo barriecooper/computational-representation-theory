@@ -58,7 +58,7 @@ The [raw CSV](event-erasure-benchmark.csv) records ten measured trials per varia
 
 At width zero the median selective advantage is about 1.4–1.6×. Skipping snapshots raises that advantage to about 33× at 20,000 steps and width 256. The union product shares a cheap scalar and beats the separate runs at each median by about 1.2–1.4×, with overlapping trial ranges. The comparison combines scalar sharing with a single traversal of the mathematical steps and cannot isolate either contribution. An earlier native path that rebuilt its support table at each lookup could lose to full-then-project at width zero and to separate product runs. The producer bound holds in the declared model independently of these timings.
 
-The generated `Incidence/EventErasure.c` places both producer calls after the occurrence branch, each under its own flag in `Program_emit`. The full emitter calls both producers unconditionally. `EventErasureExamples.c` routes the second producer to the separately compiled `snapshot` entry point. The erased branch of `Program_compile` invokes `runErased` with only the successor. The final generated C calls `Array.ofFn` before starting the specialised runner and captures the resulting table in the lookup closure. An earlier function-returning table helper rebuilt the array at lookup time after arity lowering. Passing the materialised vector explicitly fixed that path. `EventErasureBenchmark.c` puts the measured call between the two monotonic clock reads. The branch inspection is for the generated C on this build.
+At the recorded benchmark revision, the generated `Incidence/EventErasure.c` places both producer calls after the occurrence branch, each under its own flag in `Program_emit`. The full emitter calls both producers unconditionally. `EventErasureExamples.c` routes the second producer to the separately compiled `snapshot` entry point. The erased branch of `Program_compile` invokes `runErased` with only the successor. The final generated C calls `Array.ofFn` before starting the specialised runner and captures the resulting table in the lookup closure. An earlier function-returning table helper rebuilt the array at lookup time after arity lowering. Passing the materialised vector explicitly fixed that path. `EventErasureBenchmark.c` puts the measured call between the two monotonic clock reads. The branch inspection is for the generated C on this build.
 
 The run used Lean 4.36.0 on Linux 6.18.64 x86-64, Intel Xeon Platinum 8573C, a two-CPU cgroup quota and an 8 GiB memory limit. Timing variability remains visible, particularly for short erased runs.
 
@@ -71,7 +71,7 @@ The focused `--occurrence-counter` run uses the same count and incoming state fo
 With the pinned Lean toolchain on PATH, run from `lean/`.
 
 ```sh
-lake build Incidence.Examples.Execution.EventErasureExamples eventerasebench
+lake build CRT.Examples.Execution.EventErasureExamples eventerasebench
 .lake/build/bin/eventerasebench > ../docs/mathematics/execution/event-erasure-benchmark.csv
 .lake/build/bin/eventerasebench --occurrence-counter > ../docs/mathematics/execution/event-erasure-occurrence-control.csv
 lake build

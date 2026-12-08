@@ -23,20 +23,20 @@ At the Issue #102 baseline, the connected $x^8$ example was reviewed prose. PR #
 Run from `lean/` with Lean 4.36.0:
 
 ```sh
-lake build Incidence.ReciprocalPartition
-lake build Incidence.ReciprocalResidual
-lake build Incidence.ReciprocalDifferential
-lake build Incidence.ReciprocalSchedule
-lake build Incidence.ReciprocalCompiler
-lake build Incidence.WitnessBudget
-lake build Incidence.ReciprocalBudget
-lake build Incidence.ReciprocalLocalization
-lake build Incidence.ReciprocalComparison
-lake build Incidence.ReciprocalEndpoints
-lake build Incidence.PartitionSchedule
-lake build Incidence.ReciprocalKernels
-lake build Incidence.BasedWitness
-lake build Incidence.PartitionWitness
+lake build CRT.ReciprocalPartition
+lake build CRT.ReciprocalResidual
+lake build CRT.ReciprocalDifferential
+lake build CRT.ReciprocalSchedule
+lake build CRT.ReciprocalCompiler
+lake build CRT.WitnessBudget
+lake build CRT.ReciprocalBudget
+lake build CRT.ReciprocalLocalization
+lake build CRT.ReciprocalComparison
+lake build CRT.ReciprocalEndpoints
+lake build CRT.PartitionSchedule
+lake build CRT.ReciprocalKernels
+lake build CRT.BasedWitness
+lake build CRT.PartitionWitness
 lake build
 lake env lean Audit.lean
 git diff --exit-code acdaab507cdce6771d98c3bf9ef4bfd94b68f518 -- lean-toolchain lake-manifest.json

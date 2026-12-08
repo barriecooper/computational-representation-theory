@@ -20,7 +20,7 @@ The same questions recur across the project. Can assignments be glued where grap
 - [Boolean circuits and satisfiability](docs/mathematics/boolean-sat/README.md) checks the join algorithm and work counts for supplied decompositions and proves a rectangle lower bound for equality at a specified cut.
 - [Observers and bounded machines](docs/mathematics/execution/README.md) checks when an execution can skip constructing event data and connects charged machine steps to a legal bounded trace.
 
-[Lean statements and pinned verification](lean/README.md) gives the source modules and reproduction commands. Import `Incidence` for the full library or the named modules for a narrower entry point. The [architecture](ARCHITECTURE.md) explains how those entry points fit together.
+[Lean statements and pinned verification](lean/README.md) gives the source modules and reproduction commands. Import `CRT` for the full library or the named modules for a narrower entry point. The [architecture](ARCHITECTURE.md) explains how those entry points fit together.
 
 The [roadmap](ROADMAP.md) records current priorities, the [research area](docs/research/README.md) holds open research questions, and the [evidence record](docs/evidence/README.md) links results, reviews and prior work. Some research records require repository access.
 

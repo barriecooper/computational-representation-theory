@@ -1,4 +1,4 @@
-import Incidence
+import CRT
 import Lean.Util.CollectAxioms
 
 open Lean in
@@ -7,28 +7,28 @@ run_cmd do
   let env := (← getEnv).setExporting false
   let source ← IO.FS.realPath (← getFileName)
   let some root := source.parent | throwError "Cannot locate the Lean source directory"
-  let files ← (root / "Incidence").walkDir
-  let required := #[`Incidence] ++ (files.filterMap fun file =>
+  let files ← (root / "CRT").walkDir
+  let required := #[`CRT] ++ (files.filterMap fun file =>
     if file.extension == some "lean" then
       let parts := (file.withExtension "").components.drop root.components.length
       some (parts.foldl Name.str Name.anonymous)
     else none)
   if required.size ≤ 1 then
-    throwError "No Incidence module sources found"
-  let imported := env.header.moduleNames.filter fun name => (`Incidence).isPrefixOf name
+    throwError "No CRT module sources found"
+  let imported := env.header.moduleNames.filter fun name => (`CRT).isPrefixOf name
   let missing := required.filter fun name => !imported.contains name
   unless missing.isEmpty do
-    throwError "Missing Incidence modules in audit coverage: {missing}"
+    throwError "Missing CRT modules in audit coverage: {missing}"
   let extra := imported.filter fun name => !required.contains name
   unless extra.isEmpty do
-    throwError "Imported Incidence modules without current source: {extra}"
+    throwError "Imported CRT modules without current source: {extra}"
   let allowed := [`propext, `Classical.choice, `Quot.sound]
   let mut count : Nat := 0
   let mut privateCount : Nat := 0
   for (name, _) in env.constants.toList do
     let some index := env.getModuleIdxFor? name | continue
     let moduleName := env.header.moduleNames[index]!
-    if (`Incidence).isPrefixOf moduleName then
+    if (`CRT).isPrefixOf moduleName then
       count := count + 1
       if isPrivateName name then
         privateCount := privateCount + 1
@@ -36,5 +36,5 @@ run_cmd do
         unless allowed.contains axiomName do
           throwError "{name} depends on disallowed axiom {axiomName}"
   if privateCount == 0 then
-    throwError "No private Incidence declarations found in audit"
-  logInfo m!"Checked transitive axiom dependencies for {count} Incidence declarations ({privateCount} private) across {required.size} modules"
+    throwError "No private CRT declarations found in audit"
+  logInfo m!"Checked transitive axiom dependencies for {count} CRT declarations ({privateCount} private) across {required.size} modules"

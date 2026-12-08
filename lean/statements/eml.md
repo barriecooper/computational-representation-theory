@@ -4,13 +4,13 @@
 
 ## Principal EML evaluation
 
-The [principal semantics](../Incidence/PrincipalEML.lean) interprets a one-output
+The [principal semantics](../CRT/PrincipalEML.lean) interprets a one-output
 binary DAG with one complex coordinate and fixed complex values for its scalar
 labels. `eval_eq_of_reachable` characterizes the partial output by the equations
 on the reachable cone. `isOpen_defined`, `analyticOnNhd_output`, and
 `eval_eq_some_of_safe` give an analytic complex-valued extension on the safe
 locus. `real_on_reachable` applies when all scalar labels have value one, the
-input is real, and the output is defined. The [reflection and controls](../Incidence/PrincipalEMLExamples.lean)
+input is real, and the output is defined. The [reflection and controls](../CRT/PrincipalEMLExamples.lean)
 give the two-gate count, exact principal definedness, the strip identity
 `exp 1 - x`, and the excluded cases.
 
@@ -25,7 +25,7 @@ right operand where the principal evaluator is defined. See [Issue #38](https://
 ## Principal EML fragments
 
 [Issue #41](https://github.com/barriecooper/computational-representation-theory/issues/41)
-extends a base DAG with [ranked gate fragments](../Incidence/PrincipalEMLFragments.lean).
+extends a base DAG with [ranked gate fragments](../CRT/PrincipalEMLFragments.lean).
 Each original vertex is embedded once, with its node, ordered operand edges and
 partial evaluation preserved. New gate operands select existing wires or
 earlier new gates. This permits repeated operands and shared constants without
@@ -46,14 +46,14 @@ the base circuit. Closed synthesis from one is outside this result. The
 certificates use principal logarithms on the slit plane. General holomorphic
 lifts require their own witnesses and can use different values.
 
-The [controls](../Incidence/PrincipalEMLExamples.lean) check a nonzero real shift,
+The [controls](../CRT/PrincipalEMLExamples.lean) check a nonzero real shift,
 rejection at both strip boundaries, rejection of zero as the input of the
 logarithm fragment, subtraction from zero using `r = exp 1 - 1`, and subtraction
 with a shared operand wire.
 
 ## Principal EML arithmetic and scaling
 
-[`PrincipalEMLArithmetic.lean`](../Incidence/PrincipalEMLArithmetic.lean) reuses
+[`PrincipalEMLArithmetic.lean`](../CRT/PrincipalEMLArithmetic.lean) reuses
 the ranked fragments with the original wires embedded in each extension.
 `WireValue` gives the supplied wire values throughout the input domain under
 one fixed scalar valuation. Each `Represents` theorem gives uniform principal
@@ -100,7 +100,7 @@ whose imaginary part has magnitude less than one. The gate count includes
 ## Closed constant-one scalars
 
 [Issue #46](https://github.com/barriecooper/computational-representation-theory/issues/46)
-commissions [scalar synthesis](../Incidence/PrincipalEMLScalars.lean) with
+commissions [scalar synthesis](../CRT/PrincipalEMLScalars.lean) with
 one scalar leaf under `scalarOne`, accepted in [PR #47](https://github.com/barriecooper/computational-representation-theory/pull/47). The `Closed` predicate rules out
 coordinate vertices throughout the stored graph. Each representation
 theorem uses the same valuation for every complex input.
@@ -127,13 +127,13 @@ nonnegative, which gives the shifted subtraction's half-plane and strip
 hypotheses. The total is `40 + 4 * (max m n - 2)`. `positiveReciprocal n`
 uses numerator one for a total of `40 + 4 * (n - 2)`. These are stored
 counts with natural-number subtraction. The
-[controls](../Incidence/PrincipalEMLScalarExamples.lean) also check five,
+[controls](../CRT/PrincipalEMLScalarExamples.lean) also check five,
 one quarter and five thirds.
 
 ## Principal EML scale data
 
 [Issue #48](https://github.com/barriecooper/computational-representation-theory/issues/48)
-uses the [scale data module](../Incidence/PrincipalEMLScaleData.lean) above
+uses the [scale data module](../CRT/PrincipalEMLScaleData.lean) above
 an existing circuit with wires for one, zero, $\log 2$, $\log 3$, and a
 positive real base $B \ge 1$. The circuit and valuation are fixed throughout
 the domain. The three-gate principal logarithm computes the real
@@ -160,7 +160,7 @@ Each inclusion preserves every stored vertex, its node, its ordered operands,
 and its partial evaluation at any input and valuation. The resulting
 scale output and auxiliary logs can be used by `positiveScaling` on the
 right half-plane and `smallScaling` on the small disk. The
-[controls](../Incidence/PrincipalEMLScaleExamples.lean) use both scaling
+[controls](../CRT/PrincipalEMLScaleExamples.lean) use both scaling
 theorems on a circuit with a coordinate input and check the earlier
 wire values. They also check base one, base two with zero and two
 doublings, and reciprocal values.
@@ -177,7 +177,7 @@ and in-circuit sign testing remain outside the certified scope.
 ## Principal EML disk powers
 
 [Issue #50](https://github.com/barriecooper/computational-representation-theory/issues/50)
-commissions the [disk-power construction](../Incidence/PrincipalEMLDiskPower.lean).
+commissions the [disk-power construction](../CRT/PrincipalEMLDiskPower.lean).
 For every real $0<r\le\pi$ and natural $n$, `diskPower` constructs one
 finite principal EML DAG with fixed valuation `scalarOne`. Its output
 is defined throughout the open disk $`\|z-1\|<r`$ and equals $z^{2^n}$ there.
@@ -206,7 +206,7 @@ $11^{2^n}$.
 | Final scale data and small scaling | 25 |
 
 The count includes all stored producers, including the reciprocal output
-that is unused by positive scaling. The [controls](../Incidence/PrincipalEMLDiskPowerExamples.lean)
+that is unused by positive scaling. The [controls](../CRT/PrincipalEMLDiskPowerExamples.lean)
 cover $r=\pi$, $r=1$, evaluation at zero when $r>1$, and zero, one and
 two squarings. This is an upper bound on minimum stored cost.
 
@@ -220,7 +220,7 @@ port, the gate only uses its exponential. Repeated ports select the same
 operand independently, and safety is propagated only along reachable paths.
 The partial evaluations agree when both inputs belong to the defined domain.
 
-The [sharp-radius module](../Incidence/PrincipalEMLPeriodicity.lean) proves that
+The [sharp-radius module](../CRT/PrincipalEMLPeriodicity.lean) proves that
 for $r>0$ and $n>0$, a single finite principal EML circuit with a fixed
 complex scalar valuation represents $z^{2^n}$ throughout the open disk
 about one exactly when $r\le\pi$. The same criterion holds with all scalar
@@ -231,7 +231,7 @@ A scalar output would have to agree at zero and one. A coordinate
 output disagrees at minus one since the exponent is even. The general
 polynomial consequence remains in the prose proof.
 
-The [controls](../Incidence/PrincipalEMLPeriodicityExamples.lean) use the
+The [controls](../CRT/PrincipalEMLPeriodicityExamples.lean) use the
 coordinate output for $n=0$ at every radius, with an unreachable repeated-port
 gate that is unsafe at zero. They also check reflection periodicity, coordinate nonperiodicity, and
 the open endpoint $r=\pi$ for positive $n$.
@@ -239,7 +239,7 @@ the open endpoint $r=\pi$ for positive $n$.
 ## Polynomial ODE for compatible holomorphic EML lifts
 
 [Issue #54](https://github.com/barriecooper/computational-representation-theory/issues/54)
-uses [compatible assignments](../Incidence/HolomorphicEMLODE.lean) on an open set
+uses [compatible assignments](../CRT/HolomorphicEMLODE.lean) on an open set
 containing the chosen basepoint. At each reachable gate with ordered operands
 `u, v`, a holomorphic lift `ell` satisfies `exp ell = v` and
 `g = exp u - ell`. A shared producer has one assigned value and one lift.
@@ -305,7 +305,7 @@ exploratory.
 
 ### Logarithmic disk-power bounds
 
-[`exists_diskPower_log_upper`](../Incidence/PrincipalEMLLogDiskPower.lean#L139) constructs a ranked principal EML circuit for
+[`exists_diskPower_log_upper`](../CRT/PrincipalEMLLogDiskPower.lean#L139) constructs a ranked principal EML circuit for
 `z ^ (2 ^ n)` on the whole disk `oneDisk r` when `0 < r < 1`. It uses
 `scalarOne` and at most `A + 44 * (1 + Nat.log 2 (n + 1))` stored gates,
 where `A` depends only on the radius. The `n = 0` circuit has one coordinate
@@ -316,7 +316,7 @@ increment `binaryLogCost n` includes its seed. The construction synthesizes
 the positive integer shift, scales both the shifted logarithm and the shift
 using shared data, subtracts, and exponentiates.
 
-[`exists_diskInversePower_log_upper`](../Incidence/PrincipalEMLLogDiskPower.lean#L183)
+[`exists_diskInversePower_log_upper`](../CRT/PrincipalEMLLogDiskPower.lean#L183)
 constructs a ranked principal EML circuit for `(z ^ (2 ^ n))⁻¹` on all of
 `oneDisk 1` with `scalarOne` and at most
 `40 + 44 * (1 + Nat.log 2 (n + 1))` stored gates. The circuit forms
@@ -327,8 +327,8 @@ exponentiates. Strict positivity of the shifted log's real part follows from
 specializations at `n = 0, 1, 9` give `z⁻¹`, `(z ^ 2)⁻¹`, and
 `(z ^ 512)⁻¹`. [Issue #94](https://github.com/barriecooper/computational-representation-theory/issues/94)
 
-[`Represents.reachable_power_log_bound`](../Incidence/HolomorphicEMLLogBound.lean#L61) and
-[`Represents.reachable_power_lower_bound`](../Incidence/HolomorphicEMLLogBound.lean#L68) give the logarithmic inequality and
+[`Represents.reachable_power_log_bound`](../CRT/HolomorphicEMLLogBound.lean#L61) and
+[`Represents.reachable_power_lower_bound`](../CRT/HolomorphicEMLLogBound.lean#L68) give the logarithmic inequality and
 quotient bound for the distinct reachable gate count, respectively. They
 retain the explicit `PolynomialMultiplicityEstimate` hypothesis, an
 arbitrary fixed scalar valuation, `0 < n` and a neighbourhood of zero. The
@@ -338,31 +338,31 @@ stored-count and disk corollaries follow. The disk versions apply for every
 
 ### Radius-one boundary growth
 
-[`DefinedOn.differentiableOn_reachable`](../Incidence/PrincipalEMLBoundary.lean#L104),
-[`DefinedOn.reachable_value_im_eq_zero`](../Incidence/PrincipalEMLBoundary.lean#L115),
-[`DefinedOn.mapsTo_right_slitPlane`](../Incidence/PrincipalEMLBoundary.lean#L109) and
-[`DefinedOn.right_re_pos`](../Incidence/PrincipalEMLBoundary.lean#L121)
+[`DefinedOn.differentiableOn_reachable`](../CRT/PrincipalEMLBoundary.lean#L104),
+[`DefinedOn.reachable_value_im_eq_zero`](../CRT/PrincipalEMLBoundary.lean#L115),
+[`DefinedOn.mapsTo_right_slitPlane`](../CRT/PrincipalEMLBoundary.lean#L109) and
+[`DefinedOn.right_re_pos`](../CRT/PrincipalEMLBoundary.lean#L121)
 use output definedness to get holomorphicity and real-valuedness of reachable
 wires and positivity of the logarithm operands on the real interval.
-[`slitPlane_boundary_bounds`](../Incidence/PrincipalEMLBoundary.lean#L28)
+[`slitPlane_boundary_bounds`](../CRT/PrincipalEMLBoundary.lean#L28)
 uses Mathlib's Schwarz lemma to bound a positive real restriction of a
 holomorphic slit-plane map between the two squared ratios in the
 [boundary argument](../../docs/mathematics/eml/principal-power-domains.md#a-boundary-bound-for-reachable-logarithm-operands).
 
-[`DefinedOn.exp_re_ge_boundary`](../Incidence/PrincipalEMLBoundary.lean#L131)
+[`DefinedOn.exp_re_ge_boundary`](../CRT/PrincipalEMLBoundary.lean#L131)
 gives a wire-dependent constant `c > 0` with `c * x ^ 2 ≤ exp (Re Y(x))`
-for `0 < x < 1`. [`not_represents_power_final_exp`](../Incidence/PrincipalEMLBoundary.lean#L360)
+for `0 < x < 1`. [`not_represents_power_final_exp`](../CRT/PrincipalEMLBoundary.lean#L360)
 rules out `z ^ m` for natural `m > 2` on the full disk when the output is a
 gate whose right wire has value one throughout the disk.
-[`DefinedOn.not_reachable_mul_log`](../Incidence/PrincipalEMLBoundary.lean#L379)
+[`DefinedOn.not_reachable_mul_log`](../CRT/PrincipalEMLBoundary.lean#L379)
 rules out agreement of a reachable wire with `m * Log z` even on the
-positive radius alone. [`exists_inverse_square_boundary_control`](../Incidence/PrincipalEMLBoundary.lean#L498)
+positive radius alone. [`exists_inverse_square_boundary_control`](../CRT/PrincipalEMLBoundary.lean#L498)
 checks the sharp growth exponent using the inverse-square construction.
 The original shifted inverse-square recipe for the positive square is a prose argument. [Issue #96](https://github.com/barriecooper/computational-representation-theory/issues/96)
 
 
 [Issue #112](https://github.com/barriecooper/computational-representation-theory/issues/112)
-adds the following radius-one checks in [PrincipalEMLBoundary.lean](../Incidence/PrincipalEMLBoundary.lean).
+adds the following radius-one checks in [PrincipalEMLBoundary.lean](../CRT/PrincipalEMLBoundary.lean).
 
 | Declaration | Checked statement |
 | --- | --- |
@@ -374,27 +374,27 @@ adds the following radius-one checks in [PrincipalEMLBoundary.lean](../Incidence
 
 ## Finite principal EML tables and concentric exhaustion
 
-[Bounded tables are finite](../Incidence/PrincipalEMLExhaustion.lean#L38). Each
+[Bounded tables are finite](../CRT/PrincipalEMLExhaustion.lean#L38). Each
 table has a coordinate leaf, a literal-one leaf, ordered binary gates with
 earlier references, and a designated output. Normalization orders gates by
 rank with a finite tie-breaker, identifies duplicate leaves, and retains the
-exact stored gate count. [`normalize_eval`](../Incidence/PrincipalEMLExhaustion.lean#L276)
+exact stored gate count. [`normalize_eval`](../CRT/PrincipalEMLExhaustion.lean#L276)
 preserves the partial result at every complex input, including undefinedness.
-[`realize_storedGateCount`](../Incidence/PrincipalEMLExhaustion.lean#L132) and
-[`realize_eval`](../Incidence/PrincipalEMLExhaustion.lean#L152) show that the
+[`realize_storedGateCount`](../CRT/PrincipalEMLExhaustion.lean#L132) and
+[`realize_eval`](../CRT/PrincipalEMLExhaustion.lean#L152) show that the
 realized circuit has exactly the table's count and the same partial evaluation.
 
-[`hasBoundedPrincipalEML_oneDisk_iff`](../Incidence/PrincipalEMLExhaustion.lean#L397)
+[`hasBoundedPrincipalEML_oneDisk_iff`](../CRT/PrincipalEMLExhaustion.lean#L397)
 gives the exact stored-budget equivalence for an arbitrary fixed observable.
 A single circuit on the full open disk restricts to every smaller concentric
 disk. Conversely, if every table failed somewhere on the full disk, one
 smaller concentric disk would contain a counterexample for each table, which
 would contradict its circuit witness at the same budget. The
-[controls](../Incidence/PrincipalEMLExhaustion.lean#L476) cover both zero-budget
+[controls](../CRT/PrincipalEMLExhaustion.lean#L476) cover both zero-budget
 leaf outputs and an unused undefined gate with repeated operands.
 [Issue #98](https://github.com/barriecooper/computational-representation-theory/issues/98)
 
-The [finite counting declarations](../Incidence/PrincipalEMLExhaustion.lean) in
+The [finite counting declarations](../CRT/PrincipalEMLExhaustion.lean) in
 [Issue #112](https://github.com/barriecooper/computational-representation-theory/issues/112)
 use `EMLTable.pad_eval` to preserve partial evaluation under padding and
 `EMLTable.card_le` to count the padded tables by their ordered operands and

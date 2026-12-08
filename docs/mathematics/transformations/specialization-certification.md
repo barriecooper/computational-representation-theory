@@ -4,7 +4,7 @@
 
 [Issue #104](https://github.com/barriecooper/computational-representation-theory/issues/104) starts at accepted PR #103, merge commit `98dbc5defbb0d5822a8ffa06c449e0ba07a1ca99`. The fixed presentations come from the [relative Jacobian](relative-jacobian-complexes.md), [contraction](presentation-contraction-composition.md), [singular-limit](../../research/singular-limits-and-observables.md) and [witnessed budget](witnessed-presentation-equivalence.md) notes.
 
-| Milestone | Lean declarations in [Incidence.Specialization](../../../lean/Incidence/Specialization.lean) |
+| Milestone | Lean declarations in [CRT.Specialization](../../../lean/CRT/Specialization.lean) |
 | --- | --- |
 | M1 · Fixed polynomial data | `specialize_reading` and `specialize_residuals` transport actual evaluations. `specialize_jacobian` specializes the explicit partial derivatives and then their evaluations. `specialize_contraction` and `specialize_comparison` use entrywise transport of the existing maps and homotopies. `specialize_reciprocal` transports a supplied inverse equation. |
 | M2 · Scaled row | `scaled_unit_fiber` gives the pointwise equivalence over every coefficient homomorphism with a supplied inverse. `scaled_zero_no_retained_map` uses the point $u=1$. `scaled_jacobian`, `divided_jacobian` and `scaled_row_change` compute the differentials and implement the unit row change. `zero_kernel_cokernel` tests the vector $1$ against the zero and identity differentials. `graph_fiber` and `graph_contraction` give the graph append $z=u^2$ for every parameter. |
@@ -25,7 +25,7 @@ The baseline build audited 3,119 Incidence declarations. The focused and full bu
 From `lean/` under the existing Lean 4.36.0 and Mathlib pins:
 
 ```sh
-lake build Incidence.Specialization
+lake build CRT.Specialization
 lake build
 lake env lean Audit.lean
 git diff --exit-code 98dbc5defbb0d5822a8ffa06c449e0ba07a1ca99 -- lean-toolchain lake-manifest.json
