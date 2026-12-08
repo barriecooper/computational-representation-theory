@@ -27,7 +27,7 @@ jobs:
         run: |
           while IFS= read -r -d '' source; do
             case "$source" in
-              lean/Incidence/*.lean|lean/Incidence.lean|lean/Audit.lean|lean/SATBenchmark.lean|lean/EventErasureBenchmark.lean) ;;
+              lean/CRT/*.lean|lean/CRT.lean|lean/Audit.lean|lean/SATBenchmark.lean|lean/EventErasureBenchmark.lean) ;;
               *) echo "Lean source outside verified targets: $source" >&2; exit 1 ;;
             esac
           done < <(git ls-files -z -- '*.lean')

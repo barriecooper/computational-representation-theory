@@ -41,7 +41,7 @@ lake env lean -DwarningAsError=true EventErasureBenchmark.lean
 git diff --exit-code -- lean-toolchain lake-manifest.json
 ```
 
-For an exact historical reproduction, check out the commit being reviewed before running the commands in `lean/`. The [CI workflow](../.github/workflows/lean.yml) uses the same cache roots and checks the exact PR head. Lake treats warnings as errors and runs Native Post controls as it compiles their modules. The audit compares the current Incidence source inventory with the imported module graph and checks transitive axioms for declarations by defining module, including private and generated declarations, allowing `propext`, `Classical.choice` and `Quot.sound`. The cache fetch is separate from the source build. Record setup and cache acquisition separately from compilation, incremental checks and proof development.
+For an exact historical reproduction, check out the commit being reviewed before running the commands in `lean/`. The [CI workflow](../.github/workflows/lean.yml) uses the same cache roots and checks the exact PR head. Lake treats warnings as errors and runs Native Post controls as it compiles their modules. The audit compares the current CRT source inventory with the imported module graph and checks transitive axioms for declarations by defining module, including private and generated declarations, allowing `propext`, `Classical.choice` and `Quot.sound`. The cache fetch is separate from the source build. Record setup and cache acquisition separately from compilation, incremental checks and proof development.
 
 The MEL extension proof uses the same-pin `Mathlib.Analysis.Complex.HasPrimitives` cache root for the entire primitive of the logarithmic derivative. The multivariate checkpoint uses `Mathlib.Algebra.MvPolynomial.Funext` for injectivity of polynomial evaluation. The weighted chart proof uses `Mathlib.Algebra.Polynomial.Expand` to track coefficients under transverse power substitution.
 
@@ -50,7 +50,7 @@ The MEL extension proof uses the same-pin `Mathlib.Analysis.Complex.HasPrimitive
 Save this as `ObserverDemo.lean` and run `lake env lean ObserverDemo.lean` from the directory containing your Lake project. This small core-only smoke test uses Euclid’s algorithm. Both runs use the same divisions. One returns the greatest common divisor and the division count, and the other reads the quotients in chronological order.
 
 ```lean
-import Incidence.Examples.Execution.EventExecutionExamples
+import CRT.Examples.Execution.EventExecutionExamples
 
 open Incidence.Instrumentation
 
@@ -60,7 +60,7 @@ open Incidence.Instrumentation
 #guard (runEuclid quotientObserver 21 13).2.reverse == [1, 1, 1, 1, 1, 2]
 ```
 
-Explore the [Euclid proof and controls](Incidence/Examples/Execution/EventExecutionExamples.lean), the [selected and erased countdown](Incidence/Examples/Execution/EventErasureExamples.lean) or the [Boolean circuit examples](Incidence/BooleanCircuit.lean). The [erasure benchmark](../docs/mathematics/execution/event-erasure.md#native-comparison) and [SAT benchmark](../docs/mathematics/boolean-sat/bounded-interface-sat.md#benchmark) describe source tariffs and measured native runs.
+Explore the [Euclid proof and controls](CRT/Examples/Execution/EventExecutionExamples.lean), the [selected and erased countdown](CRT/Examples/Execution/EventErasureExamples.lean) or the [Boolean circuit examples](CRT/BooleanCircuit.lean). The [erasure benchmark](../docs/mathematics/execution/event-erasure.md#native-comparison) and [SAT benchmark](../docs/mathematics/boolean-sat/bounded-interface-sat.md#benchmark) describe source tariffs and measured native runs.
 
 ## Use a module from another Lean project
 
@@ -70,7 +70,7 @@ Use a checkout at the revision you want to depend on. Copy its `lean/lean-toolch
 name = "observer_consumer"
 
 [[require]]
-name = "incidence"
+name = "crt"
 path = "/absolute/path/to/computational-representation-theory/lean"
 ```
 
@@ -78,7 +78,7 @@ From the consumer, run the following and save the example above there. The consu
 
 ```sh
 lake update
-lake build Incidence.Examples.Execution.EventExecutionExamples
+lake build CRT.Examples.Execution.EventExecutionExamples
 lake env lean ObserverDemo.lean
 ```
 
@@ -88,7 +88,7 @@ This is same-pin source reuse through a local Lake dependency. An `import` selec
 
 ## Statement reference
 
-Browse [thematic source references](statements/README.md) for direct module and example links. The Lean source paths follow the public `Incidence.*` import names.
+Browse [thematic source references](statements/README.md) for direct module and example links. The Lean source paths follow the public `CRT.*` import names.
 
 The statement references describe the accepted scope at [the post-PR #128 baseline](https://github.com/barriecooper/computational-representation-theory/commit/1bf2363a34ed8c1101c9b4eb9e980af6cf5ccfff). Checked claims retain their model hypotheses. Conditional checked claims also take an explicit external premise. Use the [mathematical reading paths](../docs/mathematics/README.md) for examples and the [evidence record](../docs/evidence/README.md) for review and source provenance.
 

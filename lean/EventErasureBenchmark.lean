@@ -1,4 +1,4 @@
-import Incidence.Examples.Execution.EventErasureExamples
+import CRT.Examples.Execution.EventErasureExamples
 
 open Incidence.Instrumentation
 open Incidence.Instrumentation.EventErasure
