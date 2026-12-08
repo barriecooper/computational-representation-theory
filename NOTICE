@@ -18,7 +18,20 @@ The modification substitutes the equivalent Mathlib lemma invocation at
 the producer's pin. See the one-lemma Lake trial in
 docs/research/machine-foundation-validation.md.
 
-The archived Frontier transport compares local programs with the upstream
+The archived NumberedLayout.lean adapts indexing proof material from
+CslibFrontier/Computability/Circuit/Boolean/Tableau/Layout.lean at
+cslib-frontier revision 4f395a73378a5ccaf83b5ad6b26875b4955f9080:
+Copyright (c) 2026 Samuel Schlesinger. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Author: Samuel Schlesinger.
+The adaptation carries the global-index inverse proof into the numbered
+layout and retains the gadget-decoding proof under a local declaration.
+The upstream source's NOTICE remains applicable to its credited material.
+
+The historical Frontier transport also compares local programs with the upstream
 CSLib and cslib-frontier APIs. Independently obtained upstream sources retain
 their original licences and any applicable NOTICE. See the pinned sources
 in docs/contributing/source-provenance.md.
+
+The original project template is credited in the methodology and template
+provenance section of docs/evidence/README.md.
