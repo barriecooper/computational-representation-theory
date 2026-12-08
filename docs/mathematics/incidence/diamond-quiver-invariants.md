@@ -4,7 +4,7 @@ The same four-product program shape realizes a family of rank-one diamond repres
 
 ## Actual programs and a complete invariant on the active stratum
 
-The indexed programs are $R_1=x^2$, $R_2=xR_1$, $R_3=xR_1$, and $R_4=x(R_2-aR_3)$ for $a\in\mathbb C$. At $a=1$ this gives the previously checked difference program. In zero-based chronological order the entries on $0\to1,0\to2,1\to3,2\to3$ are $x,x,x,-ax$. The other two permitted arrows have zero entries. The two length-two path weights are $x^2,-ax^2$ and their endpoint transfer is $(1-a)x^2$. [Actual program, weights and transfer](../../../lean/CRT/ProductWitnessQuiverSpecialization.lean)
+The indexed programs are $R_1=x^2$, $R_2=xR_1$, $R_3=xR_1$, and $R_4=x(R_2-aR_3)$ for $a\in\mathbb C$. At $a=1$ this gives the previously checked difference program. In zero-based chronological order the entries on $0\to1,0\to2,1\to3,2\to3$ are $x,x,x,-ax$. The other two permitted arrows have zero entries. The two length-two path weights are $x^2,-ax^2$ and their endpoint transfer is $(1-a)x^2$. [Actual program, weights and transfer](../../../lean/CRT/Algebraic/Deformation/Results/QuiverSpecialization.lean)
 
 At $x=1$ the four selected arrows carry weights $(1,1,1,-a)$ on copies of $\mathbb C$. Their underlying undirected graph is the affine $A_3$ cycle. The permitted chronological graph also has the arrows $0\to3$ and $1\to2$. They act by zero throughout this family, so omitting them leaves the same vertexwise intertwiners. Each intertwiner $f$ obeys $N_e f_{s(e)}=f_{t(e)}M_e$. Isomorphisms require the four vertex scalars to be nonzero. [Actual extraction and morphisms](../../../lean/CRT/DiamondRepresentation.lean)
 

@@ -1,7 +1,7 @@
 module
 
 public import CRT.MELMultivariateExtension
-public import CRT.MELMultivariateProgram
+public import CRT.Algebraic.Programs.MultivariateProduct
 
 @[expose] public section
 

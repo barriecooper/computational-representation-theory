@@ -2,8 +2,8 @@ module
 
 public import CRT.AffineSummaryGluing
 public import CRT.AffineSummaryBits
-meta import CRT.AffinePartition
-meta import CRT.AffineBoundary
+meta import CRT.Algebraic.Affine.Partition
+meta import CRT.Algebraic.Affine.Boundary
 meta import CRT.AffineSummaryComposition
 meta import CRT.AffineSummaryBits
 

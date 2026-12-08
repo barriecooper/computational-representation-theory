@@ -1,7 +1,7 @@
 module
 
 public import CRT.Algebraic.Deformation.SlotForms
-public import CRT.FilteredProductSpans
+public import CRT.Algebraic.Programs.FilteredSpans
 import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 
 @[expose] public section

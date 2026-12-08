@@ -1,7 +1,7 @@
 module
 
-public import CRT.ProductWitnessQuiver
-public import CRT.ProductWitnessMinimalRanks
+public import CRT.Algebraic.Deformation.Quivers.Transfer
+public import CRT.Algebraic.Deformation.Results.MinimalRanks
 
 @[expose] public section
 

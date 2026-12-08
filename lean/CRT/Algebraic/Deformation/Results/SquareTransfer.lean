@@ -1,6 +1,6 @@
 module
 
-public import CRT.ProductWitnessQuiver
+public import CRT.Algebraic.Deformation.Quivers.Transfer
 public import CRT.Algebraic.Deformation.Results.SquarePrograms
 
 @[expose] public section

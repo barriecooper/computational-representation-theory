@@ -2,7 +2,7 @@ module
 
 public import CRT.AffineSummaryComposition
 public import CRT.AffineSummarySemantics
-public import CRT.AffineIncidence
+public import CRT.Algebraic.Affine.Incidence
 
 @[expose] public section
 

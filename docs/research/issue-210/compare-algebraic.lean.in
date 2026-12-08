@@ -1,0 +1,174 @@
+/- Compare two same-pin compiled CRT roots. Run with `lake env lean --run`. -/
+import Lean
+
+open Lean
+
+private def readMoves (file : System.FilePath) : IO (NameMap Name) := do
+  let rows ← IO.FS.lines file
+  let mut moves : NameMap Name := {}
+  for row in rows[1:] do
+    let [old, new, _, _] := row.splitOn "," |
+      throw (IO.userError s!"Malformed module mapping: {row}")
+    moves := moves.insert old.toName new.toName
+  return moves
+
+private def moveModule (moves : NameMap Name) (name : Name) : Name :=
+  (moves.find? name).getD name
+
+private def movePrivate (moves : NameMap Name) (name : Name) : Name :=
+  moves.toList.foldl (fun n (old, new) =>
+    n.replacePrefix (Name.mkSimple "_private" ++ old) (Name.mkSimple "_private" ++ new)) name
+
+private def moveExpr (moves : NameMap Name) (expr : Expr) : Expr :=
+  expr.replace fun
+    | .const name levels => if isPrivateName name then some (.const (movePrivate moves name) levels) else none
+    | _ => none
+
+private def binderLabels : Expr → List (Name × BinderInfo)
+  | .forallE name _ body info => (name.eraseMacroScopes, info) :: binderLabels body
+  | _ => []
+
+private partial def unlabelBinders (type : Expr) : Expr :=
+  type.replace fun
+    | .forallE _ domain body info =>
+      some (.forallE Name.anonymous (unlabelBinders domain) (unlabelBinders body) info)
+    | .lam _ domain body info =>
+      some (.lam Name.anonymous (unlabelBinders domain) (unlabelBinders body) info)
+    | .letE _ domain value body nondep =>
+      some (.letE Name.anonymous (unlabelBinders domain) (unlabelBinders value)
+        (unlabelBinders body) nondep)
+    | _ => none
+
+private def canonicalType (info : ConstantInfo) (type : Expr) : Expr :=
+  let levels := (List.range info.levelParams.length).map
+    (fun i => Level.param (.num (Name.mkSimple "universe") i))
+  unlabelBinders (type.instantiateLevelParams info.levelParams levels)
+
+private def kind : ConstantInfo → Nat
+  | .axiomInfo _ => 0
+  | .defnInfo _ => 1
+  | .thmInfo _ => 2
+  | .opaqueInfo _ => 3
+  | .quotInfo _ => 4
+  | .inductInfo _ => 5
+  | .ctorInfo _ => 6
+  | .recInfo _ => 7
+
+private def owner (env : Environment) (name : Name) : Option Name := do
+  let idx ← env.getModuleIdxFor? name
+  env.header.moduleNames[idx]?
+
+private def inProject (env : Environment) (root name : Name) : Bool :=
+  (owner env name).any (root.isPrefixOf ·)
+
+private def check (before after : Environment) (moves : NameMap Name) : IO Unit := do
+  let beforePublic := before.setExporting true
+  let afterPublic := after.setExporting true
+  let mut publicCount := 0
+  let mut privateCount := 0
+  let mut renamed := 0
+  let mut bodyCount := 0
+  let mut typeMetadata := 0
+  let mut bodyMetadata := 0
+  for (name, old) in before.constants.toList do
+    unless inProject before `CRT name do continue
+    let target := if isPrivateName name then movePrivate moves name else name
+    let some new := after.find? target | throw (IO.userError s!"Missing declaration: {name}")
+    unless owner after target == (owner before name).map (moveModule moves) do
+      throw (IO.userError s!"Changed defining module: {name}. Before {owner before name}, after {owner after target}")
+    unless old.levelParams.length == new.levelParams.length && kind old == kind new do
+      throw (IO.userError s!"Changed parameter arity or kind: {name}")
+    unless (beforePublic.find? name).isSome == (afterPublic.find? target).isSome do
+      throw (IO.userError s!"Changed visibility: {name}")
+    if isPrivateName name then privateCount := privateCount + 1
+    else
+      publicCount := publicCount + 1
+      unless binderLabels old.type == binderLabels new.type do
+        throw (IO.userError s!"Changed public binder names or annotations: {name}")
+    if name != target then renamed := renamed + 1
+    unless old.levelParams == new.levelParams && old.type.equal new.type do
+      unless (canonicalType old (moveExpr moves old.type)).equal (canonicalType new new.type) do
+        throw (IO.userError s!"Changed type: {name}")
+      typeMetadata := typeMetadata + 1
+    if kind old == 1 || kind old == 3 then
+      let some oldBody := old.value? true | throw (IO.userError s!"Missing baseline body: {name}")
+      let some newBody := new.value? true | throw (IO.userError s!"Missing successor body: {name}")
+      unless old.levelParams == new.levelParams && oldBody.equal newBody do
+        unless (canonicalType old (moveExpr moves oldBody)).equal (canonicalType new newBody) do
+          throw (IO.userError s!"Changed definition body: {name}")
+        bodyMetadata := bodyMetadata + 1
+      bodyCount := bodyCount + 1
+  let afterCount := after.constants.toList.countP (fun (name, _) => inProject after `CRT name)
+  unless afterCount == publicCount + privateCount do
+    throw (IO.userError s!"Declaration count changed: {afterCount}")
+  IO.println s!"Compared {publicCount} public and {privateCount} private declarations and {bodyCount} definition bodies."
+  IO.println s!"Mapped {renamed} private names. Canonicalized {typeMetadata} types and {bodyMetadata} bodies."
+
+private def checkImports (before after : Environment) (moves : NameMap Name) : IO Unit := do
+  let added := #[`CRT.Algebraic.Affine, `CRT.Algebraic.Programs]
+  let mut count := 0
+  let mut verifiedImports := 0
+  let mut successor : NameMap (Array Import) := {}
+  for i in [:after.header.moduleNames.size] do
+    successor := successor.insert after.header.moduleNames[i]! after.header.moduleData[i]!.imports
+  for i in [:before.header.moduleNames.size] do
+    let name := before.header.moduleNames[i]!
+    unless (`CRT).isPrefixOf name do continue
+    let some imports := successor.find? (moveModule moves name) |
+      throw (IO.userError s!"Missing module: {name}")
+    let expected := before.header.moduleData[i]!.imports.map fun edge =>
+      { edge with module := moveModule moves edge.module }
+    let comparable := if name == `CRT then imports.filter (!added.contains ·.module) else imports
+    unless expected.map reprStr == comparable.map reprStr do
+      throw (IO.userError s!"Changed compiler import edges: {name}")
+    count := count + 1
+    verifiedImports := verifiedImports + comparable.size
+  let successorCount := after.header.moduleNames.countP ((`CRT).isPrefixOf ·)
+  for module in added do
+    unless (successor.find? module).isSome do throw (IO.userError s!"Missing thematic module: {module}")
+  unless count + added.size == successorCount do
+    throw (IO.userError s!"Root closure changed: {count} -> {successorCount}")
+  IO.println s!"Compared {count} defining modules and {verifiedImports} direct import records, including flags."
+
+private partial def closure (edges : NameMap (Array Import)) (pending : List Name)
+    (seen : NameSet := {}) : NameSet :=
+  match pending with
+  | [] => seen
+  | name :: tail =>
+    if seen.contains name then closure edges tail seen
+    else
+      let direct := (edges.find? name).getD #[]
+      closure edges (direct.toList.map (·.module) ++ tail) (seen.insert name)
+
+private def printClosures (env : Environment) (roots : List Name) : IO Unit := do
+  let mut edges : NameMap (Array Import) := {}
+  for i in [:env.header.moduleNames.size] do
+    edges := edges.insert env.header.moduleNames[i]! env.header.moduleData[i]!.imports
+  for root in roots do
+    let reached := (closure edges [root]).toList.filter (· != root)
+    let project := reached.countP ((`CRT).isPrefixOf ·)
+    let mathlib := reached.countP ((`Mathlib).isPrefixOf ·)
+    let results := reached.filter (fun n =>
+      [`CRT.ProductWitnessControls, `CRT.ProductWitnessReplayControls,
+        `CRT.ProductWitnessQuiverControls].contains n ||
+        n.toString.contains ".Results." || (`CRT.Controls).isPrefixOf n || (`CRT.Examples).isPrefixOf n)
+    let direct := ((edges.find? root).getD #[]).toList.map (·.module) |>.filter ((`CRT).isPrefixOf ·)
+    if root != `CRT then IO.println s!"{root} direct project imports: {direct}"
+    IO.println s!"{root}: {project} project, {reached.length} total, {mathlib} Mathlib, results/controls {results}"
+
+def main (args : List String) : IO Unit := do
+  let [beforeDir, map] := args | throw (IO.userError "Expected the baseline olean directory and migration CSV")
+  let moves ← readMoves map
+  let path ← searchPathRef.get
+  searchPathRef.set (System.FilePath.mk beforeDir :: path)
+  let before ← importModules #[{ module := `CRT }] {}
+  searchPathRef.set path
+  let after ← importModules #[{ module := `CRT }] {}
+  check before after moves
+  checkImports before after moves
+  let focal := [`CRT.ProductWitnessAffineTransport, `CRT.ProductWitnessRamification,
+    `CRT.ChartObstructionGluing, `CRT.WeightedChartPrograms, `CRT.FilteredProductSpans,
+    `CRT.ProductWitnessQuiver, `CRT.Algebraic.Deformation, `CRT]
+  printClosures before focal
+  printClosures after
+    (focal.map (moveModule moves) ++ [`CRT.Algebraic.Affine, `CRT.Algebraic.Programs])

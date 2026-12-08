@@ -7,8 +7,8 @@ meta import CRT.AffineRowProjection
 meta import CRT.AffineRowWitness
 meta import CRT.AffineRowComposition
 meta import CRT.AffineRowCosts
-meta import CRT.AffinePartition
-meta import CRT.AffineBoundary
+meta import CRT.Algebraic.Affine.Partition
+meta import CRT.Algebraic.Affine.Boundary
 meta import CRT.AffineSummaryBits
 meta import CRT.AffineSummaryControls
 import CRT.BoundedSAT

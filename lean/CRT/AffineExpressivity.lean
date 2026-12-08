@@ -1,6 +1,6 @@
 module
 
-public import CRT.AffineFamily
+public import CRT.Algebraic.Affine.Family
 public import CRT.AffineSummarySemantics
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FinCases

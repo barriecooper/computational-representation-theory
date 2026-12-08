@@ -1,6 +1,6 @@
 module
 
-public import CRT.MELProductProgram
+public import CRT.Algebraic.Programs.UnivariateProduct
 public import CRT.MELAugmentation
 
 @[expose] public section

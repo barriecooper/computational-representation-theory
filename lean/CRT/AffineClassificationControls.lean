@@ -5,7 +5,7 @@ public import CRT.AffineExpressivity
 import Mathlib.Tactic.FinCases
 meta import CRT.AffineSummaryControls
 meta import CRT.AffineCanonical
-meta import CRT.AffineBoundary
+meta import CRT.Algebraic.Affine.Boundary
 meta import CRT.AffineSummaryBits
 meta import CRT.AffineExpressivity
 

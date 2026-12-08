@@ -1,7 +1,7 @@
 module
 
 public import CRT.DiamondPathAlgebra
-public import CRT.ProductWitnessParameter
+public import CRT.Algebraic.Deformation.ParameterFamilies
 
 @[expose] public section
 

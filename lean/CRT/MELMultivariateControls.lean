@@ -1,7 +1,7 @@
 module
 
 public import CRT.MELMultivariateExtraction
-public import CRT.MELProductProgram
+public import CRT.Algebraic.Programs.UnivariateProduct
 
 namespace Incidence.MELMultivariateControls
 
