@@ -86,7 +86,7 @@ quotient construction or runtime estimate.
 uses main at `7f020178b777fb1605cac6da72ac4c94d56e6b66`, the PR #27 merge,
 which includes the PR #26 merge `84d854caceabccecf2550ff361f7978a6c3cdcfb`.
 
-| Declarations in `CRT.OperandDAG` | Scope |
+| Declarations in `Incidence.OperandDAG` | Scope |
 | --- | --- |
 | [`OperandNode`, `OperandDAG`, `Path`, `Reachable`, `finitePath`](../CRT/OperandDAG.lean) | A finite vertex type, a bounded rank decreasing along operands, ordered ports, and indexed outputs. Inputs and named scalars have no operands. Gates of arity zero are still gates. The reachable cone consists of vertices with an output-rooted path. |
 | [`pathEquiv`, `multiplicity_recurrence`, `multiplicity_recurrence_ports`, `multiplicity_eq_zero_iff`](../CRT/OperandDAG.lean) | A path is either a root at a designated output occurrence or an extension by its final consumer port. Grouping the sum by consumer multiplies each consumer's multiplicity by the number of its ports targeting the vertex. Multiplicity vanishes exactly outside the cone. |
@@ -246,7 +246,7 @@ Import `CRT.Algebraic.Deformation` for the generic slot, differential, transport
 
 ## Polynomial diamond and base change
 
-[Issue #196](https://github.com/barriecooper/computational-representation-theory/issues/196) continues from merge `6dccaafc130ee900ab7ece9079cb513bf88dc551`. All declarations below are in `CRT.DiamondRepresentation`. [Mathematical scope](../../docs/mathematics/incidence/diamond-specialization.md)
+[Issue #196](https://github.com/barriecooper/computational-representation-theory/issues/196) continues from merge `6dccaafc130ee900ab7ece9079cb513bf88dc551`. All declarations below are in `Incidence.DiamondRepresentation`. [Mathematical scope](../../docs/mathematics/incidence/diamond-specialization.md)
 
 | Declarations | Checked scope |
 | --- | --- |
@@ -260,7 +260,7 @@ The tensor and Tor interpretation, projective-module and Ext conclusions, radica
 
 ## Diamond projective columns and quotient homology
 
-[Issue #198](https://github.com/barriecooper/computational-representation-theory/issues/198) starts from the accepted merge `c27dd7417e10df9040b038e1bd624cef40caaa19`. The declarations are in `CRT.DiamondRepresentation`. [Mathematical note](../../docs/mathematics/incidence/diamond-column-homology.md)
+[Issue #198](https://github.com/barriecooper/computational-representation-theory/issues/198) starts from the accepted merge `c27dd7417e10df9040b038e1bd624cef40caaa19`. The declarations are in `Incidence.DiamondRepresentation`. [Mathematical note](../../docs/mathematics/incidence/diamond-column-homology.md)
 
 | Declarations | Checked scope |
 | --- | --- |

@@ -108,7 +108,7 @@ Jacobian and homotopy application have separate schedules and costs.
 
 ## Specialization and reciprocal obstructions
 
-[CRT.Specialization](../CRT/Specialization.lean) checks coefficient
+The module [CRT.Specialization](../CRT/Specialization.lean) checks coefficient
 specialization of polynomial readings, residuals and evaluated Jacobians.
 The scaled-row example gives extra solutions at zero and the duplicated row
 has a cokernel obstruction despite identical solutions. The graph append
