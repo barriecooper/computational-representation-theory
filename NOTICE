@@ -3,10 +3,10 @@ Computational representation theory
 See LICENSE for the Apache License, Version 2.0, and
 docs/contributing/source-provenance.md for the scope of source attribution.
 
-The observer modules draw on the author's graph instrumentation work and on
-LeanAIseminar workshop material. The pinned seminar file histories include
-Barrie Cooper and Gihan Marasingha. The source-provenance record identifies
-the files and the material retained in the adaptation.
+The observer modules draw on Barrie Cooper's graph instrumentation and
+adapt his runner, proof and Euclid example material from LeanAIseminar.
+The source-provenance record identifies the pinned files and the material
+retained in this project.
 
 The historical machine validation note reproduces a modified excerpt of
 Cslib/Probability/PMF.lean from CSLib revision
