@@ -1,6 +1,6 @@
 module
 
-public import CRT.ProductWitnessTangent
+public import CRT.Algebraic.Deformation.Tangent
 
 @[expose] public section
 

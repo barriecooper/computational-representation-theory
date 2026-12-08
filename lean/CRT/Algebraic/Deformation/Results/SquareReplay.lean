@@ -1,6 +1,6 @@
 module
 
-public import CRT.ProductWitnessReplay
+public import CRT.Algebraic.Deformation.Replay
 public import CRT.Algebraic.Deformation.ReadoutDirections
 public import CRT.Algebraic.Deformation.Results.SquarePrograms
 

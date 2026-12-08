@@ -1,0 +1,222 @@
+inventory_origin,live_module,live_source,role,notes
+Incidence.AffineCanonical,CRT.AffineCanonical,lean/CRT/AffineCanonical.lean,domain theory,
+Incidence.AffineClassificationControls,CRT.AffineClassificationControls,lean/CRT/AffineClassificationControls.lean,regression control,Keep in full audit and preserve executable checks.
+Incidence.AffineExpressivity,CRT.AffineExpressivity,lean/CRT/AffineExpressivity.lean,domain theory,
+Incidence.AffineRowCalibration,CRT.AffineRowCalibration,lean/CRT/AffineRowCalibration.lean,mixed,Move Row.linear and the row/summary affine semantics used by AffineRowCosts. Keep matrix recovery and lower-bound calibration with its evidence.
+Incidence.AffineRowComposition,CRT.AffineRowComposition,lean/CRT/AffineRowComposition.lean,domain theory,
+Incidence.AffineRowControls,CRT.AffineRowControls,lean/CRT/AffineRowControls.lean,regression control,Keep in full audit and preserve executable checks.
+Incidence.AffineRowCosts,CRT.AffineRowCosts,lean/CRT/AffineRowCosts.lean,domain theory,
+Incidence.AffineRowProjection,CRT.AffineRowProjection,lean/CRT/AffineRowProjection.lean,domain theory,
+Incidence.AffineRowWitness,CRT.AffineRowWitness,lean/CRT/AffineRowWitness.lean,domain theory,
+Incidence.AffineRows,CRT.AffineRows,lean/CRT/AffineRows.lean,domain theory,
+Incidence.AffineSummaryBits,CRT.AffineSummaryBits,lean/CRT/AffineSummaryBits.lean,domain theory,
+Incidence.AffineSummaryComposition,CRT.AffineSummaryComposition,lean/CRT/AffineSummaryComposition.lean,domain theory,
+Incidence.AffineSummaryControls,CRT.AffineSummaryControls,lean/CRT/AffineSummaryControls.lean,regression control,Keep in full audit and preserve executable checks.
+Incidence.AffineSummaryGluing,CRT.AffineSummaryGluing,lean/CRT/AffineSummaryGluing.lean,domain theory,
+Incidence.AffineSummarySemantics,CRT.AffineSummarySemantics,lean/CRT/AffineSummarySemantics.lean,domain theory,
+Incidence.AffineBoundary,CRT.Algebraic.Affine.Boundary,lean/CRT/Algebraic/Affine/Boundary.lean,domain theory,
+Incidence.AffineComparison,CRT.Algebraic.Affine.Comparison,lean/CRT/Algebraic/Affine/Comparison.lean,domain theory,
+Incidence.AffineDegeneration,CRT.Algebraic.Affine.Degeneration,lean/CRT/Algebraic/Affine/Degeneration.lean,domain theory,
+Incidence.AffineFamily,CRT.Algebraic.Affine.Family,lean/CRT/Algebraic/Affine/Family.lean,domain theory,
+Incidence.AffineGraph,CRT.Algebraic.Affine.Graph,lean/CRT/Algebraic/Affine/Graph.lean,domain theory,
+Incidence.AffineIncidence,CRT.Algebraic.Affine.Incidence,lean/CRT/Algebraic/Affine/Incidence.lean,domain theory,
+Incidence.AffineInterface,CRT.Algebraic.Affine.Interface,lean/CRT/Algebraic/Affine/Interface.lean,domain theory,
+Incidence.AffineJacobian,CRT.Algebraic.Affine.Jacobian,lean/CRT/Algebraic/Affine/Jacobian.lean,domain theory,
+Incidence.AffinePartition,CRT.Algebraic.Affine.Partition,lean/CRT/Algebraic/Affine/Partition.lean,domain theory,
+Incidence.AffineResidualInterface,CRT.Algebraic.Affine.ResidualInterface,lean/CRT/Algebraic/Affine/ResidualInterface.lean,domain theory,
+,CRT.Algebraic.Affine,lean/CRT/Algebraic/Affine.lean,entry point,full or thematic import
+Incidence.ProductWitnessAffineTransport,CRT.Algebraic.Deformation.AffineTransport,lean/CRT/Algebraic/Deformation/AffineTransport.lean,domain theory,
+Incidence.ProductWitnessDegree,CRT.Algebraic.Deformation.Degree,lean/CRT/Algebraic/Deformation/Degree.lean,domain theory,
+Incidence.ProductWitnessInputJet,CRT.Algebraic.Deformation.InputJet,lean/CRT/Algebraic/Deformation/InputJet.lean,domain theory,
+Incidence.ProductWitnessJointReplay,CRT.Algebraic.Deformation.JointReplay,lean/CRT/Algebraic/Deformation/JointReplay.lean,domain theory,
+Incidence.ProductWitnessParameter,CRT.Algebraic.Deformation.ParameterFamilies,lean/CRT/Algebraic/Deformation/ParameterFamilies.lean,mixed,generic families and named zero-product witnesses
+Incidence.ProductWitnessIntertwiner,CRT.Algebraic.Deformation.Quivers.Intertwiner,lean/CRT/Algebraic/Deformation/Quivers/Intertwiner.lean,domain theory,register-witness interface used by homological consumers
+Incidence.ProductWitnessQuiver,CRT.Algebraic.Deformation.Quivers.Transfer,lean/CRT/Algebraic/Deformation/Quivers/Transfer.lean,domain theory,register-witness interface used by homological consumers
+Incidence.ProductWitnessRamification,CRT.Algebraic.Deformation.Ramification,lean/CRT/Algebraic/Deformation/Ramification.lean,domain theory,
+Incidence.ProductWitnessReplayControls,CRT.Algebraic.Deformation.ReadoutDirections,lean/CRT/Algebraic/Deformation/ReadoutDirections.lean,reusable theory,extracted generic leaf
+Incidence.ProductWitnessReadoutMix,CRT.Algebraic.Deformation.ReadoutMix,lean/CRT/Algebraic/Deformation/ReadoutMix.lean,domain theory,
+Incidence.ProductWitnessRelativeObstruction,CRT.Algebraic.Deformation.RelativeObstruction,lean/CRT/Algebraic/Deformation/RelativeObstruction.lean,domain theory,
+Incidence.ProductWitnessReplay,CRT.Algebraic.Deformation.Replay,lean/CRT/Algebraic/Deformation/Replay.lean,domain theory,
+Incidence.ProductWitnessQuiverControls,CRT.Algebraic.Deformation.Results.BinaryQuiverComparisons,lean/CRT/Algebraic/Deformation/Results/BinaryQuiverComparisons.lean,specific research result,
+Incidence.ProductWitnessJointSquare,CRT.Algebraic.Deformation.Results.JointSquare,lean/CRT/Algebraic/Deformation/Results/JointSquare.lean,specific research result,
+Incidence.ProductWitnessMinimal,CRT.Algebraic.Deformation.Results.Minimal,lean/CRT/Algebraic/Deformation/Results/Minimal.lean,specific research result,
+Incidence.ProductWitnessMinimalPath,CRT.Algebraic.Deformation.Results.MinimalPath,lean/CRT/Algebraic/Deformation/Results/MinimalPath.lean,specific research result,
+Incidence.ProductWitnessMinimalRanks,CRT.Algebraic.Deformation.Results.MinimalRanks,lean/CRT/Algebraic/Deformation/Results/MinimalRanks.lean,specific research result,
+Incidence.ProductWitnessQuiverSpecialization,CRT.Algebraic.Deformation.Results.QuiverSpecialization,lean/CRT/Algebraic/Deformation/Results/QuiverSpecialization.lean,specific research result,
+Incidence.ProductWitnessSquareDirections,CRT.Algebraic.Deformation.Results.SquareDirections,lean/CRT/Algebraic/Deformation/Results/SquareDirections.lean,specific research result,
+Incidence.ProductWitnessSquareFold,CRT.Algebraic.Deformation.Results.SquareFold,lean/CRT/Algebraic/Deformation/Results/SquareFold.lean,specific research result,
+Incidence.ProductWitnessQuiverControls,CRT.Algebraic.Deformation.Results.SquarePrograms,lean/CRT/Algebraic/Deformation/Results/SquarePrograms.lean,specific research result,includes required square fixtures
+Incidence.ProductWitnessReplayControls,CRT.Algebraic.Deformation.Results.SquareReplay,lean/CRT/Algebraic/Deformation/Results/SquareReplay.lean,specific research result,
+Incidence.ProductWitnessQuiverControls,CRT.Algebraic.Deformation.Results.SquareTransfer,lean/CRT/Algebraic/Deformation/Results/SquareTransfer.lean,specific research result,
+Incidence.ProductWitnessControls,CRT.Algebraic.Deformation.Results.ZeroProduct,lean/CRT/Algebraic/Deformation/Results/ZeroProduct.lean,specific research result,
+Incidence.ProductWitnessRanks,CRT.Algebraic.Deformation.Results.ZeroProductRanks,lean/CRT/Algebraic/Deformation/Results/ZeroProductRanks.lean,specific research result,
+Incidence.ProductWitnessControls,CRT.Algebraic.Deformation.SlotForms,lean/CRT/Algebraic/Deformation/SlotForms.lean,reusable theory,extracted generic leaf
+Incidence.ProductWitnessTangent,CRT.Algebraic.Deformation.Tangent,lean/CRT/Algebraic/Deformation/Tangent.lean,domain theory,
+Incidence.Algebraic.Deformation,CRT.Algebraic.Deformation,lean/CRT/Algebraic/Deformation.lean,entry point,full or thematic import
+Incidence.GradedChartCompatibility,CRT.Algebraic.Geometry.GradedChartCompatibility,lean/CRT/Algebraic/Geometry/GradedChartCompatibility.lean,domain theory,
+Incidence.GradedChartSupport,CRT.Algebraic.Geometry.GradedChartSupport,lean/CRT/Algebraic/Geometry/GradedChartSupport.lean,domain theory,
+Incidence.ProjectiveProductPrograms,CRT.Algebraic.Geometry.ProjectivePrograms,lean/CRT/Algebraic/Geometry/ProjectivePrograms.lean,domain theory,
+Incidence.ProjectiveQuotientPrograms,CRT.Algebraic.Geometry.ProjectiveQuotients,lean/CRT/Algebraic/Geometry/ProjectiveQuotients.lean,domain theory,
+Incidence.ChartObstructionCech,CRT.Algebraic.Geometry.Results.ChartObstructionCech,lean/CRT/Algebraic/Geometry/Results/ChartObstructionCech.lean,specific research result,
+Incidence.ChartObstructionGluing,CRT.Algebraic.Geometry.Results.ChartObstructionGluing,lean/CRT/Algebraic/Geometry/Results/ChartObstructionGluing.lean,specific research result,
+Incidence.KleinianA1,CRT.Algebraic.Geometry.Results.KleinianA1,lean/CRT/Algebraic/Geometry/Results/KleinianA1.lean,specific research result,
+Incidence.KleinianA1Programs,CRT.Algebraic.Geometry.Results.KleinianA1Programs,lean/CRT/Algebraic/Geometry/Results/KleinianA1Programs.lean,specific research result,
+Incidence.PlaneBlowup,CRT.Algebraic.Geometry.Results.PlaneBlowup,lean/CRT/Algebraic/Geometry/Results/PlaneBlowup.lean,specific research result,
+Incidence.PlaneBlowupPrograms,CRT.Algebraic.Geometry.Results.PlaneBlowupPrograms,lean/CRT/Algebraic/Geometry/Results/PlaneBlowupPrograms.lean,specific research result,
+Incidence.PoweredChartTransition,CRT.Algebraic.Geometry.Results.PoweredChartTransition,lean/CRT/Algebraic/Geometry/Results/PoweredChartTransition.lean,specific research result,
+Incidence.WeightedChartLiftCost,CRT.Algebraic.Geometry.WeightedChartLiftCost,lean/CRT/Algebraic/Geometry/WeightedChartLiftCost.lean,domain theory,
+Incidence.WeightedChartOrder,CRT.Algebraic.Geometry.WeightedChartOrder,lean/CRT/Algebraic/Geometry/WeightedChartOrder.lean,domain theory,
+Incidence.WeightedChartPrograms,CRT.Algebraic.Geometry.WeightedChartPrograms,lean/CRT/Algebraic/Geometry/WeightedChartPrograms.lean,domain theory,
+Incidence.FilteredProductSpans,CRT.Algebraic.Programs.FilteredSpans,lean/CRT/Algebraic/Programs/FilteredSpans.lean,domain theory,
+Incidence.MELMultivariateProgram,CRT.Algebraic.Programs.MultivariateProduct,lean/CRT/Algebraic/Programs/MultivariateProduct.lean,domain theory,
+Incidence.SemanticSupportOverlap,CRT.Algebraic.Programs.SemanticSupportOverlap,lean/CRT/Algebraic/Programs/SemanticSupportOverlap.lean,domain theory,
+Incidence.MELProductProgram,CRT.Algebraic.Programs.UnivariateProduct,lean/CRT/Algebraic/Programs/UnivariateProduct.lean,domain theory,
+,CRT.Algebraic.Programs,lean/CRT/Algebraic/Programs.lean,entry point,full or thematic import
+Incidence.BasedWitness,CRT.BasedWitness,lean/CRT/BasedWitness.lean,reusable theory,
+Incidence.BlockPolynomialLift,CRT.BlockPolynomialLift,lean/CRT/BlockPolynomialLift.lean,domain theory,
+Incidence.BlockPolynomialLiftDegree,CRT.BlockPolynomialLiftDegree,lean/CRT/BlockPolynomialLiftDegree.lean,domain theory,
+Incidence.BooleanCircuit,CRT.BooleanCircuit,lean/CRT/BooleanCircuit.lean,mixed,Keep general circuit equations and Tseitin equivalence. Move the small concrete witnesses only when their users are accounted for.
+Incidence.BoundedSAT,CRT.BoundedSAT,lean/CRT/BoundedSAT.lean,domain theory,
+Incidence.BoundedSATCost,CRT.BoundedSATCost,lean/CRT/BoundedSATCost.lean,domain theory,
+Incidence.BoundedSATExamples,CRT.BoundedSATExamples,lean/CRT/BoundedSATExamples.lean,motivating example,Retain statement and example links.
+Incidence.BoundedSATObserver,CRT.BoundedSATObserver,lean/CRT/BoundedSATObserver.lean,domain theory,
+Incidence.BoundedSATObserverLaws,CRT.BoundedSATObserverLaws,lean/CRT/BoundedSATObserverLaws.lean,domain theory,
+Incidence.BoundedSATTrace,CRT.BoundedSATTrace,lean/CRT/BoundedSATTrace.lean,domain theory,
+Incidence.BoundedTM0,CRT.BoundedTM0,lean/CRT/BoundedTM0.lean,mixed,Keep general machine representation and simulation. Move named canonical controls only where proved independent.
+Incidence.BoundedTM0Examples,CRT.BoundedTM0Examples,lean/CRT/BoundedTM0Examples.lean,worked application,Keep reusable lemmas if no reverse dependency; Euclid must stay core-only.
+Incidence.Composition,CRT.Composition,lean/CRT/Composition.lean,reusable theory,
+Incidence.CompositionCost,CRT.CompositionCost,lean/CRT/CompositionCost.lean,reusable theory,
+Incidence.CompositionExample,CRT.CompositionExample,lean/CRT/CompositionExample.lean,worked application,Keep reusable lemmas if no reverse dependency; Euclid must stay core-only.
+Incidence.AffineControls,CRT.Controls.Algebraic.Affine.Controls,lean/CRT/Controls/Algebraic/Affine/Controls.lean,regression control,Keep in full audit and preserve executable checks.
+Incidence.AffineResidualControls,CRT.Controls.Algebraic.Affine.ResidualControls,lean/CRT/Controls/Algebraic/Affine/ResidualControls.lean,regression control,Keep in full audit and preserve executable checks.
+Incidence.Cost,CRT.Cost,lean/CRT/Cost.lean,reusable theory,
+Incidence.CostExamples,CRT.CostExamples,lean/CRT/CostExamples.lean,motivating example,Retain statement and example links.
+Incidence.Descent,CRT.Descent,lean/CRT/Descent.lean,reusable theory,
+Incidence.DiamondBaseChange,CRT.DiamondBaseChange,lean/CRT/DiamondBaseChange.lean,domain theory,
+Incidence.DiamondColumnComplex,CRT.DiamondColumnComplex,lean/CRT/DiamondColumnComplex.lean,domain theory,
+Incidence.DiamondDualChecks,CRT.DiamondDualChecks,lean/CRT/DiamondDualChecks.lean,special-case research,Retain as named research result; classify by precise hypotheses.
+Incidence.DiamondFamilyAlgebra,CRT.DiamondFamilyAlgebra,lean/CRT/DiamondFamilyAlgebra.lean,domain theory,
+Incidence.DiamondHom,CRT.DiamondHom,lean/CRT/DiamondHom.lean,domain theory,
+Incidence.DiamondImageAlgebra,CRT.DiamondImageAlgebra,lean/CRT/DiamondImageAlgebra.lean,domain theory,
+Incidence.DiamondImageSpecialization,CRT.DiamondImageSpecialization,lean/CRT/DiamondImageSpecialization.lean,special-case research,Retain as named research result; classify by precise hypotheses.
+Incidence.DiamondPathAlgebra,CRT.DiamondPathAlgebra,lean/CRT/DiamondPathAlgebra.lean,domain theory,
+Incidence.DiamondProjectiveColumns,CRT.DiamondProjectiveColumns,lean/CRT/DiamondProjectiveColumns.lean,domain theory,
+Incidence.DiamondQuotientHomology,CRT.DiamondQuotientHomology,lean/CRT/DiamondQuotientHomology.lean,special-case research,Retain as named research result; classify by precise hypotheses.
+Incidence.DiamondRepresentation,CRT.DiamondRepresentation,lean/CRT/DiamondRepresentation.lean,domain theory,
+Incidence.DiamondSimpleAugmentation,CRT.DiamondSimpleAugmentation,lean/CRT/DiamondSimpleAugmentation.lean,domain theory,
+Incidence.DiamondSimpleHom,CRT.DiamondSimpleHom,lean/CRT/DiamondSimpleHom.lean,special-case research,Retain as named research result; classify by precise hypotheses.
+Incidence.DiamondSourceResolution,CRT.DiamondSourceResolution,lean/CRT/DiamondSourceResolution.lean,domain theory,
+Incidence.DiamondTerminalResolutions,CRT.DiamondTerminalResolutions,lean/CRT/DiamondTerminalResolutions.lean,special-case research,Retain as named research result; classify by precise hypotheses.
+Incidence.FilteredProductExamples,CRT.Examples.Algebraic.Programs.FilteredSpans,lean/CRT/Examples/Algebraic/Programs/FilteredSpans.lean,worked application,Keep reusable lemmas if no reverse dependency; Euclid must stay core-only.
+Incidence.EventErasureExamples,CRT.Examples.Execution.EventErasureExamples,lean/CRT/Examples/Execution/EventErasureExamples.lean,mixed,Extract only benchmark-required fixtures and proved tariffs. Preserve native benchmark semantics and the named example.
+Incidence.EventExecutionExamples,CRT.Examples.Execution.EventExecutionExamples,lean/CRT/Examples/Execution/EventExecutionExamples.lean,worked application,Keep reusable lemmas if no reverse dependency; Euclid must stay core-only.
+Incidence.Examples.Execution,CRT.Examples.Execution,lean/CRT/Examples/Execution.lean,entry point,explicit worked examples
+Incidence.Examples,CRT.Examples,lean/CRT/Examples.lean,motivating example,Retain statement and example links.
+Incidence.EventErasure,CRT.Execution.Observers.EventErasure,lean/CRT/Execution/Observers/EventErasure.lean,reusable theory,
+Incidence.EventErasureCost,CRT.Execution.Observers.EventErasureCost,lean/CRT/Execution/Observers/EventErasureCost.lean,reusable theory,
+Incidence.EventExecution,CRT.Execution.Observers.EventExecution,lean/CRT/Execution/Observers/EventExecution.lean,reusable theory,
+Incidence.EventObserver,CRT.Execution.Observers.EventObserver,lean/CRT/Execution/Observers/EventObserver.lean,reusable theory,
+Incidence.EventResources,CRT.Execution.Observers.EventResources,lean/CRT/Execution/Observers/EventResources.lean,reusable theory,
+Incidence.EventScan,CRT.Execution.Observers.EventScan,lean/CRT/Execution/Observers/EventScan.lean,reusable theory,
+Incidence.EventStaging,CRT.Execution.Observers.EventStaging,lean/CRT/Execution/Observers/EventStaging.lean,reusable theory,
+Incidence.Execution.Observers,CRT.Execution.Observers,lean/CRT/Execution/Observers.lean,entry point,full or thematic import
+Incidence.HolomorphicEMLLogBound,CRT.HolomorphicEMLLogBound,lean/CRT/HolomorphicEMLLogBound.lean,domain theory,
+Incidence.HolomorphicEMLODE,CRT.HolomorphicEMLODE,lean/CRT/HolomorphicEMLODE.lean,domain theory,
+Incidence.HolomorphicEMLODEExamples,CRT.HolomorphicEMLODEExamples,lean/CRT/HolomorphicEMLODEExamples.lean,motivating example,Retain statement and example links.
+Incidence.HolomorphicSections,CRT.HolomorphicSections,lean/CRT/HolomorphicSections.lean,mixed,"General section restriction and directed gluing versus punctured plane, slit, and logarithm controls. Separate in a second pass after checking HasLogSection consumers."
+Incidence.IndependentPairDegree,CRT.IndependentPairDegree,lean/CRT/IndependentPairDegree.lean,domain theory,
+Incidence.IndependentPairProfiles,CRT.IndependentPairProfiles,lean/CRT/IndependentPairProfiles.lean,domain theory,
+Incidence.IntrinsicCost,CRT.IntrinsicCost,lean/CRT/IntrinsicCost.lean,reusable theory,
+Incidence.MELAnnulusControl,CRT.MELAnnulusControl,lean/CRT/MELAnnulusControl.lean,special-case research,Retain as named research result; classify by precise hypotheses.
+Incidence.MELArithmeticControls,CRT.MELArithmeticControls,lean/CRT/MELArithmeticControls.lean,regression control,Keep in full audit and preserve executable checks.
+Incidence.MELArithmeticExtraction,CRT.MELArithmeticExtraction,lean/CRT/MELArithmeticExtraction.lean,domain theory,
+Incidence.MELAugmentation,CRT.MELAugmentation,lean/CRT/MELAugmentation.lean,domain theory,
+Incidence.MELDegree,CRT.MELDegree,lean/CRT/MELDegree.lean,domain theory,
+Incidence.MELExponentialFiltration,CRT.MELExponentialFiltration,lean/CRT/MELExponentialFiltration.lean,domain theory,
+Incidence.MELHolomorphicExtension,CRT.MELHolomorphicExtension,lean/CRT/MELHolomorphicExtension.lean,domain theory,
+Incidence.MELLogCopyCoherence,CRT.MELLogCopyCoherence,lean/CRT/MELLogCopyCoherence.lean,domain theory,
+Incidence.MELMaximalDomains,CRT.MELMaximalDomains,lean/CRT/MELMaximalDomains.lean,domain theory,
+Incidence.MELMaximalExtensions,CRT.MELMaximalExtensions,lean/CRT/MELMaximalExtensions.lean,domain theory,
+Incidence.MELMultivariateAugmentation,CRT.MELMultivariateAugmentation,lean/CRT/MELMultivariateAugmentation.lean,domain theory,
+Incidence.MELMultivariateCircuit,CRT.MELMultivariateCircuit,lean/CRT/MELMultivariateCircuit.lean,domain theory,
+Incidence.MELMultivariateControls,CRT.MELMultivariateControls,lean/CRT/MELMultivariateControls.lean,regression control,Keep in full audit and preserve executable checks.
+Incidence.MELMultivariateExtension,CRT.MELMultivariateExtension,lean/CRT/MELMultivariateExtension.lean,domain theory,
+Incidence.MELMultivariateExtraction,CRT.MELMultivariateExtraction,lean/CRT/MELMultivariateExtraction.lean,domain theory,
+Incidence.MELMultivariateIndependence,CRT.MELMultivariateIndependence,lean/CRT/MELMultivariateIndependence.lean,domain theory,
+Incidence.MELMultivariateSlices,CRT.MELMultivariateSlices,lean/CRT/MELMultivariateSlices.lean,domain theory,
+Incidence.MELPowerCost,CRT.MELPowerCost,lean/CRT/MELPowerCost.lean,domain theory,
+Incidence.MELShiftedPowers,CRT.MELShiftedPowers,lean/CRT/MELShiftedPowers.lean,special-case research,Retain as named research result; classify by precise hypotheses.
+Incidence.MELThreeGateRigidity,CRT.MELThreeGateRigidity,lean/CRT/MELThreeGateRigidity.lean,special-case research,Retain as named research result; classify by precise hypotheses.
+Incidence.MulExpLog,CRT.MulExpLog,lean/CRT/MulExpLog.lean,mixed,"Retain syntax, assignment and classification dependencies. Move the exact two-local/three-global x^8 results together only after tracing their downstream consumer theorems."
+Incidence.NativePost.PostBits,CRT.NativePost.PostBits,lean/CRT/NativePost/PostBits.lean,domain theory,
+Incidence.NativePost.PostCNF,CRT.NativePost.PostCNF,lean/CRT/NativePost/PostCNF.lean,domain theory,
+Incidence.NativePost.PostCNFCost,CRT.NativePost.PostCNFCost,lean/CRT/NativePost/PostCNFCost.lean,domain theory,
+Incidence.NativePost.PostChargedReduction,CRT.NativePost.PostChargedReduction,lean/CRT/NativePost/PostChargedReduction.lean,domain theory,
+Incidence.NativePost.PostConstructionControls,CRT.NativePost.PostConstructionControls,lean/CRT/NativePost/PostConstructionControls.lean,regression control,Keep in full audit and preserve executable checks.
+Incidence.NativePost.PostConstructionCost,CRT.NativePost.PostConstructionCost,lean/CRT/NativePost/PostConstructionCost.lean,domain theory,
+Incidence.NativePost.PostControls,CRT.NativePost.PostControls,lean/CRT/NativePost/PostControls.lean,regression control,Keep in full audit and preserve executable checks.
+Incidence.NativePost.PostEncoding,CRT.NativePost.PostEncoding,lean/CRT/NativePost/PostEncoding.lean,domain theory,
+Incidence.NativePost.PostEval,CRT.NativePost.PostEval,lean/CRT/NativePost/PostEval.lean,domain theory,
+Incidence.NativePost.PostGraphCost,CRT.NativePost.PostGraphCost,lean/CRT/NativePost/PostGraphCost.lean,domain theory,
+Incidence.NativePost.PostInputPrefix,CRT.NativePost.PostInputPrefix,lean/CRT/NativePost/PostInputPrefix.lean,domain theory,
+Incidence.NativePost.PostJoin,CRT.NativePost.PostJoin,lean/CRT/NativePost/PostJoin.lean,domain theory,
+Incidence.NativePost.PostJoinControls,CRT.NativePost.PostJoinControls,lean/CRT/NativePost/PostJoinControls.lean,regression control,Keep in full audit and preserve executable checks.
+Incidence.NativePost.PostJoinCost,CRT.NativePost.PostJoinCost,lean/CRT/NativePost/PostJoinCost.lean,domain theory,
+Incidence.NativePost.PostJoinIncidence,CRT.NativePost.PostJoinIncidence,lean/CRT/NativePost/PostJoinIncidence.lean,domain theory,
+Incidence.NativePost.PostLayer,CRT.NativePost.PostLayer,lean/CRT/NativePost/PostLayer.lean,domain theory,
+Incidence.NativePost.PostNet,CRT.NativePost.PostNet,lean/CRT/NativePost/PostNet.lean,domain theory,
+Incidence.NativePost.PostParseCost,CRT.NativePost.PostParseCost,lean/CRT/NativePost/PostParseCost.lean,domain theory,
+Incidence.NativePost.PostReduction,CRT.NativePost.PostReduction,lean/CRT/NativePost/PostReduction.lean,domain theory,
+Incidence.NativePost.PostRequest,CRT.NativePost.PostRequest,lean/CRT/NativePost/PostRequest.lean,domain theory,
+Incidence.NativePost.PostRequestControls,CRT.NativePost.PostRequestControls,lean/CRT/NativePost/PostRequestControls.lean,regression control,Keep in full audit and preserve executable checks.
+Incidence.NativePost.PostRun,CRT.NativePost.PostRun,lean/CRT/NativePost/PostRun.lean,domain theory,
+Incidence.NativePost.PostSize,CRT.NativePost.PostSize,lean/CRT/NativePost/PostSize.lean,domain theory,
+Incidence.NativePost.PostWriteCost,CRT.NativePost.PostWriteCost,lean/CRT/NativePost/PostWriteCost.lean,domain theory,
+Incidence.OperandDAG,CRT.OperandDAG,lean/CRT/OperandDAG.lean,reusable theory,
+Incidence.OperandDAGExamples,CRT.OperandDAGExamples,lean/CRT/OperandDAGExamples.lean,motivating example,Retain statement and example links.
+Incidence.PartitionSchedule,CRT.PartitionSchedule,lean/CRT/PartitionSchedule.lean,domain theory,
+Incidence.PartitionWitness,CRT.PartitionWitness,lean/CRT/PartitionWitness.lean,domain theory,
+Incidence.PolynomialCircuit,CRT.PolynomialCircuit,lean/CRT/PolynomialCircuit.lean,reusable theory,
+Incidence.PolynomialLift,CRT.PolynomialLift,lean/CRT/PolynomialLift.lean,domain theory,
+Incidence.PolynomialLiftDegree,CRT.PolynomialLiftDegree,lean/CRT/PolynomialLiftDegree.lean,domain theory,
+Incidence.PolynomialLocalGlobal,CRT.PolynomialLocalGlobal,lean/CRT/PolynomialLocalGlobal.lean,reusable theory,
+Incidence.PresentationContraction,CRT.PresentationContraction,lean/CRT/PresentationContraction.lean,reusable theory,
+Incidence.PrincipalEML,CRT.PrincipalEML,lean/CRT/PrincipalEML.lean,domain theory,
+Incidence.PrincipalEMLArithmetic,CRT.PrincipalEMLArithmetic,lean/CRT/PrincipalEMLArithmetic.lean,domain theory,
+Incidence.PrincipalEMLBinaryScale,CRT.PrincipalEMLBinaryScale,lean/CRT/PrincipalEMLBinaryScale.lean,domain theory,
+Incidence.PrincipalEMLBoundary,CRT.PrincipalEMLBoundary,lean/CRT/PrincipalEMLBoundary.lean,domain theory,
+Incidence.PrincipalEMLDiskPower,CRT.PrincipalEMLDiskPower,lean/CRT/PrincipalEMLDiskPower.lean,domain theory,
+Incidence.PrincipalEMLDiskPowerExamples,CRT.PrincipalEMLDiskPowerExamples,lean/CRT/PrincipalEMLDiskPowerExamples.lean,motivating example,Retain statement and example links.
+Incidence.PrincipalEMLExamples,CRT.PrincipalEMLExamples,lean/CRT/PrincipalEMLExamples.lean,motivating example,Retain statement and example links.
+Incidence.PrincipalEMLExhaustion,CRT.PrincipalEMLExhaustion,lean/CRT/PrincipalEMLExhaustion.lean,domain theory,
+Incidence.PrincipalEMLFragments,CRT.PrincipalEMLFragments,lean/CRT/PrincipalEMLFragments.lean,domain theory,
+Incidence.PrincipalEMLLogDiskPower,CRT.PrincipalEMLLogDiskPower,lean/CRT/PrincipalEMLLogDiskPower.lean,domain theory,
+Incidence.PrincipalEMLPeriodicity,CRT.PrincipalEMLPeriodicity,lean/CRT/PrincipalEMLPeriodicity.lean,domain theory,
+Incidence.PrincipalEMLPeriodicityExamples,CRT.PrincipalEMLPeriodicityExamples,lean/CRT/PrincipalEMLPeriodicityExamples.lean,motivating example,Retain statement and example links.
+Incidence.PrincipalEMLScalarExamples,CRT.PrincipalEMLScalarExamples,lean/CRT/PrincipalEMLScalarExamples.lean,motivating example,Retain statement and example links.
+Incidence.PrincipalEMLScalars,CRT.PrincipalEMLScalars,lean/CRT/PrincipalEMLScalars.lean,domain theory,
+Incidence.PrincipalEMLScaleData,CRT.PrincipalEMLScaleData,lean/CRT/PrincipalEMLScaleData.lean,domain theory,
+Incidence.PrincipalEMLScaleExamples,CRT.PrincipalEMLScaleExamples,lean/CRT/PrincipalEMLScaleExamples.lean,motivating example,Retain statement and example links.
+Incidence.Pushout,CRT.Pushout,lean/CRT/Pushout.lean,reusable theory,
+Incidence.PushoutExamples,CRT.PushoutExamples,lean/CRT/PushoutExamples.lean,motivating example,Retain statement and example links.
+Incidence.ReciprocalBudget,CRT.ReciprocalBudget,lean/CRT/ReciprocalBudget.lean,domain theory,
+Incidence.ReciprocalComparison,CRT.ReciprocalComparison,lean/CRT/ReciprocalComparison.lean,domain theory,
+Incidence.ReciprocalCompiler,CRT.ReciprocalCompiler,lean/CRT/ReciprocalCompiler.lean,domain theory,
+Incidence.ReciprocalDifferential,CRT.ReciprocalDifferential,lean/CRT/ReciprocalDifferential.lean,domain theory,
+Incidence.ReciprocalEndpoints,CRT.ReciprocalEndpoints,lean/CRT/ReciprocalEndpoints.lean,domain theory,
+Incidence.ReciprocalKernels,CRT.ReciprocalKernels,lean/CRT/ReciprocalKernels.lean,domain theory,
+Incidence.ReciprocalLocalization,CRT.ReciprocalLocalization,lean/CRT/ReciprocalLocalization.lean,domain theory,
+Incidence.ReciprocalPartition,CRT.ReciprocalPartition,lean/CRT/ReciprocalPartition.lean,domain theory,
+Incidence.ReciprocalResidual,CRT.ReciprocalResidual,lean/CRT/ReciprocalResidual.lean,domain theory,
+Incidence.ReciprocalSchedule,CRT.ReciprocalSchedule,lean/CRT/ReciprocalSchedule.lean,domain theory,
+Incidence.SATSummary,CRT.SATSummary,lean/CRT/SATSummary.lean,domain theory,
+Incidence.Sections,CRT.Sections,lean/CRT/Sections.lean,reusable theory,
+Incidence.Specialization,CRT.Specialization,lean/CRT/Specialization.lean,domain theory,
+Incidence.Syntax,CRT.Syntax,lean/CRT/Syntax.lean,reusable theory,
+Incidence.Unfolding,CRT.Unfolding,lean/CRT/Unfolding.lean,reusable theory,
+Incidence.UnfoldingExamples,CRT.UnfoldingExamples,lean/CRT/UnfoldingExamples.lean,motivating example,Retain statement and example links.
+Incidence.WitnessBudget,CRT.WitnessBudget,lean/CRT/WitnessBudget.lean,reusable theory,
+Incidence,CRT,lean/CRT.lean,entry point,full or thematic import
+Audit,Audit,lean/Audit.lean,audit,Recursive source coverage remains mandatory.
+EventErasureBenchmark,EventErasureBenchmark,lean/EventErasureBenchmark.lean,benchmark,Keep executable entry point; helper changes require separate verification.
+SATBenchmark,SATBenchmark,lean/SATBenchmark.lean,benchmark,Keep executable entry point; helper changes require separate verification.

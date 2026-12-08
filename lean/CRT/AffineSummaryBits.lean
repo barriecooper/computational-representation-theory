@@ -1,6 +1,6 @@
 module
 
-public import CRT.AffineBoundary
+public import CRT.Algebraic.Affine.Boundary
 public import CRT.NativePost.PostBits
 
 @[expose] public section

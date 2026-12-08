@@ -1,6 +1,6 @@
 module
 
-public import CRT.AffineBoundary
+public import CRT.Algebraic.Affine.Boundary
 
 @[expose] public section
 

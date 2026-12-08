@@ -1,12 +1,12 @@
 # Lean source by topic
 
-Source modules use the `CRT` import root and retain their mathematical declaration namespaces. Choose a topic here to find the main source and executable examples before opening its full statement reference.
+Source modules use the `CRT` import root and retain their mathematical declaration namespaces. The [live module and role index](../../docs/research/issue-210/live-module-map.csv) maps current sources and their roles. Choose a topic here to find the main source and executable examples before opening its full statement reference.
 
 | Topic | Start with source | Examples and statements |
 | --- | --- | --- |
 | Incidence and gluing | [Pushout](../CRT/Pushout.lean) · [Sections](../CRT/Sections.lean) | [Pushout examples](../CRT/PushoutExamples.lean) · [Statements](incidence.md) |
-| Projective and graded transport | [Weighted charts](../CRT/WeightedChartLiftCost.lean) · [Graded support](../CRT/GradedChartSupport.lean) · [Obstruction gluing](../CRT/ChartObstructionGluing.lean) | [Chart geometry and graded budgets](../../docs/mathematics/incidence/README.md#projective-geometry-and-graded-transport) |
-| Coefficient and input deformation | [Register quivers](../CRT/ProductWitnessQuiver.lean) · [Joint replay](../CRT/ProductWitnessJointReplay.lean) · [Ramification](../CRT/ProductWitnessRamification.lean#L81) | [Coefficient tangents and obstructions](../../docs/mathematics/incidence/README.md#coefficient-deformation-and-quiver-representations) |
+| Projective and graded transport | [Weighted charts](../CRT/Algebraic/Geometry/WeightedChartLiftCost.lean) · [Graded support](../CRT/Algebraic/Geometry/GradedChartSupport.lean) · [Obstruction gluing](../CRT/Algebraic/Geometry/Results/ChartObstructionGluing.lean) | [Chart geometry and graded budgets](../../docs/mathematics/incidence/README.md#projective-geometry-and-graded-transport) |
+| Coefficient and input deformation | [Register quivers](../CRT/Algebraic/Deformation/Quivers/Transfer.lean) · [Joint replay](../CRT/Algebraic/Deformation/JointReplay.lean) · [Ramification](../CRT/Algebraic/Deformation/Ramification.lean#L81) | [Coefficient tangents and obstructions](../../docs/mathematics/incidence/README.md#coefficient-deformation-and-quiver-representations) |
 | Quiver homology | [Diamond source resolution](../CRT/DiamondSourceResolution.lean) · [Exceptional quotient homology](../CRT/DiamondQuotientHomology.lean#L191) | [Column homology](../../docs/mathematics/incidence/diamond-column-homology.md) |
 | Domain-dependent circuits | [Principal EML](../CRT/PrincipalEML.lean) · [MEL connected gap](../CRT/MulExpLog.lean#L612) · [Local cost](../CRT/MulExpLog.lean#L605) · [Global cost](../CRT/MulExpLog.lean#L474) | [Disk powers](../CRT/PrincipalEMLDiskPowerExamples.lean) · [Statements](eml.md) |
 | Quantitative transformations | [Polynomial lift](../CRT/PolynomialLift.lean) · [Reciprocal transport](../CRT/PartitionWitness.lean#L133) | [Specialization controls](../CRT/Specialization.lean) · [Statements](transformations.md) |
