@@ -1,6 +1,6 @@
 module
 
-public import Incidence.EventErasure
+public import Incidence.Execution.Observers.EventErasure
 
 @[expose] public section
 

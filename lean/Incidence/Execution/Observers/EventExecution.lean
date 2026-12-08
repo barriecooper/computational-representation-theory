@@ -1,5 +1,5 @@
 module
-public import Incidence.EventObserver
+public import Incidence.Execution.Observers.EventObserver
 
 @[expose] public section
 

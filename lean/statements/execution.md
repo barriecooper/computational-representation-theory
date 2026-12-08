@@ -4,20 +4,20 @@
 
 ## Certified event observers and execution
 
-Import `Incidence.EventObserver`, `Incidence.EventExecution`, `Incidence.EventScan`,
-`Incidence.EventResources` and `Incidence.EventStaging` as needed for the generic
+Import `Incidence.Execution.Observers` for the core thematic entry point. For narrower imports use `Incidence.Execution.Observers.EventObserver`, `Incidence.Execution.Observers.EventExecution`, `Incidence.Execution.Observers.EventScan`,
+`Incidence.Execution.Observers.EventResources` and `Incidence.Execution.Observers.EventStaging` as needed for the generic
 laws. These modules build against Lean core. The Euclid example and the actual
 SAT instantiation are separate modules. The [module and theorem map](../../docs/mathematics/execution/event-observer-laws.md)
 also records the runner boundary convention, source provenance and benchmark.
 
 ### Declared support and erasure
 
-Import [`Incidence.EventErasure`](../Incidence/EventErasure.lean) for `Program`, `Support`, `Packet.project` and the compiled runner. Give each event kind an occurrence bit and two field bits. The two typed producers are independent functions of the tag and endpoints. Supply a projected update or a `Factors` witness for an existing full update.
+Import [`Incidence.Execution.Observers.EventErasure`](../Incidence/Execution/Observers/EventErasure.lean) for `Program`, `Support`, `Packet.project` and the compiled runner. Give each event kind an occurrence bit and two field bits. The two typed producers are independent functions of the tag and endpoints. Supply a projected update or a `Factors` witness for an existing full update.
 
-- [`Program.run_correct`](../Incidence/EventErasure.lean#L188) equates the selected runner with full execution followed by support projection.
-- [`Program.compile_correct`](../Incidence/EventErasure.lean#L212) connects executable compilation to that runner. [`Program.compile_factorised`](../Incidence/EventErasure.lean#L226) uses the factorization witness to recover the full observer’s result.
-- Import [`Incidence.EventErasureCost`](../Incidence/EventErasureCost.lean) for [`Program.compileCosted_eq`](../Incidence/EventErasureCost.lean#L350) and [`Program.compiled_zero_instrumentation`](../Incidence/EventErasureCost.lean#L401). The former connects the costed interpreter to the executable path and the latter gives zero instrumentation charge for empty support.
-- The [countdown controls](../Incidence/EventErasureExamples.lean) instantiate the compiler with full, selected and erased observations. The [erasure notes](../../docs/mathematics/execution/event-erasure.md#interface-and-theorem-map) give the projection, product and tariff statements.
+- [`Program.run_correct`](../Incidence/Execution/Observers/EventErasure.lean#L188) equates the selected runner with full execution followed by support projection.
+- [`Program.compile_correct`](../Incidence/Execution/Observers/EventErasure.lean#L212) connects executable compilation to that runner. [`Program.compile_factorised`](../Incidence/Execution/Observers/EventErasure.lean#L226) uses the factorization witness to recover the full observer’s result.
+- Import [`Incidence.Execution.Observers.EventErasureCost`](../Incidence/Execution/Observers/EventErasureCost.lean) for [`Program.compileCosted_eq`](../Incidence/Execution/Observers/EventErasureCost.lean#L350) and [`Program.compiled_zero_instrumentation`](../Incidence/Execution/Observers/EventErasureCost.lean#L401). The former connects the costed interpreter to the executable path and the latter gives zero instrumentation charge for empty support.
+- The [countdown controls](../Incidence/Examples/Execution/EventErasureExamples.lean) instantiate the compiler with full, selected and erased observations. The [erasure notes](../../docs/mathematics/execution/event-erasure.md#interface-and-theorem-map) give the projection, product and tariff statements.
 
 ## Bounded Mathlib TM0
 

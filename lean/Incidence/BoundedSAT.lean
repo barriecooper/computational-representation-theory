@@ -2,8 +2,8 @@ module
 
 public import Std.Sat.CNF.Sat
 public import Incidence.Sections
-public import Incidence.EventObserver
-public import Incidence.EventScan
+public import Incidence.Execution.Observers.EventObserver
+public import Incidence.Execution.Observers.EventScan
 
 @[expose] public section
 

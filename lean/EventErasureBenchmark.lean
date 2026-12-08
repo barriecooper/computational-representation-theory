@@ -1,4 +1,4 @@
-import Incidence.EventErasureExamples
+import Incidence.Examples.Execution.EventErasureExamples
 
 open Incidence.Instrumentation
 open Incidence.Instrumentation.EventErasure

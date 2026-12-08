@@ -50,7 +50,7 @@ The MEL extension proof uses the same-pin `Mathlib.Analysis.Complex.HasPrimitive
 Save this as `ObserverDemo.lean` and run `lake env lean ObserverDemo.lean` from the directory containing your Lake project. This small core-only smoke test uses Euclid’s algorithm. Both runs use the same divisions. One returns the greatest common divisor and the division count, and the other reads the quotients in chronological order.
 
 ```lean
-import Incidence.EventExecutionExamples
+import Incidence.Examples.Execution.EventExecutionExamples
 
 open Incidence.Instrumentation
 
@@ -60,7 +60,7 @@ open Incidence.Instrumentation
 #guard (runEuclid quotientObserver 21 13).2.reverse == [1, 1, 1, 1, 1, 2]
 ```
 
-Explore the [Euclid proof and controls](Incidence/EventExecutionExamples.lean), the [selected and erased countdown](Incidence/EventErasureExamples.lean) or the [Boolean circuit examples](Incidence/BooleanCircuit.lean). The [erasure benchmark](../docs/mathematics/execution/event-erasure.md#native-comparison) and [SAT benchmark](../docs/mathematics/boolean-sat/bounded-interface-sat.md#benchmark) describe source tariffs and measured native runs.
+Explore the [Euclid proof and controls](Incidence/Examples/Execution/EventExecutionExamples.lean), the [selected and erased countdown](Incidence/Examples/Execution/EventErasureExamples.lean) or the [Boolean circuit examples](Incidence/BooleanCircuit.lean). The [erasure benchmark](../docs/mathematics/execution/event-erasure.md#native-comparison) and [SAT benchmark](../docs/mathematics/boolean-sat/bounded-interface-sat.md#benchmark) describe source tariffs and measured native runs.
 
 ## Use a module from another Lean project
 
@@ -78,7 +78,7 @@ From the consumer, run the following and save the example above there. The consu
 
 ```sh
 lake update
-lake build Incidence.EventExecutionExamples
+lake build Incidence.Examples.Execution.EventExecutionExamples
 lake env lean ObserverDemo.lean
 ```
 

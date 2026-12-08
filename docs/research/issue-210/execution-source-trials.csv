@@ -1,0 +1,13 @@
+phase,source,initialize_seconds,first_diagnostics_seconds,diagnostics_ready_seconds,open_to_goal_seconds,edit_to_goal_seconds,sampled_rss_kib
+before,EventExecution,1.680,0.325,2.115,4.144,0.292,875268
+before,EventExecution,2.497,0.372,2.171,4.013,0.302,907092
+before,EventExecution,1.758,0.306,2.103,3.738,0.342,873080
+before,EventExecutionExamples,1.693,0.348,2.141,3.756,0.286,837460
+before,EventExecutionExamples,1.835,0.396,2.177,3.774,0.244,832644
+before,EventExecutionExamples,1.954,0.320,2.114,2.739,0.282,793516
+after,EventExecution,2.750,0.376,2.178,4.608,0.331,854088
+after,EventExecution,1.945,0.328,2.125,3.604,0.303,820072
+after,EventExecution,2.214,0.334,2.116,3.992,0.310,860152
+after,EventExecutionExamples,2.636,0.365,2.121,3.980,0.292,810780
+after,EventExecutionExamples,1.453,0.302,2.115,3.387,0.247,815584
+after,EventExecutionExamples,2.919,0.372,2.172,3.188,0.268,813052

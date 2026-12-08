@@ -1,7 +1,7 @@
 import Incidence.BoundedSATExamples
 import Incidence.BoundedSATObserver
 import Std.Sat.CNF.Relabel
-import Incidence.EventStaging
+import Incidence.Execution.Observers.EventStaging
 
 open Incidence.BoundedSAT Incidence.Instrumentation Std.Sat
 

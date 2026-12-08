@@ -9,12 +9,12 @@ commissions this work on baseline `32a8fe5ac35b6a300a79d4ddf094fc6bf48bde45`.
 
 | Import | Checked interface |
 | --- | --- |
-| `Incidence.EventObserver` | `Hom` preserves the initial state and commutes with each update. `Hom.fold` transports folds from arbitrary states. `fromTrace_unique` identifies the unique interpretation of the reverse trace, and `toNoOp_unique` the unique map into the unit observer. `fold_append`, `fold_product`, `fold_project` and `project_comp_update` handle sequencing, pairing and optional event projection. |
-| `Incidence.EventExecution` | `runObserved_correct` relates the online and plain runs. `runObserved_transport`, `runObserved_product` and `observation_eq_trace_fold` apply to the actual runner. `runObserved_add` and `runClassified_add` compose fuel segments. `transitionCount_eq_length`, `trace_length_bound` and `trace_short_implies_halted` certify transition accounting. |
-| `Incidence.EventScan` | `scanWith_simulate` and `filterWith_simulate` transfer result equality and an arbitrary state relation through structural recursion. The scan entry for unlike inputs supports corresponding short-circuit stages. |
-| `Incidence.EventResources` | `weighted_fold` gives the additive profile and `weighted_prefix_le` its monotonicity. `LiveUsage.valid_prefix`, `release_succeeds_iff`, `peak_bounds_prefix` and `peak_attained` give checked live usage and exact peak semantics with an inherited peak. |
-| `Incidence.EventStaging` | `Projection.correct_run` preserves the full result pair from any incoming state. `runErased_correct` relates complete erasure to every observer's mathematical result. |
-| `Incidence.EventExecutionExamples` | Euclid evaluates to the GCD and halts with fuel `b + 1`. Checked controls cover zero fuel, a nonhalting transition system and an exact-boundary halt. |
+| `Incidence.Execution.Observers.EventObserver` | `Hom` preserves the initial state and commutes with each update. `Hom.fold` transports folds from arbitrary states. `fromTrace_unique` identifies the unique interpretation of the reverse trace, and `toNoOp_unique` the unique map into the unit observer. `fold_append`, `fold_product`, `fold_project` and `project_comp_update` handle sequencing, pairing and optional event projection. |
+| `Incidence.Execution.Observers.EventExecution` | `runObserved_correct` relates the online and plain runs. `runObserved_transport`, `runObserved_product` and `observation_eq_trace_fold` apply to the actual runner. `runObserved_add` and `runClassified_add` compose fuel segments. `transitionCount_eq_length`, `trace_length_bound` and `trace_short_implies_halted` certify transition accounting. |
+| `Incidence.Execution.Observers.EventScan` | `scanWith_simulate` and `filterWith_simulate` transfer result equality and an arbitrary state relation through structural recursion. The scan entry for unlike inputs supports corresponding short-circuit stages. |
+| `Incidence.Execution.Observers.EventResources` | `weighted_fold` gives the additive profile and `weighted_prefix_le` its monotonicity. `LiveUsage.valid_prefix`, `release_succeeds_iff`, `peak_bounds_prefix` and `peak_attained` give checked live usage and exact peak semantics with an inherited peak. |
+| `Incidence.Execution.Observers.EventStaging` | `Projection.correct_run` preserves the full result pair from any incoming state. `runErased_correct` relates complete erasure to every observer's mathematical result. |
+| `Incidence.Examples.Execution.EventExecutionExamples` | Euclid evaluates to the GCD and halts with fuel `b + 1`. Checked controls cover zero fuel, a nonhalting transition system and an exact-boundary halt. |
 | `Incidence.BoundedSATObserverLaws` | `tableWith_simulate` instantiates structural simulation on the actual SAT kernel. `tableWith_transport`, `tableWith_product`, `tableWith_replay` and `Tree.runWithObserver_project` derive transport, fusion and ordered replay. |
 
 Chronological replay reverses the reverse accumulator once. Every successful transition consumes one unit of fuel and emits exactly one event. At the endpoint, `runClassified` calls the step function once more to distinguish a halt from exhaustion, even at zero fuel. That call can repeat a halt test already performed by the runner and can construct an unused event payload if the system can continue. It sends no observation and consumes no transition fuel. The segmented status law is an equality of results and permits different numbers of probes. Machine costs will need separate statements about transition computation and observation payloads.
@@ -53,8 +53,8 @@ A fresh core-only consumer can check a residual theorem after the providers have
 been compiled. This example was checked against the standalone provider oleans.
 
 ```lean
-import Incidence.EventExecution
-import Incidence.EventResources
+import Incidence.Execution.Observers.EventExecution
+import Incidence.Execution.Observers.EventResources
 
 open Incidence.Instrumentation
 
@@ -71,7 +71,7 @@ theorem tally_replays (fuel x carry : Nat) :
 Run from `lean/` with the pinned Lean 4.36.0 on PATH.
 
 ```sh
-lake build Incidence.EventStaging Incidence.EventExecutionExamples Incidence.EventResources Incidence.BoundedSATObserverLaws
+lake build Incidence.Execution.Observers.EventStaging Incidence.Examples.Execution.EventExecutionExamples Incidence.Execution.Observers.EventResources Incidence.BoundedSATObserverLaws
 lake build
 lake env lean Audit.lean
 lake env lean SATBenchmark.lean

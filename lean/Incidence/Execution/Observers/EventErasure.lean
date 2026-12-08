@@ -1,6 +1,6 @@
 module
 
-public import Incidence.EventStaging
+public import Incidence.Execution.Observers.EventStaging
 
 @[expose] public section
 

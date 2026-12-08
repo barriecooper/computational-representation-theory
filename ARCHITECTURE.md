@@ -4,7 +4,7 @@ Finite typed syntax and its ordered incidence ports are distinct from assignment
 
 The Lean package exposes the aggregate [`Incidence` import](lean/Incidence.lean). The narrower entry points below are existing modules and carry their ordinary transitive dependencies. [Pinned verification and full statement reference](lean/README.md)
 
-The [Issue #210 proposal](docs/research/issue-210/README.md) maps present modules to candidate reading paths and records the dependency and interactive timing evidence for review.
+The [Issue #210 assessment](docs/research/issue-210/README.md) records the baseline module map. The [execution migration](docs/research/issue-210/execution.md) records the current observer paths, compatibility decisions and verification.
 
 | Use | Import |
 | --- | --- |
@@ -15,7 +15,9 @@ The [Issue #210 proposal](docs/research/issue-210/README.md) maps present module
 | Coefficient deformation and replay | [Coefficient jets](docs/mathematics/incidence/witness-coefficient-tangents.md), [joint replay](lean/Incidence/ProductWitnessJointReplay.lean), [relative obstructions](lean/Incidence/ProductWitnessRelativeObstruction.lean) |
 | Linearized quiver representations and homology | [Register quivers](lean/Incidence/ProductWitnessQuiver.lean), [diamond projective columns](lean/Incidence/DiamondProjectiveColumns.lean), [quotient homology](lean/Incidence/DiamondQuotientHomology.lean) |
 | Circuit equations and SAT | `Incidence.BooleanCircuit`, `Incidence.BoundedSAT`, `Incidence.SATSummary` |
-| Observer laws, specialization and machine pilot | `Incidence.EventExecution`, `Incidence.EventScan`, `Incidence.EventErasure`, `Incidence.EventErasureCost`, `Incidence.BoundedTM0` |
+| Generic observer, runner, scan, resources and staging | `Incidence.Execution.Observers` or its individual leaf modules |
+| Selective erasure and its cost model | `Incidence.Execution.Observers.EventErasure`, `Incidence.Execution.Observers.EventErasureCost` |
+| Worked Euclid and countdown, or the separate machine pilot | `Incidence.Examples.Execution`, `Incidence.BoundedTM0` |
 | Native bounded Post and encoded SAT | [Construction cost](lean/Incidence/NativePost/PostConstructionCost.lean), [shared-prefix joins](lean/statements/execution.md#shared-prefix-joins) |
 
 The [dependency atlas](https://github.com/barriecooper/lean-dependency-atlas) may require separate repository access. Use its extracted Lean dependency information to investigate formal imports and dependencies. The [mathematics guide](docs/mathematics/README.md) follows curated connections between models, examples and open questions.
