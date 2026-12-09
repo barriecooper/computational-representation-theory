@@ -12,7 +12,7 @@
 | Tseitin clauses, fixed inputs and existential projection | `Node.clauses_correct`, `Circuit.cnf_correct`, `Circuit.fixedInput_correct`, `Circuit.fixedInput_exists`, `Circuit.fixedInput_unique`, `Circuit.equisatisfiable` |
 | Declared variable universe, clause and literal bounds, controls | `Circuit.variable_count`, `Circuit.emitted_bounds`, `Examples.sharing_satisfiable`, `Examples.constantLeaf_unused_gate`, `Examples.constantLeaf_false_unsat`, `Examples.contradiction_unsat` |
 
-The module `CRT.BooleanCircuit` defines these declarations in the `Incidence.BooleanCircuit` namespace. The model, binary serialization bound and cost distinctions are in the [Boolean circuit notes](../../docs/mathematics/boolean-sat/boolean-circuits.md).
+These declarations share the `Incidence.BooleanCircuit` namespace. Use [Core](../CRT/Boolean/Circuits/Core.lean) for equations and schedules, [OperandDAG](../CRT/Boolean/Circuits/OperandDAG.lean) for the adapter, [Representation](../CRT/Boolean/Circuits/Representation.lean) for incidence and witness costs, [Tseitin](../CRT/Boolean/Circuits/Tseitin.lean) for CNF and [worked examples](../CRT/Examples/Boolean/Circuits.lean) for the concrete circuits. The model, binary serialization bound and cost distinctions are in the [Boolean circuit notes](../../docs/mathematics/boolean-sat/boolean-circuits.md).
 
 ## Bounded-interface SAT and semantic summaries
 

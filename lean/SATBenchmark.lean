@@ -1,5 +1,6 @@
-import CRT.BoundedSATExamples
-import CRT.BoundedSATObserver
+import CRT.Controls.SAT.Bounded
+import CRT.SAT.Bounded.Observers
+import CRT.SAT.Bounded.Summaries
 import Std.Sat.CNF.Relabel
 import CRT.Execution.Observers.EventStaging
 

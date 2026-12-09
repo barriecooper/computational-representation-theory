@@ -1,6 +1,6 @@
 module
 
-public import CRT.AffineCanonical
+public import CRT.SAT.Affine.Canonical
 public import Mathlib.SetTheory.Cardinal.NatCard
 
 @[expose] public section

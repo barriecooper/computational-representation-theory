@@ -60,7 +60,7 @@ open Incidence.Instrumentation
 #guard (runEuclid quotientObserver 21 13).2.reverse == [1, 1, 1, 1, 1, 2]
 ```
 
-Explore the [Euclid proof and controls](CRT/Examples/Execution/EventExecutionExamples.lean), the [selected and erased countdown](CRT/Examples/Execution/EventErasureExamples.lean) or the [Boolean circuit examples](CRT/BooleanCircuit.lean). The [erasure benchmark](../docs/mathematics/execution/event-erasure.md#native-comparison) and [SAT benchmark](../docs/mathematics/boolean-sat/bounded-interface-sat.md#benchmark) describe source tariffs and measured native runs.
+Explore the [Euclid proof and controls](CRT/Examples/Execution/EventExecutionExamples.lean), the [selected and erased countdown](CRT/Examples/Execution/EventErasureExamples.lean) or the [Boolean circuit examples](CRT/Examples/Boolean/Circuits.lean). The [erasure benchmark](../docs/mathematics/execution/event-erasure.md#native-comparison) and [SAT benchmark](../docs/mathematics/boolean-sat/bounded-interface-sat.md#benchmark) describe source tariffs and measured native runs.
 
 ## Use a module from another Lean project
 

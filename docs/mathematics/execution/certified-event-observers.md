@@ -123,7 +123,7 @@ old and new runs to test sensitivity to fixed-order effects.
 Run from `lean/` with the pinned toolchain on PATH.
 
 ```sh
-lake build CRT.BoundedSATObserver
+lake build CRT.SAT.Bounded.Observers
 lake build
 lake env lean Audit.lean
 lake build satbench

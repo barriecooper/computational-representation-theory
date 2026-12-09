@@ -1,21 +1,6 @@
 inventory_origin,live_module,live_source,role,notes
 Audit,Audit,lean/Audit.lean,audit,Recursive source coverage remains mandatory.
 Incidence,CRT,lean/CRT.lean,entry point,full or thematic import
-Incidence.AffineCanonical,CRT.AffineCanonical,lean/CRT/AffineCanonical.lean,domain theory,
-Incidence.AffineClassificationControls,CRT.AffineClassificationControls,lean/CRT/AffineClassificationControls.lean,regression control,Keep in full audit and preserve executable checks.
-Incidence.AffineExpressivity,CRT.AffineExpressivity,lean/CRT/AffineExpressivity.lean,domain theory,
-Incidence.AffineRowCalibration,CRT.AffineRowCalibration,lean/CRT/AffineRowCalibration.lean,mixed,Move Row.linear and the row/summary affine semantics used by AffineRowCosts. Keep matrix recovery and lower-bound calibration with its evidence.
-Incidence.AffineRowComposition,CRT.AffineRowComposition,lean/CRT/AffineRowComposition.lean,domain theory,
-Incidence.AffineRowControls,CRT.AffineRowControls,lean/CRT/AffineRowControls.lean,regression control,Keep in full audit and preserve executable checks.
-Incidence.AffineRowCosts,CRT.AffineRowCosts,lean/CRT/AffineRowCosts.lean,domain theory,
-Incidence.AffineRowProjection,CRT.AffineRowProjection,lean/CRT/AffineRowProjection.lean,domain theory,
-Incidence.AffineRowWitness,CRT.AffineRowWitness,lean/CRT/AffineRowWitness.lean,domain theory,
-Incidence.AffineRows,CRT.AffineRows,lean/CRT/AffineRows.lean,domain theory,
-Incidence.AffineSummaryBits,CRT.AffineSummaryBits,lean/CRT/AffineSummaryBits.lean,domain theory,
-Incidence.AffineSummaryComposition,CRT.AffineSummaryComposition,lean/CRT/AffineSummaryComposition.lean,domain theory,
-Incidence.AffineSummaryControls,CRT.AffineSummaryControls,lean/CRT/AffineSummaryControls.lean,regression control,Keep in full audit and preserve executable checks.
-Incidence.AffineSummaryGluing,CRT.AffineSummaryGluing,lean/CRT/AffineSummaryGluing.lean,domain theory,
-Incidence.AffineSummarySemantics,CRT.AffineSummarySemantics,lean/CRT/AffineSummarySemantics.lean,domain theory,
 ,CRT.Algebraic.Affine,lean/CRT/Algebraic/Affine.lean,entry point,full or thematic import
 Incidence.AffineBoundary,CRT.Algebraic.Affine.Boundary,lean/CRT/Algebraic/Affine/Boundary.lean,domain theory,
 Incidence.AffineComparison,CRT.Algebraic.Affine.Comparison,lean/CRT/Algebraic/Affine/Comparison.lean,domain theory,
@@ -119,19 +104,26 @@ Incidence.CompositionCost,CRT.Analytic.Sections.ReadoutGluing,lean/CRT/Analytic/
 Incidence.HolomorphicSections,CRT.Analytic.Sections.Results.LogIdentity,lean/CRT/Analytic/Sections/Results/LogIdentity.lean,specific research result,log–exp identity template costs
 Incidence.CompositionCost,CRT.Analytic.Sections.Results.LogReadout,lean/CRT/Analytic/Sections/Results/LogReadout.lean,specific research result,composition and gluing split
 Incidence.HolomorphicSections,CRT.Analytic.Sections.Results.PuncturedLog,lean/CRT/Analytic/Sections/Results/PuncturedLog.lean,specific research result,circle and full punctured-plane obstructions
-Incidence.BooleanCircuit,CRT.BooleanCircuit,lean/CRT/BooleanCircuit.lean,mixed,Keep general circuit equations and Tseitin equivalence. Move the small concrete witnesses only when their users are accounted for.
-Incidence.BoundedSAT,CRT.BoundedSAT,lean/CRT/BoundedSAT.lean,domain theory,
-Incidence.BoundedSATCost,CRT.BoundedSATCost,lean/CRT/BoundedSATCost.lean,domain theory,
-Incidence.BoundedSATExamples,CRT.BoundedSATExamples,lean/CRT/BoundedSATExamples.lean,motivating example,Retain statement and example links.
-Incidence.BoundedSATObserver,CRT.BoundedSATObserver,lean/CRT/BoundedSATObserver.lean,domain theory,
-Incidence.BoundedSATObserverLaws,CRT.BoundedSATObserverLaws,lean/CRT/BoundedSATObserverLaws.lean,domain theory,
-Incidence.BoundedSATTrace,CRT.BoundedSATTrace,lean/CRT/BoundedSATTrace.lean,domain theory,
-Incidence.BoundedTM0,CRT.BoundedTM0,lean/CRT/BoundedTM0.lean,mixed,Keep general machine representation and simulation. Move named canonical controls only where proved independent.
-Incidence.BoundedTM0Examples,CRT.BoundedTM0Examples,lean/CRT/BoundedTM0Examples.lean,worked application,Keep reusable lemmas if no reverse dependency; Euclid must stay core-only.
+Incidence.BooleanCircuit,CRT.Boolean.Circuits.Core,lean/CRT/Boolean/Circuits/Core.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.BooleanCircuit,CRT.Boolean.Circuits.OperandDAG,lean/CRT/Boolean/Circuits/OperandDAG.lean,domain theory,extracted interface or control
+Incidence.BooleanCircuit,CRT.Boolean.Circuits.Representation,lean/CRT/Boolean/Circuits/Representation.lean,domain theory,extracted interface or control
+Incidence.BooleanCircuit,CRT.Boolean.Circuits.Tseitin,lean/CRT/Boolean/Circuits/Tseitin.lean,domain theory,extracted interface or control
 Incidence.AffineControls,CRT.Controls.Algebraic.Affine.Controls,lean/CRT/Controls/Algebraic/Affine/Controls.lean,regression control,Keep in full audit and preserve executable checks.
 Incidence.AffineResidualControls,CRT.Controls.Algebraic.Affine.ResidualControls,lean/CRT/Controls/Algebraic/Affine/ResidualControls.lean,regression control,Keep in full audit and preserve executable checks.
 Incidence.MELArithmeticControls,CRT.Controls.Analytic.MEL.ArithmeticControls,lean/CRT/Controls/Analytic/MEL/ArithmeticControls.lean,regression control,Keep in full audit and preserve executable checks.
 Incidence.MELMultivariateControls,CRT.Controls.Analytic.MEL.MultivariateControls,lean/CRT/Controls/Analytic/MEL/MultivariateControls.lean,regression control,Keep in full audit and preserve executable checks.
+Incidence.NativePost.PostConstructionControls,CRT.Controls.Machines.NativePost.Construction,lean/CRT/Controls/Machines/NativePost/Construction.lean,regression control,"Boolean, SAT and machine checkpoint"
+Incidence.NativePost.PostEncoding,CRT.Controls.Machines.NativePost.Encoding,lean/CRT/Controls/Machines/NativePost/Encoding.lean,regression control,four rejected encodings
+Incidence.NativePost.PostControls,CRT.Controls.Machines.NativePost.Execution,lean/CRT/Controls/Machines/NativePost/Execution.lean,regression control,"Boolean, SAT and machine checkpoint"
+Incidence.NativePost.PostControls,CRT.Controls.Machines.NativePost.Fixtures,lean/CRT/Controls/Machines/NativePost/Fixtures.lean,regression control,extracted interface or control
+Incidence.NativePost.PostJoinControls,CRT.Controls.Machines.NativePost.Join,lean/CRT/Controls/Machines/NativePost/Join.lean,regression control,"Boolean, SAT and machine checkpoint"
+Incidence.NativePost.PostRequestControls,CRT.Controls.Machines.NativePost.Request,lean/CRT/Controls/Machines/NativePost/Request.lean,regression control,"Boolean, SAT and machine checkpoint"
+Incidence.NativePost.PostRequestControls,CRT.Controls.Machines.NativePost.RequestFixtures,lean/CRT/Controls/Machines/NativePost/RequestFixtures.lean,regression control,extracted interface or control
+Incidence.BoundedTM0Examples,CRT.Controls.Machines.TM0,lean/CRT/Controls/Machines/TM0.lean,regression control,"Boolean, SAT and machine checkpoint"
+Incidence.AffineClassificationControls,CRT.Controls.SAT.Affine.Classification,lean/CRT/Controls/SAT/Affine/Classification.lean,regression control,"Boolean, SAT and machine checkpoint"
+Incidence.AffineRowControls,CRT.Controls.SAT.Affine.Rows,lean/CRT/Controls/SAT/Affine/Rows.lean,regression control,"Boolean, SAT and machine checkpoint"
+Incidence.AffineSummaryControls,CRT.Controls.SAT.Affine.Summaries,lean/CRT/Controls/SAT/Affine/Summaries.lean,regression control,"Boolean, SAT and machine checkpoint"
+Incidence.BoundedSATExamples,CRT.Controls.SAT.Bounded,lean/CRT/Controls/SAT/Bounded.lean,regression control,"Boolean, SAT and machine checkpoint"
 Incidence.FilteredProductExamples,CRT.Examples.Algebraic.Programs.FilteredSpans,lean/CRT/Examples/Algebraic/Programs/FilteredSpans.lean,worked application,Keep reusable lemmas if no reverse dependency; Euclid must stay core-only.
 Incidence.PrincipalEMLDiskPowerExamples,CRT.Examples.Analytic.EML.DiskPowerExamples,lean/CRT/Examples/Analytic/EML/DiskPowerExamples.lean,motivating example,Retain statement and example links.
 Incidence.PrincipalEMLExamples,CRT.Examples.Analytic.EML.Examples,lean/CRT/Examples/Analytic/EML/Examples.lean,motivating example,Retain statement and example links.
@@ -139,6 +131,7 @@ Incidence.HolomorphicEMLODEExamples,CRT.Examples.Analytic.EML.ODEExamples,lean/C
 Incidence.PrincipalEMLPeriodicityExamples,CRT.Examples.Analytic.EML.PeriodicityExamples,lean/CRT/Examples/Analytic/EML/PeriodicityExamples.lean,motivating example,Retain statement and example links.
 Incidence.PrincipalEMLScalarExamples,CRT.Examples.Analytic.EML.ScalarExamples,lean/CRT/Examples/Analytic/EML/ScalarExamples.lean,motivating example,Retain statement and example links.
 Incidence.PrincipalEMLScaleExamples,CRT.Examples.Analytic.EML.ScaleExamples,lean/CRT/Examples/Analytic/EML/ScaleExamples.lean,motivating example,Retain statement and example links.
+Incidence.BooleanCircuit,CRT.Examples.Boolean.Circuits,lean/CRT/Examples/Boolean/Circuits.lean,worked example,extracted interface or control
 Incidence.Examples.Execution,CRT.Examples.Execution,lean/CRT/Examples/Execution.lean,entry point,explicit worked examples
 Incidence.EventErasureExamples,CRT.Examples.Execution.EventErasureExamples,lean/CRT/Examples/Execution/EventErasureExamples.lean,mixed,Extract only benchmark-required fixtures and proved tariffs. Preserve native benchmark semantics and the named example.
 Incidence.EventExecutionExamples,CRT.Examples.Execution.EventExecutionExamples,lean/CRT/Examples/Execution/EventExecutionExamples.lean,worked application,Keep reusable lemmas if no reverse dependency; Euclid must stay core-only.
@@ -179,30 +172,29 @@ Incidence.DiamondSimpleAugmentation,CRT.Homological.Quivers.Results.Diamond.Simp
 Incidence.DiamondSimpleHom,CRT.Homological.Quivers.Results.Diamond.SimpleHom,lean/CRT/Homological/Quivers/Results/Diamond/SimpleHom.lean,specific research result,checked diamond family or calculation
 Incidence.DiamondSourceResolution,CRT.Homological.Quivers.Results.Diamond.SourceResolution,lean/CRT/Homological/Quivers/Results/Diamond/SourceResolution.lean,specific research result,checked diamond family or calculation
 Incidence.DiamondTerminalResolutions,CRT.Homological.Quivers.Results.Diamond.TerminalResolutions,lean/CRT/Homological/Quivers/Results/Diamond/TerminalResolutions.lean,specific research result,checked diamond family or calculation
-Incidence.NativePost.PostBits,CRT.NativePost.PostBits,lean/CRT/NativePost/PostBits.lean,domain theory,
-Incidence.NativePost.PostCNF,CRT.NativePost.PostCNF,lean/CRT/NativePost/PostCNF.lean,domain theory,
-Incidence.NativePost.PostCNFCost,CRT.NativePost.PostCNFCost,lean/CRT/NativePost/PostCNFCost.lean,domain theory,
-Incidence.NativePost.PostChargedReduction,CRT.NativePost.PostChargedReduction,lean/CRT/NativePost/PostChargedReduction.lean,domain theory,
-Incidence.NativePost.PostConstructionControls,CRT.NativePost.PostConstructionControls,lean/CRT/NativePost/PostConstructionControls.lean,regression control,Keep in full audit and preserve executable checks.
-Incidence.NativePost.PostConstructionCost,CRT.NativePost.PostConstructionCost,lean/CRT/NativePost/PostConstructionCost.lean,domain theory,
-Incidence.NativePost.PostControls,CRT.NativePost.PostControls,lean/CRT/NativePost/PostControls.lean,regression control,Keep in full audit and preserve executable checks.
-Incidence.NativePost.PostEncoding,CRT.NativePost.PostEncoding,lean/CRT/NativePost/PostEncoding.lean,domain theory,
-Incidence.NativePost.PostEval,CRT.NativePost.PostEval,lean/CRT/NativePost/PostEval.lean,domain theory,
-Incidence.NativePost.PostGraphCost,CRT.NativePost.PostGraphCost,lean/CRT/NativePost/PostGraphCost.lean,domain theory,
-Incidence.NativePost.PostInputPrefix,CRT.NativePost.PostInputPrefix,lean/CRT/NativePost/PostInputPrefix.lean,domain theory,
-Incidence.NativePost.PostJoin,CRT.NativePost.PostJoin,lean/CRT/NativePost/PostJoin.lean,domain theory,
-Incidence.NativePost.PostJoinControls,CRT.NativePost.PostJoinControls,lean/CRT/NativePost/PostJoinControls.lean,regression control,Keep in full audit and preserve executable checks.
-Incidence.NativePost.PostJoinCost,CRT.NativePost.PostJoinCost,lean/CRT/NativePost/PostJoinCost.lean,domain theory,
-Incidence.NativePost.PostJoinIncidence,CRT.NativePost.PostJoinIncidence,lean/CRT/NativePost/PostJoinIncidence.lean,domain theory,
-Incidence.NativePost.PostLayer,CRT.NativePost.PostLayer,lean/CRT/NativePost/PostLayer.lean,domain theory,
-Incidence.NativePost.PostNet,CRT.NativePost.PostNet,lean/CRT/NativePost/PostNet.lean,domain theory,
-Incidence.NativePost.PostParseCost,CRT.NativePost.PostParseCost,lean/CRT/NativePost/PostParseCost.lean,domain theory,
-Incidence.NativePost.PostReduction,CRT.NativePost.PostReduction,lean/CRT/NativePost/PostReduction.lean,domain theory,
-Incidence.NativePost.PostRequest,CRT.NativePost.PostRequest,lean/CRT/NativePost/PostRequest.lean,domain theory,
-Incidence.NativePost.PostRequestControls,CRT.NativePost.PostRequestControls,lean/CRT/NativePost/PostRequestControls.lean,regression control,Keep in full audit and preserve executable checks.
-Incidence.NativePost.PostRun,CRT.NativePost.PostRun,lean/CRT/NativePost/PostRun.lean,domain theory,
-Incidence.NativePost.PostSize,CRT.NativePost.PostSize,lean/CRT/NativePost/PostSize.lean,domain theory,
-Incidence.NativePost.PostWriteCost,CRT.NativePost.PostWriteCost,lean/CRT/NativePost/PostWriteCost.lean,domain theory,
+Incidence.NativePost.PostBits,CRT.Machines.NativePost.Bits,lean/CRT/Machines/NativePost/Bits.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.NativePost.PostCNF,CRT.Machines.NativePost.CNF,lean/CRT/Machines/NativePost/CNF.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.NativePost.PostCNFCost,CRT.Machines.NativePost.CNFCost,lean/CRT/Machines/NativePost/CNFCost.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.NativePost.PostChargedReduction,CRT.Machines.NativePost.ChargedReduction,lean/CRT/Machines/NativePost/ChargedReduction.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.NativePost.PostConstructionCost,CRT.Machines.NativePost.ConstructionCost,lean/CRT/Machines/NativePost/ConstructionCost.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.NativePost.PostEncoding,CRT.Machines.NativePost.Encoding,lean/CRT/Machines/NativePost/Encoding.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.NativePost.PostEval,CRT.Machines.NativePost.Eval,lean/CRT/Machines/NativePost/Eval.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.NativePost.PostGraphCost,CRT.Machines.NativePost.GraphCost,lean/CRT/Machines/NativePost/GraphCost.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.NativePost.PostInputPrefix,CRT.Machines.NativePost.InputPrefix,lean/CRT/Machines/NativePost/InputPrefix.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.NativePost.PostJoin,CRT.Machines.NativePost.Join,lean/CRT/Machines/NativePost/Join.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.NativePost.PostJoinCost,CRT.Machines.NativePost.JoinCost,lean/CRT/Machines/NativePost/JoinCost.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.NativePost.PostJoinIncidence,CRT.Machines.NativePost.JoinIncidence,lean/CRT/Machines/NativePost/JoinIncidence.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.NativePost.PostLayer,CRT.Machines.NativePost.Layer,lean/CRT/Machines/NativePost/Layer.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.NativePost.PostNet,CRT.Machines.NativePost.Net,lean/CRT/Machines/NativePost/Net.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.NativePost.PostParseCost,CRT.Machines.NativePost.ParseCost,lean/CRT/Machines/NativePost/ParseCost.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.NativePost.PostReduction,CRT.Machines.NativePost.Reduction,lean/CRT/Machines/NativePost/Reduction.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.NativePost.PostRequest,CRT.Machines.NativePost.Request,lean/CRT/Machines/NativePost/Request.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.NativePost.PostRun,CRT.Machines.NativePost.Run,lean/CRT/Machines/NativePost/Run.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.NativePost.PostSize,CRT.Machines.NativePost.Size,lean/CRT/Machines/NativePost/Size.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.NativePost.PostWriteCost,CRT.Machines.NativePost.WriteCost,lean/CRT/Machines/NativePost/WriteCost.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.BoundedTM0,CRT.Machines.TM0.Core,lean/CRT/Machines/TM0/Core.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.BoundedTM0,CRT.Machines.TM0.Cost,lean/CRT/Machines/TM0/Cost.lean,domain theory,extracted interface or control
+Incidence.BoundedTM0,CRT.Machines.TM0.Trace,lean/CRT/Machines/TM0/Trace.lean,domain theory,extracted interface or control
 Incidence.CompositionCost,CRT.Representations.Gluing.Budget,lean/CRT/Representations/Gluing/Budget.lean,domain theory,composition and gluing split
 Incidence.Composition,CRT.Representations.Gluing.Composition,lean/CRT/Representations/Gluing/Composition.lean,reusable theory,
 ,CRT.Representations.Sections,lean/CRT/Representations/Sections.lean,entry point,thematic import
@@ -215,7 +207,26 @@ Incidence.PolynomialLocalGlobal,CRT.Representations.Sections.PolynomialLocalGlob
 Incidence.WitnessBudget,CRT.Representations.Sections.WitnessBudget,lean/CRT/Representations/Sections/WitnessBudget.lean,reusable theory,
 Incidence.Descent,CRT.Representations.Unfolding.Descent,lean/CRT/Representations/Unfolding/Descent.lean,reusable theory,
 Incidence.Unfolding,CRT.Representations.Unfolding.Unfolding,lean/CRT/Representations/Unfolding/Unfolding.lean,reusable theory,
-Incidence.SATSummary,CRT.SATSummary,lean/CRT/SATSummary.lean,domain theory,
+Incidence.AffineCanonical,CRT.SAT.Affine.Canonical,lean/CRT/SAT/Affine/Canonical.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.AffineExpressivity,CRT.SAT.Affine.Results.Expressivity,lean/CRT/SAT/Affine/Results/Expressivity.lean,specific research result,"Boolean, SAT and machine checkpoint"
+Incidence.AffineRowCalibration,CRT.SAT.Affine.Results.MatrixRecovery,lean/CRT/SAT/Affine/Results/MatrixRecovery.lean,specific research result,extracted interface or control
+Incidence.AffineRowComposition,CRT.SAT.Affine.Rows.Composition,lean/CRT/SAT/Affine/Rows/Composition.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.AffineRows,CRT.SAT.Affine.Rows.Core,lean/CRT/SAT/Affine/Rows/Core.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.AffineRowCosts,CRT.SAT.Affine.Rows.Cost,lean/CRT/SAT/Affine/Rows/Cost.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.AffineRowProjection,CRT.SAT.Affine.Rows.Projection,lean/CRT/SAT/Affine/Rows/Projection.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.AffineRowCalibration,CRT.SAT.Affine.Rows.Semantics,lean/CRT/SAT/Affine/Rows/Semantics.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.AffineRowWitness,CRT.SAT.Affine.Rows.Witness,lean/CRT/SAT/Affine/Rows/Witness.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.AffineSummaryComposition,CRT.SAT.Affine.Summaries.Composition,lean/CRT/SAT/Affine/Summaries/Composition.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.AffineSummaryBits,CRT.SAT.Affine.Summaries.Encoding,lean/CRT/SAT/Affine/Summaries/Encoding.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.AffineSummaryGluing,CRT.SAT.Affine.Summaries.Gluing,lean/CRT/SAT/Affine/Summaries/Gluing.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.AffineSummarySemantics,CRT.SAT.Affine.Summaries.Semantics,lean/CRT/SAT/Affine/Summaries/Semantics.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.SATSummary,CRT.SAT.Bounded.ClauseSemantics,lean/CRT/SAT/Bounded/ClauseSemantics.lean,domain theory,clause evaluation shared by SAT summaries and traces
+Incidence.BoundedSAT,CRT.SAT.Bounded.Core,lean/CRT/SAT/Bounded/Core.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.BoundedSATCost,CRT.SAT.Bounded.Cost,lean/CRT/SAT/Bounded/Cost.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.BoundedSATObserverLaws,CRT.SAT.Bounded.ObserverLaws,lean/CRT/SAT/Bounded/ObserverLaws.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.BoundedSATObserver,CRT.SAT.Bounded.Observers,lean/CRT/SAT/Bounded/Observers.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.SATSummary,CRT.SAT.Bounded.Summaries,lean/CRT/SAT/Bounded/Summaries.lean,domain theory,"Boolean, SAT and machine checkpoint"
+Incidence.BoundedSATTrace,CRT.SAT.Bounded.Trace,lean/CRT/SAT/Bounded/Trace.lean,domain theory,"Boolean, SAT and machine checkpoint"
 Incidence.BlockPolynomialLift,CRT.Transformations.BlockPolynomialLift,lean/CRT/Transformations/BlockPolynomialLift.lean,domain theory,
 Incidence.BlockPolynomialLiftDegree,CRT.Transformations.BlockPolynomialLiftDegree,lean/CRT/Transformations/BlockPolynomialLiftDegree.lean,domain theory,
 Incidence.IndependentPairDegree,CRT.Transformations.IndependentPairDegree,lean/CRT/Transformations/IndependentPairDegree.lean,domain theory,
