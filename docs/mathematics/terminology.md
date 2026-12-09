@@ -2,17 +2,21 @@
 
 Use this alphabetical index to look up a term or distinguish its meanings across models. The [mathematical introduction](introduction.md) explains concepts in context. The linked notes and Lean definitions give the exact hypotheses and scope.
 
+### Affine
+
+See [affine expression](#affine-expression).
+
 ### Affine expression
 
 A constant plus a linear combination of named quantities. Product programs permit inputs and earlier registers in operands, and inputs and all registers in readouts. Affine row constraints over the two-element field are a separate use of “affine.” [Product-program example](introduction.md#when-an-output-can-move-but-a-witness-cannot) · [Affine rows](boolean-sat/affine-row-calibration.md)
 
 ### Assignment
 
-For a presentation in a fixed model, values on the wires and relation data at occurrences, respecting the ordered ports. It can serve as a [witness](#witness) of solvability. [Lean `Assignment`](../../lean/CRT/Foundations/Presentations/Syntax.lean#L65)
+For a presentation in a fixed model, values on the wires and relation data at occurrences, respecting the ordered ports. It can serve as a [witness](#witness) of solvability. [Lean `Assignment`](../../lean/CRT/Foundations/Presentations/Syntax.lean#L65) · [Introduction](introduction.md#what-must-agree-when-computations-meet)
 
 ### Boundary representation
 
-A state space with an input map and a readout map. In Lean this is a `BoundarySpan`. It may come from a presentation and model, or be specified directly. [Lean definition](../../lean/CRT/Representations/Sections/Core.lean#L9) · [Transport](incidence/folding-and-sections.md#sections-observables-and-transport)
+A state space with an input map and a readout map. In Lean this is a `BoundarySpan`. It may come from a presentation and model, or be specified directly. [Lean definition](../../lean/CRT/Representations/Sections/Core.lean#L9) · [Transport](incidence/folding-and-sections.md#sections-observables-and-transport) · [Introduction](introduction.md#what-must-agree-when-computations-meet)
 
 ### Circuit
 
@@ -25,6 +29,10 @@ Conjunctive normal form. A Boolean formula expressed as clauses that must all ho
 ### Coefficient differential
 
 The linear map taking variations of fixed coefficient slots to first-order output variations at a marked program. Its image lists attainable directions, its kernel lists invisible changes, and its cokernel identifies output directions that differ by an attainable one. [Exact rank and obstruction calculations](incidence/witness-coefficient-tangents.md#exact-ranks-and-the-two-term-complexes)
+
+### Complex
+
+A sequence of maps in which consecutive maps compose to zero. See [homology](#homology) and the [Diamond example](introduction.md#what-an-invariant-is-allowed-to-see).
 
 ### Computational representation
 
@@ -48,7 +56,7 @@ Exp-minus-log. A single combined gate evaluates $E(x,y)=\exp(x)-\mathrm{Log}(y)$
 
 ### Equivalence
 
-A comparison with a specified notion of inverse or sameness. An isomorphism of boundary representations uses inverse maps that respect input and readout. Equality of observable functions can hold without such maps or preservation of stored cost. [Witnessed presentation equivalence](transformations/witnessed-presentation-equivalence.md)
+A comparison with a specified notion of inverse or sameness. An isomorphism of boundary representations uses inverse maps that respect input and readout. Equality of observable functions can hold without such maps or preservation of stored cost. [Witnessed presentation equivalence](transformations/witnessed-presentation-equivalence.md) · [Introduction](introduction.md#what-must-agree-when-computations-meet)
 
 ### Extension
 
@@ -60,11 +68,15 @@ One operation occurrence in a circuit. A gate uses operands at designated positi
 
 ### Gluing
 
-Identifying the images of a common interface in two presentations. The pushout is the joined presentation characterized by maps out of it. To assign values on it, the two assignments must agree on the interface, including required occurrence data. [Detailed construction](incidence/presentations-and-gluing.md) · [Lean gluing](../../lean/CRT/Foundations/Presentations/Pushout.lean#L64)
+Identifying the images of a common interface in two presentations. The pushout is the joined presentation characterized by maps out of it. To assign values on it, the two assignments must agree on the interface, including required occurrence data. [Detailed construction](incidence/presentations-and-gluing.md) · [Lean gluing](../../lean/CRT/Foundations/Presentations/Pushout.lean#L64) · [Introduction](introduction.md#what-must-agree-when-computations-meet)
 
 ### Homology
 
 At a term of a sequence with consecutive composites zero, the kernel of the outgoing map modulo the image of the incoming map. In the marked Diamond the checked quotient calculation uses the transported column maps. [Diamond homology](incidence/diamond-column-homology.md#scalar-extension-across-the-exceptional-quotient)
+
+### Idempotent
+
+An element $e$ with $e^2=e$. See [idempotent column](#idempotent-column) and the [matrix projection example](introduction.md#what-an-invariant-is-allowed-to-see).
 
 ### Idempotent column
 
@@ -100,7 +112,7 @@ Elapsed time for a particular implementation and setup. See [declared charge](#d
 
 ### MEL
 
-Multiplication–exponential–logarithm. The ranked model uses three gate types, arbitrary complex scalar leaves, free nonzero scaling and relational logarithms. Its tariff counts all stored operation gates, while holomorphic gate validity concerns the wires feeding the output. [Exact power gap and model](eml/README.md#two-local-gates-and-three-global-gates-for-x8)
+Multiplication–exponential–logarithm. The ranked model uses three gate types, arbitrary complex scalar leaves, free nonzero scaling and relational logarithms. Its tariff counts all stored operation gates, while holomorphic gate validity concerns the wires feeding the output. [Exact power gap and model](eml/README.md#two-local-gates-and-three-global-gates-for-x8) · [Introduction](introduction.md#a-cheap-computation-that-exists-only-locally)
 
 ### Morphism
 
@@ -112,7 +124,7 @@ The reported result or function of inputs obtained from a given choice of intern
 
 ### Observer
 
-An initial state, an event update and a readout for information recorded during execution. A counter and a trace can observe the same steps differently. [Lean `EventObserver`](../../lean/CRT/Execution/Observers/EventObserver.lean#L12)
+An event observer specifies a state type, an initial state and an update for each event. The final state can serve as the recorded result, or a separate function can read information from it. [Lean `EventObserver`](../../lean/CRT/Execution/Observers/EventObserver.lean#L12) · [Introduction](introduction.md#from-shared-variables-to-shared-observations)
 
 ### Obstruction
 
@@ -136,7 +148,7 @@ In the incidence model, a finite typed diagram of wires and constraint occurrenc
 
 ### Program
 
-In the shared-product model, an ordered list of multiplication steps with affine operands in inputs and earlier registers, followed by affine readouts. The product tariff counts stored multiplication steps. “Program” is also used more broadly for execution rules elsewhere. [Shared product model](incidence/witness-coefficient-tangents.md)
+In the shared-product model, an ordered list of multiplication steps with affine operands in inputs and earlier registers, followed by affine readouts. The product tariff counts stored multiplication steps. “Program” is also used more broadly for execution rules elsewhere. [Shared product model](incidence/witness-coefficient-tangents.md) · [Introduction](introduction.md#when-an-output-can-move-but-a-witness-cannot)
 
 ### Projective column
 
@@ -145,6 +157,10 @@ See [idempotent column](#idempotent-column) for the split left module generated 
 ### Projective resolution
 
 An exact sequence of projective modules ending in the module being resolved. The Diamond example uses columns for these modules and tests the transported sequence after a quotient. [Checked source resolution](incidence/diamond-column-homology.md#projective-columns-and-resolutions)
+
+### Pushout
+
+See [gluing](#gluing) for the construction and its characterization by compatible maps.
 
 ### Quiver representation
 
@@ -157,6 +173,10 @@ A map from an internal state to the reported output. In a shared product program
 ### Register
 
 A saved intermediate value that later operations can reuse. A product register differs from an operand position, since several positions can refer to one register. [Register propagation](incidence/register-quiver-transfer.md#actual-registers-and-the-transfer-equation)
+
+### Representation
+
+See [computational representation](#computational-representation), [boundary representation](#boundary-representation) and [quiver representation](#quiver-representation).
 
 ### SAT
 
