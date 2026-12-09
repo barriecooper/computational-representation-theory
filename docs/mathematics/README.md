@@ -1,6 +1,6 @@
 # A worked guide to the mathematics
 
-[Mathematics at a glance](overview.md) · [Exact Lean statement index](../../lean/statements/README.md) · [Research programme](../research/programme.md)
+[Mathematical introduction](introduction.md) · [Mathematics at a glance](overview.md) · [Exact Lean statement index](../../lean/statements/README.md) · [Research programme](../research/programme.md)
 
 Start with the shared square, then follow the question that interests you. The algebraic and analytic examples both track what survives a change of presentation or domain. The Boolean and machine examples use the same distinction between internal data and observable results.
 
@@ -14,11 +14,11 @@ Start with the shared square, then follow the question that interests you. The a
 
 ## Local and global circuit cost
 
-**General theory.** Intrinsic cost minimizes over the witnesses available on the entire specified domain. In the ranked MEL class, leaves are the input or complex scalars, gates are multiplication, exponential and relational logarithm, and nonzero scaling at ports and at the output is free. Cost counts all stored operation gates.
+**General theory.** Intrinsic cost minimizes over the witnesses available on the entire specified domain. In the ranked multiplication–exponential–logarithm (MEL) class, leaves are the input or complex scalars, gates are multiplication, exponential and relational logarithm, and nonzero scaling at ports and at the output is free. Cost counts all stored operation gates.
 
 **Worked example.** Near any nonzero $z$, take a holomorphic logarithm $L$ and compute $\exp(8L(z))=z^8$. The logarithm and exponential use two gates. On the whole punctured plane, three shared squarings give $z^2,z^4,z^8$. The checked one- and two-gate exclusions give exact local and global costs, respectively. The global exclusion uses the low-budget classification, so the absence of a global logarithm alone would be insufficient. [Exact gap theorem](../../lean/CRT/Analytic/MEL/Results/PowerEight.lean#L68) · [Model and witnesses](eml/README.md#two-local-gates-and-three-global-gates-for-x8)
 
-**Why it matters.** The open set affects the admissible representations even for an elementary polynomial. The general global degree and arithmetic extraction bounds take an explicit exponential independence premise. Principal EML has a different gate and branch restriction. Its checked sharp disk radius and its open radius-one optimal growth problem belong to that model. [Maximal domains](eml/maximal-mel-domains.md) · [Principal EML bounds](eml/README.md#principal-eml-disk-bounds)
+**Why it matters.** The open set affects the admissible representations even for an elementary polynomial. The general global degree and arithmetic extraction bounds take an explicit exponential independence premise. Principal exp-minus-log (EML) uses a single combined gate and a fixed branch restriction. Its checked sharp disk radius and its open radius-one optimal growth problem belong to that model. [Maximal domains](eml/maximal-mel-domains.md) · [Principal EML bounds](eml/README.md#principal-eml-disk-bounds)
 
 ## Coordinates and specialization
 

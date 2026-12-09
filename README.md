@@ -1,8 +1,8 @@
 # Computational representation theory
 
-How do finite presentations with shared subexpressions determine the functions we can observe? When can local witnesses be glued, and what does it cost to turn one presentation into another? This project studies these questions through typed incidence diagrams, analytic circuits, representations of quivers, Boolean computation and bounded machine execution.
+The same function can have computations with different costs, different internal witnesses and different ways to extend. Computational representation theory asks what the output forgets and what a transformation must preserve. Those questions connect shared circuits to local complex logarithms, algebraic obstructions and the information a machine has to produce.
 
-**Start with the [mathematics at a glance](docs/mathematics/overview.md).** It maps the main ideas, checked results and examples. The [worked mathematical guide](docs/mathematics/README.md) explains the examples and links directly to the supporting statements.
+**Start with [One function, many ways to compute it](docs/mathematics/introduction.md).** The introduction builds the ideas from elementary examples and takes about 10–20 minutes to read. Use the [at-a-glance reference](docs/mathematics/overview.md) or the [worked guide](docs/mathematics/README.md) when looking for a particular result.
 
 ## Start with a shared square
 
