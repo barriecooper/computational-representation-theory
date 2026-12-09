@@ -1,12 +1,11 @@
 # Computational representation theory
 
-The same function can have computations with different costs, different internal witnesses and different ways to extend. Computational representation theory asks what the output forgets and what a transformation must preserve. Those questions connect shared circuits to local complex logarithms, algebraic obstructions and the information a machine has to produce.
+The same function can have computations with different costs, different saved intermediate values and different ways to extend. Computational representation theory asks what the output forgets and what a change to the computation must preserve. Those questions connect shared circuits to local complex logarithms, algebraic obstructions and the information a machine has to produce.
 
-**Start with [One function, many ways to compute it](docs/mathematics/introduction.md).** The introduction builds the ideas from elementary examples and takes about 10–20 minutes to read. Use the [at-a-glance reference](docs/mathematics/overview.md) or the [worked guide](docs/mathematics/README.md) when looking for a particular result.
+**Start with [One function, many ways to compute it](docs/mathematics/introduction.md).** The introduction builds the ideas from elementary examples and takes about 10–20 minutes to read. The [overview](docs/mathematics/overview.md) compares models and results. The [mathematical topic directory](docs/mathematics/README.md) finds worked calculations and sources. Use the [terminology index](docs/mathematics/terminology.md) to look up a term.
 
-## Start with a shared square
-
-Two stored multiplications, $u=x\cdot x$ and $v=u\cdot u$, give $v=x^4$. Unfolding the circuit into an expression uses three multiplications. At input $2$ both give $16$. The [worked example](docs/mathematics/README.md#sharing-compatibility-and-extension) shows how the shared wire governs both gluing and cost.
+<a name="start-with-a-shared-square"></a>
+Two stored multiplications suffice for $x^4$ when the first square is reused. [Shared-square example](docs/mathematics/introduction.md)
 
 ## Use and verify the library
 
