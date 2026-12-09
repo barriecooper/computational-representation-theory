@@ -1,6 +1,6 @@
 # Lean layout and interactive diagnostics proposal
 
-This report records a pre-CRT checkpoint. Use the [CRT migration](crt-root.md) for current import paths.
+This report records a pre-CRT checkpoint. Use the [final integration record](integration.md) and [live module map](live-module-map.csv) for current import paths and verification.
 
 This proposal uses accepted main at aa18703b1942fcaa0addc15cd14e9ba2833813b2, the merge of PR #209. The publication checkpoint stays under Issue #206. This review changes documentation and display formatting. Paths and splits below are proposals for researcher approval under Issue #210. [Commission](https://github.com/barriecooper/computational-representation-theory/issues/210) · [Current architecture](../../../ARCHITECTURE.md)
 

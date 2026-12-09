@@ -1,6 +1,6 @@
 # Documentation guide
 
-- [Mathematics](mathematics/README.md) contains five topic folders. Open a topic to read a worked example, then find the related notes, Lean source and benchmarks where available.
+- [Mathematics at a glance](mathematics/overview.md) introduces the main ideas and results. The [worked mathematical guide](mathematics/README.md) takes you through the examples and links each topic to its exact Lean statements.
 - [Research](research/README.md) contains the programme, open investigations and dated notebooks.
 - [Evidence](evidence/README.md) records claim dependencies, verification history and source provenance. Benchmark data sit with the mathematics that uses them.
 - [Contributing](contributing/README.md) explains corrections, examples, independent use, review and release rights.

@@ -1,0 +1,7 @@
+phase,trial,initialize_s,open_to_goal_s,open_to_ready_diagnostics_s,edit_to_goal_s,process_tree_rss_KiB,open_to_first_diagnostics_s,equal_goal
+before,1,1.002,4.946,2.044,0.711,1944316,0.243,true
+before,2,0.733,4.920,2.057,0.713,1953728,0.244,true
+before,3,0.690,5.024,2.064,0.701,1919980,0.245,true
+after,1,0.819,3.489,2.041,0.222,1605316,0.240,true
+after,2,0.956,3.786,2.037,0.274,1635944,0.240,true
+after,3,0.766,3.391,2.056,0.224,1616288,0.251,true
