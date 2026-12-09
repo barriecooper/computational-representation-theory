@@ -1,5 +1,6 @@
 # Documentation guide
 
+- [Mathematical introduction](mathematics/introduction.md) develops the motivation and ideas from elementary examples.
 - [Mathematics at a glance](mathematics/overview.md) introduces the main ideas and results. The [worked mathematical guide](mathematics/README.md) takes you through the examples and links each topic to its exact Lean statements.
 - [Research](research/README.md) contains the programme, open investigations and dated notebooks.
 - [Evidence](evidence/README.md) records claim dependencies, verification history and source provenance. Benchmark data sit with the mathematics that uses them.

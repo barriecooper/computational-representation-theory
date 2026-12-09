@@ -2,6 +2,16 @@
 
 Use this record to trace checked claims to their accepted revisions and to distinguish source inspection, review and pinned verification. Browse the [mathematical topics](../mathematics/README.md) for exposition and the [research notebook](../research/notebook/README.md) for dated decisions. [Documentation guide](../README.md)
 
+## Cold-reader check for the mathematical introduction
+
+For Issue #220, a fresh agent read the draft that became PR #221's initial head `582d379`. It received only the root README path and questions. It was told to follow reader-facing links and skip issue discussions, repository history, notebooks and prepared answers. The questions asked it to reconstruct the central problem, connect the examples, distinguish the circuit and cost models, separate established and open claims, find a reusable theorem and its evidence, and suggest a next question.
+
+The reader wrote, “The central question is what gets lost when a computation is identified with its output.” It distinguished the winding obstruction for one logarithm witness from the checked exclusion of every two-gate circuit in the stated class. It reached `Pushout.assignmentEquiv` through the gluing example and found the exact-head receipt for the connected circuit gap through the topic page. It asked whether the path relations induced on an interface can characterize acyclic gluing and identified the existing two-arrow counterexample.
+
+The reader found no broken links on the routes it tried. It flagged the unstated one-leg injectivity condition, the missing definition of permitted coefficient slots, the distinction between stored and output-reachable gates, the scope of the complex-analytic path argument and the abrupt use of “exceptional quotient” and “sink column.” The initial PR addressed those points and added a direct link to the gap evidence. Review then prompted a two-register transfer calculation, a diagram and a fuller explanation of the Diamond relation, and a clearer bridge from Boolean summaries to observer erasure.
+
+The revised text was checked against the mathematical notes, links and formula renderer. The independent reader saw the earlier draft. The revised introduction still awaits a fresh or human comprehension test. [Introduction](../mathematics/introduction.md) · [PR discussion](https://github.com/barriecooper/computational-representation-theory/pull/221)
+
 ## Integrated verification baseline
 
 The [accepted PR #204 head](https://github.com/barriecooper/computational-representation-theory/commit/df983d80929cb4a3db198569dc82307da8c86933), integrated in [main revision d4983caa](https://github.com/barriecooper/computational-representation-theory/commit/d4983caa537846819ef8a4218e498a5d65a1324e), includes the five mathematical topics indexed here. Its [Lean verification run](https://github.com/barriecooper/computational-representation-theory/actions/runs/48007990558) is a receipt for that exact PR head. Use the topical records for individual claims and the [Lean guide](../../lean/README.md#use-a-module-from-another-lean-project) for same-pin downstream use.

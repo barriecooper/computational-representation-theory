@@ -54,6 +54,8 @@ Fix finite nonnegative weights $a_s,b_r$ on vertex sorts and occurrence labels. 
  c(G_1\amalg_H G_2)=c(G_1)+c(G_2)-c(H).
 ```
 
+The Lean formula also holds when just the right leg is injective on vertices and occurrences. [Checked one-leg formula](../../../lean/CRT/Foundations/Presentations/Cost.lean#L134)
+
 For arbitrary maps in the same fixed signature the pushout cost is at most $c(G_1)+c(G_2)$.
 
 **Proof.** For inclusions the identified pairs in each component are disjoint, one pair per interface element. Each identification removes one element of that component. For arbitrary maps the pushout component is a quotient of the disjoint union and can only lose elements. Summing with the fixed nonnegative weights gives both assertions. ∎
