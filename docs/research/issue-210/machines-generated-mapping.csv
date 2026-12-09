@@ -1,0 +1,23 @@
+old_name,new_name,new_module,reason
+Incidence.BooleanCircuit.Circuit.Equations.eq_1,Incidence.BooleanCircuit.Circuit.Equations.eq_1,CRT.Boolean.Circuits.Tseitin,compiler-generated owner or private path
+Incidence.BooleanCircuit.Examples.sharing._proof_11,Incidence.BooleanCircuit.Examples.sharing._proof_6,CRT.Examples.Boolean.Circuits,compiler-generated owner or private path
+Incidence.BoundedTM0.next.eq_1,Incidence.BoundedTM0.next.eq_1,CRT.Machines.TM0.Trace,compiler-generated owner or private path
+Std.Sat.CNF.Sat.eq_1,Std.Sat.CNF.Sat.eq_1,CRT.Machines.NativePost.Bits,compiler-generated owner or private path
+_private.CRT.NativePost.PostLayer.0.NativePost.update_correct._proof_1_16,_private.CRT.Machines.NativePost.Layer.0.NativePost.update_correct._proof_1_18,CRT.Machines.NativePost.Layer,compiler-generated owner or private path
+_private.CRT.NativePost.PostLayer.0.NativePost.update_correct._proof_1_19,_private.CRT.Machines.NativePost.Layer.0.NativePost.update_correct._proof_1_22,CRT.Machines.NativePost.Layer,compiler-generated owner or private path
+_private.CRT.NativePost.PostLayer.0.NativePost.update_correct._simp_1_15,_private.CRT.Machines.NativePost.Layer.0.NativePost.update_correct._simp_1_16,CRT.Machines.NativePost.Layer,compiler-generated owner or private path
+_private.CRT.NativePost.PostJoin.0.Incidence.BooleanCircuit.Node.clauses.match_1.eq_1,,CRT.Machines.NativePost.Join,retired lazy matcher metadata
+_private.CRT.NativePost.PostJoin.0.Incidence.BooleanCircuit.Node.clauses.match_1.eq_2,,CRT.Machines.NativePost.Join,retired lazy matcher metadata
+_private.CRT.NativePost.PostJoin.0.Incidence.BooleanCircuit.Node.clauses.match_1.eq_3,,CRT.Machines.NativePost.Join,retired lazy matcher metadata
+_private.CRT.NativePost.PostJoin.0.Incidence.BooleanCircuit.Node.clauses.match_1.eq_4,,CRT.Machines.NativePost.Join,retired lazy matcher metadata
+_private.CRT.NativePost.PostJoin.0.Incidence.BooleanCircuit.Node.clauses.match_1.eq_5,,CRT.Machines.NativePost.Join,retired lazy matcher metadata
+_private.CRT.NativePost.PostJoin.0.Incidence.BooleanCircuit.Node.clauses.match_1.splitter,,CRT.Machines.NativePost.Join,retired lazy matcher metadata
+,Incidence.BooleanCircuit.Node.map.match_1,CRT.Boolean.Circuits.Core,new compiler matcher or numbered proof metadata
+,NativePost.Controls.frameControls._proof_6,CRT.Controls.Machines.NativePost.Execution,new compiler matcher or numbered proof metadata
+,NativePost.Controls.report._proof_1,CRT.Controls.Machines.NativePost.Execution,new compiler matcher or numbered proof metadata
+,_private.CRT.Machines.NativePost.Join.0.Incidence.BooleanCircuit.Node.map.match_1.eq_1,CRT.Machines.NativePost.Join,new compiler matcher or numbered proof metadata
+,_private.CRT.Machines.NativePost.Join.0.Incidence.BooleanCircuit.Node.map.match_1.eq_2,CRT.Machines.NativePost.Join,new compiler matcher or numbered proof metadata
+,_private.CRT.Machines.NativePost.Join.0.Incidence.BooleanCircuit.Node.map.match_1.eq_3,CRT.Machines.NativePost.Join,new compiler matcher or numbered proof metadata
+,_private.CRT.Machines.NativePost.Join.0.Incidence.BooleanCircuit.Node.map.match_1.eq_4,CRT.Machines.NativePost.Join,new compiler matcher or numbered proof metadata
+,_private.CRT.Machines.NativePost.Join.0.Incidence.BooleanCircuit.Node.map.match_1.eq_5,CRT.Machines.NativePost.Join,new compiler matcher or numbered proof metadata
+,_private.CRT.Machines.NativePost.Join.0.Incidence.BooleanCircuit.Node.map.match_1.splitter,CRT.Machines.NativePost.Join,new compiler matcher or numbered proof metadata

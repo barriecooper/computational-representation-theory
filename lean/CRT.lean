@@ -10,26 +10,19 @@ public import CRT.Examples.Analytic.EML.ScalarExamples
 public import CRT.Examples.Analytic.EML.ScaleExamples
 public import CRT.Examples.Analytic.EML.DiskPowerExamples
 public import CRT.Examples.Analytic.EML.PeriodicityExamples
-
 public import CRT.Examples.Analytic.EML.ODEExamples
-
 public import CRT.Analytic.EML.LogBound
-
 public import CRT.Analytic.EML.BinaryScale
 public import CRT.Analytic.EML.Results.LogDiskPower
 public import CRT.Analytic.EML.Boundary
 public import CRT.Analytic.EML.Exhaustion
-
 public import CRT.Transformations.PolynomialLift
 public import CRT.Transformations.PolynomialLiftDegree
-
 public import CRT.Transformations.BlockPolynomialLift
 public import CRT.Transformations.BlockPolynomialLiftDegree
 public import CRT.Transformations.IndependentPairProfiles
 public import CRT.Transformations.IndependentPairDegree
-
 public import CRT.Transformations.PresentationContraction
-
 public import CRT.Representations.Sections.Core
 public import CRT.Representations.Sections.IntrinsicCost
 public import CRT.Analytic.Sections.Results.LogIdentity
@@ -70,13 +63,13 @@ public import CRT.Controls.Analytic.MEL.MultivariateControls
 public import CRT.Analytic.MEL.Results.AnnulusControl
 public import CRT.Analytic.MEL.Results.ThreeGateRigidity
 public import CRT.Analytic.MEL.Results.ShiftedPowers
-public import CRT.BooleanCircuit
-public import CRT.BoundedSAT
-public import CRT.BoundedSATCost
-public import CRT.BoundedSATExamples
-public import CRT.BoundedSATTrace
-public import CRT.BoundedSATObserver
-public import CRT.BoundedSATObserverLaws
+public import CRT.Boolean.Circuits.Core
+public import CRT.SAT.Bounded.Core
+public import CRT.SAT.Bounded.Cost
+public import CRT.Controls.SAT.Bounded
+public import CRT.SAT.Bounded.Trace
+public import CRT.SAT.Bounded.Observers
+public import CRT.SAT.Bounded.ObserverLaws
 public import CRT.Execution.Observers
 public import CRT.Examples.Execution
 public import CRT.Examples.Execution.EventExecutionExamples
@@ -85,20 +78,19 @@ public import CRT.Execution.Observers.EventStaging
 public import CRT.Execution.Observers.EventErasure
 public import CRT.Execution.Observers.EventErasureCost
 public import CRT.Examples.Execution.EventErasureExamples
-public import CRT.BoundedTM0
-public import CRT.BoundedTM0Examples
-public import CRT.NativePost.PostConstructionControls
-public import CRT.NativePost.PostInputPrefix
-public import CRT.NativePost.PostJoinControls
+public import CRT.Machines.TM0.Core
+public import CRT.Controls.Machines.TM0
+public import CRT.Controls.Machines.NativePost.Construction
+public import CRT.Machines.NativePost.InputPrefix
+public import CRT.Controls.Machines.NativePost.Join
 public import CRT.Algebraic.Affine.Comparison
 public import CRT.Controls.Algebraic.Affine.Controls
 public import CRT.Algebraic.Affine.Degeneration
 public import CRT.Controls.Algebraic.Affine.ResidualControls
-public import CRT.AffineSummaryControls
-public import CRT.AffineClassificationControls
-public import CRT.AffineRowControls
-public import CRT.SATSummary
-
+public import CRT.Controls.SAT.Affine.Summaries
+public import CRT.Controls.SAT.Affine.Classification
+public import CRT.Controls.SAT.Affine.Rows
+public import CRT.SAT.Bounded.Summaries
 public import CRT.Transformations.Reciprocal.Partition
 public import CRT.Transformations.Reciprocal.Residual
 public import CRT.Transformations.Reciprocal.Differential
@@ -113,7 +105,6 @@ public import CRT.Representations.Sections.BasedWitness
 public import CRT.Transformations.PartitionWitness
 public import CRT.Transformations.Reciprocal.Kernels
 public import CRT.Transformations.Reciprocal.Compiler
-
 public import CRT.Transformations.Specialization
 public import CRT.Representations.Gluing.Budget
 public import CRT.Representations.Sections.PolynomialGluing
@@ -121,3 +112,8 @@ public import CRT.Analytic.Sections.ReadoutGluing
 public import CRT.Analytic.Sections.Results.LogReadout
 public import CRT.Foundations.Presentations
 public import CRT.Representations.Sections
+public import CRT.Boolean.Circuits.OperandDAG
+public import CRT.SAT.Affine.Results.MatrixRecovery
+public import CRT.Controls.Machines.NativePost.Execution
+public import CRT.Controls.Machines.NativePost.Request
+public import CRT.Controls.Machines.NativePost.Encoding
