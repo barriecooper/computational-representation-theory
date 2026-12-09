@@ -1,0 +1,12 @@
+old_name,new_name,successor_module,reason
+Incidence.MELCircuit.mk.congr_simp,Incidence.MELCircuit.mk.congr_simp,CRT.Analytic.MEL.PowerCircuits,generated at its first compiled use
+Incidence.MELCircuit.arg.congr_simp,Incidence.MELCircuit.arg.congr_simp,CRT.Analytic.MEL.PowerCircuits,generated at its first compiled use
+Incidence.MELCircuit.arg.eq_1,Incidence.MELCircuit.arg.eq_1,CRT.Analytic.MEL.PowerCircuits,generated at its first compiled use
+Incidence.MELCircuit.output.eq_1,Incidence.MELCircuit.output.eq_1,CRT.Analytic.MEL.PowerCircuits,generated at its first compiled use
+Incidence.MELCircuit.port.congr_simp,Incidence.MELCircuit.port.congr_simp,CRT.Analytic.MEL.PowerCircuits,generated at its first compiled use
+Incidence.MELCircuit.port._proof_1,Incidence.MELCircuit.port._proof_4,CRT.Analytic.MEL.Circuit,numbered auxiliary proof
+,Incidence.MELCircuit.ChainStep.match_1,CRT.Analytic.MEL.PowerCircuits,additional compiler-generated matcher
+_private.CRT.MulExpLog.0.Incidence.mel_power_local_lower._proof_1_4,_private.CRT.Analytic.MEL.PowerLowerBounds.0.Incidence.mel_power_local_lower._proof_1_3,CRT.Analytic.MEL.PowerLowerBounds,numbered private auxiliary proof matched by type
+_private.CRT.MulExpLog.0.Incidence.mel_power_local_lower._proof_1_3,_private.CRT.Analytic.MEL.PowerLowerBounds.0.Incidence.mel_power_local_lower._proof_1_2,CRT.Analytic.MEL.PowerLowerBounds,numbered private auxiliary proof matched by type
+_private.CRT.MulExpLog.0.Incidence.MELCircuit.second_layer_form._proof_1_2,_private.CRT.Analytic.MEL.PuncturedClassification.0.Incidence.MELCircuit.second_layer_form._proof_1_1,CRT.Analytic.MEL.PuncturedClassification,numbered private auxiliary proof matched by type
+_private.CRT.MulExpLog.0.Incidence.MELCircuit.second_layer_form._proof_1_3,_private.CRT.Analytic.MEL.PuncturedClassification.0.Incidence.MELCircuit.second_layer_form._proof_1_2,CRT.Analytic.MEL.PuncturedClassification,numbered private auxiliary proof matched by type

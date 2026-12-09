@@ -4,12 +4,12 @@ Finite typed syntax and its ordered incidence ports are distinct from assignment
 
 The `crt` Lake package exposes the aggregate [`CRT` import](lean/CRT.lean). The narrower entry points below are existing modules and carry their ordinary transitive dependencies. [Pinned verification and full statement reference](lean/README.md)
 
-The [live module and role index](docs/research/issue-210/live-module-map.csv) and [algebraic checkpoint](docs/research/issue-210/algebraic.md) record the topical paths. The [CRT root migration](docs/research/issue-210/crt-root.md) gives the import and file map. The [Issue #210 assessment](docs/research/issue-210/README.md) records the baseline module map. The [execution migration](docs/research/issue-210/execution.md) records the observer paths. The [deformation checkpoint](docs/research/issue-210/deformation.md) records the generic and concrete witness boundaries.
+The [analytic checkpoint](docs/research/issue-210/analytic.md) records the section and MEL splits. The [live module and role index](docs/research/issue-210/live-module-map.csv) and [algebraic checkpoint](docs/research/issue-210/algebraic.md) record the topical paths. The [CRT root migration](docs/research/issue-210/crt-root.md) gives the import and file map. The [Issue #210 assessment](docs/research/issue-210/README.md) records the baseline module map. The [execution migration](docs/research/issue-210/execution.md) records the observer paths. The [deformation checkpoint](docs/research/issue-210/deformation.md) records the generic and concrete witness boundaries.
 
 | Use | Import |
 | --- | --- |
-| Assignment gluing and boundaries | `CRT.Pushout`, `CRT.Sections`, `CRT.HolomorphicSections` |
-| Ranked analytic witnesses and cost | `CRT.PrincipalEML`, `CRT.PrincipalEMLLogDiskPower`, `CRT.MulExpLog` |
+| Assignment gluing and boundaries | `CRT.Pushout`, `CRT.Sections`, `CRT.Analytic.Sections` |
+| Ranked analytic witnesses and cost | `CRT.Analytic.EML.Principal`, `CRT.Analytic.EML.Results.LogDiskPower`, `CRT.Analytic.MEL` |
 | Polynomial lifts and specialization | `CRT.PolynomialLift`, `CRT.PartitionWitness`, `CRT.Specialization` |
 | Projective charts, graded spans and ramification | [Weighted chart lifts](lean/CRT/Algebraic/Geometry/WeightedChartLiftCost.lean), [graded support](lean/CRT/Algebraic/Geometry/GradedChartSupport.lean), [input-lift obstructions](lean/CRT/Algebraic/Deformation/Ramification.lean) |
 | Affine boundary and family theory | `CRT.Algebraic.Affine` |
