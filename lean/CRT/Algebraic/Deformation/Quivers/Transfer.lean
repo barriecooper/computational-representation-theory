@@ -1,6 +1,6 @@
 module
 
-public import CRT.PresentationContraction
+public import CRT.Transformations.PresentationContraction
 public import CRT.Algebraic.Deformation.SlotForms
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.Algebra.Ring.GeomSum

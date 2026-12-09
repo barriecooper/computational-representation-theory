@@ -1,6 +1,6 @@
 module
 
-public import CRT.PolynomialCircuit
+public import CRT.Representations.Sections.PolynomialCircuit
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 
 @[expose] public section

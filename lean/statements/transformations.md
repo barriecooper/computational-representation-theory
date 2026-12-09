@@ -4,7 +4,7 @@
 
 ## Algebraic polynomial lifts
 
-[PolynomialLift.lean](../CRT/PolynomialLift.lean) fixes a square residual
+[PolynomialLift.lean](../CRT/Transformations/PolynomialLift.lean) fixes a square residual
 $F$ over $\mathbb C$ with variables $x,y_1,\ldots,y_m$. The Jacobian $J=D_yF$,
 determinant $\Delta=\det J$ and partial $F_x$ are formed in the base ring.
 The two ambient rings rename the base variables and adjoin independent
@@ -21,7 +21,7 @@ and uses $BJ=I$ to obtain $JB=I$ over $\mathbb C$, so $D_U F=0$ there.
 Analytic germ correspondence is covered by the
 [reviewed mathematical argument](../../docs/mathematics/transformations/regular-implicit-differential-presentations.md#local-correspondence).
 
-[PolynomialLiftDegree.lean](../CRT/PolynomialLiftDegree.lean) bounds
+[PolynomialLiftDegree.lean](../CRT/Transformations/PolynomialLiftDegree.lean) bounds
 total degree componentwise. For $m\ge1$ and $\deg F_i\le d$ with $d\ge2$,
 put $a=m(d-1)$. The determinant and adjugate bounds are $a$ and
 $(m-1)(d-1)$, respectively. The reciprocal velocity and slope bounds are
@@ -38,7 +38,7 @@ degree at most one. General constant-pivot reductions remain deferred.
 
 ## Ordered block polynomial lifts
 
-[BlockPolynomialLift.lean](../CRT/BlockPolynomialLift.lean) fixes finitely
+[BlockPolynomialLift.lean](../CRT/Transformations/BlockPolynomialLift.lean) fixes finitely
 many blocks in a supplied topological order. Coordinates are tagged by block, and
 the input and auxiliary coordinates embed by the two injections into a sum.
 The support condition on each residual permits the input, its own block and
@@ -52,7 +52,7 @@ identities use the full ambient derivation, including auxiliary directions.
 The two `eval_…_residual` theorems show that the evaluated residual
 derivative vanishes wherever the corresponding evaluated defect vanishes.
 
-[BlockPolynomialLiftDegree.lean](../CRT/BlockPolynomialLiftDegree.lean)
+[BlockPolynomialLiftDegree.lean](../CRT/Transformations/BlockPolynomialLiftDegree.lean)
 checks the exact raw coordinate count in `card_ambient`. `degree_velocity`
 bounds each velocity by `bound`, with weights $s_iq_i+1$ or $q_i+1$ and
 parent maximum including zero. Here block $i$ has $s_i$ coordinates and
@@ -62,13 +62,13 @@ positive degree $\delta_i$ and $q_i+1+L_i$ for inverse updates when $q_i>0$.
 All auxiliary coordinates are retained in this construction. Omitting a
 constant pivot requires a separate invariant substitution proof.
 
-[IndependentPairProfiles.lean](../CRT/IndependentPairProfiles.lean) checks
+[IndependentPairProfiles.lean](../CRT/Transformations/IndependentPairProfiles.lean) checks
 the six-pair counts and nondominance in the mixed group model with the reviewed
 degree labels $4g+1$ and $3$ for reciprocal and inverse groups of $g$ pairs.
 The label comparison quantifies over all lists of nonempty groups covering
 six pairs. Its scope is the stated construction family.
 
-[IndependentPairDegree.lean](../CRT/IndependentPairDegree.lean) proves
+[IndependentPairDegree.lean](../CRT/Transformations/IndependentPairDegree.lean) proves
 exact degree $4g+1$ for the expanded reciprocal update when $g>0$.
 Specializing one $v$ to zero and all other variables to a single variable
 leaves one term of strictly highest degree. The proof also bounds every
@@ -81,26 +81,26 @@ remain reviewed mathematical calculations.
 
 ## Based presentation contractions
 
-[`Contraction`](../CRT/PresentationContraction.lean#L20) packages maps
+[`Contraction`](../CRT/Transformations/PresentationContraction.lean#L20) packages maps
 in both directions, the two split identities and an endpoint homotopy for
-rectangular matrices over a commutative ring. [`Contraction.trans_assoc`](../CRT/PresentationContraction.lean#L87)
-and [`Contraction.map_trans`](../CRT/PresentationContraction.lean#L116)
+rectangular matrices over a commutative ring. [`Contraction.trans_assoc`](../CRT/Transformations/PresentationContraction.lean#L87)
+and [`Contraction.map_trans`](../CRT/Transformations/PresentationContraction.lean#L116)
 check composition and entrywise base change. The constructors are
-[`rowChange`](../CRT/PresentationContraction.lean#L125),
-[`schur`](../CRT/PresentationContraction.lean#L193) and
-[`append`](../CRT/PresentationContraction.lean#L209), with supplied
-inverses where required. [`ChargedOperation.counts_append`](../CRT/PresentationContraction.lean#L291)
-and [`counts_output_sum`](../CRT/PresentationContraction.lean#L299) concern
+[`rowChange`](../CRT/Transformations/PresentationContraction.lean#L125),
+[`schur`](../CRT/Transformations/PresentationContraction.lean#L193) and
+[`append`](../CRT/Transformations/PresentationContraction.lean#L209), with supplied
+inverses where required. [`ChargedOperation.counts_append`](../CRT/Transformations/PresentationContraction.lean#L291)
+and [`counts_output_sum`](../CRT/Transformations/PresentationContraction.lean#L299) concern
 operand-erased operation lists. The nonlinear graph comparison and full
 schedules are reviewed prose. [Mathematical scope](../../docs/mathematics/transformations/presentation-contraction-composition.md) · [Acceptance](https://github.com/barriecooper/computational-representation-theory/issues/86#issuecomment-7344599900)
 
 ## Reciprocal partition transport
 
 For a fixed independent-pair partition over a commutative ring with the
-specified determinant units, [`fiberEquiv`](../CRT/PartitionWitness.lean#L23)
+specified determinant units, [`fiberEquiv`](../CRT/Transformations/PartitionWitness.lean#L23)
 keeps retained pair values fixed. The common localization, corrected
 polynomial representatives and selected evaluated chain maps and homotopies
-have separate certificates. [`partitionTransportCharge_eq`](../CRT/PartitionWitness.lean#L133)
+have separate certificates. [`partitionTransportCharge_eq`](../CRT/Transformations/PartitionWitness.lean#L133)
 charges $4n$ multiplications for the two ordered reconstructions with
 supplied determinants and reciprocals. Preparation, inverse generation,
 Jacobian and homotopy application have separate schedules and costs.
@@ -108,7 +108,7 @@ Jacobian and homotopy application have separate schedules and costs.
 
 ## Specialization and reciprocal obstructions
 
-The module [CRT.Specialization](../CRT/Specialization.lean) checks coefficient
+The module [CRT.Transformations.Specialization](../CRT/Transformations/Specialization.lean) checks coefficient
 specialization of polynomial readings, residuals and evaluated Jacobians.
 The scaled-row example gives extra solutions at zero and the duplicated row
 has a cokernel obstruction despite identical solutions. The graph append

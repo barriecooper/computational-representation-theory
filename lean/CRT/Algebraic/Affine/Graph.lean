@@ -1,6 +1,6 @@
 module
 
-public import CRT.Syntax
+public import CRT.Foundations.Presentations.Syntax
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.LinearAlgebra.Quotient.Basic
 import Mathlib.Tactic.Abel

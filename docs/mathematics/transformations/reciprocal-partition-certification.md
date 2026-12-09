@@ -23,20 +23,20 @@ At the Issue #102 baseline, the connected $x^8$ example was reviewed prose. PR #
 Run from `lean/` with Lean 4.36.0:
 
 ```sh
-lake build CRT.ReciprocalPartition
-lake build CRT.ReciprocalResidual
-lake build CRT.ReciprocalDifferential
-lake build CRT.ReciprocalSchedule
-lake build CRT.ReciprocalCompiler
-lake build CRT.WitnessBudget
-lake build CRT.ReciprocalBudget
-lake build CRT.ReciprocalLocalization
-lake build CRT.ReciprocalComparison
-lake build CRT.ReciprocalEndpoints
-lake build CRT.PartitionSchedule
-lake build CRT.ReciprocalKernels
-lake build CRT.BasedWitness
-lake build CRT.PartitionWitness
+lake build CRT.Transformations.Reciprocal.Partition
+lake build CRT.Transformations.Reciprocal.Residual
+lake build CRT.Transformations.Reciprocal.Differential
+lake build CRT.Transformations.Reciprocal.Schedule
+lake build CRT.Transformations.Reciprocal.Compiler
+lake build CRT.Representations.Sections.WitnessBudget
+lake build CRT.Transformations.Reciprocal.Budget
+lake build CRT.Transformations.Reciprocal.Localization
+lake build CRT.Transformations.Reciprocal.Comparison
+lake build CRT.Transformations.Reciprocal.Endpoints
+lake build CRT.Transformations.PartitionSchedule
+lake build CRT.Transformations.Reciprocal.Kernels
+lake build CRT.Representations.Sections.BasedWitness
+lake build CRT.Transformations.PartitionWitness
 lake build
 lake env lean Audit.lean
 git diff --exit-code acdaab507cdce6771d98c3bf9ef4bfd94b68f518 -- lean-toolchain lake-manifest.json

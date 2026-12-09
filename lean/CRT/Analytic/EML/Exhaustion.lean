@@ -1,7 +1,7 @@
 module
 
 public import CRT.Analytic.EML.Results.DiskPower
-public import CRT.IntrinsicCost
+public import CRT.Representations.Sections.IntrinsicCost
 public import Mathlib.Data.Fintype.Sort
 public import Mathlib.Order.Prod.Lex.Basic
 

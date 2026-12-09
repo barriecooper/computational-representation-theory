@@ -1,10 +1,10 @@
 module
 
-public import CRT.PushoutExamples
-public import CRT.CostExamples
-public import CRT.CompositionExample
-public import CRT.OperandDAGExamples
-public import CRT.UnfoldingExamples
+public import CRT.Examples.Foundations.Presentations.PushoutExamples
+public import CRT.Examples.Foundations.Presentations.CostExamples
+public import CRT.Examples.Foundations.Presentations.CompositionExample
+public import CRT.Examples.Representations.Unfolding.OperandDAGExamples
+public import CRT.Examples.Representations.Unfolding.UnfoldingExamples
 public import CRT.Examples.Analytic.EML.Examples
 public import CRT.Examples.Analytic.EML.ScalarExamples
 public import CRT.Examples.Analytic.EML.ScaleExamples
@@ -20,21 +20,21 @@ public import CRT.Analytic.EML.Results.LogDiskPower
 public import CRT.Analytic.EML.Boundary
 public import CRT.Analytic.EML.Exhaustion
 
-public import CRT.PolynomialLift
-public import CRT.PolynomialLiftDegree
+public import CRT.Transformations.PolynomialLift
+public import CRT.Transformations.PolynomialLiftDegree
 
-public import CRT.BlockPolynomialLift
-public import CRT.BlockPolynomialLiftDegree
-public import CRT.IndependentPairProfiles
-public import CRT.IndependentPairDegree
+public import CRT.Transformations.BlockPolynomialLift
+public import CRT.Transformations.BlockPolynomialLiftDegree
+public import CRT.Transformations.IndependentPairProfiles
+public import CRT.Transformations.IndependentPairDegree
 
-public import CRT.PresentationContraction
+public import CRT.Transformations.PresentationContraction
 
-public import CRT.Sections
-public import CRT.IntrinsicCost
+public import CRT.Representations.Sections.Core
+public import CRT.Representations.Sections.IntrinsicCost
 public import CRT.Analytic.Sections.Results.LogIdentity
-public import CRT.PolynomialCircuit
-public import CRT.PolynomialLocalGlobal
+public import CRT.Representations.Sections.PolynomialCircuit
+public import CRT.Representations.Sections.PolynomialLocalGlobal
 public import CRT.Analytic.MEL.PowerCost
 public import CRT.Analytic.MEL
 public import CRT.Analytic.MEL.Results.PowerEight
@@ -61,11 +61,11 @@ public import CRT.Algebraic.Deformation.Results.JointSquare
 public import CRT.Algebraic.Deformation.Ramification
 public import CRT.Algebraic.Geometry.Results.ChartObstructionGluing
 public import CRT.Analytic.MEL.LogCopyCoherence
-public import CRT.DiamondHom
-public import CRT.DiamondPathAlgebra
-public import CRT.DiamondSourceResolution
-public import CRT.DiamondSimpleHom
-public import CRT.DiamondDualChecks
+public import CRT.Homological.Quivers.Results.Diamond.Hom
+public import CRT.Homological.Quivers.Results.Diamond.PathAlgebra
+public import CRT.Homological.Quivers.Results.Diamond.SourceResolution
+public import CRT.Homological.Quivers.Results.Diamond.SimpleHom
+public import CRT.Homological.Quivers.Results.Diamond.DualChecks
 public import CRT.Controls.Analytic.MEL.MultivariateControls
 public import CRT.Analytic.MEL.Results.AnnulusControl
 public import CRT.Analytic.MEL.Results.ThreeGateRigidity
@@ -99,19 +99,25 @@ public import CRT.AffineClassificationControls
 public import CRT.AffineRowControls
 public import CRT.SATSummary
 
-public import CRT.ReciprocalPartition
-public import CRT.ReciprocalResidual
-public import CRT.ReciprocalDifferential
-public import CRT.ReciprocalSchedule
-public import CRT.WitnessBudget
-public import CRT.ReciprocalBudget
-public import CRT.ReciprocalLocalization
-public import CRT.ReciprocalComparison
-public import CRT.ReciprocalEndpoints
-public import CRT.PartitionSchedule
-public import CRT.BasedWitness
-public import CRT.PartitionWitness
-public import CRT.ReciprocalKernels
-public import CRT.ReciprocalCompiler
+public import CRT.Transformations.Reciprocal.Partition
+public import CRT.Transformations.Reciprocal.Residual
+public import CRT.Transformations.Reciprocal.Differential
+public import CRT.Transformations.Reciprocal.Schedule
+public import CRT.Representations.Sections.WitnessBudget
+public import CRT.Transformations.Reciprocal.Budget
+public import CRT.Transformations.Reciprocal.Localization
+public import CRT.Transformations.Reciprocal.Comparison
+public import CRT.Transformations.Reciprocal.Endpoints
+public import CRT.Transformations.PartitionSchedule
+public import CRT.Representations.Sections.BasedWitness
+public import CRT.Transformations.PartitionWitness
+public import CRT.Transformations.Reciprocal.Kernels
+public import CRT.Transformations.Reciprocal.Compiler
 
-public import CRT.Specialization
+public import CRT.Transformations.Specialization
+public import CRT.Representations.Gluing.Budget
+public import CRT.Representations.Sections.PolynomialGluing
+public import CRT.Analytic.Sections.ReadoutGluing
+public import CRT.Analytic.Sections.Results.LogReadout
+public import CRT.Foundations.Presentations
+public import CRT.Representations.Sections

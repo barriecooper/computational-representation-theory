@@ -1,8 +1,8 @@
 module
 
-public import CRT.OperandDAG
-public import CRT.Sections
-public import CRT.IntrinsicCost
+public import CRT.Foundations.DAG.Syntax
+public import CRT.Representations.Sections.Core
+public import CRT.Representations.Sections.IntrinsicCost
 public import Std.Sat.CNF.Sat
 import Mathlib.Tactic.FinCases
 

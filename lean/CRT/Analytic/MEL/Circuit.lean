@@ -1,7 +1,7 @@
 module
 
-public import CRT.IntrinsicCost
-public import CRT.OperandDAG
+public import CRT.Representations.Sections.IntrinsicCost
+public import CRT.Foundations.DAG.Syntax
 public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 
 @[expose] public section

@@ -1,0 +1,13 @@
+phase,probe,trial,initialize_s,open_to_goal_s,open_to_ready_diagnostics_s,edit_to_goal_s,process_tree_rss_KiB,open_to_first_diagnostics_s,equal_goal
+before,CompositionExample,1,0.630,26.460,2.043,0.739,2177724,0.239,true
+before,CompositionExample,2,0.681,4.608,2.064,1.225,1961792,0.253,true
+before,CompositionExample,3,0.822,4.757,2.040,1.108,1940052,0.242,true
+before,DiamondProjectiveColumns,1,2.146,7.724,2.155,5.791,2121540,0.348,true
+before,DiamondProjectiveColumns,2,2.341,6.345,2.063,5.578,2016912,0.267,true
+before,DiamondProjectiveColumns,3,0.839,8.595,2.122,4.441,2093736,0.320,true
+after,CompositionExample,1,0.751,2.367,2.136,0.196,1310236,0.255,true
+after,CompositionExample,2,0.775,2.700,2.052,0.899,1357732,0.249,true
+after,CompositionExample,3,0.815,2.968,2.104,0.876,1364928,0.243,true
+after,DiamondProjectiveColumns,1,1.426,3.384,2.084,0.600,1397376,0.291,true
+after,DiamondProjectiveColumns,2,0.667,2.344,2.040,0.217,1340660,0.239,true
+after,DiamondProjectiveColumns,3,0.610,2.439,2.047,0.173,1365744,0.247,true
