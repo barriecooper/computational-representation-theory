@@ -3,7 +3,7 @@ module
 public import CRT.Analytic.MEL.PuncturedClassification
 public import CRT.Analytic.MEL.PowerLowerBounds
 public import CRT.Analytic.MEL.Results.PowerEightUpper
-public import CRT.PolynomialLocalGlobal
+public import CRT.Representations.Sections.PolynomialLocalGlobal
 
 @[expose] public section
 

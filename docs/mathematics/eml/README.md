@@ -1,6 +1,6 @@
 # Domain-dependent EML complexity
 
-Fix a class of admissible circuits and count their stored gates. Lean defines intrinsic cost as an infimum in the extended naturals over witnesses defined on the whole domain. A nonempty witness class has an attained minimum because stored costs are natural numbers. The empty class has infimum infinity. Point cost is the infimum over open neighbourhoods within the domain, and local cost is the supremum of point costs (zero on an empty domain). Each point can use its own neighbourhood and circuit. [Cost definitions and finite-budget characterization](../../../lean/CRT/IntrinsicCost.lean#L30)
+Fix a class of admissible circuits and count their stored gates. Lean defines intrinsic cost as an infimum in the extended naturals over witnesses defined on the whole domain. A nonempty witness class has an attained minimum because stored costs are natural numbers. The empty class has infimum infinity. Point cost is the infimum over open neighbourhoods within the domain, and local cost is the supremum of point costs (zero on an empty domain). Each point can use its own neighbourhood and circuit. [Cost definitions and finite-budget characterization](../../../lean/CRT/Representations/Sections/IntrinsicCost.lean#L30)
 
 ## Two local gates and three global gates for $x^8$
 

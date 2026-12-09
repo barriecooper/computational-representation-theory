@@ -1,6 +1,6 @@
 module
 
-public import CRT.OperandDAG
+public import CRT.Foundations.DAG.Syntax
 public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 public import Mathlib.Analysis.SpecialFunctions.Complex.Log
 

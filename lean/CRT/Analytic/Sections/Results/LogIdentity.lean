@@ -1,6 +1,6 @@
 module
 
-public import CRT.IntrinsicCost
+public import CRT.Representations.Sections.IntrinsicCost
 public import CRT.Analytic.Sections.Results.PuncturedLog
 
 @[expose] public section

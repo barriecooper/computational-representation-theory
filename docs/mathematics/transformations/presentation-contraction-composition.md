@@ -107,7 +107,7 @@ original matrices and their inverses are defined.
 
 ## M3. Checked block instances
 
-In [PresentationContraction.lean](../../../lean/CRT/PresentationContraction.lean),
+In [PresentationContraction.lean](../../../lean/CRT/Transformations/PresentationContraction.lean),
 `Contraction` is indexed by two rectangular matrices. Coordinate types are
 finite with decidable equality. Ordered presentations can use `Fin`
 and ordered concatenation can use sum types. The following three

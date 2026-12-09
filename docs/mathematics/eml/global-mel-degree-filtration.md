@@ -58,7 +58,7 @@ For $m=2^n$ and every point of $`\mathbb C^*`$, choose a neighbourhood with a ho
 - A scaled exponential of a scaled leaf is entire and nowhere zero. Equality on an open set would extend to the plane and contradict the zero of $z^m$ at zero.
 - For a log gate read with output scale $\mu\ne0$, equality would imply $\exp(z^m/\mu)=G(z)$ on the open set, with $G(z)$ a scaled leaf. Both sides extend to entire functions, hence equality would hold everywhere. A coordinate leaf gives $G(0)=0$, which is impossible. A scalar leaf gives a constant, whereas $\exp(z^m/\mu)$ has derivative nonzero at $1$.
 
-If the lone stored gate is unreachable, its readout is a leaf. The exclusions therefore cover the full competing class. For $n\ge2$ every point cost is two, and their supremum, the local cost in [IntrinsicCost](../../../lean/CRT/IntrinsicCost.lean), is two. For $n=1$ a single squaring is optimal locally and globally by the leaf exclusion. For $n=0$ the identity leaf costs zero.
+If the lone stored gate is unreachable, its readout is a leaf. The exclusions therefore cover the full competing class. For $n\ge2$ every point cost is two, and their supremum, the local cost in [IntrinsicCost](../../../lean/CRT/Representations/Sections/IntrinsicCost.lean), is two. For $n=1$ a single squaring is optimal locally and globally by the leaf exclusion. For $n=0$ the identity leaf costs zero.
 
 ## Controls, provenance and certification boundary
 

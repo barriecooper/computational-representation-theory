@@ -1,7 +1,7 @@
 module
 
 public import CRT.Algebraic.Affine.Interface
-public import CRT.Composition
+public import CRT.Representations.Gluing.Composition
 
 @[expose] public section
 

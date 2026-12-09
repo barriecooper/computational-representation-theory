@@ -1,0 +1,237 @@
+/- Compare two same-pin compiled CRT roots. Run with `lake env lean --run`. -/
+import Lean
+
+open Lean
+
+private def readMoves (file : System.FilePath) : IO (NameMap Name) := do
+  let rows ← IO.FS.lines file
+  let mut moves : NameMap Name := {}
+  for row in rows[1:] do
+    let [old, new, _, _] := row.splitOn "," |
+      throw (IO.userError s!"Malformed module mapping: {row}")
+    moves := moves.insert old.toName new.toName
+  return moves
+
+private def moveModule (moves : NameMap Name) (name : Name) : Name :=
+  (moves.find? name).getD name
+
+private def movePrivate (moves : NameMap Name) (name : Name) : Name :=
+  moves.toList.foldl (fun n (old, new) =>
+    n.replacePrefix (Name.mkNum (Lean.privateHeader ++ old) 0) (Name.mkNum (Lean.privateHeader ++ new) 0)) name
+
+private structure SplitOwner where
+  oldModule : Name
+  newModule : Name
+  declaration : Name
+  deriving Inhabited
+
+private def readSplits (file : System.FilePath) : IO (Array SplitOwner) := do
+  let rows ← IO.FS.lines file
+  rows[1:].toArray.mapM fun row =>
+    match row.splitOn "," with
+    | [old, new, decl, _] => pure ⟨old.toName, new.toName, decl.toName⟩
+    | _ => throw (IO.userError s!"Malformed split declaration row: {row}")
+
+private def readGenerated (file : System.FilePath) : IO (NameMap (Name × Name)) := do
+  let rows ← IO.FS.lines file
+  let mut mappings : NameMap (Name × Name) := {}
+  for row in rows[1:] do
+    let [old, new, mod, _] := row.splitOn "," |
+      throw (IO.userError s!"Malformed generated mapping: {row}")
+    let key := if old.isEmpty then Name.num Name.anonymous mappings.toList.length else old.toName
+    mappings := mappings.insert key (new.toName, mod.toName)
+  return mappings
+
+private def moveExpr (names : NameMap Name) (expr : Expr) : Expr :=
+  expr.replace fun
+    | .const name levels => (names.find? name).map (.const · levels)
+    | _ => none
+
+private def binderLabels : Expr → List (Name × BinderInfo)
+  | .forallE name _ body info => (name.eraseMacroScopes, info) :: binderLabels body
+  | _ => []
+
+private partial def unlabelBinders (type : Expr) : Expr :=
+  type.replace fun
+    | .forallE _ domain body info =>
+      some (.forallE Name.anonymous (unlabelBinders domain) (unlabelBinders body) info)
+    | .lam _ domain body info =>
+      some (.lam Name.anonymous (unlabelBinders domain) (unlabelBinders body) info)
+    | .letE _ domain value body nondep =>
+      some (.letE Name.anonymous (unlabelBinders domain) (unlabelBinders value)
+        (unlabelBinders body) nondep)
+    | _ => none
+
+private def canonicalType (info : ConstantInfo) (type : Expr) : Expr :=
+  let levels := (List.range info.levelParams.length).map
+    (fun i => Level.param (.num (Name.mkSimple "universe") i))
+  unlabelBinders (type.instantiateLevelParams info.levelParams levels)
+
+private def kind : ConstantInfo → Nat
+  | .axiomInfo _ => 0
+  | .defnInfo _ => 1
+  | .thmInfo _ => 2
+  | .opaqueInfo _ => 3
+  | .quotInfo _ => 4
+  | .inductInfo _ => 5
+  | .ctorInfo _ => 6
+  | .recInfo _ => 7
+
+private def owner (env : Environment) (name : Name) : Option Name := do
+  let idx ← env.getModuleIdxFor? name
+  env.header.moduleNames[idx]?
+
+private def inProject (env : Environment) (root name : Name) : Bool :=
+  (owner env name).any (root.isPrefixOf ·)
+
+private def declarationTarget (moves : NameMap Name) (splits : Array SplitOwner)
+    (generated : NameMap (Name × Name))
+    (owner name : Name) : Name × Name :=
+  if let some target := generated.find? name then target else
+  let human := (privateToUserName? name).getD name
+  let candidates := splits.filter (fun row =>
+    row.oldModule == owner && row.declaration.isPrefixOf human)
+  let found := candidates.foldl (fun (best : Option SplitOwner) entry =>
+    if best.any (fun current => current.declaration.toString.length >= entry.declaration.toString.length)
+    then best else some entry) none
+  match found with
+  | some entry =>
+    let successor := name.replacePrefix (Name.mkNum (Lean.privateHeader ++ owner) 0)
+      (Name.mkNum (Lean.privateHeader ++ entry.newModule) 0)
+    (successor, entry.newModule)
+  | none => (movePrivate moves name, moveModule moves owner)
+
+private def check (before after : Environment) (moves : NameMap Name) (splits : Array SplitOwner)
+    (generated : NameMap (Name × Name)) : IO Unit := do
+  let mut privateNames : NameMap Name := {}
+  for (name, _) in before.constants.toList do
+    unless inProject before `CRT name do continue
+    let some mod := owner before name | throw (IO.userError s!"Missing owner: {name}")
+    let (target, _) := declarationTarget moves splits generated mod name
+    if target != name then privateNames := privateNames.insert name target
+  let beforePublic := before.setExporting true
+  let afterPublic := after.setExporting true
+  let mut publicCount := 0
+  let mut privateCount := 0
+  let mut renamed := 0
+  let mut bodyCount := 0
+  let mut typeMetadata := 0
+  let mut bodyMetadata := 0
+  for (name, old) in before.constants.toList do
+    unless inProject before `CRT name do continue
+    let some mod := owner before name | throw (IO.userError s!"Missing owner: {name}")
+    let (target, expectedOwner) := declarationTarget moves splits generated mod name
+    let some new := after.find? target | throw (IO.userError s!"Missing declaration: {name}")
+    unless owner after target == some expectedOwner do
+      throw (IO.userError s!"Changed defining module: {name}. Before {owner before name}, after {owner after target}")
+    unless old.levelParams.length == new.levelParams.length && kind old == kind new do
+      throw (IO.userError s!"Changed parameter arity or kind: {name}")
+    unless (beforePublic.find? name).isSome == (afterPublic.find? target).isSome do
+      throw (IO.userError s!"Changed visibility: {name}")
+    if isPrivateName name then privateCount := privateCount + 1
+    else
+      publicCount := publicCount + 1
+      unless binderLabels old.type == binderLabels new.type do
+        throw (IO.userError s!"Changed public binder names or annotations: {name}")
+    if name != target then renamed := renamed + 1
+    unless old.levelParams == new.levelParams && old.type.equal new.type do
+      unless (canonicalType old (moveExpr privateNames old.type)).equal (canonicalType new new.type) do
+        throw (IO.userError s!"Changed type: {name} -> {target}\nold: {old.type.dbgToString}\nnew: {new.type.dbgToString}")
+      typeMetadata := typeMetadata + 1
+    if kind old == 1 || kind old == 3 then
+      let some oldBody := old.value? true | throw (IO.userError s!"Missing baseline body: {name}")
+      let some newBody := new.value? true | throw (IO.userError s!"Missing successor body: {name}")
+      unless old.levelParams == new.levelParams && oldBody.equal newBody do
+        let oldCanonical := canonicalType old (moveExpr privateNames oldBody)
+        let newCanonical := canonicalType new newBody
+        if oldCanonical.equal newCanonical then
+          bodyMetadata := bodyMetadata + 1
+        else
+          throw (IO.userError s!"Changed definition body: {name}")
+      bodyCount := bodyCount + 1
+  let afterCount := after.constants.toList.countP (fun (name, _) => inProject after `CRT name)
+  let mut extras := 0
+  for (key, (extra, mod)) in generated.toList do
+    let .num .anonymous _ := key | continue
+    let some info := after.find? extra | throw (IO.userError s!"Missing generated declaration: {extra}")
+    unless (before.find? extra).isNone && owner after extra == some mod &&
+        (kind info == 1 || kind info == 2) do
+      throw (IO.userError s!"Unexpected generated metadata: {extra}")
+    extras := extras + 1
+  unless afterCount == publicCount + privateCount + extras do
+    throw (IO.userError s!"Declaration count changed: {afterCount}")
+  IO.println s!"Compared {publicCount} public and {privateCount} private declarations and {bodyCount} definition bodies."
+  IO.println s!"Mapped {renamed} generated names. Canonicalized {typeMetadata} types and {bodyMetadata} bodies."
+
+private def checkImports (before after : Environment) (moves : NameMap Name) : IO Unit := do
+  let splitSources := #[`CRT.CompositionCost]
+  let narrowed := #[`CRT, `CRT.CompositionExample, `CRT.DiamondProjectiveColumns,
+    `CRT.DiamondSimpleAugmentation, `CRT.DiamondSimpleHom]
+  let mut count := 0
+  let mut verifiedImports := 0
+  let mut successor : NameMap (Array Import) := {}
+  for i in [:after.header.moduleNames.size] do
+    successor := successor.insert after.header.moduleNames[i]! after.header.moduleData[i]!.imports
+  for i in [:before.header.moduleNames.size] do
+    let name := before.header.moduleNames[i]!
+    unless (`CRT).isPrefixOf name && !splitSources.contains name do continue
+    let some imports := successor.find? (moveModule moves name) |
+      throw (IO.userError s!"Missing module: {name}")
+    let expected := before.header.moduleData[i]!.imports.map fun edge =>
+      { edge with module := moveModule moves edge.module }
+    if narrowed.contains name then
+      IO.println s!"Explicit import changes for {name}; successor project imports:"
+      if name != `CRT then
+        IO.println (imports.filter ((`CRT).isPrefixOf ·.module) |>.map reprStr)
+    else
+      unless expected.map reprStr == imports.map reprStr do
+        throw (IO.userError s!"Changed compiler import edges: {name}")
+      verifiedImports := verifiedImports + imports.size
+    count := count + 1
+  let successorCount := after.header.moduleNames.countP ((`CRT).isPrefixOf ·)
+  unless count + 9 == successorCount do
+    throw (IO.userError s!"Unexpected project closure: {count} unsplit plus nine new, got {successorCount}")
+  IO.println s!"Compared {count} defining modules and {verifiedImports} direct import records, including flags."
+
+private partial def closure (edges : NameMap (Array Import)) (pending : List Name)
+    (seen : NameSet := {}) : NameSet :=
+  match pending with
+  | [] => seen
+  | name :: tail =>
+    if seen.contains name then closure edges tail seen
+    else
+      let direct := (edges.find? name).getD #[]
+      closure edges (direct.toList.map (·.module) ++ tail) (seen.insert name)
+
+private def printClosures (env : Environment) (roots : List Name) : IO Unit := do
+  let mut edges : NameMap (Array Import) := {}
+  for i in [:env.header.moduleNames.size] do
+    edges := edges.insert env.header.moduleNames[i]! env.header.moduleData[i]!.imports
+  for root in roots do
+    let reached := (closure edges [root]).toList.filter (· != root)
+    let project := reached.countP ((`CRT).isPrefixOf ·)
+    let mathlib := reached.countP ((`Mathlib).isPrefixOf ·)
+    let results := reached.filter (fun n =>
+        n.toString.contains ".Results." || (`CRT.Controls).isPrefixOf n || (`CRT.Examples).isPrefixOf n)
+    let direct := ((edges.find? root).getD #[]).toList.map (·.module) |>.filter ((`CRT).isPrefixOf ·)
+    if root != `CRT then IO.println s!"{root} direct project imports: {direct}"
+    IO.println s!"{root}: {project} project, {reached.length} total, {mathlib} Mathlib, results/controls {results}"
+
+def main (args : List String) : IO Unit := do
+  let [beforeDir, map, splitMap, generatedMap] := args | throw (IO.userError "Expected the baseline olean directory and migration CSV")
+  let moves ← readMoves map
+  let splits ← readSplits splitMap
+  let generated ← readGenerated generatedMap
+  let path ← searchPathRef.get
+  searchPathRef.set (System.FilePath.mk beforeDir :: path)
+  let before ← importModules #[{ module := `CRT }] {}
+  searchPathRef.set path
+  let after ← importModules #[{ module := `CRT }] {}
+  check before after moves splits generated
+  checkImports before after moves
+  let focal := [`CRT.CompositionExample, `CRT.DiamondProjectiveColumns,
+    `CRT.DiamondSimpleAugmentation, `CRT.DiamondSimpleHom, `CRT.PresentationContraction, `CRT]
+  printClosures before (focal ++ [`CRT.CompositionCost])
+  printClosures after (focal.map (moveModule moves) ++ [`CRT.Foundations.Presentations,
+    `CRT.Representations.Sections, `CRT.Representations.Gluing.Budget,
+    `CRT.Homological.ProjectiveColumns, `CRT.Homological.ColumnCharacters, `CRT.Homological.ColumnHom])

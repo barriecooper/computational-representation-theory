@@ -2,7 +2,7 @@ module
 
 public import CRT.Analytic.MEL.Classification
 public import CRT.Analytic.Sections.Log
-public import CRT.PolynomialLocalGlobal
+public import CRT.Representations.Sections.PolynomialLocalGlobal
 
 @[expose] public section
 

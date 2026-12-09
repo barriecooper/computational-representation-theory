@@ -2,7 +2,7 @@ module
 
 public import CRT.Algebraic.Affine.Comparison
 public import CRT.Algebraic.Affine.Incidence
-public import CRT.Specialization
+public import CRT.Transformations.Specialization
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 
 @[expose] public section

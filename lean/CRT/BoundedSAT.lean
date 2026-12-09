@@ -1,7 +1,7 @@
 module
 
 public import Std.Sat.CNF.Sat
-public import CRT.Sections
+public import CRT.Representations.Sections.Core
 public import CRT.Execution.Observers.EventObserver
 public import CRT.Execution.Observers.EventScan
 

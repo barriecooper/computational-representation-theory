@@ -1,8 +1,8 @@
 module
 
 public import CRT.NativePost.PostJoin
-public import CRT.Composition
-public import CRT.Cost
+public import CRT.Representations.Gluing.Composition
+public import CRT.Foundations.Presentations.Cost
 
 @[expose] public section
 

@@ -12,7 +12,7 @@ $$
  A_{vu}=\ell_u M+m_u L.
 $$
 
-Both occurrences count when both forms use the same register. The represented quiver has a permitted arrow for every earlier register slot, including slots with zero arrow maps. This aggregates the two affine forms into one arrow per register pair. The ordered-port incidence model retains the separate references and their positions. [Actual arrow maps and stage indexing](../../../lean/CRT/Algebraic/Deformation/Quivers/Transfer.lean) · [Ordered operand ports](../../../lean/CRT/OperandDAG.lean)
+Both occurrences count when both forms use the same register. The represented quiver has a permitted arrow for every earlier register slot, including slots with zero arrow maps. This aggregates the two affine forms into one arrow per register pair. The ordered-port incidence model retains the separate references and their positions. [Actual arrow maps and stage indexing](../../../lean/CRT/Algebraic/Deformation/Quivers/Transfer.lean) · [Ordered operand ports](../../../lean/CRT/Foundations/DAG/Syntax.lean)
 
 The local coefficient map $B_v$ evaluates the varied forms on the baseline basis and sends them to $(\delta L_{\rm coeff})M+L(\delta M_{\rm coeff})$. A readout has a register map $C$ using its baseline coefficients and a direct coefficient map $D$ using the baseline values. The homogeneous maps $A,C$ are $R$-linear. The coefficient maps $B,D$ are complex-linear on the original scalar slots. They would require scalar extension to be $R$-linear.
 
@@ -23,7 +23,7 @@ The actual chronological register derivative satisfies $\delta R=A\delta R+B\del
  J(\delta c,\delta f)=CSB\,\delta c+D\,\delta f.
 ```
 
-The existing split-contraction interface checks that the register state residual alone contracts to the empty complex with homotopy `S`. In the earlier based equation complex, $I-A$ solves the homogeneous state residuals once sources are supplied. Here the image of the subsequent map to outputs can still be proper. This explains why elimination of state variables does not eliminate coefficient lifting obstructions. [Checked transfer and path recurrence](../../../lean/CRT/Algebraic/Deformation/Quivers/Transfer.lean) · [Based equations and contraction](deformation-and-obstruction.md) · [Presentation contractions](../../../lean/CRT/PresentationContraction.lean)
+The existing split-contraction interface checks that the register state residual alone contracts to the empty complex with homotopy `S`. In the earlier based equation complex, $I-A$ solves the homogeneous state residuals once sources are supplied. Here the image of the subsequent map to outputs can still be proper. This explains why elimination of state variables does not eliminate coefficient lifting obstructions. [Checked transfer and path recurrence](../../../lean/CRT/Algebraic/Deformation/Quivers/Transfer.lean) · [Based equations and contraction](deformation-and-obstruction.md) · [Presentation contractions](../../../lean/CRT/Transformations/PresentationContraction.lean)
 
 ## Information lost by forgetting sources or evaluating inputs
 
