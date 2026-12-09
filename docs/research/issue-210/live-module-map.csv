@@ -17,7 +17,7 @@ Incidence.ProductWitnessAffineTransport,CRT.Algebraic.Deformation.AffineTranspor
 Incidence.ProductWitnessDegree,CRT.Algebraic.Deformation.Degree,lean/CRT/Algebraic/Deformation/Degree.lean,domain theory,
 Incidence.ProductWitnessInputJet,CRT.Algebraic.Deformation.InputJet,lean/CRT/Algebraic/Deformation/InputJet.lean,domain theory,
 Incidence.ProductWitnessJointReplay,CRT.Algebraic.Deformation.JointReplay,lean/CRT/Algebraic/Deformation/JointReplay.lean,domain theory,
-Incidence.ProductWitnessParameter,CRT.Algebraic.Deformation.ParameterFamilies,lean/CRT/Algebraic/Deformation/ParameterFamilies.lean,mixed,generic families and named zero-product witnesses
+Incidence.ProductWitnessParameter,CRT.Algebraic.Deformation.ParameterFamilies,lean/CRT/Algebraic/Deformation/ParameterFamilies.lean,mixed,general coefficient-family jets with named zero-point and ramification witnesses
 Incidence.ProductWitnessIntertwiner,CRT.Algebraic.Deformation.Quivers.Intertwiner,lean/CRT/Algebraic/Deformation/Quivers/Intertwiner.lean,domain theory,register-witness interface used by homological consumers
 Incidence.ProductWitnessQuiver,CRT.Algebraic.Deformation.Quivers.Transfer,lean/CRT/Algebraic/Deformation/Quivers/Transfer.lean,domain theory,register-witness interface used by homological consumers
 Incidence.ProductWitnessRamification,CRT.Algebraic.Deformation.Ramification,lean/CRT/Algebraic/Deformation/Ramification.lean,domain theory,
@@ -79,10 +79,10 @@ Incidence.MulExpLog,CRT.Analytic.MEL.Circuit,lean/CRT/Analytic/MEL/Circuit.lean,
 Incidence.MulExpLog,CRT.Analytic.MEL.Classification,lean/CRT/Analytic/MEL/Classification.lean,domain theory,generic first-layer classification
 Incidence.MELDegree,CRT.Analytic.MEL.Degree,lean/CRT/Analytic/MEL/Degree.lean,domain theory,
 Incidence.MELExponentialFiltration,CRT.Analytic.MEL.ExponentialFiltration,lean/CRT/Analytic/MEL/ExponentialFiltration.lean,domain theory,
-Incidence.MELHolomorphicExtension,CRT.Analytic.MEL.HolomorphicExtension,lean/CRT/Analytic/MEL/HolomorphicExtension.lean,domain theory,
+Incidence.MELHolomorphicExtension,CRT.Analytic.MEL.HolomorphicExtension,lean/CRT/Analytic/MEL/HolomorphicExtension.lean,mixed,Circuit extension statements and named winding obstruction.
 Incidence.MELLogCopyCoherence,CRT.Analytic.MEL.LogCopyCoherence,lean/CRT/Analytic/MEL/LogCopyCoherence.lean,domain theory,
-Incidence.MELMaximalDomains,CRT.Analytic.MEL.MaximalDomains,lean/CRT/Analytic/MEL/MaximalDomains.lean,domain theory,
-Incidence.MELMaximalExtensions,CRT.Analytic.MEL.MaximalExtensions,lean/CRT/Analytic/MEL/MaximalExtensions.lean,domain theory,
+Incidence.MELMaximalDomains,CRT.Analytic.MEL.MaximalDomains,lean/CRT/Analytic/MEL/MaximalDomains.lean,mixed,Connected-domain classification and named slit maximality.
+Incidence.MELMaximalExtensions,CRT.Analytic.MEL.MaximalExtensions,lean/CRT/Analytic/MEL/MaximalExtensions.lean,mixed,General specified-extension framework and named maximal-domain witnesses.
 Incidence.MELMultivariateAugmentation,CRT.Analytic.MEL.MultivariateAugmentation,lean/CRT/Analytic/MEL/MultivariateAugmentation.lean,domain theory,
 Incidence.MELMultivariateCircuit,CRT.Analytic.MEL.MultivariateCircuit,lean/CRT/Analytic/MEL/MultivariateCircuit.lean,domain theory,
 Incidence.MELMultivariateExtension,CRT.Analytic.MEL.MultivariateExtension,lean/CRT/Analytic/MEL/MultivariateExtension.lean,domain theory,
@@ -133,7 +133,7 @@ Incidence.PrincipalEMLScalarExamples,CRT.Examples.Analytic.EML.ScalarExamples,le
 Incidence.PrincipalEMLScaleExamples,CRT.Examples.Analytic.EML.ScaleExamples,lean/CRT/Examples/Analytic/EML/ScaleExamples.lean,motivating example,Retain statement and example links.
 Incidence.BooleanCircuit,CRT.Examples.Boolean.Circuits,lean/CRT/Examples/Boolean/Circuits.lean,worked example,extracted interface or control
 Incidence.Examples.Execution,CRT.Examples.Execution,lean/CRT/Examples/Execution.lean,entry point,explicit worked examples
-Incidence.EventErasureExamples,CRT.Examples.Execution.EventErasureExamples,lean/CRT/Examples/Execution/EventErasureExamples.lean,mixed,Extract only benchmark-required fixtures and proved tariffs. Preserve native benchmark semantics and the named example.
+Incidence.EventErasureExamples,CRT.Examples.Execution.EventErasureExamples,lean/CRT/Examples/Execution/EventErasureExamples.lean,mixed,Worked selective erasure and the countdown fixture and tariffs used by EventErasureBenchmark.
 Incidence.EventExecutionExamples,CRT.Examples.Execution.EventExecutionExamples,lean/CRT/Examples/Execution/EventExecutionExamples.lean,worked application,Keep reusable lemmas if no reverse dependency; Euclid must stay core-only.
 Incidence.CompositionExample,CRT.Examples.Foundations.Presentations.CompositionExample,lean/CRT/Examples/Foundations/Presentations/CompositionExample.lean,worked application,Keep reusable lemmas if no reverse dependency; Euclid must stay core-only.
 Incidence.CostExamples,CRT.Examples.Foundations.Presentations.CostExamples,lean/CRT/Examples/Foundations/Presentations/CostExamples.lean,motivating example,Retain statement and example links.
