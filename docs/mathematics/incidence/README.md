@@ -1,8 +1,10 @@
 # From presentations to observable extension
 
-Split the [shared square](../../../README.md#start-with-a-shared-square) into two equations joined along $u$. A left assignment over input $2$ can glue to a right assignment over $u=4$, giving output $16$. A right assignment over $u=5$ cannot glue, even if another presentation gives the same final output. With unit gate weights and zero vertex weights the glued circuit costs two, since the common wire has zero cost.
+This topic studies typed constraints, how their solutions combine and when a specified solution extends. The [shared square in the introduction](../introduction.md#what-must-agree-when-computations-meet) gives the concrete gluing example.
 
-Repeating this construction $n$ times gives $n$ stored squaring gates. In the checked unfolding, each reference to a shared operand becomes a separate subtree, giving exactly $2^n-1$ operation occurrences. The cost contrast is for unfolding this circuit. [Stored gates](../../../lean/CRT/Examples/Representations/Unfolding/OperandDAGExamples.lean#L40) · [Unfolded count](../../../lean/CRT/Examples/Representations/Unfolding/OperandDAGExamples.lean#L104)
+## Sharing and gluing
+
+Repeating the shared squaring construction $n$ times gives $n$ stored squaring gates. In the checked unfolding, each reference to a shared operand becomes a separate subtree, giving exactly $2^n-1$ operation occurrences. The cost contrast is for unfolding this circuit. [Stored gates](../../../lean/CRT/Examples/Representations/Unfolding/OperandDAGExamples.lean#L40) · [Unfolded count](../../../lean/CRT/Examples/Representations/Unfolding/OperandDAGExamples.lean#L104)
 
 In a finite typed presentation an occurrence has ordered ports, and an assignment includes a witness for each occurrence. Gluing along an interface identifies compatible pairs of assignments, so compatibility is tested on witnesses as well as vertex values. In a fixed type-valued model this comparison is natural in maps of spans. The exact weighted charge is the sum of the two presentation costs less the interface cost when the right leg in the theorem is injective on both vertices and occurrences. [Assignment comparison](../../../lean/CRT/Foundations/Presentations/Pushout.lean#L116) · [Cost identity](../../../lean/CRT/Foundations/Presentations/Cost.lean#L134) · [Checked gluing and transport](../../../lean/statements/incidence.md#compositional-representation-and-charged-gluing)
 

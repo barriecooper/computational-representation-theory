@@ -4,7 +4,7 @@ Finite typed syntax and its ordered incidence ports are distinct from assignment
 
 The `crt` Lake package exposes the aggregate [`CRT` import](lean/CRT.lean). The narrower entry points below are existing modules and carry their ordinary transitive dependencies. [Pinned verification and full statement reference](lean/README.md)
 
-The [mathematical introduction](docs/mathematics/introduction.md) explains why the topics belong together. The [mathematical overview](docs/mathematics/overview.md) and [worked guide](docs/mathematics/README.md) explain the mathematics behind these paths. The [integration record](docs/research/issue-210/integration.md) traces the checked migration from its baseline.
+The [mathematical topic directory](docs/mathematics/README.md) gives the reading paths. Use the [Lean statement index](lean/statements/README.md) for exact hypotheses, the [Lean guide](lean/README.md) for build and downstream use, and the [integration record](docs/research/issue-210/integration.md) for migration evidence.
 
 The [Boolean, SAT and machine checkpoint](docs/research/issue-210/machines.md) maps circuit semantics, solver interfaces and executable controls. The [foundations and homology checkpoint](docs/research/issue-210/foundations.md) maps syntax, witnesses and transformations. The [analytic checkpoint](docs/research/issue-210/analytic.md) records the section and MEL splits. The [live module and role index](docs/research/issue-210/live-module-map.csv) and [algebraic checkpoint](docs/research/issue-210/algebraic.md) record the topical paths. The [CRT root migration](docs/research/issue-210/crt-root.md) gives the import and file map. The [Issue #210 assessment](docs/research/issue-210/README.md) records the baseline module map. The [execution migration](docs/research/issue-210/execution.md) records the observer paths. The [deformation checkpoint](docs/research/issue-210/deformation.md) records the generic and concrete witness boundaries.
 
@@ -25,7 +25,7 @@ The [Boolean, SAT and machine checkpoint](docs/research/issue-210/machines.md) m
 | Worked Euclid and countdown, or the bounded TM0 adapter | `CRT.Examples.Execution`, `CRT.Machines.TM0.Core` |
 | Native bounded Post and encoded SAT | [Construction cost](lean/CRT/Machines/NativePost/ConstructionCost.lean), [shared-prefix joins](lean/statements/execution.md#shared-prefix-joins) |
 
-The [dependency atlas](https://github.com/barriecooper/lean-dependency-atlas) may require separate repository access. Use its extracted Lean dependency information to investigate formal imports and dependencies. The [mathematics guide](docs/mathematics/README.md) follows curated connections between models, examples and open questions.
+The [dependency atlas](https://github.com/barriecooper/lean-dependency-atlas) may require separate repository access. Use its extracted Lean dependency information to investigate formal imports and dependencies. The [mathematical topic directory](docs/mathematics/README.md) follows curated connections between models, examples and open questions.
 
 For executable presentations, define semantic events in the authoritative implementation and derive specialized runners from observer support where the checked staging interfaces apply. Distinguish fuelled transition runs from structural scans. Keep declared tariffs, native measurements and bit-complexity claims separate. [Observer laws](docs/mathematics/execution/event-observer-laws.md)
 

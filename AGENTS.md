@@ -8,6 +8,8 @@ Use the [roadmap and decision map](ROADMAP.md#current-decision-map) for prioriti
 
 Give recorded researcher approval precedence over newer summaries. Record access gaps and ask the researcher to resolve genuine conflicts or missing decisions. Preserve intent, integrity and confidentiality.
 
+For documentation work, follow the [reading-route maintenance guidance](docs/README.md#maintaining-the-reading-routes).
+
 ## Current scope
 
 Use mathematical notes for exploration and the pinned Lean library for approved formalisation. An approved commission can specify implementation and verification on the existing pins. Obtain explicit researcher approval for new implementation scope, dependency pins or CI changes.

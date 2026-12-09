@@ -47,6 +47,10 @@ The adapter projection and the local read/frame invariants are separate
 certificate targets. Generic observer extraction, publication rights and
 granular proof replay remain separate projects.
 
+## Four-step walk
+
+The canonical control starts the five-state walk on input `[1]`. It reports exhaustion with three steps of fuel and acceptance with four. The classification includes the final inspection, even when all fuel has been spent. The same control checks the exact tape and recorded events. [Checked walk and cutoff cases](../../../lean/CRT/Controls/Machines/TM0.lean#L30)
+
 ## Operational tariff
 
 The operational cost interpreters return the machine and observer result

@@ -1,5 +1,7 @@
 # Use and verify the Lean library
 
+For the mathematical reading route, see the [introduction](../docs/mathematics/introduction.md) and [mathematical topic directory](../docs/mathematics/README.md). This guide covers verification and use of the Lean package.
+
 ## Reproduce the verification
 
 Install [Elan](https://github.com/leanprover/elan) and make its `lean` and `lake` shims available on your shell path. With GitHub access to this repository, start from a fresh checkout. Elan selects Lean 4.36.0 from the [toolchain file](lean-toolchain). Lake resolves Mathlib at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` and its dependencies from the [committed manifest](lake-manifest.json).
