@@ -4,48 +4,9 @@ For the mathematical reading route, see the [introduction](../docs/mathematics/i
 
 ## Reproduce the verification
 
-Install [Elan](https://github.com/leanprover/elan) and make its `lean` and `lake` shims available on your shell path. With GitHub access to this repository, start from a fresh checkout. Elan selects Lean 4.36.0 from the [toolchain file](lean-toolchain). Lake resolves Mathlib at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` and its dependencies from the [committed manifest](lake-manifest.json).
+From the repository root, run `scripts/lean-dev setup` and `scripts/lean-dev verify`. Use the [development environment guide](../docs/contributing/development-environment.md) for requirements, state paths, Codex and historical reproduction. Setup and CI read the same [Mathlib cache roots](../scripts/mathlib-cache-roots.txt). The [toolchain](lean-toolchain) and [manifest](lake-manifest.json) pin Lean and the Lake dependencies.
 
-```sh
-git clone https://github.com/barriecooper/computational-representation-theory.git
-cd computational-representation-theory/lean
-lean --version
-lake exe cache get \
-  Mathlib.Basic.Finite.Prod \
-  Mathlib.Basic.Finite.Sum \
-  Mathlib.Basic.Finite.Sigma \
-  Mathlib.SetTheory.Cardinal.Finite \
-  Mathlib.Algebra.Order.BigOperators.Group.Finset \
-  Mathlib.Algebra.BigOperators.Fin \
-  Mathlib.Analysis.SpecialFunctions.Complex.Analytic \
-  Mathlib.Analysis.Complex.Schwarz \
-  Mathlib.Analysis.Complex.HasPrimitives \
-  Mathlib.Computability.TuringMachine.PostTuringMachine \
-  Mathlib.Logic.Equiv.Fin.Basic \
-  Mathlib.Data.ZMod.Basic \
-  Mathlib.LinearAlgebra.Quotient.Basic \
-  Mathlib.Tactic.Abel \
-  Mathlib.Algebra.DualNumber \
-  Mathlib.CategoryTheory.Category.Basic \
-  Mathlib.Algebra.Order.Pi \
-  Mathlib.RingTheory.Localization.Away.Basic \
-  Mathlib.Algebra.MvPolynomial.PDeriv \
-  Mathlib.LinearAlgebra.Matrix.Adjugate \
-  Mathlib.LinearAlgebra.Matrix.NonsingularInverse \
-  Mathlib.Algebra.MvPolynomial.NoZeroDivisors \
-  Mathlib.Data.Matrix.Block \
-  Mathlib.Algebra.MvPolynomial.Funext \
-  Mathlib.Algebra.Polynomial.Expand
-lake build
-lake env lean -DwarningAsError=true Audit.lean
-lake env lean -DwarningAsError=true SATBenchmark.lean
-lake env lean -DwarningAsError=true EventErasureBenchmark.lean
-git diff --exit-code -- lean-toolchain lake-manifest.json
-```
-
-For an exact historical reproduction, check out the commit being reviewed before running the commands in `lean/`. The [CI workflow](../.github/workflows/lean.yml) uses the same cache roots and checks the exact PR head. Lake treats warnings as errors and runs Native Post controls as it compiles their modules. The audit compares the current CRT source inventory with the imported module graph and checks transitive axioms for declarations by defining module, including private and generated declarations, allowing `propext`, `Classical.choice` and `Quot.sound`. The cache fetch is separate from the source build. Record setup and cache acquisition separately from compilation, incremental checks and proof development.
-
-The MEL extension proof uses the same-pin `Mathlib.Analysis.Complex.HasPrimitives` cache root for the entire primitive of the logarithmic derivative. The multivariate checkpoint uses `Mathlib.Algebra.MvPolynomial.Funext` for injectivity of polynomial evaluation. The weighted chart proof uses `Mathlib.Algebra.Polynomial.Expand` to track coefficients under transverse power substitution.
+The [CI workflow](../.github/workflows/lean.yml) verifies the exact PR head. Lake treats warnings as errors and runs Native Post controls as it compiles their modules. The audit compares the current CRT source inventory with the imported module graph and checks transitive axioms for declarations by defining module, including private and generated declarations, allowing `propext`, `Classical.choice` and `Quot.sound`. Record setup and cache acquisition separately from compilation, incremental checks and proof development.
 
 ## Run a small example
 

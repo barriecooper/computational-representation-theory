@@ -1,0 +1,149 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
+cd -- "$script_dir/../lean"
+
+fail() {
+  printf '%s\n' "$*" >&2
+  exit 1
+}
+
+usage() {
+  echo "Usage: scripts/lean-dev {setup|cache|check|verify|exec COMMAND [ARGS...]}"
+}
+
+mode=${1:-}
+case "$mode" in
+  setup|cache|check|verify) [[ $# == 1 ]] || fail "$(usage)" ;;
+  exec) [[ $# -ge 2 ]] || fail "$(usage)" ;;
+  -h|--help) usage; exit 0 ;;
+  *) fail "$(usage)" ;;
+esac
+
+# Resolve overrides before changing into any installer temporary directory.
+# Elan also resolves an existing ordinary installation through HOME.
+export ELAN_HOME=${ELAN_HOME:-"${HOME:?Set HOME or ELAN_HOME}/.elan"}
+export MATHLIB_CACHE_DIR=${MATHLIB_CACHE_DIR:-"${XDG_CACHE_HOME:-${HOME:?Set HOME or MATHLIB_CACHE_DIR}/.cache}/mathlib"}
+case "$ELAN_HOME" in /*) ;; *) fail "ELAN_HOME must be an absolute path." ;; esac
+case "$MATHLIB_CACHE_DIR" in /*) ;; *) fail "MATHLIB_CACHE_DIR must be an absolute path." ;; esac
+export PATH="$ELAN_HOME/bin:$PATH"
+unset LEAN_PATH
+
+toolchain=$(<lean-toolchain)
+elan="$ELAN_HOME/bin/elan"
+# A system Elan may manage the selected ELAN_HOME without installing itself there.
+if [[ ! -x "$elan" ]]; then
+  elan=$(command -v elan || true)
+fi
+
+install_elan() (
+  [[ $(uname -s) == Linux && $(uname -m) == x86_64 ]] ||
+    fail "Automatic Elan installation supports Linux x86_64. Install Elan for this platform and rerun setup."
+  local command
+  for command in curl sha256sum tar mktemp; do
+    command -v "$command" >/dev/null || fail "Elan installation requires $command."
+  done
+  local tmp
+  tmp=$(mktemp -d)
+  trap 'rm -rf -- "$tmp"' EXIT
+  cd -- "$tmp"
+  curl --fail --silent --show-error --location --output elan.tar.gz \
+    https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+  echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz' |
+    sha256sum --check
+  tar -xzf elan.tar.gz elan-init
+  ./elan-init -y --no-modify-path --default-toolchain none
+)
+
+require_elan() {
+  [[ -n "$elan" ]] || fail "Elan is missing. Run scripts/lean-dev setup."
+}
+
+toolchain_installed() {
+  local installed
+  installed=$("$elan" toolchain list) || return
+  awk -v pin="$toolchain" '$1 == pin { found = 1 } END { exit !found }' <<< "$installed"
+}
+
+run_lake() {
+  "$elan" run "$toolchain" lake "$@"
+}
+
+assert_pins() {
+  git diff --exit-code HEAD -- lean-toolchain lake-manifest.json
+}
+
+read_roots() {
+  roots=()
+  local root
+  while IFS= read -r root || [[ -n "$root" ]]; do
+    [[ $root =~ ^Mathlib(\.[A-Za-z0-9_]+)+$ ]] ||
+      fail "Invalid Mathlib cache root in mathlib-cache-roots.txt: $root"
+    roots+=("$root")
+  done < "$script_dir/mathlib-cache-roots.txt"
+  [[ ${#roots[@]} -gt 0 ]] || fail "No Mathlib cache roots listed."
+}
+
+fetch_cache() {
+  run_lake exe cache get "${roots[@]}"
+}
+
+case "$mode" in
+  setup)
+    assert_pins
+    read_roots
+    if [[ -z "$elan" ]]; then
+      time install_elan
+      elan="$ELAN_HOME/bin/elan"
+    fi
+    if ! toolchain_installed; then
+      time "$elan" toolchain install "$toolchain" ||
+        fail "Could not install $toolchain. Check the Lean release access described in the development environment guide."
+    fi
+    if [[ ! -d .lake/packages/mathlib/.lake/build ]] ||
+      ! run_lake --no-build build "${roots[@]/#/+}"; then
+      time fetch_cache
+      time run_lake --no-build build "${roots[@]/#/+}" ||
+        fail "Mathlib cache acquisition left stale or missing root artifacts."
+    fi
+    assert_pins
+    ;;
+  cache)
+    require_elan
+    assert_pins
+    read_roots
+    time fetch_cache
+    assert_pins
+    ;;
+  check)
+    assert_pins
+    require_elan
+    toolchain_installed ||
+      fail "Pinned toolchain $toolchain is missing. Run scripts/lean-dev setup."
+    "$elan" run "$toolchain" lean --version &&
+      run_lake --version ||
+      fail "Lean or Lake is unavailable for $toolchain. Check the Elan installation."
+    [[ -s .lake/build/lib/lean/CRT.olean && -d .lake/packages/mathlib/.lake/build/lib/lean/Mathlib ]] ||
+      fail "Build artifacts are incomplete. Run scripts/lean-dev setup, then scripts/lean-dev verify."
+    echo "Build artifacts are present. Run an incremental build to check freshness."
+    ;;
+  verify)
+    require_elan
+    assert_pins
+    time run_lake build
+    time run_lake env lean -DwarningAsError=true Audit.lean
+    time run_lake build +SATBenchmark +EventErasureBenchmark
+    time run_lake env lean -DwarningAsError=true SATBenchmark.lean
+    time run_lake env lean -DwarningAsError=true EventErasureBenchmark.lean
+    assert_pins
+    ;;
+  exec)
+    shift
+    require_elan
+    assert_pins
+    toolchain_installed ||
+      fail "Pinned toolchain $toolchain is missing. Run scripts/lean-dev setup."
+    exec "$elan" run "$toolchain" "$@"
+    ;;
+esac
