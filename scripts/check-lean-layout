@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+git -C "${1:-.}" ls-files -z -- '*.lean' |
+  while IFS= read -r -d '' source; do
+    case "$source" in
+      lean/CRT/*.lean|lean/CRT.lean|lean/Audit.lean|lean/SATBenchmark.lean|lean/EventErasureBenchmark.lean) ;;
+      *) printf 'Lean source outside verified targets: %s\n' "$source" >&2; exit 1 ;;
+    esac
+  done
