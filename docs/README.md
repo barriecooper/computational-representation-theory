@@ -19,4 +19,6 @@ Give each document an audience and purpose. Introduce concepts before the reader
 
 Keep each detailed calculation in a canonical exposition. Use brief hooks or reminders when they serve a different reader. When a new page supersedes an old treatment, consolidate the overlap, preserve meaningful anchors, and update links without losing historical evidence. Update the terminology index when a significant term is introduced, renamed or changes meaning. Canonical notes and checked definitions give the precise meaning.
 
+Keep the [mathematical introduction](mathematics/introduction.md) stable. Revise it infrequently when a change improves the reader’s path through the ideas. Use the mathematical overview, thematic notes, statement index and evidence index to record new results.
+
 Before review, follow the intended entry routes and check that each deeper link adds detail. Verify formulas, first uses, model assumptions and exact statement links.
