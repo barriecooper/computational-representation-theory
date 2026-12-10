@@ -117,3 +117,6 @@ public import CRT.SAT.Affine.Results.MatrixRecovery
 public import CRT.Controls.Machines.NativePost.Execution
 public import CRT.Controls.Machines.NativePost.Request
 public import CRT.Controls.Machines.NativePost.Encoding
+public import CRT.Representations.Feedback.Boundary
+public import CRT.Examples.Feedback.Controls
+public import CRT.Algebraic.Feedback.RankedComparison

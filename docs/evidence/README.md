@@ -2,6 +2,10 @@
 
 Use this record to trace checked claims to their accepted revisions and to distinguish source inspection, review and pinned verification. Browse the [mathematical topics](../mathematics/README.md) for exposition and the [research notebook](../research/notebook/README.md) for dated decisions. [Documentation guide](../README.md)
 
+## Feedback and finite dynamics
+
+Issue #225 uses the actual quotient and expanded presentations for the Boolean controls, the shared event observer for each delayed tick, and the existing ranked path weighting for comparison. The topical record gives the checked statements, hypotheses, and paper arguments. The checkpoint PR carries the revision-specific verification commands and timings. [Feedback evidence](../mathematics/incidence/feedback.md) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/225)
+
 ## Cold-reader check for the mathematical introduction
 
 For Issue #220, a fresh agent read the draft that became PR #221's initial head `582d379`. It received only the root README path and questions. It was told to follow reader-facing links and skip issue discussions, repository history, notebooks and prepared answers. The questions asked it to reconstruct the central problem, connect the examples, distinguish the circuit and cost models, separate established and open claims, find a reusable theorem and its evidence, and suggest a next question.

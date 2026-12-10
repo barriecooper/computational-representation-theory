@@ -11,6 +11,10 @@ In a finite typed presentation an occurrence has ordered ports, and an assignmen
 For a section of a boundary span the input is fixed and the readout is evaluated on the chosen witness. Compatible holomorphic sections glue over open covers. On the punctured plane, local logarithm lifts all read out the identity by exponentiation. Integrating the derivative of a hypothetical global lift around the unit circle gives the obstruction. A different presentation, the identity wire, realizes the same observable globally. General fibred extension and sheafification are research directions supported by prose. [Global obstruction](../../../lean/CRT/Analytic/Sections/Results/PuncturedLog.lean#L58) · [Section and cost statements](../../../lean/statements/incidence.md#sections-and-intrinsic-localglobal-cost) · [Folding and sections](folding-and-sections.md)
 
 
+## Feedback and dynamics
+
+A simultaneous closure imposes agreement on two interface restrictions. A delayed block instead uses a supplied initial state and produces a successor state at each tick. The Boolean negation gate has no simultaneous closed assignment and has a period-two delayed trajectory. The checked interface-path criterion explains when gluing preserves acyclicity, and matrix powers describe finite affine response. [Relational feedback and finite dynamics](feedback.md)
+
 ## Gluing, folding and maximal extensions
 
 The domain order for a fixed logarithm witness can have incomparable maximal proper domains. For two-gate MEL witnesses for a power of degree greater than four, the connected-domain classification ties admissibility to the existence of a holomorphic coordinate logarithm. The rotated slit examples are checked. In this model the power observable itself still extends to the punctured plane using shared multiplication gates. The exterior transfer and general nonstraight cuts retain their paper scope. [Maximal MEL domains and evidence](../eml/maximal-mel-domains.md#maximal-specified-extensions-and-maximal-two-gate-domains) · [Lean slit maximality](../../../lean/CRT/Analytic/MEL/MaximalDomains.lean#L211)
