@@ -13,7 +13,7 @@ For a section of a boundary span the input is fixed and the readout is evaluated
 
 ## Feedback and dynamics
 
-A simultaneous closure imposes agreement on two interface restrictions. A delayed block instead uses a supplied initial state and produces a successor state at each tick. The Boolean negation gate has no simultaneous closed assignment and has a period-two delayed trajectory. The checked interface-path criterion explains when gluing preserves acyclicity, and matrix powers describe finite affine response. The formal resolvent recovers the ranked coefficient readout, while the singular fibre theorems distinguish solvability from uniqueness of the observable. [Relational feedback and finite dynamics](feedback.md)
+A simultaneous closure imposes agreement on two interface restrictions. A delayed block instead uses a supplied initial state and produces a successor state at each tick. The Boolean negation gate has no simultaneous closed assignment and has a period-two delayed trajectory. The checked interface-path criterion explains when gluing preserves acyclicity, and matrix powers describe finite affine response. The formal resolvent recovers the ranked coefficient readout, while the singular fibre theorems distinguish solvability from uniqueness of the observable. Quadratic feedback gives actual local branches whose state witnesses fail to glue on the punctured plane while their squared-displacement readout is global. [Relational feedback and finite dynamics](feedback.md)
 
 ## Gluing, folding and maximal extensions
 

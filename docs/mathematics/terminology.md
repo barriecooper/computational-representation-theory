@@ -178,6 +178,10 @@ See [gluing](#gluing) for the construction and its characterization by compatibl
 
 A space at each vertex of a directed graph and a linear map for each arrow. A graph indicates permitted dependencies. The assigned maps determine how values propagate and may include zero maps. [Checked register transfer](../../lean/CRT/Algebraic/Deformation/Quivers/Transfer.lean)
 
+### Ramification
+
+In quadratic feedback, a state displacement of order $k$ at the marked critical state gives an input displacement of order $2k$. The state is locally a square-root choice over the input, with two distinct branches away from the critical value. [Actual ramified lifts](incidence/feedback.md#actual-ramified-lifts-and-the-state-obstruction)
+
 ### Readout
 
 A map from an internal state to the reported output. In a shared product program it may be an affine expression using the registers. The observable function results from applying the readout to the chosen states. [Lean boundary span](../../lean/CRT/Representations/Sections/Core.lean#L9)

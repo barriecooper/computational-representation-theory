@@ -63,6 +63,27 @@ theorem state_mul_finiteTransfer (a : K) (n : Nat) :
     (1 - a) * finiteTransfer a n = 1 - a ^ n := by
   simpa [finiteTransfer, resolvent] using mul_neg_geom_sum a n
 
+/-- The finite formal truncation retains the indeterminate, unlike
+`finiteTransfer`, which sums the coefficients in the base ring. -/
+noncomputable def formalTruncation (a : K) (n : Nat) : PowerSeries K :=
+  ∑ k ∈ Finset.range n, PowerSeries.C (a ^ k) * PowerSeries.X ^ k
+
+theorem formalTruncation_geometric (a : K) (n : Nat) :
+    formalTruncation a n = ∑ k ∈ Finset.range n, (PowerSeries.X * PowerSeries.C a) ^ k := by
+  apply Finset.sum_congr rfl
+  intro k _
+  have h : Commute (PowerSeries.C a) (PowerSeries.X : PowerSeries K) :=
+    (formalVariable_commutes (PowerSeries.C a)).symm
+  rw [← h.eq, h.mul_pow, map_pow]
+
+theorem formalTruncation_remainders (a : K) (n : Nat) :
+    (1 - PowerSeries.X * PowerSeries.C a) * formalTruncation a n =
+        1 - (PowerSeries.X * PowerSeries.C a) ^ n ∧
+      formalTruncation a n * (1 - PowerSeries.X * PowerSeries.C a) =
+        1 - (PowerSeries.X * PowerSeries.C a) ^ n := by
+  rw [formalTruncation_geometric]
+  exact ⟨mul_neg_geom_sum _ n, geom_sum_mul_neg _ n⟩
+
 theorem coeff_eq_zero_of_nilpotent (a : K) {n k : Nat} (hn : a ^ n = 0) (hk : n ≤ k) :
     coeff k (resolvent a) = 0 := by
   obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le hk

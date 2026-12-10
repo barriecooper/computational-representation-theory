@@ -242,6 +242,38 @@ theorem observe_of_trajectory (read : B₀.Readouts M₀ J Q)
       (ins, initial) start = (([], final), p.outputs.foldl observer.observe start) := by
   rw [Delayed.Step.runObserved_eq, run_of_trajectory read step valid p]
 
+/-- If every declared transition has a supplied realizing slice assignment,
+the actual runner admits an expanded witness for every finite input list.
+The realization may select among several internal choices. -/
+theorem expanded_runner_exists (read : B₀.Readouts M₀ J Q)
+    (step : Delayed.Step J (B₀.Bank M₀) Q)
+    (realize : ∀ i s t o, Delayed.Step.Witness step i s t o → read.Witness i s t o)
+    (ins : List J) (initial : B₀.Bank M₀) :
+    ∃ p : Assignment (B₀.expand ins.length) M₀,
+      (fun s w => p.vertex s (.inr (0, w))) = initial ∧
+      (fun s w => p.vertex s (.inr (Fin.last ins.length, w))) = (Delayed.Step.run step ins initial).1 ∧
+      (∀ k, read.input (p.restrict (B₀.include k)) = ins.get k) ∧
+      List.ofFn (fun k => read.output (p.restrict (B₀.include k))) =
+        (Delayed.Step.run step ins initial).2 := by
+  let trace := Delayed.Step.trace step ins initial
+  let outs (k : Fin ins.length) := trace.outputs.get (k.cast trace.outputs_length.symm)
+  have ho : List.ofFn outs = trace.outputs := by
+    unfold outs
+    let rec listed (xs : List Q) {n : Nat} (h : n = xs.length) :
+        List.ofFn (fun k : Fin n => xs.get (k.cast h)) = xs := by
+      cases h
+      exact List.ofFn_getElem
+    exact listed _ trace.outputs_length.symm
+  let lift := trace.mapWitness realize
+  have hl : lift.outputs = List.ofFn outs := by
+    rw [ho]
+    exact Delayed.Trajectory.outputs_mapWitness realize trace
+  let p := (expandedListEquiv read ins outs initial _).symm ⟨lift, hl⟩
+  refine ⟨p.val, p.property.1, p.property.2.1, fun k => (p.property.2.2 k).1, ?_⟩
+  rw [show (fun k => read.output (p.val.restrict (B₀.include k))) = outs from
+    funext fun k => (p.property.2.2 k).2, ho]
+  exact Delayed.Step.trace_outputs step ins initial
+
 end Deterministic
 
 end Slice
