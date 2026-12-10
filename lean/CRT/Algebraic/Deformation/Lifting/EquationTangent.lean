@@ -62,6 +62,140 @@ of the nonzero-scale secants. Both scale and direction must converge. -/
 def SecantTangentCone {I : Type*} (S : Set (I → ℂ)) (x v : I → ℂ) : Prop :=
   ((0 : ℂ), v) ∈ closure {z : ℂ × (I → ℂ) | z.1 ≠ 0 ∧ x + z.1 • z.2 ∈ S}
 
+/-- Keep the direction coordinates symbolic while expanding in the scale. -/
+noncomputable def universalLine {I : Type*} (x : I → ℂ) :
+    MvPolynomial I ℂ →+* Polynomial (MvPolynomial I ℂ) :=
+  eval₂Hom (Polynomial.C.comp C) (fun i =>
+    Polynomial.C (C (x i)) + Polynomial.C (X i) * Polynomial.X)
+
+noncomputable def affineLine {I : Type*} (x v : I → ℂ) :
+    MvPolynomial I ℂ →+* Polynomial ℂ :=
+  eval₂Hom Polynomial.C (fun i => Polynomial.C (x i) + Polynomial.C (v i) * Polynomial.X)
+
+theorem universalLine_specialize {I : Type*} (x v : I → ℂ) (F : MvPolynomial I ℂ) :
+    (universalLine x F).map (eval v) = affineLine x v F := by
+  change (Polynomial.mapRingHom (eval v)) (universalLine x F) = _
+  unfold universalLine affineLine
+  rw [map_eval₂Hom]
+  have h : (Polynomial.mapRingHom (eval v)).comp (Polynomial.C.comp C) = Polynomial.C := by
+    ext a
+    simp
+  rw [h]
+  congr 2
+  funext i
+  simp
+
+theorem affineLine_eval {I : Type*} (x v : I → ℂ) (F : MvPolynomial I ℂ) (z : ℂ) :
+    (affineLine x v F).eval z = eval (x + z • v) F := by
+  change (Polynomial.evalRingHom z) (affineLine x v F) = _
+  unfold affineLine
+  rw [map_eval₂Hom, show (Polynomial.evalRingHom z).comp Polynomial.C = RingHom.id ℂ by ext a; simp]
+  change eval _ F = _
+  congr 2
+  funext i
+  change (Polynomial.C (x i) + Polynomial.C (v i) * Polynomial.X).eval z =
+    x i + z * v i
+  simp only [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_X]
+  ring
+
+/-- The polynomial divided difference, including its regular value at scale zero. -/
+noncomputable def dividedDifference {I : Type*} (x : I → ℂ) (F : MvPolynomial I ℂ)
+    (z : ℂ × (I → ℂ)) : ℂ :=
+  ((universalLine x F).divX).eval₂ (eval z.2) z.1
+
+theorem dividedDifference_specialize {I : Type*} (x : I → ℂ) (F : MvPolynomial I ℂ)
+    (z : ℂ) (v : I → ℂ) :
+    dividedDifference x F (z, v) = (affineLine x v F).divX.eval z := by
+  unfold dividedDifference
+  rw [Polynomial.eval₂_eq_eval_map]
+  congr 1
+  ext n
+  rw [Polynomial.coeff_map, Polynomial.coeff_divX, Polynomial.coeff_divX,
+    ← universalLine_specialize, Polynomial.coeff_map]
+
+theorem dividedDifference_continuous {I : Type*} (x : I → ℂ) (F : MvPolynomial I ℂ) :
+    Continuous (dividedDifference x F) := by
+  unfold dividedDifference
+  simp only [Polynomial.eval₂_eq_sum, Polynomial.sum, eval_eq]
+  fun_prop
+
+theorem secantTangentCone_equationTangent {I : Type*} {S : Set (I → ℂ)}
+    {x v : I → ℂ} (h : SecantTangentCone S x v) :
+    EquationTangent S x v := by
+  intro F hF
+  let f := fun z : ℂ × (I → ℂ) => eval (x + z.1 • z.2) F
+  have hf : Continuous f := by
+    unfold f
+    simp only [eval_eq]
+    fun_prop
+  have hfzero : f (0, v) = 0 := by
+    apply closure_minimal _ (isClosed_eq hf continuous_const) h
+    rintro ⟨z, w⟩ ⟨_, hw⟩
+    exact hF _ hw
+  have hx : eval x F = 0 := by simpa [f] using hfzero
+  have hc := dividedDifference_continuous x F
+  have he : dividedDifference x F (0, v) = 0 := by
+    apply closure_minimal _ (isClosed_eq hc continuous_const) h
+    rintro ⟨z, w⟩ ⟨hz, hw⟩
+    change dividedDifference x F (z, w) = 0
+    rw [dividedDifference_specialize]
+    have hpoly := congrArg (Polynomial.eval z) (affineLine x w F).X_mul_divX_add
+    rw [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_X, Polynomial.eval_C,
+      affineLine_eval, hF _ hw] at hpoly
+    have h0 : (affineLine x w F).coeff 0 = 0 := by
+      rw [Polynomial.coeff_zero_eq_eval_zero, affineLine_eval]
+      simpa using hx
+    rw [h0, add_zero] at hpoly
+    exact (mul_eq_zero.mp hpoly).resolve_left hz
+  rw [dividedDifference_specialize, ← Polynomial.coeff_zero_eq_eval_zero,
+    Polynomial.coeff_divX] at he
+  exact he
+
+theorem equationJet_add_direction {I : Type*} (x v w : I → ℂ) (F : MvPolynomial I ℂ) :
+    equationJet x (v + w) F = equationJet x v F + equationJet x w F := by
+  change (affineLine x (v + w) F).coeff 1 = _
+  change _ = (affineLine x v F).coeff 1 + (affineLine x w F).coeff 1
+  have h0 (u : I → ℂ) (G : MvPolynomial I ℂ) :
+      (affineLine x u G).coeff 0 = eval x G := by
+    rw [Polynomial.coeff_zero_eq_eval_zero, affineLine_eval]
+    simp
+  induction F using MvPolynomial.induction_on with
+  | C a => simp [affineLine]
+  | add p q hp hq => simp only [map_add, Polynomial.coeff_add, hp, hq]; abel
+  | mul_X p i hp =>
+    simp only [map_mul]
+    have hX (u : I → ℂ) : affineLine x u (X i) =
+        Polynomial.C (x i) + Polynomial.C (u i) * Polynomial.X := by simp [affineLine]
+    simp only [hX, mul_add, Polynomial.coeff_add, Polynomial.coeff_mul_C, ← mul_assoc,
+      Polynomial.coeff_mul_X _ 0, h0, hp, Pi.add_apply]
+    ring
+
+theorem equationJet_smul_direction {I : Type*} (x v : I → ℂ) (a : ℂ) (F : MvPolynomial I ℂ) :
+    equationJet x (a • v) F = a * equationJet x v F := by
+  change (affineLine x (a • v) F).coeff 1 = a * (affineLine x v F).coeff 1
+  have h0 (u : I → ℂ) (G : MvPolynomial I ℂ) :
+      (affineLine x u G).coeff 0 = eval x G := by
+    rw [Polynomial.coeff_zero_eq_eval_zero, affineLine_eval]
+    simp
+  induction F using MvPolynomial.induction_on with
+  | C c => simp [affineLine]
+  | add p q hp hq => simp only [map_add, Polynomial.coeff_add, hp, hq, mul_add]
+  | mul_X p i hp =>
+    simp only [map_mul]
+    have hX (u : I → ℂ) : affineLine x u (X i) =
+        Polynomial.C (x i) + Polynomial.C (u i) * Polynomial.X := by simp [affineLine]
+    simp only [hX, mul_add, Polynomial.coeff_add, Polynomial.coeff_mul_C, ← mul_assoc,
+      Polynomial.coeff_mul_X _ 0, h0, hp, Pi.smul_apply, smul_eq_mul]
+    ring
+
+def equationTangentSubmodule {I : Type*} (S : Set (I → ℂ)) (x : I → ℂ) :
+    Submodule ℂ (I → ℂ) where
+  carrier := {v | EquationTangent S x v}
+  zero_mem' F _ := by
+    simpa using equationJet_smul_direction x (0 : I → ℂ) 0 F
+  add_mem' hv hw F hF := by rw [equationJet_add_direction, hv F hF, hw F hF, add_zero]
+  smul_mem' a _ hv F hF := by rw [equationJet_smul_direction, hv F hF, mul_zero]
+
 theorem PolynomialArcDirection.secantTangentCone {I : Type*} {S : Set (I → ℂ)}
     {x v : I → ℂ} (h : PolynomialArcDirection S x v) : SecantTangentCone S x v := by
   obtain ⟨a, ha, hx, hv⟩ := h
@@ -137,6 +271,106 @@ theorem equationTangent_coordinate_zero {I : Type*} {S : Set (I → ℂ)}
     (hi : ∀ y ∈ S, y i = 0) : v i = 0 := by
   have he := h (X i) (fun y hy => by rw [eval_X]; exact hi y hy)
   simpa [equationJet] using he
+
+private theorem monomial_attainable_one (d : Fin r →₀ ℕ) (hd : d.degree ≤ 2) :
+    ∃ p : TupleProgram r 1 Unit, p.output () = monomial d 1 := by
+  have hdeg : (monomial d (1 : ℂ)).totalDegree ≤ 2 := (totalDegree_monomial_le _ _).trans hd
+  by_cases h : d.degree = 2
+  · obtain ⟨e, he, hedeg⟩ := Finsupp.exists_le_degree_eq d 1 (by omega)
+    obtain ⟨f, rfl⟩ := le_iff_exists_add.mp he
+    have hf : f.degree = 1 := by rw [map_add, hedeg] at h; omega
+    obtain ⟨i, rfl⟩ := (Finsupp.sum_eq_one_iff e).mp hedeg
+    obtain ⟨j, rfl⟩ := (Finsupp.sum_eq_one_iff f).mp hf
+    apply quadratic_output_of_factors hdeg (fun _ => X i) (fun _ => X j)
+      (fun _ => isHomogeneous_X ℂ i) (fun _ => isHomogeneous_X ℂ j)
+    rw [homogeneousComponent_eq_self (isHomogeneous_monomial _ h), Fin.sum_univ_one,
+      X, X, monomial_mul_monomial, mul_one]
+  · apply quadratic_output_of_factors hdeg (fun _ => 0) (fun _ => 0)
+      (fun _ => isHomogeneous_zero _ _ _) (fun _ => isHomogeneous_zero _ _ _)
+    rw [homogeneousComponent_of_mem (isHomogeneous_monomial (1 : ℂ) rfl)]
+    simp [Ne.symm h]
+
+private theorem quadratic_coordinate_axis {e : DegreeBox r ambient}
+    (he : (boxExponent e).degree ≤ 2) :
+    Pi.single e (1 : ℂ) ∈ quadraticCoordinates r 1 ambient := by
+  classical
+  obtain ⟨p, hp⟩ := monomial_attainable_one _ he
+  refine ⟨p, ?_, ?_⟩
+  · change (p.output ()).totalDegree ≤ 2
+    exact hp ▸ (totalDegree_monomial_le _ _).trans he
+  · funext f
+    change (p.output ()).coeff (boxExponent f) = _
+    rw [hp, coeff_monomial]
+    simp [Pi.single_apply, (boxExponent_injective r ambient).eq_iff, eq_comm]
+
+theorem zero_in_quadraticCoordinates (r t ambient : ℕ) :
+    (0 : DegreeBox r ambient → ℂ) ∈ quadraticCoordinates r t ambient := by
+  obtain ⟨p, hp⟩ := (quadratic_exact_iff_rank (f := (0 : Polynomials r))
+    (by simp : (0 : Polynomials r).totalDegree ≤ 2)).mpr (by simp [quadraticPolarization])
+  refine ⟨p, ?_, ?_⟩
+  · change (p.output ()).totalDegree ≤ 2
+    simp [hp]
+  · funext e
+    change (p.output ()).coeff (boxExponent e) = 0
+    simp [hp]
+
+/-- At positive budget the coordinate axes of total degree at most two span
+the entire equation tangent at zero. Higher-degree coordinates are excluded
+by their own linear equations. -/
+theorem quadratic_equationTangent_zero_iff (hbox : 2 ≤ 2 ^ ambient) (ht : 1 ≤ t)
+    (v : DegreeBox r ambient → ℂ) :
+    EquationTangent (quadraticCoordinates r t ambient) 0 v ↔
+      ∀ e, 2 < (boxExponent e).degree → v e = 0 := by
+  classical
+  constructor
+  · intro hv e he
+    apply equationTangent_coordinate_zero hv e
+    rintro _ ⟨p, hp, rfl⟩
+    exact scalarCoordinatesIn_vanish_high p hp e he
+  · intro hv
+    let S := quadraticCoordinates r t ambient
+    let M := equationTangentSubmodule S 0
+    change v ∈ M
+    have axis (e : DegreeBox r ambient) (he : (boxExponent e).degree ≤ 2) :
+        Pi.single e (1 : ℂ) ∈ M :=
+      secantTangentCone_equationTangent
+        ((quadratic_secantTangentCone_zero hbox _).mpr
+          ((quadraticCoordinates_mono r ambient ht) (quadratic_coordinate_axis he)))
+    have hs : v = ∑ e ∈ Finset.univ.filter (fun e => (boxExponent e).degree ≤ 2),
+        v e • Pi.single e (1 : ℂ) := by
+      funext f
+      simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.single_apply, mul_ite,
+        mul_one, mul_zero]
+      by_cases h : (boxExponent f).degree ≤ 2
+      · simp [h]
+      · rw [hv f (Nat.lt_of_not_ge h)]
+        simp [h]
+    rw [hs]
+    exact M.sum_mem fun e he => M.smul_mem _ (axis e (Finset.mem_filter.mp he).2)
+
+theorem quadratic_secant_strict (hbox : 2 ≤ 2 ^ ambient) (ht : 1 ≤ t) (hr : 2 * t < r) :
+    {v : DegreeBox r ambient → ℂ | SecantTangentCone (quadraticCoordinates r t ambient) 0 v} ⊂
+      {v : DegreeBox r ambient → ℂ | EquationTangent (quadraticCoordinates r t ambient) 0 v} := by
+  apply Set.ssubset_iff_subset_ne.mpr
+  refine ⟨fun _ hv => secantTangentCone_equationTangent hv, ?_⟩
+  let f := diagonalQuadratic r
+  let v : DegreeBox r ambient → ℂ := coefficientsInBox f
+  have hf : f.totalDegree ≤ 2 := (diagonalQuadratic_homogeneous r).totalDegree_le
+  have htan : EquationTangent (quadraticCoordinates r t ambient) 0 v :=
+    (quadratic_equationTangent_zero_iff hbox ht v).mpr (fun e he =>
+      coeff_eq_zero_of_totalDegree_lt (hf.trans_lt he))
+  intro he
+  have hmem : v ∈ {v | EquationTangent (quadraticCoordinates r t ambient) 0 v} := htan
+  rw [← he] at hmem
+  have hcone : SecantTangentCone (quadraticCoordinates r t ambient) 0 v := hmem
+  obtain ⟨p, hp, hcoord⟩ := (quadratic_secantTangentCone_zero hbox v).mp hcone
+  have hcp : coefficientsInBox (ambient := ambient) (p.output ()) = coefficientsInBox f := hcoord
+  have hout : p.output () = f := by
+    simpa only [polynomialFromBox_coefficientsInBox ((show (p.output ()).totalDegree ≤ 2 from hp).trans hbox),
+      polynomialFromBox_coefficientsInBox (hf.trans hbox)] using congrArg polynomialFromBox hcp
+  have h := quadraticPolarization_rank_le p ()
+  rw [hout, diagonalQuadratic_rank] at h
+  omega
 
 /-- Extract one input coefficient from each coefficient of a parameter polynomial. -/
 noncomputable def coordinateArc (g : Polynomial (Polynomials r)) (m : Fin r →₀ ℕ) :

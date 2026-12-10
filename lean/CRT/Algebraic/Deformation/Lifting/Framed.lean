@@ -446,6 +446,13 @@ theorem System.Iso.ambiguity_iff (e : F.Iso G) (y : Y) :
   rw [← G.relation_zero_parameter, ← F.relation_zero_parameter]
   simpa only [map_zero] using e.relation_iff 0 y
 
+theorem System.Map.eq_of_components {A B : F.Map G}
+    (hs : A.states = B.states) (ht : A.targets = B.targets)
+    (hp : A.parameters = B.parameters) (ho : A.observations = B.observations) : A = B := by
+  cases A
+  cases B
+  simp_all
+
 end Comparison
 
 section SeriesAssociativity

@@ -75,6 +75,106 @@ operands and uses only the shared registers in the output forms. -/
 def IsSeparated (p : TupleProgram (m + n) t (Fin k)) : Prop :=
   ∃ d : Decomposition m n k t, p = d.program
 
+def LeftSlots (f : AffineForm (m+n) s) : Prop :=
+  f (constantSlot (m+n) s) = 0 ∧
+  (∀ j : Fin n, f (inputSlot s (Fin.natAdd m j)) = 0) ∧
+  (∀ j : Fin s, f (registerSlot j) = 0)
+
+def RightSlots (f : AffineForm (m+n) s) : Prop :=
+  f (constantSlot (m+n) s) = 0 ∧
+  (∀ i : Fin m, f (inputSlot s (Fin.castAdd n i)) = 0) ∧
+  (∀ j : Fin s, f (registerSlot j) = 0)
+
+def ReadoutSlots (f : AffineForm r s) : Prop :=
+  f (constantSlot r s) = 0 ∧ ∀ i : Fin r, f (inputSlot s i) = 0
+
+theorem leftSlots_iff (f : AffineForm (m+n) s) :
+    LeftSlots f ↔ ∃ u : Fin m → ℂ, f = leftOperand u s := by
+  constructor
+  · rintro ⟨hc, hi, hj⟩
+    refine ⟨fun i => f (inputSlot s (Fin.castAdd n i)), ?_⟩
+    funext q
+    refine Fin.addCases (fun a => ?_) (Fin.addCases (Fin.addCases (fun i => ?_) (fun i => ?_))
+      (fun j => ?_)) q
+    · have ha : a = 0 := Fin.eq_zero a
+      subst a
+      simpa [leftOperand, constantSlot] using hc
+    · simpa [leftOperand, registerSlot] using hj j
+    · simp [leftOperand, inputSlot]
+    · simpa [leftOperand, inputSlot] using hi i
+  · rintro ⟨u, rfl⟩
+    simp [LeftSlots, leftOperand, constantSlot, inputSlot, registerSlot]
+
+theorem rightSlots_iff (f : AffineForm (m+n) s) :
+    RightSlots f ↔ ∃ u : Fin n → ℂ, f = rightOperand u s := by
+  constructor
+  · rintro ⟨hc, hi, hj⟩
+    refine ⟨fun i => f (inputSlot s (Fin.natAdd m i)), ?_⟩
+    funext q
+    refine Fin.addCases (fun a => ?_) (Fin.addCases (Fin.addCases (fun i => ?_) (fun i => ?_))
+      (fun j => ?_)) q
+    · have ha : a = 0 := Fin.eq_zero a
+      subst a
+      simpa [rightOperand, constantSlot] using hc
+    · simpa [rightOperand, registerSlot] using hj j
+    · simpa [rightOperand, inputSlot] using hi i
+    · simp [rightOperand, inputSlot]
+  · rintro ⟨u, rfl⟩
+    simp [RightSlots, rightOperand, constantSlot, inputSlot, registerSlot]
+
+theorem readoutSlots_iff (f : AffineForm r t) :
+    ReadoutSlots f ↔ ∃ w : Fin t → ℂ, f = linearReadout w := by
+  constructor
+  · rintro ⟨hc, hi⟩
+    refine ⟨fun j => f (registerSlot j), ?_⟩
+    funext q
+    refine Fin.addCases (fun a => ?_) (Fin.addCases (fun i => ?_) (fun j => ?_)) q
+    · have ha : a = 0 := Fin.eq_zero a
+      subst a
+      simpa [linearReadout, constantSlot] using hc
+    · simpa [linearReadout, inputSlot] using hi i
+    · simp [linearReadout, registerSlot]
+  · rintro ⟨w, rfl⟩
+    simp [ReadoutSlots, linearReadout, constantSlot, inputSlot]
+
+/-- Inspect the actual operands, including every forbidden slot. -/
+def SeparatedOperands : {s : ℕ} → Program (m+n) s → Prop
+  | _, .empty => True
+  | _, .push p l h => SeparatedOperands p ∧ LeftSlots l ∧ RightSlots h
+
+theorem separatedOperands_iff (p : Program (m+n) t) :
+    SeparatedOperands p ↔ ∃ (u : Fin t → Fin m → ℂ) (v : Fin t → Fin n → ℂ),
+      p = separatedProgram u v := by
+  constructor
+  · induction p with
+    | empty =>
+      intro _
+      exact ⟨Fin.elim0, Fin.elim0, rfl⟩
+    | push p l h ih =>
+      rintro ⟨hp, hl, hh⟩
+      obtain ⟨u, v, rfl⟩ := ih hp
+      obtain ⟨l, rfl⟩ := (leftSlots_iff _).mp hl
+      obtain ⟨h, rfl⟩ := (rightSlots_iff _).mp hh
+      exact ⟨Fin.cons l u, Fin.cons h v, rfl⟩
+  · rintro ⟨u, v, rfl⟩
+    induction t with
+    | zero => trivial
+    | succ t ih =>
+      exact ⟨ih (u ∘ Fin.succ) (v ∘ Fin.succ), (leftSlots_iff _).mpr ⟨_, rfl⟩,
+        (rightSlots_iff _).mpr ⟨_, rfl⟩⟩
+
+theorem isSeparated_iff_slots (p : TupleProgram (m+n) t (Fin k)) :
+    IsSeparated p ↔ SeparatedOperands p.program ∧ ∀ a, ReadoutSlots (p.readout a) := by
+  constructor
+  · rintro ⟨d, rfl⟩
+    exact ⟨(separatedOperands_iff _).mpr ⟨_, _, rfl⟩, fun a =>
+      (readoutSlots_iff _).mpr ⟨d.weight a, rfl⟩⟩
+  · obtain ⟨p, g⟩ := p
+    rintro ⟨hp, hg⟩
+    obtain ⟨u, v, rfl⟩ := (separatedOperands_iff _).mp hp
+    choose w hw using fun a => (readoutSlots_iff _).mp (hg a)
+    exact ⟨⟨u, v, w⟩, congrArg (TupleProgram.mk (separatedProgram u v)) (funext hw)⟩
+
 noncomputable def crossExponent (i : Fin m) (j : Fin n) : Fin (m+n) →₀ ℕ :=
   Finsupp.single (Fin.castAdd n i) 1 + Finsupp.single (Fin.natAdd m j) 1
 
@@ -130,6 +230,51 @@ theorem Decomposition.output_tensor (d : Decomposition m n k t) :
   intro s _
   rw [coeff_C_mul, separatedProgram_register, mixed_coefficient, mul_assoc]
 
+/-- Reconstruct every output polynomial from the mixed coefficients. -/
+noncomputable def tensorPolynomial (T : Tensor m n k) (a : Fin k) : Polynomials (m+n) :=
+  ∑ i, ∑ j, monomial (crossExponent i j) (T a i j)
+
+theorem Decomposition.output_polynomial (d : Decomposition m n k t) (a : Fin k) :
+    d.program.output a = tensorPolynomial d.tensor a := by
+  change (linearReadout (d.weight a)).eval (separatedProgram d.left d.right).registers = _
+  rw [linearReadout_eval]
+  simp_rw [separatedProgram_register]
+  unfold tensorPolynomial Decomposition.tensor leftPolynomial rightPolynomial
+  simp only [Finset.sum_mul, Finset.mul_sum, C_mul_X_eq_monomial,
+    monomial_mul_monomial, C_mul_monomial, crossExponent, map_sum]
+  conv_lhs =>
+    enter [2, u]
+    rw [Finset.sum_comm]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro j _
+  apply Finset.sum_congr rfl
+  intro u _
+  rw [mul_assoc]
+
+theorem separated_output_recovery (p : TupleProgram (m+n) t (Fin k)) (hp : IsSeparated p) :
+    p.output = tensorPolynomial (tensorOfOutput p) := by
+  obtain ⟨d, rfl⟩ := hp
+  rw [d.output_tensor]
+  exact funext d.output_polynomial
+
+theorem separated_output_support (p : TupleProgram (m+n) t (Fin k)) (hp : IsSeparated p)
+    (a : Fin k) {e : Fin (m+n) →₀ ℕ} (he : ¬ ∃ i j, crossExponent i j = e) :
+    (p.output a).coeff e = 0 := by
+  classical
+  rw [separated_output_recovery p hp]
+  unfold tensorPolynomial
+  simp only [coeff_sum]
+  apply Finset.sum_eq_zero
+  intro i _
+  apply Finset.sum_eq_zero
+  intro j _
+  rw [coeff_monomial]
+  exact ite_eq_right (fun h => he ⟨i, j, h⟩)
+
 theorem restricted_attainability (T : Tensor m n k) :
     (∃ p : TupleProgram (m+n) t (Fin k), IsSeparated p ∧ tensorOfOutput p = T) ↔
       ∃ d : Decomposition m n k t, d.tensor = T := by
@@ -171,6 +316,127 @@ theorem mem_costImage_iff_restricted (T : Tensor m n k) :
     refine ⟨⟨Fin.elim0, Fin.elim0, fun _ => Fin.elim0⟩, ?_⟩
     funext a i j
     simp [Decomposition.tensor]
+
+theorem tensorPolynomial_mixed (T : Tensor m n k) (a : Fin k) (i : Fin m) (j : Fin n) :
+    (tensorPolynomial T a).coeff (crossExponent i j) = T a i j := by
+  classical
+  unfold tensorPolynomial
+  simp only [coeff_sum]
+  have h (u : Fin m) (v : Fin n) :
+      (monomial (crossExponent u v) (T a u v)).coeff (crossExponent i j) =
+        if u = i ∧ v = j then T a u v else 0 := by
+    rw [coeff_monomial]
+    congr 1
+    exact propext ⟨fun e => Prod.mk.inj (crossExponent_injective e),
+      fun ⟨hu, hv⟩ => by subst u; subst v; rfl⟩
+  simp_rw [h]
+  rw [Finset.sum_eq_single i]
+  · simp
+  · intro u _ hu
+    simp [hu]
+  · simp
+
+theorem crossBox_exists (hbox : 2 ≤ 2 ^ ambient) (i : Fin m) (j : Fin n) :
+    ∃ e : DegreeBox (m+n) ambient, boxExponent e = crossExponent i j := by
+  apply supported_in_box (f := monomial (crossExponent i j) (1 : ℂ))
+  · apply (totalDegree_monomial_le _ _).trans
+    change (crossExponent i j).degree ≤ 2 ^ ambient
+    rw [crossExponent, map_add]
+    simpa using hbox
+  · simp
+
+noncomputable def crossBox (hbox : 2 ≤ 2 ^ ambient) (i : Fin m) (j : Fin n) :
+    DegreeBox (m+n) ambient :=
+  Classical.choose (crossBox_exists hbox i j)
+
+@[simp] theorem boxExponent_crossBox (hbox : 2 ≤ 2 ^ ambient) (i : Fin m) (j : Fin n) :
+    boxExponent (crossBox hbox i j) = crossExponent i j :=
+  Classical.choose_spec (crossBox_exists hbox i j)
+
+/-- The full finite coefficient box of a reconstructed tensor output. -/
+noncomputable def encodeTensor (ambient : ℕ) (T : Tensor m n k) :
+    Fin k × DegreeBox (m+n) ambient → ℂ :=
+  fun (a, e) => (tensorPolynomial T a).coeff (boxExponent e)
+
+noncomputable def decodeTensor (hbox : 2 ≤ 2 ^ ambient)
+    (c : Fin k × DegreeBox (m+n) ambient → ℂ) : Tensor m n k :=
+  fun a i j => c (a, crossBox hbox i j)
+
+theorem decodeTensor_encodeTensor (hbox : 2 ≤ 2 ^ ambient) (T : Tensor m n k) :
+    decodeTensor hbox (encodeTensor ambient T) = T := by
+  funext a i j
+  simp [decodeTensor, encodeTensor, tensorPolynomial_mixed]
+
+theorem encodeTensor_continuous :
+    Continuous (@encodeTensor m n k ambient) := by
+  classical
+  apply continuous_pi
+  rintro ⟨a, e⟩
+  simp only [encodeTensor, tensorPolynomial, coeff_sum, coeff_monomial]
+  apply continuous_finsetSum
+  intro i _
+  apply continuous_finsetSum
+  intro j _
+  by_cases h : crossExponent i j = boxExponent e
+  · simp only [h, ite_true]
+    fun_prop
+  · simp only [h, ite_false]
+    exact continuous_const
+
+theorem decodeTensor_continuous (hbox : 2 ≤ 2 ^ ambient) :
+    Continuous (decodeTensor (m := m) (n := n) (k := k) hbox) := by
+  unfold decodeTensor
+  fun_prop
+
+noncomputable def separatedCoefficientImage (m n k t ambient : ℕ) :
+    Set (Fin k × DegreeBox (m+n) ambient → ℂ) :=
+  (fun (p : TupleProgram (m+n) t (Fin k)) (a, e) => (p.output a).coeff (boxExponent e)) ''
+    {p | IsSeparated p}
+
+theorem separatedCoefficientImage_eq (m n k t ambient : ℕ) :
+    separatedCoefficientImage m n k t ambient = encodeTensor ambient '' costImage m n k t := by
+  ext c
+  constructor
+  · rintro ⟨p, hp, rfl⟩
+    refine ⟨tensorOfOutput p, (mem_costImage_iff_restricted _).mpr ⟨p, hp, rfl⟩, ?_⟩
+    funext x
+    obtain ⟨a, e⟩ := x
+    change (tensorPolynomial (tensorOfOutput p) a).coeff (boxExponent e) = _
+    rw [← separated_output_recovery p hp]
+  · rintro ⟨T, hT, rfl⟩
+    obtain ⟨p, hp, ht⟩ := (mem_costImage_iff_restricted _).mp hT
+    refine ⟨p, hp, ?_⟩
+    funext x
+    obtain ⟨a, e⟩ := x
+    change (p.output a).coeff (boxExponent e) = _
+    rw [separated_output_recovery p hp, ht]
+    rfl
+
+theorem separated_exact_iff (hbox : 2 ≤ 2 ^ ambient) (T : Tensor m n k) :
+    encodeTensor ambient T ∈ separatedCoefficientImage m n k t ambient ↔
+      T ∈ costImage m n k t := by
+  rw [separatedCoefficientImage_eq]
+  constructor
+  · rintro ⟨U, hU, he⟩
+    have hh := congrArg (decodeTensor hbox) he
+    rw [decodeTensor_encodeTensor, decodeTensor_encodeTensor] at hh
+    exact hh ▸ hU
+  · intro h
+    exact ⟨T, h, rfl⟩
+
+theorem separated_border_iff (hbox : 2 ≤ 2 ^ ambient) (T : Tensor m n k) :
+    encodeTensor ambient T ∈ closure (separatedCoefficientImage m n k t ambient) ↔
+      T ∈ closure (costImage m n k t) := by
+  rw [separatedCoefficientImage_eq]
+  constructor
+  · intro h
+    have hh := image_closure_subset_closure_image (decodeTensor_continuous (m := m) (n := n) (k := k) hbox)
+      (Set.mem_image_of_mem (decodeTensor hbox) h)
+    rw [decodeTensor_encodeTensor, Set.image_image] at hh
+    simpa only [Function.comp_def, decodeTensor_encodeTensor, Set.image_id'] using hh
+  · intro h
+    exact image_closure_subset_closure_image encodeTensor_continuous
+      (Set.mem_image_of_mem (encodeTensor ambient) h)
 
 def W : Tensor 2 2 2 :=
   fun a i j => if a.val + i.val + j.val = 1 then 1 else 0
@@ -284,5 +550,19 @@ theorem W_border_minimum : IsLeast {t | W ∈ closure (costImage 2 2 2 t)} 2 := 
   change W ∈ closure (costImage 2 2 2 t) at ht
   by_contra hn
   exact W_not_border_one (closure_mono (costImage_mono 2 2 2 (show t ≤ 1 by omega)) ht)
+
+/-- The restricted W gap in the full polynomial coefficient coordinates. -/
+theorem W_full_coefficient_minima (hbox : 2 ≤ 2 ^ ambient) :
+    IsLeast {t | encodeTensor ambient W ∈ separatedCoefficientImage 2 2 2 t ambient} 3 ∧
+      IsLeast {t | encodeTensor ambient W ∈ closure (separatedCoefficientImage 2 2 2 t ambient)} 2 := by
+  constructor
+  · have h : {t | encodeTensor ambient W ∈ separatedCoefficientImage 2 2 2 t ambient} =
+        {t | W ∈ costImage 2 2 2 t} := Set.ext fun _ => separated_exact_iff hbox W
+    rw [h]
+    exact W_exact_minimum
+  · have h : {t | encodeTensor ambient W ∈ closure (separatedCoefficientImage 2 2 2 t ambient)} =
+        {t | W ∈ closure (costImage 2 2 2 t)} := Set.ext fun _ => separated_border_iff hbox W
+    rw [h]
+    exact W_border_minimum
 
 end Incidence.BilinearTensor
