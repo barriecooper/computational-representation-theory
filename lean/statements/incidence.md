@@ -330,6 +330,9 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 | Checked declaration | Scope |
 | --- | --- |
 | [`System.lift_iff`, `System.response_eq`, `System.Map.obstruction_natural`](../CRT/Algebraic/Deformation/Lifting/Framed.lean) | Solvability, admissible response modulo readout ambiguity, and transport of forcing classes. |
+| [`System.series_attains`, `System.Iso.liftEquiv`, `System.Iso.relation_iff`](../CRT/Algebraic/Deformation/Lifting/Framed.lean) | Actual series composition with an existential shared value, and fibre equivalence and reflection over transported parameters. |
+| [`quadraticPolarization_rank_le`, `quadratic_output_iff_factors`, `diagonalQuadratic_even_optimal`, `quadraticMinor_vanishes_on_closure`](../CRT/Algebraic/Deformation/Lifting/QuadraticRank.lean) | Sequential rank bound, exact factorization criterion, sharp even-dimensional diagonal family and fixed-box degree-two minor equations. |
+| [`laurent_kernel_square`, `laurent_connecting_constant`, `laurent_truncated_gap`](../CRT/Algebraic/Geometry/Results/ActualChartDescent.lean) | Actual Laurent kernel difference, constant-target connecting class and comparison with the weight-two truncated gap. |
 | [`rankedSystem_eliminate`, `ranked_replay_combines_responses`](../CRT/Algebraic/Deformation/Lifting/Ranked.lean) | Actual register and joint replay comparison with the existing coefficient differential. |
 | [`TwoChart.glues_iff`](../CRT/Algebraic/Deformation/Lifting/Descent.lean), [`regular_chart_lifts_match`](../CRT/Algebraic/Geometry/Results/ActualChartDescent.lean) | Chosen lift independence modulo kernel corrections and matching of actual polynomial lifts under full overlap compatibility. |
 | [`output_coefficient_polynomial`, `PolynomialFamily.specialize_output`](../CRT/Algebraic/Deformation/Lifting/CoefficientGeometry.lean) | Polynomial coordinates in the actual slots and specialization of polynomial families. |

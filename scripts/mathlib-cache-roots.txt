@@ -19,6 +19,7 @@ Mathlib.RingTheory.Localization.Away.Basic
 Mathlib.Algebra.MvPolynomial.PDeriv
 Mathlib.LinearAlgebra.Matrix.Adjugate
 Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+Mathlib.LinearAlgebra.Matrix.Rank
 Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 Mathlib.Data.Matrix.Block
 Mathlib.Algebra.MvPolynomial.Funext
