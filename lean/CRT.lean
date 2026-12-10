@@ -134,3 +134,5 @@ public import CRT.Algebraic.Deformation.Lifting.QuadraticComparison
 public import CRT.Algebraic.Geometry.Results.ActualChartDescent
 public import CRT.Analytic.Feedback.SignDescent
 public import CRT.Examples.Lifting.CoefficientControls
+public import CRT.Algebraic.Deformation.Lifting.EquationTangent
+public import CRT.Algebraic.Deformation.Lifting.BilinearTensor

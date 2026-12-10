@@ -51,6 +51,22 @@ theorem ranked_register_lift (p : TupleProgram r t ι) (d : Direction r t ι) :
       (rankedSystem p).forcing d :=
   (AffineFeedback.equilibrium_iff_residual (propagation p.program) _ _).mp (register_equation p.program d.1)
 
+noncomputable def rankedRegisterWitness (p : TupleProgram r t ι) (d : Direction r t ι) :
+    (rankedSystem p).Lift d :=
+  ⟨chronological (registerDerivative p.program d.1), ranked_register_lift p d⟩
+
+/-- Assemble the two actual blocks of dual registers and take their tangent
+components in the ranked residual equation's chronological order. -/
+theorem ranked_joint_registerWitness (source : MELMultivariateArithmetic.Program s k)
+    (T : Fin r → MELMultivariateArithmetic.AffineForm s k) (p : TupleProgram r t ι)
+    (dQ : PrefixDirection r s k) (dP : Direction r t ι) :
+    (rankedRegisterWitness (replayTuple source T p) (jointDirection T p (dQ, dP))).val =
+      chronological (fun j => (joinRegisters (dualRegisters source dQ.1)
+        (movingReplay source T dQ ∘ dualRegisters p.program dP.1) j).snd) := by
+  change chronological (registerDerivative (replayProgram source T p.program)
+    (jointStages T p.program (dQ, dP.1))) = _
+  rw [registerDerivative_eq_dual, joint_dualRegisters]
+
 theorem ranked_replay_combines_responses (source : MELMultivariateArithmetic.Program s k)
     (T : Fin r → MELMultivariateArithmetic.AffineForm s k) (p : TupleProgram r t ι) :
     ((rankedSystem (replayTuple source T p)).eliminate

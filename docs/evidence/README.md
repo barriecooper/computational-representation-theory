@@ -11,6 +11,9 @@ The third checkpoint checks series composition of actual framed relations and fi
 
 The fourth checkpoint certifies rank-controlled factorization for complex quadratics, equal exact and border product budgets, and both closure comparisons in common coordinates. Actual framed series is associative by state and residual reassociation, and invertible upstream elimination specializes to the ranked program differential. [Approved checkpoint](https://github.com/barriecooper/computational-representation-theory/issues/229#issuecomment-7597138312) · [Statement index](../../lean/statements/incidence.md#framed-lifting-and-coefficient-geometry)
 
+The fifth checkpoint checks marked derivative inclusion in the fixed-box equation tangent, strictness at the zero-zero witness, and the secant-cone comparison for regular polynomial arcs. It certifies the restricted bilinear program correspondence and the W exact and border minima. Joint replay now has an actual register-lift assembly theorem. [Approved checkpoint](https://github.com/barriecooper/computational-representation-theory/issues/229#issuecomment-7597907419) · [Statement index](../../lean/statements/incidence.md#framed-lifting-and-coefficient-geometry)
+
+
 
 
 
