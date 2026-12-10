@@ -6,6 +6,21 @@ Counting stored multiplication gates tells us something precise about these two 
 
 A **computational representation** is a chosen way to realize a function, including the data and rules used to produce it. The shared and unshared squares are two representations of the same function. Computational representation theory studies the relationship between these choices and the functions they realize. The point of moving among equations, circuits and machines is to identify which comparisons survive the move and which require extra hypotheses. If we know exactly what a transformation preserves, we can use it to build a cheaper or more flexible computation. If we know what it must preserve, we can sometimes prove that a transformation or a cheap computation is impossible.
 
+## An exact multiplication count for quadratics
+
+How many products does it take to compute $x^2+y^2+z^2$? In the model used here, constants can be any complex numbers. Each product may multiply two affine expressions in the inputs and earlier registers, and the final affine readout is free. The obvious three squares use three products, but two suffice:
+```math
+(x+iy)(x-iy)+z\cdot z=x^2+y^2+z^2.
+```
+
+Lean certifies a general answer for every scalar output $f$ of total degree at most two. Let $H_2(f)$ be the symmetric matrix obtained by polarizing its homogeneous quadratic part. The minimum number of products is
+```math
+\left\lceil \frac{\operatorname{rank} H_2(f)}{2} \right\rceil.
+```
+For the three squares, $H_2=2I_3$ has rank three, which rules out one product. The lower bound applies even if a program creates higher-degree intermediates and cancels them at readout. The quadratic component of a product consists of a new product of linear parts together with earlier quadratic components multiplied by constants. Inductively every stored product can add at most two to the polarization rank. For the upper bound, over $\mathbb C$ a symmetric quadratic form can be written as rank-many squares by a change of coordinates and absorption of the diagonal coefficients into complex square roots. Pairing the squares gives the displayed product count.
+
+The same minimum holds if one admits limits of budgeted outputs in a common finite coefficient space. For example, a sequence of one-product outputs cannot tend coefficientwise to the three squares. The rank minors still vanish in the limit, and the coordinates above degree two must vanish at a quadratic target. To retain every coefficient of unrestricted outputs at a given budget, the common box must contain the support permitted by that budget’s output-degree bound. The theorem also applies to the projected coefficient image in a smaller box that still contains all quadratic monomials. This is a count of stored products under the stated operations. [Certified exact and border statements](../../lean/statements/incidence.md#framed-lifting-and-coefficient-geometry) · [Coefficient geometry and verification scope](incidence/coefficient-geometry.md)
+
 ## What must agree when computations meet?
 
 In the shared square, the second multiplication has two input positions and one output. Both input positions refer to $u$, but the positions remain distinct. A value used by an operation is an **operand**. Its ordered input position is an **input port**. This matters for operations such as subtraction, where exchanging two inputs changes the result. We can also label positions by **types**, so an operation expecting a number and a truth value can tell them apart. A **presentation** records the wires, their types, the operations or constraints and their ordered positions. Its constraints need not compute an output from inputs. An equation can admit several solutions or none.
