@@ -111,6 +111,61 @@ theorem System.eliminate_eq (e : V ≃ₗ[R] W) (he : e.toLinearMap = F.state)
     rw [he, v.property]
   simp [System.eliminate, ← hv, add_comm]
 
+/-- Attainability at an arbitrary parameter, including inadmissible parameters. -/
+def System.Attains (p : P) (y : Y) : Prop :=
+  ∃ v : F.Lift p, F.observe v.val + F.direct p = y
+
+theorem System.attains_iff_relation (p : P) (y : Y) :
+    F.Attains p y ↔ ∃ a : F.Admissible, a.val = p ∧ (a, y) ∈ F.relation := by
+  constructor
+  · rintro ⟨v, hv⟩
+    let a : F.Admissible := ⟨p, LinearMap.mem_ker.mpr ((F.lift_iff p).mp ⟨v⟩)⟩
+    exact ⟨a, rfl, (F.mem_relation a y).mpr ⟨v, hv⟩⟩
+  · rintro ⟨a, rfl, h⟩
+    exact (F.mem_relation a y).mp h
+
+section Series
+
+variable {U Z O : Type*} [AddCommGroup U] [Module R U]
+  [AddCommGroup Z] [Module R Z] [AddCommGroup O] [Module R O]
+  (G : System R U Z Y O)
+
+/-- The state stores the upstream state, shared observation and downstream state.
+The middle residual enforces the upstream readout equation. -/
+def System.series : System R (V × Y × U) (W × Y × Z) P O where
+  state :=
+    (F.state.comp (LinearMap.fst R V (Y × U))).prod
+      (((LinearMap.fst R Y U).comp (LinearMap.snd R V (Y × U)) -
+          F.observe.comp (LinearMap.fst R V (Y × U))).prod
+        ((-G.forcing).coprod G.state |>.comp (LinearMap.snd R V (Y × U))))
+  forcing := F.forcing.prod (F.direct.prod 0)
+  observe := (G.direct.coprod G.observe).comp (LinearMap.snd R V (Y × U))
+  direct := 0
+
+theorem System.series_attains (p : P) (o : O) :
+    (F.series G).Attains p o ↔ ∃ y, F.Attains p y ∧ G.Attains y o := by
+  constructor
+  · rintro ⟨⟨⟨v, y, u⟩, h⟩, ho⟩
+    change (F.state v, y - F.observe v, -G.forcing y + G.state u) =
+      (F.forcing p, F.direct p, 0) at h
+    change G.direct y + G.observe u + 0 = o at ho
+    refine ⟨y, ⟨⟨v, congrArg Prod.fst h⟩, ?_⟩, ⟨⟨u, ?_⟩, ?_⟩⟩
+    · have hm := congrArg (fun x : W × Y × Z => x.2.1) h
+      exact ((sub_eq_iff_eq_add.mp hm).trans (add_comm _ _)).symm
+    · have hz := congrArg (fun x : W × Y × Z => x.2.2) h
+      exact (neg_add_eq_zero.mp hz).symm
+    · simpa [add_comm] using ho
+  · rintro ⟨y, ⟨v, hv⟩, ⟨u, hu⟩⟩
+    refine ⟨⟨(v.val, y, u.val), ?_⟩, ?_⟩
+    · change (F.state v.val, y - F.observe v.val, -G.forcing y + G.state u.val) =
+        (F.forcing p, F.direct p, 0)
+      rw [v.property, u.property, neg_add_cancel, ← hv]
+      simp
+    · change G.direct y + G.observe u.val + 0 = o
+      simpa [add_comm] using hu
+
+end Series
+
 section Comparison
 
 variable {V' W' P' Y' : Type*}
@@ -284,6 +339,91 @@ def System.Iso.outputQuotient (e : F.Iso G) : (Y ⧸ F.ambiguity) ≃ₗ[R] (Y' 
     (by rw [← System.Map.comp_outputQuotient, e.right_inv, System.Map.id_outputQuotient])
     (by rw [← System.Map.comp_outputQuotient, e.left_inv, System.Map.id_outputQuotient])
 
+@[simp] theorem System.Iso.backward_parameter (e : F.Iso G) (p : P) :
+    e.backward.parameters (e.forward.parameters p) = p :=
+  congrArg (fun T : F.Map F => T.parameters p) e.left_inv
+
+/-- Actual states in a fibre correspond over the explicitly transported parameter. -/
+def System.Iso.liftEquiv (e : F.Iso G) (p : P) :
+    F.Lift p ≃ G.Lift (e.forward.parameters p) where
+  toFun := e.forward.lift
+  invFun v := ⟨(e.backward.lift v).val, by
+    rw [(e.backward.lift v).property, e.backward_parameter]⟩
+  left_inv v := Subtype.ext (congrArg (fun T : F.Map F => T.states v.val) e.left_inv)
+  right_inv v := Subtype.ext (congrArg (fun T : G.Map G => T.states v.val) e.right_inv)
+
+theorem System.Iso.attains_iff (e : F.Iso G) (p : P) (y : Y) :
+    G.Attains (e.forward.parameters p) (e.forward.observations y) ↔ F.Attains p y := by
+  constructor
+  · rintro ⟨u, hu⟩
+    let v := (e.liftEquiv p).symm u
+    have hev : e.forward.lift v = u := (e.liftEquiv p).apply_symm_apply u
+    have hi : Function.Injective e.forward.observations := by
+      intro a b h
+      have inv (z : Y) : e.backward.observations (e.forward.observations z) = z :=
+        congrArg (fun T : F.Map F => T.observations z) e.left_inv
+      rw [← inv a, ← inv b, h]
+    refine ⟨v, hi ?_⟩
+    rw [← e.forward.readout, hev, hu]
+  · rintro ⟨v, rfl⟩
+    exact ⟨e.forward.lift v, e.forward.readout v⟩
+
+theorem System.Iso.relation_iff (e : F.Iso G) (p : F.Admissible) (y : Y) :
+    (e.forward.admissible p, e.forward.observations y) ∈ G.relation ↔
+      (p, y) ∈ F.relation := by
+  rw [G.mem_relation, F.mem_relation]
+  exact e.attains_iff p.val y
+
+theorem System.Iso.obstruction_eq_zero_iff (e : F.Iso G) (p : P) :
+    G.obstruction (e.forward.parameters p) = 0 ↔ F.obstruction p = 0 := by
+  rw [← F.lift_iff, ← G.lift_iff]
+  exact ⟨fun ⟨v⟩ => ⟨(e.liftEquiv p).symm v⟩, fun ⟨v⟩ => ⟨e.liftEquiv p v⟩⟩
+
+theorem System.Iso.ambiguity_iff (e : F.Iso G) (y : Y) :
+    e.forward.observations y ∈ G.ambiguity ↔ y ∈ F.ambiguity := by
+  rw [← G.relation_zero_parameter, ← F.relation_zero_parameter]
+  simpa only [map_zero] using e.relation_iff 0 y
+
 end Comparison
+
+section ErasureControl
+
+variable (R : Type*) [CommRing R]
+
+/-- At zero forcing the free state is observed. At nonzero forcing there is
+no state, because the state map is zero. -/
+def System.freeState : System R R R R R :=
+  ⟨0, LinearMap.id, LinearMap.id, 0⟩
+
+def System.zeroSystem : System R R R R R :=
+  ⟨0, 0, 0, 0⟩
+
+def System.eraseFreeState : (System.freeState R).Map (System.zeroSystem R) where
+  states := 0
+  targets := 0
+  parameters := 0
+  observations := 0
+  state_square := by simp [System.freeState, System.zeroSystem]
+  forcing_square := by simp [System.freeState, System.zeroSystem]
+  observe_square := by simp [System.freeState, System.zeroSystem]
+  direct_square := by simp [System.freeState, System.zeroSystem]
+
+theorem System.eraseFreeState_obstruction [Nontrivial R] :
+    (System.freeState R).obstruction 1 ≠ 0 ∧
+      (System.eraseFreeState R).cokernel ((System.freeState R).obstruction 1) = 0 := by
+  constructor
+  · intro h
+    obtain ⟨v⟩ := ((System.freeState R).lift_iff 1).mpr h
+    exact zero_ne_one v.property
+  · rw [System.Map.obstruction_natural]
+    change (System.zeroSystem R).obstruction 0 = 0
+    exact map_zero _
+
+theorem System.eraseFreeState_ambiguity [Nontrivial R] :
+    (1 : R) ∈ (System.freeState R).ambiguity ∧ (1 : R) ≠ 0 ∧
+      (System.eraseFreeState R).observations 1 = 0 :=
+  ⟨⟨⟨1, rfl⟩, rfl⟩, one_ne_zero, rfl⟩
+
+end ErasureControl
 
 end Incidence.Linearized

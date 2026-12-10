@@ -5,7 +5,10 @@ Use this record to trace checked claims to their accepted revisions and to disti
 ## Lifting and coefficient geometry
 
 Issue #229 checks the framed response and its ranked realization, two-chart actual lifting, and a coefficient-space rank obstruction in the native indexed product model. The same marked binary family gives a control for local liftability without a border-cost claim. Exact revision, statement and verification boundaries of inspected external projects are recorded with the mathematical comparison. [Coefficient geometry and external evidence](../mathematics/incidence/coefficient-geometry.md) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/229)
-The second checkpoint checks naturality of the framed quotient response, exactness of actual two-chart descent with a nonzero Laurent example, and the one-product polarization formula in arbitrary finite input dimension. The converse and sequential quadratic-rank argument are recorded at paper scope. [Checkpoint decision](https://github.com/barriecooper/computational-representation-theory/issues/229#issuecomment-7580531489) · [Coefficient geometry](../mathematics/incidence/coefficient-geometry.md)
+The second checkpoint checks naturality of the framed quotient response, exactness of actual two-chart descent with a nonzero Laurent example, and the one-product polarization formula in arbitrary finite input dimension. That checkpoint recorded the converse and sequential argument at paper scope. [Checkpoint decision](https://github.com/barriecooper/computational-representation-theory/issues/229#issuecomment-7580531489) · [Coefficient geometry](../mathematics/incidence/coefficient-geometry.md)
+
+The third checkpoint checks series composition of actual framed relations and fibre reflection, the sequential quadratic-rank bound with an optimal diagonal family and fixed-box minor equations, and the comparison from actual Laurent kernel descent to the weight-two truncated target row. Rank-controlled factorization for arbitrary symmetric forms remains at paper scope. [Approved checkpoint](https://github.com/barriecooper/computational-representation-theory/issues/229#issuecomment-7596538857) · [Statement index](../../lean/statements/incidence.md#framed-lifting-and-coefficient-geometry)
+
 
 
 ## Feedback and finite dynamics
