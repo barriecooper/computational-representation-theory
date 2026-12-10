@@ -104,6 +104,8 @@ case "$mode" in
     if [[ ! -d .lake/packages/mathlib/.lake/build ]] ||
       ! run_lake --no-build build "${roots[@]/#/+}"; then
       time fetch_cache
+      time run_lake --no-build build "${roots[@]/#/+}" ||
+        fail "Mathlib cache acquisition left stale or missing root artifacts."
     fi
     assert_pins
     ;;
@@ -139,6 +141,9 @@ case "$mode" in
   exec)
     shift
     require_elan
+    assert_pins
+    toolchain_installed ||
+      fail "Pinned toolchain $toolchain is missing. Run scripts/lean-dev setup."
     exec "$elan" run "$toolchain" "$@"
     ;;
 esac
