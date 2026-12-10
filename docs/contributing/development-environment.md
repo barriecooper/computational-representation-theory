@@ -22,7 +22,7 @@ Setup and subsequent invocations use the same `ELAN_HOME` (default `$HOME/.elan`
 
 ## Codex install and start
 
-Mount the repository at `/workspace/computational-representation-theory`, enable package manager domains, and add `cache.mathlib.org` to the allowlist. The historical base image identifier is unknown. Choose a Linux x86_64 image with the prerequisites above. A fresh environment requires network access for the Elan and Lean releases and for the pinned package and cache downloads.
+Mount the repository at `/workspace/computational-representation-theory`, enable package manager domains, and add `cache.mathlib.org` to the allowlist. The historical base image identifier is unknown. Choose a Linux x86_64 image with the prerequisites above. A fresh environment requires network access for the Elan and Lean releases and for the pinned package and cache downloads. Elan 4.5.0 fetches Lean release metadata from `release.lean-lang.org`. If the environment blocks that host, report the blocker and obtain approval for any allowlist change before retrying the automatic install. An existing trusted installation of the exact pin can be used with the same scripts.
 
 For the default mount and a persistent user home, use this install command.
 

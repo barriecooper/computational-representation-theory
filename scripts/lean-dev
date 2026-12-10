@@ -56,9 +56,14 @@ install_elan() (
   ./elan-init -y --no-modify-path --default-toolchain none
 )
 
-toolchain_ready() {
-  [[ -n "$elan" ]] && [[ -x $("$elan" which "lean" 2>/dev/null) ]] &&
-    [[ -x $("$elan" which "lake" 2>/dev/null) ]]
+require_elan() {
+  [[ -n "$elan" ]] || fail "Elan is missing. Run scripts/lean-dev setup."
+}
+
+toolchain_installed() {
+  local installed
+  installed=$("$elan" toolchain list) || return
+  awk -v pin="$toolchain" '$1 == pin { found = 1 } END { exit !found }' <<< "$installed"
 }
 
 run_lake() {
@@ -92,10 +97,9 @@ case "$mode" in
       time install_elan
       elan="$ELAN_HOME/bin/elan"
     fi
-    # 'toolchain list' is local only. Avoid 'elan which' before installation.
-    installed=$("$elan" toolchain list)
-    if ! awk -v pin="$toolchain" '$1 == pin { found = 1 } END { exit !found }' <<< "$installed"; then
-      time "$elan" toolchain install "$toolchain"
+    if ! toolchain_installed; then
+      time "$elan" toolchain install "$toolchain" ||
+        fail "Could not install $toolchain. Check the Lean release access described in the development environment guide."
     fi
     if [[ ! -d .lake/packages/mathlib/.lake/build ]] ||
       ! run_lake --no-build build "${roots[@]/#/+}"; then
@@ -104,6 +108,7 @@ case "$mode" in
     assert_pins
     ;;
   cache)
+    require_elan
     assert_pins
     read_roots
     time fetch_cache
@@ -111,17 +116,18 @@ case "$mode" in
     ;;
   check)
     assert_pins
-    [[ -n "$elan" ]] || fail "Elan is missing. Run scripts/lean-dev setup."
-    installed=$("$elan" toolchain list)
-    awk -v pin="$toolchain" '$1 == pin { found = 1 } END { exit !found }' <<< "$installed" ||
+    require_elan
+    toolchain_installed ||
       fail "Pinned toolchain $toolchain is missing. Run scripts/lean-dev setup."
-    toolchain_ready || fail "Lean or Lake is unavailable for $toolchain. Check Elan overrides and repair the toolchain."
-    "$elan" run "$toolchain" lean --version
+    "$elan" run "$toolchain" lean --version &&
+      run_lake --version ||
+      fail "Lean or Lake is unavailable for $toolchain. Check the Elan installation."
     [[ -s .lake/build/lib/lean/CRT.olean && -d .lake/packages/mathlib/.lake/build/lib/lean/Mathlib ]] ||
       fail "Build artifacts are incomplete. Run scripts/lean-dev setup, then scripts/lean-dev verify."
     echo "Build artifacts are present. Run an incremental build to check freshness."
     ;;
   verify)
+    require_elan
     assert_pins
     time run_lake build
     time run_lake env lean -DwarningAsError=true Audit.lean
@@ -132,7 +138,7 @@ case "$mode" in
     ;;
   exec)
     shift
-    [[ -n "$elan" ]] || fail "Elan is missing. Run scripts/lean-dev setup."
+    require_elan
     exec "$elan" run "$toolchain" "$@"
     ;;
 esac
