@@ -141,4 +141,57 @@ theorem Slice.occurrence_count (n : Nat) (r : S.Label) :
   change Nat.card (Fin n × B.Occurrence r) = _
   rw [Nat.card_prod, Nat.card_fin]
 
+def Slice.prefixVertex {m n : Nat} (h : m ≤ n) (s : S.VSort) :
+    (B.expand m).Vertex s → (B.expand n).Vertex s
+  | .inl (k, w) => .inl (Fin.castLE h k, w)
+  | .inr (k, w) => .inr (Fin.castLE (Nat.succ_le_succ h) k, w)
+
+theorem Slice.prefixVertex_atTime {m n : Nat} (h : m ≤ n) (k : Fin m)
+    (s : S.VSort) (v : B.openPresentation.Vertex s) :
+    B.prefixVertex h s (B.atTime k v) = B.atTime (Fin.castLE h k) v := by
+  rcases v with w | ⟨side, w⟩
+  · rfl
+  · cases side <;> rfl
+
+/-- Include the first m ticks and their m+1 banks in a longer expansion. -/
+def Slice.prefix {m n : Nat} (h : m ≤ n) :
+    Hom (B.expand m).toDiagram (B.expand n).toDiagram where
+  vertex := B.prefixVertex h
+  occurrence _ p := (Fin.castLE h p.1, p.2)
+  port r i e := B.prefixVertex_atTime h e.1 (S.sort r i) (B.port r i e.2)
+
+theorem Slice.prefix_include {m n : Nat} (h : m ≤ n) (k : Fin m) :
+    (B.prefix h).comp (B.include k) = B.include (Fin.castLE h k) := by
+  apply Hom.ext_components
+  · funext s v
+    exact B.prefixVertex_atTime h k s v
+  · rfl
+
+theorem Slice.prefix_frame {m n : Nat} (h : m ≤ n) {M : Model.{u,w} S} (p : Assignment (B.expand n) M)
+    (k : Fin m) :
+    (B.toSchedule (p.restrict (B.prefix h))).frame k =
+      (B.toSchedule p).frame (Fin.castLE h k) := by
+  change (p.restrict (B.prefix h)).restrict (B.include k) = p.restrict (B.include (Fin.castLE h k))
+  rw [← Assignment.restrict_comp, B.prefix_include]
+
+theorem Slice.prefix_state {m n : Nat} (h : m ≤ n) {M : Model.{u,w} S} (p : Assignment (B.expand n) M)
+    (s : S.VSort) (k : Fin (m + 1)) (w : B.StateWire s) :
+    (B.toSchedule (p.restrict (B.prefix h))).state s k w =
+      (B.toSchedule p).state s (Fin.castLE (Nat.succ_le_succ h) k) w := rfl
+
+/-- Weighted cost of the expanded incidence syntax. The initial bank is present
+even at zero ticks. Horizon encodings and semantic model values are outside
+the stored presentation charge. -/
+theorem Slice.expanded_cost (n : Nat) (weights : Weights S) :
+    storedCost weights (B.expand n) =
+      letI := S.finiteSort
+      letI := S.finiteLabel
+      letI := Fintype.ofFinite S.VSort
+      letI := Fintype.ofFinite S.Label
+      (∑ s, weights.vertex s *
+        (n * Nat.card (B.Local s) + (n + 1) * Nat.card (B.StateWire s))) +
+      ∑ r, weights.occurrence r * (n * Nat.card (B.Occurrence r)) := by
+  unfold storedCost
+  simp only [B.vertex_count, B.occurrence_count]
+
 end Incidence.TimeExpansion

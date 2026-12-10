@@ -30,6 +30,10 @@ Conjunctive normal form. A Boolean formula expressed as clauses that must all ho
 
 The linear map taking variations of fixed coefficient slots to first-order output variations at a marked program. Its image lists attainable directions, its kernel lists invisible changes, and its cokernel identifies output directions that differ by an attainable one. [Exact rank and obstruction calculations](incidence/witness-coefficient-tangents.md#exact-ranks-and-the-two-term-complexes)
 
+### Cokernel
+
+The quotient of the target of a linear map by its image. For a feedback residual, the class of a forcing vector vanishes exactly when an equilibrium exists. This use concerns internal states and their forcing vectors. [Singular equilibrium and framed response](incidence/feedback.md#singular-equilibrium-and-framed-response)
+
 ### Complex
 
 A sequence of maps in which consecutive maps compose to zero. See [homology](#homology) and the [Diamond example](introduction.md#what-an-invariant-is-allowed-to-see).
@@ -50,6 +54,10 @@ Directed acyclic graph. Its arrows admit an ordering that places dependencies be
 
 A count specified by the execution model, sometimes called a tariff. Charges can count producers, selections and observer updates without measuring runtime or bit operations. [Lean erasure cost](../../lean/CRT/Execution/Observers/EventErasureCost.lean#L11)
 
+### Delayed feedback
+
+A specified state update that uses the previous bank and supplies the next bank one tick later. It has an initial state and an input sequence. Simultaneous feedback instead requires agreement of two interface assignments at once. [Feedback and finite dynamics](incidence/feedback.md)
+
 ### EML
 
 Exp-minus-log. A single combined gate evaluates $E(x,y)=\exp(x)-\mathrm{Log}(y)$ in the principal model, using the fixed logarithm branch off the nonpositive real axis. The only scalar leaf in that model is $1$. See [MEL](#mel) for the separate-gate model. [Principal EML](eml/README.md#principal-eml-disk-bounds)
@@ -61,6 +69,10 @@ A comparison with a specified notion of inverse or sameness. An isomorphism of b
 ### Extension
 
 For a specified section, enlargement of its domain while retaining the old choices. A function can have a larger domain by using a different witness. A maximal extension admits no allowed enlargement, while a greatest extension would include all others. [Maximal witness domains](eml/maximal-mel-domains.md)
+
+### Formal resolvent
+
+The series with coefficient $A^k$ in degree $k$, inverse on both sides to $I-tA$ for central formal variable $t$. The formal identity does not require analytic convergence. [Formal resolvent and complex cancellation](incidence/feedback.md#formal-resolvent-and-complex-cancellation)
 
 ### Gate
 
