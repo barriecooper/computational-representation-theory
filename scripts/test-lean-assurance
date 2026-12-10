@@ -1,0 +1,87 @@
+#!/usr/bin/env bash
+# Invoked with the pinned Lean toolchain on PATH by scripts/lean-dev.
+set -euo pipefail
+
+script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
+fixture=$(mktemp -d)
+trap 'rm -rf -- "$fixture"' EXIT
+cp "$script_dir/../lean/Audit.lean" "$fixture"
+cd -- "$fixture"
+export LEAN_PATH="$fixture"
+
+expect_failure() {
+  local label=$1 diagnostic=$2
+  shift 2
+  if "$@" >failure.log 2>&1; then
+    printf '%s unexpectedly succeeded\n' "$label" >&2
+    exit 1
+  fi
+  if ! grep -Fq -- "$diagnostic" failure.log; then
+    printf '%s failed without expected diagnostic: %s\n' "$label" "$diagnostic" >&2
+    cat failure.log >&2
+    exit 1
+  fi
+  printf 'Confirmed rejection: %s\n' "$label"
+}
+
+audit() {
+  lean -DwarningAsError=true Audit.lean
+}
+
+# The named proposition is a theorem premise and introduces no axiom.
+mkdir CRT
+printf 'theorem importedControl : True := True.intro\n' > CRT/Control.lean
+lean -DwarningAsError=true -o CRT/Control.olean CRT/Control.lean
+cat > CRT.lean <<'LEAN'
+import CRT.Control
+
+private theorem retainedPrivate : True := True.intro
+theorem conditionalControl (P : Prop) (h : P) : P := h
+LEAN
+lean -DwarningAsError=true -o CRT.olean CRT.lean
+audit
+
+printf 'theorem omittedControl : True := True.intro\n' > CRT/Omitted.lean
+expect_failure "omitted CRT source" "Missing CRT modules in audit coverage: [CRT.Omitted]" audit
+
+lean -DwarningAsError=true -o CRT/Omitted.olean CRT/Omitted.lean
+cp CRT.lean positive-root
+{
+  printf 'import CRT.Omitted\n'
+  cat positive-root
+} > CRT.lean
+lean -DwarningAsError=true -o CRT.olean CRT.lean
+audit
+rm CRT/Omitted.lean
+expect_failure "stale imported CRT artifact" "Imported CRT modules without current source: [CRT.Omitted]" audit
+
+cat > FixtureDependency.lean <<'LEAN'
+axiom forbiddenFixture : False
+theorem helper : False := forbiddenFixture
+LEAN
+lean -DwarningAsError=true -o FixtureDependency.olean FixtureDependency.lean
+{
+  printf 'import FixtureDependency\n'
+  cat positive-root
+  printf 'private theorem privateDependency : False := helper\n'
+} > CRT.lean
+lean -DwarningAsError=true -o CRT.olean CRT.lean
+expect_failure "forbidden transitive axiom in private CRT declaration" \
+  "privateDependency depends on disallowed axiom forbiddenFixture" audit
+
+printf 'private axiom directFixture : False\n' >> positive-root
+cp positive-root CRT.lean
+lean -DwarningAsError=true -o CRT.olean CRT.lean
+expect_failure "direct forbidden axiom" "depends on disallowed axiom _private.CRT.0.directFixture" audit
+
+mkdir layout
+git -C layout init --quiet
+mkdir -p layout/lean/CRT
+touch layout/lean/CRT/Good.lean layout/lean/SATBenchmark.lean layout/lean/EventErasureBenchmark.lean
+git -C layout add -- .
+bash "$script_dir/check-lean-layout" layout
+touch 'layout/uncovered test.lean'
+git -C layout add -- 'uncovered test.lean'
+expect_failure "tracked Lean source outside verified layout" \
+  "Lean source outside verified targets: uncovered test.lean" \
+  bash "$script_dir/check-lean-layout" layout

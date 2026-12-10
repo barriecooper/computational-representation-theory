@@ -66,6 +66,10 @@ A specified state update that uses the previous bank and supplies the next bank 
 
 Exp-minus-log. A single combined gate evaluates $E(x,y)=\exp(x)-\mathrm{Log}(y)$ in the principal model, using the fixed logarithm branch off the nonpositive real axis. The only scalar leaf in that model is $1$. See [MEL](#mel) for the separate-gate model. [Principal EML](eml/README.md#principal-eml-disk-bounds)
 
+### Equation tangent
+
+Directions at a coefficient point whose first jet vanishes on every polynomial equation of the specified output locus. The checked marked differential lands in this set. [First jets and strict inclusion](incidence/coefficient-geometry.md#output-tangents-and-restricted-tensor-cost)
+
 ### Equivalence
 
 A comparison with a specified notion of inverse or sameness. An isomorphism of boundary representations uses inverse maps that respect input and readout. Equality of observable functions can hold without such maps or preservation of stored cost. [Witnessed presentation equivalence](transformations/witnessed-presentation-equivalence.md) · [Introduction](introduction.md#what-must-agree-when-computations-meet)
@@ -202,6 +206,10 @@ See [computational representation](#computational-representation), [boundary rep
 
 Boolean satisfiability. The problem asks whether truth values can make all clauses hold at once. The checked bounded-interface solver assumes a supplied valid decomposition. [Solver model and hypotheses](boolean-sat/bounded-interface-sat.md)
 
+### Secant tangent cone
+
+The zero-scale fibre of the closure of the nonzero-scale secants, with both scale and slope recorded. Regular polynomial arcs through the base point supply directions in this cone. [Definition and scope](incidence/coefficient-geometry.md#output-tangents-and-restricted-tensor-cost)
+
 ### Section
 
 A choice of internal state for each prescribed input that reports that input. A holomorphic section adds complex differentiability on the domain. Agreement of sections on overlaps is stronger than agreement of readouts. [Lean boundary sections](../../lean/CRT/Representations/Sections/Core.lean) · [Holomorphic sections](../../lean/CRT/Analytic/Sections.lean)
@@ -209,6 +217,10 @@ A choice of internal state for each prescribed input that reports that input. A 
 ### Selective erasure
 
 Skipping unused event production while preserving the result and the observation. This requires the observer update to depend only on retained data and to leave its state unchanged on omitted events. [Checked erasure](execution/event-erasure.md#interface-and-theorem-map)
+
+### Separated bilinear program
+
+A shared-product program whose operands are homogeneous linear forms on separate input blocks and whose outputs are linear combinations of the product registers. The checked restricted tensor cost uses the explicit slot compiler. [Bilinear correspondence and the W example](incidence/coefficient-geometry.md#output-tangents-and-restricted-tensor-cost)
 
 ### Stored cost
 

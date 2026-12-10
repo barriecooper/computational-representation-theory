@@ -1,4 +1,5 @@
 import CRT
+import Lean.Elab.Command
 import Lean.Util.CollectAxioms
 
 open Lean in

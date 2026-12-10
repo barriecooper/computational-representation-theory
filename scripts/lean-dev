@@ -10,12 +10,12 @@ fail() {
 }
 
 usage() {
-  echo "Usage: scripts/lean-dev {setup|cache|check|verify|exec COMMAND [ARGS...]}"
+  echo "Usage: scripts/lean-dev {setup|cache|check|verify|audit-tests|exec COMMAND [ARGS...]}"
 }
 
 mode=${1:-}
 case "$mode" in
-  setup|cache|check|verify) [[ $# == 1 ]] || fail "$(usage)" ;;
+  setup|cache|check|verify|audit-tests) [[ $# == 1 ]] || fail "$(usage)" ;;
   exec) [[ $# -ge 2 ]] || fail "$(usage)" ;;
   -h|--help) usage; exit 0 ;;
   *) fail "$(usage)" ;;
@@ -128,14 +128,23 @@ case "$mode" in
       fail "Build artifacts are incomplete. Run scripts/lean-dev setup, then scripts/lean-dev verify."
     echo "Build artifacts are present. Run an incremental build to check freshness."
     ;;
+  audit-tests)
+    require_elan
+    assert_pins
+    time run_lake env bash "$script_dir/test-lean-assurance"
+    ;;
   verify)
     require_elan
     assert_pins
+    time bash "$script_dir/check-lean-layout" "$script_dir/.."
+    run_lake --version
+    run_lake env lean --version
     time run_lake build
     time run_lake env lean -DwarningAsError=true Audit.lean
     time run_lake build +SATBenchmark +EventErasureBenchmark
     time run_lake env lean -DwarningAsError=true SATBenchmark.lean
     time run_lake env lean -DwarningAsError=true EventErasureBenchmark.lean
+    time run_lake env bash "$script_dir/test-lean-assurance"
     assert_pins
     ;;
   exec)
