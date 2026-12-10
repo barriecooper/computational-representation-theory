@@ -2,6 +2,10 @@
 
 Use this record to trace checked claims to their accepted revisions and to distinguish source inspection, review and pinned verification. Browse the [mathematical topics](../mathematics/README.md) for exposition and the [research notebook](../research/notebook/README.md) for dated decisions. [Documentation guide](../README.md)
 
+## Lifting and coefficient geometry
+
+Issue #229 checks the framed response and its ranked realization, two-chart actual lifting, and a coefficient-space rank obstruction in the native indexed product model. The same marked binary family gives a control for local liftability without a border-cost claim. Exact revision, statement and verification boundaries of inspected external projects are recorded with the mathematical comparison. [Coefficient geometry and external evidence](../mathematics/incidence/coefficient-geometry.md) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/229)
+
 ## Feedback and finite dynamics
 
 Issue #225 uses the actual quotient and expanded presentations for the Boolean controls, the shared event observer for each delayed tick, and the existing ranked path weighting for comparison. The topical record gives the checked statements, hypotheses, and paper arguments. The second checkpoint adds an end-to-end expanded toggle, singular and periodic integer matrix controls, and a complex cancellation control. The third checkpoint checks a tagged varying-input expansion, the slit transition of actual quadratic branches, and the contrast between regularity and attraction. The checkpoint PRs carry the revision-specific verification commands and timings. [Feedback evidence](../mathematics/incidence/feedback.md) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/225)

@@ -14,6 +14,10 @@ A constant plus a linear combination of named quantities. Product programs permi
 
 For a presentation in a fixed model, values on the wires and relation data at occurrences, respecting the ordered ports. It can serve as a [witness](#witness) of solvability. [Lean `Assignment`](../../lean/CRT/Foundations/Presentations/Syntax.lean#L65) · [Introduction](introduction.md#what-must-agree-when-computations-meet)
 
+### Border cost
+
+The least budget for which an output lies in a specified closure of the exact witness image. The coefficient space, field, closure and cost model are part of the definition. A marked lifting obstruction concerns a specified parameter value and may occur even for a family with exact realizations at the same budget. [Coefficient geometry](incidence/coefficient-geometry.md#the-coefficient-map-and-three-lifting-questions)
+
 ### Boundary representation
 
 A state space with an input map and a readout map. In Lean this is a `BoundarySpan`. It may come from a presentation and model, or be specified directly. [Lean definition](../../lean/CRT/Representations/Sections/Core.lean#L9) · [Transport](incidence/folding-and-sections.md#sections-observables-and-transport) · [Introduction](introduction.md#what-must-agree-when-computations-meet)
