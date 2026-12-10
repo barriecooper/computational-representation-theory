@@ -164,6 +164,68 @@ theorem System.series_attains (p : P) (o : O) :
     · change G.direct y + G.observe u.val + 0 = o
       simpa [add_comm] using hu
 
+/-- When the upstream state equation is invertible, retain the actual
+downstream state and eliminate the upstream state and shared value. -/
+def System.seriesLiftEliminate (e : V ≃ₗ[R] W) (he : e.toLinearMap = F.state) (p : P) :
+    (F.series G).Lift p ≃ G.Lift (F.eliminate e p) where
+  toFun x := ⟨x.val.2.2, by
+    have h := x.property
+    change (F.state x.val.1, x.val.2.1 - F.observe x.val.1,
+        -G.forcing x.val.2.1 + G.state x.val.2.2) =
+      (F.forcing p, F.direct p, 0) at h
+    have h1 : F.state x.val.1 = F.forcing p := congrArg Prod.fst h
+    have h2 : x.val.2.1 - F.observe x.val.1 = F.direct p :=
+      congrArg (fun a : W × Y × Z => a.2.1) h
+    have h3 : -G.forcing x.val.2.1 + G.state x.val.2.2 = 0 :=
+      congrArg (fun a : W × Y × Z => a.2.2) h
+    have hy : x.val.2.1 = F.eliminate e p :=
+      (sub_eq_iff_eq_add.mp h2).trans ((add_comm _ _).trans (F.eliminate_eq e he p ⟨_, h1⟩).symm)
+    exact (neg_add_eq_zero.mp h3).symm.trans (congrArg G.forcing hy)⟩
+  invFun u := ⟨(e.symm (F.forcing p), F.eliminate e p, u.val), by
+    change (F.state (e.symm (F.forcing p)), F.eliminate e p - F.observe (e.symm (F.forcing p)),
+        -G.forcing (F.eliminate e p) + G.state u.val) =
+      (F.forcing p, F.direct p, 0)
+    have hv : F.state (e.symm (F.forcing p)) = F.forcing p := by
+      rw [← he]; exact e.apply_symm_apply _
+    rw [u.property, neg_add_cancel, hv, F.eliminate_eq e he p ⟨_, hv⟩]
+    simp⟩
+  left_inv x := by
+    apply Subtype.ext
+    have h := x.property
+    change (F.state x.val.1, x.val.2.1 - F.observe x.val.1,
+        -G.forcing x.val.2.1 + G.state x.val.2.2) =
+      (F.forcing p, F.direct p, 0) at h
+    have h1 : F.state x.val.1 = F.forcing p := congrArg Prod.fst h
+    have h2 : x.val.2.1 - F.observe x.val.1 = F.direct p :=
+      congrArg (fun a : W × Y × Z => a.2.1) h
+    apply Prod.ext
+    · change e.symm (F.forcing p) = x.val.1
+      apply e.injective
+      rw [e.apply_symm_apply]
+      exact h1.symm.trans (LinearMap.congr_fun he.symm x.val.1)
+    · apply Prod.ext
+      · change F.eliminate e p = x.val.2.1
+        rw [F.eliminate_eq e he p ⟨_, h1⟩]
+        exact ((sub_eq_iff_eq_add.mp h2).trans (add_comm _ _)).symm
+      · rfl
+  right_inv _ := rfl
+
+theorem System.seriesLiftEliminate_readout (e : V ≃ₗ[R] W) (he : e.toLinearMap = F.state)
+    (p : P) (x : (F.series G).Lift p) :
+    (F.series G).observe x.val + (F.series G).direct p =
+      G.observe (F.seriesLiftEliminate G e he p x).val + G.direct (F.eliminate e p) := by
+  have h := x.property
+  change (F.state x.val.1, x.val.2.1 - F.observe x.val.1,
+      -G.forcing x.val.2.1 + G.state x.val.2.2) =
+    (F.forcing p, F.direct p, 0) at h
+  have h1 : F.state x.val.1 = F.forcing p := congrArg Prod.fst h
+  have h2 : x.val.2.1 - F.observe x.val.1 = F.direct p :=
+    congrArg (fun a : W × Y × Z => a.2.1) h
+  change G.direct x.val.2.1 + G.observe x.val.2.2 + 0 =
+    G.observe x.val.2.2 + G.direct (F.eliminate e p)
+  rw [F.eliminate_eq e he p ⟨_, h1⟩, (sub_eq_iff_eq_add.mp h2).trans (add_comm _ _)]
+  rw [add_zero, add_comm (G.direct _)]
+
 end Series
 
 section Comparison
@@ -385,6 +447,85 @@ theorem System.Iso.ambiguity_iff (e : F.Iso G) (y : Y) :
   simpa only [map_zero] using e.relation_iff 0 y
 
 end Comparison
+
+section SeriesAssociativity
+
+variable {U Z O U' Z' O' : Type*} [AddCommGroup U] [Module R U]
+  [AddCommGroup Z] [Module R Z] [AddCommGroup O] [Module R O]
+  [AddCommGroup U'] [Module R U'] [AddCommGroup Z'] [Module R Z']
+  [AddCommGroup O'] [Module R O']
+
+/-- Rebracket the five entries of the state or residual of a triple series. -/
+def seriesReassoc {A B C D E : Type*}
+    [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B]
+    [AddCommGroup C] [Module R C] [AddCommGroup D] [Module R D]
+    [AddCommGroup E] [Module R E] :
+    ((A × B × C) × D × E) ≃ₗ[R] (A × B × C × D × E) where
+  toFun x := (x.1.1, x.1.2.1, x.1.2.2, x.2.1, x.2.2)
+  invFun x := ((x.1, x.2.1, x.2.2.1), x.2.2.2.1, x.2.2.2.2)
+  left_inv _ := rfl
+  right_inv _ := rfl
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+
+variable (F : System R V W P Y) (G : System R U Z Y O) (H : System R U' Z' O O')
+
+/-- The witness comparison preserves the parameter and readout, and
+rebrackets the internal states, shared values and equation residuals. -/
+def System.seriesAssocMap : ((F.series G).series H).Map (F.series (G.series H)) where
+  states := seriesReassoc.toLinearMap
+  targets := seriesReassoc.toLinearMap
+  parameters := LinearMap.id
+  observations := LinearMap.id
+  state_square := by
+    apply LinearMap.ext
+    rintro ⟨⟨v, y, u⟩, o, w⟩
+    change (F.state v, y - F.observe v, -G.forcing y + G.state u,
+        -G.direct y + (o - G.observe u), -0 + (-H.forcing o + H.state w)) =
+      (F.state v, y - F.observe v, -G.forcing y + G.state u,
+        o - (G.direct y + G.observe u), -H.forcing o + H.state w)
+    simp only [neg_zero, zero_add]
+    congr 3
+    abel_nf
+  forcing_square := by
+    apply LinearMap.ext
+    intro p
+    rfl
+  observe_square := by
+    apply LinearMap.ext
+    rintro ⟨⟨v, y, u⟩, o, w⟩
+    change 0 + (H.direct o + H.observe w) = H.direct o + H.observe w
+    exact zero_add _
+  direct_square := by simp [System.series]
+
+def System.seriesAssoc : ((F.series G).series H).Iso (F.series (G.series H)) where
+  forward := F.seriesAssocMap G H
+  backward :=
+    { states := seriesReassoc.symm.toLinearMap
+      targets := seriesReassoc.symm.toLinearMap
+      parameters := LinearMap.id
+      observations := LinearMap.id
+      state_square := by
+        apply LinearMap.ext
+        rintro ⟨v, y, u, o, w⟩
+        change ((F.state v, y - F.observe v, -G.forcing y + G.state u),
+            o - (G.direct y + G.observe u), -H.forcing o + H.state w) =
+          ((F.state v, y - F.observe v, -G.forcing y + G.state u),
+            -G.direct y + (o - G.observe u), -0 + (-H.forcing o + H.state w))
+        simp only [neg_zero, zero_add]
+        congr 2
+        abel_nf
+      forcing_square := by apply LinearMap.ext; intro p; rfl
+      observe_square := by
+        apply LinearMap.ext
+        rintro ⟨v, y, u, o, w⟩
+        change H.direct o + H.observe w = 0 + (H.direct o + H.observe w)
+        exact (zero_add _).symm
+      direct_square := by simp [System.series] }
+  left_inv := rfl
+  right_inv := rfl
+
+end SeriesAssociativity
 
 section ErasureControl
 

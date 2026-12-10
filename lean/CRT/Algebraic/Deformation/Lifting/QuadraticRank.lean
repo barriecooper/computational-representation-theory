@@ -1,15 +1,17 @@
 module
 
-public import CRT.Algebraic.Deformation.Lifting.CoefficientGeometry
+public import CRT.Algebraic.Deformation.Lifting.ExactImage
 public import CRT.Algebraic.Deformation.AffineTransport
 public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.LinearAlgebra.QuadraticForm.Basic
+public import Mathlib.Analysis.Complex.Polynomial.Basic
 
 @[expose] public section
 
 namespace Incidence.ProductWitnessTangent
 
 open MvPolynomial MELMultivariateArithmetic MELMultivariateFiltration ProjectiveProductPrograms
-open scoped Topology
+open scoped Topology Matrix
 
 /-- A degree-bounded coefficient vector determines evaluation by a finite
 linear combination, even for points in the closure of the witness image. -/
@@ -290,6 +292,172 @@ def polarization : Polynomials r →ₗ[ℂ] Matrix (Fin r) (Fin r) ℂ where
       smul_eq_mul, RingHom.id_apply]
     ring
 
+theorem polarization_mul_linear {a b : Polynomials r}
+    (ha : a.IsHomogeneous 1) (hb : b.IsHomogeneous 1) (i j : Fin r) :
+    polarization (a * b) i j =
+      eval (Pi.single i 1) a * eval (Pi.single j 1) b +
+      eval (Pi.single i 1) b * eval (Pi.single j 1) a := by
+  change polarMatrix (fun z => eval z (a * b)) i j = _
+  unfold polarMatrix
+  simp only [map_mul, eval_linear_add ha, eval_linear_add hb, eval_linear_zero ha,
+    eval_linear_zero hb]
+  ring
+
+/-- Recover the polynomial from a matrix representing twice its quadratic form. -/
+noncomputable def matrixQuadratic : Matrix (Fin r) (Fin r) ℂ →ₗ[ℂ] Polynomials r where
+  toFun M := ∑ i, ∑ j, (M i j / 2) • ((X i : Polynomials r) * X j)
+  map_add' A B := by
+    simp only [Matrix.add_apply, add_div, add_smul, Finset.sum_add_distrib]
+  map_smul' c M := by
+    simp only [Matrix.smul_apply, smul_eq_mul, RingHom.id_apply, Finset.smul_sum,
+      smul_smul, mul_div_assoc]
+
+theorem matrixQuadratic_polarization {f : Polynomials r} (hf : f.IsHomogeneous 2) :
+    matrixQuadratic (polarization f) = f := by
+  rw [← homogeneousComponent_eq_self hf]
+  clear hf
+  induction f using MvPolynomial.induction_on' with
+  | add a b ha hb => simp only [map_add, ha, hb]
+  | monomial d c =>
+    rw [homogeneousComponent_of_mem (isHomogeneous_monomial c rfl)]
+    split_ifs with hd
+    · obtain ⟨e, he, hedeg⟩ := Finsupp.exists_le_degree_eq d 1 (by omega)
+      obtain ⟨f, rfl⟩ := le_iff_exists_add.mp he
+      have hfdeg : f.degree = 1 := by rw [map_add, hedeg] at hd; omega
+      obtain ⟨i, rfl⟩ := (Finsupp.sum_eq_one_iff e).mp hedeg
+      obtain ⟨j, rfl⟩ := (Finsupp.sum_eq_one_iff f).mp hfdeg
+      rw [← show c * 1 = c by simp, ← monomial_mul_monomial, ← X_pow_eq_monomial, pow_one,
+        ← C_mul_X_eq_monomial]
+      rw [mul_assoc, ← smul_eq_C_mul, map_smul, map_smul]
+      congr 1
+      change (∑ u, ∑ v, (polarization ((X i : Polynomials r) * X j) u v / 2) •
+        ((X u : Polynomials r) * X v)) = _
+      simp_rw [polarization_mul_linear (isHomogeneous_X ℂ _) (isHomogeneous_X ℂ _), eval_X,
+        add_div, add_smul, Finset.sum_add_distrib]
+      simp [Pi.single_apply, mul_ite, ite_div, ite_smul, mul_comm,
+        ← add_smul, show (2⁻¹ : ℂ) + 2⁻¹ = 1 by norm_num]
+    · simp
+
+theorem polarization_isSymm (f : Polynomials r) : (polarization f).IsSymm := by
+  apply Matrix.ext
+  intro i j
+  change polarMatrix (fun z => eval z f) j i = polarMatrix (fun z => eval z f) i j
+  unfold polarMatrix
+  rw [add_comm (Pi.single j 1) (Pi.single i 1)]
+  abel
+
+/-- Orthogonal congruence, with the number of nonzero diagonal entries
+counted by matrix rank. Degenerate forms are included. -/
+theorem symmetric_diagonal_basis (M : Matrix (Fin r) (Fin r) ℂ) (hM : M.IsSymm) :
+    ∃ (b : Module.Basis (Fin r) ℂ (Fin r → ℂ)) (d : Fin r → ℂ),
+      M.toBilin'.toMatrix b = Matrix.diagonal d ∧
+      Fintype.card {i // d i ≠ 0} = M.rank := by
+  classical
+  let B : LinearMap.BilinForm ℂ (Fin r → ℂ) := M.toBilin'
+  let _ : Invertible (2 : ℂ) := invertibleOfNonzero (by norm_num)
+  have hB : LinearMap.IsSymm B := by
+    constructor
+    intro x y
+    change M.toBilin' x y = M.toBilin' y x
+    simp only [Matrix.toBilin'_apply]
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro i _
+    apply Finset.sum_congr rfl
+    intro j _
+    rw [hM.apply i j]
+    ring
+  obtain ⟨b, hb⟩ := LinearMap.BilinForm.exists_orthogonal_basis (K := ℂ) (V := Fin r → ℂ) (B := B) hB
+  have hd : Module.finrank ℂ (Fin r → ℂ) = r := by simp
+  let e := finCongr hd
+  let c := b.reindex e
+  let d := fun i => B (c i) (c i)
+  have he : B.toMatrix c = Matrix.diagonal d := by
+    apply Matrix.ext
+    intro i j
+    rw [LinearMap.BilinForm.toMatrix_apply]
+    by_cases h : i = j
+    · subst j
+      simp [d]
+    · rw [Matrix.diagonal_apply_ne _ h]
+      simp only [c, Module.Basis.reindex_apply]
+      exact hb (fun hij => h (e.symm.injective hij))
+  let q := Pi.basisFun ℂ (Fin r)
+  let T := q.toMatrix c
+  let _ : Invertible T := q.invertibleToMatrix c
+  have hT : IsUnit T.det := Matrix.isUnit_det_of_invertible T
+  have hcong : Tᵀ * M * T = B.toMatrix c := by
+    have h := LinearMap.BilinForm.toMatrix_mul_basis_toMatrix q c B
+    rw [LinearMap.BilinForm.toMatrix_basisFun] at h
+    simpa [B, T] using h
+  refine ⟨c, d, he, ?_⟩
+  rw [← Matrix.rank_diagonal, ← he, ← hcong,
+    Matrix.rank_mul_eq_left_of_isUnit_det _ _ hT,
+    Matrix.rank_mul_eq_right_of_isUnit_det _ _ (Matrix.isUnit_det_transpose _ hT)]
+
+noncomputable def polynomialOfLinear (l : (Fin r → ℂ) →ₗ[ℂ] ℂ) : Polynomials r :=
+  ∑ i, C (l (Pi.single i 1)) * X i
+
+theorem polynomialOfLinear_homogeneous (l : (Fin r → ℂ) →ₗ[ℂ] ℂ) :
+    (polynomialOfLinear l).IsHomogeneous 1 :=
+  IsHomogeneous.sum _ _ _ fun i _ => (isHomogeneous_X ℂ i).C_mul _
+
+@[simp] theorem eval_polynomialOfLinear (l : (Fin r → ℂ) →ₗ[ℂ] ℂ) (x : Fin r → ℂ) :
+    eval x (polynomialOfLinear l) = l x := by
+  have hx : (∑ i : Fin r, x i • Pi.single i (1 : ℂ)) = x := by
+    ext i
+    simp [Finset.sum_apply, Pi.single_apply, mul_ite]
+  conv_rhs => rw [← hx]
+  simp only [polynomialOfLinear, map_sum, map_mul, eval_C, eval_X, map_smul]
+  apply Finset.sum_congr rfl
+  intro i _
+  exact mul_comm _ _
+
+/-- A homogeneous quadratic is a sum of exactly rank-many indexed squares
+of linear forms over the complex numbers. -/
+theorem homogeneousQuadratic_squares {f : Polynomials r} (hf : f.IsHomogeneous 2) :
+    ∃ l : Fin (polarization f).rank → Polynomials r,
+      (∀ j, (l j).IsHomogeneous 1) ∧ f = ∑ j, l j ^ 2 := by
+  classical
+  let M := polarization f
+  obtain ⟨b, d, hdiag, hcard⟩ := symmetric_diagonal_basis M (polarization_isSymm f)
+  choose s hs using fun i => IsAlgClosed.exists_pow_nat_eq (d i / 2) (n := 2) (by decide)
+  let g (i : Fin r) := polynomialOfLinear (s i • b.coord i)
+  have hg (i : Fin r) : (g i).IsHomogeneous 1 := polynomialOfLinear_homogeneous _
+  have hsum : f = ∑ i, g i ^ 2 := by
+    apply IsHomogeneous.funext hf (IsHomogeneous.sum _ _ _ fun i _ => by simpa using (hg i).pow 2)
+    intro x
+    have hEval : eval x f = (M.toBilin' x x) / 2 := by
+      rw [← matrixQuadratic_polarization hf, Matrix.toBilin'_apply]
+      simp only [matrixQuadratic, LinearMap.coe_mk, AddHom.coe_mk, map_sum, smul_eq_C_mul,
+        map_mul, eval_C, eval_X, Finset.sum_div]
+      apply Finset.sum_congr rfl
+      intro i _
+      apply Finset.sum_congr rfl
+      intro j _
+      ring
+    rw [hEval, LinearMap.BilinForm.apply_eq_dotProduct_toMatrix_mulVec b, hdiag]
+    simp only [Matrix.mulVec_diagonal, dotProduct, Finset.sum_div, map_sum, map_pow, g,
+      eval_polynomialOfLinear, LinearMap.smul_apply, Module.Basis.coord_apply, smul_eq_mul, mul_pow,
+      hs]
+    apply Finset.sum_congr rfl
+    intro i _
+    ring
+  let e : {i // d i ≠ 0} ≃ Fin M.rank := Fintype.equivFinOfCardEq hcard
+  refine ⟨fun i => g (e.symm i).val, fun i => hg _, ?_⟩
+  calc
+    f = ∑ i, g i ^ 2 := hsum
+    _ = ∑ i : {i // d i ≠ 0}, g i.val ^ 2 := ?_
+    _ = _ := (e.symm.sum_comp (fun i => g i.val ^ 2)).symm
+  rw [← Finset.sum_subtype (Finset.univ.filter (fun i => d i ≠ 0))
+    (by simp) (fun i => g i ^ 2)]
+  symm
+  apply Finset.sum_subset (Finset.filter_subset _ _)
+  intro i _ hi
+  have hdi : d i = 0 := by simpa using hi
+  have hsi : s i = 0 := by simpa [hdi] using hs i
+  simp [g, hsi, polynomialOfLinear]
+
 /-- The polarization of the homogeneous quadratic component, even when the
 full polynomial contains terms of higher degree. -/
 noncomputable def quadraticPolarization (f : Polynomials r) : Matrix (Fin r) (Fin r) ℂ :=
@@ -394,10 +562,124 @@ theorem diagonalQuadratic_even_optimal (t : ℕ) :
     rw [hp, diagonalQuadratic_rank] at h
     omega
 
+theorem quadratic_exact_iff_rank {f : Polynomials r} (hf : f.totalDegree ≤ 2) :
+    (∃ p : TupleProgram r t Unit, p.output () = f) ↔
+      (quadraticPolarization f).rank ≤ 2 * t := by
+  constructor
+  · rintro ⟨p, rfl⟩
+    exact quadraticPolarization_rank_le p ()
+  · intro hr
+    let q := homogeneousComponent 2 f
+    let k := (quadraticPolarization f).rank
+    obtain ⟨l, hl, he⟩ := homogeneousQuadratic_squares (homogeneousComponent_isHomogeneous 2 f)
+    change Fin k → Polynomials r at l
+    change ∀ j : Fin k, (l j).IsHomogeneous 1 at hl
+    change q = ∑ j : Fin k, l j ^ 2 at he
+    have hpad : ∃ g : Fin (t + t) → Polynomials r,
+        (∀ j, (g j).IsHomogeneous 1) ∧ q = ∑ j, g j ^ 2 := by
+      have hh : k + (t + t - k) = t + t := by dsimp [k]; omega
+      have h : ∃ g : Fin (k + (t + t - k)) → Polynomials r,
+          (∀ j, (g j).IsHomogeneous 1) ∧ q = ∑ j, g j ^ 2 := by
+        refine ⟨Fin.addCases l (fun _ => 0), ?_, ?_⟩
+        · apply Fin.addCases
+          · intro j
+            simpa only [Fin.addCases_left] using hl j
+          · intro j
+            simpa only [Fin.addCases_right] using (isHomogeneous_zero (Fin r) (R := ℂ) 1)
+        · rw [Fin.sum_univ_add]
+          simpa only [Fin.addCases_left, Fin.addCases_right, zero_pow (by decide : 2 ≠ 0),
+            Finset.sum_const_zero, add_zero] using he
+      exact (congrArg (fun n => ∃ g : Fin n → Polynomials r,
+        (∀ j, (g j).IsHomogeneous 1) ∧ q = ∑ j, g j ^ 2) hh).mp h
+    obtain ⟨g, hg, hq⟩ := hpad
+    let u (j : Fin t) := g (Fin.castAdd t j)
+    let v (j : Fin t) := g (Fin.natAdd t j)
+    apply quadratic_output_of_factors hf
+      (fun j => u j + C Complex.I * v j) (fun j => u j - C Complex.I * v j)
+    · exact fun j => (hg _).add ((hg _).C_mul _)
+    · exact fun j => (hg _).sub ((hg _).C_mul _)
+    · change q = _
+      rw [hq, Fin.sum_univ_add, ← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl
+      intro j _
+      change u j ^ 2 + v j ^ 2 = (u j + C Complex.I * v j) * (u j - C Complex.I * v j)
+      have hi : (C Complex.I : Polynomials r) ^ 2 = -1 := by
+        rw [← map_pow, Complex.I_sq, map_neg, map_one]
+      linear_combination v j ^ 2 * hi
+
+theorem quadratic_minimum_budget {f : Polynomials r} (hf : f.totalDegree ≤ 2) :
+    IsLeast {t | ∃ p : TupleProgram r t Unit, p.output () = f}
+      (((quadraticPolarization f).rank + 1) / 2) := by
+  constructor
+  · apply (quadratic_exact_iff_rank hf).mpr
+    omega
+  · intro t ht
+    have h := (quadratic_exact_iff_rank hf).mp ht
+    omega
+
+/-- Coefficients of an arbitrary scalar output in a common ambient box. -/
+noncomputable def coefficientsInBox (f : Polynomials r) : DegreeBox r ambient → ℂ :=
+  fun e => f.coeff (boxExponent e)
+
+noncomputable def polynomialFromBox (c : DegreeBox r ambient → ℂ) : Polynomials r :=
+  ∑ e, monomial (boxExponent e) (c e)
+
+theorem coefficientsInBox_fromBox (c : DegreeBox r ambient → ℂ) :
+    coefficientsInBox (polynomialFromBox c) = c := by
+  classical
+  funext e
+  unfold coefficientsInBox polynomialFromBox
+  rw [coeff_sum, Finset.sum_eq_single e]
+  · simp
+  · intro j _ hj
+    rw [coeff_monomial]
+    exact ite_eq_right (fun h => hj ((boxExponent_injective r ambient) (by aesop)))
+  · simp
+
+theorem polynomialFromBox_coefficientsInBox {f : Polynomials r}
+    (hf : f.totalDegree ≤ 2 ^ ambient) :
+    polynomialFromBox (coefficientsInBox (ambient := ambient) f) = f := by
+  classical
+  apply MvPolynomial.ext
+  intro m
+  by_cases h : ∃ e : DegreeBox r ambient, boxExponent e = m
+  · obtain ⟨e, rfl⟩ := h
+    exact congrFun (coefficientsInBox_fromBox (coefficientsInBox f)) e
+  · rw [show f.coeff m = 0 from by
+      by_contra hn
+      exact h (supported_in_box hf hn)]
+    unfold polynomialFromBox
+    rw [coeff_sum]
+    apply Finset.sum_eq_zero
+    intro e _
+    rw [coeff_monomial]
+    exact ite_eq_right (fun he => h ⟨e, by aesop⟩)
+
+theorem polynomialFromBox_degree_two {c : DegreeBox r ambient → ℂ}
+    (hc : ∀ e, 2 < (boxExponent e).degree → c e = 0) :
+    (polynomialFromBox c).totalDegree ≤ 2 := by
+  unfold totalDegree
+  apply Finset.sup_le
+  intro m hm
+  by_contra hn
+  have hne := mem_support_iff.mp hm
+  unfold polynomialFromBox at hne
+  rw [coeff_sum] at hne
+  apply hne
+  apply Finset.sum_eq_zero
+  intro e _
+  rw [coeff_monomial]
+  split_ifs with he
+  · apply hc
+    rw [he]
+    change ¬ m.degree ≤ 2 at hn
+    exact Nat.lt_of_not_ge hn
+  · rfl
+
 /-- Read an actual output in a chosen ambient box independently of its budget. -/
 noncomputable def scalarCoordinatesIn (ambient : ℕ) (p : TupleProgram r t Unit) :
     DegreeBox r ambient → ℂ :=
-  fun e => (p.output ()).coeff (boxExponent e)
+  coefficientsInBox (p.output ())
 
 theorem scalarCoordinatesIn_vanish_high (p : TupleProgram r t Unit)
     (h : (p.output ()).totalDegree ≤ 2) (e : DegreeBox r ambient)
@@ -418,43 +700,80 @@ noncomputable def quadraticBoxEval (z : Fin r → ℂ) :
     MvPolynomial (DegreeBox r ambient) ℂ :=
   ∑ e, (if (boxExponent e).degree = 2 then X e else 0) * C (∏ j, z j ^ (e j).val)
 
+private theorem select_columns {m n : Type*} [Fintype m] [Fintype n]
+    (M : Matrix m n ℂ) {k : ℕ} (hk : k ≤ M.rank) :
+    ∃ cols : Fin k → n, (M.submatrix id cols).rank = k := by
+  classical
+  obtain ⟨b, hb, _, hi⟩ := Submodule.exists_fun_fin_finrank_span_eq ℂ (Set.range M.col)
+  rw [Matrix.rank_eq_finrank_span_cols] at hk
+  let e := Fin.castLEEmb hk
+  have hmem (j : Fin k) : b (e j) ∈ Set.range M.col := hb (e j)
+  choose cols hc using hmem
+  have hcol : (M.submatrix id cols).col = b ∘ e := funext hc
+  refine ⟨cols, ?_⟩
+  rw [Matrix.rank_eq_finrank_span_cols, hcol, finrank_span_eq_card (hi.comp e e.injective),
+    Fintype.card_fin]
+
+theorem rank_le_iff_minors_zero (M : Matrix (Fin r) (Fin r) ℂ) (k : ℕ) :
+    M.rank ≤ k ↔ ∀ rows cols : Fin (k + 1) → Fin r, (M.submatrix rows cols).det = 0 := by
+  constructor
+  · intro h rows cols
+    by_contra hn
+    have hh := (Matrix.rank_submatrix_le M rows cols).trans h
+    rw [Matrix.rank_of_det_ne_zero hn, Fintype.card_fin] at hh
+    omega
+  · intro h
+    by_contra hn
+    obtain ⟨cols, hc⟩ := select_columns M (k := k + 1) (by omega)
+    have htr : ((M.submatrix id cols)ᵀ).rank = k + 1 := by
+      rw [Matrix.rank_transpose, hc]
+    obtain ⟨rows, hr⟩ := select_columns (M.submatrix id cols)ᵀ (k := k + 1) htr.ge
+    have hrc : (M.submatrix rows cols).rank = k + 1 := by
+      rw [← Matrix.rank_transpose]
+      exact hr
+    have hu : IsUnit (M.submatrix rows cols) :=
+      Matrix.mulVec_surjective_iff_isUnit.mp (Matrix.mulVec_surjective_iff_rank_eq_card.mpr
+        (by simpa using hrc))
+    exact ((Matrix.isUnit_iff_isUnit_det _).mp hu).ne_zero (h rows cols)
+
 /-- A polynomial minor in a fixed ambient box. Its entries use only the
 total degree two coefficients, even if the box stores higher degrees. -/
 noncomputable def quadraticMinorPolynomial (rows cols : Fin (2 * t + 1) → Fin r) :
     MvPolynomial (DegreeBox r ambient) ℂ :=
   ((polarMatrix (@quadraticBoxEval r ambient)).submatrix rows cols).det
 
-theorem eval_quadraticMinorPolynomial (hbox : 2 ≤ 2 ^ ambient)
-    (p : TupleProgram r t Unit) (rows cols : Fin (2 * t + 1) → Fin r) :
-    eval (scalarCoordinatesIn ambient p) (quadraticMinorPolynomial rows cols) = 0 := by
+theorem eval_quadraticMinorPolynomial_coefficients (hbox : 2 ≤ 2 ^ ambient)
+    (f : Polynomials r) (rows cols : Fin (2 * t + 1) → Fin r) :
+    eval (coefficientsInBox (ambient := ambient) f) (quadraticMinorPolynomial rows cols) =
+      ((quadraticPolarization f).submatrix rows cols).det := by
   have he (z : Fin r → ℂ) :
-      eval (scalarCoordinatesIn ambient p) (quadraticBoxEval z) =
-        eval z (homogeneousComponent 2 (p.output ())) := by
+      eval (coefficientsInBox (ambient := ambient) f) (quadraticBoxEval z) =
+        eval z (homogeneousComponent 2 f) := by
     rw [← boxEval_polynomial (t := ambient)
-      ((homogeneousComponent_isHomogeneous 2 (p.output ())).totalDegree_le.trans hbox) z]
+      ((homogeneousComponent_isHomogeneous 2 f).totalDegree_le.trans hbox) z]
     unfold quadraticBoxEval boxEval
     rw [map_sum]
     apply Finset.sum_congr rfl
     intro e _
     by_cases h : (boxExponent e).degree = 2 <;>
-      simp [h, scalarCoordinatesIn, coeff_homogeneousComponent]
-  have hm : (quadraticPolarization (p.output ())).submatrix rows cols =
+      simp [h, coefficientsInBox, coeff_homogeneousComponent]
+  have hm : (quadraticPolarization f).submatrix rows cols =
       (((polarMatrix (@quadraticBoxEval r ambient)).submatrix rows cols).map
-        (eval (scalarCoordinatesIn ambient p))) := by
+        (eval (coefficientsInBox (ambient := ambient) f))) := by
     apply Matrix.ext
     intro u v
-    change polarMatrix (fun z => eval z (homogeneousComponent 2 (p.output ()))) (rows u) (cols v) =
-      eval (scalarCoordinatesIn ambient p) (polarMatrix (@quadraticBoxEval r ambient) (rows u) (cols v))
+    change polarMatrix (fun z => eval z (homogeneousComponent 2 f)) (rows u) (cols v) =
+      eval (coefficientsInBox (ambient := ambient) f) (polarMatrix (@quadraticBoxEval r ambient) (rows u) (cols v))
     simp only [polarMatrix, map_sub, map_add, he]
   rw [quadraticMinorPolynomial, RingHom.map_det]
   change (((polarMatrix (@quadraticBoxEval r ambient)).submatrix rows cols).map
-    (eval (scalarCoordinatesIn ambient p))).det = 0
+    (eval (coefficientsInBox (ambient := ambient) f))).det = _
   rw [← hm]
-  by_contra hn
-  have h := (Matrix.rank_submatrix_le (quadraticPolarization (p.output ())) rows cols).trans
-    (quadraticPolarization_rank_le p ())
-  rw [Matrix.rank_of_det_ne_zero hn, Fintype.card_fin] at h
-  omega
+theorem eval_quadraticMinorPolynomial (hbox : 2 ≤ 2 ^ ambient)
+    (p : TupleProgram r t Unit) (rows cols : Fin (2 * t + 1) → Fin r) :
+    eval (scalarCoordinatesIn ambient p) (quadraticMinorPolynomial rows cols) = 0 := by
+  rw [scalarCoordinatesIn, eval_quadraticMinorPolynomial_coefficients hbox]
+  exact (rank_le_iff_minors_zero _ _).mp (quadraticPolarization_rank_le p ()) rows cols
 
 theorem quadraticMinor_vanishes_on_closure (hbox : 2 ≤ 2 ^ ambient)
     (rows cols : Fin (2 * t + 1) → Fin r) (x : DegreeBox r ambient → ℂ)
@@ -468,6 +787,147 @@ theorem quadraticMinor_vanishes_on_closure (hbox : 2 ≤ 2 ^ ambient)
   apply closure_minimal _ (isClosed_eq hf continuous_const) hx
   rintro _ ⟨p, rfl⟩
   exact eval_quadraticMinorPolynomial hbox p rows cols
+
+/-- The common-box coefficient image of actual outputs of degree at most two. -/
+noncomputable def quadraticCoordinates (r t ambient : ℕ) : Set (DegreeBox r ambient → ℂ) :=
+  (fun p : TupleProgram r t Unit => scalarCoordinatesIn ambient p) ''
+    {p | (p.output ()).totalDegree ≤ 2}
+
+/-- Polynomial-equation closure in the fixed scalar coefficient box. -/
+noncomputable def scalarEquationClosure (S : Set (DegreeBox r ambient → ℂ)) :
+    Set (DegreeBox r ambient → ℂ) :=
+  {c | ∀ F : MvPolynomial (DegreeBox r ambient) ℂ,
+    (∀ d ∈ S, eval d F = 0) → eval c F = 0}
+
+theorem closure_subset_scalarEquationClosure (S : Set (DegreeBox r ambient → ℂ)) :
+    closure S ⊆ scalarEquationClosure S := by
+  intro c hc F hF
+  have hcont : Continuous fun x => eval x F := by
+    simp only [eval_eq]
+    fun_prop
+  exact closure_minimal (fun x hx => hF x hx) (isClosed_eq hcont continuous_const) hc
+
+theorem mem_quadraticCoordinates_iff (hbox : 2 ≤ 2 ^ ambient)
+    (c : DegreeBox r ambient → ℂ) :
+    c ∈ quadraticCoordinates r t ambient ↔
+      (∀ e, 2 < (boxExponent e).degree → c e = 0) ∧
+      ∀ rows cols : Fin (2 * t + 1) → Fin r, eval c (quadraticMinorPolynomial rows cols) = 0 := by
+  constructor
+  · rintro ⟨p, hp, rfl⟩
+    exact ⟨fun e => scalarCoordinatesIn_vanish_high p hp e,
+      eval_quadraticMinorPolynomial hbox p⟩
+  · rintro ⟨hhigh, hminors⟩
+    let f := polynomialFromBox c
+    have hf : f.totalDegree ≤ 2 := polynomialFromBox_degree_two hhigh
+    have hc : coefficientsInBox f = c := coefficientsInBox_fromBox c
+    have hr : (quadraticPolarization f).rank ≤ 2 * t := by
+      apply (rank_le_iff_minors_zero _ _).mpr
+      intro rows cols
+      rw [← eval_quadraticMinorPolynomial_coefficients hbox f, hc]
+      exact hminors rows cols
+    obtain ⟨p, hp⟩ := (quadratic_exact_iff_rank hf).mpr hr
+    refine ⟨p, ?_, ?_⟩
+    · change (p.output ()).totalDegree ≤ 2
+      rwa [hp]
+    · change coefficientsInBox (p.output ()) = c
+      rw [hp, hc]
+
+theorem quadratic_equationClosure_eq (hbox : 2 ≤ 2 ^ ambient) :
+    scalarEquationClosure (quadraticCoordinates r t ambient) = quadraticCoordinates r t ambient := by
+  apply Set.Subset.antisymm
+  · intro c hc
+    apply (mem_quadraticCoordinates_iff hbox c).mpr
+    refine ⟨fun e he => ?_, fun rows cols => ?_⟩
+    · simpa using hc (X e) (fun d hd => by
+        rw [eval_X]
+        exact ((mem_quadraticCoordinates_iff hbox d).mp hd).1 e he)
+    · exact hc _ fun d hd => ((mem_quadraticCoordinates_iff hbox d).mp hd).2 rows cols
+  · intro c hc F hF
+    exact hF c hc
+
+theorem quadratic_euclideanClosure_eq (hbox : 2 ≤ 2 ^ ambient) :
+    closure (quadraticCoordinates r t ambient) = quadraticCoordinates r t ambient := by
+  apply Set.Subset.antisymm _ subset_closure
+  exact (closure_subset_scalarEquationClosure _).trans (quadratic_equationClosure_eq hbox).le
+
+/-- Even the unrestricted output image gives no extra quadratic points in its
+equation closure. The statement uses common-box projections. If the ambient
+box bound dominates the output degree bound, the projections recover full outputs. -/
+theorem quadratic_inter_unrestricted_equationClosure (hbox : 2 ≤ 2 ^ ambient) :
+    scalarEquationClosure
+      (Set.range (fun p : TupleProgram r t Unit => scalarCoordinatesIn ambient p)) ∩
+      {c | ∀ e, 2 < (boxExponent e).degree → c e = 0} =
+      quadraticCoordinates r t ambient := by
+  apply Set.Subset.antisymm
+  · rintro c ⟨hc, hdeg⟩
+    apply (mem_quadraticCoordinates_iff hbox c).mpr
+    exact ⟨hdeg, fun rows cols => hc _ fun _ ⟨p, hp⟩ =>
+      hp ▸ eval_quadraticMinorPolynomial hbox p rows cols⟩
+  · rintro c ⟨p, hp, rfl⟩
+    exact ⟨fun F hF => hF _ ⟨p, rfl⟩, fun e =>
+      scalarCoordinatesIn_vanish_high p hp e⟩
+
+theorem quadratic_inter_unrestricted_euclideanClosure (hbox : 2 ≤ 2 ^ ambient) :
+    closure (Set.range (fun p : TupleProgram r t Unit => scalarCoordinatesIn ambient p)) ∩
+      {c | ∀ e, 2 < (boxExponent e).degree → c e = 0} =
+      quadraticCoordinates r t ambient := by
+  apply Set.Subset.antisymm
+  · rw [← quadratic_inter_unrestricted_equationClosure hbox]
+    exact Set.inter_subset_inter_left _ (closure_subset_scalarEquationClosure _)
+  · rintro c ⟨p, hp, rfl⟩
+    exact ⟨subset_closure ⟨p, rfl⟩, fun e => scalarCoordinatesIn_vanish_high p hp e⟩
+
+theorem scalarCoordinatesIn_recovers_output (p : TupleProgram r t Unit)
+    (h : 2 ^ t ≤ 2 ^ ambient) : polynomialFromBox (scalarCoordinatesIn ambient p) = p.output () :=
+  polynomialFromBox_coefficientsInBox ((output_degree_bound p ()).trans h)
+
+theorem quadraticCoordinates_mono (r ambient : ℕ) :
+    Monotone (fun t => quadraticCoordinates r t ambient) := by
+  apply monotone_nat_of_le_succ
+  intro t c hc
+  rcases hc with ⟨p, hp, rfl⟩
+  refine ⟨padProgram p, ?_, ?_⟩
+  · simpa only [Set.mem_ofPred_eq, padProgram_output] using hp
+  · change coefficientsInBox ((padProgram p).output ()) = coefficientsInBox (p.output ())
+    rw [padProgram_output]
+
+/-- A quadratic output has no Euclidean border advantage, measured in one
+fixed coefficient box. For each budget whose degree bound fits the box, this
+uses full output coordinates by `scalarCoordinatesIn_recovers_output`. -/
+theorem quadratic_border_iff_exact {f : Polynomials r}
+    (hf : f.totalDegree ≤ 2) (hbox : 2 ≤ 2 ^ ambient) :
+    (coefficientsInBox (ambient := ambient) f ∈
+      closure (Set.range (fun p : TupleProgram r t Unit => scalarCoordinatesIn ambient p))) ↔
+      ∃ p : TupleProgram r t Unit, p.output () = f := by
+  constructor
+  · intro hc
+    have hz (e : DegreeBox r ambient) (he : 2 < (boxExponent e).degree) :
+        coefficientsInBox f e = 0 := coeff_eq_zero_of_totalDegree_lt (hf.trans_lt he)
+    have hh : coefficientsInBox (ambient := ambient) f ∈ quadraticCoordinates r t ambient :=
+      (quadratic_inter_unrestricted_euclideanClosure hbox).le ⟨hc, hz⟩
+    obtain ⟨p, hp, he⟩ := hh
+    refine ⟨p, ?_⟩
+    change coefficientsInBox (p.output ()) = coefficientsInBox (ambient := ambient) f at he
+    have hdeg : (p.output ()).totalDegree ≤ 2 := hp
+    simpa only [polynomialFromBox_coefficientsInBox (hdeg.trans hbox),
+      polynomialFromBox_coefficientsInBox (hf.trans hbox)] using congrArg polynomialFromBox he
+  · rintro ⟨p, hp⟩
+    refine subset_closure ⟨p, ?_⟩
+    change coefficientsInBox (p.output ()) = coefficientsInBox f
+    rw [hp]
+
+theorem quadratic_minimum_border_budget {f : Polynomials r}
+    (hf : f.totalDegree ≤ 2) (hbox : 2 ≤ 2 ^ ambient) :
+    IsLeast {t | coefficientsInBox (ambient := ambient) f ∈
+      closure (Set.range (fun p : TupleProgram r t Unit => scalarCoordinatesIn ambient p))}
+      (((quadraticPolarization f).rank + 1) / 2) := by
+  have he : {t | coefficientsInBox (ambient := ambient) f ∈
+      closure (Set.range (fun p : TupleProgram r t Unit => scalarCoordinatesIn ambient p))} =
+      {t | ∃ p : TupleProgram r t Unit, p.output () = f} := by
+    ext t
+    exact quadratic_border_iff_exact hf hbox
+  rw [he]
+  exact quadratic_minimum_budget hf
 
 /-- The same obstruction is an explicit polynomial in the finite
 coefficient coordinates, so it also applies to their Zariski closure. -/
