@@ -317,5 +317,9 @@ The checked weighted chart equations and reciprocal dual-number identity give th
 | [`forcingClass_eq_zero_iff`, `constant_readout_iff`](../CRT/Algebraic/Feedback/Singular.lean) and [`transportCokernel`](../CRT/Algebraic/Feedback/Framed.lean) | Solvability, visibility of kernel displacements on nonempty fibres and framed transport of obstruction classes. |
 | [`state_mul_resolvent`, `resolvent_mul_state`, `ranked_readout_finiteTransfer`](../CRT/Algebraic/Feedback/Resolvent.lean) | Two-sided formal inverse and specialization of the finite coefficient sum to the existing ranked coefficient response. |
 | [`residual_expansion`, `critical_value`](../CRT/Algebraic/Feedback/Quadratic.lean) | Exact quadratic expansion and critical value. |
+| [`Slice.splitEquiv`, `Slice.split_cost`, `Slice.split_trajectory_outputs`](../CRT/Representations/Feedback/TemporalSplit.lean) | Actual prefix and suffix restrictions, gluing over the middle bank, and compatible ordered output splits. |
+| [`critical_series_normal_form`, `critical_order`, `no_cubic_series_lift`](../CRT/Algebraic/Feedback/RamifiedLift.lean) | Exact ramified lifting, order doubling, and a higher-order obstruction after first-order vanishing. |
+| [`no_continuous_equilibrium_branch`, `slit_branches_disagree`, `glue_branches_with_readout_iff`](../CRT/Analytic/Feedback/QuadraticBranches.lean) | Punctured-plane obstruction, explicit local branches, and actual state descent with fixed observation. |
+| [`scalar_converges`, `quadratic_converges_on_ball`](../CRT/Analytic/Feedback/ScalarDynamics.lean) | Affine norm convergence and local quadratic attraction under explicit bounds. |
 
-The [mathematical account](../../docs/mathematics/incidence/feedback.md) records the hypotheses, controls and paper convergence argument.
+The [mathematical account](../../docs/mathematics/incidence/feedback.md) records the hypotheses, controls and remaining witness comparisons.

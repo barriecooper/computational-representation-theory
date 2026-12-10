@@ -114,6 +114,34 @@ def diagonalGauge (phase : ι → Rˣ) : (Matrix ι ι R)ˣ where
   val_inv := by rw [diagonal_mul_diagonal, ← diagonal_one]; congr; funext i; exact Units.mul_inv _
   inv_val := by rw [diagonal_mul_diagonal, ← diagonal_one]; congr; funext i; exact Units.inv_mul _
 
+/-- A particular walk records the intermediate vertices, independently
+of whether the selected matrix entries vanish. -/
+inductive StateWalk (ι : Type*) : ι → ι → Type _
+  | nil (i : ι) : StateWalk ι i i
+  | cons {j k : ι} (i : ι) : StateWalk ι j k → StateWalk ι i k
+
+def StateWalk.amplitude (A : Matrix ι ι R) : {j i : ι} → StateWalk ι j i → R
+  | _, _, .nil _ => 1
+  | _, _, .cons i (j := j) p => p.amplitude A * A j i
+
+theorem StateWalk.amplitude_gauge (phase : ι → Rˣ) (A : Matrix ι ι R)
+    {j i : ι} (p : StateWalk ι j i) :
+    p.amplitude (conjugate (diagonalGauge phase) A) =
+      (phase i).val * p.amplitude A * (↑(phase j)⁻¹ : R) := by
+  induction p with
+  | nil v => simp [StateWalk.amplitude]
+  | @cons j k i p ih =>
+    have edge : conjugate (diagonalGauge phase) A j i =
+        (phase j).val * A j i * (↑(phase i)⁻¹ : R) := by
+      change ((diagonal (fun v => (phase v).val) * A) *
+        diagonal (fun v => (↑(phase v)⁻¹ : R))) j i = _
+      rw [mul_diagonal, diagonal_mul]
+    rw [StateWalk.amplitude, StateWalk.amplitude, ih, edge]
+    calc
+      _ = (phase k).val * p.amplitude A * A j i *
+          ((↑(phase j)⁻¹ : R) * (phase j).val) * (↑(phase i)⁻¹ : R) := by ring
+      _ = _ := by rw [Units.inv_mul, mul_one, mul_assoc ((phase k).val)]
+
 theorem pathWeight_diagonalGauge (phase : ι → Rˣ) (A : Matrix ι ι R) (n : Nat) (i j : ι) :
     pathWeight (conjugate (diagonalGauge phase) A) n i j =
       (phase i).val * pathWeight A n i j * (↑(phase j)⁻¹ : R) := by
