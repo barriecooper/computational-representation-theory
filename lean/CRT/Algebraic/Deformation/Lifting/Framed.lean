@@ -55,7 +55,7 @@ theorem System.projected_output_eq {p : P} (v w : F.Lift p) :
 noncomputable def System.chooseLift (p : F.Admissible) : F.Lift p.val :=
   Classical.choice ((F.lift_iff p.val).mpr (LinearMap.mem_ker.mp p.property))
 
-/-- The output modulo invisible choices of state is canonical on admissible
+/-- The output modulo the readout changes induced by the state kernel is canonical on admissible
 parameters, even though the construction uses an arbitrary lift. -/
 noncomputable def System.response : F.Admissible →ₗ[R] Y ⧸ F.ambiguity where
   toFun p := F.ambiguity.mkQ (F.observe (F.chooseLift p).val + F.direct p.val)
@@ -79,6 +79,27 @@ noncomputable def System.response : F.Admissible →ₗ[R] Y ⧸ F.ambiguity whe
 theorem System.response_eq (p : F.Admissible) (v : F.Lift p.val) :
     F.response p = F.ambiguity.mkQ (F.observe v.val + F.direct p.val) :=
   F.projected_output_eq (F.chooseLift p) v
+
+/-- The attainable relation represented over the admissible parameter submodule. -/
+noncomputable def System.relation : Submodule R (F.Admissible × Y) :=
+  LinearMap.ker ((F.response.comp (LinearMap.fst R _ _)) -
+    (F.ambiguity.mkQ.comp (LinearMap.snd R _ _)))
+
+theorem System.mem_relation (p : F.Admissible) (y : Y) :
+    (p, y) ∈ F.relation ↔ ∃ v : F.Lift p.val, F.observe v.val + F.direct p.val = y := by
+  change F.response p - F.ambiguity.mkQ y = 0 ↔ _
+  rw [sub_eq_zero, F.response_eq p (F.chooseLift p), F.attainable_iff (F.chooseLift p)]
+  rw [eq_comm, ← sub_eq_zero, ← map_sub]
+  exact Submodule.Quotient.mk_eq_zero _
+
+theorem System.relation_zero_parameter (y : Y) :
+    (0, y) ∈ F.relation ↔ y ∈ F.ambiguity := by
+  change F.response 0 - F.ambiguity.mkQ y = 0 ↔ _
+  rw [map_zero, zero_sub, neg_eq_zero]
+  exact Submodule.Quotient.mk_eq_zero _
+
+theorem System.relation_projects_onto (p : F.Admissible) : ∃ y, (p, y) ∈ F.relation :=
+  ⟨_, (F.mem_relation _ _).mpr ⟨F.chooseLift p, rfl⟩⟩
 
 def System.eliminate (e : V ≃ₗ[R] W) : P →ₗ[R] Y :=
   F.direct + F.observe.comp (e.symm.toLinearMap.comp F.forcing)
@@ -133,6 +154,135 @@ theorem System.Map.obstruction_natural (p : P) :
     T.cokernel (F.obstruction p) = G.obstruction (T.parameters p) := by
   change Submodule.Quotient.mk (T.targets (F.forcing p)) = Submodule.Quotient.mk _
   exact congrArg Submodule.Quotient.mk (LinearMap.congr_fun T.forcing_square p).symm
+
+def System.Map.kernel : LinearMap.ker F.state →ₗ[R] LinearMap.ker G.state :=
+  (T.states.comp (LinearMap.ker F.state).subtype).codRestrict _ fun v => by
+    apply LinearMap.mem_ker.mpr
+    change (G.state.comp T.states) v.val = 0
+    rw [T.state_square, LinearMap.comp_apply, LinearMap.mem_ker.mp v.property, map_zero]
+
+def System.Map.admissible : F.Admissible →ₗ[R] G.Admissible :=
+  (T.parameters.comp F.Admissible.subtype).codRestrict _ fun p => by
+    apply LinearMap.mem_ker.mpr
+    change G.obstruction (T.parameters p.val) = 0
+    rw [← T.obstruction_natural, LinearMap.mem_ker.mp p.property, map_zero]
+
+theorem System.Map.mapsAmbiguity : F.ambiguity ≤ G.ambiguity.comap T.observations := by
+  rintro _ ⟨v, rfl⟩
+  exact ⟨T.kernel v, LinearMap.congr_fun T.observe_square v.val⟩
+
+def System.Map.outputQuotient : (Y ⧸ F.ambiguity) →ₗ[R] (Y' ⧸ G.ambiguity) :=
+  F.ambiguity.mapQ G.ambiguity T.observations T.mapsAmbiguity
+
+theorem System.Map.response_natural :
+    G.response.comp T.admissible = T.outputQuotient.comp F.response := by
+  ext p
+  change G.response (T.admissible p) = T.outputQuotient (F.response p)
+  rw [G.response_eq (T.admissible p) (T.lift (F.chooseLift p)),
+    F.response_eq p (F.chooseLift p)]
+  exact congrArg G.ambiguity.mkQ (T.readout (F.chooseLift p))
+
+def System.Map.id (F : System R V W P Y) : F.Map F where
+  states := LinearMap.id
+  targets := LinearMap.id
+  parameters := LinearMap.id
+  observations := LinearMap.id
+  state_square := by simp
+  forcing_square := by simp
+  observe_square := by simp
+  direct_square := by simp
+
+variable {V'' W'' P'' Y'' : Type*}
+  [AddCommGroup V''] [Module R V''] [AddCommGroup W''] [Module R W'']
+  [AddCommGroup P''] [Module R P''] [AddCommGroup Y''] [Module R Y'']
+  {H : System R V'' W'' P'' Y''}
+
+def System.Map.comp (U : G.Map H) : F.Map H where
+  states := U.states.comp T.states
+  targets := U.targets.comp T.targets
+  parameters := U.parameters.comp T.parameters
+  observations := U.observations.comp T.observations
+  state_square := by rw [← LinearMap.comp_assoc, U.state_square, LinearMap.comp_assoc,
+    T.state_square, ← LinearMap.comp_assoc]
+  forcing_square := by rw [← LinearMap.comp_assoc, U.forcing_square, LinearMap.comp_assoc,
+    T.forcing_square, ← LinearMap.comp_assoc]
+  observe_square := by rw [← LinearMap.comp_assoc, U.observe_square, LinearMap.comp_assoc,
+    T.observe_square, ← LinearMap.comp_assoc]
+  direct_square := by rw [← LinearMap.comp_assoc, U.direct_square, LinearMap.comp_assoc,
+    T.direct_square, ← LinearMap.comp_assoc]
+
+@[simp] theorem System.Map.comp_lift (U : G.Map H) {p : P} (v : F.Lift p) :
+    (T.comp U).lift v = U.lift (T.lift v) := rfl
+
+@[simp] theorem System.Map.comp_kernel (U : G.Map H) :
+    (T.comp U).kernel = U.kernel.comp T.kernel := rfl
+
+@[simp] theorem System.Map.comp_admissible (U : G.Map H) :
+    (T.comp U).admissible = U.admissible.comp T.admissible := rfl
+
+@[simp] theorem System.Map.comp_cokernel (U : G.Map H) :
+    (T.comp U).cokernel = U.cokernel.comp T.cokernel := by
+  apply Submodule.linearMap_qext
+  rfl
+
+@[simp] theorem System.Map.comp_outputQuotient (U : G.Map H) :
+    (T.comp U).outputQuotient = U.outputQuotient.comp T.outputQuotient := by
+  apply Submodule.linearMap_qext
+  rfl
+
+@[simp] theorem System.Map.id_comp : (System.Map.id F).comp T = T := by
+  cases T
+  rfl
+
+@[simp] theorem System.Map.comp_id : T.comp (System.Map.id G) = T := by
+  cases T
+  rfl
+
+@[simp] theorem System.Map.id_kernel : (System.Map.id F).kernel = LinearMap.id := rfl
+
+@[simp] theorem System.Map.id_admissible :
+    (System.Map.id F).admissible = LinearMap.id := rfl
+
+@[simp] theorem System.Map.id_cokernel : (System.Map.id F).cokernel = LinearMap.id := by
+  apply Submodule.linearMap_qext
+  rfl
+
+@[simp] theorem System.Map.id_outputQuotient :
+    (System.Map.id F).outputQuotient = LinearMap.id := by
+  apply Submodule.linearMap_qext
+  rfl
+
+theorem System.Map.relation_transport {p : F.Admissible} {y : Y}
+    (h : (p, y) ∈ F.relation) : (T.admissible p, T.observations y) ∈ G.relation := by
+  obtain ⟨v, rfl⟩ := (F.mem_relation p y).mp h
+  exact (G.mem_relation _ _).mpr ⟨T.lift v, T.readout v⟩
+
+/-- Two comparisons inverse on every part of the framed data. -/
+structure System.Iso (F : System R V W P Y) (G : System R V' W' P' Y') where
+  forward : F.Map G
+  backward : G.Map F
+  left_inv : forward.comp backward = System.Map.id F
+  right_inv : backward.comp forward = System.Map.id G
+
+def System.Iso.kernel (e : F.Iso G) : LinearMap.ker F.state ≃ₗ[R] LinearMap.ker G.state :=
+  LinearEquiv.ofLinearMap e.forward.kernel e.backward.kernel
+    (by rw [← System.Map.comp_kernel, e.right_inv, System.Map.id_kernel])
+    (by rw [← System.Map.comp_kernel, e.left_inv, System.Map.id_kernel])
+
+def System.Iso.admissible (e : F.Iso G) : F.Admissible ≃ₗ[R] G.Admissible :=
+  LinearEquiv.ofLinearMap e.forward.admissible e.backward.admissible
+    (by rw [← System.Map.comp_admissible, e.right_inv, System.Map.id_admissible])
+    (by rw [← System.Map.comp_admissible, e.left_inv, System.Map.id_admissible])
+
+def System.Iso.cokernel (e : F.Iso G) : (W ⧸ LinearMap.range F.state) ≃ₗ[R] (W' ⧸ LinearMap.range G.state) :=
+  LinearEquiv.ofLinearMap e.forward.cokernel e.backward.cokernel
+    (by rw [← System.Map.comp_cokernel, e.right_inv, System.Map.id_cokernel])
+    (by rw [← System.Map.comp_cokernel, e.left_inv, System.Map.id_cokernel])
+
+def System.Iso.outputQuotient (e : F.Iso G) : (Y ⧸ F.ambiguity) ≃ₗ[R] (Y' ⧸ G.ambiguity) :=
+  LinearEquiv.ofLinearMap e.forward.outputQuotient e.backward.outputQuotient
+    (by rw [← System.Map.comp_outputQuotient, e.right_inv, System.Map.id_outputQuotient])
+    (by rw [← System.Map.comp_outputQuotient, e.left_inv, System.Map.id_outputQuotient])
 
 end Comparison
 
