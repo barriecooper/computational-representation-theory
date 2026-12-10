@@ -4,7 +4,7 @@ Use this record to trace checked claims to their accepted revisions and to disti
 
 ## Lifting and coefficient geometry
 
-Issue #229’s five integrated checkpoints are recorded below. The PRs retain head-specific verification receipts and review findings. For current statements and scope, use the [coefficient geometry note](../mathematics/incidence/coefficient-geometry.md), [framed lifting and deformation note](../mathematics/incidence/witness-coefficient-tangents.md), [chart descent note](../mathematics/incidence/powered-chart-obstruction-gluing.md) and [Lean statement index](../../lean/statements/incidence.md#framed-lifting-and-coefficient-geometry).
+The table records Issue #229’s integrated checkpoints, including later progress beyond the five-checkpoint retrospective baseline. The PRs retain head-specific verification receipts and review findings. For current statements and scope, use the [coefficient geometry note](../mathematics/incidence/coefficient-geometry.md), [framed lifting and deformation note](../mathematics/incidence/witness-coefficient-tangents.md), [chart descent note](../mathematics/incidence/powered-chart-obstruction-gluing.md) and [Lean statement index](../../lean/statements/incidence.md#framed-lifting-and-coefficient-geometry).
 
 | Checkpoint | What it established at that revision |
 | --- | --- |
@@ -13,11 +13,9 @@ Issue #229’s five integrated checkpoints are recorded below. The PRs retain he
 | [3 · PR #237](https://github.com/barriecooper/computational-representation-theory/pull/237) | Series composition and fibre reflection, sequential quadratic rank bound, optimal diagonal family and the Laurent comparison with the weight-two truncated target. |
 | [4 · PR #238](https://github.com/barriecooper/computational-representation-theory/pull/238) | General complex quadratic exact and border minimum, fixed-box closure equalities, framed reassociation and ranked elimination. |
 | [5 · PR #240](https://github.com/barriecooper/computational-representation-theory/pull/240) | Marked tangent strictness and the secant comparison for arcs, separated W cost gap and joint replay register-lift assembly. |
+| [6 · PR #242](https://github.com/barriecooper/computational-representation-theory/pull/242) | Later progress includes jointly continuous divided differences, strictness at the zero quadratic locus, a whole replay frame over joint parameters and full polynomial recovery for separated programs. [Commission](https://github.com/barriecooper/computational-representation-theory/issues/229#issuecomment-7599759900) |
 
 ### Semantic review of three checked results
-
-The sixth checkpoint extends the five-checkpoint baseline with jointly continuous divided differences, the strict zero quadratic cone comparison, the whole replay frame over joint parameters, and full polynomial recovery for separated programs. [Commission](https://github.com/barriecooper/computational-representation-theory/issues/229#issuecomment-7599759900)
-
 
 These are retrospective applications of the [review guidance](../contributing/README.md#semantic-and-hypothesis-review). They use the checked declarations and existing controls on the accepted fifth-checkpoint merge `257d1181e5865284308cc4519b8b649b59045383`.
 
