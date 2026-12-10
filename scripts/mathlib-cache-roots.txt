@@ -7,6 +7,7 @@ Mathlib.Algebra.BigOperators.Fin
 Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 Mathlib.Analysis.Complex.Schwarz
 Mathlib.Analysis.Complex.HasPrimitives
+Mathlib.Analysis.Complex.Polynomial.Basic
 Mathlib.Computability.TuringMachine.PostTuringMachine
 Mathlib.Logic.Equiv.Fin.Basic
 Mathlib.Data.ZMod.Basic
@@ -20,6 +21,7 @@ Mathlib.Algebra.MvPolynomial.PDeriv
 Mathlib.LinearAlgebra.Matrix.Adjugate
 Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 Mathlib.LinearAlgebra.Matrix.Rank
+Mathlib.LinearAlgebra.QuadraticForm.Basic
 Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 Mathlib.Data.Matrix.Block
 Mathlib.Algebra.MvPolynomial.Funext

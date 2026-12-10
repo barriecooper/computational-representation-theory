@@ -36,6 +36,16 @@ theorem rankedSystem_eliminate (p : TupleProgram r t ι) :
   unfold System.eliminate
   exact add_comm _ _
 
+/-- The upstream ranked state can be eliminated in series. The downstream
+fibre is fed by the actual coefficient differential of the ranked program. -/
+noncomputable def rankedSeriesLift (p : TupleProgram r t ι)
+    {U Z O : Type*} [AddCommGroup U] [Module ℂ U] [AddCommGroup Z] [Module ℂ Z]
+    [AddCommGroup O] [Module ℂ O] (G : System ℂ U Z (ι → Polynomials r) O)
+    (d : Direction r t ι) :
+    ((rankedSystem p).series G).Lift d ≃ G.Lift (J p d) := by
+  rw [← rankedSystem_eliminate p]
+  exact (rankedSystem p).seriesLiftEliminate G (rankedStateEquiv p.program) rfl d
+
 theorem ranked_register_lift (p : TupleProgram r t ι) (d : Direction r t ι) :
     (rankedSystem p).state (chronological (registerDerivative p.program d.1)) =
       (rankedSystem p).forcing d :=
