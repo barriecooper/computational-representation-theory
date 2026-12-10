@@ -94,6 +94,23 @@ theorem outputs_append {xs ys : List I} {s m t : S}
     dsimp [append, outputs]
     rw [ih rest]
 
+def mapWitness {W' : I → S → S → O → Type*}
+    (f : ∀ i s t o, W i s t o → W' i s t o) :
+    {inputs : List I} → {s t : S} → Trajectory W inputs s t → Trajectory W' inputs s t
+  | [], _, _, z => ⟨z.down⟩
+  | i :: _, s, _, ⟨next, output, w, rest⟩ =>
+    ⟨next, output, f i s next output w, mapWitness f rest⟩
+
+theorem outputs_mapWitness {W' : I → S → S → O → Type*}
+    (f : ∀ i s t o, W i s t o → W' i s t o)
+    {inputs : List I} {s t : S} (r : Trajectory W inputs s t) :
+    (mapWitness f r).outputs = r.outputs := by
+  induction inputs generalizing s with
+  | nil => rfl
+  | cons i inputs ih =>
+    obtain ⟨next, output, w, rest⟩ := r
+    simp only [mapWitness, outputs, ih]
+
 end Trajectory
 
 /-- One tick reads an external input and the preceding state, then reports

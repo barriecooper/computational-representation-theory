@@ -304,3 +304,18 @@ The balanced tensor and Tor interpretation, Ext, the quadratic dual algebra cons
 ## Powered chart obstruction gluing
 
 The checked weighted chart equations and reciprocal dual-number identity give the tangent square in `transition_tangent_square`. The Laurent coefficient comparison `polynomial_obstruction_compatibility_iff` identifies the Čech kernel condition for chart polynomials, using the local transverse quotients. The kernel is zero and `cechQuotientEquiv` gives the precise missing powers and their total dimension. [Transition source](../CRT/Algebraic/Geometry/Results/PoweredChartTransition.lean) · [Overlap source](../CRT/Algebraic/Geometry/Results/ChartObstructionGluing.lean) · [Exactness and dimension](../CRT/Algebraic/Geometry/Results/ChartObstructionCech.lean) · [Mathematical scope](../../docs/mathematics/incidence/powered-chart-obstruction-gluing.md)
+
+
+## Feedback and finite dynamics
+
+| Checked declaration | Scope |
+| --- | --- |
+| [`Feedback.assignmentEquiv`](../CRT/Foundations/Presentations/Feedback.lean) | Agreement of both typed boundary restrictions, including occurrence witnesses. |
+| [`Interface.acyclic_iff`](../CRT/Foundations/DAG/InterfacePaths.lean) | Acyclic pieces joined along a common interface, with positive paths as interface arrows. |
+| [`Slice.expandedListEquiv`, `Slice.observe_of_trajectory`](../CRT/Representations/Feedback/SliceTrajectory.lean) | Complete witnesses with prescribed banks and ordered readouts, and agreement with the online runner given a valid transition map. |
+| [`Slice.prefix_frame`, `Slice.expanded_cost`](../CRT/Representations/Feedback/TimeExpansion.lean) and [`Slice.expandedSignal_acyclic`](../CRT/Representations/Feedback/SliceSignal.lean) | Prefix restriction, weighted incidence counts and acyclicity under the explicit forward port convention. |
+| [`forcingClass_eq_zero_iff`, `constant_readout_iff`](../CRT/Algebraic/Feedback/Singular.lean) and [`transportCokernel`](../CRT/Algebraic/Feedback/Framed.lean) | Solvability, visibility of kernel displacements on nonempty fibres and framed transport of obstruction classes. |
+| [`state_mul_resolvent`, `resolvent_mul_state`, `ranked_readout_finiteTransfer`](../CRT/Algebraic/Feedback/Resolvent.lean) | Two-sided formal inverse and specialization of the finite coefficient sum to the existing ranked coefficient response. |
+| [`residual_expansion`, `critical_value`](../CRT/Algebraic/Feedback/Quadratic.lean) | Exact quadratic expansion and critical value. |
+
+The [mathematical account](../../docs/mathematics/incidence/feedback.md) records the hypotheses, controls and paper convergence argument.
