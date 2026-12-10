@@ -32,16 +32,7 @@ jobs:
             esac
           done < <(git ls-files -z -- '*.lean')
       - name: Fetch the Mathlib cache for the Lean imports
-        working-directory: lean
-        run: >-
-          lake exe cache get
-          Mathlib.Basic.Finite.Prod Mathlib.Basic.Finite.Sum Mathlib.Basic.Finite.Sigma Mathlib.SetTheory.Cardinal.Finite Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Algebra.BigOperators.Fin Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-          Mathlib.Analysis.Complex.Schwarz Mathlib.Analysis.Complex.HasPrimitives
-          Mathlib.Computability.TuringMachine.PostTuringMachine Mathlib.Logic.Equiv.Fin.Basic
-          Mathlib.Data.ZMod.Basic Mathlib.LinearAlgebra.Quotient.Basic Mathlib.Tactic.Abel
-          Mathlib.Algebra.DualNumber Mathlib.CategoryTheory.Category.Basic Mathlib.Algebra.Order.Pi Mathlib.RingTheory.Localization.Away.Basic
-          Mathlib.Algebra.MvPolynomial.PDeriv Mathlib.LinearAlgebra.Matrix.Adjugate Mathlib.LinearAlgebra.Matrix.NonsingularInverse Mathlib.Algebra.MvPolynomial.NoZeroDivisors Mathlib.Data.Matrix.Block
-          Mathlib.Algebra.MvPolynomial.Funext Mathlib.Algebra.Polynomial.Expand
+        run: scripts/lean-dev cache
       - name: Build all modules and audit transitive axioms
         working-directory: lean
         env:

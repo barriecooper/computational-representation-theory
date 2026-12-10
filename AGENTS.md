@@ -36,6 +36,8 @@ Preserve the actual model and resource measure. Reject hidden premises, silent w
 
 ## Lean integrity and cost
 
+Use the [repository-owned development environment](docs/contributing/development-environment.md) for setup, task startup, incremental builds and full verification. Preserve existing state during isolated bootstrap tests. Maintain the shared [Mathlib cache roots](scripts/mathlib-cache-roots.txt) when imports change and verify coverage in a fresh state. [Approved infrastructure commission](https://github.com/barriecooper/computational-representation-theory/issues/233)
+
 Use the committed Lean and dependency pins. Reject unfinished proofs (`sorry` or `admit`), custom axioms and any weakening of the audit. Run the pinned build and transitive axiom audit. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. Require successful relevant GitHub Lean CI on the exact reviewed head before merging every PR that changes Lean source or its build configuration, including new modules and experimental code. Local checks are required alongside CI. Report any checks that did not run. Keep mathematical hypotheses, witness classes and semantic equivalences explicit. Separate source-level counts from native measurements and from time or space claims in a different model. Record environment refresh and cache acquisition separately from cold builds, incremental checks and proof work. [Verification commands](lean/README.md#reproduce-the-verification)
 
 ## Review
