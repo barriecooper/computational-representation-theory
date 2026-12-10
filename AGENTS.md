@@ -42,7 +42,7 @@ Use the committed Lean and dependency pins. Reject unfinished proofs (`sorry` or
 
 ## Review
 
-Assess the reviewed commit independently against the Issue and informal intent. Check the actual statement and hypotheses for semantic fidelity and vacuity, and check transitive dependencies, executable controls and exact-head verification evidence. Post findings in the PR and recheck revisions. Implementers reply with changes, evidence or blockers. Leave acceptance and merge to the researcher.
+Assess the reviewed commit independently against the Issue and informal intent. Check the actual statement and hypotheses for semantic fidelity and vacuity, and check transitive dependencies, executable controls and exact-head verification evidence. Post findings in the PR and recheck revisions. Implementers reply with changes, evidence or blockers. Leave acceptance and merge to the researcher. Apply the [semantic and hypothesis review](docs/contributing/README.md#semantic-and-hypothesis-review) in proportion to the claim.
 
 ## Reporting
 

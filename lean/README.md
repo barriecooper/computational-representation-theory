@@ -6,7 +6,7 @@ For the mathematical reading route, see the [introduction](../docs/mathematics/i
 
 From the repository root, run `scripts/lean-dev setup` and `scripts/lean-dev verify`. Use the [development environment guide](../docs/contributing/development-environment.md) for requirements, state paths, Codex and historical reproduction. Setup and CI read the same [Mathlib cache roots](../scripts/mathlib-cache-roots.txt). The [toolchain](lean-toolchain) and [manifest](lake-manifest.json) pin Lean and the Lake dependencies.
 
-The [CI workflow](../.github/workflows/lean.yml) verifies the exact PR head. Lake treats warnings as errors and runs Native Post controls as it compiles their modules. The audit compares the current CRT source inventory with the imported module graph and checks transitive axioms for declarations by defining module, including private and generated declarations, allowing `propext`, `Classical.choice` and `Quot.sound`. Record setup and cache acquisition separately from compilation, incremental checks and proof development.
+The [CI workflow](../.github/workflows/lean.yml) checks the exact PR head with the same `scripts/lean-dev verify` command. The [coverage inventory](../docs/contributing/README.md#lean-assurance-coverage) describes the CRT transitive audit, standalone benchmarks, and isolated regression fixtures. Run `scripts/lean-dev audit-tests` to check the fixtures alone. Record setup and cache acquisition separately from compilation, incremental checks and proof development.
 
 ## Run a small example
 

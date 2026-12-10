@@ -10,6 +10,34 @@ For a new mathematical direction or formalisation, agree the model, scope and st
 
 Independent work can use a separate repository. The [same-pin source example](../../lean/README.md#use-a-module-from-another-lean-project) shows how to import a selected module when you have source access and permission. Access and redistribution rights are separate decisions. [Release readiness and rights](release-readiness.md)
 
+### Semantic and hypothesis review
+
+Apply these checks in proportion to the claim and record the outcome at the reviewed revision.
+
+1. Identify the exact declaration, its material premises, and the semantic bridges on which its stated interpretation depends. Give the status of each bridge as checked, assumed, reviewed on paper, or open.
+2. Compare quantifier order, domains, allowed witnesses and cost measures to the intended claim. Distinguish a pointwise existence result from a uniform effective construction. Check the representation map in each claimed direction and account for its effect on observations and resources.
+3. Check joint sufficiency of the premises and ask whether the conclusion implies them, or whether they already encode a comparable or stronger problem. Identify which premises have independent justification. An equivalence may be a useful characterization even when it leaves the original existence problem open.
+4. Check nonvacuity with an actual witness and a nontrivial instance. Use relevant empty, singleton, zero-budget or singular cases, and a known-negative control for an overbroad inference. Reuse the checked examples where they exercise the actual model.
+5. Separate a certified implication from an unconditional result. For an exceptional claim about a standard model, independently inspect the exact source and the bridge to the standard formulation. A successful kernel check or a report from another project supplies only its own stated evidence.
+6. Record build and audit evidence, the exact revision and any reproduction limits. Human review decides semantic adequacy, acceptance and merge.
+
+[Applied reviews of quadratic cost, W and marked tangents](../evidence/README.md#semantic-review-of-three-checked-results) · [Verification coverage and limits](#lean-assurance-coverage) · [Research motivation](https://github.com/barriecooper/computational-representation-theory/issues/231)
+
+### Lean assurance coverage
+
+| Surface | Check and boundary |
+| --- | --- |
+| Tracked Lean sources | The layout check accepts the CRT tree, its root, the audit and the two standalone benchmark roots. Unknown tracked paths, including standalone test files, fail. A permitted path under CRT still has to appear in the audit's import inventory. |
+| CRT root and examples | The audit compares source paths to the loaded CRT module names in both directions. It then checks transitive axioms of declarations by defining CRT module, including private and generated declarations. The allowlist is `propext`, `Classical.choice`, and `Quot.sound`. EquationTangent and BilinearTensor are included through the root. A theorem premise is a binder. An axiom is an environment declaration whose use can appear in the dependency traversal. |
+| Standalone benchmarks | SATBenchmark and EventErasureBenchmark are built as modules and elaborated as source under warnings-as-errors. Their imported CRT modules are covered by the CRT audit. Declarations owned by the standalone roots are outside that audit. Verification does not execute benchmark `main` or certify its performance measurements. |
+| Controls and indexes | CRT controls are built with the modules that define them. A compile-time evaluation runs when its source elaborates. Statement indexes and mathematical notes route reviewers to definitions and hypotheses and require human review. |
+| Audit regression fixtures | The pinned toolchain checks the production audit against disposable Lean sources. The suite accepts an explicit theorem premise and a newly imported source, and rejects direct and transitive forbidden axioms, an omitted source, a stale imported artifact and an out-of-layout tracked source. Fixtures stay outside normal imports. |
+| Revision and repetition | Hosted CI checks the requested head and calls the same `scripts/lean-dev verify` used locally. That result records the hosted run. An independent rebuild records the independently checked revision, cache state and commands. |
+
+At the accepted consolidation baseline, 279 source modules under CRT plus the root were audited, covering 12,631 declarations, of which 2,083 were private. The two benchmarks and the audit source account for the other three tracked Lean files. The audit checks a trust policy over the CRT declarations and their proof dependencies. Assessment of hypothesis strength, circularity, nonvacuity and the fidelity of an informal interpretation uses the semantic review above.
+
+For reuse in a formalisation template, trial a named claim and semantic-bridge record, an isolated audit fixture with both acceptance and rejection cases, and a check that a newly supplied source reaches the intended verification target. For the formalisation study, record tool-assisted proof checks, hypothesis review and independent reproduction as separate observations. Include a degenerate case and a known-negative example when the claim warrants them. These are proposals for separate review. Environment provenance remains tracked in [Issue #235](https://github.com/barriecooper/computational-representation-theory/issues/235).
+
 ## Markdown mathematics
 
 Use a fenced `math` block with blank lines around displayed equations. Check the authenticated GitHub Preview or rendered file for the display, nearby prose and table formulas containing bars or pipes. When checking via the Markdown API, compare source displays with the math payload before typesetting it. A missing math node can leave the typesetter with zero errors. [Rendering evidence and examples](../research/issue-210/README.md#display-math-findings)
