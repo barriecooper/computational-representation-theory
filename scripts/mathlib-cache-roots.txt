@@ -23,3 +23,6 @@ Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 Mathlib.Data.Matrix.Block
 Mathlib.Algebra.MvPolynomial.Funext
 Mathlib.Algebra.Polynomial.Expand
+Mathlib.Analysis.Analytic.Order
+Mathlib.Analysis.Normed.Module.Connected
+Mathlib.RingTheory.PowerSeries.Order
