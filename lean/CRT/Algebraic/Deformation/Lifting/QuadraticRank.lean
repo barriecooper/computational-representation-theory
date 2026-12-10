@@ -56,40 +56,42 @@ private theorem eval_form (f : AffineForm r t) (v : Fin t → Polynomials r) (x 
 /-- Polarization by second differences at basis vectors. For degree at
 most two this is the symmetric matrix of the quadratic part, scaled so
 that diagonal entries are twice the square coefficients. -/
-def polarMatrix {K : Type*} [AddGroup K] (f : (Fin 3 → ℂ) → K) : Matrix (Fin 3) (Fin 3) K :=
+def polarMatrix {r : Nat} {K : Type*} [AddGroup K] (f : (Fin r → ℂ) → K) : Matrix (Fin r) (Fin r) K :=
   fun i j => f (Pi.single i 1 + Pi.single j 1) - f (Pi.single i 1) -
     f (Pi.single j 1) + f 0
 
-theorem polarMatrix_det_one_product (p : TupleProgram 3 1 Unit) :
-    (polarMatrix (fun z => eval z (p.output ()))).det = 0 := by
+theorem polarMatrix_one_product (p : TupleProgram r 1 Unit) :
+    ∃ (L H : Fin r → ℂ) (c : ℂ), polarMatrix (fun z => eval z (p.output ())) =
+      Matrix.of (fun i j => c * (L i * H j + H i * L j)) := by
   obtain ⟨p, g⟩ := p
   cases p with
   | push prev l h =>
     cases prev
-    let L (i : Fin 3) := l (inputSlot 0 i)
-    let H (i : Fin 3) := h (inputSlot 0 i)
-    let G (i : Fin 3) := g () (inputSlot 1 i)
+    let L (i : Fin r) := l (inputSlot 0 i)
+    let H (i : Fin r) := h (inputSlot 0 i)
+    let G (i : Fin r) := g () (inputSlot 1 i)
     let c := g () (registerSlot 0)
-    have he (z : Fin 3 → ℂ) :
-        eval z ((⟨Program.push Program.empty l h, g⟩ : TupleProgram 3 1 Unit).output ()) =
-          g () (constantSlot 3 1) + (∑ i, G i * z i) +
-            c * ((l (constantSlot 3 0) + ∑ i, L i * z i) *
-              (h (constantSlot 3 0) + ∑ i, H i * z i)) := by
+    have he (z : Fin r → ℂ) :
+        eval z ((⟨Program.push Program.empty l h, g⟩ : TupleProgram r 1 Unit).output ()) =
+          g () (constantSlot r 1) + (∑ i, G i * z i) +
+            c * ((l (constantSlot r 0) + ∑ i, L i * z i) *
+              (h (constantSlot r 0) + ∑ i, H i * z i)) := by
       unfold TupleProgram.output Program.output
       rw [eval_form]
       simp only [Fin.sum_univ_one, Program.registers, Fin.cons_zero, map_mul, eval_form,
         Finset.univ_eq_empty, Finset.sum_empty, add_zero, c, G, L, H]
-    have hm : polarMatrix (fun z => eval z
-        ((⟨Program.push Program.empty l h, g⟩ : TupleProgram 3 1 Unit).output ())) =
-        Matrix.of (fun i j => c * (L i * H j + H i * L j)) := by
-      ext i j
-      simp only [polarMatrix, he, Pi.add_apply, Pi.zero_apply, mul_add, mul_zero,
+    refine ⟨L, H, c, ?_⟩
+    ext i j
+    simp only [polarMatrix, he, Pi.add_apply, Pi.zero_apply, mul_add, mul_zero,
         Finset.sum_add_distrib, Finset.sum_const_zero, Finset.mul_sum, Matrix.of_apply]
-      simp [Pi.single_apply, mul_ite]
-      ring
-    rw [hm, Matrix.det_fin_three]
-    simp only [Matrix.of_apply]
+    simp [Pi.single_apply, mul_ite]
     ring
+theorem polarMatrix_det_one_product (p : TupleProgram 3 1 Unit) :
+    (polarMatrix (fun z => eval z (p.output ()))).det = 0 := by
+  obtain ⟨L, H, c, h⟩ := polarMatrix_one_product p
+  rw [h, Matrix.det_fin_three]
+  simp only [Matrix.of_apply]
+  ring
 
 /-- The same obstruction is an explicit polynomial in the finite
 coefficient coordinates, so it also applies to their Zariski closure. -/
