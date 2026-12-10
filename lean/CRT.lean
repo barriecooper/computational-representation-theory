@@ -129,3 +129,8 @@ public import CRT.Algebraic.Feedback.RamifiedLift
 public import CRT.Analytic.Feedback.QuadraticBranches
 public import CRT.Analytic.Feedback.ScalarDynamics
 public import CRT.Examples.Feedback.CompositionControls
+public import CRT.Algebraic.Deformation.Lifting.Ranked
+public import CRT.Algebraic.Deformation.Lifting.QuadraticComparison
+public import CRT.Algebraic.Geometry.Results.ActualChartDescent
+public import CRT.Analytic.Feedback.SignDescent
+public import CRT.Examples.Lifting.CoefficientControls

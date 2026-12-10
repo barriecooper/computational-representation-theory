@@ -323,3 +323,14 @@ The checked weighted chart equations and reciprocal dual-number identity give th
 | [`scalar_converges`, `quadratic_converges_on_ball`](../CRT/Analytic/Feedback/ScalarDynamics.lean) | Affine norm convergence and local quadratic attraction under explicit bounds. |
 
 The [mathematical account](../../docs/mathematics/incidence/feedback.md) records the hypotheses, controls and remaining witness comparisons.
+
+
+## Framed lifting and coefficient geometry
+
+| Checked declaration | Scope |
+| --- | --- |
+| [`System.lift_iff`, `System.response_eq`, `System.Map.obstruction_natural`](../CRT/Algebraic/Deformation/Lifting/Framed.lean) | Solvability, admissible response modulo readout ambiguity, and transport of forcing classes. |
+| [`rankedSystem_eliminate`, `ranked_replay_combines_responses`](../CRT/Algebraic/Deformation/Lifting/Ranked.lean) | Actual register and joint replay comparison with the existing coefficient differential. |
+| [`TwoChart.glues_iff`](../CRT/Algebraic/Deformation/Lifting/Descent.lean), [`regular_chart_lifts_match`](../CRT/Algebraic/Geometry/Results/ActualChartDescent.lean) | Chosen lift independence modulo kernel corrections and matching of actual polynomial lifts under full overlap compatibility. |
+| [`output_coefficient_polynomial`, `PolynomialFamily.specialize_output`](../CRT/Algebraic/Deformation/Lifting/CoefficientGeometry.lean) | Polynomial coordinates in the actual slots and specialization of polynomial families. |
+| [`quadratic_Q_two_products`, `quadratic_Q_not_zariski_border_one`](../CRT/Examples/Lifting/CoefficientControls.lean) | Exact two-product attainment and exclusion from the one-product Zariski closure. |
