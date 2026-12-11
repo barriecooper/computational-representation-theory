@@ -138,3 +138,10 @@ public import CRT.Algebraic.Deformation.Lifting.EquationTangent
 public import CRT.Algebraic.Deformation.Lifting.BilinearTensor
 public import CRT.Complexity.Escape
 public import CRT.Examples.Complexity.Escape
+public import CRT.Complexity.QuantitativeEscape
+public import CRT.Complexity.ProductBudgets
+public import CRT.Complexity.SectionProfiles
+public import CRT.Examples.Complexity.Growth
+public import CRT.Examples.Complexity.ProductControls
+public import CRT.Examples.Complexity.ObservedBudgets
+public import CRT.Examples.Complexity.SectionControls
