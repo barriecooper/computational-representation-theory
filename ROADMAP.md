@@ -13,6 +13,8 @@
 
 7. **Complexity filtrations and escape loci.** Issue #231 checks the compactness equivalence, controlled transport and the separation between stored product rank and intrinsic cost on actual padded witnesses. The quantitative continuation checks local profiles, actual program and observer cost comparisons, intrinsic escape in padded diagonal coefficient arrays, and section budget regions. Next questions concern general varying-dimension families, compatible section gluing at controlled cost, and invariants of the tails beyond local profiles. [Escape loci](docs/mathematics/incidence/escape-loci.md) · [Quantitative continuation](https://github.com/barriecooper/computational-representation-theory/issues/231#issuecomment-7615099246)
 
+8. **Budget-filtered witness gluing.** Issue #248 checks actual cover descent and charged incidence gluing, marked correction budgets for two charts, weighted Laurent degree thresholds, and the MEL two-cut wire obstruction. Further work concerns independent heterogeneous spatial templates, higher overlap data, and connecting correction charges to actual stored computational cost. [Actual sections](docs/mathematics/incidence/folding-and-sections.md#budgeted-gluing-of-actual-sections) · [Budgeted Laurent charts](docs/mathematics/incidence/powered-chart-obstruction-gluing.md#budgeted-corrections-on-actual-laurent-charts) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/248)
+
 Codex environment refresh is separate setup work. Keep setup and cache acquisition, cold builds, incremental checks and proof development costs distinct.
 
 ## Current decision map
