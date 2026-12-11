@@ -429,3 +429,14 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 | `classTotal`, `repairInf_eq`, `classResidual_rep`, `normalized_transport`, `normalized_homotopy_bound` | [Weighted quotient](../CRT/Algebraic/Affine/WeightedCycle.lean) · [Balanced maps](../CRT/Algebraic/Affine/BalancedSubdivision.lean) |
 | `Control.comp`, `Control.residual`, `residual_with_defect`, `projection_h1` | [Controlled maps](../CRT/Algebraic/Deformation/Lifting/ControlledOverlap.lean) · [Laurent map](../CRT/Algebraic/Geometry/Results/LaurentOverlapMap.lean) |
 | `restricted_triangle_nonzero`, `collapse_escape`, `normalized_class_and_bounds`, `solveRational_residual` | [Cycle controls](../CRT/Examples/Foundations/Presentations/CycleComparison.lean) |
+
+## Quadratic overlap energy and relation limits
+
+| Lean declarations | Source |
+| --- | --- |
+| `pairing_self_zero`, `adjoint_pairing`, `laplacian_kernel`, `oneEdge_laplacian`, `oneEdge_coercive` | [Weighted graph operators](../CRT/Algebraic/Affine/GraphEnergy.lean) |
+| `energy_decomposition`, `unique_energy_minimum`, `weighted_inf_attained_by_harmonic`, `connecting_harmonic` | [Cycle harmonic minimizer](../CRT/Algebraic/Affine/CycleHarmonic.lean) |
+| `faceAdjoint_pair`, `edgeLaplacian_kernel`, `cycle_harmonic_kernel`, `filled_laplacian_kernel`, `harmonicClassEquiv` | [Cycle Laplacians](../CRT/Algebraic/Affine/CycleHarmonic.lean) |
+| `balanced_adjoint`, `balanced_isometry`, `collapse_pythagoras`, `collapse_nonexpansive` | [Refinement energy](../CRT/Algebraic/Affine/RefinementEnergy.lean) |
+| `pushMass_pairing`, `contract_laplacian_pairing`, `deletion_limit`, `contraction_limit`, `path_elimination`, `path_minimum`, `sqrt_coercive_bound` | [Graph deformation and elimination](../CRT/Algebraic/Affine/GraphDeformation.lean) |
+| `projection_idempotent`, `symmetric_pairing`, `graph_lagrangian`, `vertical_lagrangian`, `lift_graph`, `lift_readout`, `relative_graph`, `horizontal_limit`, `vertical_limit_atTop`, `vertical_limit`, `projection_escape_locus` | [Framed scalar relations and escape](../CRT/Algebraic/Deformation/Lifting/ScalarRelation.lean) |
