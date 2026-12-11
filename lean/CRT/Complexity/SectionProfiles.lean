@@ -50,6 +50,18 @@ theorem budgetRegion_restrict (hV : IsOpen V) (hVU : V ⊆ U) (k : ℕ) :
     exact ⟨⟨N.val ∩ V, N.property.1.inter hV, ⟨N.property.2.1, hx⟩, inter_subset_right⟩,
       C.within_restrict hN inter_subset_left⟩
 
+/-- The budget-region restriction identity preserves every finite threshold
+at points retained by the open restriction. -/
+theorem pointCost_restrict_open (hV : IsOpen V) (hVU : V ⊆ U) {x : A} (hx : x ∈ V) :
+    C.pointCost V f x = C.pointCost U f x := by
+  apply WithTop.eq_of_forall_le_coe_iff
+  intro k
+  change x ∈ {q | C.pointCost V f q ≤ (k : ENat)} ↔
+    x ∈ {q | C.pointCost U f q ≤ (k : ENat)}
+  rw [← C.budgetRegion_eq_pointCost_sublevel, ← C.budgetRegion_eq_pointCost_sublevel,
+    C.budgetRegion_restrict hV hVU]
+  exact and_iff_right hx
+
 /-- Compact sets of points with budget k admit a finite cover by actual
 budget-k witness domains. Each member has its own witness. -/
 theorem compact_budget_cover {K : Set A} (hK : IsCompact K) (k : ℕ) :
