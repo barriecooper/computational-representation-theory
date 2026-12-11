@@ -56,6 +56,17 @@ The domain is fixed before the comparison. A global witness is total there with 
 
 [Issue #248](https://github.com/barriecooper/computational-representation-theory/issues/248)
 
+## Compositional atlases and cost–accuracy
+
+| Checked bridge | Hypotheses and controls |
+| --- | --- |
+| Refined and shared atlas storage | Intersection indices pair both chart indices. Storage uses the inherited parent exactly once per partner, and pruning discards only empty patches. The lookup interpreter array indices are bounded. Its traces equal expansion, and the four-reference example checks storage after paying for references. [Atlas](../../lean/CRT/Representations/Sections/Atlas.lean) · [Dispatch](../../lean/CRT/Execution/Atlases/Composition.lean) |
+| Actual accuracy and selected outputs | Each tolerance certificate includes an original-class realization on the specified domain. Zero tolerance gives equality under metric separation. The active chart index carries membership for blending. The grid error follows from division with remainder, and the pulse threshold uses the endpoint distance to bound any constant witness. [Accuracy](../../lean/CRT/Representations/Sections/Approximation.lean) · [Controls](../../lean/CRT/Examples/Complexity/ApproximateAtlases.lean) |
+| Stable projection and singular frame | Outside the gap the actual Laurent projection fixes each coefficient. In the gap it is the checked first-coordinate projection. The chart maps commute and fix correction differences. The scalar example has explicit inverse sensitivity, constant readout, and a singular unattainable limit. [Stable projection and residual](../../lean/CRT/Algebraic/Geometry/Results/StableLaurent.lean) |
+| Escape and limits | Finite-domain product distance is uniform. Witnesses can vary with tolerance inside one budget. Positive constants exercise unattained zero error, and the actual pulse exhibits different exact and approximate index escape. [Accuracy](../../lean/CRT/Representations/Sections/Approximation.lean) · [Escape](../mathematics/incidence/escape-loci.md#fixed-accuracy-and-fixed-budget-closure) |
+
+[Issue #252](https://github.com/barriecooper/computational-representation-theory/issues/252) · [Statements](../../lean/statements/incidence.md#compositional-atlases-accuracy-and-stable-comparison)
+
 ## Computational atlases and charged dispatch
 
 | Checked comparison | Hypotheses and controls |

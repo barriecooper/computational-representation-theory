@@ -47,6 +47,14 @@ def refineBy (a : C.Atlas ι D f) (b : C.Atlas κ D f) : C.Atlas (ι × κ) D f 
       obtain ⟨j, hj⟩ := b.cover x hx
       exact ⟨(i, j), hi, hj⟩)
 
+/-- Pruning changes the index type. In contrast, restricting the domain
+keeps all chart indices, even when some restricted patches are empty. -/
+def pruneEmpty (a : C.Atlas ι D f) : C.Atlas {j // (a.patch j).Nonempty} D f :=
+  a.refine (fun j => a.patch j.val) Subtype.val (fun _ => Subset.rfl)
+    (fun x hx => by
+      obtain ⟨j, hj⟩ := a.cover x hx
+      exact ⟨⟨j, x, hj⟩, hj⟩)
+
 def singleton {t : C.Template} (h : C.realizes t D f) : C.Atlas Unit D f :=
   ⟨fun _ => D, fun _ => Subset.rfl, fun _ hx => ⟨(), hx⟩, fun _ => t, fun _ => h⟩
 
@@ -83,6 +91,27 @@ theorem maxChart_le_storage [Fintype ι] (a : C.Atlas ι D f) :
   apply (a.maxChart_le_iff _).mpr
   intro j
   exact Finset.single_le_sum (fun i _ => Nat.zero_le (C.cost (a.template i))) (Finset.mem_univ j)
+
+theorem restrict_count [Fintype ι] (a : C.Atlas ι D f) (h : E ⊆ D) :
+    (a.restrict h).chartCount = a.chartCount := rfl
+
+theorem pruneEmpty_count_le [Fintype ι] (a : C.Atlas ι D f)
+    [Fintype {j // (a.patch j).Nonempty}] : a.pruneEmpty.chartCount ≤ a.chartCount :=
+  Fintype.card_subtype_le _
+
+theorem refineBy_count [Fintype ι] [Fintype κ] (a : C.Atlas ι D f) (b : C.Atlas κ D f) :
+    (a.refineBy b).chartCount = a.chartCount * b.chartCount :=
+  Fintype.card_prod ..
+
+theorem refineBy_storage [Fintype ι] [Fintype κ] (a : C.Atlas ι D f) (b : C.Atlas κ D f) :
+    (a.refineBy b).storage = a.storage * b.chartCount := by
+  classical
+  simp [storage, chartCount, refineBy, refine, Fintype.sum_prod_type, Finset.sum_mul,
+    Nat.mul_comm]
+
+theorem refineBy_max [Fintype ι] [Fintype κ] (a : C.Atlas ι D f) (b : C.Atlas κ D f) :
+    (a.refineBy b).maxChart ≤ a.maxChart :=
+  ((a.refineBy b).maxChart_le_iff _).mpr fun j => (a.maxChart_le_iff _).mp le_rfl j.1
 
 end Atlas
 

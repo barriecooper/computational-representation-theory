@@ -387,3 +387,14 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 | `selected_readout`, `wireFamily_no_internal_descent`, `atlas_accounting`, `calibration` | Actual MEL two-cut assignments, classical selector, wire obstruction and exact cost comparison. [MEL calibration](../CRT/Analytic/Sections/AtlasCalibration.lean) |
 | `single_minimum`, `finite_minimum`, `infinite_cover_gap`, `executable_control`, `padded_dispatch` | Degree optimum, noncompact finite-cover failure, concrete evaluation and selection overhead. [Discrete controls](../CRT/Examples/Complexity/AtlasDispatch.lean) |
 | `atlas_filtrationLocus_subset`, `escape_comparison`, `padded_escape` | Same-task inclusions and exact escape under index observation. [Atlas](../CRT/Representations/Sections/Atlas.lean) · [Discrete controls](../CRT/Examples/Complexity/AtlasDispatch.lean) |
+
+## Compositional atlases, accuracy and stable comparison
+
+| Lean declarations | Scope and source |
+| --- | --- |
+| `Atlas.refineBy_count`, `Atlas.refineBy_storage`, `Atlas.refineBy_max`, `Atlas.pruneEmpty_count_le` | Product refinement and actual pruning. [Atlas](../CRT/Representations/Sections/Atlas.lean) |
+| `series_hit`, `series_second_miss`, `series_cost_le`, `flatten_series_output`, `flatten_cost_le`, `Table.run_eq` | Nested and flattened source tariffs, bounded references and lookup trace. [Composition](../CRT/Execution/Atlases/Composition.lean) |
+| `approximate_zero_iff`, `approximate_compact_threshold`, `approximate_relative_atlas`, `approximate_finite_attains`, `approximate_transport` | Actual approximate witnesses, metric separation and controlled compiler transfer. [Accuracy](../CRT/Representations/Sections/Approximation.lean) |
+| `ApproximateReadouts.overlap`, `ApproximateReadouts.blend_error`, `dispatch_approximate` | Approximate overlap, convex blend on active charts and certified scan. [Accuracy](../CRT/Representations/Sections/Approximation.lean) · [Composition](../CRT/Execution/Atlases/Composition.lean) |
+| `weight_three_row_projection`, `weight_three_row_error`, `weight_three_stability`, `scalarFrame_error`, `sensitivity_unbounded` | Stable actual Laurent projection and singular scalar reconstruction. [Stable Laurent](../CRT/Algebraic/Geometry/Results/StableLaurent.lean) |
+| `arbitrarily_accurate_iff_closure`, `approximate_escape_subset`, `half_threshold`, `half_escape`, `grid_accounting`, `positive_accuracy_no_exact` | Fixed-budget closure, actual escape comparison and finite grid. [Accuracy](../CRT/Representations/Sections/Approximation.lean) · [Controls](../CRT/Examples/Complexity/ApproximateAtlases.lean) |
