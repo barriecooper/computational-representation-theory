@@ -56,6 +56,17 @@ The domain is fixed before the comparison. A global witness is total there with 
 
 [Issue #248](https://github.com/barriecooper/computational-representation-theory/issues/248)
 
+## Precision-sensitive execution and residual budgets
+
+| Checked bridge | Hypotheses and controls |
+| --- | --- |
+| Error recursion and actual traces | The domain invariant covers perturbed and exact values. The finite fold computes the affine gain and weighted sum. The shared fork and unfolded scans agree on results after a prefix hit, with a duplicate prefix charge in the unfolded trace. The precision-one second miss and repeated contractive and expansive affine updates are checked. [Propagation](../../lean/CRT/Execution/Atlases/ErrorPropagation.lean) · [Controls](../../lean/CRT/Examples/Complexity/PrecisionAtlases.lean) |
+| Encoded dyadic precision | The input words fit the declared width and the ratio lies between zero inclusive and one exclusive. Integer remainder gives an exact floor-error formula. The long divider's emitted events reconstruct the exact quotient payload. Width guarantees and an observer bound supply a source tariff. At fixed ratio $1/3$ the positive remainder yields an independent payload lower bound for the chosen accuracy schedule. [Interpreter](../../lean/CRT/Execution/Atlases/Dyadic.lean) |
+| Sharp Laurent budgets and stable scalar charts | The correction range and window determine the movable coefficients. The filtered row has an actual correction preimage and minimizes each residual. A gap above tolerance forces permanent nonattainment. The selected scalar system retains the forcing readout and gains a uniform residual-to-state guarantee under its explicit scale test. [Laurent](../../lean/CRT/Algebraic/Geometry/Results/ApproximateLaurent.lean) · [Scalar charts](../../lean/CRT/Algebraic/Deformation/Lifting/StableScalarCharts.lean) |
+| Escape and bounded uniform closure | The precision and monomial examples observe the same index space under different admissible sublevels. Bounded closure uses continuity of the actual budgeted outputs and boundedness propagated from the target. Positive constants on the real line exercise closure without attainment. [Controls](../../lean/CRT/Examples/Complexity/PrecisionAtlases.lean) · [Closure](../../lean/CRT/Representations/Sections/BoundedApproximation.lean) |
+
+[Issue #254](https://github.com/barriecooper/computational-representation-theory/issues/254) · [Statements](../../lean/statements/incidence.md#precision-sensitive-execution-and-residual-budgets)
+
 ## Compositional atlases and cost–accuracy
 
 | Checked bridge | Hypotheses and controls |
