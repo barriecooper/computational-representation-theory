@@ -349,3 +349,13 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 | [`TwoChart.glues_iff`](../CRT/Algebraic/Deformation/Lifting/Descent.lean), [`regular_chart_lifts_match`](../CRT/Algebraic/Geometry/Results/ActualChartDescent.lean) | Chosen lift independence modulo kernel corrections and matching of actual polynomial lifts under full overlap compatibility. |
 | [`output_coefficient_polynomial`, `PolynomialFamily.specialize_output`](../CRT/Algebraic/Deformation/Lifting/CoefficientGeometry.lean) | Polynomial coordinates in the actual slots and specialization of polynomial families. |
 | [`quadratic_Q_two_products`, `quadratic_Q_not_zariski_border_one`](../CRT/Examples/Lifting/CoefficientControls.lean) | Exact two-product attainment and exclusion from the one-product Zariski closure. |
+
+## Complexity filtrations and escape loci
+
+| Checked declaration | Scope |
+| --- | --- |
+| [`closedTail_antitone`, `open_subset_compl_closedTail_iff`, `mem_locus_iff`](../CRT/Complexity/Escape.lean) | Nested closed tails, the largest open sublevel region, and the neighbourhood characterization for arbitrary observation maps. |
+| [`locus_nonempty_iff_of_isCompact`, `locus_eq_empty_iff_bounded`, `locally_bounded_iff_bounded`](../CRT/Complexity/Escape.lean) | Compactness promotes local bounds to a global bound. Compactness of the first closed tail suffices for the unboundedness comparison. |
+| [`Controls.comp`, `image_closedTail_subset`, `image_locus_eq`](../CRT/Complexity/Escape.lean) | Compositional threshold controls, continuous transport and equality with additional coverage and separation hypotheses. |
+| [`filtrationLocus_eq_locus`, `filtrationLocus_eq_empty_iff_uniform_budget`](../CRT/Complexity/Escape.lean) | Least-budget representation under exhaustion and compactness for general monotone budget filtrations. |
+| [`nat_onePoint_escape`, `collapse_fails_with_zero_rank`, `zeroWitness_escape`, `zero_output_least_budget`](../CRT/Examples/Complexity/Escape.lean) | Faithful compactification, rank-forgetting negative control, and actual stored product counts versus intrinsic zero cost. |

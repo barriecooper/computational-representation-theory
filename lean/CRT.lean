@@ -136,3 +136,5 @@ public import CRT.Analytic.Feedback.SignDescent
 public import CRT.Examples.Lifting.CoefficientControls
 public import CRT.Algebraic.Deformation.Lifting.EquationTangent
 public import CRT.Algebraic.Deformation.Lifting.BilinearTensor
+public import CRT.Complexity.Escape
+public import CRT.Examples.Complexity.Escape
