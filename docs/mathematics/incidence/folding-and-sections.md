@@ -138,3 +138,56 @@ On a cycle the total map identifies ordinary first cohomology with the coefficie
 A next comparison could equip the actual local and overlap spaces with inner products and compare harmonic representatives and least-squares repair through $d_0 d_0^*+d_1^*d_1$. A positive singular-value bound would control reconstruction on the complement of the kernel. An operator estimate would need a separate bridge to execution cost. The cellular-sheaf literature supplies a framework for studying such restriction spaces. Identifying it with the restricted graph system requires explicit comparison maps. [Hansen and Ghrist](https://arxiv.org/abs/1808.01513) · [Researcher discussion](https://github.com/barriecooper/computational-representation-theory/issues/258#issuecomment-7635311001)
 
 Colin de Verdière’s graph deformations suggest testing fixed-nullity strata, Grassmannian limits and edge contraction against the existing framed and coefficient models. A contraction limit would have to carry the induced vertex mass and compare the resulting energy on the equal-value subspace. Eliminating internal states by minimizing energy is a separate Schur-complement question. Positive Hodge Laplacians and generalized Schrödinger matrices with one negative eigenvalue have different hypotheses. [Spectres de graphes](https://smf.emath.fr/node/43207) · [Lagrangian Grassmannian and minors](https://www-fourier.univ-grenoble-alpes.fr/~ycolver/All-Articles/98b.pdf)
+
+## Quadratic energy on overlaps and graph deformations
+
+For an actual oriented graph, the vertex differential takes the target value
+minus the source value on each edge occurrence. Positive vertex masses and
+positive edge conductances give diagonal coordinate pairings. The adjoint
+accumulates signed, conductance-weighted edge coordinates at the endpoints
+and divides by the vertex mass. Testing the resulting vertex Laplacian
+against the original state gives the graph energy. Its kernel consists of
+states with equal values across each edge, hence constant along every path.
+The unit-mass single edge has eigenvalue $2w$ on the sum-zero line for
+conductance $w>0$, and the constants lie in its kernel. A separate
+square-root estimate turns a squared coercivity bound into a norm
+bound for the state error in terms of the residual and the gap.
+
+On a cycle take conductance $1/l_i$ for each positive length $l_i$.
+The harmonic representative of total $s$ is $s l_i/\sum_j l_j$.
+Its energy is $s^2/\sum_j l_j$, and the remaining energy is the squared
+length of the zero-total residual. The existing potential attains this
+minimum and the earlier weighted uniform repair infimum with the same
+representative. The restricted connecting class selects it through
+`classTotal`. With a unit-mass face the checked face adjoint sends $s$
+to $l_i s$ in the filled complex and vanishes in the unfilled one.
+The degree-one Laplacian kernel is the intersection of the face kernel
+and the incidence-adjoint kernel. In the unfilled cycle each class has
+exactly one harmonic representative, and the filled cycle has zero
+degree-one harmonic space.
+
+Under normalized balanced subdivision, the fine lengths sum to the coarse
+unit length. The existing balanced section preserves energy and is adjoint
+to path summation. Collapse decreases energy, with an exact squared
+residual term in its fibre. These identities concern the chosen coordinate
+metrics. Support budgets and costs for constructing or executing a repair
+are separate, and the earlier growing unweighted collapse bound still
+applies in its own metric.
+
+Varying a single conductance gives pointwise energy convergence to the
+actual deleted-edge graph at zero. In the opposite limit, any eventually
+bounded-energy family has endpoint discrepancy tending to zero when the
+other conductances are nonnegative. Pulling back along a surjective
+vertex identification preserves the corresponding energy. Vertex masses
+add over fibres, and the contracted Laplacian satisfies the induced
+mass-pairing compression identity. Edges retain their occurrences,
+including parallel edges and loops. On the actual two-edge path, eliminating
+the middle state yields conductance $ab/(a+b)$ and the exact squared
+error about the weighted mean, for $a+b>0$, in particular for positive
+conductances.
+
+The checked spectral example is the two-vertex model. General contraction
+spectral convergence, general finite-dimensional Hodge equivalence,
+unequal-length refinement with vertex interpolation, cellular sheaf
+restriction comparisons, and charged interface solvers remain open.
+[Checked statements](../../../lean/statements/incidence.md#quadratic-overlap-energy-and-relation-limits)

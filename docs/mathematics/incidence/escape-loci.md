@@ -79,3 +79,25 @@ On the cycle with $n+1$ edges, constant unit edge data have invariant cycle sum 
 ## Refinement constants and common class observation
 
 Repeated collapse of a loop subdivision has closing-coordinate value $m+1$ on unit edge data. Thus its integer comparison-bound sublevels at threshold $k+1$ are exactly $m\le k$. The one-point index escape is infinity. This family concerns the growth of a checked comparison constant in an unweighted coordinate bound. In a distinct common observation, the cycle-total isomorphism sends the normalized classes to the single real number one. The weighted quotient norm there is one and the unweighted optimum is $1/(n+1)$. No convergence across the changing coordinate domains is needed. [Subdivision escape and class calibration](../../../lean/CRT/Examples/Foundations/Presentations/CycleComparison.lean)
+
+## Escape of scalar graph projections
+
+For the framed scalar state equation $t x=f$, the finite-slope relation
+is the set of pairs $(x,f)$ realized by actual lifts. Their readout is
+$f$. This relation is also the relative-coordinate graph of the
+unit-mass two-vertex Laplacian with conductance $t/2$. The constant
+coordinate of that Laplacian always has zero force.
+
+In the common real space of symmetric two-by-two projection coefficients,
+the orthogonal projection onto the slope-$t$ graph has coefficients
+$(1,t,t^2)/(1+t^2)$. The graph equals its orthogonal space for the
+alternating pairing $x f'-f x'$. At zero slope the projection tends
+to the horizontal projection. As the slope tends to positive infinity,
+including along slopes $n+1$, the projections tend to the vertical projection, whose range also equals its orthogonal space
+for the alternating pairing. The vertical relation has domain $\{0\}$
+and permits every force there. The closed-tail escape locus for integer
+index $n$ in the common coefficient space is exactly the singleton
+vertical projection. This filtration measures the slope index. It gives
+no bound on repair or computational costs. The full matrix-topology
+generalization to arbitrary graph families remains open.
+[Checked statements](../../../lean/statements/incidence.md#quadratic-overlap-energy-and-relation-limits)
