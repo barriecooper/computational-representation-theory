@@ -168,6 +168,13 @@ public import CRT.Algebraic.Deformation.Lifting.QuantitativeOverlap
 public import CRT.Representations.Sections.OverlapCochains
 public import CRT.Algebraic.Affine.CycleCorrection
 public import CRT.Algebraic.Affine.CycleSubdivision
+public import CRT.Algebraic.Affine.RepeatedSubdivision
+public import CRT.Algebraic.Affine.WeightedCycle
+public import CRT.Algebraic.Affine.BalancedSubdivision
+public import CRT.Algebraic.Deformation.Lifting.ControlledOverlap
+public import CRT.Algebraic.Geometry.Results.LaurentOverlapMap
+public import CRT.Examples.Foundations.Presentations.RestrictedOverlap
+public import CRT.Examples.Foundations.Presentations.CycleComparison
 public import CRT.Examples.Foundations.Presentations.OverlapGraph
 public import CRT.Examples.Foundations.Presentations.OverlapControls
 public import CRT.Algebraic.Geometry.Results.BudgetedLaurent
