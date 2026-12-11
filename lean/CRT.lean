@@ -161,6 +161,15 @@ public import CRT.Analytic.Sections.BudgetedCover
 public import CRT.Analytic.Sections.AtlasCalibration
 public import CRT.Examples.Foundations.Presentations.CoverBudget
 public import CRT.Algebraic.Deformation.Lifting.BudgetedDescent
+public import CRT.Algebraic.Deformation.Lifting.HigherDescent
+public import CRT.Algebraic.Deformation.Lifting.TwoChartComparison
+public import CRT.Algebraic.Deformation.Lifting.OverlapMaps
+public import CRT.Algebraic.Deformation.Lifting.QuantitativeOverlap
+public import CRT.Representations.Sections.OverlapCochains
+public import CRT.Algebraic.Affine.CycleCorrection
+public import CRT.Algebraic.Affine.CycleSubdivision
+public import CRT.Examples.Foundations.Presentations.OverlapGraph
+public import CRT.Examples.Foundations.Presentations.OverlapControls
 public import CRT.Algebraic.Geometry.Results.BudgetedLaurent
 public import CRT.Algebraic.Geometry.Results.StableLaurent
 public import CRT.Algebraic.Geometry.Results.ApproximateLaurent
