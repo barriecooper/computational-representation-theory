@@ -398,3 +398,14 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 | `ApproximateReadouts.overlap`, `ApproximateReadouts.blend_error`, `dispatch_approximate` | Approximate overlap, convex blend on active charts and certified scan. [Accuracy](../CRT/Representations/Sections/Approximation.lean) · [Composition](../CRT/Execution/Atlases/Composition.lean) |
 | `weight_three_row_projection`, `weight_three_row_error`, `weight_three_stability`, `scalarFrame_error`, `sensitivity_unbounded` | Stable actual Laurent projection and singular scalar reconstruction. [Stable Laurent](../CRT/Algebraic/Geometry/Results/StableLaurent.lean) |
 | `arbitrarily_accurate_iff_closure`, `approximate_escape_subset`, `half_threshold`, `half_escape`, `grid_accounting`, `positive_accuracy_no_exact` | Fixed-budget closure, actual escape comparison and finite grid. [Accuracy](../CRT/Representations/Sections/Approximation.lean) · [Controls](../CRT/Examples/Complexity/ApproximateAtlases.lean) |
+
+## Precision-sensitive execution and residual budgets
+
+| Lean declarations | Scope and source |
+| --- | --- |
+| `Request.decode_encode`, `Request.encode_size`, `floor_error_formula`, `runDigits_output`, `digitLoop_emissions`, `runDigits_charge` | Admissible encoded ratios, actual floor output, long-division events and width tariff. [Dyadic interpreter](../CRT/Execution/Atlases/Dyadic.lean) |
+| `Envelope.then_assoc`, `gain_product`, `defect_sum`, `series_error`, `run_error`, `fork_error`, `fork_unfold` | Compositional error and executed trace bounds. [Propagation](../CRT/Execution/Atlases/ErrorPropagation.lean) |
+| `pipeline_correct`, `boundary_control`, `fork_control`, `contracting_run`, `expanding_run` | Domain margin, actual miss, repeated-prefix charge and iteration controls. [Pipeline](../CRT/Examples/Complexity/PrecisionAtlases.lean) · [Iteration](../CRT/Examples/Complexity/ErrorIteration.lean) |
+| `cutoff_lifts`, `cutoff_pointwise_optimal`, `residual_iff_off_window`, `residualCost_attained`, `residualCost_top_iff`, `residualCost_zero`, `projected_residual` | Actual Laurent corrections, sharp residuals, minimum and stable transport. [Residual budgets](../CRT/Algebraic/Geometry/Results/ApproximateLaurent.lean) |
+| `chartLift`, `chart_readout`, `chart_residual_to_state` | Scalar framed systems and a uniform bound after representation choice. [Stable charts](../CRT/Algebraic/Deformation/Lifting/StableScalarCharts.lean) |
+| `precision_payload`, `scheduled_accuracy`, `precision_escape`, `marked_repair_escape`, `bounded_closure_iff`, `unbounded_domain_border` | Tightening accuracy across tasks, repair thresholds and bounded uniform closure. [Examples](../CRT/Examples/Complexity/PrecisionAtlases.lean) · [Closure](../CRT/Representations/Sections/BoundedApproximation.lean) |
