@@ -171,6 +171,8 @@ public import CRT.Algebraic.Affine.CycleSubdivision
 public import CRT.Algebraic.Affine.RepeatedSubdivision
 public import CRT.Algebraic.Affine.WeightedCycle
 public import CRT.Algebraic.Affine.BalancedSubdivision
+public import CRT.Algebraic.Affine.RefinementEnergy
+public import CRT.Algebraic.Affine.GraphDeformation
 public import CRT.Algebraic.Deformation.Lifting.ControlledOverlap
 public import CRT.Algebraic.Geometry.Results.LaurentOverlapMap
 public import CRT.Examples.Foundations.Presentations.RestrictedOverlap
@@ -181,3 +183,4 @@ public import CRT.Algebraic.Geometry.Results.BudgetedLaurent
 public import CRT.Algebraic.Geometry.Results.StableLaurent
 public import CRT.Algebraic.Geometry.Results.ApproximateLaurent
 public import CRT.Algebraic.Deformation.Lifting.StableScalarCharts
+public import CRT.Algebraic.Deformation.Lifting.ScalarRelation
