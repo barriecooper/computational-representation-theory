@@ -158,3 +158,5 @@ public import CRT.Examples.Foundations.Presentations.CoverBudget
 public import CRT.Algebraic.Deformation.Lifting.BudgetedDescent
 public import CRT.Algebraic.Geometry.Results.BudgetedLaurent
 public import CRT.Algebraic.Geometry.Results.StableLaurent
+public import CRT.Algebraic.Geometry.Results.ApproximateLaurent
+public import CRT.Algebraic.Deformation.Lifting.StableScalarCharts
