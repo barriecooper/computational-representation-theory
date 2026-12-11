@@ -29,3 +29,4 @@ Mathlib.Algebra.Polynomial.Expand
 Mathlib.Analysis.Analytic.Order
 Mathlib.Analysis.Normed.Module.Connected
 Mathlib.RingTheory.PowerSeries.Order
+Mathlib.Topology.Compactification.OnePoint.Basic
