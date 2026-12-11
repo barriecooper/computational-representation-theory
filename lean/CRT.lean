@@ -148,10 +148,15 @@ public import CRT.Examples.Complexity.SectionControls
 public import CRT.Representations.Sections.Cover
 public import CRT.Representations.Sections.Atlas
 public import CRT.Representations.Sections.Approximation
+public import CRT.Representations.Sections.BoundedApproximation
 public import CRT.Execution.Atlases.Dispatch
 public import CRT.Execution.Atlases.Composition
+public import CRT.Execution.Atlases.Dyadic
+public import CRT.Execution.Atlases.ErrorPropagation
 public import CRT.Examples.Complexity.AtlasDispatch
 public import CRT.Examples.Complexity.ApproximateAtlases
+public import CRT.Examples.Complexity.PrecisionAtlases
+public import CRT.Examples.Complexity.ErrorIteration
 public import CRT.Analytic.Sections.BudgetedCover
 public import CRT.Analytic.Sections.AtlasCalibration
 public import CRT.Examples.Foundations.Presentations.CoverBudget
