@@ -15,6 +15,8 @@
 
 8. **Budget-filtered witness gluing.** Issue #248 checks actual cover descent and charged incidence gluing, marked correction budgets for two charts, weighted Laurent degree thresholds, and the MEL two-cut wire obstruction. Further work concerns independent heterogeneous spatial templates, higher overlap data, and connecting correction charges to actual stored computational cost. [Actual sections](docs/mathematics/incidence/folding-and-sections.md#budgeted-gluing-of-actual-sections) · [Budgeted Laurent charts](docs/mathematics/incidence/powered-chart-obstruction-gluing.md#budgeted-corrections-on-actual-laurent-charts) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/248)
 
+9. **Computational atlases and charged dispatch.** Issue #250 checks observable patching, exact local and finite-atlas comparisons, executable selection with source charges, and separations for MEL and finite polynomial tasks. Next steps include effective uniform atlases, precision and description tariffs, charged sharing and composition, higher overlap and limit comparisons, and numerical stability under explicit interface and approximation hypotheses. [Atlases and dispatch](docs/mathematics/incidence/folding-and-sections.md#computational-atlases-and-charged-dispatch) · [Escape comparison](docs/mathematics/incidence/escape-loci.md#single-presentations-atlases-and-dispatch) · [Numerical analysis leads](https://github.com/barriecooper/computational-representation-theory/issues/250#issuecomment-7622824548)
+
 Codex environment refresh is separate setup work. Keep setup and cache acquisition, cold builds, incremental checks and proof development costs distinct.
 
 ## Current decision map

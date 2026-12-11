@@ -146,7 +146,11 @@ public import CRT.Examples.Complexity.ProductControls
 public import CRT.Examples.Complexity.ObservedBudgets
 public import CRT.Examples.Complexity.SectionControls
 public import CRT.Representations.Sections.Cover
+public import CRT.Representations.Sections.Atlas
+public import CRT.Execution.Atlases.Dispatch
+public import CRT.Examples.Complexity.AtlasDispatch
 public import CRT.Analytic.Sections.BudgetedCover
+public import CRT.Analytic.Sections.AtlasCalibration
 public import CRT.Examples.Foundations.Presentations.CoverBudget
 public import CRT.Algebraic.Deformation.Lifting.BudgetedDescent
 public import CRT.Algebraic.Geometry.Results.BudgetedLaurent

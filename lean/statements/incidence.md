@@ -375,3 +375,15 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 | [`heterogeneous_cover_intrinsic`, `repeated_patch_tag_obstruction`](../CRT/Examples/Foundations/Presentations/CoverBudget.lean) | Charged interface composition and equal-observable incompatible witnesses. |
 | [`correctable_iff_class_zero`, `budgetClass_change_mark_iff`, `correctionCost_eq_nat_iff`](../CRT/Algebraic/Deformation/Lifting/BudgetedDescent.lean) | Actual corrected lifts, exact finite cost and change-of-mark comparison. |
 | [`weighted_connecting`, `marked_zero_gap_cost`, `projectBudgetClass_commutes`, `projected_gap_cost_controls`](../CRT/Algebraic/Geometry/Results/BudgetedLaurent.lean) | Weighted Laurent obstruction, sharp degree budget and selective transport across the actual chart maps. |
+
+## Computational atlases and charged dispatch
+
+| Lean declarations | Scope and source |
+| --- | --- |
+| `Atlas.restrict`, `Atlas.refine`, `Atlas.refineBy`, `Atlas.storage_le` | Actual inherited witnesses and finite storage inequality. [Atlas](../CRT/Representations/Sections/Atlas.lean) |
+| `openAtlasCost_eq_localCost`, `finiteOpenAtlasCost_eq_localCost`, `relative_atlas_of_compact`, `finiteOpenAtlasCost_attains`, `finiteOpenAtlasCost_eq_top_iff` | Open atlas, compact-domain and relative-compact results and exact finite thresholds. [Atlas](../CRT/Representations/Sections/Atlas.lean) |
+| `ObservableFamily.total_patch`, `ObservableFamily.total_unique`, `ObservableFamily.refine_total`, `CoverFamily.observe_assemble_eq_total` | Unique patching after readout and comparison with sections that descend internally. [Atlas](../CRT/Representations/Sections/Atlas.lean) |
+| `Implements.total`, `Implements.outside`, `Implements.refine`, `Implements.perm`, `dispatch_hit_cost`, `observe_charge` | Actual finite scan, certified hits and misses, tested-prefix charges and event observer comparison. [Dispatch](../CRT/Execution/Atlases/Dispatch.lean) |
+| `selected_readout`, `wireFamily_no_internal_descent`, `atlas_accounting`, `calibration` | Actual MEL two-cut assignments, classical selector, wire obstruction and exact cost comparison. [MEL calibration](../CRT/Analytic/Sections/AtlasCalibration.lean) |
+| `single_minimum`, `finite_minimum`, `infinite_cover_gap`, `executable_control`, `padded_dispatch` | Degree optimum, noncompact finite-cover failure, concrete evaluation and selection overhead. [Discrete controls](../CRT/Examples/Complexity/AtlasDispatch.lean) |
+| `atlas_filtrationLocus_subset`, `escape_comparison`, `padded_escape` | Same-task inclusions and exact escape under index observation. [Atlas](../CRT/Representations/Sections/Atlas.lean) · [Discrete controls](../CRT/Examples/Complexity/AtlasDispatch.lean) |
