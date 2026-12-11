@@ -21,6 +21,8 @@
 
 11. **Precision-sensitive execution and stable repair.** Issue #254 checks actual sequential and fork error propagation, encoded dyadic floor outputs and their measured source records, sharp Laurent residual thresholds and bounded uniform closure on a fixed domain. Open comparisons include controlled nonlinear or cyclic runs, a full bit-machine tariff, executable real representation choice, and stable numerical interface or higher descent comparisons. [Execution and precision](docs/mathematics/incidence/folding-and-sections.md#sequential-error-and-precision-sensitive-dispatch) · [Residual budgets](docs/mathematics/incidence/powered-chart-obstruction-gluing.md#sharp-residual-budgets-on-actual-overlaps) · [Precision and repair escape](docs/mathematics/incidence/escape-loci.md#precision-and-marked-repair-escape)
 
+12. **Higher-overlap descent and cycle repair.** Issue #256 checks actual pair and triple restrictions, the two-chart connecting comparison, sharp cycle repair and bounded subdivision with explicit homotopy. The checked comparison is ordinary cohomology of the supplied complexes. Higher-dimensional overlap, derived base change, uniform comparisons over growing families, and executable numerical interface solvers remain research directions. [Higher overlaps](docs/mathematics/incidence/folding-and-sections.md#higher-overlap-descent-and-cycle-repair) · [Cycle accumulation](docs/mathematics/incidence/escape-loci.md#cycle-accumulation)
+
 Codex environment refresh is separate setup work. Keep setup and cache acquisition, cold builds, incremental checks and proof development costs distinct.
 
 ## Current decision map
