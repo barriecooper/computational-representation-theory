@@ -56,6 +56,17 @@ The domain is fixed before the comparison. A global witness is total there with 
 
 [Issue #248](https://github.com/barriecooper/computational-representation-theory/issues/248)
 
+## Computational atlases and charged dispatch
+
+| Checked comparison | Hypotheses and controls |
+| --- | --- |
+| Observable and internal descent | The output graph uses the existing section assembly, and an equality on the cover gives uniqueness on the union. The two actual MEL assignments provide equal output and a conflicting wire at the same point. Finite minimum two uses the original uniform local lower bound, and minimum three uses the independent global MEL result. [Calibration](../../lean/CRT/Analytic/Sections/AtlasCalibration.lean) |
+| Compactness and nonattainment | Finite open covers follow from the existing compact budget-region theorem. Relative compact patches explicitly intersect the compact subset. The infinite discrete finite-support model has actual singleton charts and no finite cover at any budget. [Atlas](../../lean/CRT/Representations/Sections/Atlas.lean) · [Control](../../lean/CRT/Examples/Complexity/AtlasDispatch.lean) |
+| Executable dispatch and tariffs | The scan recurses on rejected tails. Coverage supplies a hit and accepted tests certify the domain and evaluation. Concrete hit, rejection and miss traces exercise the implementation. The test/evaluator event fold and source bounds are checked. Reversing the supplied order changes the endpoint charge, and rejected padding increases both charge and storage. [Dispatch](../../lean/CRT/Execution/Atlases/Dispatch.lean) · [Controls](../../lean/CRT/Examples/Complexity/AtlasDispatch.lean) |
+| Independent lower bound and comparative escape | The root count rules out every lower-degree single polynomial on the finite domain. A normalized product attains the bound at all indices. Chart tests and evaluations are linked to the actual atlas. The one-point compactification observes indices, and the padding example measures a chosen implementation. [Discrete family](../../lean/CRT/Examples/Complexity/AtlasDispatch.lean) |
+
+[Commission and research leads](https://github.com/barriecooper/computational-representation-theory/issues/250) · [Thematic account](../mathematics/incidence/folding-and-sections.md#computational-atlases-and-charged-dispatch) · [Statements](../../lean/statements/incidence.md#computational-atlases-and-charged-dispatch)
+
 ## Feedback and finite dynamics
 
 Issue #225 uses the actual quotient and expanded presentations for the Boolean controls, the shared event observer for each delayed tick, and the existing ranked path weighting for comparison. The topical record gives the checked statements, hypotheses, and paper arguments. The second checkpoint adds an end-to-end expanded toggle, singular and periodic integer matrix controls, and a complex cancellation control. The third checkpoint checks a tagged varying-input expansion, the slit transition of actual quadratic branches, and the contrast between regularity and attraction. The checkpoint PRs carry the revision-specific verification commands and timings. [Feedback evidence](../mathematics/incidence/feedback.md) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/225)
