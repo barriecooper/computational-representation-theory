@@ -45,6 +45,8 @@ These are retrospective applications of the [review guidance](../contributing/RE
 
 ## Budgeted gluing and matching
 
+The domain is fixed before the comparison. A global witness is total there with the internal semantics of its chosen class. The cover results compare selected witnesses and supply no effective dispatch procedure. [Domain clarification](https://github.com/barriecooper/computational-representation-theory/issues/248#issuecomment-7618122285)
+
 | Checked comparison | Hypotheses and controls |
 | --- | --- |
 | Actual section covers and fixed template charge | The cover carries equality of selected internal states. Holomorphic regularity uses open patches. Fixed-template cost is charged once. The heterogeneous example uses an actual injective interface and costs four in its composed class. A repeated-patch tag mismatch certifies failure despite equal readout. [Actual cover controls](../../lean/CRT/Examples/Foundations/Presentations/CoverBudget.lean) |
