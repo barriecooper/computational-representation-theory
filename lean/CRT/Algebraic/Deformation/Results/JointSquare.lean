@@ -1,6 +1,7 @@
 module
 
 public import CRT.Algebraic.Deformation.RelativeObstruction
+public import CRT.Algebraic.Deformation.Lifting.Ranked
 public import CRT.Algebraic.Deformation.Degree
 public import CRT.Algebraic.Deformation.Results.SquareReplay
 public import CRT.Algebraic.Deformation.Results.SquareDirections
@@ -78,6 +79,20 @@ theorem square_prefix_response (d : PrefixDirection 1 1 1) :
   rw [Fin.sum_univ_one, square_output, pderiv_pow, pderiv_X_self, mul_one, pow_one,
     map_mul, map_natCast, aeval_X, supplied_square_output, square_prefix_J]
   norm_num
+
+/-- The independently assembled frame sees both a moving prefix input to
+the target square and a direct change of the target output. -/
+theorem square_instruction_replay_control :
+    let dQ : PrefixDirection 1 1 1 := (0, fun _ => ![0, 1, 0])
+    let dP : Direction 1 1 Unit := (0, fun _ => ![1, 0, 0])
+    let F := instructionRankedReplay firstSquare suppliedSquare squareTarget
+    let w := instructionRankedWitness firstSquare suppliedSquare squareTarget dQ dP
+    (F.observe w.val + F.direct (dQ, dP)) () = 2 * (X 0 : Polynomials 1) ^ 3 + 1 := by
+  dsimp only
+  rw [instructionRankedWitness_readout, Pi.add_apply, square_prefix_response,
+    square_J_readout_coordinates, square_target_response]
+  simp
+  ring
 
 theorem square_target_image_iff (q : Polynomials 1) :
     (fun _ : Unit => q) ∈ transportedImage firstSquare suppliedSquare squareTarget ↔

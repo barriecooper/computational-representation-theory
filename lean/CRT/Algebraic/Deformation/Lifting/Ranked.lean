@@ -253,6 +253,214 @@ theorem splitRankedWitness_readout (source : Program s k) (T : Fin r → AffineF
   rw [LinearEquiv.apply_symm_apply, ← he]
   exact LinearMap.congr_fun (joint_J_square source T p) (dQ, dP)
 
+/-- Baseline values supplied to a downstream instruction by substitution,
+in newest-first storage order. -/
+noncomputable def replayBaseline (source : Program s k) (T : Fin r → AffineForm s k)
+    (p : Program r t) : Fin (k + t) → Polynomials s :=
+  joinRegisters source.registers (replaySubstitution source T ∘ p.registers)
+
+/-- Append the row contributed by each target instruction. Earlier rows
+receive a zero in the new column, which rules out a back edge. -/
+noncomputable def instructionPropagation (source : Program s k) (T : Fin r → AffineForm s k) :
+    (p : Program r t) → Matrix (Fin (k + t)) (Fin (k + t)) (Polynomials s)
+  | .empty => propagation source
+  | .push p l h =>
+    let left := prefixPullForm T l
+    let right := prefixPullForm T h
+    let base := replayBaseline source T p
+    Matrix.of fun i =>
+      Fin.lastCases (Fin.lastCases 0 (fun j =>
+        MvPolynomial.C (left (registerSlot j.rev)) * AffineForm.eval right base +
+        MvPolynomial.C (right (registerSlot j.rev)) * AffineForm.eval left base))
+        (fun i => Fin.lastCases 0 (fun j => instructionPropagation source T p i j)) i
+
+theorem instructionPropagation_eq (source : Program s k) (T : Fin r → AffineForm s k)
+    (p : Program r t) :
+    instructionPropagation source T p = propagation (replayProgram source T p) := by
+  induction p with
+  | empty => rfl
+  | push p l h ih =>
+    simp only [instructionPropagation, replayProgram, propagation, arrowWeight, ih,
+      replay_registers, replayBaseline]
+    rfl
+
+/-- The prefix forcing uses only source directions. Each downstream row
+evaluates the joint variation of its two affine forms at the baseline. -/
+noncomputable def instructionForcing (source : Program s k) (T : Fin r → AffineForm s k) :
+    (p : Program r t) →
+      (PrefixDirection r s k × StageForms r t ℂ) →ₗ[ℂ] (Fin (k + t) → Polynomials s)
+  | .empty => (injection source).comp ((LinearMap.fst ℂ _ _).comp (LinearMap.fst ℂ _ _))
+  | .push p l h =>
+    let base := replayBaseline source T p
+    let interface := (LinearMap.snd ℂ _ _).comp (LinearMap.fst ℂ _ _)
+    let tail := LinearMap.snd ℂ _ _
+    let left := (jointFormDirection T l).comp
+      (interface.prod ((operandMap false).comp tail))
+    let right := (jointFormDirection T h).comp
+      (interface.prod ((operandMap true).comp tail))
+    let last := ((rightMul (AffineForm.eval (prefixPullForm T h) base)).comp
+        ((slotEvaluation base).comp left)) +
+      ((rightMul (AffineForm.eval (prefixPullForm T l) base)).comp
+        ((slotEvaluation base).comp right))
+    let old := (instructionForcing source T p).comp
+      ((LinearMap.fst ℂ _ _).prod (prefixMap.comp tail))
+    LinearMap.pi (Fin.lastCases last (fun i => (LinearMap.proj i).comp old))
+
+theorem instructionForcing_eq (source : Program s k) (T : Fin r → AffineForm s k)
+    (p : Program r t) (dQ : PrefixDirection r s k) (d : StageForms r t ℂ) :
+    instructionForcing source T p (dQ, d) =
+      injection (replayProgram source T p) (jointStages T p (dQ, d)) := by
+  induction p with
+  | empty => rfl
+  | @push t p l h ih =>
+    funext i
+    refine Fin.lastCases (n := k + t) ?_ (fun j => ?_) i
+    · rw [replayProgram, injection_last, jointStages_last, localInjection_apply]
+      simp [instructionForcing, rightMul, operandMap, replayBaseline, replay_registers]
+    · rw [replayProgram, injection_castSucc, jointStages_prefix, ← ih]
+      simp [instructionForcing, prefixMap]
+      rfl
+
+/-- Independent assembly in chronological coordinates. No field is defined by
+projecting the replayed program. Readout coefficients come from the pulled
+target readout, and direct response evaluates its joint slot variation. -/
+noncomputable def instructionRankedReplay (source : Program s k) (T : Fin r → AffineForm s k)
+    (p : TupleProgram r t ι) :
+    System ℂ (Fin (k+t) → Polynomials s) (Fin (k+t) → Polynomials s)
+      (PrefixDirection r s k × Direction r t ι) (ι → Polynomials s) where
+  state := (1 - instructionPropagation source T p.program).mulVecLin.restrictScalars ℂ
+  forcing := (instructionForcing source T p.program).comp
+    ((LinearMap.fst ℂ _ _).prod ((LinearMap.fst ℂ _ _).comp (LinearMap.snd ℂ _ _)))
+  observe := (Matrix.of fun i j : _ =>
+    MvPolynomial.C (prefixPullForm T (p.readout i) (registerSlot j.rev))).mulVecLin.restrictScalars ℂ
+  direct := LinearMap.pi fun i => (slotEvaluation (replayBaseline source T p.program)).comp
+    ((jointFormDirection T (p.readout i)).comp
+      (((LinearMap.snd ℂ _ _).comp (LinearMap.fst ℂ _ _)).prod
+        ((LinearMap.proj i).comp ((LinearMap.snd ℂ _ _).comp (LinearMap.snd ℂ _ _)))))
+
+theorem instructionRankedReplay_eq (source : Program s k) (T : Fin r → AffineForm s k)
+    (p : TupleProgram r t ι) :
+    instructionRankedReplay source T p = restrictedRankedReplay source T p := by
+  unfold instructionRankedReplay restrictedRankedReplay rankedSystem
+  dsimp only
+  congr 1
+  · rw [instructionPropagation_eq]
+    rfl
+  · exact LinearMap.ext fun d => instructionForcing_eq source T p.program d.1 d.2.1
+  · apply LinearMap.ext
+    intro d
+    funext i
+    simp [readoutInjection, jointDirection, replayTuple, replayBaseline, replay_registers]
+
+theorem instructionForcing_prefix (source : Program s k) (T : Fin r → AffineForm s k)
+    (p : Program r t) (dQ : PrefixDirection r s k) (d : StageForms r t ℂ) (i : Fin k) :
+    instructionForcing source T p (dQ, d) (Fin.castAdd t i) = injection source dQ.1 i := by
+  induction p with
+  | empty => rfl
+  | push p l h ih =>
+    rw [← Fin.castSucc_castAdd]
+    simp only [instructionForcing, LinearMap.pi_apply, Fin.lastCases_castSucc,
+      LinearMap.comp_apply, LinearMap.proj_apply, LinearMap.prod_apply]
+    exact ih d.prefix
+
+/-- Downstream residual at a target register. The first sum is the actual
+coupling from the prefix, and the second is propagation within the target. -/
+theorem instructionRankedReplay_suffix (source : Program s k) (T : Fin r → AffineForm s k)
+    (p : TupleProgram r t ι) (v : (Fin k → Polynomials s) × (Fin t → Polynomials s))
+    (i : Fin t) :
+    (instructionRankedReplay source T p).state (replayRegisterJoin k t v) (Fin.natAdd k i) =
+      v.2 i -
+        (∑ j : Fin k, instructionPropagation source T p.program (Fin.natAdd k i)
+          (Fin.castAdd t j) * v.1 j) -
+        (∑ j : Fin t, instructionPropagation source T p.program (Fin.natAdd k i)
+          (Fin.natAdd k j) * v.2 j) := by
+  change ((1 - instructionPropagation source T p.program) *ᵥ
+    (fun j => Fin.addCases v.1 v.2 j)) (Fin.natAdd k i) = _
+  rw [Matrix.sub_mulVec, Matrix.one_mulVec, Pi.sub_apply, Matrix.mulVec, dotProduct,
+    Fin.sum_univ_add]
+  simp only [Fin.addCases_left, Fin.addCases_right, sub_sub]
+
+theorem instructionPropagation_no_back_edge (source : Program s k)
+    (T : Fin r → AffineForm s k) (p : Program r t) (i : Fin k) (j : Fin t) :
+    instructionPropagation source T p (Fin.castAdd t i) (Fin.natAdd k j) = 0 := by
+  rw [instructionPropagation_eq]
+  exact replay_propagation_no_back_edge source T p i j
+
+/-- Exact seam condition for a joint lift. The upstream equation is solved
+using only the source directions. The downstream rows consume the supplied
+prefix register variation and the independently assembled forcing. -/
+theorem instructionRankedReplay_lift_iff (source : Program s k)
+    (T : Fin r → AffineForm s k) (p : TupleProgram r t ι)
+    (dQ : PrefixDirection r s k) (dP : Direction r t ι)
+    (v : (Fin k → Polynomials s) × (Fin t → Polynomials s)) :
+    (instructionRankedReplay source T p).state (replayRegisterJoin k t v) =
+      (instructionRankedReplay source T p).forcing (dQ, dP) ↔
+    rankedStateEquiv source v.1 = injection source dQ.1 ∧
+      ∀ i : Fin t, v.2 i -
+        (∑ j : Fin k, instructionPropagation source T p.program (Fin.natAdd k i)
+          (Fin.castAdd t j) * v.1 j) -
+        (∑ j : Fin t, instructionPropagation source T p.program (Fin.natAdd k i)
+          (Fin.natAdd k j) * v.2 j) =
+        instructionForcing source T p.program (dQ, dP.1) (Fin.natAdd k i) := by
+  have prefixState (i : Fin k) :
+      (instructionRankedReplay source T p).state (replayRegisterJoin k t v) (Fin.castAdd t i) =
+        rankedStateEquiv source v.1 i := by
+    rw [instructionRankedReplay_eq]
+    exact replay_residual_prefix source T p.program v i
+  change _ = instructionForcing source T p.program (dQ, dP.1) ↔ _
+  constructor
+  · intro h
+    refine ⟨funext fun i => ?_, fun i => ?_⟩
+    · rw [← prefixState, h, instructionForcing_prefix]
+    · rw [← instructionRankedReplay_suffix, h]
+  · rintro ⟨hp, hs⟩
+    funext i
+    cases i using Fin.addCases with
+    | left i => rw [prefixState, instructionForcing_prefix, hp]
+    | right i => rw [instructionRankedReplay_suffix]; exact hs i
+
+/-- The instruction assembly inherits the four framed squares, with identity
+parameter and observation maps and the actual register join on both rows
+and columns. -/
+noncomputable def splitInstructionReplayIso (source : Program s k)
+    (T : Fin r → AffineForm s k) (p : TupleProgram r t ι) :
+    (splitRankedReplay source T p).Iso (instructionRankedReplay source T p) := by
+  rw [instructionRankedReplay_eq]
+  exact splitRankedReplayIso source T p
+
+/-- The actual dual-register solution in the independently assembled frame. -/
+noncomputable def instructionRankedWitness (source : Program s k)
+    (T : Fin r → AffineForm s k) (p : TupleProgram r t ι)
+    (dQ : PrefixDirection r s k) (dP : Direction r t ι) :
+    (instructionRankedReplay source T p).Lift (dQ, dP) :=
+  ⟨replayRegisterJoin k t (splitRankedWitness source T p dQ dP).val, by
+    rw [instructionRankedReplay_eq]
+    exact ((splitRankedReplayIso source T p).liftEquiv (dQ, dP)
+      (splitRankedWitness source T p dQ dP)).property⟩
+
+theorem instructionRankedWitness_registers (source : Program s k)
+    (T : Fin r → AffineForm s k) (p : TupleProgram r t ι)
+    (dQ : PrefixDirection r s k) (dP : Direction r t ι) :
+    (instructionRankedWitness source T p dQ dP).val =
+      chronological (fun j => (joinRegisters (dualRegisters source dQ.1)
+        (movingReplay source T dQ ∘ dualRegisters p.program dP.1) j).snd) :=
+  splitRankedWitness_registers source T p dQ dP
+
+theorem instructionRankedWitness_readout (source : Program s k)
+    (T : Fin r → AffineForm s k) (p : TupleProgram r t ι)
+    (dQ : PrefixDirection r s k) (dP : Direction r t ι) :
+    (instructionRankedReplay source T p).observe (instructionRankedWitness source T p dQ dP).val +
+      (instructionRankedReplay source T p).direct (dQ, dP) =
+        prefixResponse source T p dQ + targetResponse source T p dP := by
+  rw [instructionRankedWitness_registers]
+  have h := splitRankedWitness_readout source T p dQ dP
+  change (restrictedRankedReplay source T p).observe
+    (replayRegisterJoin k t (splitRankedWitness source T p dQ dP).val) +
+      (restrictedRankedReplay source T p).direct (dQ, dP) = _ at h
+  rw [splitRankedWitness_registers] at h
+  rw [instructionRankedReplay_eq]
+  exact h
+
 theorem ranked_replay_combines_responses (source : MELMultivariateArithmetic.Program s k)
     (T : Fin r → MELMultivariateArithmetic.AffineForm s k) (p : TupleProgram r t ι) :
     ((rankedSystem (replayTuple source T p)).eliminate
