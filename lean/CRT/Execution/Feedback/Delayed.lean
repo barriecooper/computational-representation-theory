@@ -101,6 +101,32 @@ def mapWitness {W' : I → S → S → O → Type*}
   | i :: _, s, _, ⟨next, output, w, rest⟩ =>
     ⟨next, output, f i s next output w, mapWitness f rest⟩
 
+/-- Tickwise maps retain the shared state and commute with gluing. -/
+theorem mapWitness_append {W' : I → S → S → O → Type*}
+    (f : ∀ i s t o, W i s t o → W' i s t o)
+    {xs ys : List I} {s m t : S}
+    (a : Trajectory W xs s m) (b : Trajectory W ys m t) :
+    mapWitness f (a.append b) = (mapWitness f a).append (mapWitness f b) := by
+  induction xs generalizing s with
+  | nil =>
+    obtain ⟨⟨h⟩⟩ := a
+    cases h
+    rfl
+  | cons i xs ih =>
+    obtain ⟨next, output, w, rest⟩ := a
+    simp only [append, mapWitness, ih]
+    rfl
+
+theorem mapWitness_split {W' : I → S → S → O → Type*}
+    (f : ∀ i s t o, W i s t o → W' i s t o)
+    (xs : List I) {ys : List I} {s t : S} (whole : Trajectory W (xs ++ ys) s t) :
+    let halves := split xs whole
+    split xs (mapWitness f whole) =
+      ⟨halves.1, mapWitness f halves.2.1, mapWitness f halves.2.2⟩ := by
+  dsimp only
+  rw [← split_append (mapWitness f (split xs whole).2.1) (mapWitness f (split xs whole).2.2),
+    ← mapWitness_append, append_split]
+
 theorem outputs_mapWitness {W' : I → S → S → O → Type*}
     (f : ∀ i s t o, W i s t o → W' i s t o)
     {inputs : List I} {s t : S} (r : Trajectory W inputs s t) :

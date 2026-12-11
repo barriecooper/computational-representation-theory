@@ -218,6 +218,291 @@ theorem split_trajectory_outputs {I O : Type*} (read : B.Readouts M I O)
   rw [he, agrees, split_readouts] at h
   exact List.append_inj h.symm (by simp)
 
+/-- The chronological list of complete tick assignments, with the transition
+indices forgotten. These indices can be recovered from the slice readouts. -/
+def trajectoryFrames (read : B.Readouts M I O) :
+    {ins : List I} → {initial final : B.Bank M} →
+      Delayed.Trajectory read.Witness ins initial final → List (Assignment B.openPresentation M)
+  | [], _, _, _ => []
+  | _ :: _, _, _, ⟨_, _, tick, tail⟩ => tick.val :: trajectoryFrames read tail
+
+theorem trajectoryFrames_append (read : B.Readouts M I O)
+    {xs ys : List I} {initial mid final : B.Bank M}
+    (a : Delayed.Trajectory read.Witness xs initial mid)
+    (b : Delayed.Trajectory read.Witness ys mid final) :
+    trajectoryFrames read (a.append b) = trajectoryFrames read a ++ trajectoryFrames read b := by
+  induction xs generalizing initial with
+  | nil =>
+    obtain ⟨⟨h⟩⟩ := a
+    cases h
+    rfl
+  | cons i xs ih =>
+    obtain ⟨next, out, tick, tail⟩ := a
+    simp only [Delayed.Trajectory.append, trajectoryFrames, List.cons_append, ih]
+
+theorem trajectoryFrames_injective (read : B.Readouts M I O)
+    (ins : List I) (initial final : B.Bank M) :
+    Function.Injective (trajectoryFrames read (ins := ins) (initial := initial) (final := final)) := by
+  induction ins generalizing initial with
+  | nil =>
+    rintro ⟨⟨_⟩⟩ ⟨⟨_⟩⟩ _
+    rfl
+  | cons i ins ih =>
+    rintro ⟨next, out, tick, tail⟩ ⟨next', out', tick', tail'⟩ h
+    obtain ⟨hTick, hTail⟩ := List.cons.inj h
+    have hn := tick.property.2.1.symm.trans
+      ((congrArg (fun p => B.readBank M p true) hTick).trans tick'.property.2.1)
+    have ho := tick.property.2.2.2.symm.trans
+      ((congrArg read.output hTick).trans tick'.property.2.2.2)
+    subst next'
+    subst out'
+    have ht : tick = tick' := Subtype.ext hTick
+    subst tick'
+    have he := ih _ hTail
+    subst tail'
+    rfl
+
+/-- Read an indexed trajectory into the delayed list presentation. The tail
+uses the successor indices of the same supplied tick assignments. -/
+def IndexedTrajectory.toDelayed (read : B.Readouts M I O) :
+    (ins : List I) → {outs : Fin ins.length → O} → {initial final : B.Bank M} →
+      IndexedTrajectory read (fun k => ins.get k) outs initial final →
+        Delayed.Trajectory read.Witness ins initial final
+  | [], _, _, _, p => ⟨⟨p.first.symm.trans p.last⟩⟩
+  | _ :: ins, _, _, _, p =>
+    ⟨p.bank (Fin.succ 0), _, ⟨(p.tick 0).val,
+      (p.tick 0).property.1.trans p.first, (p.tick 0).property.2⟩,
+      toDelayed read ins p.tail⟩
+
+theorem IndexedTrajectory.toDelayed_frames (read : B.Readouts M I O)
+    (ins : List I) (outs : Fin ins.length → O) (initial final : B.Bank M)
+    (p : IndexedTrajectory read (fun k => ins.get k) outs initial final) :
+    trajectoryFrames read (p.toDelayed read ins) = List.ofFn (fun k => (p.tick k).val) := by
+  induction ins generalizing initial with
+  | nil =>
+    conv_rhs => rw [List.ofFn_zero]
+    rfl
+  | cons i ins ih =>
+    conv_rhs => rw [List.ofFn_succ]
+    change (p.tick 0).val :: trajectoryFrames read (p.tail.toDelayed read ins) = _
+    rw [ih]
+    rfl
+
+theorem IndexedTrajectory.toDelayed_outputs (read : B.Readouts M I O)
+    (ins : List I) (outs : Fin ins.length → O) (initial final : B.Bank M)
+    (p : IndexedTrajectory read (fun k => ins.get k) outs initial final) :
+    (p.toDelayed read ins).outputs = List.ofFn outs := by
+  induction ins generalizing initial with
+  | nil => rw [List.ofFn_zero]; rfl
+  | cons i ins ih =>
+    rw [List.ofFn_succ]
+    change outs 0 :: (p.tail.toDelayed read ins).outputs = _
+    rw [ih]
+    rfl
+
+section WitnessSplit
+
+variable {I O : Type*} (read : B.Readouts M I O)
+
+abbrev FramedAssignments {n : Nat} (ins : Fin n → I) (outs : Fin n → O)
+    (initial final : B.Bank M) :=
+  {p : Assignment (B.expand n) M //
+    B.atBank p 0 = initial ∧ B.atBank p (Fin.last n) = final ∧
+      ∀ k, read.input (p.restrict (B.include k)) = ins k ∧
+        read.output (p.restrict (B.include k)) = outs k}
+
+/-- Split an indexed trajectory at its actual middle bank, preserving each tick fibre. -/
+def IndexedTrajectory.splitAt {m n : Nat}
+    {xs : Fin m → I} {ys : Fin n → I} {us : Fin m → O} {vs : Fin n → O}
+    {initial final : B.Bank M}
+    (p : IndexedTrajectory read (Fin.addCases xs ys) (Fin.addCases us vs) initial final) :
+    Σ mid, IndexedTrajectory read xs us initial mid × IndexedTrajectory read ys vs mid final :=
+  ⟨p.bank (Fin.last m |>.castLE (by omega)),
+    { bank := fun k => p.bank (k.castLE (by omega))
+      first := p.first
+      last := rfl
+      tick := fun k => ⟨(p.tick (k.castAdd n)).val, by
+        have ha : (k.castAdd n).castSucc = k.castSucc.castLE (by omega) := Fin.ext rfl
+        have hb : (k.castAdd n).succ = k.succ.castLE (by omega) := Fin.ext rfl
+        simpa only [Fin.addCases_left, ha, hb] using (p.tick (k.castAdd n)).property⟩ },
+    { bank := fun k => p.bank (k.natAdd m)
+      first := by congr 1
+      last := by exact p.last
+      tick := fun k => ⟨(p.tick (k.natAdd m)).val, by
+        have ha : (k.natAdd m).castSucc = k.castSucc.natAdd m := Fin.ext rfl
+        have hb : (k.natAdd m).succ = k.succ.natAdd m := Fin.ext (by simp [Fin.natAdd]; omega)
+        simpa only [Fin.addCases_right, ha, hb] using (p.tick (k.natAdd m)).property⟩ }⟩
+
+/-- Convert to a delayed trajectory along a specified identification of the
+list input order with the indexed input order. -/
+def IndexedTrajectory.toDelayedOf {n : Nat} {inputs : Fin n → I} {outs : Fin n → O}
+    {initial final : B.Bank M} (p : IndexedTrajectory read inputs outs initial final)
+    (ins : List I) (len : ins.length = n)
+    (input_eq : ∀ j : Fin ins.length, inputs (j.cast len) = ins.get j) :
+    Delayed.Trajectory read.Witness ins initial final := by
+  subst n
+  have h : inputs = fun j => ins.get j := funext input_eq
+  subst inputs
+  exact p.toDelayed read ins
+
+theorem IndexedTrajectory.toDelayedOf_frames {n : Nat} {inputs : Fin n → I}
+    {outs : Fin n → O} {initial final : B.Bank M} (p : IndexedTrajectory read inputs outs initial final)
+    (ins : List I) (len : ins.length = n)
+    (input_eq : ∀ j : Fin ins.length, inputs (j.cast len) = ins.get j) :
+    trajectoryFrames read (p.toDelayedOf read ins len input_eq) =
+      List.ofFn (fun k => (p.tick k).val) := by
+  subst n
+  have h : inputs = fun j => ins.get j := funext input_eq
+  subst inputs
+  exact p.toDelayed_frames read ins outs initial final
+
+theorem appendInputOrder (xs ys : List I) (j : Fin (xs ++ ys).length) :
+    Fin.addCases (fun k => xs.get k) (fun k => ys.get k) (j.cast List.length_append) =
+      (xs ++ ys).get j := by
+  let k := j.cast List.length_append
+  have hj : k.cast List.length_append.symm = j := rfl
+  rw [← hj]
+  change Fin.addCases (fun k => xs.get k) (fun k => ys.get k) k =
+    (xs ++ ys).get (k.cast List.length_append.symm)
+  cases k using Fin.addCases with
+  | left i =>
+    rw [Fin.addCases_left]
+    exact (List.getElem_append_left i.isLt).symm
+  | right i =>
+    rw [Fin.addCases_right]
+    have h := List.getElem_append_right (as := xs) (bs := ys)
+      (i := xs.length + i.val) (by omega) (h₂ := by simp)
+    change ys[i.val] = (xs ++ ys)[xs.length + i.val]
+    simpa only [Nat.add_sub_cancel_left] using h.symm
+
+/-- The existing delayed list split agrees with the actual indexed split.
+Faithfulness of the ordered frame list upgrades the append comparison to
+equality of trajectories in the specified endpoint fibre. -/
+theorem IndexedTrajectory.splitAt_delayed {xs ys : List I}
+    {us : Fin xs.length → O} {vs : Fin ys.length → O} {initial final : B.Bank M}
+    (p : IndexedTrajectory read
+      (Fin.addCases (fun k => xs.get k) (fun k => ys.get k))
+      (Fin.addCases us vs) initial final) :
+    let halves := p.splitAt read
+    Delayed.Trajectory.split xs (p.toDelayedOf read (xs ++ ys) List.length_append (appendInputOrder xs ys)) =
+      ⟨halves.1, halves.2.1.toDelayed read xs, halves.2.2.toDelayed read ys⟩ := by
+  dsimp only
+  rw [← Delayed.Trajectory.split_append (IndexedTrajectory.toDelayed read xs (p.splitAt read).2.1)
+    (IndexedTrajectory.toDelayed read ys (p.splitAt read).2.2)]
+  congr 1
+  apply trajectoryFrames_injective read (xs ++ ys) initial final
+  rw [IndexedTrajectory.toDelayedOf_frames, trajectoryFrames_append,
+    IndexedTrajectory.toDelayed_frames, IndexedTrajectory.toDelayed_frames]
+  exact (List.ofFn_add (n := xs.length) (m := ys.length) (f := fun k => (p.tick k).val))
+
+/-- Restriction on actual framed assignment fibres. The common endpoint is
+the shared bank from syntax gluing. -/
+def splitFramed {m n : Nat}
+    {xs : Fin m → I} {ys : Fin n → I} {us : Fin m → O} {vs : Fin n → O}
+    {initial final : B.Bank M}
+    (p : FramedAssignments read (Fin.addCases xs ys) (Fin.addCases us vs) initial final) :
+    Σ mid, FramedAssignments read xs us initial mid × FramedAssignments read ys vs mid final :=
+  ⟨B.atBank (split p.val).val.1 (Fin.last m),
+    ⟨(split p.val).val.1, p.property.1, rfl, fun k => by
+      have h := B.prefix_frame (Nat.le_add_right m n) p.val k
+      change ((split p.val).val.1.restrict (B.include k)) = p.val.restrict (B.include (k.castAdd n)) at h
+      rw [h]
+      simpa only [Fin.addCases_left] using p.property.2.2 (k.castAdd n)⟩,
+    ⟨(split p.val).val.2, (split p.val).property.symm, p.property.2.1, fun k => by
+      have h := B.suffix_frame p.val k
+      change ((split p.val).val.2.restrict (B.include k)) = p.val.restrict (B.include (k.natAdd m)) at h
+      rw [h]
+      simpa only [Fin.addCases_right] using p.property.2.2 (k.natAdd m)⟩⟩
+
+/-- Whole-assignment restriction commutes with trajectory restriction on banks
+and complete tick assignments, including occurrence values. -/
+theorem splitFramed_commutes {m n : Nat}
+    {xs : Fin m → I} {ys : Fin n → I} {us : Fin m → O} {vs : Fin n → O}
+    {initial final : B.Bank M}
+    (p : FramedAssignments read (Fin.addCases xs ys) (Fin.addCases us vs) initial final) :
+    let q := splitFramed read p
+    IndexedTrajectory.splitAt read (expandedTrajectoryEquiv read _ _ initial final p) =
+      ⟨q.1, expandedTrajectoryEquiv read xs us initial q.1 q.2.1,
+        expandedTrajectoryEquiv read ys vs q.1 final q.2.2⟩ := by
+  apply congrArg (Sigma.mk _)
+  apply Prod.ext
+  · apply IndexedTrajectory.ext_frames
+    · rfl
+    · intro k
+      exact (B.prefix_frame (Nat.le_add_right m n) p.val k).symm
+  · apply IndexedTrajectory.ext_frames
+    · rfl
+    · intro k
+      exact (B.suffix_frame p.val k).symm
+
+/-- The whole-assignment commuting square for the existing delayed list split.
+The right side uses the actual syntax restrictions and their shared bank. -/
+theorem splitFramed_delayed {xs ys : List I}
+    {us : Fin xs.length → O} {vs : Fin ys.length → O} {initial final : B.Bank M}
+    (p : FramedAssignments read
+      (Fin.addCases (fun k => xs.get k) (fun k => ys.get k))
+      (Fin.addCases us vs) initial final) :
+    let q := splitFramed read p
+    Delayed.Trajectory.split xs ((expandedTrajectoryEquiv read _ _ initial final p).toDelayedOf
+      read (xs ++ ys) List.length_append (appendInputOrder xs ys)) =
+      ⟨q.1, (expandedTrajectoryEquiv read _ _ initial q.1 q.2.1).toDelayed read xs,
+        (expandedTrajectoryEquiv read _ _ q.1 final q.2.2).toDelayed read ys⟩ := by
+  dsimp only
+  rw [IndexedTrajectory.splitAt_delayed, splitFramed_commutes]
+
+/-- Gluing is inverse to restriction on the framed fibres. No local witness
+uniqueness or deterministic runner is needed. -/
+def splitFramedEquiv {m n : Nat}
+    (xs : Fin m → I) (ys : Fin n → I) (us : Fin m → O) (vs : Fin n → O)
+    (initial final : B.Bank M) :
+    FramedAssignments read (Fin.addCases xs ys) (Fin.addCases us vs) initial final ≃
+      Σ mid, FramedAssignments read xs us initial mid × FramedAssignments read ys vs mid final where
+  toFun := splitFramed read
+  invFun q := by
+    let pair : B.SplitAssignments (M := M) m n :=
+      ⟨(q.2.1.val, q.2.2.val), q.2.1.property.2.1.trans q.2.2.property.1.symm⟩
+    refine ⟨glue pair, ?_, ?_, ?_⟩
+    · have h := congrArg (fun a => B.atBank a 0) (glue_prefix pair)
+      exact h.trans q.2.1.property.1
+    · have h := congrArg (fun a => B.atBank a (Fin.last n)) (glue_suffix pair)
+      exact h.trans q.2.2.property.2.1
+    · intro k
+      cases k using Fin.addCases with
+      | left k =>
+        have h := B.prefix_frame (Nat.le_add_right m n) (glue pair) k
+        change ((glue pair).restrict (B.prefix _)).restrict (B.include k) = (glue pair).restrict (B.include (k.castAdd n)) at h
+        rw [glue_prefix pair] at h
+        dsimp [pair] at h
+        rw [← h]
+        simpa only [Fin.addCases_left] using q.2.1.property.2.2 k
+      | right k =>
+        have h := B.suffix_frame (glue pair) k
+        change ((glue pair).restrict (B.suffix m n)).restrict (B.include k) = (glue pair).restrict (B.include (k.natAdd m)) at h
+        rw [glue_suffix pair] at h
+        dsimp [pair] at h
+        rw [← h]
+        simpa only [Fin.addCases_right] using q.2.2.property.2.2 k
+  left_inv p := Subtype.ext (glue_split p.val)
+  right_inv q := by
+    let forget : (Σ mid, FramedAssignments read xs us initial mid ×
+        FramedAssignments read ys vs mid final) →
+        Assignment (B.expand m) M × Assignment (B.expand n) M :=
+      fun z => (z.2.1.val, z.2.2.val)
+    have inj : Function.Injective forget := by
+      rintro ⟨u, a, b⟩ ⟨v, c, d⟩ e
+      have ha := congrArg Prod.fst e
+      have hb := congrArg Prod.snd e
+      change a.val = c.val at ha
+      change b.val = d.val at hb
+      have huv := a.property.2.1.symm.trans
+        ((congrArg (fun z => B.atBank z (Fin.last m)) ha).trans c.property.2.1)
+      subst v
+      exact congrArg (Sigma.mk u) (Prod.ext (Subtype.ext ha) (Subtype.ext hb))
+    apply inj
+    exact Prod.ext (glue_prefix _) (glue_suffix _)
+
+end WitnessSplit
+
 /-- Each local vertex and occurrence is charged in exactly one piece.
 The common bank is charged in both pieces and once in the total. -/
 theorem split_cost (weights : Weights S) (m n : Nat) :

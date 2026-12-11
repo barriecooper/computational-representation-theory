@@ -74,4 +74,109 @@ theorem toggle_split_middle :
     toggleSlice.atBank halves.val.1 (Fin.last 1) () () = true ∧
       toggleSlice.atBank halves.val.2 0 () () = true := ⟨rfl, rfl⟩
 
+/-- A one-tick whole assignment with a chosen occurrence tag. -/
+def taggedExpansion (tag input : Bool) (prior : toggleSlice.Bank taggedGate) :
+    Slice.FramedAssignments taggedReadouts (fun k => [input].get k)
+      (fun _ => (taggedStep input prior).2) prior (taggedStep input prior).1 :=
+  (Slice.expandedTrajectoryEquiv taggedReadouts _ _ _ _).symm
+    { bank := Fin.cons prior (fun _ => (taggedStep input prior).1)
+      first := rfl
+      last := rfl
+      tick := fun k => by
+        have hk : k = 0 := Fin.eq_zero k
+        subst k
+        exact taggedTick tag input prior }
+
+def taggedPair (tag : Bool) :=
+  (Slice.splitFramedEquiv taggedReadouts
+    (fun k => [true].get k) (fun k => [false].get k)
+    (fun _ => true) (fun _ => true) (taggedBank false) (taggedBank true)).symm
+      ⟨taggedBank true, taggedExpansion tag true (taggedBank false),
+        taggedExpansion true false (taggedBank true)⟩
+
+/-- Two actual two-tick whole witnesses have identical ordered readouts and
+banks. The commuting comparison retains their distinct prefix occurrences. -/
+theorem tagged_whole_split_retains_occurrence (tag : Bool) :
+    let p := taggedPair tag
+    let t := (Slice.expandedTrajectoryEquiv taggedReadouts _ _ _ _ p).toDelayedOf
+      taggedReadouts ([true] ++ [false]) List.length_append
+      (Slice.appendInputOrder [true] [false])
+    let halves := Trajectory.split [true] t
+    (Slice.trajectoryFrames taggedReadouts halves.2.1).map
+      (fun a => (a.occurrence () ()).2.2) = [tag] ∧
+    (Slice.trajectoryFrames taggedReadouts halves.2.2).map
+      (fun a => (a.occurrence () ()).2.2) = [true] := by
+  dsimp only
+  rw [Slice.splitFramed_delayed]
+  exact ⟨rfl, rfl⟩
+
+theorem tagged_incompatible_middle :
+    ¬ ∃ pair : toggleSlice.SplitAssignments (M := taggedGate) 1 1,
+      pair.val.1 = (taggedExpansion false true (taggedBank false)).val ∧
+      pair.val.2 = (taggedExpansion true false (taggedBank false)).val := by
+  rintro ⟨pair, hp, hs⟩
+  have h := pair.property
+  rw [hp, hs] at h
+  exact Bool.noConfusion (congrFun (congrFun h ()) ())
+
+theorem tagged_zero_prefix (tag : Bool) :
+    let p := taggedExpansion tag true (taggedBank false)
+    let whole := (Slice.expandedTrajectoryEquiv taggedReadouts _ _ _ _ p).toDelayed taggedReadouts [true]
+    (Trajectory.split [] whole).1 = taggedBank false ∧
+      (Trajectory.split [] whole).2.2 = whole := ⟨rfl, rfl⟩
+
+theorem tagged_zero_suffix (tag : Bool) :
+    let p := taggedExpansion tag true (taggedBank false)
+    let whole := (Slice.expandedTrajectoryEquiv taggedReadouts _ _ _ _ p).toDelayed taggedReadouts [true]
+    (Trajectory.split [true] (ys := []) whole).1 = taggedBank true ∧
+      HEq (Trajectory.split [true] (ys := []) whole).2.1 whole := ⟨rfl, HEq.rfl⟩
+
+theorem tagged_syntax_zero_pieces (tag : Bool) :
+    let p := (taggedExpansion tag true (taggedBank false)).val
+    (Slice.split (m := 0) (n := 1) p).val.2 = p ∧
+      (Slice.split (m := 1) (n := 0) p).val.1 = p := by
+  dsimp only
+  constructor <;> apply Hom.ext_components
+  · funext s v
+    rcases v with ⟨k, w⟩ | ⟨k, w⟩
+    · exact congrArg (fun j => (taggedExpansion tag true (taggedBank false)).val.vertex s
+        (.inl (j, w))) (Fin.ext (Nat.zero_add k.val))
+    · exact congrArg (fun j => (taggedExpansion tag true (taggedBank false)).val.vertex s
+        (.inr (j, w))) (show k.natAdd 0 = k from Fin.ext (Nat.zero_add k.val))
+  · funext r e
+    obtain ⟨k, e⟩ := e
+    exact congrArg (fun j => (taggedExpansion tag true (taggedBank false)).val.occurrence r
+      (j, e)) (Fin.ext (Nat.zero_add k.val))
+  · funext s v
+    rcases v with ⟨k, w⟩ | ⟨k, w⟩ <;> rfl
+  · rfl
+
+def taggedValid (input : Bool) (prior next : toggleSlice.Bank taggedGate) (out : Bool)
+    (w : taggedReadouts.Witness input prior next out) :
+    Step.Witness taggedStep input prior next out := by
+  obtain ⟨p, hprev, hnext, hin, hout⟩ := w
+  let gate := p.occurrence () ()
+  have before : gate.2.1 = prior () () :=
+    (p.port () 0 ()).symm.trans (congrFun (congrFun hprev ()) ())
+  have after : signal gate.1 gate.2.1 = next () () :=
+    (p.port () 1 ()).symm.trans (congrFun (congrFun hnext ()) ())
+  change gate.1 = input at hin
+  rw [hin, before] at after
+  refine ⟨Prod.ext ?_ ?_⟩
+  · funext s wire
+    cases s
+    cases wire
+    exact after
+  · exact after.trans ((congrFun (congrFun hnext ()) ()).symm.trans hout)
+
+theorem tagged_pair_run (tag : Bool) :
+    let p := taggedPair tag
+    let traj := (Slice.expandedTrajectoryEquiv taggedReadouts _ _ _ _ p).toDelayedOf
+      taggedReadouts ([true] ++ [false]) List.length_append
+      (Slice.appendInputOrder [true] [false])
+    Step.run taggedStep [true, false] (taggedBank false) =
+      (taggedBank true, traj.outputs) := by
+  dsimp only
+  exact Slice.run_of_trajectory taggedReadouts taggedStep taggedValid _
+
 end Incidence.FeedbackControls
