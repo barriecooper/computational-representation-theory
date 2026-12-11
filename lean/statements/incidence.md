@@ -409,3 +409,13 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 | `cutoff_lifts`, `cutoff_pointwise_optimal`, `residual_iff_off_window`, `residualCost_attained`, `residualCost_top_iff`, `residualCost_zero`, `projected_residual` | Actual Laurent corrections, sharp residuals, minimum and stable transport. [Residual budgets](../CRT/Algebraic/Geometry/Results/ApproximateLaurent.lean) |
 | `chartLift`, `chart_readout`, `chart_residual_to_state` | Scalar framed systems and a uniform bound after representation choice. [Stable charts](../CRT/Algebraic/Deformation/Lifting/StableScalarCharts.lean) |
 | `precision_payload`, `scheduled_accuracy`, `precision_escape`, `marked_repair_escape`, `bounded_closure_iff`, `unbounded_domain_border` | Tightening accuracy across tasks, repair thresholds and bounded uniform closure. [Examples](../CRT/Examples/Complexity/PrecisionAtlases.lean) · [Closure](../CRT/Representations/Sections/BoundedApproximation.lean) |
+
+## Higher-overlap descent and cycle repair
+
+| Lean declarations | Source |
+| --- | --- |
+| `restrict_comp`, `triple_difference`, `corrected_sections`, `connecting_zero_iff`, `comparison_connecting` | [Actual restrictions](../CRT/Representations/Sections/OverlapCochains.lean) · [Higher descent](../CRT/Algebraic/Deformation/Lifting/HigherDescent.lean) · [Two-chart comparison](../CRT/Algebraic/Deformation/Lifting/TwoChartComparison.lean) |
+| `triangle_obstruction`, `filled_cycle_actual`, `uniform_repair_iff`, `marked_cycle_residual` | [Actual graph covers](../CRT/Examples/Foundations/Presentations/OverlapGraph.lean) · [Sharp residual](../CRT/Algebraic/Affine/CycleCorrection.lean) |
+| `residualBudget_attains`, `mark_residual`, `Hom.residual_transport`, `Hom.h1_homotopic` | [Quantitative overlap](../CRT/Algebraic/Deformation/Lifting/QuantitativeOverlap.lean) · [Cochain maps](../CRT/Algebraic/Deformation/Lifting/OverlapMaps.lean) |
+| `subdivision_h1`, `homotopy_degree₀`, `homotopy_degree₁`, `section_repair` | [Cycle subdivision](../CRT/Algebraic/Affine/CycleSubdivision.lean) |
+| `triangle_class_nonzero`, `normalized_residual`, `accumulation_escape`, `fork_joint_readout` | [Controls](../CRT/Examples/Foundations/Presentations/OverlapControls.lean) |
