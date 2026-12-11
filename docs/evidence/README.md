@@ -43,6 +43,19 @@ These are retrospective applications of the [review guidance](../contributing/RE
 
 [Activated continuation](https://github.com/barriecooper/computational-representation-theory/issues/231#issuecomment-7615099246)
 
+## Budgeted gluing and matching
+
+The domain is fixed before the comparison. A global witness is total there with the internal semantics of its chosen class. The cover results compare selected witnesses and supply no effective dispatch procedure. [Domain clarification](https://github.com/barriecooper/computational-representation-theory/issues/248#issuecomment-7618122285)
+
+| Checked comparison | Hypotheses and controls |
+| --- | --- |
+| Actual section covers and fixed template charge | The cover carries equality of selected internal states. Holomorphic regularity uses open patches. Fixed-template cost is charged once. The heterogeneous example uses an actual injective interface and costs four in its composed class. A repeated-patch tag mismatch certifies failure despite equal readout. [Actual cover controls](../../lean/CRT/Examples/Foundations/Presentations/CoverBudget.lean) |
+| Corrected matching and minimum budget | Sublevels are additive submodules of actual local kernel corrections. The budget class is marked, with an equality criterion for changes of mark. Exhaustion connects finite cost to ordinary matching. [Budgeted descent](../../lean/CRT/Algebraic/Deformation/Lifting/BudgetedDescent.lean) |
+| Weighted Laurent comparison | Actual restriction squares give the missing coefficients and separate degree bounds by disjoint supports. The weight-three projection keeps one nonzero obstruction and kills another while fixing the correction rows. [Laurent model](../../lean/CRT/Algebraic/Geometry/Results/BudgetedLaurent.lean) |
+| MEL finite cover and exact global gap | Two actual open patches support two gates and their logarithm wires disagree. An all-template classification excludes global budget two. Three squarings supply compatible full-wire restrictions and attain the global minimum. [MEL controls](../../lean/CRT/Analytic/Sections/BudgetedCover.lean) |
+
+[Issue #248](https://github.com/barriecooper/computational-representation-theory/issues/248)
+
 ## Feedback and finite dynamics
 
 Issue #225 uses the actual quotient and expanded presentations for the Boolean controls, the shared event observer for each delayed tick, and the existing ranked path weighting for comparison. The topical record gives the checked statements, hypotheses, and paper arguments. The second checkpoint adds an end-to-end expanded toggle, singular and periodic integer matrix controls, and a complex cancellation control. The third checkpoint checks a tagged varying-input expansion, the slit transition of actual quadratic branches, and the contrast between regularity and attraction. The checkpoint PRs carry the revision-specific verification commands and timings. [Feedback evidence](../mathematics/incidence/feedback.md) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/225)

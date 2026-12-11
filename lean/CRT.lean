@@ -145,3 +145,8 @@ public import CRT.Examples.Complexity.Growth
 public import CRT.Examples.Complexity.ProductControls
 public import CRT.Examples.Complexity.ObservedBudgets
 public import CRT.Examples.Complexity.SectionControls
+public import CRT.Representations.Sections.Cover
+public import CRT.Analytic.Sections.BudgetedCover
+public import CRT.Examples.Foundations.Presentations.CoverBudget
+public import CRT.Algebraic.Deformation.Lifting.BudgetedDescent
+public import CRT.Algebraic.Geometry.Results.BudgetedLaurent

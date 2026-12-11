@@ -359,10 +359,19 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 | [`Controls.comp`, `image_closedTail_subset`, `image_locus_eq`](../CRT/Complexity/Escape.lean) | Compositional threshold controls, continuous transport and equality with additional coverage and separation hypotheses. |
 | [`filtrationLocus_eq_locus`, `filtrationLocus_eq_empty_iff_uniform_budget`](../CRT/Complexity/Escape.lean) | Least-budget representation under exhaustion and compactness for general monotone budget filtrations. |
 | [`nat_onePoint_escape`, `collapse_fails_with_zero_rank`, `zeroWitness_escape`, `zero_output_least_budget`](../CRT/Examples/Complexity/Escape.lean) | Faithful compactification, rank-forgetting negative control, and actual stored product counts versus intrinsic zero cost. |
-
 | [`controls_iff_monotone_majorant`, `Controls.majorant_comp_le`, `PolynomialControl.comp`](../CRT/Complexity/QuantitativeEscape.lean) | Least control on inverse sublevels and composition of supplied quantitative bounds. |
 | [`localRank_le_iff`, `upperSemicontinuous_localRank`, `localRank_closedEmbedding`, `localRank_target_le_of_fibre`](../CRT/Complexity/QuantitativeEscape.lean) | Extended local profile, its topology, and directional finite-bound comparisons. |
 | [`CountedTuple.replay_controls`, `CountedTuple.pad_closedTail`, `AttainableOutput.minimum_replay_le`, `AttainableOutput.exists_counted_iff`](../CRT/Complexity/ProductBudgets.lean) | Actual charged transformations, intrinsic minima, and the stored-count range of each attainable fibre. |
 | [`diagonalArrayExtension_closedEmbedding`, `diagonal_array_intrinsic_escape`, `no_polynomial_control_exponential_square`](../CRT/Examples/Complexity/Growth.lean) | Intrinsic escape in actual padded coefficient arrays and quantitative losses at equal escape. |
 | [`diagonal_charge_polynomial_controls`, `one_tick_no_rank_reflection`](../CRT/Examples/Complexity/ObservedBudgets.lean) | Quantitative controls and rank loss under the matched occurrence compiler. |
 | [`budgetRegion_restrict`, `pointCost_restrict_open`, `compact_budget_cover`](../CRT/Complexity/SectionProfiles.lean) | Open restriction and finite covers by actual within-budget witnesses. |
+
+## Budgeted gluing and matching
+
+| Checked declaration | Scope |
+| --- | --- |
+| [`coverEquiv`, `assemble_refine`, `composed_within_iff_cover`](../CRT/Representations/Sections/Cover.lean) | Actual section assembly and refinement, one fixed template charge, and compatibility on full internal states. |
+| [`holomorphicCoverEquiv`, `mel8_two_cut_wire_comparison`, `mel8_two_cut_budget_gap`](../CRT/Analytic/Sections/BudgetedCover.lean) | Open holomorphic cover comparison and actual MEL local/global gap. |
+| [`heterogeneous_cover_intrinsic`, `repeated_patch_tag_obstruction`](../CRT/Examples/Foundations/Presentations/CoverBudget.lean) | Charged interface composition and equal-observable incompatible witnesses. |
+| [`correctable_iff_class_zero`, `budgetClass_change_mark_iff`, `correctionCost_eq_nat_iff`](../CRT/Algebraic/Deformation/Lifting/BudgetedDescent.lean) | Actual corrected lifts, exact finite cost and change-of-mark comparison. |
+| [`weighted_connecting`, `marked_zero_gap_cost`, `projectBudgetClass_commutes`, `projected_gap_cost_controls`](../CRT/Algebraic/Geometry/Results/BudgetedLaurent.lean) | Weighted Laurent obstruction, sharp degree budget and selective transport across the actual chart maps. |
