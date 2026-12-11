@@ -75,3 +75,7 @@ For general affine substitution and readout mixing, escape comparisons still req
 ## Cycle accumulation
 
 On the cycle with $n+1$ edges, constant unit edge data have invariant cycle sum $n+1$. Observing the indices in the one-point compactification gives escape exactly at infinity for the sum budget $k+1$. In the normalized family the sum is one while the optimal uniform residual is $1/(n+1)$. Small residual can therefore coexist with a persistent nonzero obstruction along a growing family. Both comparisons concern the specified edge coordinates and index topology. [Checked accumulation and normalization](../../../lean/CRT/Examples/Foundations/Presentations/OverlapControls.lean)
+
+## Refinement constants and common class observation
+
+Repeated collapse of a loop subdivision has closing-coordinate value $m+1$ on unit edge data. Thus its integer comparison-bound sublevels at threshold $k+1$ are exactly $m\le k$. The one-point index escape is infinity. This family concerns the growth of a checked comparison constant in an unweighted coordinate bound. In a distinct common observation, the cycle-total isomorphism sends the normalized classes to the single real number one. The weighted quotient norm there is one and the unweighted optimum is $1/(n+1)$. No convergence across the changing coordinate domains is needed. [Subdivision escape and class calibration](../../../lean/CRT/Examples/Foundations/Presentations/CycleComparison.lean)

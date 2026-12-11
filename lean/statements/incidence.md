@@ -419,3 +419,13 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 | `residualBudget_attains`, `mark_residual`, `Hom.residual_transport`, `Hom.h1_homotopic` | [Quantitative overlap](../CRT/Algebraic/Deformation/Lifting/QuantitativeOverlap.lean) · [Cochain maps](../CRT/Algebraic/Deformation/Lifting/OverlapMaps.lean) |
 | `subdivision_h1`, `homotopy_degree₀`, `homotopy_degree₁`, `section_repair` | [Cycle subdivision](../CRT/Algebraic/Affine/CycleSubdivision.lean) |
 | `triangle_class_nonzero`, `normalized_residual`, `accumulation_escape`, `fork_joint_readout` | [Controls](../CRT/Examples/Foundations/Presentations/OverlapControls.lean) |
+
+## Restricted overlap and weighted subdivision
+
+| Lean declarations | Source |
+| --- | --- |
+| `actual_mark_values`, `edgeCoordinates`, `expand_cocycle`, `connecting_mark`, `restricted_glues` | [Restricted graph cover](../CRT/Examples/Foundations/Presentations/RestrictedOverlap.lean) |
+| `many_homotopy₀`, `many_homotopy₁`, `many_h1`, `collapseMany_sup`, `collapseMany_unit` | [Repeated subdivision](../CRT/Algebraic/Affine/RepeatedSubdivision.lean) |
+| `classTotal`, `repairInf_eq`, `classResidual_rep`, `normalized_transport`, `normalized_homotopy_bound` | [Weighted quotient](../CRT/Algebraic/Affine/WeightedCycle.lean) · [Balanced maps](../CRT/Algebraic/Affine/BalancedSubdivision.lean) |
+| `Control.comp`, `Control.residual`, `residual_with_defect`, `projection_h1` | [Controlled maps](../CRT/Algebraic/Deformation/Lifting/ControlledOverlap.lean) · [Laurent map](../CRT/Algebraic/Geometry/Results/LaurentOverlapMap.lean) |
+| `restricted_triangle_nonzero`, `collapse_escape`, `normalized_class_and_bounds`, `solveRational_residual` | [Cycle controls](../CRT/Examples/Foundations/Presentations/CycleComparison.lean) |

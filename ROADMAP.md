@@ -23,6 +23,8 @@
 
 12. **Higher-overlap descent and cycle repair.** Issue #256 checks actual pair and triple restrictions, the two-chart connecting comparison, sharp cycle repair and bounded subdivision with explicit homotopy. The checked comparison is ordinary cohomology of the supplied complexes. Higher-dimensional overlap, derived base change, uniform comparisons over growing families, and executable numerical interface solvers remain research directions. [Higher overlaps](docs/mathematics/incidence/folding-and-sections.md#higher-overlap-descent-and-cycle-repair) · [Cycle accumulation](docs/mathematics/incidence/escape-loci.md#cycle-accumulation)
 
+13. **Restricted overlap and weighted subdivision.** Issue #258 links actual marked graph sections to the graph connecting class, checks repeated and balanced subdivision, and compares ordinary and weighted residuals through the cycle-total isomorphism. The Laurent projection acts on its actual overlap quotient. Spectral deformation, harmonic representatives, induced masses in contraction limits and charged interface solvers remain open. [Restricted sections](docs/mathematics/incidence/folding-and-sections.md#restricted-graph-sections-and-uniform-subdivision) · [Spectral discussion](https://github.com/barriecooper/computational-representation-theory/issues/258#issuecomment-7635311001)
+
 Codex environment refresh is separate setup work. Keep setup and cache acquisition, cold builds, incremental checks and proof development costs distinct.
 
 ## Current decision map

@@ -56,6 +56,10 @@ The domain is fixed before the comparison. A global witness is total there with 
 
 [Issue #248](https://github.com/barriecooper/computational-representation-theory/issues/248)
 
+## Restricted overlap and weighted subdivision
+
+The affine patch potentials and outgoing offsets evaluate to the earlier marked sections. The actual oriented overlaps recover the restricted connecting class as a graph cohomology class. Parallel edges retain separate marks, and the unfilled triangle still obstructs. Weighted repair has an attained real infimum, repeated unweighted collapse attains its growing bound, and normalized balanced transport has uniform bounds. The Laurent projection has a separate checked action on its first cohomology. [Statements](../../lean/statements/incidence.md#restricted-overlap-and-weighted-subdivision) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/258)
+
 ## Higher-overlap descent and cycle repair
 
 The actual triple restrictions compose and their alternating sum kills patch differences. The two-chart equivalence compares classes and connecting maps. The loop-free graph cover identifies internal matching with a vertex-potential solve while preserving readout. The unfilled triangle has a nonzero class, and the filled triple rejects any edge data with nonzero oriented sum from the cocycles. The sharp residual construction and subdivision homotopy directly use these incidence maps. Norm and correction support bounds are checked separately from cohomology. The affine fork difference cancels the shared input perturbation algebraically, without a charged subtraction claim. [Sections and controls](../../lean/CRT/Examples/Foundations/Presentations/OverlapGraph.lean) · [Subdivision](../../lean/CRT/Algebraic/Affine/CycleSubdivision.lean) · [Accumulation and fork](../../lean/CRT/Examples/Foundations/Presentations/OverlapControls.lean) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/256)
