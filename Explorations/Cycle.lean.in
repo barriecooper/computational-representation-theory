@@ -1,0 +1,78 @@
+import CRT.Algebraic.Affine.CycleHarmonic
+
+/- Can three prescribed rises come from heights on a triangle?
+Cycle.graph 2 goes 0 → 1 → 2 → 0. The left summand indexes the two
+path edges. The right summand singles out the closing edge. -/
+open Incidence.AffineGraph.Cycle
+namespace CycleLab
+
+def rises (c : ℚ) : Edges 2 ℚ := Sum.elim ![1, 2] (fun _ => c)
+
+-- Predict which closing rise works. The solver integrates only along
+-- the path, so changing c leaves the heights alone. Check the last edge!
+#eval [-3, -2, 0].map fun c =>
+  let h := potential 2 (rises c)
+  (total 2 (rises c), List.ofFn h, (graph 2).deltaOver h (.inr ()))
+
+-- Task: prove impossibility for every other c. Apply total to both sides.
+theorem closes (c : ℚ) :
+    (∃ h, (graph 2).deltaOver h = rises c) ↔ c = -3 := by
+  have sum : total 2 (rises c) = 3 + c := by
+    norm_num [total, rises, Fin.sum_univ_two]
+  constructor
+  · rintro ⟨h, eq⟩
+    rw [← eq, total_delta] at sum
+    linarith
+  · intro hc
+    exact ⟨_, potential_exact 2 _ (by rw [sum, hc]; norm_num)⟩
+
+/- Extension over ℝ. At c = -2 one unit remains. A spike puts that
+whole defect on the closing edge (subtract the computed gradient).
+Give the edges lengths 1,1,b. Weighted measures maximum absolute error
+per length. Energy sums squared errors divided by length. -/
+noncomputable def lengths (b : ℝ) : Edges 2 ℝ :=
+  Sum.elim (fun _ => 1) (fun _ => b)
+
+-- Task: double b from 1 to 2. Why do both optima fall from 1/3 to 1/4
+-- even though the closing harmonic component grows from 1/3 to 1/2?
+theorem prices (b : ℝ) (hb : 0 < b) :
+    repairInf (lengths b) (spike 1) = 1 / (2+b) ∧
+    edgeEnergy (lengths b) (harmonic (lengths b) 1) = 1 / (2+b) ∧
+    harmonic (lengths b) 1 (.inr ()) = 1 / (2+b) * b := by
+  have pos : ∀ i, 0 < lengths b i := by
+    rintro (i | i) <;> simp [lengths, hb]
+  have size : total 2 (lengths b) = 2+b := by
+    norm_num [total, lengths, Fin.sum_univ_two]
+  rw [repairInf_eq _ _ pos, total_spike, harmonic_energy _ pos, size, norm_one, one_pow]
+  refine ⟨rfl, rfl, ?_⟩
+  unfold harmonic
+  rw [size]
+  rfl
+
+-- For other totals the two costs scale differently. Inspect attainment.
+theorem achieved (b : ℝ) (hb : 0 < b) :
+    ∃ u : Vertices 2 ℝ, spike 1 - (graph 2).deltaOver u = harmonic (lengths b) 1 := by
+  have pos : ∀ i, 0 < lengths b i := by
+    rintro (i | i) <;> simp [lengths, hb]
+  obtain ⟨u, hu, _⟩ := harmonic_attained (lengths b) (spike 1) pos
+  exact ⟨u, by simpa [total_spike] using hu⟩
+
+#check weighted_inf_attained_by_harmonic
+#check unique_energy_minimum
+
+-- Refinement test: split the closing edge into two positive lengths.
+-- Collapse sums them. Preserving total length and defect preserves minimum
+-- energy, even though the spaces of potentials differ.
+theorem refineEnergy (l : Edges 3 ℝ) (hl : ∀ i, 0 < l i)
+    (hc : ∀ i, 0 < collapse₁ 2 l i) (s : ℝ) :
+    edgeEnergy (collapse₁ 2 l) (harmonic (collapse₁ 2 l) s) =
+      edgeEnergy l (harmonic l s) := by
+  rw [harmonic_energy _ hc, harmonic_energy _ hl, collapse_total]
+
+#print axioms rises
+#print axioms closes
+#print axioms lengths
+#print axioms prices
+#print axioms achieved
+#print axioms refineEnergy
+end CycleLab
