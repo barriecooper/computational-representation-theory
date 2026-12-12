@@ -21,6 +21,45 @@ structure Decomposition (m n k t : ℕ) where
 def Decomposition.tensor (d : Decomposition m n k t) : Tensor m n k :=
   fun a i j => ∑ s, d.weight a s * d.left s i * d.right s j
 
+def slice (T : Tensor n n k) (i : Fin k) : Matrix (Fin n) (Fin n) ℂ := T i
+
+/-- Strassen's square slice equation for n shared separated terms.
+The adjugate formulation includes singular base slices. -/
+theorem Decomposition.slice_adjugate_commute (d : Decomposition n n k n)
+    (a b c : Fin k) :
+    (slice d.tensor b) *
+        Matrix.adjugate (slice d.tensor a) * (slice d.tensor c) =
+      (slice d.tensor c) *
+        Matrix.adjugate (slice d.tensor a) * (slice d.tensor b) := by
+  classical
+  let L : Matrix (Fin n) (Fin n) ℂ := fun i s => d.left s i
+  let R : Matrix (Fin n) (Fin n) ℂ := d.right
+  let D (i : Fin k) := Matrix.diagonal (d.weight i)
+  have factor (i : Fin k) : (slice d.tensor i) = L * D i * R := by
+    ext u v
+    change _ = ∑ s, (L * D i) u s * R s v
+    unfold slice Decomposition.tensor
+    apply Finset.sum_congr rfl
+    intro j _
+    rw [show (L * D i) u j = L u j * d.weight i j from Matrix.mul_diagonal _ _ _ _]
+    change _ * _ * _ = (d.left j u * d.weight i j) * d.right j v
+    ring
+  have contract (i j : Fin k) :
+      L * D i * R * (L * D a * R).adjugate * (L * D j * R) =
+        (L.det * R.det) • (L * (D i * (D a).adjugate * D j) * R) := by
+    rw [Matrix.adjugate_mul_distrib, Matrix.adjugate_mul_distrib]
+    calc
+      _ = L * D i * (R * R.adjugate) * (D a).adjugate *
+          (L.adjugate * L) * D j * R := by simp only [Matrix.mul_assoc]
+      _ = _ := by
+        rw [Matrix.mul_adjugate, Matrix.adjugate_mul]
+        simp only [Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one,
+          smul_smul, Matrix.mul_assoc]
+  rw [factor b, factor a, factor c, contract, contract]
+  congr 2
+  simp [D, Matrix.adjugate_diagonal, Matrix.diagonal_mul_diagonal, mul_comm, mul_left_comm, mul_assoc]
+
+
 def leftOperand (u : Fin m → ℂ) (s : ℕ) : AffineForm (m + n) s :=
   Fin.addCases (fun _ => 0) (Fin.addCases (Fin.addCases u (fun _ => 0)) (fun _ => 0))
 
@@ -286,6 +325,30 @@ theorem restricted_attainability (T : Tensor m n k) :
 
 def costImage (m n k t : ℕ) : Set (Tensor m n k) :=
   Set.range (@Decomposition.tensor m n k t)
+
+theorem border_slice_adjugate_commute {T : Tensor n n k}
+    (hT : T ∈ closure (costImage n n k n)) (a b c : Fin k) :
+    (slice T b) * Matrix.adjugate (slice T a) * (slice T c) =
+      (slice T c) * Matrix.adjugate (slice T a) * (slice T b) := by
+  let S (i : Fin k) (U : Tensor n n k) : Matrix (Fin n) (Fin n) ℂ := U i
+  have hs (i : Fin k) : Continuous (S i) := continuous_apply i
+  have hadj : Continuous (fun U => (S a U).adjugate) := by
+    apply continuous_matrix
+    intro i j
+    simp only [Matrix.adjugate_apply]
+    apply Continuous.matrix_det
+    apply continuous_matrix
+    intro u v
+    classical
+    by_cases h : u = j
+    · subst u; simp only [Matrix.updateRow_self]; exact continuous_const
+    · simp only [Matrix.updateRow_ne h]
+      exact (continuous_apply v).comp ((continuous_apply u).comp (hs a))
+  have hc (i j : Fin k) : Continuous (fun U => S i U * (S a U).adjugate * S j U) :=
+    ((hs i).matrix_mul hadj).matrix_mul (hs j)
+  exact closure_minimal (by rintro _ ⟨d,rfl⟩; exact d.slice_adjugate_commute a b c)
+    (isClosed_eq (hc b c) (hc c b)) hT
+
 
 def Decomposition.pad (d : Decomposition m n k t) : Decomposition m n k (t + 1) :=
   ⟨Fin.addCases d.left (fun _ => 0), Fin.addCases d.right (fun _ => 0),

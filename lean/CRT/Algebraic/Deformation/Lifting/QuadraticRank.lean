@@ -265,6 +265,53 @@ theorem quadratic_output_of_factors {f : Polynomials r} (hf : f.totalDegree ≤ 
   have count : 0 + (Finset.univ : Finset (Fin t)).card = t := by simp
   exact (congrArg (fun k => ∃ p : TupleProgram r k Unit, p.output () = f) count).mp out
 
+/-- A single schedule computes the shared products. Every output can
+combine their registers using its own coefficients and affine part. -/
+theorem quadratic_tuple_iff_shared_factors (f : ι → Polynomials r)
+    (hf : ∀ i, (f i).totalDegree ≤ 2) :
+    (∃ p : TupleProgram r t ι, p.output = f) ↔
+      ∃ a b : Fin t → Polynomials r, (∀ j, (a j).IsHomogeneous 1) ∧
+        (∀ j, (b j).IsHomogeneous 1) ∧
+        ∀ i, ∃ c : Fin t → ℂ, homogeneousComponent 2 (f i) =
+          ∑ j, c j • (a j * b j) := by
+  classical
+  constructor
+  · rintro ⟨p,rfl⟩
+    choose a b ha hb hab using quadraticGenerators_factor p.program
+    refine ⟨a,b,ha,hb,fun i => ?_⟩
+    obtain ⟨c,hc⟩ := quadratic_output_sum p i
+    exact ⟨c, by simpa only [hab] using hc⟩
+  · rintro ⟨a,b,ha,hb,hc⟩
+    have mem (g : Polynomials r) (hg : g.IsHomogeneous 1) :
+        g ∈ (Program.empty : Program r 0).span := by
+      simpa only [homogeneousComponent_eq_self hg] using first_mem_empty_span g
+    obtain ⟨q,hq,hprod⟩ := (Program.empty : Program r 0).schedule
+      (Finset.univ : Finset (Fin t)) (fun j => a j * b j)
+      (fun j _ => ⟨a j, mem _ (ha j), b j, mem _ (hb j), rfl⟩)
+    have hmem (i : ι) : f i ∈ q.span := by
+      obtain ⟨c,he⟩ := hc i
+      have hz : homogeneousComponent 0 (f i) ∈ (Program.empty : Program r 0).span := by
+        rw [homogeneousComponent_zero, ← mul_one (C ((f i).coeff 0)), ← smul_eq_C_mul]
+        exact Submodule.smul_mem _ _ (Program.one_mem .empty)
+      rw [degree_two_split (hf i), he]
+      exact q.span.add_mem (hq (Submodule.add_mem _ hz (first_mem_empty_span (f i))))
+        (q.span.sum_mem fun j hj => q.span.smul_mem _ (hprod j hj))
+    obtain ⟨p,hp⟩ := tuple_of_mem_span q f (fun i => hmem i)
+    have count : 0 + (Finset.univ : Finset (Fin t)).card = t := by simp
+    exact (congrArg (fun k => ∃ p : TupleProgram r k ι, p.output = f) count).mp ⟨p,hp⟩
+
+/-- Projecting an arbitrary tuple to homogeneous degree two preserves
+realizability at its original product budget. -/
+theorem quadratic_projection_attainable (p : TupleProgram r t ι) :
+    ∃ q : TupleProgram r t ι, q.output = fun i => homogeneousComponent 2 (p.output i) := by
+  apply (quadratic_tuple_iff_shared_factors _
+    (fun i => (homogeneousComponent_isHomogeneous 2 (p.output i)).totalDegree_le)).2
+  choose a b ha hb hab using quadraticGenerators_factor p.program
+  refine ⟨a,b,ha,hb,fun i => ?_⟩
+  rw [homogeneousComponent_eq_self (homogeneousComponent_isHomogeneous 2 (p.output i))]
+  obtain ⟨c,hc⟩ := quadratic_output_sum p i
+  exact ⟨c, by simpa only [hab] using hc⟩
+
 /-- Exact attainability in degree at most two is equivalent to a factorization
 of the homogeneous quadratic part with the stated number of factor pairs. -/
 theorem quadratic_output_iff_factors {f : Polynomials r} (hf : f.totalDegree ≤ 2) :
@@ -606,6 +653,55 @@ theorem quadratic_exact_iff_rank {f : Polynomials r} (hf : f.totalDegree ≤ 2) 
       have hi : (C Complex.I : Polynomials r) ^ 2 = -1 := by
         rw [← map_pow, Complex.I_sq, map_neg, map_one]
       linear_combination v j ^ 2 * hi
+
+/-- A homogeneous complex quadric is a product of linear forms exactly at rank at most two. -/
+theorem homogeneous_quadratic_factor_iff_rank {f : Polynomials r} (hf : f.IsHomogeneous 2) :
+    (∃ a b : Polynomials r, a.IsHomogeneous 1 ∧ b.IsHomogeneous 1 ∧ f = a*b) ↔
+    (quadraticPolarization f).rank ≤ 2 := by
+  have he := @quadratic_exact_iff_rank r 1 f hf.totalDegree_le
+  have hs := @quadratic_output_iff_factors r 1 f hf.totalDegree_le
+  rw [show 2 = 2 * (1 : ℕ) by decide, ← he, hs, homogeneousComponent_eq_self hf]
+  constructor
+  · rintro ⟨a,b,ha,hb,h⟩
+    exact ⟨fun _ => a, fun _ => b, fun _ => ha, fun _ => hb, by simpa using h⟩
+  · rintro ⟨a,b,ha,hb,h⟩
+    exact ⟨a 0,b 0,ha 0,hb 0,by simpa using h⟩
+
+/-- Two independent homogeneous outputs admit two shared products exactly
+when their pencil has a basis of quadrics of rank at most two. -/
+theorem quadratic_pencil_iff_rank_two_basis (f : Fin 2 → Polynomials r)
+    (hf : ∀ i, (f i).IsHomogeneous 2) (hi : LinearIndependent ℂ f) :
+    (∃ p : TupleProgram r 2 (Fin 2), p.output = f) ↔
+      ∃ g : Fin 2 → Polynomials r, LinearIndependent ℂ g ∧
+        (∀ j, (g j).IsHomogeneous 2 ∧ (quadraticPolarization (g j)).rank ≤ 2) ∧
+        Submodule.span ℂ (Set.range g) = Submodule.span ℂ (Set.range f) := by
+  classical
+  rw [quadratic_tuple_iff_shared_factors f (fun i => (hf i).totalDegree_le)]
+  constructor
+  · rintro ⟨a,b,ha,hb,h⟩
+    let g (j : Fin 2) := a j * b j
+    have hle : Submodule.span ℂ (Set.range f) ≤ Submodule.span ℂ (Set.range g) := by
+      apply Submodule.span_le.mpr
+      rintro _ ⟨i,rfl⟩
+      obtain ⟨w,hw⟩ := h i
+      rw [homogeneousComponent_eq_self (hf i)] at hw
+      exact (Submodule.mem_span_range_iff_exists_fun ℂ).2 ⟨w,hw.symm⟩
+    let := FiniteDimensional.span_of_finite ℂ (Set.finite_range g)
+    have eq := Submodule.eq_of_le_of_finrank_le hle
+      ((finrank_range_le_card g).trans_eq (finrank_span_eq_card hi).symm)
+    refine ⟨g, linearIndependent_iff_card_eq_finrank_span.mpr ?_, fun j => ?_, eq.symm⟩
+    · change Fintype.card (Fin 2) = Module.finrank ℂ (Submodule.span ℂ (Set.range g))
+      rw [← eq, finrank_span_eq_card hi]
+    · have hq : (g j).IsHomogeneous 2 := (ha j).mul (hb j)
+      exact ⟨hq,(homogeneous_quadratic_factor_iff_rank hq).1 ⟨a j,b j,ha j,hb j,rfl⟩⟩
+  · rintro ⟨g,_,hg,he⟩
+    choose a b ha hb hab using fun j => (homogeneous_quadratic_factor_iff_rank (hg j).1).2 (hg j).2
+    refine ⟨a,b,ha,hb,fun i => ?_⟩
+    rw [homogeneousComponent_eq_self (hf i)]
+    have hm : f i ∈ Submodule.span ℂ (Set.range g) := he ▸
+      Submodule.subset_span (Set.mem_range_self i)
+    obtain ⟨c,hc⟩ := (Submodule.mem_span_range_iff_exists_fun ℂ).1 hm
+    exact ⟨c,by simpa only [← hab] using hc.symm⟩
 
 theorem quadratic_minimum_budget {f : Polynomials r} (hf : f.totalDegree ≤ 2) :
     IsLeast {t | ∃ p : TupleProgram r t Unit, p.output () = f}

@@ -563,3 +563,14 @@ The topic introductions lead from small onboarding calculations to checked theor
 | Parallel diagrams | Componentwise actual path action, multiplicative image comparison and polynomial terminal divisibility. The two terminal coordinates disappear at distinct specializations. [Source](../../lean/CRT/Homological/Quivers/Results/Diamond/ParallelSpecialization.lean) |
 
 [Commission](https://github.com/barriecooper/computational-representation-theory/issues/266) · [Mathematical scope and obligations](../mathematics/incidence/observable-geometry-and-resources.md)
+
+### Bounded height and square slice obstruction
+
+Issue #270 extends the actual program results in
+[observable geometry](../mathematics/incidence/observable-geometry-and-resources.md#bounded-slot-error-and-shared-generators).
+The [statement index](../../lean/statements/incidence.md#bounded-height-shared-quadratic-forms-and-slice-equations)
+records the checked entry points. The centered full-W approximation
+checks the whole output box and all operand and readout slots. The square
+slice obstruction uses the actual mixed compiler and continuity in the
+finite coefficient box. The affine fibre result uses the existing
+orthogonal reconstruction and carries range compatibility as a premise.

@@ -10,6 +10,30 @@ open scoped RealInnerProductSpace
 
 noncomputable section
 
+section RealMetric
+
+variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ V]
+  [FiniteDimensional ℝ W]
+
+theorem affine_lift_squared_objective (A : V →ₗ[ℝ] W) (b : W) (v : V) :
+    ‖v‖^2 + ‖A v + b‖^2 =
+      inner ℝ v ((LinearMap.id + (LinearMap.adjoint A).comp A : V →ₗ[ℝ] V) v) +
+        2 * inner ℝ v (LinearMap.adjoint A b) + ‖b‖^2 := by
+  rw [norm_add_sq_real]
+  simp only [LinearMap.add_apply, LinearMap.id_apply, LinearMap.comp_apply, inner_add_right,
+    LinearMap.adjoint_inner_right, real_inner_self_eq_norm_sq]
+  ring
+
+theorem affine_lift_metric_positive (A : V →ₗ[ℝ] W) {v : V} (hv : v ≠ 0) :
+    0 < inner ℝ v ((LinearMap.id + (LinearMap.adjoint A).comp A : V →ₗ[ℝ] V) v) := by
+  simp only [LinearMap.add_apply, LinearMap.id_apply, LinearMap.comp_apply, inner_add_right,
+    LinearMap.adjoint_inner_right, real_inner_self_eq_norm_sq]
+  have hp := norm_pos_iff.mpr hv
+  positivity
+
+end RealMetric
+
 variable {𝕜 : Type*} [RCLike 𝕜] {X Y : Type*}
   [NormedAddCommGroup X] [InnerProductSpace 𝕜 X] [FiniteDimensional 𝕜 X]
   [NormedAddCommGroup Y] [InnerProductSpace 𝕜 Y]
@@ -67,6 +91,42 @@ theorem reconstruction_minimum_norm (y : Y) (x : X)
   have hp := norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero _ _ ho
   rw [sub_add_cancel] at hp
   simpa only [pow_two, add_comm] using hp
+
+/-- Eliminate a compatible linear fibre before minimizing the joint
+squared norm. The remaining constraint is a set of retained coordinates. -/
+theorem affine_fibre_minimizer_iff {V : Type*} [NormedAddCommGroup V] [Module 𝕜 V]
+    (A : V →ₗ[𝕜] Y) (b : Y) (S : Set V) (hS : ∀ v ∈ S, A v + b ∈ D.range)
+    (v : V) (w : X) (hv : v ∈ S) (hw : D w = A v + b) :
+    (∀ u ∈ S, ∀ x, D x = A u + b → ‖v‖^2 + ‖w‖^2 ≤ ‖u‖^2 + ‖x‖^2) ↔
+      w = (reconstruct D (A v + b)).val ∧
+      ∀ u ∈ S, ‖v‖^2 + ‖(reconstruct D (A v + b)).val‖^2 ≤
+        ‖u‖^2 + ‖(reconstruct D (A u + b)).val‖^2 := by
+  have lift_spec (u : V) (hu : u ∈ S) :
+      D (reconstruct D (A u + b)).val = A u + b := by
+    rw [reconstruct_image]
+    exact D.range.starProjection_eq_self_iff.mpr (hS u hu)
+  have fibre (u : V) (hu : u ∈ S) (x : X) (hx : D x = A u + b) :=
+    reconstruction_minimum_norm D (A u + b) x (hx.trans (lift_spec u hu).symm)
+  constructor
+  · intro h
+    have he := h v hv _ (lift_spec v hv)
+    have hz : ‖w - (reconstruct D (A v + b)).val‖ = 0 := by
+      nlinarith [fibre v hv w hw, norm_nonneg (w - (reconstruct D (A v + b)).val)]
+    have eq := sub_eq_zero.mp (norm_eq_zero.mp hz)
+    refine ⟨eq, fun u hu => ?_⟩
+    simpa only [← eq] using h u hu _ (lift_spec u hu)
+  · rintro ⟨rfl,h⟩ u hu x hx
+    have he := h u hu
+    nlinarith [fibre u hu x hx, sq_nonneg ‖x - (reconstruct D (A u + b)).val‖]
+
+theorem affine_fibre_reconstruct {V : Type*} [AddCommGroup V] [Module 𝕜 V]
+    (A : V →ₗ[𝕜] Y) (b : Y) (v : V) :
+    (reconstruct D (A v + b)).val =
+      ((D.kerᗮ.subtype.comp (reconstructLinear D)).comp A) v + (reconstruct D b).val := by
+  change (reconstructLinear D (A v + b)).val =
+    (reconstructLinear D (A v)).val + (reconstructLinear D b).val
+  rw [map_add]
+  rfl
 
 /-- Finite-dimensional inverse continuity provides a positive lower bound
 on the kernel complement, also when the complement is trivial. -/

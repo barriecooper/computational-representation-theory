@@ -133,6 +133,100 @@ theorem actual_mixedCoefficient_separated (p : TupleProgram (m+n) t (Fin k)) :
   intro j _
   ring
 
+/-- The observed mixed tensor of any limit of unrestricted programs
+satisfies the square slice equation at side length twice the budget. -/
+theorem actual_border_mixed_adjugate {c : Fin k × DegreeBox ((t+t)+(t+t)) ambient → ℂ}
+    (hbox : 2 ≤ 2 ^ ambient)
+    (hc : c ∈ closure (Set.range (fun p : TupleProgram ((t+t)+(t+t)) t (Fin k) =>
+      fun (i,e) => coefficientsInBox (ambient := ambient) (p.output i) e)))
+    (a b d : Fin k) :
+    let T (i : Fin k) : Matrix (Fin (t+t)) (Fin (t+t)) ℂ :=
+      BilinearTensor.decodeTensor hbox c i
+    T b * (T a).adjugate * T d = T d * (T a).adjugate * T b := by
+  apply BilinearTensor.border_slice_adjugate_commute _ a b d
+  let decode (x : Fin k × DegreeBox ((t+t)+(t+t)) ambient → ℂ) :
+      BilinearTensor.Tensor (t+t) (t+t) k := BilinearTensor.decodeTensor hbox x
+  change decode c ∈ _
+  have hcont : Continuous decode := by
+    apply continuous_pi
+    intro i
+    apply continuous_pi
+    intro u
+    apply continuous_pi
+    intro v
+    exact continuous_apply _
+  apply closure_mono _ (hcont.continuousWithinAt.mem_closure_image hc)
+  rintro _ ⟨_, ⟨p,rfl⟩, rfl⟩
+  convert actual_mixedCoefficient_separated p using 1
+  funext i u v
+  simp [decode, BilinearTensor.decodeTensor, coefficientsInBox, BilinearTensor.tensorOfOutput]
+
+/-- A full-rank base slice with two noncommuting matrix units. -/
+def noncommutingSlices : BilinearTensor.Tensor 6 6 3 :=
+  ![(1 : Matrix (Fin 6) (Fin 6) ℂ), Matrix.single 0 1 1, Matrix.single 1 0 1]
+
+private theorem noncommutingSlices_violates :
+    BilinearTensor.slice noncommutingSlices 1 *
+      (BilinearTensor.slice noncommutingSlices 0).adjugate *
+      BilinearTensor.slice noncommutingSlices 2 ≠
+    BilinearTensor.slice noncommutingSlices 2 *
+      (BilinearTensor.slice noncommutingSlices 0).adjugate *
+      BilinearTensor.slice noncommutingSlices 1 := by
+  intro he
+  change (Matrix.single 0 1 1 : Matrix (Fin 6) (Fin 6) ℂ) * (1 : Matrix (Fin 6) (Fin 6) ℂ).adjugate *
+      Matrix.single 1 0 1 = Matrix.single 1 0 1 * (1 : Matrix (Fin 6) (Fin 6) ℂ).adjugate *
+      Matrix.single 0 1 1 at he
+  simp only [Matrix.adjugate_one, Matrix.single_mul_single_same, mul_one] at he
+  have hz := congrArg (fun A : Matrix (Fin 6) (Fin 6) ℂ => A 0 0) he
+  norm_num [Matrix.single] at hz
+
+theorem noncommutingSlices_not_actual_border (hbox : 2 ≤ 2 ^ ambient) :
+    BilinearTensor.encodeTensor ambient noncommutingSlices ∉
+      closure (Set.range (fun p : TupleProgram 12 3 (Fin 3) =>
+        fun (i,e) => coefficientsInBox (ambient := ambient) (p.output i) e)) := by
+  intro h
+  have he := actual_border_mixed_adjugate (t := 3) hbox h 0 1 2
+  simp only [BilinearTensor.decodeTensor_encodeTensor] at he
+  exact noncommutingSlices_violates he
+
+theorem noncommutingSlices_not_mixed_border :
+    noncommutingSlices ∉ closure (Set.range
+      (@BilinearTensor.tensorOfOutput 6 6 3 3)) := by
+  intro h
+  apply noncommutingSlices_violates
+  exact BilinearTensor.border_slice_adjugate_commute
+    (closure_mono (by rintro _ ⟨p,rfl⟩; exact actual_mixedCoefficient_separated p) h) 0 1 2
+
+theorem noncommutingSlices_flattening_ranks :
+    (show Matrix (Fin 3) (Fin 6 × Fin 6) ℂ from
+      fun a ij => noncommutingSlices a ij.1 ij.2).rank = 3 ∧
+    (show Matrix (Fin 6) (Fin 3 × Fin 6) ℂ from
+      fun i aj => noncommutingSlices aj.1 i aj.2).rank = 6 ∧
+    (show Matrix (Fin 6) (Fin 3 × Fin 6) ℂ from
+      fun j ai => noncommutingSlices ai.1 ai.2 j).rank = 6 := by
+  let A : Matrix (Fin 3) (Fin 6 × Fin 6) ℂ := fun a ij => noncommutingSlices a ij.1 ij.2
+  let L : Matrix (Fin 6) (Fin 3 × Fin 6) ℂ := fun i aj => noncommutingSlices aj.1 i aj.2
+  let R : Matrix (Fin 6) (Fin 3 × Fin 6) ℂ := fun j ai => noncommutingSlices ai.1 ai.2 j
+  let cols : Fin 3 → Fin 6 × Fin 6 := ![(0,0),(0,1),(1,0)]
+  have ha : A.submatrix id cols = 1 := by
+    ext i j
+    change A i (cols j) = (1 : Matrix (Fin 3) (Fin 3) ℂ) i j
+    fin_cases i <;> fin_cases j <;>
+      norm_num [A, cols, noncommutingSlices, Matrix.single, Matrix.one_apply]
+  have hl : L.submatrix id (fun j => (0,j)) = 1 := by
+    ext i j
+    rfl
+  have hr : R.submatrix id (fun i => (0,i)) = 1 := by
+    ext i j
+    change (1 : Matrix (Fin 6) (Fin 6) ℂ) j i = (1 : Matrix (Fin 6) (Fin 6) ℂ) i j
+    simp [Matrix.one_apply, eq_comm]
+  refine ⟨le_antisymm (by simpa using Matrix.rank_le_card_height A) ?_,
+    le_antisymm (by simpa using Matrix.rank_le_card_height L) ?_,
+    le_antisymm (by simpa using Matrix.rank_le_card_height R) ?_⟩
+  · simpa [ha] using Matrix.rank_submatrix_le A id cols
+  · simpa [hl] using Matrix.rank_submatrix_le L id (fun j => (0,j))
+  · simpa [hr] using Matrix.rank_submatrix_le R id (fun i => (0,i))
+
 /-- The input blocks must be disjoint to interpret this restriction as
 mixed coefficients. The matrix rank inequality itself needs no restriction. -/
 theorem mixedQuadratic_rank_le [Fintype ι] [Fintype L] [Fintype R]
@@ -261,6 +355,168 @@ def slotHeight [Fintype ι] (p : TupleProgram r t ι) : ℕ :=
 theorem slotHeight_le_iff [Fintype ι] (p : TupleProgram r t ι) (n : ℕ) :
     slotHeight p ≤ n ↔ ∀ k, ‖slotValue p k‖ ≤ (n : ℝ) := by
   simp [slotHeight, Finset.sup_le_iff, Nat.ceil_le]
+
+/-- Outputs attainable using only slots of magnitude at most the given height. -/
+def boundedCoordinates [Fintype ι] (n : ℕ) : Set (ι × DegreeBox r t → ℂ) :=
+  coordinates '' {p : TupleProgram r t ι | slotHeight p ≤ n}
+
+theorem isCompact_boundedCoordinates [Fintype ι] (n : ℕ) :
+    IsCompact (boundedCoordinates (r := r) (t := t) (ι := ι) n) := by
+  convert isCompact_boundedSlotImage r t ι n using 1
+  ext c
+  constructor
+  · rintro ⟨p, hp, rfl⟩
+    refine ⟨slotValue p, ?_, ?_⟩
+    · intro k _
+      simpa [Metric.mem_closedBall, dist_zero_right] using (slotHeight_le_iff p n).mp hp k
+    · funext ⟨i,e⟩
+      rw [slotChart_apply]
+      exact (output_coefficient_polynomial p i (boxExponent e)).symm
+  · rintro ⟨x, hx, rfl⟩
+    refine ⟨tupleOfSlots x, (slotHeight_le_iff _ _).2 fun k => ?_, rfl⟩
+    simpa [slotValue_tupleOfSlots, Metric.mem_closedBall, dist_zero_right] using
+      hx k (Set.mem_univ k)
+
+theorem boundedCoordinates_nonempty [Fintype ι] (n : ℕ) :
+    (boundedCoordinates (r := r) (t := t) (ι := ι) n).Nonempty :=
+  ⟨_, tupleOfSlots 0, (slotHeight_le_iff _ _).2 (by simp [slotValue_tupleOfSlots]), rfl⟩
+
+/-- Best attainable error in the finite coefficient sup norm at a fixed slot height. -/
+def boundedSlotError [Fintype ι] (n : ℕ) (c : ι × DegreeBox r t → ℂ) : ℝ :=
+  Metric.infDist c (boundedCoordinates n)
+
+theorem boundedSlotError_attained [Fintype ι] (n : ℕ) (c : ι × DegreeBox r t → ℂ) :
+    ∃ p : TupleProgram r t ι, slotHeight p ≤ n ∧
+      boundedSlotError n c = dist c (coordinates p) := by
+  obtain ⟨_, ⟨p,hp,rfl⟩, he⟩ :=
+    (isCompact_boundedCoordinates (r := r) (t := t) (ι := ι) n).exists_infDist_eq_dist
+      (boundedCoordinates_nonempty n) c
+  exact ⟨p,hp,he⟩
+
+theorem boundedSlotError_le_iff [Fintype ι] (n : ℕ) (c : ι × DegreeBox r t → ℂ) (ε : ℝ) :
+    boundedSlotError n c ≤ ε ↔
+      ∃ p : TupleProgram r t ι, slotHeight p ≤ n ∧ dist c (coordinates p) ≤ ε := by
+  constructor
+  · intro h
+    obtain ⟨p,hp,he⟩ := boundedSlotError_attained n c
+    exact ⟨p,hp,he ▸ h⟩
+  · rintro ⟨p,hp,he⟩
+    exact (Metric.infDist_le_dist_of_mem (show coordinates p ∈ boundedCoordinates n from
+      ⟨p,hp,rfl⟩)).trans he
+
+theorem boundedSlotError_antitone [Fintype ι] (c : ι × DegreeBox r t → ℂ) :
+    Antitone (fun n => boundedSlotError n c) := by
+  intro n m hnm
+  exact Metric.infDist_le_infDist_of_subset
+    (by rintro _ ⟨p,hp,rfl⟩; exact ⟨p,hp.trans hnm,rfl⟩) (boundedCoordinates_nonempty n)
+
+theorem boundedSlotError_pos [Fintype ι] (n : ℕ) {c : ι × DegreeBox r t → ℂ}
+    (hc : c ∉ exactCoordinates r t ι) : 0 < boundedSlotError n c := by
+  obtain ⟨p,_,hp⟩ := boundedSlotError_attained n c
+  rw [hp, dist_pos]
+  exact fun he => hc ⟨p,he.symm⟩
+
+theorem mem_border_iff_boundedSlotError [Fintype ι] (c : ι × DegreeBox r t → ℂ) :
+    c ∈ euclideanBorder r t ι ↔ ∀ ε > 0, ∃ n, boundedSlotError n c ≤ ε := by
+  change c ∈ closure (Set.range (@coordinates r t ι)) ↔ _
+  rw [Metric.mem_closure_iff]
+  constructor
+  · intro h ε he
+    obtain ⟨_, ⟨p,rfl⟩,hp⟩ := h ε he
+    exact ⟨slotHeight p, (boundedSlotError_le_iff _ _ _).2 ⟨p,le_rfl,hp.le⟩⟩
+  · intro h ε he
+    obtain ⟨n,hn⟩ := h (ε/2) (half_pos he)
+    obtain ⟨p,_,hp⟩ := (boundedSlotError_le_iff n c _).1 hn
+    exact ⟨coordinates p, ⟨p,rfl⟩, hp.trans_lt (half_lt_self he)⟩
+
+private theorem slot_eval_smul (z : ℂ) (a : AffineForm r t) (v : Fin t → Polynomials r) :
+    (z • a).eval v = z • a.eval v := by
+  simp [AffineForm.eval, smul_smul, Finset.smul_sum, Pi.smul_apply]
+
+/-- Reciprocal operand scaling changes the two last-stage forms and preserves
+the whole register vector, so it also preserves every unmodified readout. -/
+theorem scale_last_registers (p : Program r t) (a b : AffineForm r t)
+    {z : ℂ} (hz : z ≠ 0) :
+    (p.push (z • a) (z⁻¹ • b)).registers = (p.push a b).registers := by
+  simp only [Program.registers, slot_eval_smul, smul_eq_C_mul]
+  congr 1
+  calc
+    _ = C (z * z⁻¹) * (a.eval p.registers * b.eval p.registers) := by rw [map_mul]; ring
+    _ = _ := by simp [mul_inv_cancel₀ hz]
+
+theorem scale_last_slots (p : Program r t) (a b : AffineForm r t) (z : ℂ)
+    (g : ι → AffineForm r (t+1)) (k : Fin (1 + (r+t))) :
+    let q : TupleProgram r (t+1) ι := ⟨p.push (z • a) (z⁻¹ • b),g⟩
+    slotValue q (.inl ⟨Fin.last t,false,k⟩) = z * a k ∧
+      slotValue q (.inl ⟨Fin.last t,true,k⟩) = z⁻¹ * b k := by
+  simp [slotValue, operands, Fin.lastCases_last, Pi.smul_apply]
+
+theorem exactCoordinates_unbounded_witnesses [Fintype ι]
+    {c : ι × DegreeBox r (t+1) → ℂ} (hc : c ∈ exactCoordinates r (t+1) ι) (n : ℕ) :
+    ∃ q : TupleProgram r (t+1) ι, coordinates q = c ∧ n < slotHeight q := by
+  obtain ⟨⟨p,g⟩,rfl⟩ := hc
+  cases p with
+  | push p a b =>
+    by_cases hb : b = 0
+    · subst b
+      let z : ℂ := ((n : ℝ) + 1 : ℝ)
+      let q : TupleProgram r (t+1) ι := ⟨p.push (fun _ => z) 0,g⟩
+      have hr : q.program.registers = (p.push a 0).registers := by
+        simp [q, Program.registers, AffineForm.eval]
+      refine ⟨q, ?_, lt_of_not_ge fun hn => ?_⟩
+      · funext ⟨i,e⟩
+        change (AffineForm.eval (g i) q.program.registers).coeff _ =
+          (AffineForm.eval (g i) (p.push a 0).registers).coeff _
+        rw [hr]
+      · have he := (slotHeight_le_iff q n).1 hn (.inl ⟨Fin.last t,false,0⟩)
+        have hzn : ‖z‖ = (n : ℝ)+1 := by
+          rw [Complex.norm_real, Real.norm_of_nonneg (by positivity)]
+        simp only [q, slotValue, operands, Fin.lastCases_last] at he
+        rw [hzn] at he
+        linarith
+    · obtain ⟨k,hk⟩ : ∃ k, b k ≠ 0 := by
+        by_contra! h
+        exact hb (funext h)
+      let x : ℝ := ((n : ℝ)+1)/‖b k‖
+      have hx : 0 < x := by dsimp [x]; positivity
+      have hz : (x : ℂ) ≠ 0 := by exact_mod_cast hx.ne'
+      let q : TupleProgram r (t+1) ι := ⟨p.push ((x : ℂ)⁻¹ • a) ((x : ℂ) • b),g⟩
+      have hr : q.program.registers = (p.push a b).registers := by
+        simpa only [inv_inv] using scale_last_registers p a b (inv_ne_zero hz)
+      refine ⟨q, ?_, lt_of_not_ge fun hn => ?_⟩
+      · funext ⟨i,e⟩
+        change (AffineForm.eval (g i) q.program.registers).coeff _ =
+          (AffineForm.eval (g i) (p.push a b).registers).coeff _
+        rw [hr]
+      · have he := (slotHeight_le_iff q n).1 hn (.inl ⟨Fin.last t,true,k⟩)
+        simp only [q, slotValue, operands, Fin.lastCases_last, Pi.smul_apply, smul_eq_mul] at he
+        rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hx.le] at he
+        dsimp [x] at he
+        rw [div_mul_cancel₀ _ (norm_ne_zero_iff.mpr hk)] at he
+        linarith
+
+theorem exactCoordinates_mem_slotEscape [Fintype ι]
+    {c : ι × DegreeBox r (t+1) → ℂ} (hc : c ∈ exactCoordinates r (t+1) ι) :
+    c ∈ CRT.Escape.locus (@coordinates r (t+1) ι) slotHeight := by
+  apply (CRT.Escape.mem_locus_iff _ _ _).mpr
+  intro U _ hU n
+  obtain ⟨q,rfl,hq⟩ := exactCoordinates_unbounded_witnesses hc n
+  exact ⟨q,hU,hq⟩
+
+theorem boundedSlotError_zero_iff [Fintype ι] (n : ℕ) (c : ι × DegreeBox r t → ℂ) :
+    boundedSlotError n c = 0 ↔ c ∈ boundedCoordinates n :=
+  ((isCompact_boundedCoordinates (r := r) (t := t) (ι := ι) n).isClosed.mem_iff_infDist_zero
+    (boundedCoordinates_nonempty n)).symm
+
+/-- Zero slots give an exact point with zero intrinsic error and
+arbitrarily high witnesses at each positive product budget. -/
+theorem zero_slotChart_control [Fintype ι] :
+    boundedSlotError 0 (slotChart r (t+1) ι 0) = 0 ∧
+      slotChart r (t+1) ι 0 ∈ CRT.Escape.locus (@coordinates r (t+1) ι) slotHeight := by
+  constructor
+  · exact (boundedSlotError_zero_iff _ _).2
+      ⟨tupleOfSlots 0, (slotHeight_le_iff _ _).2 (by simp [slotValue_tupleOfSlots]), rfl⟩
+  · exact exactCoordinates_mem_slotEscape ⟨tupleOfSlots 0,rfl⟩
 
 /-- Every genuine border point is in all high-slot-height tails at the
 same fixed product count. Exact points may also be in those tails. -/
