@@ -104,7 +104,7 @@ actual joint selected state $(p/2,p/2)$.
 For full $W$ the two-product error at integer height $M\ge 1$ satisfies
 
 $$
-\frac{1}{671846400 M^{21}} \le E_2(M,W) \le \frac{1}{4M^6}.
+\frac{1}{165888 M^{14}} \le E_2(M,W) \le \frac{1}{4M^6}.
 $$
 
 The lower estimate holds for every unrestricted two-product witness in the
@@ -121,12 +121,18 @@ output weight consequently has magnitude at least $1/(4K_j)$, where $K_j$
 bounds that generator's entries. Combine the two output rows to cancel
 generator $j$. The resulting matrix has rank at most two, even when the
 effective readout matrix is singular. The same combination of the target
-rows has a three-by-three minor with determinant $-a^3$, where $|a|$ is
-the magnitude of the selected second output weight. Entrywise perturbation
-and the determinant expansion give $|a|^3\le 1800B_j^3 E$, with $B_j$ the
-weight bound and $E$ the witness error. Keeping $B_j$ and $K_j$ paired gives
-$B_jK_j\le 18M^7$. The large-error case follows from $M\ge 1$. Optimality
-of either exponent remains open.
+rows has two transposed blocks of the form
+$\left(\begin{smallmatrix}b&a\\a&0\end{smallmatrix}\right)$.
+Solving against a normalized kernel vector of the actual matrix gives
+$|a|^2\le 4(|a|+|b|)\delta$, where $\delta$ bounds the coefficient
+perturbation of its polarization. The paired bound $B_jK_j\le 18M^7$
+then yields the exponent 14. The previous exponent-21 inequality still
+follows. The effective readout determinant equals the raw readout
+determinant, and the cubic part of each output is the newest raw readout
+weight times $A(cV+dU)$, where $A$ is the first quadratic generator,
+$U,V$ are the second operands' effective linear parts and $c,d$ their
+register weights. The unrestricted exponent 6 remains open.
+[Lean source](../../../lean/CRT/Algebraic/Deformation/Lifting/FullWResources.lean)
 
 For homogeneous quadrics the shared budget is a property of the spanned
 subspace. It is monotone under inclusion, bounds the dimension and half the
@@ -164,3 +170,57 @@ translate of a subspace of a finite-dimensional real inner product space.
 The proof uses orthogonal reconstruction for the map
 $s\mapsto (s,As)$ from the translating subspace into the product with its
 squared norm.
+
+
+## Truncated multiplication
+
+For $n\ge 1$, the target has $n$ complex polynomial outputs
+
+$$
+q_i=\sum_{j+k=i}x_jy_k,\qquad 0\le i<n.
+$$
+
+At $n=2$ this is full $W$ with the outputs reversed. The unrestricted
+exact product count is $2n-1$. The upper witness evaluates at the
+$(2n-1)$st roots of unity and recovers coefficients by the finite
+geometric sum. For the lower bound the common quadratic readout weights
+span the output space, as witnessed by the $x_0y_i$ coefficients.
+An output functional annihilates $n-1$ generator weights while taking
+value one on the last output coordinate vector. The contracted mixed
+matrix is anti-triangular with a unit anti-diagonal. For full outputs the
+polarization has rank $2n$, and each surviving product contributes
+rank at most two. This argument uses the quadratic parts of actual
+sequential programs, including programs with higher-degree intermediates.
+
+The full Euclidean border count is $n$ in every common box retaining
+quadratics. The border witnesses have purely quadratic outputs, and the
+lower bound uses the closed identity minor on the coefficients $x_0y_i$.
+Using $n$ roots at radius $\rho>0$ produces the wrapped coefficients
+$q_i+\rho^n q_{i+n}$, with $q_{i+n}$ given by the untruncated convolution.
+Taking $\rho$ to zero gives the border witness. The exact box lower bound
+applies when the box retains the full degree bound of the competitor.
+The exact–border gap is $n-1$ and the ratio $2-1/n$ tends to two.
+
+For the mixed projection the contraction gives rank $n$, and each
+surviving product still contributes rank at most two. The exact lower
+bound is $n-1+\lceil n/2\rceil$. Explicit rank-two matrix decompositions
+reach it at $n=3$ and $n=4$, with four and five products respectively.
+The mixed border count is $n$, certified by the wrapped family and a
+closed rank condition on the identity block.
+
+For $M\ge 1$ and $0<\rho\le 1$, balance the two operands and the
+readout in the wrapped family. Whenever
+
+$$
+1\le M^3\rho^{n-1},
+$$
+
+all actual slots are bounded by $M$ and the full coefficient error is
+at most $\rho^n$. This gives an upper estimate on the height for parallel
+programs, using a separated witness. A matching parallel lower estimate
+for general $n$ and the general mixed exact minimum remain open here.
+
+The evaluation argument uses classical polynomial interpolation. The
+Astra audit supplied the quantitative proof leads used here. The checked
+results concern multiplication counts and complex slot magnitudes.
+[Lean source](../../../lean/CRT/Algebraic/Deformation/Lifting/TruncatedMultiplication.lean) · [Astra audit, F1–F2](../../research/audits/2026-12-12-codex-71c9-1406.md) · [Comparative review](https://github.com/barriecooper/computational-representation-theory/pull/273#issuecomment-7654789477)

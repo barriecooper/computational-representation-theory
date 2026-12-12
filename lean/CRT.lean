@@ -211,6 +211,7 @@ public import CRT.Algebraic.Deformation.Lifting.SharedBoundary
 public import CRT.Algebraic.Deformation.Lifting.BoundaryComposition
 public import CRT.Algebraic.Deformation.Lifting.JointQuadraticResources
 public import CRT.Algebraic.Deformation.Lifting.FullWResources
+public import CRT.Algebraic.Deformation.Lifting.TruncatedMultiplication
 public import CRT.Algebraic.Deformation.Lifting.ProgramRankArc
 public import CRT.Algebraic.Deformation.Lifting.SingularSchur
 public import CRT.Algebraic.Deformation.Lifting.StagedSchur

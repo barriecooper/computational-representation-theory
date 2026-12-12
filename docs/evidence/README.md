@@ -1,5 +1,11 @@
 # Evidence index
 
+Issue #275 checks actual complex truncated multiplication in Lean. The full
+and mixed border certificates use the Euclidean coefficient topology,
+and the full projected-box exact lower bound requires support for the
+competitor's degree bound. The height certificate uses raw slot magnitudes.
+[Mathematical scope](../mathematics/incidence/observable-geometry-and-resources.md#truncated-multiplication) · [Statements](../../lean/statements/incidence.md#truncated-multiplication) · [Issue #275](https://github.com/barriecooper/computational-representation-theory/issues/275)
+
 Use this record to trace checked claims to their accepted revisions and to distinguish source inspection, review and pinned verification. Browse the [mathematical topics](../mathematics/README.md) for exposition and the [research notebook](../research/notebook/README.md) for dated decisions. [Documentation guide](../README.md)
 
 ## Lifting and coefficient geometry

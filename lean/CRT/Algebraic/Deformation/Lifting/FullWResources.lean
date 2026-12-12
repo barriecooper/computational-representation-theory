@@ -429,16 +429,103 @@ private theorem targetW_second_entry : quadraticPolarization (targetW 1) 0 2 = 1
   rw [BilinearTensor.tensorPolynomial_mixed]
   norm_num [BilinearTensor.W]
 
+
+private theorem fullW_pencil_matrix (w : Fin 2 → ℂ) :
+    quadraticPolarization (∑ i, w i • targetW i) =
+      !![0,0,w 1,w 0; 0,0,w 0,0; w 1,w 0,0,0; w 0,0,0,0] := by
+  have hl (j : Fin 4) := isHomogeneous_X ℂ j
+  ext u v
+  change polarization (homogeneousComponent 2 (∑ i, w i • targetW i)) u v = _
+  rw [Fin.sum_univ_two,map_add,map_smul,map_smul,
+    homogeneousComponent_eq_self (targetW_homogeneous 0),
+    homogeneousComponent_eq_self (targetW_homogeneous 1)]
+  simp only [targetW_formula,map_add,map_smul,Matrix.add_apply,Matrix.smul_apply,smul_eq_mul]
+  rw [polarization_mul_linear (hl 0) (hl 3),polarization_mul_linear (hl 1) (hl 2),
+    polarization_mul_linear (hl 0) (hl 2)]
+  fin_cases u <;> fin_cases v <;> norm_num [Pi.single_apply,Fin.ext_iff]
+
+/-- The block inverse of the full W pencil yields a square-root
+stability estimate for any singular perturbation in the entrywise norm. -/
+theorem fullW_pencil_kernel_stability (w : Fin 2 → ℂ) (D : Matrix (Fin 4) (Fin 4) ℂ)
+    (δ : ℝ) (hδ : 0 ≤ δ) (hD : D.det = 0)
+    (he : ∀ i j, ‖quadraticPolarization (∑ a, w a • targetW a) i j - D i j‖ ≤ δ) :
+    ‖w 0‖^2 ≤ 4*(‖w 0‖+‖w 1‖)*δ := by
+  obtain ⟨v,hv,hDv⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr hD
+  let A := quadraticPolarization (∑ a, w a • targetW a)
+  let y := A *ᵥ v
+  let E := 4*δ*‖v‖
+  have hy (i : Fin 4) : ‖y i‖ ≤ E := by
+    have hy' : y = (A-D) *ᵥ v := by
+      rw [Matrix.sub_mulVec,hDv,sub_zero]
+    rw [hy',Matrix.mulVec, dotProduct]
+    calc
+      _ ≤ ∑ j : Fin 4, ‖(A-D) i j * v j‖ := norm_sum_le _ _
+      _ ≤ ∑ _ : Fin 4, δ*‖v‖ := by
+        apply Finset.sum_le_sum
+        intro j _
+        rw [norm_mul,Matrix.sub_apply]
+        exact mul_le_mul (he i j) (norm_le_pi_norm v j) (norm_nonneg _) hδ
+      _ = E := by simp [E]; ring
+  have hy0 : y 0 = w 1*v 2 + w 0*v 3 := by
+    change (A *ᵥ v) 0 = _
+    rw [show A = _ from fullW_pencil_matrix w, Matrix.mulVec,dotProduct,Fin.sum_univ_four]
+    simp
+  have hy1 : y 1 = w 0*v 2 := by
+    change (A *ᵥ v) 1 = _
+    rw [show A = _ from fullW_pencil_matrix w, Matrix.mulVec,dotProduct,Fin.sum_univ_four]
+    simp
+  have hy2 : y 2 = w 1*v 0 + w 0*v 1 := by
+    change (A *ᵥ v) 2 = _
+    rw [show A = _ from fullW_pencil_matrix w, Matrix.mulVec,dotProduct,Fin.sum_univ_four]
+    simp
+  have hy3 : y 3 = w 0*v 0 := by
+    change (A *ᵥ v) 3 = _
+    rw [show A = _ from fullW_pencil_matrix w, Matrix.mulVec,dotProduct,Fin.sum_univ_four]
+    simp
+  have bound (i j : Fin 4) : ‖w 0*y i - w 1*y j‖ ≤ (‖w 0‖+‖w 1‖)*E := by
+    calc
+      _ ≤ ‖w 0*y i‖ + ‖w 1*y j‖ := norm_sub_le _ _
+      _ ≤ ‖w 0‖*E + ‖w 1‖*E := by
+        simp only [norm_mul]
+        exact add_le_add (mul_le_mul_of_nonneg_left (hy i) (norm_nonneg _))
+          (mul_le_mul_of_nonneg_left (hy j) (norm_nonneg _))
+      _ = _ := by ring
+  have hs (i : Fin 4) : ‖(w 0)^2*v i‖ ≤ (‖w 0‖+‖w 1‖)*E := by
+    fin_cases i
+    · change ‖(w 0)^2*v 0‖ ≤ _
+      rw [show (w 0)^2*v 0 = w 0*y 3 by rw [hy3]; ring,norm_mul]
+      exact (mul_le_mul_of_nonneg_left (hy 3) (norm_nonneg _)).trans (by
+        apply mul_le_mul_of_nonneg_right _ (by positivity)
+        exact le_add_of_nonneg_right (norm_nonneg _))
+    · change ‖(w 0)^2*v 1‖ ≤ _
+      rw [show (w 0)^2*v 1 = w 0*y 2 - w 1*y 3 by rw [hy2,hy3]; ring]
+      exact bound 2 3
+    · change ‖(w 0)^2*v 2‖ ≤ _
+      rw [show (w 0)^2*v 2 = w 0*y 1 by rw [hy1]; ring,norm_mul]
+      exact (mul_le_mul_of_nonneg_left (hy 1) (norm_nonneg _)).trans (by
+        apply mul_le_mul_of_nonneg_right _ (by positivity)
+        exact le_add_of_nonneg_right (norm_nonneg _))
+    · change ‖(w 0)^2*v 3‖ ≤ _
+      rw [show (w 0)^2*v 3 = w 0*y 0 - w 1*y 1 by rw [hy0,hy1]; ring]
+      exact bound 0 1
+  have hnorm : ‖(w 0)^2 • v‖ ≤ (‖w 0‖+‖w 1‖)*E :=
+    (pi_norm_le_iff_of_nonneg (by positivity)).2 hs
+  rw [norm_smul,norm_pow] at hnorm
+  apply le_of_mul_le_mul_right _ (norm_pos_iff.mpr hv)
+  calc
+    _ ≤ _ := hnorm
+    _ = _ := by dsimp [E]; ring
 /-- Quantitative two-generator obstruction with separate bounds on the
 effective output weights and the generator entries. -/
-theorem fullW_bounded_generators_barrier
+private theorem fullW_bounded_generators_estimates
     (A G : Fin 2 → Matrix (Fin 4) (Fin 4) ℂ) (c : Fin 2 → Fin 2 → ℂ)
     (B K : Fin 2 → ℝ) (ε : ℝ) (hB : ∀ j, 0 ≤ B j) (hK : ∀ j, 0 < K j) (hε : 0 ≤ ε) (hsmall : ε ≤ 1/4)
     (hc : ∀ i j, ‖c i j‖ ≤ B j) (hG : ∀ j u v, ‖G j u v‖ ≤ K j)
     (hr : ∀ j, (G j).rank ≤ 2)
     (ha : ∀ i, A i = c i 0 • G 0 + c i 1 • G 1)
     (he : ∀ i u v, ‖quadraticPolarization (targetW i) u v - A i u v‖ ≤ 2*ε) :
-    ∃ j, (1/(4*K j))^3 ≤ 1800*(B j)^3*ε := by
+    ∃ j, (1/(4*K j))^3 ≤ 1800*(B j)^3*ε ∧
+      (1/(4*K j))^2 ≤ 32*(B j)^2*ε := by
   have entry : 1/2 ≤ ‖A 1 0 2‖ := by
     have herr := he 1 0 2
     rw [targetW_second_entry] at herr
@@ -511,7 +598,31 @@ theorem fullW_bounded_generators_barrier
     calc
       _ ≤ 18*(5*(B j))^2*(4*(B j)*ε) := by gcongr
       _ = _ := by ring
-  exact ⟨j,(pow_le_pow_left₀ (by positivity) hj 3).trans (hminor.trans hh)⟩
+  have hD : D.det = 0 := by
+    by_contra hn
+    rw [Matrix.rank_of_det_ne_zero hn,Fintype.card_fin] at hrD
+    omega
+  have hker := fullW_pencil_kernel_stability w D (4 * B j * ε) hδ hD hnear
+  have hb2 : ‖w 0‖^2 ≤ 32*(B j)^2*ε := by
+    calc
+      _ ≤ 4*(‖w 0‖+‖w 1‖)*(4*B j*ε) := hker
+      _ ≤ 4*(B j + B j)*(4*B j*ε) := by gcongr; exact hw 0; exact hw 1
+      _ = _ := by ring
+  exact ⟨j,(pow_le_pow_left₀ (by positivity) hj 3).trans (hminor.trans hh),
+    (pow_le_pow_left₀ (by positivity) hj 2).trans hb2⟩
+
+/-- Quantitative two-generator obstruction with separate bounds on the
+effective output weights and the generator entries. -/
+theorem fullW_bounded_generators_barrier
+    (A G : Fin 2 → Matrix (Fin 4) (Fin 4) ℂ) (c : Fin 2 → Fin 2 → ℂ)
+    (B K : Fin 2 → ℝ) (ε : ℝ) (hB : ∀ j, 0 ≤ B j) (hK : ∀ j, 0 < K j) (hε : 0 ≤ ε) (hsmall : ε ≤ 1/4)
+    (hc : ∀ i j, ‖c i j‖ ≤ B j) (hG : ∀ j u v, ‖G j u v‖ ≤ K j)
+    (hr : ∀ j, (G j).rank ≤ 2)
+    (ha : ∀ i, A i = c i 0 • G 0 + c i 1 • G 1)
+    (he : ∀ i u v, ‖quadraticPolarization (targetW i) u v - A i u v‖ ≤ 2*ε) :
+    ∃ j, (1/(4*K j))^3 ≤ 1800*(B j)^3*ε := by
+  obtain ⟨j,hj,_⟩ := fullW_bounded_generators_estimates A G c B K ε hB hK hε hsmall hc hG hr ha he
+  exact ⟨j,hj⟩
 
 private theorem fullW_polarization_error (p : TupleProgram 4 2 (Fin 2)) (i : Fin 2) (u v : Fin 4) :
     ‖quadraticPolarization (targetW i) u v - quadraticPolarization (p.output i) u v‖ ≤
@@ -541,9 +652,9 @@ private theorem fullW_polarization_error (p : TupleProgram 4 2 (Fin 2)) (i : Fin
 
 /-- A uniform inverse-power bound for every actual unrestricted
 two-product witness in the full degree-four coefficient sup norm. -/
-theorem fullW_witness_error_lower (p : TupleProgram 4 2 (Fin 2)) (M : ℕ) (hM : 1 ≤ M)
+theorem fullW_witness_error_lower_fourteen (p : TupleProgram 4 2 (Fin 2)) (M : ℕ) (hM : 1 ≤ M)
     (h : slotHeight p ≤ M) :
-    1 / (671846400 * (M : ℝ)^21) ≤
+    1 / (165888 * (M : ℝ)^14) ≤
       dist (BilinearTensor.encodeTensor 2 BilinearTensor.W) (coordinates p) := by
   let ε := dist (BilinearTensor.encodeTensor 2 BilinearTensor.W) (coordinates p)
   have hε : 0 ≤ ε := dist_nonneg
@@ -590,27 +701,50 @@ theorem fullW_witness_error_lower (p : TupleProgram 4 2 (Fin 2)) (M : ℕ) (hM :
     obtain ⟨c,hc,ha⟩ := hweights
     have hB (j : Fin 2) : 0 ≤ B j := by unfold B; split <;> positivity
     have hK (j : Fin 2) : 0 < K j := by unfold K; split <;> positivity
-    obtain ⟨j,hb⟩ := fullW_bounded_generators_barrier A G c B K ε
+    obtain ⟨j,_,hb⟩ := fullW_bounded_generators_estimates A G c B K ε
       hB hK hε hsmall hc (twoProduct_generator_bound p M hM h)
       (one_generator_rank p.program) ha (fullW_polarization_error p)
     rw [div_pow, one_pow, div_le_iff₀ (by positivity)] at hb
-    change 1 / (671846400 * (M : ℝ)^21) ≤ ε
+    change 1 / (165888 * (M : ℝ)^14) ≤ ε
     rw [div_le_iff₀ (by positivity)]
-    have hfactor : 1800*(B j)^3*ε*(4*K j)^3 ≤ (671846400 * (M : ℝ)^21) * ε := by
+    have hfactor : 32*(B j)^2*ε*(4*K j)^2 ≤ (165888 * (M : ℝ)^14) * ε := by
       fin_cases j
-      · change 1800*(M : ℝ)^3*ε*(4*(18*(M : ℝ)^6))^3 ≤ _
+      · change 32*(M : ℝ)^2*ε*(4*(18*(M : ℝ)^6))^2 ≤ _
         ring_nf
         exact le_rfl
-      · change 1800*(5*(M : ℝ)^5)^3*ε*(4*(2*(M : ℝ)^2))^3 ≤ _
-        have hn : 0 ≤ (M : ℝ)^21*ε := by positivity
+      · change 32*(5*(M : ℝ)^5)^2*ε*(4*(2*(M : ℝ)^2))^2 ≤ _
+        have hn : 0 ≤ (M : ℝ)^14*ε := by positivity
         nlinarith only [hn]
     rw [mul_comm ε]
     exact hb.trans hfactor
-  · change 1 / (671846400 * (M : ℝ)^21) ≤ ε
-    have hden : 4 ≤ 671846400 * (M : ℝ)^21 := by
-      have hpow : 1 ≤ (M : ℝ)^21 := one_le_pow₀ hm
+  · change 1 / (165888 * (M : ℝ)^14) ≤ ε
+    have hden : 4 ≤ 165888 * (M : ℝ)^14 := by
+      have hpow : 1 ≤ (M : ℝ)^14 := one_le_pow₀ hm
       linarith
     exact (one_div_le_one_div_of_le (by norm_num) hden).trans (le_of_lt (lt_of_not_ge hsmall))
+
+/-- A uniform inverse-power bound for every actual unrestricted
+two-product witness in the full degree-four coefficient sup norm. -/
+theorem fullW_witness_error_lower (p : TupleProgram 4 2 (Fin 2)) (M : ℕ) (hM : 1 ≤ M)
+    (h : slotHeight p ≤ M) :
+    1 / (671846400 * (M : ℝ)^21) ≤
+      dist (BilinearTensor.encodeTensor 2 BilinearTensor.W) (coordinates p) := by
+  have hm : 1 ≤ (M : ℝ) := by exact_mod_cast hM
+  have hden : 165888 * (M : ℝ)^14 ≤ 671846400 * (M : ℝ)^21 := by
+    rw [show (21 : ℕ) = 14+7 by decide,pow_add]
+    have hp : 1 ≤ (M : ℝ)^7 := one_le_pow₀ hm
+    calc
+      _ ≤ 671846400 * (M : ℝ)^14 := by gcongr; norm_num
+      _ ≤ _ := by nlinarith [mul_nonneg (show 0 ≤ (M : ℝ)^14 by positivity) (sub_nonneg.mpr hp)]
+  exact (one_div_le_one_div_of_le (by positivity) hden).trans
+    (fullW_witness_error_lower_fourteen p M hM h)
+
+theorem fullW_boundedSlotError_lower_fourteen (M : ℕ) (hM : 1 ≤ M) :
+    1 / (165888 * (M : ℝ)^14) ≤
+      boundedSlotError M (BilinearTensor.encodeTensor 2 BilinearTensor.W) := by
+  obtain ⟨p,hp,he⟩ := boundedSlotError_attained M (BilinearTensor.encodeTensor 2 BilinearTensor.W)
+  rw [he]
+  exact fullW_witness_error_lower_fourteen p M hM hp
 
 theorem fullW_boundedSlotError_lower (M : ℕ) (hM : 1 ≤ M) :
     1 / (671846400 * (M : ℝ)^21) ≤
@@ -826,6 +960,78 @@ theorem fullW_boundedSlotError_le (n : ℕ) (hn : 1 ≤ n) :
       rw [Complex.norm_real, Real.norm_of_nonneg hd]
       dsimp [d,R]
       ring
+
+/-- The propagation from the older quadratic register to the newer one
+does not change the determinant of the two effective readout weights. -/
+theorem twoProduct_readout_determinant (a b e f μ : ℂ) :
+    (show Matrix (Fin 2) (Fin 2) ℂ from !![a+b*μ,b;e+f*μ,f]).det =
+      (show Matrix (Fin 2) (Fin 2) ℂ from !![a,b;e,f]).det := by
+  rw [Matrix.det_fin_two,Matrix.det_fin_two]
+  change (a+b*μ)*f-b*(e+f*μ) = a*f-b*e
+  ring
+
+private theorem homogeneous_three_mul (a b : Polynomials r) :
+    homogeneousComponent 3 (a*b) =
+      homogeneousComponent 0 a * homogeneousComponent 3 b +
+      homogeneousComponent 1 a * homogeneousComponent 2 b +
+      homogeneousComponent 2 a * homogeneousComponent 1 b +
+      homogeneousComponent 3 a * homogeneousComponent 0 b := by
+  induction a using MvPolynomial.induction_on' with
+  | add a a' ha ha' =>
+    simp only [add_mul,map_add,ha,ha']
+    ring
+  | monomial d c =>
+    induction b using MvPolynomial.induction_on' with
+    | add b b' hb hb' =>
+      simp only [mul_add,map_add,hb,hb']
+      ring
+    | monomial e k =>
+      rw [monomial_mul_monomial]
+      simp only [homogeneousComponent_of_mem (isHomogeneous_monomial c rfl),
+        homogeneousComponent_of_mem (isHomogeneous_monomial k rfl),
+        homogeneousComponent_of_mem (isHomogeneous_monomial (c*k) rfl), map_add Finsupp.degree]
+      split_ifs <;> first | omega | simp [monomial_mul_monomial]
+
+private theorem affine_cubic (f : AffineForm r t) (v : Fin t → Polynomials r) :
+    homogeneousComponent 3 (f.eval v) =
+      ∑ j, C (f (registerSlot j)) * homogeneousComponent 3 (v j) := by
+  rw [← evaluateForm_baseline, evaluateForm_slots]
+  simp only [map_add,map_sum,homogeneousComponent_C_mul]
+  have hc (z : ℂ) : homogeneousComponent 3 (C z : Polynomials r) = 0 := by
+    rw [homogeneousComponent_of_mem (isHomogeneous_C _ _)]
+    norm_num
+  have hx (j : Fin r) : homogeneousComponent 3 (X j : Polynomials r) = 0 := by
+    rw [homogeneousComponent_of_mem (isHomogeneous_X ℂ j)]
+    norm_num
+  simp [hc,hx]
+
+/-- The cubic part of each full output has a single source: the newest
+register's product of an inherited quadratic term with a linear term. -/
+theorem twoProduct_cubic_output (a b : AffineForm r 0) (c d : AffineForm r 1)
+    (g : ι → AffineForm r 2) (i : ι) :
+    let p := Program.empty.push a b
+    let q : TupleProgram r 2 ι := ⟨p.push c d,g⟩
+    let A := homogeneousComponent 2 (p.registers 0)
+    let U := homogeneousComponent 1 (c.eval p.registers)
+    let V := homogeneousComponent 1 (d.eval p.registers)
+    homogeneousComponent 3 (q.output i) =
+      C (g i (registerSlot 0)) * A *
+        (C (c (registerSlot 0)) * V + C (d (registerSlot 0)) * U) := by
+  let p := Program.empty.push a b
+  change homogeneousComponent 3 ((g i).eval (p.push c d).registers) = _
+  have hc : homogeneousComponent 3 (c.eval p.registers) = 0 :=
+    homogeneousComponent_eq_zero _ _ ((p.output_degree_le c).trans_lt (by decide))
+  have hd : homogeneousComponent 3 (d.eval p.registers) = 0 :=
+    homogeneousComponent_eq_zero _ _ ((p.output_degree_le d).trans_lt (by decide))
+  have hp : homogeneousComponent 3 (p.registers 0) = 0 :=
+    homogeneousComponent_eq_zero _ _ ((p.register_degree_le 0).trans_lt (by decide))
+  rw [affine_cubic,Fin.sum_univ_two]
+  change C (g i (registerSlot 0)) * homogeneousComponent 3 (c.eval p.registers*d.eval p.registers) +
+    C (g i (registerSlot 1)) * homogeneousComponent 3 (p.registers 0) = _
+  rw [hp,homogeneous_three_mul,hc,hd,affine_quadratic c,affine_quadratic d,
+    Fin.sum_univ_one,Fin.sum_univ_one]
+  dsimp
+  ring
 
 end
 
