@@ -500,10 +500,10 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 
 ### Quantitative W and paired mixed geometry
 
-* `fullW_witness_error_lower` and `fullW_boundedSlotError_lower` give
-  the universal $M^{-21}/671846400$ lower estimate at positive integer
-  slot budgets. `twoProduct_quadratic_weights` and
-  `twoProduct_generator_bound` check the chronology and entry bounds.
+* `fullW_witness_error_lower_fourteen` and `fullW_boundedSlotError_lower_fourteen`
+  give the universal $M^{-14}/165888$ estimate. `fullW_pencil_kernel_stability`,
+  `twoProduct_readout_determinant` and `twoProduct_cubic_output` check the
+  kernel perturbation, readout determinant and cubic extraction.
 * `quadratic_tuple_iff_shared_budget` and
   `sharedQuadraticBudget_dimension_iff` give the generator-space criterion.
   `diagonalQuadraticPencil_minimum` and `diagonalQuadraticPencil_scalar_minimum`
@@ -517,3 +517,15 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
   the separation.
 * `affine_objective_existsUnique` checks existence and uniqueness of
   the induced minimizer on affine translates.
+
+### Truncated multiplication
+
+* `truncated_exact_minimum`, `truncated_box_exact_lower`,
+  `truncated_border_minimum` and `truncated_two_is_W` certify full
+  unrestricted exact and border costs and the dual-number case.
+* `truncated_mixed_lower`, `truncated_three_mixed_minimum`,
+  `truncated_four_mixed_minimum` and `truncated_mixed_border_minimum`
+  cover the actual mixed projection.
+* `truncated_balanced_parallel` checks the actual slot height and coefficient
+  error for the separated wrapped family.
+  [Source](../CRT/Algebraic/Deformation/Lifting/TruncatedMultiplication.lean)

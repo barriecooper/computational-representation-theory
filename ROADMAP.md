@@ -37,6 +37,8 @@
 
 19. **Quantitative W and paired mixed geometry.** Issue #272 bounds the full W error from below by a universal inverse power in slot height, characterizes shared quadratic subspace resources and the paired mixed image, and checks a mixed border obstruction and an induced affine minimizer. The sharp exponent and general higher-budget paired border equations remain open. [Mathematics](docs/mathematics/incidence/observable-geometry-and-resources.md#quantitative-w-and-paired-mixed-generators) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/272)
 
+20. **Truncated multiplication and height bounds.** Issue #275 checks full exact and border costs for every positive length, the mixed border minimum, the general mixed exact lower bound and sharp lengths three and four, and a balanced parallel upper estimate. For full W the universal height exponent improves from 21 to 14. The sharp unrestricted W exponent, general mixed exact minimum and matching parallel lower estimate remain open. [Mathematics](docs/mathematics/incidence/observable-geometry-and-resources.md#truncated-multiplication) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/275)
+
 Codex environment refresh is separate setup work. Keep setup and cache acquisition, cold builds, incremental checks and proof development costs distinct.
 
 ## Current decision map
