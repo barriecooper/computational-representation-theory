@@ -108,11 +108,11 @@ For a real finite-dimensional inner-product space the graph projection
 of a linear map $A$ is obtained by solving the positive normal equation
 with operator $I+A^*A$. The graph of a symmetric map equals its
 alternating annihilator. For a symmetric background $B$ and an
-orthogonal penalty $tP_{K^perp}$ the projections converge in operator
+orthogonal penalty $tP_{K^\perp}$ the projections converge in operator
 norm at reciprocal rate to the relation
-$xin K, f-Bxin K^perp$. The proof allows coupling between the two
+$x\in K, f-Bx\in K^\perp$. The proof allows coupling between the two
 blocks of $B$. A framed system realizes this relation with internal
-reaction force in $K^perp$ and admits exactly the parameters in $K$.
+reaction force in $K^\perp$ and admits exactly the parameters in $K$.
 
 For the actual graph Laplacian the penalty coefficient is the edge
 weight times the sum of the two reciprocal endpoint masses. The

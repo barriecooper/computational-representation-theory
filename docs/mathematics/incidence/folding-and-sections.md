@@ -196,7 +196,7 @@ restriction comparisons, and charged interface solvers remain open.
 
 For the existing real `OverlapComplex` on finite-dimensional inner-product
 spaces, the degree-one Laplacian has energy
-$|d_0^*e|^2+|d_1e|^2$. Its kernel is the intersection of the two
+$\|d_0^*e\|^2+\|d_1e\|^2$. Its kernel is the intersection of the two
 kernels. A cochain decomposes orthogonally into an exact part, a harmonic
 part, and a coexact part. On cocycles the coexact part vanishes. The
 existing quotient by boundaries is linearly equivalent to the harmonic
