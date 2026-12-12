@@ -102,9 +102,11 @@ actual joint selected state $(p/2,p/2)$.
 ## Quantitative W and paired mixed generators
 
 For full $W$ the two-product error at integer height $M\ge 1$ satisfies
+
 $$
 \frac{1}{671846400 M^{21}} \le E_2(M,W) \le \frac{1}{4M^6}.
 $$
+
 The lower estimate holds for every unrestricted two-product witness in the
 full degree-four coefficient sup norm. The first register contributes its
 quadratic part to the second product through the constant parts of its
