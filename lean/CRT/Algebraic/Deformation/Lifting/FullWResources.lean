@@ -42,35 +42,374 @@ private theorem targetW_independent : LinearIndependent ℂ targetW := by
   have hi : i = 0 ∨ i = 1 := by omega
   rcases hi with rfl | rfl <;> assumption
 
+private theorem pencil_minor (w : Fin 2 → ℂ) :
+    (quadraticPolarization (∑ i, w i • targetW i)).submatrix
+      (![0,1,3] : Fin 3 → Fin 4) (![0,2,3] : Fin 3 → Fin 4) =
+        !![0,w 1,w 0; 0,w 0,0; w 0,0,0] := by
+  let rows : Fin 3 → Fin 4 := ![0,1,3]
+  let cols : Fin 3 → Fin 4 := ![0,2,3]
+  change ((quadraticPolarization _).submatrix rows cols) = _
+  have hl (j : Fin 4) := isHomogeneous_X ℂ j
+  have h (u v : Fin 4) :
+      quadraticPolarization (∑ i, w i • targetW i) u v =
+        w 0 * (polarization ((X 0 : Polynomials 4) * X 3) u v +
+          polarization ((X 1 : Polynomials 4) * X 2) u v) +
+        w 1 * polarization ((X 0 : Polynomials 4) * X 2) u v := by
+    unfold quadraticPolarization
+    rw [Fin.sum_univ_two, map_add, map_smul, map_smul,
+      homogeneousComponent_eq_self (targetW_homogeneous 0),
+      homogeneousComponent_eq_self (targetW_homogeneous 1)]
+    simp only [targetW_formula, map_add, map_smul, Matrix.add_apply, Matrix.smul_apply,
+      smul_eq_mul]
+  ext u v
+  change quadraticPolarization (∑ i, w i • targetW i) (rows u) (cols v) = _
+  rw [h, polarization_mul_linear (hl 0) (hl 3), polarization_mul_linear (hl 1) (hl 2),
+    polarization_mul_linear (hl 0) (hl 2)]
+  fin_cases u <;> fin_cases v <;> norm_num [rows, cols, Pi.single_apply, Fin.ext_iff]
+
 private theorem pencil_rank (w : Fin 2 → ℂ) (hw : w 0 ≠ 0) :
     3 ≤ (quadraticPolarization (∑ i, w i • targetW i)).rank := by
   let rows : Fin 3 → Fin 4 := ![0,1,3]
   let cols : Fin 3 → Fin 4 := ![0,2,3]
   let M := (quadraticPolarization (∑ i, w i • targetW i)).submatrix rows cols
-  have hM : M = !![0, w 1, w 0; 0, w 0, 0; w 0, 0, 0] := by
-    have hl (j : Fin 4) := isHomogeneous_X ℂ j
-    have h (u v : Fin 4) :
-        quadraticPolarization (∑ i, w i • targetW i) u v =
-          w 0 * (polarization ((X 0 : Polynomials 4) * X 3) u v +
-            polarization ((X 1 : Polynomials 4) * X 2) u v) +
-          w 1 * polarization ((X 0 : Polynomials 4) * X 2) u v := by
-      unfold quadraticPolarization
-      rw [Fin.sum_univ_two, map_add, map_smul, map_smul,
-        homogeneousComponent_eq_self (targetW_homogeneous 0),
-        homogeneousComponent_eq_self (targetW_homogeneous 1)]
-      simp only [targetW_formula, map_add, map_smul, Matrix.add_apply, Matrix.smul_apply,
-        smul_eq_mul]
-    ext u v
-    change quadraticPolarization (∑ i, w i • targetW i) (rows u) (cols v) = _
-    rw [h, polarization_mul_linear (hl 0) (hl 3), polarization_mul_linear (hl 1) (hl 2),
-      polarization_mul_linear (hl 0) (hl 2)]
-    fin_cases u <;> fin_cases v <;> norm_num [rows, cols, Pi.single_apply, Fin.ext_iff]
+  have hM : M = !![0, w 1, w 0; 0, w 0, 0; w 0, 0, 0] := pencil_minor w
   have hd : M.det ≠ 0 := by
     rw [hM, Matrix.det_fin_three]
     simp [hw]
   have hr := Matrix.rank_submatrix_le (quadraticPolarization (∑ i, w i • targetW i)) rows cols
   change M.rank ≤ _ at hr
   simpa [Matrix.rank_of_det_ne_zero hd] using hr
+
+private theorem product_three_bound {B δ : ℝ} (hB : 0 ≤ B) (hδ : 0 ≤ δ)
+    {a b c x y z : ℂ}
+    (hb : ‖b‖ ≤ B) (hc : ‖c‖ ≤ B)
+    (hx : ‖x‖ ≤ B) (hy : ‖y‖ ≤ B)
+    (hax : ‖a-x‖ ≤ δ) (hby : ‖b-y‖ ≤ δ) (hcz : ‖c-z‖ ≤ δ) :
+    ‖a*b*c-x*y*z‖ ≤ 3*B^2*δ := by
+  rw [show a*b*c-x*y*z = (a-x)*b*c+x*(b-y)*c+x*y*(c-z) by ring]
+  have h₁ : ‖(a-x)*b*c‖ ≤ δ*B*B := by
+    simp only [norm_mul]
+    gcongr
+  have h₂ : ‖x*(b-y)*c‖ ≤ B*δ*B := by
+    simp only [norm_mul]
+    gcongr
+  have h₃ : ‖x*y*(c-z)‖ ≤ B*B*δ := by
+    simp only [norm_mul]
+    gcongr
+  have h := norm_add_le ((a-x)*b*c+x*(b-y)*c) (x*y*(c-z))
+  have h' := norm_add_le ((a-x)*b*c) (x*(b-y)*c)
+  linarith
+
+private theorem det_three_bound {B δ : ℝ} (hB : 0 ≤ B) (hδ : 0 ≤ δ)
+    (A D : Matrix (Fin 3) (Fin 3) ℂ)
+    (hA : ∀ i j, ‖A i j‖ ≤ B) (hD : ∀ i j, ‖D i j‖ ≤ B)
+    (he : ∀ i j, ‖A i j - D i j‖ ≤ δ) :
+    ‖A.det - D.det‖ ≤ 18*B^2*δ := by
+  have prod (i j k l m n : Fin 3) :
+      ‖A i j * A k l * A m n - D i j * D k l * D m n‖ ≤ 3*B^2*δ :=
+    product_three_bound hB hδ (hA k l) (hA m n) (hD i j) (hD k l)
+      (he i j) (he k l) (he m n)
+  let p1 := A 0 0 * A 1 1 * A 2 2 - D 0 0 * D 1 1 * D 2 2
+  have h1 : ‖p1‖ ≤ 3*B^2*δ := prod 0 0 1 1 2 2
+  let p2 := A 0 0 * A 1 2 * A 2 1 - D 0 0 * D 1 2 * D 2 1
+  have h2 : ‖p2‖ ≤ 3*B^2*δ := prod 0 0 1 2 2 1
+  let p3 := A 0 1 * A 1 0 * A 2 2 - D 0 1 * D 1 0 * D 2 2
+  have h3 : ‖p3‖ ≤ 3*B^2*δ := prod 0 1 1 0 2 2
+  let p4 := A 0 1 * A 1 2 * A 2 0 - D 0 1 * D 1 2 * D 2 0
+  have h4 : ‖p4‖ ≤ 3*B^2*δ := prod 0 1 1 2 2 0
+  let p5 := A 0 2 * A 1 0 * A 2 1 - D 0 2 * D 1 0 * D 2 1
+  have h5 : ‖p5‖ ≤ 3*B^2*δ := prod 0 2 1 0 2 1
+  let p6 := A 0 2 * A 1 1 * A 2 0 - D 0 2 * D 1 1 * D 2 0
+  have h6 : ‖p6‖ ≤ 3*B^2*δ := prod 0 2 1 1 2 0
+  rw [show A.det - D.det = p1 - p2 - p3 + p4 + p5 - p6 by
+    simp only [Matrix.det_fin_three, p1,p2,p3,p4,p5,p6]
+    ring]
+  linarith only [norm_sub_le (p1 - p2 - p3 + p4 + p5) p6,
+    norm_add_le (p1 - p2 - p3 + p4) p5, norm_add_le (p1 - p2 - p3) p4,
+    norm_sub_le (p1 - p2) p3, norm_sub_le p1 p2, h1,h2,h3,h4,h5,h6]
+
+/-- Entrywise perturbations of the W pencil cannot make the three-row
+minor vanish unless the weight of its first direction is small. -/
+theorem fullW_pencil_minor_stability (w : Fin 2 → ℂ) (B δ : ℝ)
+    (hB : 0 ≤ B) (hδ : 0 ≤ δ) (hw : ∀ i, ‖w i‖ ≤ B)
+    (D : Matrix (Fin 3) (Fin 3) ℂ) (hz : D.det = 0)
+    (he : ∀ i j, ‖(!![0,w 1,w 0; 0,w 0,0; w 0,0,0] :
+        Matrix (Fin 3) (Fin 3) ℂ) i j - D i j‖ ≤ δ) :
+    ‖w 0‖^3 ≤ 18*(B+δ)^2*δ := by
+  let A : Matrix (Fin 3) (Fin 3) ℂ := !![0,w 1,w 0; 0,w 0,0; w 0,0,0]
+  have ha (i j : Fin 3) : ‖A i j‖ ≤ B := by
+    fin_cases i <;> fin_cases j <;> simp [A,hB,hw]
+  have hd (i j : Fin 3) : ‖D i j‖ ≤ B+δ := by
+    have h := norm_sub_le (A i j) (A i j - D i j)
+    rw [sub_sub_cancel] at h
+    exact h.trans (add_le_add (ha i j) (he i j))
+  have h := det_three_bound (add_nonneg hB hδ) hδ A D
+    (fun i j => (ha i j).trans (le_add_of_nonneg_right hδ)) hd he
+  have det : A.det = -(w 0)^3 := by
+    rw [Matrix.det_fin_three]
+    simp [A]
+    ring
+  simpa only [det,hz,sub_zero,norm_neg,norm_pow] using h
+
+/-- Actual polarization matrices of rank at most two obey the
+quantitative pencil obstruction on the indicated three-by-three minor. -/
+theorem fullW_rank_two_pencil_stability (w : Fin 2 → ℂ) (B δ : ℝ)
+    (hB : 0 ≤ B) (hδ : 0 ≤ δ) (hw : ∀ i, ‖w i‖ ≤ B)
+    (D : Matrix (Fin 4) (Fin 4) ℂ) (hr : D.rank ≤ 2)
+    (he : ∀ i j, ‖quadraticPolarization (∑ a, w a • targetW a) i j - D i j‖ ≤ δ) :
+    ‖w 0‖^3 ≤ 18*(B+δ)^2*δ := by
+  let rows : Fin 3 → Fin 4 := ![0,1,3]
+  let cols : Fin 3 → Fin 4 := ![0,2,3]
+  have hzero : (D.submatrix rows cols).det = 0 := by
+    by_contra hn
+    have hb := (Matrix.rank_submatrix_le D rows cols).trans hr
+    rw [Matrix.rank_of_det_ne_zero hn, Fintype.card_fin] at hb
+    omega
+  apply fullW_pencil_minor_stability w B δ hB hδ hw _ hzero
+  intro i j
+  have hs := congrFun (congrFun (pencil_minor w) i) j
+  change quadraticPolarization (∑ a, w a • targetW a) (rows i) (cols j) = _ at hs
+  rw [← hs]
+  exact he (rows i) (cols j)
+
+private theorem affine_quadratic (f : AffineForm r t) (v : Fin t → Polynomials r) :
+    homogeneousComponent 2 (f.eval v) =
+      ∑ j, C (f (registerSlot j)) * homogeneousComponent 2 (v j) := by
+  rw [← evaluateForm_baseline, evaluateForm_slots]
+  simp only [map_add, map_sum, homogeneousComponent_C_mul]
+  have hc (z : ℂ) : homogeneousComponent 2 (C z : Polynomials r) = 0 := by
+    rw [homogeneousComponent_of_mem (isHomogeneous_C _ _)]
+    norm_num
+  have hx (j : Fin r) : homogeneousComponent 2 (X j : Polynomials r) = 0 := by
+    rw [homogeneousComponent_of_mem (isHomogeneous_X ℂ j)]
+    norm_num
+  simp [hc,hx]
+
+private theorem affine_constant (f : AffineForm r t) (v : Fin t → Polynomials r) :
+    (f.eval v).coeff 0 = f (constantSlot r t) + ∑ j, f (registerSlot j) * (v j).coeff 0 := by
+  change constantCoeff (f.eval v) = f (constantSlot r t) +
+    ∑ j, f (registerSlot j) * constantCoeff (v j)
+  simp only [← eval_zero]
+  rw [← evaluateForm_baseline, evaluateForm_map, evaluateForm_slots]
+  simp
+
+/-- Explicit chronological readout weights of the two quadratic
+generators. The second product's constant parts feed the earlier quadratic
+generator, including when both last operands use the first register. -/
+theorem twoProduct_quadratic_weights (a b : AffineForm r 0) (c d : AffineForm r 1)
+    (g : ι → AffineForm r 2) (i : ι) :
+    let p := Program.empty.push a b
+    let q : TupleProgram r 2 ι := ⟨p.push c d,g⟩
+    let gamma := (c.eval p.registers).coeff 0 * d (registerSlot 0) +
+      c (registerSlot 0) * (d.eval p.registers).coeff 0
+    homogeneousComponent 2 (q.output i) =
+      C (g i (registerSlot 0)) * quadraticGenerators q.program 0 +
+      C (g i (registerSlot 1) + g i (registerSlot 0) * gamma) *
+        quadraticGenerators q.program 1 := by
+  let p := Program.empty.push a b
+  change homogeneousComponent 2 ((g i).eval (p.push c d).registers) = _
+  have hpre : homogeneousComponent 2 (p.registers 0) = quadraticGenerators p 0 := by
+    change homogeneousComponent 2 (a.eval Program.empty.registers * b.eval Program.empty.registers) = _
+    rw [homogeneousComponent_two_mul, affine_quadratic a, affine_quadratic b]
+    simp [quadraticGenerators, p, Program.output]
+  rw [affine_quadratic, Fin.sum_univ_two]
+  change C (g i (registerSlot 0)) * homogeneousComponent 2 (c.eval p.registers * d.eval p.registers) +
+    C (g i (registerSlot 1)) * homogeneousComponent 2 (p.registers 0) = _
+  rw [homogeneousComponent_two_mul, homogeneousComponent_zero, homogeneousComponent_zero,
+    affine_quadratic, affine_quadratic, Fin.sum_univ_one, Fin.sum_univ_one, hpre]
+  change _ = C (g i (registerSlot 0)) *
+    (homogeneousComponent 1 (c.eval p.registers) * homogeneousComponent 1 (d.eval p.registers)) +
+    C (_ + _ * (_ * _ + _ * _)) * quadraticGenerators p 0
+  simp only [map_add,map_mul]
+  ring
+
+/-- At height M, the effective quadratic weights are bounded by M
+and by M plus the contribution from the two inherited constant terms. -/
+theorem twoProduct_effective_weight_bound [Fintype ι]
+    (a b : AffineForm r 0) (c d : AffineForm r 1) (g : ι → AffineForm r 2) (i : ι)
+    (M : ℕ) (hM : 1 ≤ M)
+    (h : slotHeight (⟨(Program.empty.push a b).push c d,g⟩ : TupleProgram r 2 ι) ≤ M) :
+    let p := Program.empty.push a b
+    let gamma := (c.eval p.registers).coeff 0 * d (registerSlot 0) +
+      c (registerSlot 0) * (d.eval p.registers).coeff 0
+    ‖g i (registerSlot 0)‖ ≤ (M : ℝ) ∧
+      ‖g i (registerSlot 1) + g i (registerSlot 0) * gamma‖ ≤ 5 * (M : ℝ)^5 := by
+  let q : TupleProgram r 2 ι := ⟨(Program.empty.push a b).push c d,g⟩
+  have hs := (slotHeight_le_iff q M).1 h
+  have ha (j : Fin (1+(r+0))) : ‖a j‖ ≤ (M : ℝ) := by
+    simpa only [q,slotValue,operands,Fin.lastCases_castSucc,Fin.lastCases_last] using
+      hs (.inl ⟨(Fin.last 0).castSucc,false,j⟩)
+  have hb (j : Fin (1+(r+0))) : ‖b j‖ ≤ (M : ℝ) := by
+    simpa only [q,slotValue,operands,Fin.lastCases_castSucc,Fin.lastCases_last] using
+      hs (.inl ⟨(Fin.last 0).castSucc,true,j⟩)
+  have hc (j : Fin (1+(r+1))) : ‖c j‖ ≤ (M : ℝ) := by
+    simpa only [q,slotValue,operands,Fin.lastCases_last] using hs (.inl ⟨Fin.last 1,false,j⟩)
+  have hd (j : Fin (1+(r+1))) : ‖d j‖ ≤ (M : ℝ) := by
+    simpa only [q,slotValue,operands,Fin.lastCases_last] using hs (.inl ⟨Fin.last 1,true,j⟩)
+  have hg (j : Fin 2) : ‖g i (registerSlot j)‖ ≤ (M : ℝ) := hs (.inr (i,registerSlot j))
+  let p := Program.empty.push a b
+  have hp : ‖(p.registers 0).coeff 0‖ ≤ (M : ℝ)^2 := by
+    change ‖constantCoeff (a.eval Program.empty.registers * b.eval Program.empty.registers)‖ ≤ _
+    rw [map_mul, norm_mul]
+    change ‖(a.eval Program.empty.registers).coeff 0‖ * ‖(b.eval Program.empty.registers).coeff 0‖ ≤ _
+    rw [affine_constant, affine_constant]
+    simp only [Finset.univ_eq_empty, Finset.sum_empty, add_zero, pow_two]
+    gcongr
+    · exact ha _
+    · exact hb _
+  have hR : 1 ≤ (M : ℝ) := by exact_mod_cast hM
+  have hR3 : (M : ℝ) ≤ (M : ℝ)^3 := by
+    nlinarith only [mul_nonneg (show 0 ≤ (M : ℝ) by positivity)
+      (show 0 ≤ (M : ℝ)^2-1 by nlinarith)]
+  have hconst (f : AffineForm r 1) (hf : ∀ j, ‖f j‖ ≤ (M : ℝ)) :
+      ‖(f.eval p.registers).coeff 0‖ ≤ 2 * (M : ℝ)^3 := by
+    rw [affine_constant, Fin.sum_univ_one]
+    have hm : ‖f (registerSlot 0) * (p.registers 0).coeff 0‖ ≤ (M : ℝ)^3 := by
+      rw [norm_mul, pow_succ]
+      calc
+        _ ≤ (M : ℝ) * (M : ℝ)^2 := by gcongr; exact hf _
+        _ = _ := by ring
+    linarith only [norm_add_le (f (constantSlot r 1))
+      (f (registerSlot 0) * (p.registers 0).coeff 0), hf (constantSlot r 1), hm, hR3]
+  refine ⟨hg 0,?_⟩
+  let x := (c.eval p.registers).coeff 0 * d (registerSlot 0)
+  let y := c (registerSlot 0) * (d.eval p.registers).coeff 0
+  change ‖g i (registerSlot 1) + g i (registerSlot 0) * (x+y)‖ ≤ _
+  have hx : ‖x‖ ≤ 2*(M : ℝ)^4 := by
+    rw [show x = _ from rfl, norm_mul]
+    calc
+      _ ≤ (2*(M : ℝ)^3)*(M : ℝ) := by gcongr; exact hconst c hc; exact hd _
+      _ = _ := by ring
+  have hy : ‖y‖ ≤ 2*(M : ℝ)^4 := by
+    rw [show y = _ from rfl, norm_mul]
+    calc
+      _ ≤ (M : ℝ)*(2*(M : ℝ)^3) := by gcongr; exact hc _; exact hconst d hd
+      _ = _ := by ring
+  have hz : ‖x+y‖ ≤ 4*(M : ℝ)^4 := by linarith only [norm_add_le x y,hx,hy]
+  have hprod : ‖g i (registerSlot 0) * (x+y)‖ ≤ 4*(M : ℝ)^5 := by
+    rw [norm_mul]
+    calc
+      _ ≤ (M : ℝ)*(4*(M : ℝ)^4) := by gcongr; exact hg 0
+      _ = _ := by ring
+  have hR5 : (M : ℝ) ≤ (M : ℝ)^5 := by
+    calc
+      (M : ℝ) = (M : ℝ)*1 := by ring
+      _ ≤ (M : ℝ)*(M : ℝ)^4 := by gcongr; exact one_le_pow₀ hR
+      _ = _ := by ring
+  linarith only [norm_add_le (g i (registerSlot 1)) (g i (registerSlot 0) * (x+y)),
+    hg 1,hprod,hR5]
+
+private theorem homogeneous_one_mul (a b : Polynomials r) :
+    homogeneousComponent 1 (a*b) =
+      homogeneousComponent 0 a * homogeneousComponent 1 b +
+      homogeneousComponent 1 a * homogeneousComponent 0 b := by
+  induction a using MvPolynomial.induction_on' with
+  | add a a' ha ha' =>
+    simp only [add_mul,map_add,ha,ha']
+    ring
+  | monomial d c =>
+    induction b using MvPolynomial.induction_on' with
+    | add b b' hb hb' =>
+      simp only [mul_add,map_add,hb,hb']
+      ring
+    | monomial e k =>
+      rw [monomial_mul_monomial]
+      simp only [homogeneousComponent_of_mem (isHomogeneous_monomial c rfl),
+        homogeneousComponent_of_mem (isHomogeneous_monomial k rfl),
+        homogeneousComponent_of_mem (isHomogeneous_monomial (c*k) rfl), map_add Finsupp.degree]
+      split_ifs <;> first | omega | simp [monomial_mul_monomial]
+
+private theorem affine_linear_at_unit (f : AffineForm r t) (v : Fin t → Polynomials r)
+    (i : Fin r) :
+    eval (Pi.single i 1) (homogeneousComponent 1 (f.eval v)) =
+      f (inputSlot t i) + ∑ j, f (registerSlot j) *
+        eval (Pi.single i 1) (homogeneousComponent 1 (v j)) := by
+  classical
+  rw [← evaluateForm_baseline, evaluateForm_slots]
+  simp only [map_add,map_sum,homogeneousComponent_C_mul]
+  have hc (z : ℂ) : homogeneousComponent 1 (C z : Polynomials r) = 0 := by
+    rw [homogeneousComponent_of_mem (isHomogeneous_C _ _)]
+    norm_num
+  simp [hc, homogeneousComponent_eq_self (isHomogeneous_X ℂ _), Pi.single_apply,eq_comm]
+
+private theorem norm_two_products {a b c d : ℂ} {A B : ℝ}
+    (ha : ‖a‖ ≤ A) (hb : ‖b‖ ≤ B) (hc : ‖c‖ ≤ A) (hd : ‖d‖ ≤ B) :
+    ‖a*b+c*d‖ ≤ 2*(A*B) := by
+  have h₁ : ‖a*b‖ ≤ A*B := by rw [norm_mul]; exact mul_le_mul ha hb (norm_nonneg _) ((norm_nonneg _).trans ha)
+  have h₂ : ‖c*d‖ ≤ A*B := by rw [norm_mul]; exact mul_le_mul hc hd (norm_nonneg _) ((norm_nonneg _).trans hc)
+  linarith only [norm_add_le (a*b) (c*d),h₁,h₂]
+
+/-- The newest generator can inherit linear terms through the first
+register. The newest and earlier polarization bounds are 18M⁶ and 2M², respectively. -/
+theorem twoProduct_generator_bound [Fintype ι] (q : TupleProgram r 2 ι)
+    (M : ℕ) (hM : 1 ≤ M) (h : slotHeight q ≤ M) (j : Fin 2) (u v : Fin r) :
+    ‖quadraticPolarization (quadraticGenerators q.program j) u v‖ ≤ (if j = 0 then 18*(M : ℝ)^6 else 2*(M : ℝ)^2) := by
+  obtain ⟨p,g⟩ := q
+  cases p with
+  | push p c d =>
+    cases p with
+    | push p a b =>
+      cases p with
+      | empty =>
+        let p := Program.empty.push a b
+        let q : TupleProgram r 2 ι := ⟨p.push c d,g⟩
+        have hs := (slotHeight_le_iff q M).1 h
+        have ha (s : Fin (1+(r+0))) : ‖a s‖ ≤ (M : ℝ) := by
+          simpa only [q,p,slotValue,operands,Fin.lastCases_castSucc,Fin.lastCases_last] using
+            hs (.inl ⟨(Fin.last 0).castSucc,false,s⟩)
+        have hb (s : Fin (1+(r+0))) : ‖b s‖ ≤ (M : ℝ) := by
+          simpa only [q,p,slotValue,operands,Fin.lastCases_castSucc,Fin.lastCases_last] using
+            hs (.inl ⟨(Fin.last 0).castSucc,true,s⟩)
+        have hc (s : Fin (1+(r+1))) : ‖c s‖ ≤ (M : ℝ) := by
+          simpa only [q,p,slotValue,operands,Fin.lastCases_last] using hs (.inl ⟨Fin.last 1,false,s⟩)
+        have hd (s : Fin (1+(r+1))) : ‖d s‖ ≤ (M : ℝ) := by
+          simpa only [q,p,slotValue,operands,Fin.lastCases_last] using hs (.inl ⟨Fin.last 1,true,s⟩)
+        have hR : 1 ≤ (M : ℝ) := by exact_mod_cast hM
+        have hR3 : (M : ℝ) ≤ (M : ℝ)^3 := by
+          calc
+            (M : ℝ) = (M : ℝ)*1 := by ring
+            _ ≤ (M : ℝ)*(M : ℝ)^2 := by gcongr; exact one_le_pow₀ hR
+            _ = _ := by ring
+        have hlin (i : Fin r) : ‖eval (Pi.single i 1)
+            (homogeneousComponent 1 (p.registers 0))‖ ≤ 2*(M : ℝ)^2 := by
+          change ‖eval (Pi.single i 1)
+            (homogeneousComponent 1 (a.eval Program.empty.registers * b.eval Program.empty.registers))‖ ≤ _
+          rw [homogeneous_one_mul]
+          simp only [homogeneousComponent_zero,map_add,map_mul,eval_C,affine_constant,
+            affine_linear_at_unit,Finset.univ_eq_empty,Finset.sum_empty,add_zero]
+          simpa only [pow_two] using norm_two_products (ha _) (hb _) (ha _) (hb _)
+        have hlast (f : AffineForm r 1) (hf : ∀ s, ‖f s‖ ≤ (M : ℝ)) (i : Fin r) :
+            ‖eval (Pi.single i 1) (homogeneousComponent 1 (f.eval p.registers))‖ ≤ 3*(M : ℝ)^3 := by
+          rw [affine_linear_at_unit,Fin.sum_univ_one]
+          have hmul : ‖f (registerSlot 0) * eval (Pi.single i 1)
+              (homogeneousComponent 1 (p.registers 0))‖ ≤ 2*(M : ℝ)^3 := by
+            rw [norm_mul]
+            calc
+              _ ≤ (M : ℝ)*(2*(M : ℝ)^2) := mul_le_mul (hf _) (hlin i) (norm_nonneg _) (by positivity)
+              _ = _ := by ring
+          linarith only [norm_add_le (f (inputSlot 1 i))
+            (f (registerSlot 0) * eval (Pi.single i 1) (homogeneousComponent 1 (p.registers 0))),
+            hf (inputSlot 1 i),hmul,hR3]
+        have hgen (A B : Polynomials r) (hA : A.IsHomogeneous 1) (hB : B.IsHomogeneous 1)
+            (L : ℝ)
+            (ha' : ∀ i, ‖eval (Pi.single i 1) A‖ ≤ L)
+            (hb' : ∀ i, ‖eval (Pi.single i 1) B‖ ≤ L) :
+            ‖quadraticPolarization (A*B) u v‖ ≤ 2*(L*L) := by
+          rw [quadraticPolarization,homogeneousComponent_eq_self (hA.mul hB),
+            polarization_mul_linear hA hB]
+          exact norm_two_products (ha' u) (hb' v) (hb' u) (ha' v)
+        fin_cases j
+        · change _ ≤ 18*(M : ℝ)^6
+          exact (hgen _ _ (homogeneousComponent_isHomogeneous 1 _) (homogeneousComponent_isHomogeneous 1 _)
+            _ (hlast c hc) (hlast d hd)).trans_eq (by ring)
+        · have hfirst (f : AffineForm r 0) (hf : ∀ s, ‖f s‖ ≤ (M : ℝ)) (i : Fin r) :
+              ‖eval (Pi.single i 1) (homogeneousComponent 1 (f.eval Program.empty.registers))‖ ≤
+                (M : ℝ) := by
+              simp only [affine_linear_at_unit,Finset.univ_eq_empty,Finset.sum_empty,add_zero]
+              exact hf _
+          change _ ≤ 2*(M : ℝ)^2
+          exact (hgen _ _ (homogeneousComponent_isHomogeneous 1 _) (homogeneousComponent_isHomogeneous 1 _)
+            _ (hfirst a ha) (hfirst b hb)).trans_eq (by ring)
 
 private theorem one_generator_rank (p : Program 4 t) (j : Fin t) :
     (quadraticPolarization (quadraticGenerators p j)).rank ≤ 2 := by
@@ -83,6 +422,202 @@ private theorem one_generator_rank (p : Program 4 t) (j : Fin t) :
   obtain ⟨q,hq⟩ := hout
   have hr := quadraticPolarization_rank_le q ()
   simpa [hq] using hr
+
+private theorem targetW_second_entry : quadraticPolarization (targetW 1) 0 2 = 1 := by
+  rw [quadraticPolarization_offDiagonal _ (by decide)]
+  change (targetW 1).coeff (BilinearTensor.crossExponent (m := 2) (n := 2) 0 0) = 1
+  rw [BilinearTensor.tensorPolynomial_mixed]
+  norm_num [BilinearTensor.W]
+
+/-- Quantitative two-generator obstruction with separate bounds on the
+effective output weights and the generator entries. -/
+theorem fullW_bounded_generators_barrier
+    (A G : Fin 2 → Matrix (Fin 4) (Fin 4) ℂ) (c : Fin 2 → Fin 2 → ℂ)
+    (B K : Fin 2 → ℝ) (ε : ℝ) (hB : ∀ j, 0 ≤ B j) (hK : ∀ j, 0 < K j) (hε : 0 ≤ ε) (hsmall : ε ≤ 1/4)
+    (hc : ∀ i j, ‖c i j‖ ≤ B j) (hG : ∀ j u v, ‖G j u v‖ ≤ K j)
+    (hr : ∀ j, (G j).rank ≤ 2)
+    (ha : ∀ i, A i = c i 0 • G 0 + c i 1 • G 1)
+    (he : ∀ i u v, ‖quadraticPolarization (targetW i) u v - A i u v‖ ≤ 2*ε) :
+    ∃ j, (1/(4*K j))^3 ≤ 1800*(B j)^3*ε := by
+  have entry : 1/2 ≤ ‖A 1 0 2‖ := by
+    have herr := he 1 0 2
+    rw [targetW_second_entry] at herr
+    have hx := norm_add_le (1 - A 1 0 2) (A 1 0 2)
+    rw [sub_add_cancel,norm_one] at hx
+    linarith
+  have large : ∃ j : Fin 2, 1/(4*K j) ≤ ‖c 1 j‖ := by
+    by_contra! hn
+    have hmul (j : Fin 2) : ‖c 1 j * G j 0 2‖ < 1/4 := by
+      rw [norm_mul]
+      calc
+        _ ≤ ‖c 1 j‖*K j := mul_le_mul_of_nonneg_left (hG j 0 2) (norm_nonneg _)
+        _ < (1/(4*K j))*K j := mul_lt_mul_of_pos_right (hn j) (hK j)
+        _ = _ := by field_simp [(hK j).ne']
+    rw [ha] at entry
+    change 1/2 ≤ ‖c 1 0 * G 0 0 2 + c 1 1 * G 1 0 2‖ at entry
+    linarith only [entry,norm_add_le (c 1 0 * G 0 0 2) (c 1 1 * G 1 0 2),hmul 0,hmul 1]
+  obtain ⟨j,hj⟩ := large
+  have hBj := hB j
+  have hKj := hK j
+  let w : Fin 2 → ℂ := ![c 1 j, -(c 0 j)]
+  let D := w 0 • A 0 + w 1 • A 1
+  have hw (i : Fin 2) : ‖w i‖ ≤ B j := by
+    fin_cases i
+    · exact hc 1 j
+    · simpa [w] using hc 0 j
+  have hrD : D.rank ≤ 2 := by
+    have hscalar : ∃ z : ℂ, ∃ j' : Fin 2, D = z • G j' := by
+      fin_cases j
+      · refine ⟨c 1 0*c 0 1-c 0 0*c 1 1,1,?_⟩
+        ext u v
+        simp only [D, ha, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
+        change c 1 0 * (c 0 0 * G 0 u v + c 0 1 * G 1 u v) +
+          -(c 0 0) * (c 1 0 * G 0 u v + c 1 1 * G 1 u v) = _
+        ring
+      · refine ⟨c 1 1*c 0 0-c 0 1*c 1 0,0,?_⟩
+        ext u v
+        simp only [D, ha, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
+        change c 1 1 * (c 0 0 * G 0 u v + c 0 1 * G 1 u v) +
+          -(c 0 1) * (c 1 0 * G 0 u v + c 1 1 * G 1 u v) = _
+        ring
+    obtain ⟨z,k,hz⟩ := hscalar
+    rw [hz]
+    by_cases hn : z = 0
+    · simp [hn]
+    · rw [Matrix.rank_smul_of_mem_nonZeroDivisors _ (mem_nonZeroDivisors_of_ne_zero hn)]
+      exact hr k
+  have hδ : 0 ≤ 4*(B j)*ε := by positivity
+  have hnear (u v : Fin 4) :
+      ‖quadraticPolarization (∑ i, w i • targetW i) u v - D u v‖ ≤ 4*(B j)*ε := by
+    have hlin : quadraticPolarization (∑ i, w i • targetW i) u v =
+        w 0 * quadraticPolarization (targetW 0) u v +
+        w 1 * quadraticPolarization (targetW 1) u v := by
+      unfold quadraticPolarization
+      simp [Fin.sum_univ_two,Matrix.add_apply,Matrix.smul_apply,smul_eq_mul]
+    rw [hlin]
+    change ‖w 0 * quadraticPolarization (targetW 0) u v +
+      w 1 * quadraticPolarization (targetW 1) u v -
+        (w 0 * A 0 u v + w 1 * A 1 u v)‖ ≤ _
+    rw [show w 0 * quadraticPolarization (targetW 0) u v +
+      w 1 * quadraticPolarization (targetW 1) u v - (w 0 * A 0 u v + w 1 * A 1 u v) =
+        w 0 * (quadraticPolarization (targetW 0) u v - A 0 u v) +
+        w 1 * (quadraticPolarization (targetW 1) u v - A 1 u v) by ring]
+    exact (norm_two_products (hw 0) (he 0 u v) (hw 1) (he 1 u v)).trans_eq (by ring)
+  have hminor := fullW_rank_two_pencil_stability w (B j) (4*(B j)*ε) (hB j) hδ hw D hrD hnear
+  have hm : B j+4*(B j)*ε ≤ 5*(B j) := by
+    have hp := mul_nonneg (hB j) (show 0 ≤ 1-ε by linarith)
+    nlinarith only [hp]
+  have hh : 18*(B j+4*(B j)*ε)^2*(4*(B j)*ε) ≤ 1800*(B j)^3*ε := by
+    calc
+      _ ≤ 18*(5*(B j))^2*(4*(B j)*ε) := by gcongr
+      _ = _ := by ring
+  exact ⟨j,(pow_le_pow_left₀ (by positivity) hj 3).trans (hminor.trans hh)⟩
+
+private theorem fullW_polarization_error (p : TupleProgram 4 2 (Fin 2)) (i : Fin 2) (u v : Fin 4) :
+    ‖quadraticPolarization (targetW i) u v - quadraticPolarization (p.output i) u v‖ ≤
+      2 * dist (BilinearTensor.encodeTensor 2 BilinearTensor.W) (coordinates p) := by
+  let ε := dist (BilinearTensor.encodeTensor 2 BilinearTensor.W) (coordinates p)
+  have hb (m : Fin 4 →₀ ℕ) : ‖(targetW i).coeff m - (p.output i).coeff m‖ ≤ ε := by
+    by_cases hm : ∃ e : DegreeBox 4 2, boxExponent e = m
+    · obtain ⟨e,rfl⟩ := hm
+      have he := dist_le_pi_dist (BilinearTensor.encodeTensor 2 BilinearTensor.W) (coordinates p) (i,e)
+      change dist ((targetW i).coeff (boxExponent e)) ((p.output i).coeff (boxExponent e)) ≤ ε at he
+      rw [dist_eq_norm] at he
+      exact he
+    · have ht : (targetW i).coeff m = 0 := by
+        by_contra h
+        exact hm (supported_in_box ((targetW_homogeneous i).totalDegree_le.trans (by decide)) h)
+      have hp : (p.output i).coeff m = 0 := by
+        by_contra h
+        exact hm (output_supported_in_box p i h)
+      simp [ht,hp,ε]
+  by_cases huv : u = v
+  · subst v
+    rw [quadraticPolarization_diagonal,quadraticPolarization_diagonal,← mul_sub,norm_mul]
+    simpa using mul_le_mul_of_nonneg_left (hb (Finsupp.single u 2)) (by norm_num : 0 ≤ (2 : ℝ))
+  · rw [quadraticPolarization_offDiagonal _ huv,quadraticPolarization_offDiagonal _ huv]
+    have hε : 0 ≤ ε := dist_nonneg
+    exact (hb _).trans (by change ε ≤ 2*ε; linarith)
+
+/-- A uniform inverse-power bound for every actual unrestricted
+two-product witness in the full degree-four coefficient sup norm. -/
+theorem fullW_witness_error_lower (p : TupleProgram 4 2 (Fin 2)) (M : ℕ) (hM : 1 ≤ M)
+    (h : slotHeight p ≤ M) :
+    1 / (671846400 * (M : ℝ)^21) ≤
+      dist (BilinearTensor.encodeTensor 2 BilinearTensor.W) (coordinates p) := by
+  let ε := dist (BilinearTensor.encodeTensor 2 BilinearTensor.W) (coordinates p)
+  have hε : 0 ≤ ε := dist_nonneg
+  have hm : 1 ≤ (M : ℝ) := by exact_mod_cast hM
+  have hp : 0 < (M : ℝ) := by linarith
+  by_cases hsmall : ε ≤ 1/4
+  · let A (i : Fin 2) := quadraticPolarization (p.output i)
+    let G (j : Fin 2) := quadraticPolarization (quadraticGenerators p.program j)
+    let B (j : Fin 2) : ℝ := if j = 0 then M else 5*(M : ℝ)^5
+    let K (j : Fin 2) : ℝ := if j = 0 then 18*(M : ℝ)^6 else 2*(M : ℝ)^2
+    have hweights : ∃ c : Fin 2 → Fin 2 → ℂ,
+        (∀ i j, ‖c i j‖ ≤ B j) ∧
+        ∀ i, A i = c i 0 • G 0 + c i 1 • G 1 := by
+      obtain ⟨prog,g⟩ := p
+      cases prog with
+      | push p c d =>
+        cases p with
+        | push p a b =>
+          cases p with
+          | empty =>
+            let p := Program.empty.push a b
+            let gamma := (c.eval p.registers).coeff 0 * d (registerSlot 0) +
+              c (registerSlot 0) * (d.eval p.registers).coeff 0
+            let w (i : Fin 2) : Fin 2 → ℂ :=
+              ![g i (registerSlot 0), g i (registerSlot 1) + g i (registerSlot 0) * gamma]
+            refine ⟨w,fun i j => ?_,fun i => ?_⟩
+            · have hb := twoProduct_effective_weight_bound a b c d g i M hM h
+              fin_cases j
+              · exact hb.1
+              · exact hb.2
+            · have hq := twoProduct_quadratic_weights a b c d g i
+              let P := (p.push c d)
+              have hhom (j : Fin 2) : (quadraticGenerators P j).IsHomogeneous 2 := by
+                obtain ⟨L,R,hL,hR,he⟩ := quadraticGenerators_factor P j
+                rw [he]
+                exact hL.mul hR
+              change polarization (homogeneousComponent 2 ((g i).eval P.registers)) =
+                w i 0 • polarization (homogeneousComponent 2 (quadraticGenerators P 0)) +
+                w i 1 • polarization (homogeneousComponent 2 (quadraticGenerators P 1))
+              change homogeneousComponent 2 ((g i).eval P.registers) =
+                C (w i 0) * quadraticGenerators P 0 + C (w i 1) * quadraticGenerators P 1 at hq
+              rw [hq,map_add,← smul_eq_C_mul,← smul_eq_C_mul,map_smul,map_smul,
+                homogeneousComponent_eq_self (hhom 0),homogeneousComponent_eq_self (hhom 1)]
+    obtain ⟨c,hc,ha⟩ := hweights
+    have hB (j : Fin 2) : 0 ≤ B j := by unfold B; split <;> positivity
+    have hK (j : Fin 2) : 0 < K j := by unfold K; split <;> positivity
+    obtain ⟨j,hb⟩ := fullW_bounded_generators_barrier A G c B K ε
+      hB hK hε hsmall hc (twoProduct_generator_bound p M hM h)
+      (one_generator_rank p.program) ha (fullW_polarization_error p)
+    rw [div_pow, one_pow, div_le_iff₀ (by positivity)] at hb
+    change 1 / (671846400 * (M : ℝ)^21) ≤ ε
+    rw [div_le_iff₀ (by positivity)]
+    have hfactor : 1800*(B j)^3*ε*(4*K j)^3 ≤ (671846400 * (M : ℝ)^21) * ε := by
+      fin_cases j
+      · change 1800*(M : ℝ)^3*ε*(4*(18*(M : ℝ)^6))^3 ≤ _
+        ring_nf
+        exact le_rfl
+      · change 1800*(5*(M : ℝ)^5)^3*ε*(4*(2*(M : ℝ)^2))^3 ≤ _
+        have hn : 0 ≤ (M : ℝ)^21*ε := by positivity
+        nlinarith only [hn]
+    rw [mul_comm ε]
+    exact hb.trans hfactor
+  · change 1 / (671846400 * (M : ℝ)^21) ≤ ε
+    have hden : 4 ≤ 671846400 * (M : ℝ)^21 := by
+      have hpow : 1 ≤ (M : ℝ)^21 := one_le_pow₀ hm
+      linarith
+    exact (one_div_le_one_div_of_le (by norm_num) hden).trans (le_of_lt (lt_of_not_ge hsmall))
+
+theorem fullW_boundedSlotError_lower (M : ℕ) (hM : 1 ≤ M) :
+    1 / (671846400 * (M : ℝ)^21) ≤
+      boundedSlotError M (BilinearTensor.encodeTensor 2 BilinearTensor.W) := by
+  obtain ⟨p,hp,he⟩ := boundedSlotError_attained M (BilinearTensor.encodeTensor 2 BilinearTensor.W)
+  rw [he]
+  exact fullW_witness_error_lower p M hM hp
 
 /-- Two unrestricted products cannot realize the full W tuple. The
 observed two-dimensional pencil would have to be spanned by the two actual

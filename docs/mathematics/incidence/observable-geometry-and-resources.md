@@ -60,7 +60,7 @@ $M(y_0\pm h y_1)$, and readouts $M(G_+-G_-)$ and $Mh(G_++G_-)$.
 For integer $M\ge1$ every slot is bounded by $M$. The sole
 coefficient discrepancy is $h^2x_1y_1$ in the second output, so the attained
 error is positive and at most $1/(4M^6)$. The positive lower bound from
-compactness depends on $M$. Its rate remains open.
+compactness depends on $M$. The explicit lower estimate below leaves the sharp rate open.
 
 For a tuple of degree at most two, the quadratic components of all outputs
 must lie in the span of a common list of $t$ products of homogeneous linear
@@ -98,3 +98,67 @@ $I+(A')^*A'$ and linear term $2\langle v,(A')^* b'\rangle$.
 In the singular selection control the induced objective is
 $v^2+(p-v)^2$. Its unique retained minimizer $p/2$ reconstructs to the
 actual joint selected state $(p/2,p/2)$.
+
+## Quantitative W and paired mixed generators
+
+For full $W$ the two-product error at integer height $Mge1$ satisfies
+[
+ rac{1}{671846400 M^{21}} le E_2(M,W) le rac{1}{4M^6}.
+]
+The lower estimate holds for every unrestricted two-product witness in the
+full degree-four coefficient sup norm. The first register contributes its
+quadratic part to the second product through the constant parts of its
+operands. Its linear part enters those operands through their register slots.
+The chronological calculation gives effective readout bounds $M$ and $5M^5$
+for the newest and earliest generators. The associated bounds on polarization
+entries are $18M^6$ and $2M^2$, respectively.
+
+If the error is at most $1/4$, the $(0,2)$ entry of the second output
+polarization has magnitude at least $1/2$. For some generator $j$ the second
+output weight consequently has magnitude at least $1/(4K_j)$, where $K_j$
+bounds that generator's entries. Combine the two output rows to cancel
+generator $j$. The resulting matrix has rank at most two, even when the
+effective readout matrix is singular. The same combination of the target
+rows has a three-by-three minor with determinant $-a^3$, where $|a|$ is
+the magnitude of the selected second output weight. Entrywise perturbation
+and the determinant expansion give $|a|^3le1800B_j^3 E$, with $B_j$ the
+weight bound and $E$ the witness error. Keeping $B_j$ and $K_j$ paired gives
+$B_jK_jle18M^7$. The large-error case follows from $Mge1$. Optimality
+of either exponent remains open.
+
+For homogeneous quadrics the shared budget is a property of the spanned
+subspace. It is monotone under inclusion, bounds the dimension and half the
+largest polarization rank, and has a finite upper bound from the ordered
+quadratic monomials. At budget equal to the dimension, the space must have
+a basis of rank-at-most-two quadrics. The diagonal example with coefficient
+forms $a,b,a+b,a-b$ has no nonzero direction of rank at most two. Its two
+specified outputs each use two products in isolation, and their actual
+shared minimum is three.
+
+Deleting coefficients of degree greater than two from a common box maps
+the unrestricted coefficient image onto the image with outputs of degree
+at most two, at the same budget. The same-budget compiler retains the
+constant and linear terms. The continuous projection fixes low-degree
+targets and yields the border equivalence in the specified box. Reading
+this as a statement about full output polynomials requires the box to
+retain their support. A fixed invertible output change preserves the
+coefficient border by continuous mixing and inverse mixing. At positive
+product budget the raw slot escape locus equals the entire Euclidean border.
+
+For mixed observations a product contributes one matrix of rank at most
+two and a single weight for each output. Conversely, a rank-at-most-two
+matrix decomposes into two outer products, which the actual compiler
+realizes as the two cross terms of one product. The diagonal mixed pencil
+with slices from $a,b,a+b,a-b$ has a four-term separated decomposition and
+a three-product mixed realization. Two products cannot reach it even in
+Euclidean closure. Every two-product mixed witness has a norm-one pencil
+direction of rank at most two, obtained by canceling one shared generator.
+This condition is closed by compactness of the direction sphere and
+closedness of the rank condition. Every direction of the limiting
+diagonal pencil has rank at least three.
+
+The transported squared objective has a unique minimizer on any affine
+translate of a subspace of a finite-dimensional real inner product space.
+The proof uses orthogonal reconstruction for the map
+$smapsto (s,As)$ from the translating subspace into the product with its
+squared norm.

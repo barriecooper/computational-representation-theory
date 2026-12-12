@@ -574,3 +574,13 @@ checks the whole output box and all operand and readout slots. The square
 slice obstruction uses the actual mixed compiler and continuity in the
 finite coefficient box. The affine fibre result uses the existing
 orthogonal reconstruction and carries range compatibility as a premise.
+
+### Quantitative W and paired mixed geometry
+
+Issue #272 certifies the universal inverse-power lower estimate for the full
+two-product W error with the actual chronological weights. The shared
+quadratic and mixed rank-two criteria use actual program compilation in
+both directions. The diagonal examples check strict sharing in the full
+quadratic model and a paired-weight border obstruction in the mixed model.
+See the [mathematical account](../mathematics/incidence/observable-geometry-and-resources.md#quantitative-w-and-paired-mixed-generators)
+and [statement index](../../lean/statements/incidence.md#quantitative-w-and-paired-mixed-geometry).

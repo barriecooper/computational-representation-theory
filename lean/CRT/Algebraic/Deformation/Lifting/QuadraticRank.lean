@@ -300,6 +300,45 @@ theorem quadratic_tuple_iff_shared_factors (f : ι → Polynomials r)
     have count : 0 + (Finset.univ : Finset (Fin t)).card = t := by simp
     exact (congrArg (fun k => ∃ p : TupleProgram r k ι, p.output = f) count).mp ⟨p,hp⟩
 
+/-- Keep the constant, linear, and quadratic terms of a polynomial. -/
+noncomputable def truncateTwo (f : Polynomials r) : Polynomials r :=
+  (homogeneousComponent 0 f + homogeneousComponent 1 f) + homogeneousComponent 2 f
+
+theorem truncateTwo_degree (f : Polynomials r) : (truncateTwo f).totalDegree ≤ 2 := by
+  apply (totalDegree_add _ _).trans
+  refine max_le ?_ (homogeneousComponent_isHomogeneous 2 f).totalDegree_le
+  exact (totalDegree_add _ _).trans (max_le
+    ((homogeneousComponent_isHomogeneous 0 f).totalDegree_le.trans (by decide))
+    ((homogeneousComponent_isHomogeneous 1 f).totalDegree_le.trans (by decide)))
+
+theorem truncateTwo_coeff (f : Polynomials r) (d : Fin r →₀ ℕ) :
+    (truncateTwo f).coeff d = if d.degree ≤ 2 then f.coeff d else 0 := by
+  have h : d.degree = 0 ∨ d.degree = 1 ∨ d.degree = 2 ∨ 2 < d.degree := by omega
+  change lcoeff ℂ d ((_ + _) + _) = _
+  simp only [map_add, lcoeff_apply, coeff_homogeneousComponent]
+  rcases h with h | h | h | h
+  · simp [h]
+  · simp [h]
+  · simp [h]
+  · have h0 : d.degree ≠ 0 := by omega
+    have h1 : d.degree ≠ 1 := by omega
+    have h2 : d.degree ≠ 2 := by omega
+    simp [h0,h1,h2,h.not_ge]
+
+theorem truncateTwo_attainable (p : TupleProgram r t ι) :
+    ∃ q : TupleProgram r t ι, q.output = fun i => truncateTwo (p.output i) := by
+  apply (quadratic_tuple_iff_shared_factors _ (fun i => truncateTwo_degree (p.output i))).2
+  choose a b ha hb hab using quadraticGenerators_factor p.program
+  refine ⟨a,b,ha,hb,fun i => ?_⟩
+  have hp : homogeneousComponent 2 (truncateTwo (p.output i)) =
+      homogeneousComponent 2 (p.output i) := by
+    ext d
+    by_cases hd : d.degree = 2 <;>
+      simp [coeff_homogeneousComponent, truncateTwo_coeff, hd]
+  rw [hp]
+  obtain ⟨c,hc⟩ := quadratic_output_sum p i
+  exact ⟨c, by simpa only [hab] using hc⟩
+
 /-- Projecting an arbitrary tuple to homogeneous degree two preserves
 realizability at its original product budget. -/
 theorem quadratic_projection_attainable (p : TupleProgram r t ι) :
@@ -666,6 +705,110 @@ theorem homogeneous_quadratic_factor_iff_rank {f : Polynomials r} (hf : f.IsHomo
     exact ⟨fun _ => a, fun _ => b, fun _ => ha, fun _ => hb, by simpa using h⟩
   · rintro ⟨a,b,ha,hb,h⟩
     exact ⟨a 0,b 0,ha 0,hb 0,by simpa using h⟩
+
+/-- A quadratic subspace fits a budget if it lies in the span of that
+many homogeneous quadrics of polarization rank at most two. -/
+def SharedQuadraticBudget (S : Submodule ℂ (Polynomials r)) (t : ℕ) : Prop :=
+  ∃ g : Fin t → Polynomials r,
+    (∀ j, (g j).IsHomogeneous 2 ∧ (quadraticPolarization (g j)).rank ≤ 2) ∧
+      S ≤ Submodule.span ℂ (Set.range g)
+
+theorem SharedQuadraticBudget.mono {S T : Submodule ℂ (Polynomials r)} (h : S ≤ T)
+    (ht : SharedQuadraticBudget T t) : SharedQuadraticBudget S t := by
+  obtain ⟨g,hg,hle⟩ := ht
+  exact ⟨g,hg,h.trans hle⟩
+
+theorem quadratic_tuple_iff_shared_budget (f : ι → Polynomials r)
+    (hf : ∀ i, (f i).totalDegree ≤ 2) :
+    (∃ p : TupleProgram r t ι, p.output = f) ↔
+      SharedQuadraticBudget (Submodule.span ℂ (Set.range (fun i => homogeneousComponent 2 (f i)))) t := by
+  classical
+  rw [quadratic_tuple_iff_shared_factors f hf]
+  constructor
+  · rintro ⟨a,b,ha,hb,he⟩
+    let g (j : Fin t) := a j * b j
+    refine ⟨g,fun j => ?_,Submodule.span_le.mpr ?_⟩
+    · have hq : (g j).IsHomogeneous 2 := (ha j).mul (hb j)
+      exact ⟨hq,(homogeneous_quadratic_factor_iff_rank hq).1 ⟨a j,b j,ha j,hb j,rfl⟩⟩
+    · rintro _ ⟨i,rfl⟩
+      obtain ⟨c,hc⟩ := he i
+      exact (Submodule.mem_span_range_iff_exists_fun ℂ).2 ⟨c,hc.symm⟩
+  · rintro ⟨g,hg,hle⟩
+    choose a b ha hb hab using fun j => (homogeneous_quadratic_factor_iff_rank (hg j).1).2 (hg j).2
+    refine ⟨a,b,ha,hb,fun i => ?_⟩
+    obtain ⟨c,hc⟩ := (Submodule.mem_span_range_iff_exists_fun ℂ).1
+      (hle (Submodule.subset_span (Set.mem_range_self i)))
+    exact ⟨c,by simpa only [← hab] using hc.symm⟩
+
+theorem SharedQuadraticBudget.dimension_le {S : Submodule ℂ (Polynomials r)}
+    (h : SharedQuadraticBudget S t) : Module.finrank ℂ S ≤ t := by
+  obtain ⟨g,_,hle⟩ := h
+  let := FiniteDimensional.span_of_finite ℂ (Set.finite_range g)
+  apply (Submodule.finrank_mono hle).trans
+  change Set.finrank ℂ (Set.range g) ≤ t
+  simpa using finrank_range_le_card g
+
+/-- The resource depends only on the span of the quadratic components. -/
+theorem quadratic_tuple_budget_same_span (f : ι → Polynomials r) (g : κ → Polynomials r)
+    (hf : ∀ i, (f i).totalDegree ≤ 2) (hg : ∀ i, (g i).totalDegree ≤ 2)
+    (hs : Submodule.span ℂ (Set.range (fun i => homogeneousComponent 2 (f i))) =
+      Submodule.span ℂ (Set.range (fun i => homogeneousComponent 2 (g i)))) :
+    (∃ p : TupleProgram r t ι, p.output = f) ↔
+      ∃ p : TupleProgram r t κ, p.output = g := by
+  rw [quadratic_tuple_iff_shared_budget f hf,quadratic_tuple_iff_shared_budget g hg,hs]
+
+theorem SharedQuadraticBudget.rank_le {S : Submodule ℂ (Polynomials r)}
+    (h : SharedQuadraticBudget S t) {f : Polynomials r} (hf : f.IsHomogeneous 2) (hm : f ∈ S) :
+    (quadraticPolarization f).rank ≤ 2*t := by
+  apply (quadratic_exact_iff_rank hf.totalDegree_le).1
+  have he : ∃ p : TupleProgram r t Unit, p.output = fun _ => f := by
+    apply (quadratic_tuple_iff_shared_budget (fun _ : Unit => f) (fun _ => hf.totalDegree_le)).2
+    apply h.mono (Submodule.span_le.mpr ?_)
+    rintro _ ⟨i,rfl⟩
+    change homogeneousComponent 2 f ∈ S
+    rwa [homogeneousComponent_eq_self hf]
+  obtain ⟨p,hp⟩ := he
+  exact ⟨p,congrFun hp ()⟩
+
+/-- Ordered quadratic monomials give a finite universal budget,
+including the empty input case. -/
+theorem SharedQuadraticBudget.of_homogeneous (S : Submodule ℂ (Polynomials r))
+    (hs : ∀ q ∈ S, q.IsHomogeneous 2) : SharedQuadraticBudget S (r*r) := by
+  let e : Fin r × Fin r ≃ Fin (r*r) := finProdFinEquiv
+  let g (j : Fin (r*r)) : Polynomials r := X (e.symm j).1 * X (e.symm j).2
+  refine ⟨g,fun j => ?_,?_⟩
+  · have h₁ := isHomogeneous_X ℂ (e.symm j).1
+    have h₂ := isHomogeneous_X ℂ (e.symm j).2
+    exact ⟨h₁.mul h₂,(homogeneous_quadratic_factor_iff_rank (h₁.mul h₂)).1
+      ⟨_,_,h₁,h₂,rfl⟩⟩
+  · intro q hq
+    have hrec := matrixQuadratic_polarization (hs q hq)
+    rw [← hrec]
+    change (∑ u, ∑ v, (polarization q u v / 2) • ((X u : Polynomials r) * X v)) ∈ _
+    apply Submodule.sum_mem
+    intro u _
+    apply Submodule.sum_mem
+    intro v _
+    apply Submodule.smul_mem
+    apply Submodule.subset_span
+    exact ⟨e (u,v),by simp [g]⟩
+
+theorem sharedQuadraticBudget_dimension_iff {S : Submodule ℂ (Polynomials r)}
+    (t : ℕ) (ht : Module.finrank ℂ S = t) :
+    SharedQuadraticBudget S t ↔
+      ∃ g : Fin t → Polynomials r, LinearIndependent ℂ g ∧
+        (∀ j, (g j).IsHomogeneous 2 ∧ (quadraticPolarization (g j)).rank ≤ 2) ∧
+        Submodule.span ℂ (Set.range g) = S := by
+  constructor
+  · rintro ⟨g,hg,hle⟩
+    let := FiniteDimensional.span_of_finite ℂ (Set.finite_range g)
+    have he := Submodule.eq_of_le_of_finrank_le hle
+      ((finrank_range_le_card g).trans_eq (by simpa using ht.symm))
+    refine ⟨g,linearIndependent_iff_card_eq_finrank_span.mpr ?_,hg,he.symm⟩
+    change Fintype.card (Fin t) = Module.finrank ℂ (Submodule.span ℂ (Set.range g))
+    rw [← he, ht, Fintype.card_fin]
+  · rintro ⟨g,_,hg,rfl⟩
+    exact ⟨g,hg,le_rfl⟩
 
 /-- Two independent homogeneous outputs admit two shared products exactly
 when their pencil has a basis of quadrics of rank at most two. -/

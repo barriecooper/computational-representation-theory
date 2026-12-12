@@ -1,6 +1,7 @@
 module
 
 public import CRT.Algebraic.Deformation.Lifting.OverlapHodge
+import Mathlib.Analysis.InnerProductSpace.ProdL2
 
 @[expose] public section
 
@@ -127,6 +128,38 @@ theorem affine_fibre_reconstruct {V : Type*} [AddCommGroup V] [Module 𝕜 V]
     (reconstructLinear D (A v)).val + (reconstructLinear D b).val
   rw [map_add]
   rfl
+
+/-- The transported squared objective has a unique minimum on any
+nonempty affine set presented as a translate of a linear subspace. -/
+theorem affine_objective_existsUnique {V W : Type*} [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [NormedAddCommGroup W]
+    [InnerProductSpace ℝ W] (S : Submodule ℝ V) (v₀ : V) (A : V →ₗ[ℝ] W) (b : W) :
+    ∃! s : S, ∀ z : S,
+      ‖v₀+s.val‖^2 + ‖A (v₀+s.val)+b‖^2 ≤ ‖v₀+z.val‖^2 + ‖A (v₀+z.val)+b‖^2 := by
+  let L : S →ₗ[ℝ] WithLp 2 (V × W) :=
+    (WithLp.linearEquiv 2 ℝ (V × W)).symm.toLinearMap.comp
+      (S.subtype.prod (A.comp S.subtype))
+  let y : WithLp 2 (V × W) := WithLp.toLp 2 (-v₀,-(A v₀+b))
+  let s₀ := (reconstruct (𝕜 := ℝ) L y).val
+  have hL : Function.Injective L := by
+    intro u v he
+    apply Subtype.ext
+    exact congrArg WithLp.fst he
+  have hn (s : S) : ‖y - L s‖^2 = ‖v₀+s.val‖^2 + ‖A (v₀+s.val)+b‖^2 := by
+    rw [WithLp.prod_norm_sq_eq_of_L2]
+    change ‖-v₀-s.val‖^2 + ‖-(A v₀+b)-A s.val‖^2 = _
+    rw [show -v₀-s.val = -(v₀+s.val) by abel,
+      show -(A v₀+b)-A s.val = -(A (v₀+s.val)+b) by rw [map_add]; abel]
+    simp only [norm_neg]
+  have hp (s : S) : ‖y - L s‖^2 = ‖y - L s₀‖^2 + ‖L s₀ - L s‖^2 :=
+    reconstruction_pythagoras (𝕜 := ℝ) L y s
+  refine ⟨s₀,fun z => ?_,fun z hz => ?_⟩
+  · rw [← hn,← hn,hp z]
+    linarith only [sq_nonneg ‖L s₀ - L z‖]
+  · have h := hz s₀
+    rw [← hn,← hn,hp z] at h
+    have he : ‖L s₀ - L z‖ = 0 := by nlinarith only [h,sq_nonneg ‖L s₀ - L z‖]
+    exact (hL (sub_eq_zero.mp (norm_eq_zero.mp he))).symm
 
 /-- Finite-dimensional inverse continuity provides a positive lower bound
 on the kernel complement, also when the complement is trivial. -/
