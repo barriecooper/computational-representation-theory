@@ -156,6 +156,7 @@ public import CRT.Execution.Atlases.ErrorPropagation
 public import CRT.Examples.Complexity.AtlasDispatch
 public import CRT.Examples.Complexity.ApproximateAtlases
 public import CRT.Examples.Complexity.PrecisionAtlases
+public import CRT.Examples.Complexity.ConditionedAtlas
 public import CRT.Examples.Complexity.ErrorIteration
 public import CRT.Analytic.Sections.BudgetedCover
 public import CRT.Analytic.Sections.AtlasCalibration
@@ -207,6 +208,10 @@ public import CRT.Algebraic.Affine.DeletionMetric
 public import CRT.Algebraic.Affine.MultipleEdgePenalty
 public import CRT.Algebraic.Deformation.Lifting.KernelPenalty
 public import CRT.Algebraic.Deformation.Lifting.SharedBoundary
+public import CRT.Algebraic.Deformation.Lifting.BoundaryComposition
+public import CRT.Algebraic.Deformation.Lifting.JointQuadraticResources
+public import CRT.Algebraic.Deformation.Lifting.FullWResources
+public import CRT.Algebraic.Deformation.Lifting.ProgramRankArc
 public import CRT.Algebraic.Deformation.Lifting.SingularSchur
 public import CRT.Algebraic.Deformation.Lifting.StagedSchur
 public import CRT.Algebraic.Deformation.PoweredChartDerivative
@@ -217,4 +222,5 @@ public import CRT.Algebraic.Deformation.RankBlockTangent
 public import CRT.Algebraic.Geometry.Results.LaurentWindowHodge
 public import CRT.Homological.Quivers.Results.Diamond.MetricDefect
 public import CRT.Homological.Quivers.Results.Diamond.MetricSpecialization
+public import CRT.Homological.Quivers.Results.Diamond.ParallelSpecialization
 public import CRT.Examples.Foundations.Presentations.SingularSelection
