@@ -20,7 +20,7 @@ private theorem targetW_formula :
     norm_num [BilinearTensor.tensorPolynomial, BilinearTensor.crossExponent, BilinearTensor.W,
       Fin.sum_univ_two, X, monomial_mul_monomial]
 
-private theorem targetW_homogeneous (i : Fin 2) : (targetW i).IsHomogeneous 2 := by
+theorem targetW_homogeneous (i : Fin 2) : (targetW i).IsHomogeneous 2 := by
   have hl (j : Fin 4) := isHomogeneous_X ℂ j
   have hi : i = 0 ∨ i = 1 := by omega
   rcases hi with rfl | rfl
@@ -100,7 +100,7 @@ private theorem product_three_bound {B δ : ℝ} (hB : 0 ≤ B) (hδ : 0 ≤ δ)
   have h' := norm_add_le ((a-x)*b*c) (x*(b-y)*c)
   linarith
 
-private theorem det_three_bound {B δ : ℝ} (hB : 0 ≤ B) (hδ : 0 ≤ δ)
+theorem det_three_bound {B δ : ℝ} (hB : 0 ≤ B) (hδ : 0 ≤ δ)
     (A D : Matrix (Fin 3) (Fin 3) ℂ)
     (hA : ∀ i j, ‖A i j‖ ≤ B) (hD : ∀ i j, ‖D i j‖ ≤ B)
     (he : ∀ i j, ‖A i j - D i j‖ ≤ δ) :
@@ -172,7 +172,7 @@ theorem fullW_rank_two_pencil_stability (w : Fin 2 → ℂ) (B δ : ℝ)
   rw [← hs]
   exact he (rows i) (cols j)
 
-private theorem affine_quadratic (f : AffineForm r t) (v : Fin t → Polynomials r) :
+theorem affine_quadratic (f : AffineForm r t) (v : Fin t → Polynomials r) :
     homogeneousComponent 2 (f.eval v) =
       ∑ j, C (f (registerSlot j)) * homogeneousComponent 2 (v j) := by
   rw [← evaluateForm_baseline, evaluateForm_slots]
@@ -185,7 +185,7 @@ private theorem affine_quadratic (f : AffineForm r t) (v : Fin t → Polynomials
     norm_num
   simp [hc,hx]
 
-private theorem affine_constant (f : AffineForm r t) (v : Fin t → Polynomials r) :
+theorem affine_constant (f : AffineForm r t) (v : Fin t → Polynomials r) :
     (f.eval v).coeff 0 = f (constantSlot r t) + ∑ j, f (registerSlot j) * (v j).coeff 0 := by
   change constantCoeff (f.eval v) = f (constantSlot r t) +
     ∑ j, f (registerSlot j) * constantCoeff (v j)
@@ -299,7 +299,7 @@ theorem twoProduct_effective_weight_bound [Fintype ι]
   linarith only [norm_add_le (g i (registerSlot 1)) (g i (registerSlot 0) * (x+y)),
     hg 1,hprod,hR5]
 
-private theorem homogeneous_one_mul (a b : Polynomials r) :
+theorem homogeneous_one_mul (a b : Polynomials r) :
     homogeneousComponent 1 (a*b) =
       homogeneousComponent 0 a * homogeneousComponent 1 b +
       homogeneousComponent 1 a * homogeneousComponent 0 b := by
@@ -319,7 +319,7 @@ private theorem homogeneous_one_mul (a b : Polynomials r) :
         homogeneousComponent_of_mem (isHomogeneous_monomial (c*k) rfl), map_add Finsupp.degree]
       split_ifs <;> first | omega | simp [monomial_mul_monomial]
 
-private theorem affine_linear_at_unit (f : AffineForm r t) (v : Fin t → Polynomials r)
+theorem affine_linear_at_unit (f : AffineForm r t) (v : Fin t → Polynomials r)
     (i : Fin r) :
     eval (Pi.single i 1) (homogeneousComponent 1 (f.eval v)) =
       f (inputSlot t i) + ∑ j, f (registerSlot j) *
@@ -332,7 +332,7 @@ private theorem affine_linear_at_unit (f : AffineForm r t) (v : Fin t → Polyno
     norm_num
   simp [hc, homogeneousComponent_eq_self (isHomogeneous_X ℂ _), Pi.single_apply,eq_comm]
 
-private theorem norm_two_products {a b c d : ℂ} {A B : ℝ}
+theorem norm_two_products {a b c d : ℂ} {A B : ℝ}
     (ha : ‖a‖ ≤ A) (hb : ‖b‖ ≤ B) (hc : ‖c‖ ≤ A) (hd : ‖d‖ ≤ B) :
     ‖a*b+c*d‖ ≤ 2*(A*B) := by
   have h₁ : ‖a*b‖ ≤ A*B := by rw [norm_mul]; exact mul_le_mul ha hb (norm_nonneg _) ((norm_nonneg _).trans ha)
@@ -411,7 +411,7 @@ theorem twoProduct_generator_bound [Fintype ι] (q : TupleProgram r 2 ι)
           exact (hgen _ _ (homogeneousComponent_isHomogeneous 1 _) (homogeneousComponent_isHomogeneous 1 _)
             _ (hfirst a ha) (hfirst b hb)).trans_eq (by ring)
 
-private theorem one_generator_rank (p : Program 4 t) (j : Fin t) :
+theorem one_generator_rank (p : Program r t) (j : Fin t) :
     (quadraticPolarization (quadraticGenerators p j)).rank ≤ 2 := by
   obtain ⟨a,b,ha,hb,he⟩ := quadraticGenerators_factor p j
   rw [he]
@@ -423,14 +423,14 @@ private theorem one_generator_rank (p : Program 4 t) (j : Fin t) :
   have hr := quadraticPolarization_rank_le q ()
   simpa [hq] using hr
 
-private theorem targetW_second_entry : quadraticPolarization (targetW 1) 0 2 = 1 := by
+theorem targetW_second_entry : quadraticPolarization (targetW 1) 0 2 = 1 := by
   rw [quadraticPolarization_offDiagonal _ (by decide)]
   change (targetW 1).coeff (BilinearTensor.crossExponent (m := 2) (n := 2) 0 0) = 1
   rw [BilinearTensor.tensorPolynomial_mixed]
   norm_num [BilinearTensor.W]
 
 
-private theorem fullW_pencil_matrix (w : Fin 2 → ℂ) :
+theorem fullW_pencil_matrix (w : Fin 2 → ℂ) :
     quadraticPolarization (∑ i, w i • targetW i) =
       !![0,0,w 1,w 0; 0,0,w 0,0; w 1,w 0,0,0; w 0,0,0,0] := by
   have hl (j : Fin 4) := isHomogeneous_X ℂ j
@@ -517,7 +517,7 @@ theorem fullW_pencil_kernel_stability (w : Fin 2 → ℂ) (D : Matrix (Fin 4) (F
     _ = _ := by dsimp [E]; ring
 /-- Quantitative two-generator obstruction with separate bounds on the
 effective output weights and the generator entries. -/
-private theorem fullW_bounded_generators_estimates
+theorem fullW_bounded_generators_estimates
     (A G : Fin 2 → Matrix (Fin 4) (Fin 4) ℂ) (c : Fin 2 → Fin 2 → ℂ)
     (B K : Fin 2 → ℝ) (ε : ℝ) (hB : ∀ j, 0 ≤ B j) (hK : ∀ j, 0 < K j) (hε : 0 ≤ ε) (hsmall : ε ≤ 1/4)
     (hc : ∀ i j, ‖c i j‖ ≤ B j) (hG : ∀ j u v, ‖G j u v‖ ≤ K j)
@@ -624,24 +624,30 @@ theorem fullW_bounded_generators_barrier
   obtain ⟨j,hj,_⟩ := fullW_bounded_generators_estimates A G c B K ε hB hK hε hsmall hc hG hr ha he
   exact ⟨j,hj⟩
 
-private theorem fullW_polarization_error (p : TupleProgram 4 2 (Fin 2)) (i : Fin 2) (u v : Fin 4) :
+theorem fullW_coefficient_error (p : TupleProgram 4 2 (Fin 2)) (i : Fin 2)
+    (m : Fin 4 →₀ ℕ) :
+    ‖(targetW i).coeff m - (p.output i).coeff m‖ ≤
+      dist (BilinearTensor.encodeTensor 2 BilinearTensor.W) (coordinates p) := by
+  let ε := dist (BilinearTensor.encodeTensor 2 BilinearTensor.W) (coordinates p)
+  by_cases hm : ∃ e : DegreeBox 4 2, boxExponent e = m
+  · obtain ⟨e,rfl⟩ := hm
+    have he := dist_le_pi_dist (BilinearTensor.encodeTensor 2 BilinearTensor.W) (coordinates p) (i,e)
+    change dist ((targetW i).coeff (boxExponent e)) ((p.output i).coeff (boxExponent e)) ≤ ε at he
+    rw [dist_eq_norm] at he
+    exact he
+  · have ht : (targetW i).coeff m = 0 := by
+      by_contra h
+      exact hm (supported_in_box ((targetW_homogeneous i).totalDegree_le.trans (by decide)) h)
+    have hp : (p.output i).coeff m = 0 := by
+      by_contra h
+      exact hm (output_supported_in_box p i h)
+    simp [ht,hp]
+
+theorem fullW_polarization_error (p : TupleProgram 4 2 (Fin 2)) (i : Fin 2) (u v : Fin 4) :
     ‖quadraticPolarization (targetW i) u v - quadraticPolarization (p.output i) u v‖ ≤
       2 * dist (BilinearTensor.encodeTensor 2 BilinearTensor.W) (coordinates p) := by
   let ε := dist (BilinearTensor.encodeTensor 2 BilinearTensor.W) (coordinates p)
-  have hb (m : Fin 4 →₀ ℕ) : ‖(targetW i).coeff m - (p.output i).coeff m‖ ≤ ε := by
-    by_cases hm : ∃ e : DegreeBox 4 2, boxExponent e = m
-    · obtain ⟨e,rfl⟩ := hm
-      have he := dist_le_pi_dist (BilinearTensor.encodeTensor 2 BilinearTensor.W) (coordinates p) (i,e)
-      change dist ((targetW i).coeff (boxExponent e)) ((p.output i).coeff (boxExponent e)) ≤ ε at he
-      rw [dist_eq_norm] at he
-      exact he
-    · have ht : (targetW i).coeff m = 0 := by
-        by_contra h
-        exact hm (supported_in_box ((targetW_homogeneous i).totalDegree_le.trans (by decide)) h)
-      have hp : (p.output i).coeff m = 0 := by
-        by_contra h
-        exact hm (output_supported_in_box p i h)
-      simp [ht,hp,ε]
+  have hb := fullW_coefficient_error p i
   by_cases huv : u = v
   · subst v
     rw [quadraticPolarization_diagonal,quadraticPolarization_diagonal,← mul_sub,norm_mul]
@@ -1032,7 +1038,6 @@ theorem twoProduct_cubic_output (a b : AffineForm r 0) (c d : AffineForm r 1)
     Fin.sum_univ_one,Fin.sum_univ_one]
   dsimp
   ring
-
 end
 
 end Incidence.ProductWitnessTangent
