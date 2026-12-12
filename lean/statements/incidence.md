@@ -497,3 +497,23 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
   orthogonal reconstruction of a compatible fibre. `affine_lift_squared_objective`
   expands the induced metric, and `induced_objective_restores_joint` checks
   it against the existing singular selection example.
+
+### Quantitative W and paired mixed geometry
+
+* `fullW_witness_error_lower` and `fullW_boundedSlotError_lower` give
+  the universal $M^{-21}/671846400$ lower estimate at positive integer
+  slot budgets. `twoProduct_quadratic_weights` and
+  `twoProduct_generator_bound` check the chronology and entry bounds.
+* `quadratic_tuple_iff_shared_budget` and
+  `sharedQuadraticBudget_dimension_iff` give the generator-space criterion.
+  `diagonalQuadraticPencil_minimum` and `diagonalQuadraticPencil_scalar_minimum`
+  check joint cost three and individual cost two.
+* `truncateTwo_attainable`, `lowDegree_tuple_border_iff`,
+  `programBox_border_mix_iff` and `slotEscape_eq_border` check the
+  coefficient projections and their border and escape consequences.
+* `actual_mixed_iff_rank_two` compiles the common-weight matrix
+  characterization in both directions. `diagonalMixedPencil_not_border_two`,
+  `diagonalMixedPencil_three` and `diagonalMixedPencil_separated_four` check
+  the separation.
+* `affine_objective_existsUnique` checks existence and uniqueness of
+  the induced minimizer on affine translates.

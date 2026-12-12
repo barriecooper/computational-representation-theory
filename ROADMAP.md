@@ -35,6 +35,8 @@
 
 18. **Bounded height and shared quadratic resources.** Issue #270 adds attained bounded-slot error, the shared quadratic normal form and pencil criterion, the centered full-W upper bound, and a square slice obstruction for actual mixed coefficients. It transports the joint squared objective through compatible affine fibres. A quantitative universal lower rate for full W and a broader classification of quadratic pencils remain open. [Mathematics](docs/mathematics/incidence/observable-geometry-and-resources.md#bounded-slot-error-and-shared-generators) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/270)
 
+19. **Quantitative W and paired mixed geometry.** Issue #272 bounds the full W error from below by a universal inverse power in slot height, characterizes shared quadratic subspace resources and the paired mixed image, and checks a mixed border obstruction and an induced affine minimizer. The sharp exponent and general higher-budget paired border equations remain open. [Mathematics](docs/mathematics/incidence/observable-geometry-and-resources.md#quantitative-w-and-paired-mixed-generators) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/272)
+
 Codex environment refresh is separate setup work. Keep setup and cache acquisition, cold builds, incremental checks and proof development costs distinct.
 
 ## Current decision map
