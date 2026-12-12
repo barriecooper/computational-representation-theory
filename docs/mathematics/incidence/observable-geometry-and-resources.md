@@ -101,10 +101,10 @@ actual joint selected state $(p/2,p/2)$.
 
 ## Quantitative W and paired mixed generators
 
-For full $W$ the two-product error at integer height $Mge1$ satisfies
-[
- rac{1}{671846400 M^{21}} le E_2(M,W) le rac{1}{4M^6}.
-]
+For full $W$ the two-product error at integer height $M\ge 1$ satisfies
+$$
+\frac{1}{671846400 M^{21}} \le E_2(M,W) \le \frac{1}{4M^6}.
+$$
 The lower estimate holds for every unrestricted two-product witness in the
 full degree-four coefficient sup norm. The first register contributes its
 quadratic part to the second product through the constant parts of its
@@ -121,9 +121,9 @@ generator $j$. The resulting matrix has rank at most two, even when the
 effective readout matrix is singular. The same combination of the target
 rows has a three-by-three minor with determinant $-a^3$, where $|a|$ is
 the magnitude of the selected second output weight. Entrywise perturbation
-and the determinant expansion give $|a|^3le1800B_j^3 E$, with $B_j$ the
+and the determinant expansion give $|a|^3\le 1800B_j^3 E$, with $B_j$ the
 weight bound and $E$ the witness error. Keeping $B_j$ and $K_j$ paired gives
-$B_jK_jle18M^7$. The large-error case follows from $Mge1$. Optimality
+$B_jK_j\le 18M^7$. The large-error case follows from $M\ge 1$. Optimality
 of either exponent remains open.
 
 For homogeneous quadrics the shared budget is a property of the spanned
@@ -160,5 +160,5 @@ diagonal pencil has rank at least three.
 The transported squared objective has a unique minimizer on any affine
 translate of a subspace of a finite-dimensional real inner product space.
 The proof uses orthogonal reconstruction for the map
-$smapsto (s,As)$ from the translating subspace into the product with its
+$s\mapsto (s,As)$ from the translating subspace into the product with its
 squared norm.
