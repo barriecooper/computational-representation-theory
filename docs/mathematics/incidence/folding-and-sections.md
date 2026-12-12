@@ -191,3 +191,59 @@ spectral convergence, general finite-dimensional Hodge equivalence,
 unequal-length refinement with vertex interpolation, cellular sheaf
 restriction comparisons, and charged interface solvers remain open.
 [Checked statements](../../../lean/statements/incidence.md#quadratic-overlap-energy-and-relation-limits)
+
+## Finite-dimensional Hodge and Schur comparisons
+
+For the existing real `OverlapComplex` on finite-dimensional inner-product
+spaces, the degree-one Laplacian has energy
+$|d_0^*e|^2+|d_1e|^2$. Its kernel is the intersection of the two
+kernels. A cochain decomposes orthogonally into an exact part, a harmonic
+part, and a coexact part. On cocycles the coexact part vanishes. The
+existing quotient by boundaries is linearly equivalent to the harmonic
+subspace, with inverse given by the quotient map. Orthogonal projection
+gives the unique minimum-energy representative, and a chain map acts
+by applying its cochain map and projecting. The induced maps compose
+and inherit an upper bound from the degree-one map.
+
+Positive diagonal masses and conductances are transported to Euclidean
+coordinates by their square roots. The transport preserves the pairing
+and intertwines graph incidence and its weighted adjoint. On weighted
+cycles it also intertwines the face adjoint and degree-one Laplacian
+for both face conventions. For two parallel oriented overlap
+occurrences the actual restricted connecting class has the
+antisymmetric cochain as its harmonic representative. Copying the first
+mark into both occurrences preserves boundaries and kills the contrast
+class, which is nonzero for distinct marks.
+
+Least-squares reconstruction projects onto the actual range and inverts
+on the orthogonal complement of the kernel. It gives the minimum-norm
+state in the fibre of the projected datum and a residual bound using a
+positive lower bound on that complement. A marked correction subspace
+has its own attained squared-residual threshold. Enlarging the allowed
+subspace decreases that threshold.
+
+A closing edge can be split into two positive pieces of arbitrary lengths.
+The metric section splits the integrated coordinate proportionally and
+interpolates the inserted vertex. It is a chain map for both face
+conventions, is adjoint to collapse, and preserves energy and the harmonic
+representative. The retraction has a homotopy supported at the inserted
+vertex. A nonzero closing mark can acquire support on both new
+occurrences. The checked split is binary and can be applied repeatedly.
+
+For an actual framed block system the internal equation is $Cv=-B^*p$.
+With an invertible symmetric internal block the lifted state realizes
+the effective boundary force $Ap-BC^{-1}B^*p$, and the block energy
+splits as the effective energy plus an internal displacement term.
+Positive definiteness makes the stationary internal state the unique
+minimizer. For a nonnegative block form with symmetric singular internal
+block, the coupling kills the internal kernel and every boundary
+parameter still attains a unique force. The actual two-edge path
+recovers the effective conductance from its endpoint forces. The
+three-edge path has checked completed squares for both elimination
+orders. For an arbitrary nonempty path with positive edge lengths,
+the existing path integral gives the attaining state and the minimum
+energy is the squared endpoint difference divided by the total length.
+
+General cellular sheaf comparisons, arbitrary higher-dimensional
+refinement bounds, and charged interface solvers remain research
+directions. [Checked statements](../../../lean/statements/incidence.md#hodge-elimination-and-penalty-relations)

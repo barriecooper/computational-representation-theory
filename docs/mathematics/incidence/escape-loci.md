@@ -101,3 +101,33 @@ vertical projection. This filtration measures the slope index. It gives
 no bound on repair or computational costs. The full matrix-topology
 generalization to arbitrary graph families remains open.
 [Checked statements](../../../lean/statements/incidence.md#quadratic-overlap-energy-and-relation-limits)
+
+## Penalty graph limits and reaction forces
+
+For a real finite-dimensional inner-product space the graph projection
+of a linear map $A$ is obtained by solving the positive normal equation
+with operator $I+A^*A$. The graph of a symmetric map equals its
+alternating annihilator. For a symmetric background $B$ and an
+orthogonal penalty $tP_{K^perp}$ the projections converge in operator
+norm at reciprocal rate to the relation
+$xin K, f-Bxin K^perp$. The proof allows coupling between the two
+blocks of $B$. A framed system realizes this relation with internal
+reaction force in $K^perp$ and admits exactly the parameters in $K$.
+
+For the actual graph Laplacian the penalty coefficient is the edge
+weight times the sum of the two reciprocal endpoint masses. The
+equal-endpoint state factors through the endpoint merge. Testing its
+limiting force on that subspace gives the contracted Laplacian with
+summed masses. At zero edge weight the operators converge in the fixed
+mass metric. On compact feasible sets with a constrained minimizer
+the minimum penalty energies converge. On the three-vertex path
+the fast eigenvalue diverges and the slow eigenvalue converges to
+$3/2$ with a corresponding eigenvector limit. Unit masses on the
+contracted graph instead give eigenvalue $2$.
+
+The integer-index closed-tail locus in the space of projections with
+the pointwise topology is the singleton limiting projection. Forces
+on a fixed nonzero penalized direction diverge even as those projections
+converge. The filtration measures the penalty index. Computational
+cost and full min-max spectral convergence remain separate questions.
+[Checked statements](../../../lean/statements/incidence.md#hodge-elimination-and-penalty-relations)
