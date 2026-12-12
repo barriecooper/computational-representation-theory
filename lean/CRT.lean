@@ -209,9 +209,12 @@ public import CRT.Algebraic.Affine.MultipleEdgePenalty
 public import CRT.Algebraic.Deformation.Lifting.KernelPenalty
 public import CRT.Algebraic.Deformation.Lifting.SharedBoundary
 public import CRT.Algebraic.Deformation.Lifting.BoundaryComposition
+public import CRT.Algebraic.Deformation.Lifting.PricedBoundary
 public import CRT.Algebraic.Deformation.Lifting.JointQuadraticResources
 public import CRT.Algebraic.Deformation.Lifting.FullWResources
 public import CRT.Algebraic.Deformation.Lifting.TruncatedMultiplication
+public import CRT.Algebraic.Deformation.Lifting.ParallelMultiplication
+public import CRT.Algebraic.Deformation.Lifting.SharpWHeight
 public import CRT.Algebraic.Deformation.Lifting.ProgramRankArc
 public import CRT.Algebraic.Deformation.Lifting.SingularSchur
 public import CRT.Algebraic.Deformation.Lifting.StagedSchur

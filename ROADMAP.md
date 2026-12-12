@@ -39,6 +39,8 @@
 
 20. **Truncated multiplication and height bounds.** Issue #275 checks full exact and border costs for every positive length, the mixed border minimum, the general mixed exact lower bound and sharp lengths three and four, and a balanced parallel upper estimate. For full W the universal height exponent improves from 21 to 14. The sharp unrestricted W exponent, general mixed exact minimum and matching parallel lower estimate remain open. [Mathematics](docs/mathematics/incidence/observable-geometry-and-resources.md#truncated-multiplication) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/275)
 
+21. **Sharp height and paired border directions.** Issue #277 checks the unrestricted two-product W exponent, the length-dependent parallel truncated exponent with integer rounding, and closed mixed border direction and output-rank conditions. The mixed length-five cost lies between seven and eight, and stronger paired flags remain open. Additive lift prices compose over Schur seams, with a cross-term control for the additivity hypothesis. Transported metrics, interacting quiver torsion, maximal extension, effective dispatch, homology, rank admissibility and bit-machine comparisons remain in the programme. [Mathematics](docs/mathematics/incidence/observable-geometry-and-resources.md#sharp-height-bounds-and-paired-border-directions) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/277)
+
 Codex environment refresh is separate setup work. Keep setup and cache acquisition, cold builds, incremental checks and proof development costs distinct.
 
 ## Current decision map

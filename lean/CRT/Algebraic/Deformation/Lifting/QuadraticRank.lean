@@ -953,8 +953,10 @@ private theorem select_columns {m n : Type*} [Fintype m] [Fintype n]
   rw [Matrix.rank_eq_finrank_span_cols, hcol, finrank_span_eq_card (hi.comp e e.injective),
     Fintype.card_fin]
 
-theorem rank_le_iff_minors_zero (M : Matrix (Fin r) (Fin r) ℂ) (k : ℕ) :
-    M.rank ≤ k ↔ ∀ rows cols : Fin (k + 1) → Fin r, (M.submatrix rows cols).det = 0 := by
+theorem rank_le_iff_minors_zero {m n : Type*} [Fintype m] [Fintype n]
+    (M : Matrix m n ℂ) (k : ℕ) :
+    M.rank ≤ k ↔ ∀ (rows : Fin (k + 1) → m) (cols : Fin (k + 1) → n),
+      (M.submatrix rows cols).det = 0 := by
   constructor
   · intro h rows cols
     by_contra hn

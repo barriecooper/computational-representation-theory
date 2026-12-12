@@ -8,6 +8,16 @@ competitor's degree bound. The height certificate uses raw slot magnitudes.
 
 Use this record to trace checked claims to their accepted revisions and to distinguish source inspection, review and pinned verification. Browse the [mathematical topics](../mathematics/README.md) for exposition and the [research notebook](../research/notebook/README.md) for dated decisions. [Documentation guide](../README.md)
 
+Issue #277 checks two sharp height laws in the full coefficient norm and
+a necessary compact direction test in the mixed coefficient topology.
+The W result ranges over actual unrestricted two-product witnesses.
+The general truncated height result ranges over actual parallel programs
+at the border product budget. The mixed obstruction has three output
+slices and passes the six-product separated comparison. The priced-boundary
+certificate verifies additive infimum composition, and finite price agrees
+with actual Schur attainment.
+[Mathematical scope](../mathematics/incidence/observable-geometry-and-resources.md#sharp-height-bounds-and-paired-border-directions) · [Statements](../../lean/statements/incidence.md#sharp-height-and-paired-border-directions) · [Issue #277](https://github.com/barriecooper/computational-representation-theory/issues/277)
+
 ## Lifting and coefficient geometry
 
 The table records Issue #229’s integrated checkpoints, including later progress beyond the five-checkpoint retrospective baseline. The PRs retain head-specific verification receipts and review findings. For current statements and scope, use the [coefficient geometry note](../mathematics/incidence/coefficient-geometry.md), [framed lifting and deformation note](../mathematics/incidence/witness-coefficient-tangents.md), [chart descent note](../mathematics/incidence/powered-chart-obstruction-gluing.md) and [Lean statement index](../../lean/statements/incidence.md#framed-lifting-and-coefficient-geometry).

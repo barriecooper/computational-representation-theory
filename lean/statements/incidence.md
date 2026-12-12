@@ -529,3 +529,30 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 * `truncated_balanced_parallel` checks the actual slot height and coefficient
   error for the separated wrapped family.
   [Source](../CRT/Algebraic/Deformation/Lifting/TruncatedMultiplication.lean)
+
+### Sharp height and paired border directions
+
+* `fullW_boundedSlotError_sharp` gives the two-sided unrestricted W law.
+  `fullW_readout_direction_bounds` and `W_factor_wedge_bound` check the
+  determinant and the newest factor separation. `exists_boxProduct_norm_lower`
+  supplies the coefficient product minimum.
+  [Sharp W](../CRT/Algebraic/Deformation/Lifting/SharpWHeight.lean)
+* `truncatedHankel_last_weight` checks the normalized direction estimate.
+  `truncated_parallel_height_lower` and `truncated_parallel_height_upper`
+  give matching powers at the parallel border budget with actual slots
+  and integer height.
+  [Parallel multiplication](../CRT/Algebraic/Deformation/Lifting/ParallelMultiplication.lean)
+* `mixedBorder_has_unit_contraction` and `mixedBorder_budget_ge_outputs` give
+  closed necessary conditions for mixed border witnesses.
+  `threeSliceDiagonal_not_border_three` and `threeSliceDiagonal_separated_six`
+  give the comparison control.
+  [Paired border directions](../CRT/Algebraic/Deformation/Lifting/PairedBorderDirections.lean)
+
+* `truncated_five_mixed_lower` and `truncated_five_mixed_upper` bracket the
+  mixed exact cost of length five.
+  [Truncated multiplication](../CRT/Algebraic/Deformation/Lifting/TruncatedMultiplication.lean)
+* `boundaryPrice_glue` and `pricedGlue_assoc` compose prices over actual
+  private lifts and single ownership of seam costs. `pricedGlue_exposed` and
+  `pricedGlue_exposed_lt_top_iff` check the Schur force relation.
+  `coupled_objective_not_additive` is the cross-term control.
+  [Priced boundary](../CRT/Algebraic/Deformation/Lifting/PricedBoundary.lean)

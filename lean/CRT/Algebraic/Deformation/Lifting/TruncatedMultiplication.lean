@@ -1,6 +1,7 @@
 module
 
 public import CRT.Algebraic.Deformation.Lifting.FullWResources
+public import CRT.Algebraic.Deformation.Lifting.PairedBorderDirections
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 
 @[expose] public section
@@ -167,7 +168,7 @@ theorem truncated_border_upper (n ambient : ℕ) (hn : 0 < n) :
     (tensorPolynomial (wrappedTensor n n ρ) i).coeff (boxExponent e)
   rw [Decomposition.output_polynomial,hd]
 
-private theorem truncatedOutput_homogeneous (n : ℕ) (i : Fin n) :
+theorem truncatedOutput_homogeneous (n : ℕ) (i : Fin n) :
     (truncatedOutput n i).IsHomogeneous 2 := by
   apply IsHomogeneous.sum
   intro j _
@@ -257,24 +258,6 @@ private theorem select_annihilator (w : Fin t → Fin (n+1) → ℂ)
       exact b.constr_basis ℂ _ _
     change w (a k) (Fin.last n) - R (π (w (a k))) = 0
     rw [he,sub_self]
-
-private theorem rank_weighted_pairs {J : Type*} [Fintype J]
-    (u v : J → Fin m → ℂ) (x y : J → Fin n → ℂ) (c : J → ℂ) :
-    (show Matrix (Fin m) (Fin n) ℂ from fun i j =>
-      ∑ s, c s * (u s i*x s j + v s i*y s j)).rank ≤ 2 * Fintype.card J := by
-  let A : Matrix (Fin m) (J ⊕ J) ℂ :=
-    fun i => Sum.elim (fun s => c s*u s i) (fun s => c s*v s i)
-  let B : Matrix (J ⊕ J) (Fin n) ℂ := fun z j => Sum.elim (fun s => x s j) (fun s => y s j) z
-  have he : (show Matrix (Fin m) (Fin n) ℂ from fun i j =>
-      ∑ s, c s * (u s i*x s j + v s i*y s j)) = A*B := by
-    ext i j
-    rw [Matrix.mul_apply,Fintype.sum_sum_type,← Finset.sum_add_distrib]
-    apply Finset.sum_congr rfl
-    intro s _
-    change _ = c s*u s i*x s j+c s*v s i*y s j
-    ring
-  rw [he]
-  exact (Matrix.rank_mul_le_left A B).trans (by simpa [two_mul] using A.rank_le_card_width)
 
 private theorem weights_span {n t : ℕ} (w : Fin t → Fin (n+1) → ℂ)
     (G : Fin t → Matrix (Fin (n+1)) (Fin (n+1)) ℂ)
@@ -434,7 +417,7 @@ private theorem castAdd_ne_natAdd (u : Fin m) (v : Fin n) :
   simp only [Fin.val_castAdd,Fin.val_natAdd] at this
   omega
 
-private theorem truncated_polar_blocks (i : Fin n) :
+theorem truncated_polar_blocks (i : Fin n) :
     (quadraticPolarization (truncatedOutput n i)).submatrix finSumFinEquiv finSumFinEquiv =
       Matrix.fromBlocks 0 (slice (truncatedTensor n) i) (slice (truncatedTensor n) i)ᵀ 0 := by
   ext u v
@@ -618,6 +601,38 @@ theorem truncated_four_mixed_minimum :
   refine ⟨truncated_four_mixed_upper,?_⟩
   rintro t ⟨p,hp⟩
   have := truncated_mixed_lower (n := 3) p hp
+  omega
+
+set_option maxHeartbeats 650000 in
+/-- At length five, the explicit paired construction gives an eight-product
+upper bound. The general substitution theorem gives a lower bound of seven. -/
+theorem truncated_five_mixed_upper :
+    ∃ p : TupleProgram 10 8 (Fin 5), tensorOfOutput p = truncatedTensor 5 := by
+  let c : Fin 5 → Fin 8 → ℂ :=
+    ![![1,0,0,0,0,0,0,0],![0,1,0,0,0,0,0,0],![1,0,-1,0,1,0,0,0],
+      ![0,0,1,1,0,0,0,0],![0,0,0,0,0,1,1,1]]
+  let L : Fin 8 → Matrix (Fin 5) (Fin 2) ℂ :=
+    ![!![1,0;0,0;0,0;0,0;0,0], !![1,0;0,1;0,0;0,0;0,0],
+      !![0,0;1,0;0,1;0,0;0,0], !![1,0;0,0;0,0;0,1;0,0],
+      !![1,0;0,1;-1,1;0,0;0,0], !![1,0;0,0;0,0;0,0;0,1],
+      !![0,0;1,0;0,0;0,1;0,0], !![0,0;0,0;1,0;0,0;0,0]]
+  let R : Fin 8 → Matrix (Fin 2) (Fin 5) ℂ :=
+    ![!![1,0,0,0,0;0,0,0,0,0], !![0,1,0,0,0;1,0,0,0,0],
+      !![0,0,1,0,0;0,1,0,0,0], !![0,0,0,1,0;1,0,0,0,0],
+      !![-1,0,1,0,0;0,1,1,0,0], !![0,0,0,0,1;1,0,0,0,0],
+      !![0,0,0,1,0;0,1,0,0,0], !![0,0,1,0,0;0,0,0,0,0]]
+  apply finite_pair_compiler (truncatedTensor 5) c L R
+  intro i u v
+  have h (j : Fin 8) : (L j*R j) u v =
+      L j u 0*R j 0 v+L j u 1*R j 1 v := by
+    rw [Matrix.mul_apply,Fin.sum_univ_two]
+  simp_rw [h]
+  fin_cases i <;> norm_num [c,Fin.sum_univ_succ] <;>
+    fin_cases u <;> fin_cases v <;> norm_num [truncatedTensor,L,R]
+
+theorem truncated_five_mixed_lower (p : TupleProgram 10 t (Fin 5))
+    (hp : tensorOfOutput p = truncatedTensor 5) : 7 ≤ t := by
+  have := truncated_mixed_lower (n := 4) p hp
   omega
 
 private theorem leftOperand_le (u : Fin m → ℂ) (s : ℕ) (R : ℝ)
