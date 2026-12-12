@@ -46,3 +46,23 @@ Over the semisimple vertex algebra, use bimodule dual arrows with their endpoint
 The torsion mechanism is comparable to the earlier contracted-presentation relation $t(y-x)$. There the torsion lies in the quotient of the polynomial coordinate ring of the presentation. Here it lies in an ambient matrix cokernel for a concrete representation, while the image algebra itself is free. The exceptional point is detectable by a vanishing arrow and by the image dimension, and the two special algebras have different source homological behavior. This is structural information extracted after chronological transfer has forgotten some circuit data. It is complementary to maximal-extension and geometric-degeneration investigations, where one must likewise track what changes under specialization or enlargement. The dual calculation is a small test of the proposed algebra–coalgebra and diagram-ideal direction. The calculation leaves computational lower bounds, general diagram ideals, and larger category or derived infrastructure open.
 
 [Thesis and researcher direction](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7454701902) · [Representation morphisms](../../research/representation-morphisms.md#specialization) · [Register quiver transfer](register-quiver-transfer.md) · [Programme](../../research/programme.md)
+
+## Hermitian image projections and inverse sensitivity
+
+Identify the ambient complex matrices with Euclidean coordinates
+indexed by their entries. The actual image of the path action is the
+coordinate subspace supported on the four diagonal slots, the four
+arrow slots and the common terminal path slot. At parameter zero the
+last arrow slot \((3,2)\) is removed. The resulting projection is the
+entrywise mask. Its generic rank is nine and its exceptional rank is
+eight, while the abstract specialized free family retains rank nine.
+
+Along the indexed nonzero parameters \(1/(j+1)\) the image projections
+are constant in the common matrix ambient. Their closed-tail locus is
+the generic projection, which retains the terminal matrix unit. The
+actual special projection kills that unit. Any normalized family
+coordinate witness mapping to the unit has last-arrow coefficient
+of magnitude \(j+1\). Both the rank loss and the inverse amplification
+refer to the supplied action and its auxiliary coordinate metric, with
+the polynomial parameter torsion interpreted as in the earlier
+specialization comparison. [Checked statements](../../../lean/statements/incidence.md#hermitian-deformation-and-boundary-relations)

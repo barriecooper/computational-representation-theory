@@ -132,7 +132,7 @@ theorem rotate_add_smul (p q : Phase V) (c : ℝ) :
   · change -(p.fst+c • q.fst) = -p.fst+c • (-q.fst)
     rw [neg_add, smul_neg]
 
-private theorem projection_error {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+theorem projection_error {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     [FiniteDimensional ℝ H] (U : Submodule ℝ H) (z p a b : H)
     (c : ℝ) (hu : p+c • a ∈ U) (hv : z-p+c • b ∈ Uᗮ) :
     ‖U.starProjection z-p‖ ≤ (‖a+b‖+‖a‖) * ‖c‖ := by

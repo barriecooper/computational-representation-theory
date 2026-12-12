@@ -201,3 +201,20 @@ public import CRT.Algebraic.Deformation.Lifting.OverlapHodge
 public import CRT.Algebraic.Deformation.Lifting.PenaltyMinimum
 public import CRT.Algebraic.Deformation.Lifting.PenaltyRelation
 public import CRT.Algebraic.Deformation.Lifting.SchurEnergy
+
+public import CRT.Algebraic.Affine.BranchedBoundary
+public import CRT.Algebraic.Affine.DeletionMetric
+public import CRT.Algebraic.Affine.MultipleEdgePenalty
+public import CRT.Algebraic.Deformation.Lifting.KernelPenalty
+public import CRT.Algebraic.Deformation.Lifting.SharedBoundary
+public import CRT.Algebraic.Deformation.Lifting.SingularSchur
+public import CRT.Algebraic.Deformation.Lifting.StagedSchur
+public import CRT.Algebraic.Deformation.PoweredChartDerivative
+public import CRT.Algebraic.Deformation.PoweredChartMetric
+public import CRT.Algebraic.Deformation.PoweredChartMetricTransport
+public import CRT.Algebraic.Deformation.RankBlockChart
+public import CRT.Algebraic.Deformation.RankBlockTangent
+public import CRT.Algebraic.Geometry.Results.LaurentWindowHodge
+public import CRT.Homological.Quivers.Results.Diamond.MetricDefect
+public import CRT.Homological.Quivers.Results.Diamond.MetricSpecialization
+public import CRT.Examples.Foundations.Presentations.SingularSelection

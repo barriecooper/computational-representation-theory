@@ -10,15 +10,15 @@ open scoped RealInnerProductSpace
 
 noncomputable section
 
-variable {X Y : Type*}
-  [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDimensional ℝ X]
-  [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
-  (D : X →ₗ[ℝ] Y)
+variable {𝕜 : Type*} [RCLike 𝕜] {X Y : Type*}
+  [NormedAddCommGroup X] [InnerProductSpace 𝕜 X] [FiniteDimensional 𝕜 X]
+  [NormedAddCommGroup Y] [InnerProductSpace 𝕜 Y]
+  (D : X →ₗ[𝕜] Y)
 
 /-- The differential restricted to the orthogonal complement of its kernel
 takes values in its actual range and has a unique inverse there. -/
-def rangeEquiv : D.kerᗮ ≃ₗ[ℝ] D.range := by
-  let L : D.kerᗮ →ₗ[ℝ] D.range := (D.comp D.kerᗮ.subtype).codRestrict _
+def rangeEquiv : D.kerᗮ ≃ₗ[𝕜] D.range := by
+  let L : D.kerᗮ →ₗ[𝕜] D.range := (D.comp D.kerᗮ.subtype).codRestrict _
     (fun x => LinearMap.mem_range_self D x.val)
   refine LinearEquiv.ofBijective L ⟨?_, ?_⟩
   · apply LinearMap.ker_eq_bot.mp
@@ -26,7 +26,7 @@ def rangeEquiv : D.kerᗮ ≃ₗ[ℝ] D.range := by
     intro x hx
     have he : D x.val = 0 := congrArg Subtype.val (LinearMap.mem_ker.mp hx)
     have hi := (D.ker.mem_orthogonal _).mp x.property x.val (LinearMap.mem_ker.mpr he)
-    exact Subtype.ext ((inner_self_eq_zero (𝕜 := ℝ)).mp hi)
+    exact Subtype.ext ((inner_self_eq_zero (𝕜 := 𝕜)).mp hi)
   · rintro ⟨_,x,rfl⟩
     refine ⟨D.kerᗮ.orthogonalProjectionOnto x, Subtype.ext ?_⟩
     change D (D.kerᗮ.starProjection x) = D x
@@ -38,6 +38,12 @@ theorem rangeEquiv_apply (u : D.kerᗮ) : (rangeEquiv D u).val = D u.val := rfl
 def reconstruct (y : Y) : D.kerᗮ :=
   (rangeEquiv D).symm (D.range.orthogonalProjectionOnto y)
 
+/-- The projected range inverse is linear in the datum. -/
+def reconstructLinear : Y →ₗ[𝕜] D.kerᗮ :=
+  (rangeEquiv D).symm.toLinearMap.comp D.range.orthogonalProjectionOnto.toLinearMap
+
+theorem reconstructLinear_apply (y : Y) : reconstructLinear D y = reconstruct D y := rfl
+
 theorem reconstruct_image (y : Y) : D (reconstruct D y).val = D.range.starProjection y :=
   congrArg Subtype.val ((rangeEquiv D).apply_symm_apply _)
 
@@ -47,7 +53,7 @@ theorem reconstruction_pythagoras (y : Y) (x : X) :
   have h := (D.range.mem_orthogonal _).mp (D.range.sub_starProjection_mem_orthogonal y)
     (D.range.starProjection y-D x)
     (D.range.sub_mem (D.range.starProjection_apply_mem y) (LinearMap.mem_range_self D x))
-  have hp := norm_add_sq_eq_norm_sq_add_norm_sq_real h
+  have hp := norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero _ _ h
   rw [sub_add_sub_cancel'] at hp
   simpa only [pow_two, add_comm] using hp
 
@@ -58,7 +64,7 @@ theorem reconstruction_minimum_norm (y : Y) (x : X)
     apply LinearMap.mem_ker.mpr
     rw [map_sub, h, sub_self]
   have ho := (D.ker.mem_orthogonal _).mp (reconstruct D y).property _ hd
-  have hp := norm_add_sq_eq_norm_sq_add_norm_sq_real ho
+  have hp := norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero _ _ ho
   rw [sub_add_cancel] at hp
   simpa only [pow_two, add_comm] using hp
 
@@ -95,7 +101,7 @@ theorem reconstruction_threshold (y : Y) (B : ℝ) :
 
 /-- A marked correction subspace gives its own least-squares threshold.
 Enlarging the mark increases the set of allowed corrections. -/
-theorem marked_threshold_mono (F G : Submodule ℝ X) (h : F ≤ G) (y : Y) :
+theorem marked_threshold_mono (F G : Submodule 𝕜 X) (h : F ≤ G) (y : Y) :
     let dF := D.comp F.subtype
     let dG := D.comp G.subtype
     ‖y-dG (reconstruct dG y).val‖^2 ≤ ‖y-dF (reconstruct dF y).val‖^2 := by

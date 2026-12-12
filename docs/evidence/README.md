@@ -71,6 +71,10 @@ explicit comparisons to actual framed lifts and the relative direction
 of the single-edge Laplacian.
 [Statements](../../lean/statements/incidence.md#quadratic-overlap-energy-and-relation-limits) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/260)
 
+## Hermitian deformation and boundary relations
+
+Complex Hodge representatives are checked for finite Laurent budget windows and the actual diamond columns. The supplied powered chart has a checked strict derivative and an inverse sensitivity separation. The diamond action has a distinct limiting generic image projection and actual special projection. Singular Schur elimination agrees with the assembled force relation, and simultaneous graph penalties converge to a framed reaction relation with induced-mass quotient compression. [Statements](../../lean/statements/incidence.md#hermitian-deformation-and-boundary-relations) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/264)
+
 ## Hodge, elimination and penalty relations
 
 The actual overlap quotient has an orthogonal harmonic model with projected functorial maps. The weighted cycle and distinct parallel marks calibrate the construction. Checked path models give effective framed forces, exact energy reduction and an induced-mass contraction eigenvalue. For a symmetric background with an orthogonal penalty, the limit of graph projections is the attained reaction relation, with operator-norm convergence and a checked common-space escape locus. [Statements](../../lean/statements/incidence.md#hodge-elimination-and-penalty-relations) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/262)

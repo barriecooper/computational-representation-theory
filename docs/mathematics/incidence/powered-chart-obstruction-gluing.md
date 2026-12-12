@@ -75,3 +75,44 @@ For the scalar framed system, choose the original coefficient when its magnitude
 ## Laurent projection on first cohomology
 
 In the actual Laurent row complex the degree-zero differential is the difference of the two polynomial rows. Its range is the gap kernel. The existing projection gives a commuting cochain map with identity on corrections, and the induced first-cohomology map is first-gap retention under the explicit quotient equivalence. It fixes one nonzero marked gap class and kills the other. This calculation concerns the Laurent overlap complex and keeps its earlier coefficientwise bound. Comparisons with exceptional diamond homology and with derived base change require independent structure. [Laurent cochain comparison](../../../lean/CRT/Algebraic/Geometry/Results/LaurentOverlapMap.lean) · [Exceptional diamond homology](diamond-column-homology.md)
+
+## Hermitian windows and powered chart conditioning
+
+A finite set of Laurent exponents is given the standard complex Euclidean
+norm. Extension by zero embeds this space into the actual Laurent rows.
+The budgeted correction range in that ambient window consists exactly
+of the supported rows on the repairable exponents. Orthogonal
+decomposition leaves the coefficients outside that range. The original
+Laurent cutoff realizes this least-squares residual by an actual
+budgeted correction and minimizes the magnitude of every residual
+coefficient. This agreement uses the coordinate nature of the
+particular correction subspace.
+
+The map to full Laurent cohomology keeps the gap coordinates and is
+surjective when the window contains them all. A singleton window at
+exponent one with budget zero gives a nonzero finite class that maps to
+zero in the full quotient. The weight-three row projection erases just
+the second gap coordinate. On a window containing both gaps it commutes
+with the full quotient comparison. It acts nonexpansively on the
+Hermitian harmonic representatives, preserving the first gap and
+killing the second.
+
+The evaluated powered chart has a strict complex Fréchet derivative
+with diagonal entries \(n a^{n-1}\) and \(1\). The same map is obtained
+from the actual polynomial input jet of the based residual. For \(n>1\)
+the exceptional rank is one, whereas the nonzero transverse fibres have
+rank two. The first coordinate direction solves the equation tangent
+at ramification. The exact based fibre there fixes both coordinates, so
+the direction cannot arise from an arc in that fibre. The estimate
+\(\min(|n a^{n-1}|,1)\) bounds the correction below in norm. For a fixed
+unit transverse forcing, exact minimum-norm corrections diverge along
+the indexed nonzero bases, while the special chart leaves the entire
+transverse datum as residual. The actual source and target tangent
+transition maps intertwine the metric derivatives. On nonzero base
+coordinates, they also transport the unique reconstruction with the
+source transition's operator norm as a bound.
+
+These comparisons concern the chosen finite coefficient metrics and
+the supplied chart maps. They give independent rank and sensitivity
+information and leave algorithmic charges to the existing observer
+models. [Checked statements](../../../lean/statements/incidence.md#hermitian-deformation-and-boundary-relations)
