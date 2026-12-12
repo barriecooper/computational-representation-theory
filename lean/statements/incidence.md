@@ -478,3 +478,17 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 | `parallelImageEquiv`, `parallel_action_specializes`, `parallel_specialized_rank`, `parallel_terminal_cokernel`, `parallel_common_terminal_cokernel`, `parallel_terminal_specialization` | Componentwise actual path action, image algebra and two specialization defects. [Parallel diamonds](../CRT/Homological/Quivers/Results/Diamond/ParallelSpecialization.lean) |
 
 [Mathematical exposition](../../docs/mathematics/incidence/observable-geometry-and-resources.md) · [Rational dispatch statements](execution.md#conditioned-rational-dispatch)
+
+### Bounded height, shared quadratic forms and slice equations
+
+* `boundedSlotError_attained`, `boundedSlotError_le_iff`,
+  `mem_border_iff_boundedSlotError` and `exactCoordinates_mem_slotEscape`
+  distinguish required height from unbounded families of exact witnesses.
+* `quadratic_tuple_iff_shared_factors` characterizes shared degree-two
+  output resources in the actual product program.
+* `fullW_boundedSlotError_pos` and `fullW_boundedSlotError_le` bound
+  the full coefficient error for the centered two-product degeneration.
+* `actual_border_mixed_adjugate` and `noncommutingSlices_not_actual_border`
+  check the square slice equation and its three-product obstruction.
+* `affine_fibre_minimizer_iff` transports the squared objective through
+  orthogonal reconstruction of a compatible fibre.

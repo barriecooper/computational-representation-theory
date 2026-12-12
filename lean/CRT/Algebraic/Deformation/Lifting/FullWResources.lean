@@ -185,12 +185,8 @@ theorem fullW_border_minimum (hbox : 2 ≤ 2 ^ ambient) :
     rw [hm, Matrix.det_one] at hzero
     exact one_ne_zero hzero
 
-/-- The gap supplies a concrete escape point in the genuine fixed
-two-product slot chart, with the full degree-four coefficient box. -/
-theorem fullW_slotEscape :
-    BilinearTensor.encodeTensor 2 BilinearTensor.W ∈
-      CRT.Escape.locus (@coordinates 4 2 (Fin 2)) slotHeight := by
-  apply border_mem_slotEscape ((fullW_border_minimum (by decide : 2 ≤ 2 ^ (2 : ℕ))).1)
+theorem fullW_not_exactCoordinates :
+    BilinearTensor.encodeTensor 2 BilinearTensor.W ∉ exactCoordinates 4 2 (Fin 2) := by
   rintro ⟨p,hp⟩
   apply fullW_not_two p
   funext i
@@ -201,6 +197,100 @@ theorem fullW_slotEscape :
   simpa only [polynomialFromBox_coefficientsInBox (output_degree_bound p i),
     polynomialFromBox_coefficientsInBox ht] using
     congrArg polynomialFromBox he
+
+/-- The full W is separated from each bounded two-product image by a
+positive attained coefficient error. The separation can depend on height. -/
+theorem fullW_boundedSlotError_pos (n : ℕ) :
+    0 < boundedSlotError n (BilinearTensor.encodeTensor 2 BilinearTensor.W) :=
+  boundedSlotError_pos n fullW_not_exactCoordinates
+
+/-- The gap supplies a concrete escape point in the genuine fixed
+two-product slot chart, with the full degree-four coefficient box. -/
+theorem fullW_slotEscape :
+    BilinearTensor.encodeTensor 2 BilinearTensor.W ∈
+      CRT.Escape.locus (@coordinates 4 2 (Fin 2)) slotHeight :=
+  border_mem_slotEscape ((fullW_border_minimum (by decide : 2 ≤ 2 ^ (2 : ℕ))).1)
+    fullW_not_exactCoordinates
+
+/-- The two centered products balance the operand and readout scales. -/
+def centeredW (M h : ℂ) : BilinearTensor.Decomposition 2 2 2 2 :=
+  let u (s i : Fin 2) := if i = 0 then M else if s = 0 then M*h else -(M*h)
+  ⟨u, u, fun a s => if a = 0 then (if s = 0 then M else -M) else M*h⟩
+
+theorem centeredW_tensor (M h : ℂ) (hh : 2 * M^3 * h = 1) (a i j : Fin 2) :
+    (centeredW M h).tensor a i j =
+      BilinearTensor.W a i j + if a = 1 ∧ i = 1 ∧ j = 1 then h^2 else 0 := by
+  fin_cases a <;> fin_cases i <;> fin_cases j <;>
+    norm_num [centeredW, BilinearTensor.Decomposition.tensor, BilinearTensor.W, Fin.sum_univ_two] <;>
+    first | (linear_combination (norm := ring_nf) hh; done) |
+      (linear_combination (norm := ring_nf) -hh; done) |
+      (linear_combination (norm := ring_nf) (h^2 - 1) * hh; done) |
+      linear_combination h^2 * hh
+
+theorem centeredW_slotHeight (M h : ℂ) (n : ℕ) (hM : ‖M‖ ≤ (n : ℝ))
+    (hMh : ‖M*h‖ ≤ (n : ℝ)) : slotHeight (centeredW M h).program ≤ n := by
+  refine (slotHeight_le_iff _ _).2 ?_
+  rintro (⟨j,b,k⟩ | ⟨a,k⟩)
+  · fin_cases j <;> cases b <;> fin_cases k <;>
+      first | exact hM | exact hMh | exact (norm_neg (M*h)).trans_le hMh |
+        exact (norm_zero (E := ℂ)).trans_le (Nat.cast_nonneg n)
+  · fin_cases a <;> fin_cases k <;>
+      first | exact hM | exact hMh | exact (norm_neg M).trans_le hM |
+        exact (norm_zero (E := ℂ)).trans_le (Nat.cast_nonneg n)
+
+theorem centeredW_error (M h : ℂ) (hh : 2 * M^3 * h = 1) (n : ℕ)
+    (hM : ‖M‖ ≤ (n : ℝ)) (hMh : ‖M*h‖ ≤ (n : ℝ)) :
+    boundedSlotError n (BilinearTensor.encodeTensor 2 BilinearTensor.W) ≤ ‖h‖^2 := by
+  apply (boundedSlotError_le_iff _ _ _).2
+  refine ⟨(centeredW M h).program, centeredW_slotHeight M h n hM hMh, ?_⟩
+  apply (dist_pi_le_iff (sq_nonneg _)).2
+  rintro ⟨a,e⟩
+  rw [dist_comm, dist_eq_norm]
+  change ‖((centeredW M h).program.output a).coeff (boxExponent e) -
+    (BilinearTensor.tensorPolynomial BilinearTensor.W a).coeff (boxExponent e)‖ ≤ _
+  rw [BilinearTensor.Decomposition.output_polynomial]
+  have coeff_difference (p q : Polynomials 4) :
+      p.coeff (boxExponent e) - q.coeff (boxExponent e) = (p - q).coeff (boxExponent e) :=
+    (map_sub (lcoeff (R := ℂ) (boxExponent e)) p q).symm
+  rw [coeff_difference]
+  have hor : BilinearTensor.tensorPolynomial (centeredW M h).tensor a -
+      BilinearTensor.tensorPolynomial BilinearTensor.W a =
+      if a = 1 then monomial (BilinearTensor.crossExponent (1 : Fin 2) (1 : Fin 2)) (h^2) else 0 := by
+    simp only [BilinearTensor.tensorPolynomial, centeredW_tensor M h hh, Fin.sum_univ_two,
+      map_add, apply_ite, map_zero]
+    fin_cases a <;> norm_num
+  rw [hor]
+  split
+  · rw [coeff_monomial]
+    split <;> simp
+  · simp
+
+theorem fullW_boundedSlotError_le (n : ℕ) (hn : 1 ≤ n) :
+    boundedSlotError n (BilinearTensor.encodeTensor 2 BilinearTensor.W) ≤
+      1 / (4 * (n : ℝ)^6) := by
+  let R : ℝ := n
+  have hR : 1 ≤ R := by dsimp [R]; exact_mod_cast hn
+  have hp : 0 < R := by linarith
+  let d : ℝ := 1 / (2*R^3)
+  have hd : 0 ≤ d := by positivity
+  have hd1 : d ≤ 1 := by
+    rw [show d = 1 / (2*R^3) from rfl, div_le_iff₀ (by positivity)]
+    have hcube : 1 ≤ R^3 := one_le_pow₀ hR
+    linarith
+  have hh : 2 * R^3 * d = 1 := by
+    dsimp [d]
+    field_simp
+  have hb := centeredW_error (R : ℂ) (d : ℂ) (by exact_mod_cast hh) n
+    (by simp [R])
+    (by
+      rw [← Complex.ofReal_mul, Complex.norm_real, Real.norm_of_nonneg (mul_nonneg hp.le hd)]
+      exact mul_le_of_le_one_right hp.le hd1)
+  calc
+    _ ≤ ‖(d : ℂ)‖^2 := hb
+    _ = _ := by
+      rw [Complex.norm_real, Real.norm_of_nonneg hd]
+      dsimp [d,R]
+      ring
 
 end
 

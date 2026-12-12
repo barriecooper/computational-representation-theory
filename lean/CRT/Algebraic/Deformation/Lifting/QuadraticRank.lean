@@ -265,6 +265,53 @@ theorem quadratic_output_of_factors {f : Polynomials r} (hf : f.totalDegree ≤ 
   have count : 0 + (Finset.univ : Finset (Fin t)).card = t := by simp
   exact (congrArg (fun k => ∃ p : TupleProgram r k Unit, p.output () = f) count).mp out
 
+/-- A single schedule computes the shared products. Every output can
+combine their registers using its own coefficients and affine part. -/
+theorem quadratic_tuple_iff_shared_factors (f : ι → Polynomials r)
+    (hf : ∀ i, (f i).totalDegree ≤ 2) :
+    (∃ p : TupleProgram r t ι, p.output = f) ↔
+      ∃ a b : Fin t → Polynomials r, (∀ j, (a j).IsHomogeneous 1) ∧
+        (∀ j, (b j).IsHomogeneous 1) ∧
+        ∀ i, ∃ c : Fin t → ℂ, homogeneousComponent 2 (f i) =
+          ∑ j, c j • (a j * b j) := by
+  classical
+  constructor
+  · rintro ⟨p,rfl⟩
+    choose a b ha hb hab using quadraticGenerators_factor p.program
+    refine ⟨a,b,ha,hb,fun i => ?_⟩
+    obtain ⟨c,hc⟩ := quadratic_output_sum p i
+    exact ⟨c, by simpa only [hab] using hc⟩
+  · rintro ⟨a,b,ha,hb,hc⟩
+    have mem (g : Polynomials r) (hg : g.IsHomogeneous 1) :
+        g ∈ (Program.empty : Program r 0).span := by
+      simpa only [homogeneousComponent_eq_self hg] using first_mem_empty_span g
+    obtain ⟨q,hq,hprod⟩ := (Program.empty : Program r 0).schedule
+      (Finset.univ : Finset (Fin t)) (fun j => a j * b j)
+      (fun j _ => ⟨a j, mem _ (ha j), b j, mem _ (hb j), rfl⟩)
+    have hmem (i : ι) : f i ∈ q.span := by
+      obtain ⟨c,he⟩ := hc i
+      have hz : homogeneousComponent 0 (f i) ∈ (Program.empty : Program r 0).span := by
+        rw [homogeneousComponent_zero, ← mul_one (C ((f i).coeff 0)), ← smul_eq_C_mul]
+        exact Submodule.smul_mem _ _ (Program.one_mem .empty)
+      rw [degree_two_split (hf i), he]
+      exact q.span.add_mem (hq (Submodule.add_mem _ hz (first_mem_empty_span (f i))))
+        (q.span.sum_mem fun j hj => q.span.smul_mem _ (hprod j hj))
+    obtain ⟨p,hp⟩ := tuple_of_mem_span q f (fun i => hmem i)
+    have count : 0 + (Finset.univ : Finset (Fin t)).card = t := by simp
+    exact (congrArg (fun k => ∃ p : TupleProgram r k ι, p.output = f) count).mp ⟨p,hp⟩
+
+/-- Projecting an arbitrary tuple to homogeneous degree two preserves
+realizability at its original product budget. -/
+theorem quadratic_projection_attainable (p : TupleProgram r t ι) :
+    ∃ q : TupleProgram r t ι, q.output = fun i => homogeneousComponent 2 (p.output i) := by
+  apply (quadratic_tuple_iff_shared_factors _
+    (fun i => (homogeneousComponent_isHomogeneous 2 (p.output i)).totalDegree_le)).2
+  choose a b ha hb hab using quadraticGenerators_factor p.program
+  refine ⟨a,b,ha,hb,fun i => ?_⟩
+  rw [homogeneousComponent_eq_self (homogeneousComponent_isHomogeneous 2 (p.output i))]
+  obtain ⟨c,hc⟩ := quadratic_output_sum p i
+  exact ⟨c, by simpa only [hab] using hc⟩
+
 /-- Exact attainability in degree at most two is equivalent to a factorization
 of the homogeneous quadratic part with the stated number of factor pairs. -/
 theorem quadratic_output_iff_factors {f : Polynomials r} (hf : f.totalDegree ≤ 2) :
