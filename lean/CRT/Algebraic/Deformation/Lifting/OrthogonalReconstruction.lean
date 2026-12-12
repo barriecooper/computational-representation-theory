@@ -10,6 +10,30 @@ open scoped RealInnerProductSpace
 
 noncomputable section
 
+section RealMetric
+
+variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ V]
+  [FiniteDimensional ℝ W]
+
+theorem affine_lift_squared_objective (A : V →ₗ[ℝ] W) (b : W) (v : V) :
+    ‖v‖^2 + ‖A v + b‖^2 =
+      inner ℝ v ((LinearMap.id + (LinearMap.adjoint A).comp A : V →ₗ[ℝ] V) v) +
+        2 * inner ℝ v (LinearMap.adjoint A b) + ‖b‖^2 := by
+  rw [norm_add_sq_real]
+  simp only [LinearMap.add_apply, LinearMap.id_apply, LinearMap.comp_apply, inner_add_right,
+    LinearMap.adjoint_inner_right, real_inner_self_eq_norm_sq]
+  ring
+
+theorem affine_lift_metric_positive (A : V →ₗ[ℝ] W) {v : V} (hv : v ≠ 0) :
+    0 < inner ℝ v ((LinearMap.id + (LinearMap.adjoint A).comp A : V →ₗ[ℝ] V) v) := by
+  simp only [LinearMap.add_apply, LinearMap.id_apply, LinearMap.comp_apply, inner_add_right,
+    LinearMap.adjoint_inner_right, real_inner_self_eq_norm_sq]
+  have hp := norm_pos_iff.mpr hv
+  positivity
+
+end RealMetric
+
 variable {𝕜 : Type*} [RCLike 𝕜] {X Y : Type*}
   [NormedAddCommGroup X] [InnerProductSpace 𝕜 X] [FiniteDimensional 𝕜 X]
   [NormedAddCommGroup Y] [InnerProductSpace 𝕜 Y]

@@ -165,6 +165,21 @@ theorem actual_border_mixed_adjugate {c : Fin k × DegreeBox ((t+t)+(t+t)) ambie
 def noncommutingSlices : BilinearTensor.Tensor 6 6 3 :=
   ![(1 : Matrix (Fin 6) (Fin 6) ℂ), Matrix.single 0 1 1, Matrix.single 1 0 1]
 
+private theorem noncommutingSlices_violates :
+    BilinearTensor.slice noncommutingSlices 1 *
+      (BilinearTensor.slice noncommutingSlices 0).adjugate *
+      BilinearTensor.slice noncommutingSlices 2 ≠
+    BilinearTensor.slice noncommutingSlices 2 *
+      (BilinearTensor.slice noncommutingSlices 0).adjugate *
+      BilinearTensor.slice noncommutingSlices 1 := by
+  intro he
+  change (Matrix.single 0 1 1 : Matrix (Fin 6) (Fin 6) ℂ) * (1 : Matrix (Fin 6) (Fin 6) ℂ).adjugate *
+      Matrix.single 1 0 1 = Matrix.single 1 0 1 * (1 : Matrix (Fin 6) (Fin 6) ℂ).adjugate *
+      Matrix.single 0 1 1 at he
+  simp only [Matrix.adjugate_one, Matrix.single_mul_single_same, mul_one] at he
+  have hz := congrArg (fun A : Matrix (Fin 6) (Fin 6) ℂ => A 0 0) he
+  norm_num [Matrix.single] at hz
+
 theorem noncommutingSlices_not_actual_border (hbox : 2 ≤ 2 ^ ambient) :
     BilinearTensor.encodeTensor ambient noncommutingSlices ∉
       closure (Set.range (fun p : TupleProgram 12 3 (Fin 3) =>
@@ -172,12 +187,45 @@ theorem noncommutingSlices_not_actual_border (hbox : 2 ≤ 2 ^ ambient) :
   intro h
   have he := actual_border_mixed_adjugate (t := 3) hbox h 0 1 2
   simp only [BilinearTensor.decodeTensor_encodeTensor] at he
-  change (Matrix.single 0 1 1 : Matrix (Fin 6) (Fin 6) ℂ) * (1 : Matrix (Fin 6) (Fin 6) ℂ).adjugate *
-      Matrix.single 1 0 1 = Matrix.single 1 0 1 * (1 : Matrix (Fin 6) (Fin 6) ℂ).adjugate *
-      Matrix.single 0 1 1 at he
-  simp only [Matrix.adjugate_one, Matrix.single_mul_single_same, mul_one] at he
-  have hz := congrArg (fun A : Matrix (Fin 6) (Fin 6) ℂ => A 0 0) he
-  norm_num [Matrix.single] at hz
+  exact noncommutingSlices_violates he
+
+theorem noncommutingSlices_not_mixed_border :
+    noncommutingSlices ∉ closure (Set.range
+      (@BilinearTensor.tensorOfOutput 6 6 3 3)) := by
+  intro h
+  apply noncommutingSlices_violates
+  exact BilinearTensor.border_slice_adjugate_commute
+    (closure_mono (by rintro _ ⟨p,rfl⟩; exact actual_mixedCoefficient_separated p) h) 0 1 2
+
+theorem noncommutingSlices_flattening_ranks :
+    (show Matrix (Fin 3) (Fin 6 × Fin 6) ℂ from
+      fun a ij => noncommutingSlices a ij.1 ij.2).rank = 3 ∧
+    (show Matrix (Fin 6) (Fin 3 × Fin 6) ℂ from
+      fun i aj => noncommutingSlices aj.1 i aj.2).rank = 6 ∧
+    (show Matrix (Fin 6) (Fin 3 × Fin 6) ℂ from
+      fun j ai => noncommutingSlices ai.1 ai.2 j).rank = 6 := by
+  let A : Matrix (Fin 3) (Fin 6 × Fin 6) ℂ := fun a ij => noncommutingSlices a ij.1 ij.2
+  let L : Matrix (Fin 6) (Fin 3 × Fin 6) ℂ := fun i aj => noncommutingSlices aj.1 i aj.2
+  let R : Matrix (Fin 6) (Fin 3 × Fin 6) ℂ := fun j ai => noncommutingSlices ai.1 ai.2 j
+  let cols : Fin 3 → Fin 6 × Fin 6 := ![(0,0),(0,1),(1,0)]
+  have ha : A.submatrix id cols = 1 := by
+    ext i j
+    change A i (cols j) = (1 : Matrix (Fin 3) (Fin 3) ℂ) i j
+    fin_cases i <;> fin_cases j <;>
+      norm_num [A, cols, noncommutingSlices, Matrix.single, Matrix.one_apply]
+  have hl : L.submatrix id (fun j => (0,j)) = 1 := by
+    ext i j
+    rfl
+  have hr : R.submatrix id (fun i => (0,i)) = 1 := by
+    ext i j
+    change (1 : Matrix (Fin 6) (Fin 6) ℂ) j i = (1 : Matrix (Fin 6) (Fin 6) ℂ) i j
+    simp [Matrix.one_apply, eq_comm]
+  refine ⟨le_antisymm (by simpa using Matrix.rank_le_card_height A) ?_,
+    le_antisymm (by simpa using Matrix.rank_le_card_height L) ?_,
+    le_antisymm (by simpa using Matrix.rank_le_card_height R) ?_⟩
+  · simpa [ha] using Matrix.rank_submatrix_le A id cols
+  · simpa [hl] using Matrix.rank_submatrix_le L id (fun j => (0,j))
+  · simpa [hr] using Matrix.rank_submatrix_le R id (fun i => (0,i))
 
 /-- The input blocks must be disjoint to interpret this restriction as
 mixed coefficients. The matrix rank inequality itself needs no restriction. -/

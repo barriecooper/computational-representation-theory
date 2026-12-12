@@ -485,10 +485,15 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
   `mem_border_iff_boundedSlotError` and `exactCoordinates_mem_slotEscape`
   distinguish required height from unbounded families of exact witnesses.
 * `quadratic_tuple_iff_shared_factors` characterizes shared degree-two
-  output resources in the actual product program.
+  output resources in the actual product program. `quadratic_projection_attainable`
+  and `quadratic_pencil_iff_rank_two_basis` give the projection and pencil results.
 * `fullW_boundedSlotError_pos` and `fullW_boundedSlotError_le` bound
   the full coefficient error for the centered two-product degeneration.
 * `actual_border_mixed_adjugate` and `noncommutingSlices_not_actual_border`
   check the square slice equation and its three-product obstruction.
+  `noncommutingSlices_not_mixed_border` works directly in the mixed image,
+  and `noncommutingSlices_flattening_ranks` checks the ranks $3,6,6$.
 * `affine_fibre_minimizer_iff` transports the squared objective through
-  orthogonal reconstruction of a compatible fibre.
+  orthogonal reconstruction of a compatible fibre. `affine_lift_squared_objective`
+  expands the induced metric, and `induced_objective_restores_joint` checks
+  it against the existing singular selection example.

@@ -116,6 +116,21 @@ theorem first_effective_zero :
   · change -(v.fst-v.snd) + -(-(v.fst-v.snd)) = 0
     exact add_neg_cancel _
 
+/-- Retaining the eliminated squared norm recovers the actual joint
+selection in the singular example. -/
+theorem induced_objective_restores_joint (p v : ℝ)
+    (h : ∀ u : ℝ, v^2 + (p-v)^2 ≤ u^2 + (p-u)^2) :
+    WithLp.toLp 2 (v, singularExtension firstCoupling (LinearMap.id : ℝ →ₗ[ℝ] ℝ)
+      (WithLp.toLp 2 (p,v))) = singularExtension coupling combinedInternal p := by
+  have hv : v = p/2 := by
+    have hs := h (p/2)
+    have hz : (v-p/2)^2 ≤ 0 := by nlinarith only [hs]
+    by_contra hv
+    exact (not_lt_of_ge hz) (sq_pos_of_ne_zero (sub_ne_zero.mpr hv))
+  rw [hv, first_selected, joint_selected]
+  congr 2
+  ring
+
 /-- Two elimination routes have different selected states for the same
 zero boundary force. The staged route sets the surviving free variable
 to zero, while the joint minimum uses both coordinates. -/

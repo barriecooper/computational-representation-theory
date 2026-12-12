@@ -654,6 +654,55 @@ theorem quadratic_exact_iff_rank {f : Polynomials r} (hf : f.totalDegree ≤ 2) 
         rw [← map_pow, Complex.I_sq, map_neg, map_one]
       linear_combination v j ^ 2 * hi
 
+/-- A homogeneous complex quadric is a product of linear forms exactly at rank at most two. -/
+theorem homogeneous_quadratic_factor_iff_rank {f : Polynomials r} (hf : f.IsHomogeneous 2) :
+    (∃ a b : Polynomials r, a.IsHomogeneous 1 ∧ b.IsHomogeneous 1 ∧ f = a*b) ↔
+    (quadraticPolarization f).rank ≤ 2 := by
+  have he := @quadratic_exact_iff_rank r 1 f hf.totalDegree_le
+  have hs := @quadratic_output_iff_factors r 1 f hf.totalDegree_le
+  rw [show 2 = 2 * (1 : ℕ) by decide, ← he, hs, homogeneousComponent_eq_self hf]
+  constructor
+  · rintro ⟨a,b,ha,hb,h⟩
+    exact ⟨fun _ => a, fun _ => b, fun _ => ha, fun _ => hb, by simpa using h⟩
+  · rintro ⟨a,b,ha,hb,h⟩
+    exact ⟨a 0,b 0,ha 0,hb 0,by simpa using h⟩
+
+/-- Two independent homogeneous outputs admit two shared products exactly
+when their pencil has a basis of quadrics of rank at most two. -/
+theorem quadratic_pencil_iff_rank_two_basis (f : Fin 2 → Polynomials r)
+    (hf : ∀ i, (f i).IsHomogeneous 2) (hi : LinearIndependent ℂ f) :
+    (∃ p : TupleProgram r 2 (Fin 2), p.output = f) ↔
+      ∃ g : Fin 2 → Polynomials r, LinearIndependent ℂ g ∧
+        (∀ j, (g j).IsHomogeneous 2 ∧ (quadraticPolarization (g j)).rank ≤ 2) ∧
+        Submodule.span ℂ (Set.range g) = Submodule.span ℂ (Set.range f) := by
+  classical
+  rw [quadratic_tuple_iff_shared_factors f (fun i => (hf i).totalDegree_le)]
+  constructor
+  · rintro ⟨a,b,ha,hb,h⟩
+    let g (j : Fin 2) := a j * b j
+    have hle : Submodule.span ℂ (Set.range f) ≤ Submodule.span ℂ (Set.range g) := by
+      apply Submodule.span_le.mpr
+      rintro _ ⟨i,rfl⟩
+      obtain ⟨w,hw⟩ := h i
+      rw [homogeneousComponent_eq_self (hf i)] at hw
+      exact (Submodule.mem_span_range_iff_exists_fun ℂ).2 ⟨w,hw.symm⟩
+    let := FiniteDimensional.span_of_finite ℂ (Set.finite_range g)
+    have eq := Submodule.eq_of_le_of_finrank_le hle
+      ((finrank_range_le_card g).trans_eq (finrank_span_eq_card hi).symm)
+    refine ⟨g, linearIndependent_iff_card_eq_finrank_span.mpr ?_, fun j => ?_, eq.symm⟩
+    · change Fintype.card (Fin 2) = Module.finrank ℂ (Submodule.span ℂ (Set.range g))
+      rw [← eq, finrank_span_eq_card hi]
+    · have hq : (g j).IsHomogeneous 2 := (ha j).mul (hb j)
+      exact ⟨hq,(homogeneous_quadratic_factor_iff_rank hq).1 ⟨a j,b j,ha j,hb j,rfl⟩⟩
+  · rintro ⟨g,_,hg,he⟩
+    choose a b ha hb hab using fun j => (homogeneous_quadratic_factor_iff_rank (hg j).1).2 (hg j).2
+    refine ⟨a,b,ha,hb,fun i => ?_⟩
+    rw [homogeneousComponent_eq_self (hf i)]
+    have hm : f i ∈ Submodule.span ℂ (Set.range g) := he ▸
+      Submodule.subset_span (Set.mem_range_self i)
+    obtain ⟨c,hc⟩ := (Submodule.mem_span_range_iff_exists_fun ℂ).1 hm
+    exact ⟨c,by simpa only [← hab] using hc.symm⟩
+
 theorem quadratic_minimum_budget {f : Polynomials r} (hf : f.totalDegree ≤ 2) :
     IsLeast {t | ∃ p : TupleProgram r t Unit, p.output () = f}
       (((quadraticPolarization f).rank + 1) / 2) := by

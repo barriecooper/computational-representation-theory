@@ -67,7 +67,11 @@ must lie in the span of a common list of $t$ products of homogeneous linear
 forms. Chronological extraction proves necessity even with higher-degree
 intermediate expressions. For sufficiency, schedule the supplied products
 once and use independent affine readouts. The empty list covers budget
-zero and the characterization permits zero factors for padding.
+zero and the characterization permits zero factors for padding. Projecting
+a tuple to its homogeneous quadratic components preserves realizability at
+its original product count. For two independent homogeneous outputs at
+budget two, the factor list is a basis of the pencil. Over the complex
+numbers this is equivalent to having a basis of quadrics of rank at most two.
 
 Strassen's square slice equation gives a further obstruction on the mixed
 observation. With $n$ separated terms and $n$ coordinates per input block,
@@ -77,10 +81,10 @@ diagonal terms, even when the base slice is singular. The polynomial
 identity passes to Euclidean closure. At three unrestricted products,
 the mixed compiler gives six separated terms. The target slices
 $I_6,E_{12},E_{21}$ fail the equation because the two products of matrix
-units differ. Extracting the mixed block continuously from any fixed box
+units differ. Its three flattening ranks are $3,6,6$, within the
+previous bounds. Extracting the mixed block continuously from any fixed box
 that includes degree two transports the obstruction to the actual
-coefficient image. The equation is classical. See [Strassen,
-*Rank and optimal computation of generic tensors*](https://doi.org/10.1016/0024-3795(83)80041-X).
+coefficient image. The equation is classical. See Strassen, *Rank and optimal computation of generic tensors* (1983).
 
 For compatible affine fibres $Dw=Av+b$, orthogonal reconstruction
 selects the unique least-norm eliminated coordinate for each retained
@@ -88,4 +92,9 @@ value $v$. Linearity makes the reconstruction affine in $v$.
 The Pythagorean identity for the eliminated coordinate gives the exact
 staged squared objective by substituting this reconstruction into the
 joint squared norm. The equivalence holds on any retained feasible set
-whose right-hand sides lie in the range of $D$.
+whose right-hand sides lie in the range of $D$. For the reconstructed lift
+$A'v+b'$, the transported real quadratic form has positive metric
+$I+(A')^*A'$ and linear term $2\langle v,(A')^* b'\rangle$.
+In the singular selection control the induced objective is
+$v^2+(p-v)^2$. Its unique retained minimizer $p/2$ reconstructs to the
+actual joint selected state $(p/2,p/2)$.

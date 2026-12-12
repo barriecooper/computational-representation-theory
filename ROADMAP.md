@@ -33,6 +33,8 @@
 
 17. **Observable geometry and realization resources.** Issue #266 links the actual polarized program jet and fixed-pivot rank, shared mixed coefficients, the full unrestricted $W$ gap and slot-height escape, charged rational dispatch, Lagrangian state–force composition and parallel diamond specialization. Remaining work includes varying-pivot and admissible-pattern tangent comparisons, general multi-output exact and border costs, bit-sensitive atlas selection, controlled lifts and interacting diagram homology. [Mathematics](docs/mathematics/incidence/observable-geometry-and-resources.md) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/266)
 
+18. **Bounded height and shared quadratic resources.** Issue #270 adds attained bounded-slot error, the shared quadratic normal form and pencil criterion, the centered full-W upper bound, and a square slice obstruction for actual mixed coefficients. It transports the joint squared objective through compatible affine fibres. A quantitative universal lower rate for full W and a broader classification of quadratic pencils remain open. [Mathematics](docs/mathematics/incidence/observable-geometry-and-resources.md#bounded-slot-error-and-shared-generators) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/270)
+
 Codex environment refresh is separate setup work. Keep setup and cache acquisition, cold builds, incremental checks and proof development costs distinct.
 
 ## Current decision map
@@ -69,13 +71,3 @@ The [original specification](https://github.com/barriecooper/computational-repre
 ## Issue disposition
 
 Keep Issue #1 as the standing record. The [post-PR #105 disposition](https://github.com/barriecooper/computational-representation-theory/blob/1bf2363a34ed8c1101c9b4eb9e980af6cf5ccfff/ROADMAP.md#issue-disposition) explains the earlier #106 recommendation.
-
-### Bounded height and shared quadratic resources
-
-Issue #270 adds attained bounded-slot error, the shared quadratic
-normal form, the centered full-W upper bound and a square slice
-obstruction for actual mixed coefficients. It also transports the
-joint squared objective through compatible affine fibres.
-The [thematic account](docs/mathematics/incidence/observable-geometry-and-resources.md#bounded-slot-error-and-shared-generators)
-records the model and hypotheses. A quantitative universal lower rate
-for full W and a broader classification of quadratic pencils remain open.
