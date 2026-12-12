@@ -184,3 +184,20 @@ public import CRT.Algebraic.Geometry.Results.StableLaurent
 public import CRT.Algebraic.Geometry.Results.ApproximateLaurent
 public import CRT.Algebraic.Deformation.Lifting.StableScalarCharts
 public import CRT.Algebraic.Deformation.Lifting.ScalarRelation
+
+public import CRT.Algebraic.Affine.CycleHodgeComparison
+public import CRT.Algebraic.Affine.GraphPenaltyRelation
+public import CRT.Algebraic.Affine.ParallelHodge
+public import CRT.Algebraic.Affine.PathBoundary
+public import CRT.Algebraic.Affine.PathSpectrum
+public import CRT.Algebraic.Affine.PenaltyOperator
+public import CRT.Algebraic.Affine.SeriesElimination
+public import CRT.Algebraic.Affine.SplitRefinement
+public import CRT.Algebraic.Affine.WeightedEuclidean
+public import CRT.Algebraic.Affine.WeightedPath
+public import CRT.Algebraic.Deformation.Lifting.OperatorRelation
+public import CRT.Algebraic.Deformation.Lifting.OrthogonalReconstruction
+public import CRT.Algebraic.Deformation.Lifting.OverlapHodge
+public import CRT.Algebraic.Deformation.Lifting.PenaltyMinimum
+public import CRT.Algebraic.Deformation.Lifting.PenaltyRelation
+public import CRT.Algebraic.Deformation.Lifting.SchurEnergy
