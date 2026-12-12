@@ -1,0 +1,167 @@
+module
+
+public import CRT.Algebraic.Affine.GraphPenaltyRelation
+public import CRT.Algebraic.Deformation.Lifting.KernelPenalty
+
+@[expose] public section
+
+namespace Incidence.AffineGraph.Graph
+
+open Filter Linearized.OperatorRelation
+open scoped BigOperators RealInnerProductSpace
+
+noncomputable section
+
+variable {V E : Type} [Fintype V] [Fintype E] [DecidableEq V] (G : Graph V E)
+  (m : V → ℝ) (hm : ∀ v, 0 < m v)
+
+include hm in
+/-- The kernel records all the equalities on the support of a nonnegative
+penalty. Inactive occurrences and loops contribute zero. -/
+theorem laplacian_nonnegative_kernel (w : E → ℝ) (hw : ∀ e, 0 ≤ w e) (x : V → ℝ) :
+    G.laplacian m w x = 0 ↔ ∀ i, 0 < w i → G.deltaOver x i = 0 := by
+  constructor
+  · intro h i hi
+    have he := G.laplacian_energy m w (fun v => (hm v).ne') x
+    rw [h] at he
+    have hz : (∑ j : E, w j * (G.deltaOver x j)^2) = 0 := by
+      simpa [pairing,Graph.energy,pow_two,mul_assoc] using he.symm
+    have hn (j : E) (_ : j ∈ Finset.univ) : 0 ≤ w j * (G.deltaOver x j)^2 :=
+      mul_nonneg (hw j) (sq_nonneg _)
+    have hj := (Finset.sum_eq_zero_iff_of_nonneg hn).mp hz i (Finset.mem_univ i)
+    exact (pow_eq_zero_iff (by decide)).mp ((mul_eq_zero.mp hj).resolve_left hi.ne')
+  · intro h
+    have he (j : E) : w j * G.deltaOver x j = 0 := by
+      by_cases hz : w j = 0
+      · rw [hz,zero_mul]
+      · rw [h j (lt_of_le_of_ne (hw j) (Ne.symm hz)),mul_zero]
+    funext v
+    simp only [laplacian,incidenceAdjoint,he,ite_self,sub_self,Finset.sum_const_zero,zero_div,Pi.zero_apply]
+
+theorem kernel_multiple_edges (w : E → ℝ) (hw : ∀ e, 0 ≤ w e) (x : V → ℝ) :
+    weightedCoordinates m hm x ∈ (G.euclideanWeightedLaplacian m hm w).ker ↔
+      ∀ i, 0 < w i → x (G.target i) = x (G.source i) := by
+  rw [LinearMap.mem_ker,G.euclideanWeightedLaplacian_apply,LinearEquiv.map_eq_zero_iff,
+    G.laplacian_nonnegative_kernel m hm w hw]
+  exact forall_congr' (fun i => imp_congr_right (fun _ => sub_eq_zero))
+
+omit [DecidableEq V] in
+theorem combined_weight_operator (w p : E → ℝ) (t : ℝ) :
+    G.euclideanWeightedLaplacian m hm (fun i => w i+t*p i) =
+      kernelPenalty (G.euclideanWeightedLaplacian m hm w) (G.euclideanWeightedLaplacian m hm p) t := by
+  apply LinearMap.ext
+  intro x
+  let L := G.unitDelta m hm
+  change LinearMap.adjoint L (diagonal (fun i => w i+t*p i) (L x)) =
+    LinearMap.adjoint L (diagonal w (L x))+t • LinearMap.adjoint L (diagonal p (L x))
+  rw [← map_smul,← map_add]
+  congr 1
+  ext i
+  change (w i+t*p i)*L x i = w i*L x i+t*(p i*L x i)
+  ring
+
+omit [DecidableEq V] in
+theorem multiple_edge_graph_limit (w p : E → ℝ) (z : Phase (EuclideanSpace ℝ V)) :
+    Tendsto (fun t : ℝ => (graphSubmodule
+      (G.euclideanWeightedLaplacian m hm (fun i => w i+t*p i))).starProjection z)
+      atTop (nhds ((constrainedGraph (G.euclideanWeightedLaplacian m hm p).ker
+        (G.euclideanWeightedLaplacian m hm w)).starProjection z)) := by
+  have he := fun t => congrArg (fun A => (graphSubmodule A).starProjection z)
+    (G.combined_weight_operator m hm w p t)
+  rw [funext he]
+  exact kernelPenalty_projection_limit _ _
+    (fun x y => (G.euclideanWeightedLaplacian_symmetric m hm w x y).symm)
+    (fun x y => (G.euclideanWeightedLaplacian_symmetric m hm p x y).symm) z
+
+
+omit [DecidableEq V] in
+theorem multiple_edge_graph_operator_limit (w p : E → ℝ) :
+    Tendsto (fun t : ℝ => (graphSubmodule
+      (G.euclideanWeightedLaplacian m hm (fun i => w i+t*p i))).starProjection)
+      atTop (nhds (constrainedGraph (G.euclideanWeightedLaplacian m hm p).ker
+        (G.euclideanWeightedLaplacian m hm w)).starProjection) := by
+  have he := fun t => congrArg (fun A => (graphSubmodule A).starProjection)
+    (G.combined_weight_operator m hm w p t)
+  rw [funext he]
+  exact kernelPenalty_operator_limit _ _
+    (fun x y => (G.euclideanWeightedLaplacian_symmetric m hm w x y).symm)
+    (fun x y => (G.euclideanWeightedLaplacian_symmetric m hm p x y).symm)
+
+theorem multiple_edge_reaction_attains (w p : E → ℝ) (hp : ∀ e, 0 ≤ p e)
+    (x f : V → ℝ) :
+    (reactionSystem (G.euclideanWeightedLaplacian m hm p).ker (G.euclideanWeightedLaplacian m hm w)).Attains
+      (weightedCoordinates m hm x) (weightedCoordinates m hm f) ↔
+      (∀ i, 0 < p i → x (G.target i) = x (G.source i)) ∧
+      ∀ y : V → ℝ, (∀ i, 0 < p i → y (G.target i) = y (G.source i)) →
+        pairing m y (f-G.laplacian m w x) = 0 := by
+  rw [reaction_attains,G.kernel_multiple_edges m hm p hp,G.euclideanWeightedLaplacian_apply,← map_sub]
+  apply and_congr_right
+  intro _
+  rw [Submodule.mem_orthogonal]
+  constructor
+  · intro h y hy
+    have hh := h _ ((G.kernel_multiple_edges m hm p hp y).mpr hy)
+    rwa [weightedCoordinates_inner] at hh
+  · intro h y hy
+    obtain ⟨u,rfl⟩ := (weightedCoordinates m hm).surjective y
+    rw [weightedCoordinates_inner]
+    exact h u ((G.kernel_multiple_edges m hm p hp u).mp hy)
+
+/-- Quotient by the undirected equivalence generated by all active edge
+endpoint pairs. Parallel occurrences remain in the contracted graph. -/
+def penaltyEdge (p : E → ℝ) (v u : V) : Prop :=
+  ∃ i, 0 < p i ∧ G.source i = v ∧ G.target i = u
+
+abbrev PenaltyQuotient (p : E → ℝ) := Quot (G.penaltyEdge p)
+
+def penaltyQuotientMap (p : E → ℝ) : V → G.PenaltyQuotient p := Quot.mk _
+
+omit [Fintype V] [Fintype E] [DecidableEq V] in
+theorem penaltyQuotientMap_surjective (p : E → ℝ) : Function.Surjective (G.penaltyQuotientMap p) :=
+  Quot.exists_rep
+
+noncomputable instance (p : E → ℝ) : Fintype (G.PenaltyQuotient p) := by
+  letI : Finite (G.PenaltyQuotient p) := Finite.of_surjective _ (G.penaltyQuotientMap_surjective p)
+  exact Fintype.ofFinite _
+
+omit [Fintype V] [Fintype E] [DecidableEq V] in
+theorem penaltyQuotient_factors (p : E → ℝ) (x : V → ℝ) :
+    (∀ i, 0 < p i → x (G.target i) = x (G.source i)) ↔
+      ∃ y : G.PenaltyQuotient p → ℝ, x = y ∘ G.penaltyQuotientMap p := by
+  constructor
+  · intro h
+    refine ⟨Quot.lift x (fun v u he => ?_),rfl⟩
+    obtain ⟨i,hi,rfl,rfl⟩ := he
+    exact (h i hi).symm
+  · rintro ⟨y,rfl⟩ i hi
+    exact congrArg y (Quot.sound (show G.penaltyEdge p (G.source i) (G.target i) from
+      ⟨i,hi,rfl,rfl⟩)).symm
+
+open scoped Classical in
+theorem multiple_edge_compression (w p : E → ℝ) (hp : ∀ e, 0 ≤ p e)
+    (u : G.PenaltyQuotient p → ℝ) (f : V → ℝ) :
+    let q := G.penaltyQuotientMap p
+    (reactionSystem (G.euclideanWeightedLaplacian m hm p).ker (G.euclideanWeightedLaplacian m hm w)).Attains
+      (weightedCoordinates m hm (u ∘ q)) (weightedCoordinates m hm f) ↔
+        ∀ y : G.PenaltyQuotient p → ℝ,
+          pairing m (y ∘ q) f =
+            pairing (pushMass q m) y ((G.contract q).laplacian (pushMass q m) w u) := by
+  intro q
+  have hu := (G.penaltyQuotient_factors p (u ∘ q)).mpr ⟨u,rfl⟩
+  rw [G.multiple_edge_reaction_attains m hm w p hp, and_iff_right hu]
+  constructor
+  · intro h y
+    have he := h (y ∘ q) ((G.penaltyQuotient_factors p _).mpr ⟨y,rfl⟩)
+    rw [pairing_sub_right,sub_eq_zero] at he
+    rw [G.contract_laplacian_pairing q (G.penaltyQuotientMap_surjective p) m hm]
+    exact he
+  · intro h x hx
+    obtain ⟨y,rfl⟩ := (G.penaltyQuotient_factors p x).mp hx
+    rw [pairing_sub_right,sub_eq_zero,← G.contract_laplacian_pairing q
+      (G.penaltyQuotientMap_surjective p) m hm]
+    exact h y
+
+
+end
+
+end Incidence.AffineGraph.Graph
