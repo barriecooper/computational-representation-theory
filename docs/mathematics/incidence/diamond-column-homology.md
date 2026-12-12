@@ -40,3 +40,22 @@ Over $\mathbb C$, the positive-degree ideal is nilpotent with quotient $\mathbb 
 ## Research scope
 
 The exceptional arrow supplies a new obstruction from a marked comparison of algebras. It shows how a relation in one actual resolution can vanish under a quotient while its entire source term survives. This is a small example for the thesis-inspired diagram-ideal question, alongside the earlier representation and deformation invariants. It supports pursuing analogous comparisons on richer examples and returning to analytic and geometric extension and resource questions. General diagram tensor ideals, derived APIs, and classical complexity consequences remain open. [Research programme](../../research/programme.md) · [Researcher direction](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7454701902)
+
+## Harmonic comparison of the column complexes
+
+The existing complex-linear column coordinates carry a Hermitian
+metric. Reverse degree locally to apply the overlap Hodge theory, keeping
+both actual differentials and their commuting specialized maps. At the
+middle column the harmonic space is zero in the abstract family and in
+the actual exceptional image. At the sink the family relation map
+sends \(z\) to \((0,az,0,z)\) with squared norm
+\((1+|a|^2)|z|^2\). Its range projection is obtained by the coefficient
+\((\bar a x_1+x_3)/(1+|a|^2)\).
+
+At the exceptional image the middle-coordinate comparison erases the
+terminal direction and kills the relation, while the sink coordinate
+survives. The zero quotient-induced relation makes the unit sink
+harmonic and gives a nonzero degree-two class. This describes ordinary
+homology of the supplied column complex. Independent parameter torsion
+and derived comparisons retain their earlier scope.
+[Checked statements](../../../lean/statements/incidence.md#hermitian-deformation-and-boundary-relations)
