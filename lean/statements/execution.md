@@ -42,3 +42,12 @@ observer variants. [Model and tariff](../../docs/mathematics/execution/bounded-t
 ### Shared-prefix joins
 
 Two independent extensions of the same stored Native Post prefix have an executable join with the base stored once. The actual ordered rows give an incidence presentation isomorphic to the existing span pushout. Compatible incidence assignments correspond to assignments on the join. Fixed-input evaluation preserves each named output, including repetitions. The exact additive stored-cost discount is the cost of the common prefix. [Shared-prefix joins](../../docs/mathematics/execution/native-post/shared-prefix.md)
+
+## Conditioned rational dispatch
+
+| Checked declarations | Scope |
+| --- | --- |
+| `implements`, `trace_controls`, `source_cost_and_storage` | Domain-relative target, overlap priority, boundary and miss, exact charged traces and declared storage. |
+| `selected_inverse_le_one`, `original_inverse_unbounded`, `singular_boundary`, `shifted_perturbation`, `stableOnly_comparison` | Marked pivot bounds, boundary solution distinction, right-hand-side error and a cheaper singleton control. |
+
+[Lean source](../CRT/Examples/Complexity/ConditionedAtlas.lean) · [Mathematical exposition](../../docs/mathematics/incidence/observable-geometry-and-resources.md#exact-rational-dispatch-and-conditioning)

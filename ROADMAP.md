@@ -31,6 +31,8 @@
 
 16. **Hermitian deformation and boundary relations.** Issue #264 checks the actual finite Laurent budget in Hermitian coordinates, powered-chart rank and conditioning, metric specialization and exceptional sink homology of the diamond, singular staged Schur forces, and several-constraint graph limits. Remaining comparisons include global atlas selection, intrinsic observer charges, general admissible-pattern transversality, derived and cellular sheaf comparisons, and low-spectrum convergence beyond the checked models. [Powered charts](docs/mathematics/incidence/powered-chart-obstruction-gluing.md#hermitian-windows-and-powered-chart-conditioning) · [Diamond metrics](docs/mathematics/incidence/diamond-specialization.md#hermitian-image-projections-and-inverse-sensitivity) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/264)
 
+17. **Observable geometry and realization resources.** Issue #266 links the actual polarized program jet and fixed-pivot rank, shared mixed coefficients, the full unrestricted $W$ gap and slot-height escape, charged rational dispatch, Lagrangian state–force composition and parallel diamond specialization. Remaining work includes varying-pivot and admissible-pattern tangent comparisons, general multi-output exact and border costs, bit-sensitive atlas selection, controlled lifts and interacting diagram homology. [Mathematics](docs/mathematics/incidence/observable-geometry-and-resources.md) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/266)
+
 Codex environment refresh is separate setup work. Keep setup and cache acquisition, cold builds, incremental checks and proof development costs distinct.
 
 ## Current decision map
