@@ -1,0 +1,110 @@
+module
+
+public import CRT.Algebraic.Deformation.Lifting.OverlapHodge
+
+@[expose] public section
+
+namespace Incidence.Linearized
+
+open scoped RealInnerProductSpace
+
+noncomputable section
+
+variable {X Y : Type*}
+  [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDimensional ℝ X]
+  [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+  (D : X →ₗ[ℝ] Y)
+
+/-- The differential restricted to the orthogonal complement of its kernel
+takes values in its actual range and has a unique inverse there. -/
+def rangeEquiv : D.kerᗮ ≃ₗ[ℝ] D.range := by
+  let L : D.kerᗮ →ₗ[ℝ] D.range := (D.comp D.kerᗮ.subtype).codRestrict _
+    (fun x => LinearMap.mem_range_self D x.val)
+  refine LinearEquiv.ofBijective L ⟨?_, ?_⟩
+  · apply LinearMap.ker_eq_bot.mp
+    rw [Submodule.eq_bot_iff]
+    intro x hx
+    have he : D x.val = 0 := congrArg Subtype.val (LinearMap.mem_ker.mp hx)
+    have hi := (D.ker.mem_orthogonal _).mp x.property x.val (LinearMap.mem_ker.mpr he)
+    exact Subtype.ext ((inner_self_eq_zero (𝕜 := ℝ)).mp hi)
+  · rintro ⟨_,x,rfl⟩
+    refine ⟨D.kerᗮ.orthogonalProjectionOnto x, Subtype.ext ?_⟩
+    change D (D.kerᗮ.starProjection x) = D x
+    have hz := (LinearMap.mem_ker.mp (D.ker.starProjection_apply_mem x))
+    rw [Submodule.starProjection_orthogonal_val, map_sub, hz, sub_zero]
+
+theorem rangeEquiv_apply (u : D.kerᗮ) : (rangeEquiv D u).val = D u.val := rfl
+
+def reconstruct (y : Y) : D.kerᗮ :=
+  (rangeEquiv D).symm (D.range.orthogonalProjectionOnto y)
+
+theorem reconstruct_image (y : Y) : D (reconstruct D y).val = D.range.starProjection y :=
+  congrArg Subtype.val ((rangeEquiv D).apply_symm_apply _)
+
+theorem reconstruction_pythagoras (y : Y) (x : X) :
+    ‖y-D x‖^2 = ‖y-D (reconstruct D y).val‖^2 + ‖D (reconstruct D y).val-D x‖^2 := by
+  rw [reconstruct_image]
+  have h := (D.range.mem_orthogonal _).mp (D.range.sub_starProjection_mem_orthogonal y)
+    (D.range.starProjection y-D x)
+    (D.range.sub_mem (D.range.starProjection_apply_mem y) (LinearMap.mem_range_self D x))
+  have hp := norm_add_sq_eq_norm_sq_add_norm_sq_real h
+  rw [sub_add_sub_cancel'] at hp
+  simpa only [pow_two, add_comm] using hp
+
+theorem reconstruction_minimum_norm (y : Y) (x : X)
+    (h : D x = D (reconstruct D y).val) :
+    ‖x‖^2 = ‖(reconstruct D y).val‖^2 + ‖x-(reconstruct D y).val‖^2 := by
+  have hd : x-(reconstruct D y).val ∈ D.ker := by
+    apply LinearMap.mem_ker.mpr
+    rw [map_sub, h, sub_self]
+  have ho := (D.ker.mem_orthogonal _).mp (reconstruct D y).property _ hd
+  have hp := norm_add_sq_eq_norm_sq_add_norm_sq_real ho
+  rw [sub_add_cancel] at hp
+  simpa only [pow_two, add_comm] using hp
+
+/-- Finite-dimensional inverse continuity provides a positive lower bound
+on the kernel complement, also when the complement is trivial. -/
+theorem positive_gap :
+    ∃ c : ℝ, 0 < c ∧ ∀ u : D.kerᗮ, c * ‖u‖ ≤ ‖D u.val‖ := by
+  let L := (rangeEquiv D).symm.toLinearMap.toContinuousLinearMap
+  have hc : 0 < ‖L‖ + 1 := by positivity
+  refine ⟨(‖L‖ + 1)⁻¹, inv_pos.mpr hc, fun u => ?_⟩
+  have h := L.le_opNorm (rangeEquiv D u)
+  change ‖(rangeEquiv D).symm (rangeEquiv D u)‖ ≤ ‖L‖ * ‖D u.val‖ at h
+  rw [LinearEquiv.symm_apply_apply] at h
+  rw [← div_eq_inv_mul, div_le_iff₀ hc]
+  nlinarith [norm_nonneg (D u.val)]
+
+theorem reconstruction_stable (c : ℝ) (hc : 0 < c)
+    (hg : ∀ u : D.kerᗮ, c * ‖u‖ ≤ ‖D u.val‖) (y z : Y) :
+    ‖reconstruct D y - reconstruct D z‖ ≤ ‖y-z‖ / c := by
+  apply (le_div_iff₀ hc).mpr
+  rw [mul_comm]
+  refine (hg _).trans ?_
+  change ‖D ((reconstruct D y).val-(reconstruct D z).val)‖ ≤ _
+  rw [map_sub, reconstruct_image, reconstruct_image, ← map_sub]
+  exact D.range.norm_starProjection_apply_le _
+
+theorem reconstruction_threshold (y : Y) (B : ℝ) :
+    (∃ x : X, ‖y-D x‖^2 ≤ B) ↔ ‖y-D (reconstruct D y).val‖^2 ≤ B := by
+  constructor
+  · rintro ⟨x,hx⟩
+    rw [reconstruction_pythagoras D y x] at hx
+    exact (le_add_of_nonneg_right (sq_nonneg _)).trans hx
+  · exact fun h => ⟨(reconstruct D y).val,h⟩
+
+/-- A marked correction subspace gives its own least-squares threshold.
+Enlarging the mark increases the set of allowed corrections. -/
+theorem marked_threshold_mono (F G : Submodule ℝ X) (h : F ≤ G) (y : Y) :
+    let dF := D.comp F.subtype
+    let dG := D.comp G.subtype
+    ‖y-dG (reconstruct dG y).val‖^2 ≤ ‖y-dF (reconstruct dF y).val‖^2 := by
+  intro dF dG
+  apply (reconstruction_threshold dG y _).mp
+  let u := (reconstruct dF y).val
+  exact ⟨⟨u.val,h u.property⟩, le_rfl⟩
+
+
+end
+
+end Incidence.Linearized

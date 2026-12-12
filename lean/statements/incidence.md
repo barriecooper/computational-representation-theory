@@ -440,3 +440,15 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 | `balanced_adjoint`, `balanced_isometry`, `collapse_pythagoras`, `collapse_nonexpansive` | [Refinement energy](../CRT/Algebraic/Affine/RefinementEnergy.lean) |
 | `pushMass_pairing`, `contract_laplacian_pairing`, `deletion_limit`, `contraction_limit`, `path_elimination`, `path_minimum`, `sqrt_coercive_bound` | [Graph deformation and elimination](../CRT/Algebraic/Affine/GraphDeformation.lean) |
 | `projection_idempotent`, `symmetric_pairing`, `graph_lagrangian`, `vertical_lagrangian`, `lift_graph`, `lift_readout`, `relative_graph`, `horizontal_limit`, `vertical_limit_atTop`, `vertical_limit`, `projection_escape_locus` | [Framed scalar relations and escape](../CRT/Algebraic/Deformation/Lifting/ScalarRelation.lean) |
+
+## Hodge, elimination and penalty relations
+
+| Lean declarations | Source |
+| --- | --- |
+| `hodge_energy`, `hodge_kernel`, `harmonicEquiv`, `class_minimum`, `degree_one_decomposition`, `harmonicMap_bound`, `harmonicMap_comp` | [Overlap Hodge theory](../CRT/Algebraic/Deformation/Lifting/OverlapHodge.lean) |
+| `weightedCoordinates_inner`, `euclidean_adjoint`, `euclidean_hodge_laplacian`, `connecting_parallel_harmonic`, `copyMark_kills_class` | [Weighted coordinates](../CRT/Algebraic/Affine/WeightedEuclidean.lean) · [Cycle comparison](../CRT/Algebraic/Affine/CycleHodgeComparison.lean) · [Parallel comparison](../CRT/Algebraic/Affine/ParallelHodge.lean) |
+| `rangeEquiv`, `reconstruction_pythagoras`, `reconstruction_minimum_norm`, `positive_gap`, `reconstruction_stable`, `marked_threshold_mono` | [Orthogonal reconstruction](../CRT/Algebraic/Deformation/Lifting/OrthogonalReconstruction.lean) |
+| `split_adjoint`, `split_isometry`, `split_homotopy₀`, `split_homotopy₁`, `split_harmonic`, `split_moves_closing_support` | [Weighted binary refinement](../CRT/Algebraic/Affine/SplitRefinement.lean) |
+| `attains_iff`, `complete_square`, `minimum_energy`, `nonnegative_attains_unique`, `path_attained_force`, `threeEdgePath_minimum`, `pathExtension_attains` | [Schur energy](../CRT/Algebraic/Deformation/Lifting/SchurEnergy.lean) · [Path boundary forces](../CRT/Algebraic/Affine/PathBoundary.lean) · [Series elimination](../CRT/Algebraic/Affine/SeriesElimination.lean) · [Weighted paths](../CRT/Algebraic/Affine/WeightedPath.lean) |
+| `graph_lagrangian`, `reaction_attains`, `graph_starProjection`, `penalty_operator_bound`, `penalty_escape_locus`, `penalty_force_diverges` | [Operator relations](../CRT/Algebraic/Deformation/Lifting/OperatorRelation.lean) · [Penalty projections](../CRT/Algebraic/Deformation/Lifting/PenaltyRelation.lean) |
+| `equalEndpoint_iff_pullback`, `graph_constrained_compression`, `deletion_operator_limit`, `graph_rayleigh_penalty_minimum`, `slow_converges`, `slowMode_converges`, `fast_diverges` | [Endpoint penalty](../CRT/Algebraic/Affine/PenaltyOperator.lean) · [Graph relation and limits](../CRT/Algebraic/Affine/GraphPenaltyRelation.lean) · [Path spectrum](../CRT/Algebraic/Affine/PathSpectrum.lean) |

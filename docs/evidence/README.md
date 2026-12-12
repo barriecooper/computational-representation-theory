@@ -71,6 +71,10 @@ explicit comparisons to actual framed lifts and the relative direction
 of the single-edge Laplacian.
 [Statements](../../lean/statements/incidence.md#quadratic-overlap-energy-and-relation-limits) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/260)
 
+## Hodge, elimination and penalty relations
+
+The actual overlap quotient has an orthogonal harmonic model with projected functorial maps. The weighted cycle and distinct parallel marks calibrate the construction. Checked path models give effective framed forces, exact energy reduction and an induced-mass contraction eigenvalue. For a symmetric background with an orthogonal penalty, the limit of graph projections is the attained reaction relation, with operator-norm convergence and a checked common-space escape locus. [Statements](../../lean/statements/incidence.md#hodge-elimination-and-penalty-relations) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/262)
+
 ## Higher-overlap descent and cycle repair
 
 The actual triple restrictions compose and their alternating sum kills patch differences. The two-chart equivalence compares classes and connecting maps. The loop-free graph cover identifies internal matching with a vertex-potential solve while preserving readout. The unfilled triangle has a nonzero class, and the filled triple rejects any edge data with nonzero oriented sum from the cocycles. The sharp residual construction and subdivision homotopy directly use these incidence maps. Norm and correction support bounds are checked separately from cohomology. The affine fork difference cancels the shared input perturbation algebraically, without a charged subtraction claim. [Sections and controls](../../lean/CRT/Examples/Foundations/Presentations/OverlapGraph.lean) · [Subdivision](../../lean/CRT/Algebraic/Affine/CycleSubdivision.lean) · [Accumulation and fork](../../lean/CRT/Examples/Foundations/Presentations/OverlapControls.lean) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/256)
