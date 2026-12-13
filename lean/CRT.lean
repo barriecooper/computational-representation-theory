@@ -210,6 +210,8 @@ public import CRT.Algebraic.Deformation.Lifting.KernelPenalty
 public import CRT.Algebraic.Deformation.Lifting.SharedBoundary
 public import CRT.Algebraic.Deformation.Lifting.BoundaryComposition
 public import CRT.Algebraic.Deformation.Lifting.PricedBoundary
+public import CRT.Algebraic.Deformation.Lifting.TransportedQuadratic
+public import CRT.Algebraic.Deformation.Lifting.ContractionFlags
 public import CRT.Algebraic.Deformation.Lifting.JointQuadraticResources
 public import CRT.Algebraic.Deformation.Lifting.FullWResources
 public import CRT.Algebraic.Deformation.Lifting.TruncatedMultiplication
@@ -227,4 +229,5 @@ public import CRT.Algebraic.Geometry.Results.LaurentWindowHodge
 public import CRT.Homological.Quivers.Results.Diamond.MetricDefect
 public import CRT.Homological.Quivers.Results.Diamond.MetricSpecialization
 public import CRT.Homological.Quivers.Results.Diamond.ParallelSpecialization
+public import CRT.Homological.Quivers.Results.Diamond.SharedTerminal
 public import CRT.Examples.Foundations.Presentations.SingularSelection

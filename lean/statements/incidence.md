@@ -556,3 +556,24 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
   `pricedGlue_exposed_lt_top_iff` check the Schur force relation.
   `coupled_objective_not_additive` is the cross-term control.
   [Priced boundary](../CRT/Algebraic/Deformation/Lifting/PricedBoundary.lean)
+
+### Contraction flags, transported metrics and interacting branches
+
+* `mixedBorder_contractionFlag` and `fullBorder_contractionFlag` give the
+  compact necessary conditions. `flagTest_passes_points_and_plane` and
+  `flagTest_not_mixedBorder` verify strictness.
+  [Flags](../CRT/Algebraic/Deformation/Lifting/ContractionFlags.lean)
+* `coupledQuadratic_complete_square`, `quadraticAffine_existsUnique`,
+  `coupledQuadratic_existsUnique`, `coupledQuadratic_order_independent` and
+  `conditionalState_attains_iff` check transport, uniqueness and actual
+  force balance. `exposedSeam_existsUnique_minimum` covers feasible
+  singular seams.
+  [Transport](../CRT/Algebraic/Deformation/Lifting/TransportedQuadratic.lean)
+* `sharedImageCoordinates`, `sharedTerminal_polynomial_rank`,
+  `sharedTerminal_specialized_rank`, `shared_terminal_quotient` and
+  `shared_terminal_kernel_specialization_strict` check the interacting
+  diamond. `mapSharedImage_surjective` checks coefficient change.
+  [Shared terminal](../CRT/Homological/Quivers/Results/Diamond/SharedTerminal.lean)
+* `fullW_exists_amplified_power_lower` and `fullW_amplification_rigidity`
+  check the conditional stronger error lower bound and its consequence.
+  [W height](../CRT/Algebraic/Deformation/Lifting/SharpWHeight.lean)

@@ -253,15 +253,100 @@ private theorem cubics_of_amplified_operands (l r : AffineForm 4 0) (u v : Affin
         (by positivity)
     _ = _ := by ring
 
+/-- In the amplified branch the full error has a uniform fifth-power
+barrier in the original raw height. -/
+theorem fullW_exists_amplified_power_lower :
+    ∃ K : ℝ, 0 < K ∧ ∀ (l r : AffineForm 4 0) (u v : AffineForm 4 1)
+      (g : Fin 2 → AffineForm 4 2) (M : ℕ), 1 ≤ M →
+      let p := Program.empty.push l r
+      let q : TupleProgram 4 2 (Fin 2) := ⟨p.push u v,g⟩
+      let ε := dist (BilinearTensor.encodeTensor 2 BilinearTensor.W) (coordinates q)
+      slotHeight q ≤ M → ε ≤ 1/64 →
+      (∃ i : Fin 4, 2*(M : ℝ) < ‖eval (Pi.single i 1) (homogeneousComponent 1 (u.eval p.registers))‖ ∨
+        2*(M : ℝ) < ‖eval (Pi.single i 1) (homogeneousComponent 1 (v.eval p.registers))‖) →
+      1 ≤ K*(ε*(M : ℝ)^5)^4 := by
+  obtain ⟨κ,hκ₀,hκ⟩ := exists_boxProduct_norm_lower 4 2 2 5 (by decide)
+  let K : ℝ := (512*2048*4*18^2)*(10000/κ)^2
+  refine ⟨K,by positivity,?_⟩
+  intro l r u v g M hM p q ε hslot hs hamp
+  have hε : 0 ≤ ε := dist_nonneg
+  have hp : 0 < (M : ℝ) := by exact_mod_cast (show 0 < M by omega)
+  let A := quadraticPolarization (quadraticGenerators q.program 1)
+  let B := quadraticPolarization (quadraticGenerators q.program 0)
+  let b := g 0 (registerSlot 0)
+  let d := g 0 (registerSlot 1)*g 1 (registerSlot 0)-b*g 1 (registerSlot 1)
+  have hh := cubics_of_amplified_operands l r u v g M hM κ hκ₀ hκ hslot hs hamp
+  change κ*(‖b‖*‖A 0 2‖*‖B 0 2‖) ≤ 10000*(M : ℝ)^2*ε at hh
+  have hprod : ‖b‖*‖A 0 2‖*‖B 0 2‖ ≤ (10000/κ)*(M : ℝ)^2*ε := by
+    rw [show (10000/κ)*(M : ℝ)^2*ε = (10000*(M : ℝ)^2*ε)/κ by ring,
+      le_div_iff₀ hκ₀]
+    convert hh using 1
+    ring
+  have hD : ‖d‖ ≤ 2*(M : ℝ)^2 := by
+    have hg (i j : Fin 2) : ‖g i (registerSlot j)‖ ≤ (M : ℝ) :=
+      (slotHeight_le_iff q M).1 hslot (.inr (i,registerSlot j))
+    calc
+      _ ≤ ‖g 0 (registerSlot 1)*g 1 (registerSlot 0)‖ + ‖b*g 1 (registerSlot 1)‖ :=
+        norm_sub_le _ _
+      _ ≤ (M : ℝ)*(M : ℝ)+(M : ℝ)*(M : ℝ) := by
+        rw [norm_mul,norm_mul]
+        gcongr <;> exact hg _ _
+      _ = _ := by ring
+  have hB : ‖B 0 2‖ ≤ 18*(M : ℝ)^6 := by
+    simpa [B] using twoProduct_generator_bound q M hM hslot 0 0 2
+  obtain ⟨_,h1,h2,_⟩ := fullW_actual_readout_direction_bounds l r u v g hs
+  change 1 ≤ 512*ε*(‖b‖*‖B 0 2‖)^2 at h1
+  change 1 ≤ 2048*ε*(‖d‖*‖A 0 2‖*‖B 0 2‖)^2 at h2
+  calc
+    1 ≤ (512*ε*(‖b‖*‖B 0 2‖)^2)*(2048*ε*(‖d‖*‖A 0 2‖*‖B 0 2‖)^2) :=
+      one_le_mul_of_one_le_of_one_le h1 h2
+    _ = (512*2048)*ε^2*(‖d‖*‖B 0 2‖)^2*(‖b‖*‖A 0 2‖*‖B 0 2‖)^2 := by ring
+    _ ≤ (512*2048)*ε^2*((2*(M : ℝ)^2)*(18*(M : ℝ)^6))^2*
+        ((10000/κ)*(M : ℝ)^2*ε)^2 := by gcongr
+    _ = K*ε^4*(M : ℝ)^20 := by dsimp [K]; ring
+    _ = _ := by ring
+
+/-- At a fixed sixth-power error budget, sufficiently large heights
+exclude amplified effective linear coefficients. -/
+theorem fullW_amplification_rigidity :
+    ∃ K : ℝ, 0 < K ∧ ∀ (l r : AffineForm 4 0) (u v : AffineForm 4 1)
+      (g : Fin 2 → AffineForm 4 2) (M : ℕ) (L : ℝ), 1 ≤ M → 0 ≤ L →
+      K*L^4 < (M : ℝ)^4 →
+      let p := Program.empty.push l r
+      let q : TupleProgram 4 2 (Fin 2) := ⟨p.push u v,g⟩
+      let ε := dist (BilinearTensor.encodeTensor 2 BilinearTensor.W) (coordinates q)
+      slotHeight q ≤ M → ε ≤ 1/64 → ε ≤ L/(M : ℝ)^6 →
+      ∀ i : Fin 4,
+        ‖eval (Pi.single i 1) (homogeneousComponent 1 (u.eval p.registers))‖ ≤ 2*(M : ℝ) ∧
+        ‖eval (Pi.single i 1) (homogeneousComponent 1 (v.eval p.registers))‖ ≤ 2*(M : ℝ) := by
+  obtain ⟨K,hK,h⟩ := fullW_exists_amplified_power_lower
+  refine ⟨K,hK,?_⟩
+  intro l r u v g M L hM hL hKLM p q ε hq hs hε i
+  have hm : 0 < (M : ℝ) := by exact_mod_cast (show 0 < M by omega)
+  have hdist : 0 ≤ ε := dist_nonneg
+  have hb : ε*(M : ℝ)^5 ≤ L/(M : ℝ) := by
+    calc
+      _ ≤ (L/(M : ℝ)^6)*(M : ℝ)^5 :=
+        mul_le_mul_of_nonneg_right hε (by positivity)
+      _ = _ := by field_simp
+  have ht : K*(L/(M : ℝ))^4 < 1 := by
+    rw [div_pow,← mul_div_assoc,div_lt_one (by positivity)]
+    exact hKLM
+  by_contra hn
+  have hamp : _ ∨ _ := (not_and_or.mp hn).imp (fun h => lt_of_not_ge h) (fun h => lt_of_not_ge h)
+  have hf := h l r u v g M hM hq hs ⟨i,hamp⟩
+  change 1 ≤ K*(ε*(M : ℝ)^5)^4 at hf
+  have hh : K*(ε*(M : ℝ)^5)^4 ≤ K*(L/(M : ℝ))^4 := by
+    gcongr
+  exact (not_lt_of_ge (hf.trans hh)) ht
+
 /-- The unrestricted two-product W law in the raw-slot and full
 degree-four coefficient norms. -/
 theorem fullW_exists_sharp_witness_lower :
     ∃ c : ℝ, 0 < c ∧ ∀ (p : TupleProgram 4 2 (Fin 2)) (M : ℕ), 1 ≤ M →
       slotHeight p ≤ M → c / (M : ℝ)^6 ≤
         dist (BilinearTensor.encodeTensor 2 BilinearTensor.W) (coordinates p) := by
-  obtain ⟨κ,hκ₀,hκ⟩ := exists_boxProduct_norm_lower 4 2 2 5 (by decide)
-  let K : ℝ := (512*2048*4*18^2)*(10000/κ)^2
-  have hK : 0 < K := by positivity
+  obtain ⟨K,hK,hampPower⟩ := fullW_exists_amplified_power_lower
   let c := min (1/32768 : ℝ) (1/K)
   have hc : 0 < c := lt_min (by norm_num) (by positivity)
   have hc₁ : c ≤ (1/32768 : ℝ) := min_le_left _ _
@@ -281,47 +366,16 @@ theorem fullW_exists_sharp_witness_lower :
         have hp : 0 < (M : ℝ) := by linarith
         change _ ≤ ε
         by_cases hs : ε ≤ 1/64
-        · let A := quadraticPolarization (quadraticGenerators q.program 1)
-          let B := quadraticPolarization (quadraticGenerators q.program 0)
-          let b := g 0 (registerSlot 0)
-          let d := g 0 (registerSlot 1)*g 1 (registerSlot 0)-b*g 1 (registerSlot 1)
+        ·
           by_cases hamp : ∃ i : Fin 4,
             2*(M : ℝ) < ‖eval (Pi.single i 1) (homogeneousComponent 1 (u.eval p.registers))‖ ∨
             2*(M : ℝ) < ‖eval (Pi.single i 1) (homogeneousComponent 1 (v.eval p.registers))‖
-          · have hh := cubics_of_amplified_operands l r u v g M hM κ hκ₀ hκ hslot hs hamp
-            change κ*(‖b‖*‖A 0 2‖*‖B 0 2‖) ≤ 10000*(M : ℝ)^2*ε at hh
-            have hprod : ‖b‖*‖A 0 2‖*‖B 0 2‖ ≤ (10000/κ)*(M : ℝ)^2*ε := by
-              rw [show (10000/κ)*(M : ℝ)^2*ε = (10000*(M : ℝ)^2*ε)/κ by ring,
-                le_div_iff₀ hκ₀]
-              convert hh using 1
-              ring
-            have hD : ‖d‖ ≤ 2*(M : ℝ)^2 := by
-              have hg (i j : Fin 2) : ‖g i (registerSlot j)‖ ≤ (M : ℝ) :=
-                (slotHeight_le_iff q M).1 hslot (.inr (i,registerSlot j))
-              calc
-                _ ≤ ‖g 0 (registerSlot 1)*g 1 (registerSlot 0)‖ + ‖b*g 1 (registerSlot 1)‖ :=
-                  norm_sub_le _ _
-                _ ≤ (M : ℝ)*(M : ℝ)+(M : ℝ)*(M : ℝ) := by
-                  rw [norm_mul,norm_mul]
-                  gcongr <;> exact hg _ _
-                _ = _ := by ring
-            have hB : ‖B 0 2‖ ≤ 18*(M : ℝ)^6 := by
-              simpa [B] using twoProduct_generator_bound q M hM hslot 0 0 2
-            obtain ⟨_,h1,h2,_⟩ := fullW_actual_readout_direction_bounds l r u v g hs
-            change 1 ≤ 512*ε*(‖b‖*‖B 0 2‖)^2 at h1
-            change 1 ≤ 2048*ε*(‖d‖*‖A 0 2‖*‖B 0 2‖)^2 at h2
-            have hMpow : (M : ℝ)^20 ≤ (M : ℝ)^24 :=
-              pow_le_pow_right₀ hm (by decide)
+          · have hf := hampPower l r u v g M hM hslot hs hamp
+            change 1 ≤ K*(ε*(M : ℝ)^5)^4 at hf
             have he : 1 ≤ K*(ε*(M : ℝ)^6)^4 := by
-              calc
-                1 ≤ (512*ε*(‖b‖*‖B 0 2‖)^2)*(2048*ε*(‖d‖*‖A 0 2‖*‖B 0 2‖)^2) :=
-                  one_le_mul_of_one_le_of_one_le h1 h2
-                _ = (512*2048)*ε^2*(‖d‖*‖B 0 2‖)^2*(‖b‖*‖A 0 2‖*‖B 0 2‖)^2 := by ring
-                _ ≤ (512*2048)*ε^2*((2*(M : ℝ)^2)*(18*(M : ℝ)^6))^2*
-                    ((10000/κ)*(M : ℝ)^2*ε)^2 := by gcongr
-                _ = K*ε^4*(M : ℝ)^20 := by dsimp [K]; ring
-                _ ≤ K*ε^4*(M : ℝ)^24 := by gcongr
-                _ = _ := by ring
+              have hm56 : (M : ℝ)^5 ≤ (M : ℝ)^6 := pow_le_pow_right₀ hm (by decide)
+              have hx := mul_le_mul_of_nonneg_left hm56 hε
+              exact hf.trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) hx 4) hK.le)
             rw [div_le_iff₀ (by positivity)]
             by_contra! hn
             have hlt : ε*(M : ℝ)^6 < 1 := hn.trans_le (hc₁.trans (by norm_num))

@@ -88,6 +88,35 @@ private theorem exists_unit_kernel (W : Matrix (Fin s) (Fin k) ℂ) (h : s < k) 
   · change L (z • v.val) = 0
     rw [map_smul, LinearMap.mem_ker.mp v.property, smul_zero]
 
+/-- Common quadratic generators give a rank bound after a prescribed
+initial segment of readout weights is annihilated. -/
+theorem contraction_rank_of_pairs (T : Tensor m n k)
+    (c : Fin k → Fin t → ℂ) (u v : Fin t → Fin m → ℂ) (x y : Fin t → Fin n → ℂ)
+    (he : ∀ i p q, T i p q = ∑ j, c i j * (u j p*x j q+v j p*y j q))
+    (a : Fin k → ℂ) (hs : s ≤ t)
+    (hz : ∀ j : Fin s, ∑ i, a i * c i (Fin.castLE hs j) = 0) :
+    (mixedContraction T a).rank ≤ 2*(t-s) := by
+  let w (j : Fin t) := ∑ i, a i * c i j
+  let e : Fin (s+(t-s)) ≃ Fin t := finCongr (Nat.add_sub_of_le hs)
+  let j' (j : Fin (t-s)) : Fin t := e (Fin.natAdd s j)
+  have hR : mixedContraction T a =
+      (show Matrix (Fin m) (Fin n) ℂ from fun p q =>
+        ∑ j, w (j' j) * (u (j' j) p*x (j' j) q+v (j' j) p*y (j' j) q)) := by
+    ext p q
+    change (∑ i, a i * T i p q) = _
+    have hswap : (∑ i, a i * T i p q) =
+        ∑ j, w j * (u j p*x j q+v j p*y j q) := by
+      simp only [he, Finset.mul_sum, w, Finset.sum_mul, mul_assoc]
+      exact Finset.sum_comm
+    rw [hswap, ← e.sum_comp, Fin.sum_univ_add]
+    have hz' (j : Fin s) : w (e (Fin.castAdd (t-s) j)) = 0 := by
+      have hidx : e (Fin.castAdd (t-s) j) = Fin.castLE hs j := Fin.ext rfl
+      rw [hidx]
+      exact hz j
+    simp [hz',j']
+  rw [hR]
+  simpa using rank_weighted_pairs (u ∘ j') (v ∘ j') (x ∘ j') (y ∘ j') (w ∘ j')
+
 /-- Eliminate any number of generators smaller than the number of outputs.
 A unit contraction survives even if the outputs themselves are dependent. -/
 theorem actual_mixed_has_unit_contraction (p : TupleProgram (m+n) t (Fin k))
@@ -97,34 +126,12 @@ theorem actual_mixed_has_unit_contraction (p : TupleProgram (m+n) t (Fin k))
   obtain ⟨c, l, r, he⟩ := actual_mixedCoefficient_decomposition p
   let W : Matrix (Fin s) (Fin k) ℂ := fun j i => c i (Fin.castLE hs j)
   obtain ⟨a, ha, hz⟩ := exists_unit_kernel W hk
-  let w (j : Fin t) := ∑ i, a i * c i j
-  have hzero (j : Fin s) : w (Fin.castLE hs j) = 0 := by
-    have hh := congrFun hz j
-    simpa [Matrix.mulVec, dotProduct, W, w, mul_comm] using hh
-  let x (j : Fin t) (u : Fin m) (v : Fin n) :=
-    l j (Fin.castAdd n u) * r j (Fin.natAdd m v) +
-      r j (Fin.castAdd n u) * l j (Fin.natAdd m v)
-  let e : Fin (s+(t-s)) ≃ Fin t := finCongr (Nat.add_sub_of_le hs)
-  let j' (j : Fin (t-s)) : Fin t := e (Fin.natAdd s j)
-  have hR : mixedContraction (tensorOfOutput p) a =
-      (show Matrix (Fin m) (Fin n) ℂ from fun u v => ∑ j, w (j' j) * x (j' j) u v) := by
-    ext u v
-    change (∑ i, a i * tensorOfOutput p i u v) = _
-    have hswap : (∑ i, a i * tensorOfOutput p i u v) = ∑ j, w j * x j u v := by
-      simp only [he, Finset.mul_sum, w, Finset.sum_mul, x, mul_assoc]
-      exact Finset.sum_comm
-    rw [hswap, ← e.sum_comp, Fin.sum_univ_add]
-    have hz' (j : Fin s) : w (e (Fin.castAdd (t-s) j)) = 0 := by
-      convert hzero j using 2
-      apply Fin.ext
-      rfl
-    simp [hz', j']
-  refine ⟨a, ha, ?_⟩
-  rw [hR]
-  simpa [x] using rank_weighted_pairs
-    (fun j u => l (j' j) (Fin.castAdd n u)) (fun j u => r (j' j) (Fin.castAdd n u))
-    (fun j v => r (j' j) (Fin.natAdd m v)) (fun j v => l (j' j) (Fin.natAdd m v))
-    (fun j => w (j' j))
+  refine ⟨a,ha,contraction_rank_of_pairs _ c
+    (fun j i => l j (Fin.castAdd n i)) (fun j i => r j (Fin.castAdd n i))
+    (fun j i => r j (Fin.natAdd m i)) (fun j i => l j (Fin.natAdd m i)) he a hs ?_⟩
+  intro j
+  have hh := congrFun hz j
+  simpa [Matrix.mulVec,dotProduct,W,mul_comm] using hh
 
 /-- A necessary closed direction condition for the actual mixed border image. -/
 theorem mixedBorder_has_unit_contraction (T : Tensor m n k)
