@@ -63,6 +63,39 @@ theorem pricedGlue_assoc [Neg Q] [Neg T]
   rw [iInf_comm]
   exact iInf_congr fun q => iInf_congr fun t => by ac_rfl
 
+/-- The zero-seam identity price follows the existing force-reversing wire. -/
+noncomputable def pricedWire [InvolutiveNeg P] (p q : Port P) : ℝ≥0∞ :=
+  by classical exact if wire p q then 0 else ⊤
+
+@[simp] theorem pricedGlue_wire [InvolutiveNeg Q] (R : Port P → Port Q → ℝ≥0∞) :
+    pricedGlue (fun _ => 0) R pricedWire = R := by
+  classical
+  funext p t
+  simp only [pricedGlue,add_zero]
+  apply le_antisymm
+  · exact (iInf_le _ t).trans_eq (by simp [pricedWire,wire])
+  · apply le_iInf
+    intro q
+    by_cases h : q = t
+    · simp [h,pricedWire,wire]
+    · have hw : ¬ wire (reverseForce q) t := by simpa [wire] using h
+      simp [pricedWire,hw]
+
+@[simp] theorem wire_pricedGlue [InvolutiveNeg P] (R : Port P → Port Q → ℝ≥0∞) :
+    pricedGlue (fun _ => 0) pricedWire R = R := by
+  classical
+  funext p t
+  simp only [pricedGlue,add_zero]
+  apply le_antisymm
+  · exact (iInf_le _ (reverseForce p)).trans_eq (by simp [pricedWire,wire])
+  · apply le_iInf
+    intro q
+    by_cases h : reverseForce p = q
+    · subst q
+      simp [pricedWire,wire]
+    · have hw : ¬ wire p q := h
+      simp [pricedWire,hw]
+
 /-- Charge only the magnitude of the common state, independently of
 the force orientation on the seam. -/
 noncomputable def squaredSeam [Norm V] (q : Port V) : ℝ≥0∞ :=

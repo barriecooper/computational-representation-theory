@@ -18,6 +18,13 @@ certificate verifies additive infimum composition, and finite price agrees
 with actual Schur attainment.
 [Mathematical scope](../mathematics/incidence/observable-geometry-and-resources.md#sharp-height-bounds-and-paired-border-directions) · [Statements](../../lean/statements/incidence.md#sharp-height-and-paired-border-directions) · [Issue #277](https://github.com/barriecooper/computational-representation-theory/issues/277)
 
+Issue #279 verifies compatible contraction flags, affine metric
+transport with actual force balance, and the interacting diamond.
+The diagonal control distinguishes a common flag from independent
+rank tests. The shared terminal calculation distinguishes the
+polynomial relation kernel from its numerical counterpart.
+[Flags and metrics](../mathematics/incidence/observable-geometry-and-resources.md#compatible-contraction-flags) · [Diamond specialization](../mathematics/incidence/diamond-specialization.md#interacting-terminal-branches) · [Issue #279](https://github.com/barriecooper/computational-representation-theory/issues/279)
+
 ## Lifting and coefficient geometry
 
 The table records Issue #229’s integrated checkpoints, including later progress beyond the five-checkpoint retrospective baseline. The PRs retain head-specific verification receipts and review findings. For current statements and scope, use the [coefficient geometry note](../mathematics/incidence/coefficient-geometry.md), [framed lifting and deformation note](../mathematics/incidence/witness-coefficient-tangents.md), [chart descent note](../mathematics/incidence/powered-chart-obstruction-gluing.md) and [Lean statement index](../../lean/statements/incidence.md#framed-lifting-and-coefficient-geometry).

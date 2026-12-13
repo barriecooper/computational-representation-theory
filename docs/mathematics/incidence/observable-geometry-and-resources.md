@@ -318,3 +318,64 @@ algebra setting. The project certifies its actual unrestricted
 division-free slot statement directly by quadratic extraction and
 substitution. Its upper witness uses interpolation at roots of unity
 and the finite geometric-sum identity. [Bibliographic reference](https://github.com/OlliNiemitalo/kernel-rank-lean/blob/439b6a4eebaff21af25325666564820602cea814/paper/main.tex#L1194-L1197) · [Separated formal comparison](https://github.com/OlliNiemitalo/kernel-rank-lean/blob/439b6a4eebaff21af25325666564820602cea814/KernelRankLean/MultiComplexRank.lean#L371-L389)
+
+
+## Compatible contraction flags
+
+For a budget of $t$ products and $k\le t$ outputs, the mixed border
+image admits an orthonormal frame whose first $k-s$ vectors span a
+space of contractions of rank at most $2(t-s)$ for each $0\le s\le k$.
+The exact construction starts with the strongest annihilation
+condition. At each step the number of readout equations decreases by
+one and the number of orthogonality equations increases by one.
+Rank inequalities for every vector in each flag subspace are closed
+by the minor equations. Projection along the compact frame space
+preserves closedness. The same proof applies to full quadratic
+polarization in any common coefficient box containing the quadratic
+coefficients. The existing output flattening excludes $t<k$ for
+independent mixed slices.
+
+A strict three-output control has diagonal contractions
+$(a,a,b,c,b+c,b-c)$. The $a$-axis supplies a rank-two direction and the
+plane $a=0$ satisfies the rank-four bound. Every nonzero vector of the
+$(b,c)$ pencil has at least three nonzero entries in its block.
+Consequently a rank-two line must be the $a$-axis, and every plane
+containing that axis contains a vector of rank at least five.
+The point tests and the separate subspace bounds therefore pass while
+the compatible flag test fails. [Lean source](../../../lean/CRT/Algebraic/Deformation/Lifting/ContractionFlags.lean)
+
+## Transported quadratic metrics
+
+For a private block $C$ and coupling $B$ from the retained space to the
+private space, the affine conditional state is $-C^{-1}(Bv+b)$.
+Completing the square transports the metric, the linear coefficient
+and the constant to
+
+$$
+\left(A-B^*C^{-1}B,\ g-B^*C^{-1}b,\ d-\langle b,C^{-1}b\rangle\right).
+$$
+
+Strict positivity of the private block makes its conditional optimum
+unique. Joint positive definiteness passes to the transported metric.
+On an affine retained fibre the optimizer exists uniquely, and the
+conditional formula reconstructs the unique joint state. When both
+blocks are free, either exact elimination order gives the same state
+and value. In the homogeneous force equation the conditional state is
+the actual compatible lift and the reduced metric gives the external
+force. The inverse requires a positive private block. For singular blocks, feasibility is governed by the earlier kernel
+conditions. A feasible exposed Schur fibre has a unique least
+squared seam state even when the private block is singular.
+
+The coupled scalar objective
+$2v^2+2x^2+2vx-4v-4x$ has optimum $(2/3,2/3)$.
+Omitting the cross term gives $(1,1)$. The zero-charge priced
+composition also has a force-reversing wire as its two-sided identity.
+[Transported quadratic proof](../../../lean/CRT/Algebraic/Deformation/Lifting/TransportedQuadratic.lean) · [Priced boundary](../../../lean/CRT/Algebraic/Deformation/Lifting/PricedBoundary.lean)
+
+In the amplified two-product $W$ regime, a newest effective linear
+coefficient exceeds $2M$. At small error the checked lower estimate
+has the stronger inverse fifth power in $M$. This is a conditional
+bound on actual witnesses within the same coefficient box and raw
+slot model. At any fixed sixth-power error budget, sufficiently large
+heights therefore exclude amplification of the newest effective linear
+coefficients. [Amplified bound](../../../lean/CRT/Algebraic/Deformation/Lifting/SharpWHeight.lean)
