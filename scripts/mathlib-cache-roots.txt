@@ -36,3 +36,8 @@ Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
 Mathlib.Algebra.Category.ModuleCat.Abelian
 Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 Mathlib.LinearAlgebra.TensorProduct.Pi
+Mathlib.Algebra.MvPolynomial.Division
+Mathlib.RingTheory.AdjoinRoot
+Mathlib.Algebra.Field.Rat
+Mathlib.Tactic.Linarith
+Mathlib.Tactic.NormNum

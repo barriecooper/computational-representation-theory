@@ -152,7 +152,7 @@ namespace Incidence.BilinearTensor
 open MvPolynomial ProductWitnessTangent ProjectiveProductPrograms
 open scoped Matrix
 
-private theorem norm_near_identity_mulVec (H : Matrix (Fin n) (Fin n) ℂ) (v : Fin n → ℂ)
+theorem norm_near_identity_mulVec (H : Matrix (Fin n) (Fin n) ℂ) (v : Fin n → ℂ)
     (δ : ℝ) (hδ : 0 ≤ δ) (he : ∀ i j, ‖(1 : Matrix (Fin n) (Fin n) ℂ) i j-H i j‖ ≤ δ) :
     ‖v - H *ᵥ v‖ ≤ (n : ℝ)*δ*‖v‖ := by
   have hv : v - H *ᵥ v = (1-H) *ᵥ v := by rw [Matrix.sub_mulVec,Matrix.one_mulVec]
@@ -168,7 +168,7 @@ private theorem norm_near_identity_mulVec (H : Matrix (Fin n) (Fin n) ℂ) (v : 
       exact mul_le_mul (he i j) (norm_le_pi_norm _ _) (norm_nonneg _) hδ
     _ = _ := by simp; ring
 
-private theorem truncated_polar_error (n : ℕ) (hn : 2 ≤ n)
+theorem truncated_polar_error (n : ℕ) (hn : 2 ≤ n)
     (p : TupleProgram (n+n) n (Fin n)) (i : Fin n) (u v : Fin (n+n)) :
     ‖quadraticPolarization (truncatedOutput n i) u v - quadraticPolarization (p.output i) u v‖ ≤
       2*dist (encodeTensor n (truncatedTensor n)) (coordinates p) := by
@@ -195,7 +195,7 @@ private theorem truncated_polar_error (n : ℕ) (hn : 2 ≤ n)
     have hε : 0 ≤ ε := dist_nonneg
     exact (hb _).trans (by change ε ≤ 2*ε; linarith)
 
-private theorem truncatedDilation_as_sum (a : Fin n → ℂ) :
+theorem truncatedDilation_as_sum (a : Fin n → ℂ) :
     truncatedDilation a = ∑ i, a i •
       (quadraticPolarization (truncatedOutput n i)).submatrix finSumFinEquiv finSumFinEquiv := by
   ext u v

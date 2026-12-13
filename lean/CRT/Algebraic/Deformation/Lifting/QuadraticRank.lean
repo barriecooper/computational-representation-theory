@@ -200,11 +200,11 @@ private theorem eval_first_add (a : Polynomials r) (x y : Fin r → ℂ) :
       simp [mul_add]
     · simp
 
-private theorem eval_linear_add {a : Polynomials r} (ha : a.IsHomogeneous 1) (x y : Fin r → ℂ) :
+theorem eval_linear_add {a : Polynomials r} (ha : a.IsHomogeneous 1) (x y : Fin r → ℂ) :
     eval (x + y) a = eval x a + eval y a := by
   simpa only [homogeneousComponent_eq_self ha] using eval_first_add a x y
 
-private theorem eval_linear_zero {a : Polynomials r} (ha : a.IsHomogeneous 1) :
+theorem eval_linear_zero {a : Polynomials r} (ha : a.IsHomogeneous 1) :
     eval 0 a = 0 := by
   have h := eval_linear_add ha 0 0
   rw [add_zero, left_eq_add] at h

@@ -614,3 +614,30 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 * [ProjectedElimination](../CRT/Algebraic/Deformation/Lifting/ProjectedElimination.lean)
   proves `Elimination.assoc`, `Elimination.same_lift`, `project_affine`,
   `Elimination.attained_price` and `seam_price_gap`.
+
+### Sharp sequential height and finite jets
+
+* [GateCoordinates](../CRT/Algebraic/Deformation/Lifting/GateCoordinates.lean)
+  records the padded slots in `gateData` and proves `gate_equations`.
+  [CubicEstimate](../CRT/Algebraic/Deformation/Lifting/CubicEstimate.lean)
+  proves `cubic_recovery` and `residual_bound`.
+  [CubicReadout](../CRT/Algebraic/Deformation/Lifting/CubicReadout.lean)
+  proves `third_mul`, `raw_invertible`, `errors` and `observe_rank`.
+* [SharpSequential](../CRT/Algebraic/Deformation/Lifting/SharpSequential.lean)
+  combines `gate_rigidity` and `inverse_last` in `truncated_sharp_lower`.
+  `truncated_error_sharp` and `truncated_height_sharp` give the matching
+  fixed-length rates and integer upper budget.
+* [SharedFactors](../CRT/Algebraic/Deformation/Lifting/SharedFactors.lean)
+  proves `paired_compression`, `paired_minors`, `border_shared_factor`,
+  `border_determinantal_ideal` and `root_unique`.
+  [PencilControls](../CRT/Algebraic/Deformation/Lifting/PencilControls.lean)
+  contains `control_inputs`, `control_independent`, `split_flag`, `jordan_flag`,
+  `split_nonsquare`, `jordan_minor`, `split_excluded` and `jordan_excluded`.
+* [JetTor](../CRT/Homological/Quivers/Results/Diamond/JetTor.lean)
+  gives `powerKernel`, `jetTor`, `kernel_dimension` and `diagonalJetTor`.
+  [JetAction](../CRT/Homological/Quivers/Results/Diamond/JetAction.lean)
+  proves `base_square`, `relationTor`, `poweredActionTor`,
+  `jet_action_dimension` and `jet_lift_iff`.
+* [ShiftedPivots](../CRT/Examples/Complexity/ShiftedPivots.lean)
+  proves `overlap`, `implements`, `total`, `budget`, `stored` and `controls`
+  for exact rational readings in two coordinates.

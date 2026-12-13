@@ -976,7 +976,7 @@ theorem twoProduct_readout_determinant (a b e f μ : ℂ) :
   change (a+b*μ)*f-b*(e+f*μ) = a*f-b*e
   ring
 
-private theorem homogeneous_three_mul (a b : Polynomials r) :
+theorem homogeneous_three_mul (a b : Polynomials r) :
     homogeneousComponent 3 (a*b) =
       homogeneousComponent 0 a * homogeneousComponent 3 b +
       homogeneousComponent 1 a * homogeneousComponent 2 b +
@@ -998,7 +998,7 @@ private theorem homogeneous_three_mul (a b : Polynomials r) :
         homogeneousComponent_of_mem (isHomogeneous_monomial (c*k) rfl), map_add Finsupp.degree]
       split_ifs <;> first | omega | simp [monomial_mul_monomial]
 
-private theorem affine_cubic (f : AffineForm r t) (v : Fin t → Polynomials r) :
+theorem affine_cubic (f : AffineForm r t) (v : Fin t → Polynomials r) :
     homogeneousComponent 3 (f.eval v) =
       ∑ j, C (f (registerSlot j)) * homogeneousComponent 3 (v j) := by
   rw [← evaluateForm_baseline, evaluateForm_slots]

@@ -154,6 +154,7 @@ public import CRT.Execution.Atlases.Composition
 public import CRT.Execution.Atlases.Dyadic
 public import CRT.Execution.Atlases.ErrorPropagation
 public import CRT.Examples.Complexity.AtlasDispatch
+public import CRT.Examples.Complexity.ShiftedPivots
 public import CRT.Examples.Complexity.ApproximateAtlases
 public import CRT.Examples.Complexity.PrecisionAtlases
 public import CRT.Examples.Complexity.ConditionedAtlas
@@ -219,7 +220,9 @@ public import CRT.Algebraic.Deformation.Lifting.JointQuadraticResources
 public import CRT.Algebraic.Deformation.Lifting.FullWResources
 public import CRT.Algebraic.Deformation.Lifting.TruncatedMultiplication
 public import CRT.Algebraic.Deformation.Lifting.ParallelMultiplication
+public import CRT.Algebraic.Deformation.Lifting.PencilControls
 public import CRT.Algebraic.Deformation.Lifting.ReflectedPairs
+public import CRT.Algebraic.Deformation.Lifting.SharpSequential
 public import CRT.Algebraic.Deformation.Lifting.SharpWHeight
 public import CRT.Algebraic.Deformation.Lifting.ProgramRankArc
 public import CRT.Algebraic.Deformation.Lifting.SingularSchur
@@ -236,4 +239,5 @@ public import CRT.Homological.Quivers.Results.Diamond.ParallelSpecialization
 public import CRT.Homological.Quivers.Results.Diamond.SharedTerminal
 public import CRT.Homological.Quivers.Results.Diamond.TerminalResolution
 public import CRT.Homological.Quivers.Results.Diamond.ActionTor
+public import CRT.Homological.Quivers.Results.Diamond.JetAction
 public import CRT.Examples.Foundations.Presentations.SingularSelection

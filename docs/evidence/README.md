@@ -618,3 +618,14 @@ from the [derived action comparison](../mathematics/incidence/diamond-specializa
 and [attained seam price](../mathematics/incidence/observable-geometry-and-resources.md#projection-and-seam-cost).
 The [statement index](../../lean/statements/incidence.md#sequential-weights-and-derived-specialization)
 links the proofs. The sequential estimate gives no sharpness certificate.
+
+### Sharp sequential height and finite jets
+
+[Issue #285](https://github.com/barriecooper/computational-representation-theory/issues/285)
+checks the [unrestricted full error law](../mathematics/incidence/observable-geometry-and-resources.md#sharp-sequential-height-from-cubic-residuals),
+[common mixed divisors and controls](../mathematics/incidence/observable-geometry-and-resources.md#common-factors-in-compressed-pencils),
+[finite jet comparison](../mathematics/incidence/diamond-specialization.md#finite-jets-and-multiplicity)
+and [shifted rational dispatch](../mathematics/incidence/observable-geometry-and-resources.md#dispatch-with-shifted-readings).
+The [statement index](../../lean/statements/incidence.md#sharp-sequential-height-and-finite-jets)
+lists the Lean certificates. The [regular pencil classification](https://github.com/barriecooper/computational-representation-theory/issues/285#issuecomment-7674809639)
+supplied in discussion remains a separate paper observation.

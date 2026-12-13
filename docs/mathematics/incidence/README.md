@@ -35,6 +35,8 @@ The [bounded-cost coefficient geometry](coefficient-geometry.md) gives the gener
 
 [Observable geometry and realization resources](observable-geometry-and-resources.md) follows actual program slots into the rank-one output chart, distinguishes the mixed projection and full bilinear cost of $W$, and compares slot-height escape, rational dispatch, signed boundary gluing and parallel diagram specialization.
 
+[Sharp sequential height](observable-geometry-and-resources.md#sharp-sequential-height-from-cubic-residuals), [common factors](observable-geometry-and-resources.md#common-factors-in-compressed-pencils) and [finite jets](diamond-specialization.md#finite-jets-and-multiplicity) distinguish full accuracy, mixed border membership and parameter multiplicity.
+
 ### Exceptional quotient homology
 
 For the marked four-product diamond, extending the source resolution along the exceptional quotient kills the relation map and leaves the sink column as nonzero degree-two homology of the extended complex. Lean checks this concrete scalar-extension comparison in `extended_degree_two` and the adjacent statements. The separate Hom, Tor, Ext and Koszul comparisons have the scope recorded in the source note, including which identifications are on paper. [Scalar extension, source and verification](diamond-column-homology.md#scalar-extension-across-the-exceptional-quotient) · [Lean degree-two statement](../../../lean/CRT/Homological/Quivers/Results/Diamond/QuotientHomology.lean#L191)
