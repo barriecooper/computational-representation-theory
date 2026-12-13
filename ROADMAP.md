@@ -43,6 +43,8 @@
 
 22. **Flags, transported metrics and interacting terminal branches.** Issue #279 checks compact mixed and full polarization flags, a strict comparison with independent rank tests, transported affine quadratic minimizers, and the polynomial and numerical image of an interacting diamond. The amplified W branch has a stronger conditional estimate. General mixed exact minima, higher sequential height laws, and the effective atlas comparison remain open. [Flags and metrics](docs/mathematics/incidence/observable-geometry-and-resources.md#compatible-contraction-flags) · [Interacting diamond](docs/mathematics/incidence/diamond-specialization.md#interacting-terminal-branches) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/279)
 
+23. **Specialization and constrained reconstruction.** [Issue #281](https://github.com/barriecooper/computational-representation-theory/issues/281) computes the full action's lift obstruction, identifies intrinsic contraction flags and composes constrained quadratic eliminations. Abstract Tor comparison, higher sequential height laws, mixed minima and charged atlas comparisons remain open. [Checked statements](lean/statements/incidence.md#specialization-intrinsic-flags-and-constrained-elimination)
+
 Codex environment refresh is separate setup work. Keep setup and cache acquisition, cold builds, incremental checks and proof development costs distinct.
 
 ## Current decision map

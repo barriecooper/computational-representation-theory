@@ -577,3 +577,20 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 * `fullW_exists_amplified_power_lower` and `fullW_amplification_rigidity`
   check the conditional stronger error lower bound and its consequence.
   [W height](../CRT/Algebraic/Deformation/Lifting/SharpWHeight.lean)
+
+### Specialization, intrinsic flags and constrained elimination
+
+* [TerminalResolution](../CRT/Homological/Quivers/Results/Diamond/TerminalResolution.lean)
+  contains `exact_resolution`, `shared_exact`, `compare_exact`,
+  `homologyEquiv` and `zeroHomology`. For the full action,
+  `comparison_square`, `obstruction_zero`, `action_defect` and
+  `cokernelEquiv` compare evaluation, liftability and quotients.
+* [ContractionFlags](../CRT/Algebraic/Deformation/Lifting/ContractionFlags.lean)
+  proves `flag_iff_intrinsic`, `flag_in_image` under injectivity,
+  `flag_mix_iff`, `flag_inputs_iff`, `flag_restrict` and
+  `mixed_images_invariant` for exact and border mixed readouts.
+* [AffineElimination](../CRT/Algebraic/Deformation/Lifting/AffineElimination.lean)
+  proves `affine_optimum`, `equation_minimum` and `weighted_seam`.
+  `affineElimination` supplies an exact step under a fibre description.
+  `Elimination.comp` and `Elimination.order_independent` retain
+  feasibility, attained cost and reconstruction under joint uniqueness.

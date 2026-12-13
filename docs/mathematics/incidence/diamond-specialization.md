@@ -92,3 +92,38 @@ while the numerical kernel contains the entire two-coordinate
 terminal space. In particular the numerical kernel element $(1,0)$
 cannot be specialized from a polynomial terminal relation.
 [Shared terminal calculation](../../../lean/CRT/Homological/Quivers/Results/Diamond/SharedTerminal.lean)
+
+## Specializing the resolution
+
+Over a domain, let $d\ne 0$ and $au+bv=1$. The columns $(b,-a)$
+and $(u,v)$ form an invertible matrix taking the row $(da,db)$
+to $(0,d)$. The first column includes the relation module. Projection
+to the second coordinate maps cycles onto the kernel of multiplication
+by $d$ with exactly the first-column boundaries as kernel. This
+comparison still works when the common factor specializes to zero.
+
+For the diamond take $d=z$, $(a,b)=(z-1,z+1)$ and
+$(u,v)=(-1/2,1/2)$. At zero the diagonal quotient is identified with
+$\mathbb C$ by the difference, sending $(1,0)$ to one. This sign
+convention reverses the residual row. At every nonzero point the
+terminal homology vanishes.
+
+For the full action, first evaluate the six unrestricted entries and
+the three coefficients of $z(z-1),z(z+1),z$. Multiplication by the
+evaluated generators then gives the actual matrix. Numerical path
+relations map onto the kernel of this second step. To lift a relation
+with zero obstruction, take its constant lift and subtract the image
+of its free coordinates under the split section. The correction
+evaluates to zero. Thus the quotient by liftable relations has
+dimension three at zero, one at either single-arrow root and zero
+elsewhere. Quotienting ambient polynomial matrices by the sum of
+the polynomial image and matrices vanishing at the point gives
+the full numerical cokernel.
+
+An abstract Tor comparison still needs the evaluation module,
+a categorical projective resolution and identification of its tensor
+complex with the derived functor. Mathlib's monoidal Tor derives in
+the second argument by default. This free-resolution computation
+resolves the first. No general exactness of specialization or
+identification with overlap cohomology follows.
+[Lean proof](../../../lean/CRT/Homological/Quivers/Results/Diamond/TerminalResolution.lean)

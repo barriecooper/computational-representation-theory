@@ -27,6 +27,24 @@ private theorem exists_unit_common_kernel {E I : Type*} [NormedAddCommGroup E]
   · have hvj : f j v.val = 0 := congrFun (LinearMap.mem_ker.mp v.property) j
     rw [map_smul, hvj, smul_zero]
 
+private theorem orthonormal_snoc {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℂ E] {r : ℕ} {v : Fin r → E} {w : E} (hv : Orthonormal ℂ v)
+    (hw : ‖w‖ = 1) (horth : ∀ i, inner ℂ (v i) w = 0) :
+    Orthonormal ℂ (Fin.snoc v w) := by
+    constructor
+    · intro i
+      refine Fin.lastCases ?_ (fun i => ?_) i
+      · simpa using hw
+      · simpa using hv.norm_eq_one i
+    · intro i j hij
+      revert hij
+      refine Fin.lastCases ?_ (fun i => ?_) i
+      · refine Fin.lastCases (by simp) (fun j _ => ?_) j
+        simpa [inner_eq_zero_symm] using horth j
+      · refine Fin.lastCases (fun _ => ?_) (fun j h => ?_) j
+        · simpa using horth i
+        · simpa using hv.inner_eq_zero (fun hi => h (congrArg Fin.castSucc hi))
+
 /-- Choose the most constrained frame vector first. The next vector has
 one fewer generator to annihilate and one more orthogonality equation. -/
 private theorem exists_adapted_orthonormal {E : Type*} [NormedAddCommGroup E]
@@ -46,19 +64,7 @@ private theorem exists_adapted_orthonormal {E : Type*} [NormedAddCommGroup E]
       omega
     obtain ⟨w, hw, hgw⟩ := exists_unit_common_kernel g hg
     have horth (i : Fin r) : inner ℂ (v i) w = 0 := hgw (Sum.inr i)
-    refine ⟨Fin.snoc v w, ⟨?_, ?_⟩, ?_⟩
-    · intro i
-      refine Fin.lastCases ?_ (fun i => ?_) i
-      · simpa using hw
-      · simpa using hv.norm_eq_one i
-    · intro i j hij
-      revert hij
-      refine Fin.lastCases ?_ (fun i => ?_) i
-      · refine Fin.lastCases (by simp) (fun j _ => ?_) j
-        simpa [inner_eq_zero_symm] using horth j
-      · refine Fin.lastCases (fun _ => ?_) (fun j h => ?_) j
-        · simpa using horth i
-        · simpa using hv.inner_eq_zero (fun hi => h (congrArg Fin.castSucc hi))
+    refine ⟨Fin.snoc v w, orthonormal_snoc hv hw horth, ?_⟩
     · intro i
       refine Fin.lastCases ?_ (fun i j hj => ?_) i
       · intro j hj
@@ -326,5 +332,257 @@ theorem flagTest_has_no_contractionFlag : ¬ HasContractionFlag flagTestTensor 3
 theorem flagTest_not_mixedBorder :
     flagTestTensor ∉ closure (Set.range (@tensorOfOutput 6 6 3 3)) :=
   fun h => flagTest_has_no_contractionFlag (mixedBorder_contractionFlag _ h le_rfl)
+
+/-- Index by dimension, growing from the most restricted space. -/
+def IntrinsicFlag (T : Tensor m n k) (t : ℕ) : Prop :=
+  ∃ V : ℕ → Submodule ℂ (ContractionSpace k), Monotone V ∧
+    (∀ r ≤ k, Module.finrank ℂ (V r) = r) ∧
+    ∀ s ≤ k, ∀ x ∈ V (k-s), (mixedContraction T x.ofLp).rank ≤ 2*(t-s)
+
+private theorem adapted_frame {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℂ E] [FiniteDimensional ℂ E]
+    (V : ℕ → Submodule ℂ E) (r : ℕ) (hd : ∀ j ≤ r, j ≤ Module.finrank ℂ (V j)) :
+    ∃ v : Fin r → E, Orthonormal ℂ v ∧ ∀ i, v i ∈ V (i.val+1) := by
+  induction r with
+  | zero => exact ⟨Fin.elim0, Orthonormal.of_isEmpty _, fun i => i.elim0⟩
+  | succ r ih =>
+    obtain ⟨v,hv,hm⟩ := ih (fun j hj => hd j (by omega))
+    let S := V (r+1)
+    obtain ⟨w,hw,ho⟩ := exists_unit_common_kernel
+      (fun i => (innerSL ℂ (v i)).toLinearMap.comp S.subtype)
+      (by rw [Fintype.card_fin]; exact hd _ le_rfl)
+    refine ⟨Fin.snoc v w.val, orthonormal_snoc hv hw ho, fun i => ?_⟩
+    refine Fin.lastCases ?_ (fun j => ?_) i
+    · simp
+    · simpa using hm j
+
+theorem flag_iff_intrinsic (T : Tensor m n k) (t : ℕ) :
+    HasContractionFlag T t ↔ IntrinsicFlag T t := by
+  constructor
+  · rintro ⟨v,hv,hr⟩
+    let V := fun r : ℕ => Submodule.span ℂ (v '' {i | i.val < r})
+    have eq (r) (h : r ≤ k) :
+        V r = Submodule.span ℂ (Set.range (v ∘ Fin.castLEEmb h)) := by
+      unfold V
+      congr 1
+      ext x
+      constructor
+      · rintro ⟨i,hi,rfl⟩
+        exact ⟨⟨i.val,hi⟩,rfl⟩
+      · rintro ⟨i,rfl⟩
+        exact ⟨_,i.isLt,rfl⟩
+    refine ⟨V,fun _ _ h => Submodule.span_mono (Set.image_mono
+      (fun _ hi => lt_of_lt_of_le hi h)),fun r h => ?_,fun s hs x hx => ?_⟩
+    · rw [eq r h, finrank_span_eq_card (hv.linearIndependent.comp _ (Fin.castLEEmb h).injective),
+        Fintype.card_fin]
+    · rw [eq _ (Nat.sub_le k s)] at hx
+      obtain ⟨a,rfl⟩ := (Submodule.mem_span_range_iff_exists_fun ℂ).mp hx
+      exact hr s hs a
+  · rintro ⟨V,hV,hd,hr⟩
+    obtain ⟨v,hv,hm⟩ := adapted_frame V k (fun r h => (hd r h).ge)
+    refine ⟨v,hv,fun s hs a => hr s hs (∑ j, a j • v (Fin.castLE (Nat.sub_le k s) j)) ?_⟩
+    exact Submodule.sum_mem _ fun j _ => Submodule.smul_mem _ _
+      (hV (show j.val+1 ≤ k-s from j.isLt) (hm (Fin.castLE (Nat.sub_le k s) j)))
+
+theorem flag_transport {T : Tensor m n k} {U : Tensor p q k} {t : ℕ}
+    (e : ContractionSpace k ≃ₗ[ℂ] ContractionSpace k)
+    (h : ∀ x, (mixedContraction U (e x).ofLp).rank ≤ (mixedContraction T x.ofLp).rank)
+    (ht : HasContractionFlag T t) : HasContractionFlag U t := by
+  obtain ⟨V,hV,hd,hr⟩ := (flag_iff_intrinsic T t).mp ht
+  refine (flag_iff_intrinsic U t).mpr ⟨fun r => (V r).map e.toLinearMap,
+    fun _ _ hle => Submodule.map_mono (hV hle), fun r hle => ?_, ?_⟩
+  · exact (V r).equivMapOfInjective e.toLinearMap e.injective |>.finrank_eq |>.symm.trans (hd r hle)
+  · rintro s hs _ ⟨x,hx,rfl⟩
+    exact (h x).trans (hr s hs x hx)
+
+noncomputable def mixOutputs (L : Matrix (Fin k) (Fin k) ℂ) (T : Tensor m n k) :
+    Tensor m n k := fun i x y => ∑ j, L i j * T j x y
+
+theorem contract_mix (L : Matrix (Fin k) (Fin k) ℂ) (T : Tensor m n k) (a : Fin k → ℂ) :
+    mixedContraction (mixOutputs L T) a = mixedContraction T (Lᵀ *ᵥ a) := by
+  ext x y
+  simp only [mixedContraction,mixOutputs,Matrix.mulVec, dotProduct, Matrix.transpose_apply,
+    Finset.mul_sum,Finset.sum_mul]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro i _
+  apply Finset.sum_congr rfl
+  intro j _
+  ring
+
+theorem flag_mix_iff (L : Matrix (Fin k) (Fin k) ℂ) (hL : IsUnit L)
+    (T : Tensor m n k) (t : ℕ) :
+    HasContractionFlag (mixOutputs L T) t ↔ HasContractionFlag T t := by
+  let l := WithLp.linearEquiv 2 ℂ (Fin k → ℂ)
+  let e := l.trans ((LinearEquiv.ofInjectiveEndo Lᵀ.mulVecLin
+    (Matrix.mulVec_injective_iff_isUnit.mpr ((Matrix.isUnit_transpose L).mpr hL))).trans l.symm)
+  have he (x : ContractionSpace k) :
+      mixedContraction (mixOutputs L T) x.ofLp = mixedContraction T (e x).ofLp :=
+    contract_mix L T x.ofLp
+  exact ⟨flag_transport e (fun x => (congrArg Matrix.rank (he x)).symm.le), flag_transport e.symm
+    (fun x => by rw [he,e.apply_symm_apply])⟩
+
+/-- Rectangular input maps can only decrease the contraction ranks. -/
+theorem flag_inputs (T : Tensor m n k) (P : Matrix (Fin p) (Fin m) ℂ)
+    (Q : Matrix (Fin n) (Fin q) ℂ) (h : HasContractionFlag T t) :
+    HasContractionFlag (fun i => P * Matrix.of (T i) * Q) t := by
+  apply flag_transport (LinearEquiv.refl ℂ _) _ h
+  intro x
+  have he : mixedContraction (fun i => P * Matrix.of (T i) * Q) x.ofLp =
+      P * mixedContraction T x.ofLp * Q := by
+    ext a b
+    simp only [mixedContraction,Matrix.mul_apply, Matrix.of_apply,Finset.mul_sum,Finset.sum_mul]
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro j _
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro l _
+    apply Finset.sum_congr rfl
+    intro i _
+    ring
+  change (mixedContraction _ x.ofLp).rank ≤ _
+  rw [he]
+  exact (Matrix.rank_mul_le_left _ _).trans (Matrix.rank_mul_le_right _ _)
+
+/-- Output mixing uses the original program span, at unchanged slot budget. -/
+theorem mix_exact (L : Matrix (Fin k) (Fin k) ℂ) {T : Tensor m n k}
+    (h : T ∈ Set.range (@tensorOfOutput m n t k)) :
+    mixOutputs L T ∈ Set.range (@tensorOfOutput m n t k) := by
+  obtain ⟨p,rfl⟩ := h
+  obtain ⟨q,hq⟩ := tuple_of_mem_span p.program (fun i => ∑ j, L i j • p.output j)
+    (fun i => Submodule.sum_mem _ fun j _ => Submodule.smul_mem _ _
+      ((p.program.mem_span_iff _).mpr ⟨p.readout j,rfl⟩))
+  refine ⟨q,?_⟩
+  funext i x y
+  simp [mixOutputs,tensorOfOutput,hq]
+
+theorem mix_border (L : Matrix (Fin k) (Fin k) ℂ) {T : Tensor m n k}
+    (h : T ∈ closure (Set.range (@tensorOfOutput m n t k))) :
+    mixOutputs L T ∈ closure (Set.range (@tensorOfOutput m n t k)) := by
+  have hc : Continuous (mixOutputs L : Tensor m n k → Tensor m n k) := by
+    unfold mixOutputs
+    fun_prop
+  let S := Set.range (@tensorOfOutput m n t k)
+  have hsub : S ⊆ mixOutputs L ⁻¹' closure S := fun _ ht => subset_closure (mix_exact L ht)
+  exact closure_minimal hsub (isClosed_closure.preimage hc) h
+
+theorem mix_iff (L : Matrix (Fin k) (Fin k) ℂ) (hL : IsUnit L)
+    (S : Set (Tensor m n k)) (hs : ∀ M, ∀ T ∈ S, mixOutputs M T ∈ S) (T : Tensor m n k) :
+    mixOutputs L T ∈ S ↔ T ∈ S := by
+  obtain ⟨U,rfl⟩ := hL
+  refine ⟨fun h => ?_,hs U T⟩
+  have he : mixOutputs (↑U⁻¹) (mixOutputs U T) = T := by
+    funext i x y
+    have e := congrFun (Matrix.mulVec_mulVec (fun j => T j x y) (↑U⁻¹) U.val) i
+    rw [Units.inv_mul,Matrix.one_mulVec] at e
+    exact e
+  exact he ▸ hs (↑U⁻¹) _ h
+
+theorem mixed_obstruction_invariant (L : Matrix (Fin 3) (Fin 3) ℂ) (hL : IsUnit L) :
+    mixOutputs L flagTestTensor ∉ closure (Set.range (@tensorOfOutput 6 6 3 3)) :=
+  fun h => flagTest_has_no_contractionFlag ((flag_mix_iff L hL _ _).mp
+    (mixedBorder_contractionFlag _ h le_rfl))
+
+theorem mixed_images_invariant (L : Matrix (Fin k) (Fin k) ℂ) (hL : IsUnit L)
+    (T : Tensor m n k) (t : ℕ) :
+    let S := Set.range (@tensorOfOutput m n t k)
+    (mixOutputs L T ∈ S ↔ T ∈ S) ∧ (mixOutputs L T ∈ closure S ↔ T ∈ closure S) :=
+  ⟨mix_iff L hL _ (fun M _ => mix_exact M) T, mix_iff L hL _ (fun M _ => mix_border M) T⟩
+
+noncomputable def inputChange (P : Matrix (Fin m) (Fin m) ℂ)
+    (Q : Matrix (Fin n) (Fin n) ℂ) (T : Tensor m n k) : Tensor m n k :=
+  fun i => P * Matrix.of (T i) * Q
+
+theorem inputChange_cancel (T : Tensor m n k) (U : (Matrix (Fin m) (Fin m) ℂ)ˣ)
+    (W : (Matrix (Fin n) (Fin n) ℂ)ˣ) :
+    inputChange (↑U⁻¹) (↑W⁻¹) (inputChange U W T) = T := by
+  funext i
+  change (↑U⁻¹ : Matrix (Fin m) (Fin m) ℂ) * (U.val * Matrix.of (T i) * W.val) *
+    (↑W⁻¹ : Matrix (Fin n) (Fin n) ℂ) = Matrix.of (T i)
+  rw [← Matrix.mul_assoc,← Matrix.mul_assoc,Units.inv_mul,Matrix.one_mul,
+    Matrix.mul_assoc,Units.mul_inv, Matrix.mul_one]
+
+theorem flag_change (T : Tensor m n k) (P : Matrix (Fin m) (Fin m) ℂ)
+    (Q : Matrix (Fin n) (Fin n) ℂ) (t : ℕ) (h : HasContractionFlag T t) :
+    HasContractionFlag (inputChange P Q T) t := by
+  unfold inputChange
+  exact flag_inputs T P Q h
+
+private theorem invariant_iff {Z : Type*} (P : Z → Prop) (f g : Z → Z)
+    (hf : ∀ x, P x → P (f x)) (hg : ∀ x, P x → P (g x))
+    (he : ∀ x, g (f x) = x) (x : Z) : P (f x) ↔ P x :=
+  ⟨fun h => (he x) ▸ hg (f x) h,hf x⟩
+
+theorem flag_inputs_iff (T : Tensor m n k) (U : (Matrix (Fin m) (Fin m) ℂ)ˣ)
+    (W : (Matrix (Fin n) (Fin n) ℂ)ˣ) (t : ℕ) :
+    HasContractionFlag (inputChange U W T) t ↔ HasContractionFlag T t :=
+  invariant_iff (fun S : Tensor m n k => HasContractionFlag S t)
+    (inputChange U W) (inputChange (↑U⁻¹) (↑W⁻¹))
+    (fun S => flag_change S U W t) (fun S => flag_change S (↑U⁻¹) (↑W⁻¹) t)
+    (fun S => inputChange_cancel S U W) T
+
+/-- Pull back the flag along the coefficient map of any output restriction.
+Each pulled-back space has codimension at most s, even for dependent rows. -/
+theorem flag_restrict {T : Tensor m n k} {U : Tensor m n l} (hl : l ≤ k)
+    (e : ContractionSpace l →ₗ[ℂ] ContractionSpace k)
+    (he : ∀ x, mixedContraction U x.ofLp = mixedContraction T (e x).ofLp)
+    (h : HasContractionFlag T t) : HasContractionFlag U t := by
+  obtain ⟨V,hV,hd,hr⟩ := (flag_iff_intrinsic T t).mp h
+  let W := fun r => (V (k-l+r)).comap e
+  have hw (r) (h : r ≤ l) : r ≤ Module.finrank ℂ (W r) := by
+    let S := V (k-l+r)
+    let f := S.mkQ.comp e
+    have hf := f.finrank_range_add_finrank_ker
+    have hq := S.finrank_quotient_add_finrank
+    have hb := f.range.finrank_le
+    have hk : f.ker = W r := by
+      rw [show f = S.mkQ.comp e from rfl,LinearMap.ker_comp,Submodule.ker_mkQ]
+    have hs : Module.finrank ℂ S = k-l+r := hd _ (by omega)
+    rw [hk] at hf
+    rw [show Module.finrank ℂ (ContractionSpace l) = l by simp [ContractionSpace]] at hf
+    rw [show Module.finrank ℂ (ContractionSpace k) = k by simp [ContractionSpace]] at hq
+    omega
+  obtain ⟨v,hv,hm⟩ := adapted_frame W l hw
+  refine ⟨v,hv,fun s hs a => ?_⟩
+  let x := ∑ j, a j • v (Fin.castLE (Nat.sub_le l s) j)
+  change (mixedContraction U x.ofLp).rank ≤ _
+  rw [he]
+  apply hr s (by omega)
+  change x ∈ (V (k-s)).comap e
+  apply Submodule.sum_mem
+  intro j _
+  apply Submodule.smul_mem
+  have hj : j.val < l-s := j.isLt
+  exact hV (show k-l+(j.val+1) ≤ k-s by omega) (hm (Fin.castLE (Nat.sub_le l s) j))
+
+noncomputable def contractionMap (T : Tensor m n k) :
+    ContractionSpace k →ₗ[ℂ] Matrix (Fin m) (Fin n) ℂ where
+  toFun x := mixedContraction T x.ofLp
+  map_add' x y := by ext; simp [mixedContraction,add_mul,Finset.sum_add_distrib]
+  map_smul' c x := by ext; simp [mixedContraction,Finset.mul_sum,mul_assoc]
+
+/-- When contractions have no redundancy, the flag lives in the actual
+matrix space spanned by the outputs, with no choice of generators. -/
+theorem flag_in_image (T : Tensor m n k) (t : ℕ) (hi : Function.Injective (contractionMap T)) :
+    HasContractionFlag T t ↔
+      ∃ V : ℕ → Submodule ℂ (contractionMap T).range, Monotone V ∧
+        (∀ r ≤ k, Module.finrank ℂ (V r) = r) ∧
+        ∀ s ≤ k, ∀ x ∈ V (k-s), x.val.rank ≤ 2*(t-s) := by
+  rw [flag_iff_intrinsic]
+  let e := LinearEquiv.ofInjective (contractionMap T) hi
+  constructor
+  · rintro ⟨V,hV,hd,hr⟩
+    refine ⟨fun r => (V r).map e.toLinearMap,fun _ _ h => Submodule.map_mono (hV h),
+      fun r h => ((V r).equivMapOfInjective _ e.injective).finrank_eq.symm.trans (hd r h),?_⟩
+    rintro s hs _ ⟨x,hx,rfl⟩
+    exact hr s hs x hx
+  · rintro ⟨V,hV,hd,hr⟩
+    refine ⟨fun r => (V r).map e.symm.toLinearMap,fun _ _ h => Submodule.map_mono (hV h),
+      fun r h => ((V r).equivMapOfInjective _ e.symm.injective).finrank_eq.symm.trans (hd r h),?_⟩
+    rintro s hs _ ⟨x,hx,rfl⟩
+    change (e (e.symm x)).val.rank ≤ _
+    rw [e.apply_symm_apply]
+    exact hr s hs x hx
 
 end Incidence.BilinearTensor
