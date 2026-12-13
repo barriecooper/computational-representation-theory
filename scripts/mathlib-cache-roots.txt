@@ -30,3 +30,9 @@ Mathlib.Analysis.Analytic.Order
 Mathlib.Analysis.Normed.Module.Connected
 Mathlib.RingTheory.PowerSeries.Order
 Mathlib.Topology.Compactification.OnePoint.Basic
+Mathlib.CategoryTheory.Monoidal.Tor
+Mathlib.Algebra.Category.ModuleCat.Projective
+Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
+Mathlib.Algebra.Category.ModuleCat.Abelian
+Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+Mathlib.LinearAlgebra.TensorProduct.Pi

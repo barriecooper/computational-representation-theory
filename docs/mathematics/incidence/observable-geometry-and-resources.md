@@ -236,8 +236,7 @@ $$
 
 all actual slots are bounded by $M$ and the full coefficient error is
 at most $\rho^n$. This gives an upper estimate on the height for parallel
-programs, using a separated witness. The matching parallel lower estimate is given below. The general mixed
-exact minimum remains open.
+programs, using a separated witness. The matching parallel lower estimate and the exact mixed cost are given below.
 
 The evaluation argument uses classical polynomial interpolation. The
 Astra audit supplied the quantitative proof leads used here. The checked
@@ -306,8 +305,8 @@ approximating slices. The independent-output budget bound follows
 separately from closed rank of the output flattening. A diagonal
 three-output example has a separated six-product witness and lies
 outside the actual three-product mixed border. For length five, the explicit mixed
-construction and substitution bound place the exact minimum between
-seven and eight. [Paired border directions](../../../lean/CRT/Algebraic/Deformation/Lifting/PairedBorderDirections.lean)
+construction and substitution bound gave an initial interval between
+seven and eight. The reflected construction below attains seven. [Paired border directions](../../../lean/CRT/Algebraic/Deformation/Lifting/PairedBorderDirections.lean)
 
 Alder and Strassen's *On the algorithmic complexity of associative
 algebras*, Theoretical Computer Science 15(2), 201–211 (1981), is a
@@ -425,3 +424,81 @@ price. Under joint uniqueness, two such orders with attained final
 minima recover the same state and value. The existence proofs give
 no algorithmic cost bound.
 [Lean proof](../../../lean/CRT/Algebraic/Deformation/Lifting/AffineElimination.lean)
+
+### Reflected evaluations and sequential height
+
+At length $N\ge 1$ the exact mixed minimum is
+$N-1+\lceil N/2\rceil$. In particular seven products suffice at length five.
+The distinction between mixed and full output matters here. A single
+mixed generator can combine two rank-one evaluations provided both
+use the same output direction.
+
+Let $p$ be the ordinary product polynomial of degree at most $2N-2$.
+At each of the stated number of points $a=2,3,\ldots$ take one sample
+
+$$
+D(a)=p(a)(1-a)^N-p(1-a)a^N.
+$$
+
+If all samples vanish, antisymmetry supplies the reflected roots and
+the fixed root $1/2$. These distinct roots outnumber the degree bound
+$3N-2$. Thus $D=0$, and coprimality forces $X^N$ to divide $p$.
+Each low coefficient therefore factors linearly through the sample
+image and extends to the sample space. Applying the resulting readout
+to monomials gives a shared rank-at-most-two decomposition. The actual
+mixed compiler realizes it, and the earlier substitution bound proves
+minimality. This argument allows pure terms. It gives no small-slot
+guarantee. [Proof](../../../lean/CRT/Algebraic/Deformation/Lifting/ReflectedPairs.lean)
+
+For the **full** coefficient box, any unrestricted $n$-product program
+at length $n\ge 2$ with raw slot height at most $M\ge 1$ and error
+$\varepsilon$ satisfies, for a positive constant depending only on $n$,
+
+$$
+1\le C_n M^{2^{n+1}-1}\varepsilon^{(n-1)/n}.
+$$
+
+Number pushes from one. The newest register has index zero, so index
+$i$ after $n$ pushes corresponds to push $j=n-i$. Start with $E_0=1$,
+set $A_t=(t+1)ME_t$ and $E_{t+1}=2A_t^2$. The constant and each linear
+operand coefficient at push $j$ are bounded by $A_{j-1}$, of height
+degree $2^j-1$. Its polarized generator has envelope $E_j$ of degree
+$2^{j+1}-2$. Multiplying earlier registers by one raw slot and the
+other operand constant gives feedback of degree at most $2^j$.
+
+In $Q=G+BQ$ the feedback is strictly triangular in the stored order.
+The induction propagates each generator weight times its own envelope.
+For $W=U(I-B)^{-1}$ this bounds $|W_{ij}|E_j$ by $A_n$ in chronological
+columns. Hence the column exponent is $1+2^{n+1}-2^{j+1}$.
+The near-identity projection and normalized Hankel argument need just
+this weighted estimate. The bound does not assume small higher-degree
+intermediates. Sharpness for higher lengths remains open.
+[Weights](../../../lean/CRT/Algebraic/Deformation/Lifting/SequentialWeights.lean) · [Height proof](../../../lean/CRT/Algebraic/Deformation/Lifting/ParallelMultiplication.lean)
+
+Independent linear substitutions in the input blocks compile at the
+same product count. The full quadratic polarization transforms by
+congruence even with higher terms. Singular maps give forward inclusion,
+and invertible maps preserve membership in the exact and border mixed
+images in both directions. Neither raw height nor coefficient distance
+is asserted invariant. [Input transport](../../../lean/CRT/Algebraic/Deformation/Lifting/InputTransport.lean)
+
+### Projection and seam cost
+
+For feasible set $x+S$ the projected domain is $\pi x+\pi S$.
+A linear section on the image yields a fibre origin. Its private
+directions are $S\cap\ker\pi$. Positivity on nonzero directions in
+$S$ gives both positive private compression and positive reduced
+curvature on nonzero image directions. This permits repeated
+elimination. Identity and associativity hold for supplied selectors.
+For a common projection the attained prices agree on feasible states,
+and uniqueness there identifies reconstructed minimizers. There is no
+canonical off-domain choice or effective section algorithm here.
+
+For an attained exposed system, fix both external ports and impose
+force balance and both external force equations. Charge the squared
+seam norm once, with zero local lift charges. Subtracting the orthogonal
+projection onto homogeneous feasible directions gives an optimal seam
+$v$. Every feasible $w$ costs $\lVert v\rVert^2+\lVert w-v\rVert^2$.
+This compares actual glued prices without assuming unique feasible
+seams. It supplies no dispatch or storage bound for a chart atlas.
+[Projection and gluing](../../../lean/CRT/Algebraic/Deformation/Lifting/ProjectedElimination.lean)

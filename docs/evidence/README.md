@@ -609,3 +609,12 @@ both directions. The diagonal examples check strict sharing in the full
 quadratic model and a paired-weight border obstruction in the mixed model.
 See the [mathematical account](../mathematics/incidence/observable-geometry-and-resources.md#quantitative-w-and-paired-mixed-generators)
 and [statement index](../../lean/statements/incidence.md#quantitative-w-and-paired-mixed-geometry).
+
+### Sequential weights and derived specialization
+
+[Issue #283](https://github.com/barriecooper/computational-representation-theory/issues/283)
+separates the [exact mixed count and full sequential estimate](../mathematics/incidence/observable-geometry-and-resources.md#reflected-evaluations-and-sequential-height)
+from the [derived action comparison](../mathematics/incidence/diamond-specialization.md#derived-specialization)
+and [attained seam price](../mathematics/incidence/observable-geometry-and-resources.md#projection-and-seam-cost).
+The [statement index](../../lean/statements/incidence.md#sequential-weights-and-derived-specialization)
+links the proofs. The sequential estimate gives no sharpness certificate.
