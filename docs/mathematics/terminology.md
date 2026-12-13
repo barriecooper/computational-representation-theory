@@ -78,6 +78,10 @@ A comparison with a specified notion of inverse or sameness. An isomorphism of b
 
 For a specified section, enlargement of its domain while retaining the old choices. A function can have a larger domain by using a different witness. A maximal extension admits no allowed enlargement, while a greatest extension would include all others. [Maximal witness domains](eml/maximal-mel-domains.md)
 
+### Finite jet
+
+Reduction of a polynomial modulo a power of the ideal of a point. A length-one jet retains the value. Higher lengths can detect vanishing multiplicity. [Specialization over jets](incidence/diamond-specialization.md#finite-jets-and-multiplicity)
+
 ### Formal resolvent
 
 The series with coefficient $A^k$ in degree $k$, inverse on both sides to $I-tA$ for central formal variable $t$. The formal identity does not require analytic convergence. [Formal resolvent and complex cancellation](incidence/feedback.md#formal-resolvent-and-complex-cancellation)
@@ -233,6 +237,10 @@ Data about an interface retained for a specified family of queries. For example,
 ### Tariff
 
 See [declared charge](#declared-charge).
+
+### Tor
+
+Derived functors of the tensor product. The diamond comparison resolves the first module and tensors with the reduction module. [Derived specialization](incidence/diamond-specialization.md#derived-specialization)
 
 ### Trace
 

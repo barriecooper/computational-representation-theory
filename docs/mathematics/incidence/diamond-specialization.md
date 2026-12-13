@@ -155,3 +155,56 @@ one at either of $1,-1$ and zero elsewhere. This is a comparison for
 these presentations. It gives neither general exactness of evaluation
 nor an identification with ordinary overlap cohomology.
 [Action comparison](../../../lean/CRT/Homological/Quivers/Results/Diamond/ActionTor.lean)
+
+## Finite jets and multiplicity
+
+Let $R=\mathbb C[X]$, $x=X-z$ and $J_m=R/(x^m)$. The length $m$
+jet keeps the first $m$ Taylor coefficients at $z$. For $m=1$ this
+is evaluation. The first Tor functor computed by resolving its first
+variable satisfies
+
+$$
+\operatorname{Tor}_1^R(J_e,J_m)\cong
+\ker(x^e:J_m\to J_m)\cong J_{\min(e,m)}.
+$$
+
+The tensor unitor turns the differential into multiplication by $x^e$.
+When $e\le m$, multiplication by $x^{m-e}$ identifies the shorter jet
+with this kernel. When $m\le e$ the whole module survives. Restricting
+the module equivalence to complex scalars gives dimension $\min(e,m)$.
+For a finite diagonal presentation the tensor comparison acts in each
+coordinate. Taking a positive power leaves the point support unchanged
+but can change this jet length.
+[Cyclic and diagonal calculation](../../../lean/CRT/Homological/Quivers/Results/Diamond/JetTor.lean)
+
+### Powered interacting action
+
+Put $w=x^e$ for $e>0$. Use the actual shared terminal weights
+$w(w-1),w(w+1)$ with terminal generator $w$. Over the polynomial ring
+the nine frame coordinates inject into the sixteen ambient entries.
+Tensoring this presentation with a commutative algebra gives the frame
+map over that algebra. The comparison uses the explicit matrix entries
+on pure tensors and the frame isomorphism.
+
+For a surjective reduction the kernel of the path obstruction consists
+precisely of reductions of polynomial relations. In fact, after the
+frame coordinates vanish the remaining pair $a,b$ satisfies
+$(w-1)a+(w+1)b=0$. Lift just the scalar $(a+b)/2$ and multiply by
+the pair $(w+1,1-w)$. This also works when the reduction has no ring
+section. Quotienting relations by this liftable subspace identifies
+the resulting module with the specialized frame kernel.
+
+In $J_m$, the element $w$ is nilpotent, so $w-1$ and $w+1$ are units.
+The three terminal coordinates each contribute the annihilator of
+$w$. For the full ambient action cokernel $N_e$ this yields
+
+$$
+\operatorname{Tor}_1^R(N_e,J_m)\cong (J_{\min(e,m)})^3.
+$$
+
+At the centre, exponents one and two both give dimension three at
+jet length one. At length two the dimensions are three and six.
+This comparison is local at $z$. Changing $e$ can also move roots of
+$w-1$ or $w+1$ elsewhere. The argument makes no identification with
+ordinary overlap cohomology.
+[Base change, path lifting and dimension](../../../lean/CRT/Homological/Quivers/Results/Diamond/JetAction.lean)
