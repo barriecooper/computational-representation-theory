@@ -120,10 +120,38 @@ elsewhere. Quotienting ambient polynomial matrices by the sum of
 the polynomial image and matrices vanishing at the point gives
 the full numerical cokernel.
 
-An abstract Tor comparison still needs the evaluation module,
-a categorical projective resolution and identification of its tensor
-complex with the derived functor. Mathlib's monoidal Tor derives in
-the second argument by default. This free-resolution computation
-resolves the first. No general exactness of specialization or
-identification with overlap cohomology follows.
-[Lean proof](../../../lean/CRT/Homological/Quivers/Results/Diamond/TerminalResolution.lean)
+[Explicit comparison](../../../lean/CRT/Homological/Quivers/Results/Diamond/TerminalResolution.lean)
+
+### Derived specialization
+
+Write $R=\mathbb C[X]$. A split surjection onto the presentation
+coordinates lets one correct a lifted relation by the section of its
+coordinate error. For nonzero polynomial diagonal entries the defect
+is the space of functions on the indices vanishing at the evaluation
+point. Each vanishing entry contributes one dimension, even for a
+positive power of a factor. The full ambient polynomial cokernel is
+
+$$
+R^7\oplus R/(X(X-1))\oplus R/(X(X+1))\oplus R/(X).
+$$
+
+[Split correction and residues](../../../lean/CRT/Homological/Quivers/Results/Diamond/DiagonalSpecialization.lean)
+
+Give $\mathbb C$ the action by evaluation at $z$. Mathlib's `Tor'`
+derives tensor in the first argument. For an injective finite free
+presentation differential, the two-term projective resolution computes
+its first derived object after tensoring with this evaluation module.
+The free tensor comparison intertwines the differential with the
+evaluated matrix. First homology is its kernel. This also identifies
+the cyclic terminal calculation with the earlier explicit homology.
+[Resolution and comparison](../../../lean/CRT/Homological/Quivers/Results/Diamond/PresentedTor.lean)
+
+For the whole action, the nine frame columns in sixteen ambient
+coordinates present the actual cokernel. The specialization square
+and obstruction quotient identify its first Tor object as an
+$R$-module with numerical relations modulo liftable ones, carrying
+the evaluation action. The complex dimensions are three at zero,
+one at either of $1,-1$ and zero elsewhere. This is a comparison for
+these presentations. It gives neither general exactness of evaluation
+nor an identification with ordinary overlap cohomology.
+[Action comparison](../../../lean/CRT/Homological/Quivers/Results/Diamond/ActionTor.lean)

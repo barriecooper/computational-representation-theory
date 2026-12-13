@@ -1,6 +1,6 @@
 module
 
-public import CRT.Algebraic.Deformation.Lifting.TruncatedHankel
+public import CRT.Algebraic.Deformation.Lifting.SequentialWeights
 
 @[expose] public section
 
@@ -204,25 +204,27 @@ private theorem truncatedDilation_as_sum (a : Fin n → ℂ) :
   simp only [truncated_polar_blocks,Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul]
   cases u <;> cases v <;> first | exact (he _ _).symm | simp [truncatedDilation]
 
-/-- At the border budget, actual parallel programs require height at
-least a constant times the inverse error to the power (n−1)/3n.
-The equivalent inequality here avoids division at zero error. -/
-theorem truncated_parallel_height_lower (n : ℕ) (hn : 2 ≤ n) :
-    ∃ C : ℝ, 0 < C ∧ ∀ (p : TupleProgram (n+n) n (Fin n)) (M : ℕ),
-      1 ≤ M → IsParallel p → slotHeight p ≤ M →
+/-- The projection argument only needs a bound on each effective
+readout weight times its own generator scale. -/
+theorem truncated_weighted_lower (n : ℕ) (hn : 2 ≤ n) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (p : TupleProgram (n+n) n (Fin n)) (B : ℝ), 1 ≤ B →
+      ∀ (c : Matrix (Fin n) (Fin n) ℂ) (D : Fin n → ℝ), (∀ j, 0 < D j) →
+      (∀ j u v, ‖quadraticPolarization (quadraticGenerators p.program j) u v‖ ≤ D j) →
+      (∀ i j, ‖c i j‖ * D j ≤ B) →
+      (∀ i, homogeneousComponent 2 (p.output i) = ∑ j, c i j • quadraticGenerators p.program j) →
       let ε := dist (encodeTensor n (truncatedTensor n)) (coordinates p)
-      1 ≤ C*(M : ℝ)^3*ε^((n-1 : ℝ)/n) := by
+      1 ≤ C*B*ε^((n-1 : ℝ)/n) := by
   obtain ⟨K,δ₀,hK,hδ₀,hδ₁,hdir⟩ := truncatedHankel_last_weight n hn
   have hnR : (2 : ℝ) ≤ n := by exact_mod_cast hn
   let θ : ℝ := (n-1 : ℝ)/n
   have hθ : 0 < θ := div_pos (by linarith) (by linarith)
   let η : ℝ := min (1/(4*(n : ℝ))) (δ₀/(2*(n : ℝ)))
   have hη : 0 < η := lt_min (by positivity) (by positivity)
-  let C₁ := (n : ℝ)*4*K*(2*(n : ℝ))^θ
+  let C₁ := (n : ℝ)*2*K*(2*(n : ℝ))^θ
   let C₂ := 1/η^θ
   refine ⟨max C₁ C₂,(by exact (show 0 < C₂ by positivity).trans_le (le_max_right _ _)),?_⟩
-  intro p M hM hp hslot ε
-  have hm : 1 ≤ (M : ℝ) := by exact_mod_cast hM
+  intro p B hB c D hd hg hc hf ε
+  have hD (j) := (hd j).le
   have hε : 0 ≤ ε := dist_nonneg
   by_cases hsmall : ε ≤ η
   · have hε₁ : (n : ℝ)*(2*ε) ≤ 1/2 := by
@@ -237,15 +239,12 @@ theorem truncated_parallel_height_lower (n : ℕ) (hn : 2 ≤ n) :
     let e : ι ≃ Fin (n+n) := finSumFinEquiv
     let F (i : Fin n) := (quadraticPolarization (p.output i)).submatrix e e
     let G (j : Fin n) := (quadraticPolarization (quadraticGenerators p.program j)).submatrix e e
-    let c : Matrix (Fin n) (Fin n) ℂ := fun i j => p.readout i (registerSlot j)
     have hG (j : Fin n) : (G j).rank ≤ 2 :=
       (Matrix.rank_submatrix_le _ e e).trans (one_generator_rank p.program j)
-    have hc (i j : Fin n) : ‖c i j‖ ≤ (M : ℝ) :=
-      (slotHeight_le_iff p M).1 hslot (.inr (i,registerSlot j))
     have hF (i : Fin n) : F i = ∑ j, c i j • G j := by
       ext u v
       change polarization (homogeneousComponent 2 (p.output i)) (e u) (e v) = _
-      rw [parallel_quadratic_output p hp,map_sum]
+      rw [hf,map_sum]
       simp only [Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul,G]
       apply Finset.sum_congr rfl
       intro j _
@@ -253,8 +252,8 @@ theorem truncated_parallel_height_lower (n : ℕ) (hn : 2 ≤ n) :
         obtain ⟨L,R,hL,hR,he⟩ := quadraticGenerators_factor p.program j
         rw [he]
         exact hL.mul hR
-      rw [← smul_eq_C_mul,map_smul]
-      simp [quadraticPolarization,homogeneousComponent_eq_self hhom,c]
+      rw [map_smul]
+      simp [quadraticPolarization,homogeneousComponent_eq_self hhom]
     let x : ι := Sum.inl ⟨0,by omega⟩
     let y (j : Fin n) : ι := Sum.inr j
     let S : Matrix (Fin n) (Fin n) ℂ := fun i j => F i x (y j)
@@ -292,7 +291,7 @@ theorem truncated_parallel_height_lower (n : ℕ) (hn : 2 ≤ n) :
         rw [hh,Matrix.mulVec_mulVec,Matrix.nonsing_inv_mul _ hcdet,Matrix.one_mulVec]
       simpa [a,Matrix.mulVec,dotProduct,Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul] using
         (congrFun he j).symm
-    have haMax (j : Fin n) : ‖a j‖ ≤ 4*(M : ℝ)^2 := by
+    have haMax (j : Fin n) : ‖a j‖ ≤ 2*D j := by
       have hproj : Sᵀ *ᵥ a j = fun i => H j i := by
         funext i
         have hh := congrFun (congrFun (haG j) x) (y i)
@@ -304,15 +303,16 @@ theorem truncated_parallel_height_lower (n : ℕ) (hn : 2 ≤ n) :
       rw [hproj] at hh
       have htri := norm_sub_le (a j - fun i => H j i) (-(fun i => H j i))
       rw [sub_neg_eq_add,sub_add_cancel,norm_neg] at htri
-      have hb : ‖(fun i => H j i : Fin n → ℂ)‖ ≤ 2*(M : ℝ)^2 :=
-        (pi_norm_le_iff_of_nonneg (by positivity)).2
-          (fun i => parallel_generator_bound p hp M hslot j (e x) (e (y i)))
+      have hb : ‖(fun i => H j i : Fin n → ℂ)‖ ≤ D j :=
+        (pi_norm_le_iff_of_nonneg (hD j)).2
+          (fun i => hg j (e x) (e (y i)))
       linarith only [hh,htri,hb,mul_le_mul_of_nonneg_right hε₁ (norm_nonneg (a j))]
     let last : Fin n := ⟨n-1,by omega⟩
-    have hw (j : Fin n) : ‖a j last‖ ≤ (4*(M : ℝ)^2)*K*((2*(n : ℝ))*ε)^θ := by
+    have hw (j : Fin n) : ‖a j last‖ ≤ (2*D j)*K*((2*(n : ℝ))*ε)^θ := by
+      have hdj := hd j
       by_cases hz : a j = 0
       · rw [hz]
-        simpa using (show 0 ≤ (4*(M : ℝ)^2)*K*((2*(n : ℝ))*ε)^θ by positivity)
+        simpa using (show 0 ≤ (2*D j)*K*((2*(n : ℝ))*ε)^θ by positivity)
       let b : ℂ := (‖a j‖ : ℂ)⁻¹
       let w := b • a j
       have hbn : ‖b‖ = ‖a j‖⁻¹ := by simp [b]
@@ -347,21 +347,25 @@ theorem truncated_parallel_height_lower (n : ℕ) (hn : 2 ≤ n) :
       rw [norm_mul,hbn, ← div_eq_inv_mul, div_le_iff₀ (norm_pos_iff.mpr hz)] at hlast
       calc
         _ ≤ _ := hlast
-        _ ≤ (K*(2*(n : ℝ)*ε)^θ)*(4*(M : ℝ)^2) :=
+        _ ≤ (K*(2*(n : ℝ)*ε)^θ)*(2*D j) :=
           mul_le_mul_of_nonneg_left (haMax j) (by positivity)
         _ = _ := by ring
     have hsumn : (∑ j, c last j * a j last) = 1 := by
       have hh := congrFun (congrFun (Matrix.mul_nonsing_inv c hcdet) last) last
       simpa [Matrix.mul_apply,a] using hh
-    have hcost : 1 ≤ C₁*(M : ℝ)^3*ε^θ := by
+    have hcost : 1 ≤ C₁*B*ε^θ := by
       calc
         1 = ‖(∑ j, c last j*a j last)‖ := by simp [hsumn]
         _ ≤ _ := norm_sum_le _ _
-        _ ≤ ∑ _ : Fin n, (M : ℝ)*((4*(M : ℝ)^2)*K*((2*(n : ℝ))*ε)^θ) := by
+        _ ≤ ∑ _ : Fin n, 2*B*(K*((2*(n : ℝ))*ε)^θ) := by
           apply Finset.sum_le_sum
           intro j _
           rw [norm_mul]
-          exact mul_le_mul (hc _ _) (hw j) (norm_nonneg _) (by positivity)
+          calc
+            _ ≤ ‖c last j‖ * ((2*D j)*K*((2*(n : ℝ))*ε)^θ) :=
+              mul_le_mul_of_nonneg_left (hw j) (norm_nonneg _)
+            _ = 2*(‖c last j‖ * D j)*(K*((2*(n : ℝ))*ε)^θ) := by ring
+            _ ≤ _ := by gcongr; exact hc last j
         _ = _ := by
           simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,C₁]
           rw [Real.mul_rpow (by positivity) hε]
@@ -373,7 +377,49 @@ theorem truncated_parallel_height_lower (n : ℕ) (hn : 2 ≤ n) :
     calc
       1 ≤ _ := hlarge
       _ = C₂*1*ε^θ := by ring
-      _ ≤ _ := by gcongr; exact le_max_right _ _; exact one_le_pow₀ hm
+      _ ≤ _ := by gcongr; exact le_max_right _ _
+
+/-- At the border budget, actual parallel programs require height at
+least a constant times the inverse error to the power (n−1)/3n.
+The equivalent inequality here avoids division at zero error. -/
+theorem truncated_parallel_height_lower (n : ℕ) (hn : 2 ≤ n) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (p : TupleProgram (n+n) n (Fin n)) (M : ℕ),
+      1 ≤ M → IsParallel p → slotHeight p ≤ M →
+      let ε := dist (encodeTensor n (truncatedTensor n)) (coordinates p)
+      1 ≤ C*(M : ℝ)^3*ε^((n-1 : ℝ)/n) := by
+  obtain ⟨C,hC,h⟩ := truncated_weighted_lower n hn
+  refine ⟨C*2,by positivity,fun p M hm hp hs => ?_⟩
+  have hm' : 1 ≤ (M : ℝ) := by exact_mod_cast hm
+  have hm0 : 0 < (M : ℝ) := by linarith
+  rw [mul_assoc C 2]
+  refine h p _ (one_le_mul_of_one_le_of_one_le (by norm_num) (one_le_pow₀ hm'))
+    (fun i j => p.readout i (registerSlot j)) (fun _ => 2*(M:ℝ)^2)
+    (fun _ => by positivity) (parallel_generator_bound p hp M hs) ?_ ?_
+  · intro i j
+    have he : ‖p.readout i (registerSlot j)‖ ≤ (M:ℝ) :=
+      (slotHeight_le_iff p M).mp hs (.inr (i,registerSlot j))
+    exact (mul_le_mul_of_nonneg_right he (show 0 ≤ 2*(M:ℝ)^2 by positivity)).trans_eq (by ring)
+  · intro i
+    simpa only [smul_eq_C_mul] using parallel_quadratic_output p hp i
+
+/-- Full coefficient-box error for unrestricted sequential programs.
+No parallel hypothesis or sharpness assertion. -/
+theorem truncated_sequential_height_lower (n : ℕ) (hn : 2 ≤ n) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (p : TupleProgram (n+n) n (Fin n)) (M : ℕ),
+      1 ≤ M → slotHeight p ≤ M →
+      let ε := dist (encodeTensor n (truncatedTensor n)) (coordinates p)
+      1 ≤ C*(M : ℝ)^(2^(n+1)-1)*ε^((n-1 : ℝ)/n) := by
+  obtain ⟨C,hC,h⟩ := truncated_weighted_lower n hn
+  have hpos (x : ℝ) (hx : 1 ≤ x) : 1 ≤ operandSize x n :=
+    (envelope_le_operand hx n).1.trans (envelope_le_operand hx n).2
+  refine ⟨C*operandSize 1 n,mul_pos hC (zero_lt_one.trans_le (hpos 1 le_rfl)),?_⟩
+  intro p M hm hs
+  obtain ⟨hg,hw⟩ := sequential_expansion p M hm hs
+  have he := fun i => (hw i).1
+  have hb := fun i => (hw i).2
+  have hm' : 1 ≤ (M : ℝ) := by exact_mod_cast hm
+  rw [mul_assoc C,← operand_power]
+  exact h p _ (hpos _ hm') (effectiveReadout p) (scale M n) (scale_pos hm') hg hb he
 
 end Incidence.BilinearTensor
 

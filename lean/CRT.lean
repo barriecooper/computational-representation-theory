@@ -212,11 +212,14 @@ public import CRT.Algebraic.Deformation.Lifting.BoundaryComposition
 public import CRT.Algebraic.Deformation.Lifting.PricedBoundary
 public import CRT.Algebraic.Deformation.Lifting.TransportedQuadratic
 public import CRT.Algebraic.Deformation.Lifting.AffineElimination
+public import CRT.Algebraic.Deformation.Lifting.ProjectedElimination
 public import CRT.Algebraic.Deformation.Lifting.ContractionFlags
+public import CRT.Algebraic.Deformation.Lifting.InputTransport
 public import CRT.Algebraic.Deformation.Lifting.JointQuadraticResources
 public import CRT.Algebraic.Deformation.Lifting.FullWResources
 public import CRT.Algebraic.Deformation.Lifting.TruncatedMultiplication
 public import CRT.Algebraic.Deformation.Lifting.ParallelMultiplication
+public import CRT.Algebraic.Deformation.Lifting.ReflectedPairs
 public import CRT.Algebraic.Deformation.Lifting.SharpWHeight
 public import CRT.Algebraic.Deformation.Lifting.ProgramRankArc
 public import CRT.Algebraic.Deformation.Lifting.SingularSchur
@@ -232,4 +235,5 @@ public import CRT.Homological.Quivers.Results.Diamond.MetricSpecialization
 public import CRT.Homological.Quivers.Results.Diamond.ParallelSpecialization
 public import CRT.Homological.Quivers.Results.Diamond.SharedTerminal
 public import CRT.Homological.Quivers.Results.Diamond.TerminalResolution
+public import CRT.Homological.Quivers.Results.Diamond.ActionTor
 public import CRT.Examples.Foundations.Presentations.SingularSelection

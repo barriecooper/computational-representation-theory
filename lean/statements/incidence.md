@@ -594,3 +594,23 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
   `affineElimination` supplies an exact step under a fibre description.
   `Elimination.comp` and `Elimination.order_independent` retain
   feasibility, attained cost and reconstruction under joint uniqueness.
+
+### Sequential weights and derived specialization
+
+* [SequentialWeights](../CRT/Algebraic/Deformation/Lifting/SequentialWeights.lean)
+  proves `register_recurrence`, `transfer_inverse`, `feedback_bound` and
+  `effectiveReadout_bound`. [ParallelMultiplication](../CRT/Algebraic/Deformation/Lifting/ParallelMultiplication.lean)
+  applies `truncated_weighted_lower` in `truncated_sequential_height_lower`.
+* [ReflectedPairs](../CRT/Algebraic/Deformation/Lifting/ReflectedPairs.lean)
+  gives `truncated_mixed_minimum` and `truncated_five_mixed_minimum`.
+  [InputTransport](../CRT/Algebraic/Deformation/Lifting/InputTransport.lean)
+  proves `pull_polarization`, `input_compiler` and `input_images_invariant`.
+* [DiagonalSpecialization](../CRT/Homological/Quivers/Results/Diamond/DiagonalSpecialization.lean)
+  gives `defectEquiv`, `defect_dimension` and `polynomialCokernel`.
+  [PresentedTor](../CRT/Homological/Quivers/Results/Diamond/PresentedTor.lean)
+  constructs `terminalTor`, `freeTor` and `diagonalTor`.
+  [ActionTor](../CRT/Homological/Quivers/Results/Diamond/ActionTor.lean)
+  identifies the full defect in `actionTor`.
+* [ProjectedElimination](../CRT/Algebraic/Deformation/Lifting/ProjectedElimination.lean)
+  proves `Elimination.assoc`, `Elimination.same_lift`, `project_affine`,
+  `Elimination.attained_price` and `seam_price_gap`.
