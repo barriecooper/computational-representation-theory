@@ -276,3 +276,50 @@ For a size-two nilpotent block together with two identity coordinates,
 the first two nullities at zero are one and two, and the first at one is
 two. See the [all-center test](regular-pencils.md#testing-all-centers)
 and [Lean statements](../../../lean/statements/incidence.md#intrinsic-jets-and-optimal-programs).
+
+## Reflection detects splitting
+
+Let $f:V\to W$ commute with complex endomorphisms $T,S$. At a center
+$z$ put $F=T-zI$, $G=S-zI$ and define the source layer
+$H_m(V,z)=\ker F\cap F^m V$. These are exactly the terminal vectors
+in the [lift test](#intrinsic-cycles-and-liftability). For finite-dimensional
+$V$, the following are equivalent.
+
+* There is a linear $g:W\to V$ with $gS=Tg$ and $gf=I$.
+* For every $z,m$ and every $v\in\ker F$, if $f(v)\in G^mW$ then
+  $v\in F^mV$.
+* The same reflection holds at the finitely many source eigenvalues and
+  $0\le m\le\dim V$.
+
+A retraction reflects witnesses by applying $g$ to a preimage. Conversely,
+the [paper proposal](https://github.com/barriecooper/computational-representation-theory/pull/290#issuecomment-7681544021)
+uses compatible chain bases. The checked proof constructs corrections
+one eigenvector at a time. It permits arbitrary target dimension.
+
+Choose an intertwiner $g$ maximizing the dimension of $\ker(I-gf)$.
+The zero map is a candidate. If the error has nonzero image, that invariant
+image contains an eigenvector $b\ne0$. Choose the greatest $m$ for which
+$b=F^m v$. Stabilization of the kernels of powers gives $m<\dim V$.
+By reflection $f(b)$ survives modulo $G^{m+1}W$. Choose a linear functional
+$\phi$ on that quotient taking value one there, and pull it back to $W$.
+Then
+
+$$
+a(w)=\sum_{i=0}^m \phi(G^{m-i}w)F^i v
+$$
+
+satisfies $aG=Fa$ because the two boundary terms vanish. Also $af(b)=b$.
+Replace $g$ by $g+a(I-fg)$. The error becomes $(I-af)(I-gf)$, whose kernel
+contains the old kernel and also a preimage of $b$. This contradicts
+maximality. In particular injectivity is a consequence of reflection.
+
+Commuting with $X$ implies polynomial linearity by induction. For a
+compatible square of injective presentations with torsion-free ambient
+targets and finite-dimensional source cokernel, reflecting the actual
+truncation lifts on tensor kernels is therefore equivalent to splitting
+the induced map of cokernels. In a short exact sequence, reflection for
+the injection is equivalent to an equivariant section of the quotient.
+The same coordinate inclusion into two trivial chains splits, while into
+the socle of a length-two chain it fails at depth one. These are existence
+tests and give no effective algorithm for computing a section.
+[Lean statements](../../../lean/statements/incidence.md#generated-algebras-and-lift-reflection)

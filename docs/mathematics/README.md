@@ -15,6 +15,7 @@ How do pieces of a computation fit together, and when can a chosen solution exte
 How does a domain or gate set change the least cost of a function?
 
 - [Regular pencils and sharp approximation](incidence/regular-pencils.md) compares exact and border budgets, tests joint realizability on a separating chart and derives Fourier limits for asymptotically optimal programs.
+- [Generated algebras](incidence/regular-pencils.md#the-generated-algebra) test simultaneous mixed costs. [Finite rational pivots](incidence/observable-geometry-and-resources.md#finite-rational-pivot-covers) compare the size and charges of a cover with a global expression.
 - [The exact local and global power gap](eml/README.md#two-local-gates-and-three-global-gates-for-x8) gives the model and checked result.
 - [Principal exp-minus-log disk powers](eml/principal-power-domains.md) explains the separate branch restriction and disk bounds.
 - [Maximal admissible domains](eml/maximal-mel-domains.md) follows the domains of logarithmic power witnesses. [Exact MEL gap](../../lean/statements/incidence.md#connected-multiplication-exponential-logarithm-gap) · [Checked exp-minus-log (EML) statements](../../lean/statements/eml.md)
@@ -34,6 +35,7 @@ What changes can an individual computation absorb, and what survives a map that 
 - [Two minimal witnesses](incidence/witness-coefficient-tangents.md#two-minimal-programs-with-nonzero-outputs) derives the first-order obstruction and the two ranks.
 - [Register transfer](incidence/register-quiver-transfer.md) distinguishes arrow propagation, direct coefficient changes and output readings.
 - [Diamond columns and scalar extension](incidence/diamond-column-homology.md#scalar-extension-across-the-exceptional-quotient) computes homology after the quotient. [Checked incidence statements](../../lean/statements/incidence.md)
+- [Lift reflection](incidence/diamond-specialization.md#reflection-detects-splitting) characterizes split maps using finitely many centers and depths.
 
 ## Boolean interfaces and SAT
 

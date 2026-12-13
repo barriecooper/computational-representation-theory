@@ -651,3 +651,16 @@ derives the moment hypotheses for arbitrary sequences saturating the sharp
 constant and proves subsequential convergence for both scaled readouts.
 The [statement index](../../lean/statements/incidence.md#intrinsic-jets-and-optimal-programs)
 links the proofs, scope conditions and controls.
+
+### Generated algebras and lift reflection
+
+[Issue #291](https://github.com/barriecooper/computational-representation-theory/issues/291)
+checks the [generated dimension and regular action tests](../mathematics/incidence/regular-pencils.md#the-generated-algebra),
+the embedded basis closure equivalence at equality and the commuting
+size-eight example with exact six and border five. The example passes
+the flattening and two-direction tests. The [reflection theorem](../mathematics/incidence/diamond-specialization.md#reflection-detects-splitting)
+uses finite source dimension and gives a retraction, including for
+compatible maps on presentations under the stated hypotheses.
+[Finite rational pivots](../mathematics/incidence/observable-geometry-and-resources.md#finite-rational-pivot-covers)
+have a sharp cover count within the fixed linear class.
+[Proof index](../../lean/statements/incidence.md#generated-algebras-and-lift-reflection)
