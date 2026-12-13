@@ -405,8 +405,8 @@ directions. General sufficiency remains open.
 
 On the projected feasible domain write a state as $x_0+Lv+Ju$.
 For a symmetric quadratic part $H$ and linear coefficient $2g$,
-substitution gives blocks $L^*HL,J^*HL,J^*HJ$, linear terms with twice the
-coefficients $L^*(Hx_0+g),J^*(Hx_0+g)$ and the original value at
+substitution gives blocks $L^{\ast}HL,J^{\ast}HL,J^{\ast}HJ$, linear terms with twice the
+coefficients $L^{\ast}(Hx_0+g),J^{\ast}(Hx_0+g)$ and the original value at
 $x_0$. Only the private compression needs positive definiteness for
 conditional reconstruction. Completing the square gives the
 [transported metric](#transported-quadratic-metrics). Uniqueness
