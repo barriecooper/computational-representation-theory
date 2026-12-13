@@ -641,3 +641,7 @@ literals, two selector entries and two shared fields. These are declared
 source charges. General cover selection, maximal extension and bit
 complexity require separate analysis.
 [Dispatcher and controls](../../../lean/CRT/Examples/Complexity/ShiftedPivots.lean)
+
+The [regular pencil classification and sharp approximation theorem](regular-pencils.md)
+identify when the mixed rank bound is attained, exhibit a joint obstruction
+invisible on pairs and compute the leading constant for full truncated multiplication.

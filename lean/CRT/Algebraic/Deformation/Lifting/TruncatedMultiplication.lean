@@ -727,11 +727,11 @@ private theorem encode_dist_bound (T U : Tensor m n k) (ambient : ℕ) (ε : ℝ
     exact he
 
 /-- The balanced parallel construction works at any integer height M
-with M cubed times ρ to the power n−1 at least one. Its full coefficient
+with n times M cubed times ρ to the power n−1 at least one. Its full coefficient
 error is at most ρ to the power n. -/
-theorem truncated_balanced_parallel (n ambient M : ℕ) (hn : 0 < n) (hM : 1 ≤ M)
+theorem truncated_fourier_parallel (n ambient M : ℕ) (hn : 0 < n) (hM : 1 ≤ M)
     (ρ : ℝ) (hρ : 0 < ρ) (hρ₁ : ρ ≤ 1)
-    (hb : 1 ≤ (M : ℝ)^3 * ρ^(n-1)) :
+    (hb : 1 ≤ n * (M : ℝ)^3 * ρ^(n-1)) :
     ∃ p : TupleProgram (n+n) n (Fin n), IsSeparated p ∧ slotHeight p ≤ M ∧
       dist (encodeTensor ambient (truncatedTensor n))
         (fun (i,e) => coefficientsInBox (ambient := ambient) (p.output i) e) ≤ ρ^n := by
@@ -751,11 +751,8 @@ theorem truncated_balanced_parallel (n ambient M : ℕ) (hn : 0 < n) (hM : 1 ≤
     rw [div_div,div_le_iff₀ (by positivity)]
     have hp : ρ^(n-1) ≤ ρ^i.val := pow_le_pow_of_le_one hρ.le hρ₁ (by omega)
     calc
-      1 ≤ (M : ℝ)^3 * ρ^(n-1) := hb
-      _ ≤ (M : ℝ)^3 * ρ^i.val := by gcongr
-      _ ≤ (M : ℝ)^3 * ((n : ℝ)*ρ^i.val) := by
-        apply mul_le_mul_of_nonneg_left _ (by positivity)
-        exact le_mul_of_one_le_left (by positivity) hnR
+      1 ≤ n * (M : ℝ)^3 * ρ^(n-1) := hb
+      _ ≤ n * (M : ℝ)^3 * ρ^i.val := by gcongr
       _ = _ := by ring
   have hop (i j : Fin n) :
       ‖(M : ℂ)*((ρ : ℂ)^i.val*root n^(j.val*i.val))‖ ≤ (M : ℝ) := by
@@ -778,6 +775,19 @@ theorem truncated_balanced_parallel (n ambient M : ℕ) (hn : 0 < n) (hM : 1 ≤
   · by_cases h' : j.val+k.val = i.val+n
     · simp [truncatedTensor,wrappedTensor,h',hn.ne',dist_eq_norm,Real.norm_of_nonneg hρ.le]
     · simp [truncatedTensor,wrappedTensor,h,h',hρ.le]
+
+/-- The balanced parallel construction works at any integer height M
+with M cubed times ρ to the power n−1 at least one. Its full coefficient
+error is at most ρ to the power n. -/
+theorem truncated_balanced_parallel (n ambient M : ℕ) (hn : 0 < n) (hM : 1 ≤ M)
+    (ρ : ℝ) (hρ : 0 < ρ) (hρ₁ : ρ ≤ 1)
+    (hb : 1 ≤ (M : ℝ)^3 * ρ^(n-1)) :
+    ∃ p : TupleProgram (n+n) n (Fin n), IsSeparated p ∧ slotHeight p ≤ M ∧
+      dist (encodeTensor ambient (truncatedTensor n))
+        (fun (i,e) => coefficientsInBox (ambient := ambient) (p.output i) e) ≤ ρ^n := by
+  apply truncated_fourier_parallel n ambient M hn hM ρ hρ hρ₁
+  rw [mul_assoc]
+  exact one_le_mul_of_one_le_of_one_le (by exact_mod_cast hn) hb
 
 /-- The dual-number case has the same W tensor with the readouts reversed. -/
 theorem truncated_two_is_W (i j k : Fin 2) :

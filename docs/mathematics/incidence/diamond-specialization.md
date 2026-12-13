@@ -208,3 +208,22 @@ This comparison is local at $z$. Changing $e$ can also move roots of
 $w-1$ or $w+1$ elsewhere. The argument makes no identification with
 ordinary overlap cohomology.
 [Base change, path lifting and dimension](../../../lean/CRT/Homological/Quivers/Results/Diamond/JetAction.lean)
+
+## Pencil jets
+
+Given a polynomial-module splitting of the cokernel of $XI-B$ into cyclic
+blocks of lengths $b_i$ at one center, first-variable Tor in degree one
+against the length-$m$ jet identifies with the product of jets of lengths
+$\min(b_i,m)$. The dimension increment from $m$ to $m+1$ counts lengths
+greater than $m$. Differencing again recovers positive block counts.
+For partitions $(1,1,1,1),(2,2),(3,1),(4)$ the profiles at lengths one
+through four are respectively $(4,4,4,4),(2,4,4,4),(2,3,4,4),(1,2,3,4)$.
+Saturation at one means the centered matrix vanishes. For multiplicity
+$2s$ at that center, saturation at $s$ gives precisely the annihilation
+test in the [regular pencil criterion](regular-pencils.md#when-the-rank-bound-is-attained).
+
+Coprimality kills the off-center kernel. The comparison from Tor to
+cycles commutes with augmentation-compatible chain lifts for fixed
+second module when incoming boundaries vanish. Constructing arbitrary
+mixed-center splittings and transporting maps through those choices
+remain separate obligations. [Lean sources](../../../lean/statements/incidence.md#regular-pencils-and-sharp-approximation)

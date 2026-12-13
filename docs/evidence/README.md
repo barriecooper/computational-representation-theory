@@ -628,4 +628,13 @@ checks the [unrestricted full error law](../mathematics/incidence/observable-geo
 and [shifted rational dispatch](../mathematics/incidence/observable-geometry-and-resources.md#dispatch-with-shifted-readings).
 The [statement index](../../lean/statements/incidence.md#sharp-sequential-height-and-finite-jets)
 lists the Lean certificates. The [regular pencil classification](https://github.com/barriecooper/computational-representation-theory/issues/285#issuecomment-7674809639)
-supplied in discussion remains a separate paper observation.
+was a paper observation at that revision.
+
+### Regular pencils and sharp approximation
+
+[Issue #287](https://github.com/barriecooper/computational-representation-theory/issues/287)
+checks the [general two-slice criteria, joint counterexample and both full error limits](../mathematics/incidence/regular-pencils.md).
+The [jet comparison](../mathematics/incidence/diamond-specialization.md#pencil-jets)
+uses a specified cyclic splitting. Fourier rigidity assumes limiting moments.
+The [statement index](../../lean/statements/incidence.md#regular-pencils-and-sharp-approximation)
+separates these implications from the unconditional cost results.
