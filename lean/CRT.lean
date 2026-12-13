@@ -226,7 +226,12 @@ public import CRT.Algebraic.Deformation.Lifting.ExactPencil
 public import CRT.Algebraic.Deformation.Lifting.ChainControls
 public import CRT.Algebraic.Deformation.Lifting.PlaneCollision
 public import CRT.Algebraic.Deformation.Lifting.PencilTransport
+public import CRT.Algebraic.Deformation.Lifting.PencilLifts
+public import CRT.Algebraic.Deformation.Lifting.JetExamples
+public import CRT.Algebraic.Deformation.Lifting.JointSeparation
+public import CRT.Algebraic.Deformation.Lifting.CommutingFork
 public import CRT.Algebraic.Deformation.Lifting.FourierLimit
+public import CRT.Algebraic.Deformation.Lifting.OptimalFourier
 public import CRT.Algebraic.Deformation.Lifting.ControlledReadout
 public import CRT.Algebraic.Deformation.Lifting.ReflectedPairs
 public import CRT.Algebraic.Deformation.Lifting.SharpSequential

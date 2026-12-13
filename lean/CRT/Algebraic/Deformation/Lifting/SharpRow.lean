@@ -81,12 +81,15 @@ private theorem terminal_estimate (a b c d u v : ℂ) (δ E B : ℝ)
   have h₄ := mul_le_mul_of_nonneg_right ((norm_sub_norm_le v b).trans hv) (norm_nonneg c)
   linarith only [h,hm,h₁,h₃,h₄,mul_le_mul_of_nonneg_left hv' hd,mul_le_mul_of_nonneg_left h₂ hd]
 
-theorem sharp_row (hn : 2 ≤ n) (p : TupleProgram (n+n) n (Fin n))
+theorem sharp_row_profile (hn : 2 ≤ n) (p : TupleProgram (n+n) n (Fin n))
     (a : Fin n → ℂ) (ha : ‖a‖ = 1) (hp : 1/2 ≤ ‖a ⟨0,by omega⟩‖)
     (hr : (observed p a).rank ≤ 2) (F G : Blocks n → ℂ)
     (he : ∀ i j, observed p a i j = F i * G j + G i * F j)
     (hs : 2*n*err p ≤ 1) (hb : tailBound n (err p) < 1) :
-    ‖a ⟨0,by omega⟩‖ = 1 ∧ ‖a ⟨n-1,by omega⟩‖ ≤ lastBound n (err p) := by
+    ‖a ⟨0,by omega⟩‖ = 1 ∧ ‖a ⟨n-1,by omega⟩‖ ≤ lastBound n (err p) ∧
+      ‖a ⟨1,by omega⟩ / a ⟨0,by omega⟩‖^n ≤ sharpFactor n (err p) * err p ∧
+      ∀ j : Fin n, ‖a j - (a ⟨1,by omega⟩ / a ⟨0,by omega⟩)^j.val * a ⟨0,by omega⟩‖ ≤
+        recurrenceCost n * err p := by
   let z : Fin n := ⟨0,by omega⟩
   let i : Fin n := ⟨1,by omega⟩
   let l : Fin n := ⟨n-1,by omega⟩
@@ -162,10 +165,19 @@ theorem sharp_row (hn : 2 ≤ n) (p : TupleProgram (n+n) n (Fin n))
   rw [← Real.rpow_natCast_mul (norm_nonneg r),
     show (n:ℝ)*(((n:ℝ)-1)/n) = ↑(n-1 : ℕ) by
       rw [Nat.cast_sub (by omega : 1 ≤ n)]; push_cast; field_simp,Real.rpow_natCast] at hw
-  refine ⟨hz,?_⟩
+  refine ⟨hz,?_,hsharp,ht⟩
   have hl := (norm_sub_norm_le _ _).trans ht'
   rw [norm_mul,norm_pow,hz',mul_one] at hl
   exact (sub_le_iff_le_add'.mp hl).trans (add_le_add_left hw _)
+
+theorem sharp_row (hn : 2 ≤ n) (p : TupleProgram (n+n) n (Fin n))
+    (a : Fin n → ℂ) (ha : ‖a‖ = 1) (hp : 1/2 ≤ ‖a ⟨0,by omega⟩‖)
+    (hr : (observed p a).rank ≤ 2) (F G : Blocks n → ℂ)
+    (he : ∀ i j, observed p a i j = F i * G j + G i * F j)
+    (hs : 2*n*err p ≤ 1) (hb : tailBound n (err p) < 1) :
+    ‖a ⟨0,by omega⟩‖ = 1 ∧ ‖a ⟨n-1,by omega⟩‖ ≤ lastBound n (err p) := by
+  obtain ⟨hz,ht,_⟩ := sharp_row_profile hn p a ha hp hr F G he hs hb
+  exact ⟨hz,ht⟩
 
 end
 end Incidence.BilinearTensor

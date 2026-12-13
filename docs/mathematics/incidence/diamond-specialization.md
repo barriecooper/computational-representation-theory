@@ -227,3 +227,52 @@ cycles commutes with augmentation-compatible chain lifts for fixed
 second module when incoming boundaries vanish. Constructing arbitrary
 mixed-center splittings and transporting maps through those choices
 remain separate obligations. [Lean sources](../../../lean/statements/incidence.md#regular-pencils-and-sharp-approximation)
+
+## Intrinsic cycles and liftability
+
+There is also a direct comparison which needs no splitting. Work over a
+commutative domain $R$. Suppose $P:M\to N$ is injective and $N$ is
+torsion-free. Write $V=N/P(M)$ and fix $a\ne 0$. The kernel of
+$P\otimes_R R/(a)$ identifies with the submodule $V[a]$ killed by $a$.
+When $M,N$ are projective the two-term resolution also identifies both
+with first-variable $\operatorname{Tor}_1^R(V,R/(a))$.
+
+Every tensor here has a representative $v\otimes 1$. In free coordinates
+these are just the entries of $v$ modulo $a$. A cycle gives $Pv=aw$.
+Send it to $[w]$. Cancellation makes $w$ unique for fixed $v$, and changing
+$v$ by $ab$ changes $w$ by $Pb$. The formula respects sums and scalars.
+Conversely lift any killed class to $w$, write $aw=Pv$ and reduce $v$.
+Injectivity of $P$ gives uniqueness of this preimage for fixed $w$.
+
+For $QF=GP$, lifting with $Fv,Gw$ gives the induced maps on kernels
+and cokernels. The chain lift has degrees one and zero given by $F,G$.
+Composing the fixed-second-variable naturality square with the cycles
+inclusion proves the formula for the categorical Tor map. Changes of
+the second variable are checked on the tensor kernels themselves.
+When $ra=bs$, the coefficient map sending $1$ to $r$ sends the class
+of $w$ to the class of $sw$. In particular let $J_m=R/(u^m)$ with
+$u\ne0$. Reduction from length $m+1$ to $m$ multiplies the killed
+class by $u$. Multiplication by $u$ in the reverse jet map includes
+the killed classes unchanged. This includes $J_0=0$.
+
+A length-one cycle lifts to length $m+1$ exactly when its class belongs
+to $u^m V$. Indeed any such preimage is killed by $u^{m+1}$. A square
+preserves lifts, and a left inverse on cokernels reflects them. Injectivity
+alone is insufficient. For a nonunit $u$, the injection $R/(u)\to R/(u^2)$
+given by multiplication by $u$ comes from $F=1,G=u$ on the presentations.
+The class of one cannot lift to length two in the source. Its nonzero image
+can lift in the target.
+
+For $P=XI-B$ over $\mathbb C[X]$, monicity of the determinant gives
+injectivity. The constant-column comparison identifies multiplication
+by $u=X-z$ with $F=B-zI$. Thus the dimension at length $m$ is
+$d_m=\dim\ker F^m$. The image of length $m+1$ in length one is
+$F^m(\ker F^{m+1})$. These spaces decrease, with dimensions
+$d_{m+1}-d_m$ by rank-nullity. Under a supplied cyclic decomposition at
+this center, the second differences above count blocks using the same
+actual pencil. The four profiles above are also checked directly on
+upper shifts with superdiagonals $(0,0,0),(1,0,1),(1,1,0),(1,1,1)$.
+For a size-two nilpotent block together with two identity coordinates,
+the first two nullities at zero are one and two, and the first at one is
+two. See the [all-center test](regular-pencils.md#testing-all-centers)
+and [Lean statements](../../../lean/statements/incidence.md#intrinsic-jets-and-optimal-programs).
