@@ -155,6 +155,7 @@ public import CRT.Execution.Atlases.Dyadic
 public import CRT.Execution.Atlases.ErrorPropagation
 public import CRT.Examples.Complexity.AtlasDispatch
 public import CRT.Examples.Complexity.ShiftedPivots
+public import CRT.Examples.Complexity.PivotCover
 public import CRT.Examples.Complexity.ApproximateAtlases
 public import CRT.Examples.Complexity.PrecisionAtlases
 public import CRT.Examples.Complexity.ConditionedAtlas
@@ -230,6 +231,9 @@ public import CRT.Algebraic.Deformation.Lifting.PencilLifts
 public import CRT.Algebraic.Deformation.Lifting.JetExamples
 public import CRT.Algebraic.Deformation.Lifting.JointSeparation
 public import CRT.Algebraic.Deformation.Lifting.CommutingFork
+public import CRT.Algebraic.Deformation.Lifting.WordCoordinates
+public import CRT.Algebraic.Deformation.Lifting.ForkControls
+public import CRT.Algebraic.Deformation.Lifting.ModuleReflection
 public import CRT.Algebraic.Deformation.Lifting.FourierLimit
 public import CRT.Algebraic.Deformation.Lifting.OptimalFourier
 public import CRT.Algebraic.Deformation.Lifting.ControlledReadout

@@ -661,7 +661,7 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 
 ### Joint tests
 
-* [`joint_border_identity`](../CRT/Algebraic/Deformation/Lifting/JointPencil.lean#L13), [`chain_exact_lower`](../CRT/Algebraic/Deformation/Lifting/JointPencil.lean#L80), [`chain_exact_five`](../CRT/Algebraic/Deformation/Lifting/JointPencil.lean#L160), [`chain_border_four`](../CRT/Algebraic/Deformation/Lifting/JointPencil.lean#L176)
+* [`joint_border_identity`](../CRT/Algebraic/Deformation/Lifting/JointPencil.lean#L13), [`chain_exact_lower`](../CRT/Algebraic/Deformation/Lifting/JointPencil.lean#L132), [`chain_exact_five`](../CRT/Algebraic/Deformation/Lifting/JointPencil.lean#L168), [`chain_border_four`](../CRT/Algebraic/Deformation/Lifting/JointPencil.lean#L184)
 * [`chain_border_lower`](../CRT/Algebraic/Deformation/Lifting/ChainControls.lean#L123), [`chainSlices_flattening_ranks`](../CRT/Algebraic/Deformation/Lifting/ChainControls.lean#L13), [`chain_flag`](../CRT/Algebraic/Deformation/Lifting/ChainControls.lean#L54), [`chain_common_divisor`](../CRT/Algebraic/Deformation/Lifting/ChainControls.lean#L103)
 * [`chain_pair_border`](../CRT/Algebraic/Deformation/Lifting/ChainRestrictions.lean#L64)
 
@@ -715,3 +715,40 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 * [`readout`](../CRT/Algebraic/Deformation/Lifting/FourierCluster.lean#L99), [`moments`](../CRT/Algebraic/Deformation/Lifting/FourierCluster.lean#L111), [`rigidity`](../CRT/Algebraic/Deformation/Lifting/FourierCluster.lean#L142), [`pivot_limit`](../CRT/Algebraic/Deformation/Lifting/FourierCluster.lean#L152)
 * [`raw_error`](../CRT/Algebraic/Deformation/Lifting/FourierInverse.lean#L53), [`rows`](../CRT/Algebraic/Deformation/Lifting/FourierInverse.lean#L80), [`inverses`](../CRT/Algebraic/Deformation/Lifting/FourierInverse.lean#L86)
 * [`attained`](../CRT/Algebraic/Deformation/Lifting/OptimalFourier.lean#L18), [`asymptotic_fourier`](../CRT/Algebraic/Deformation/Lifting/OptimalFourier.lean#L30)
+
+## Generated algebras and lift reflection
+
+[Issue #291](https://github.com/barriecooper/computational-representation-theory/issues/291) · [Joint costs](../../docs/mathematics/incidence/regular-pencils.md#the-generated-algebra) · [Splitting](../../docs/mathematics/incidence/diamond-specialization.md#reflection-detects-splitting) · [Rational readings](../../docs/mathematics/incidence/observable-geometry-and-resources.md#finite-rational-pivot-covers)
+
+### Normalized tuples and the regular action
+
+* [`chart`](../CRT/Algebraic/Deformation/Lifting/JointAlgebra.lean#L15), [`joint`](../CRT/Algebraic/Deformation/Lifting/JointAlgebra.lean#L18), [`joint_words`](../CRT/Algebraic/Deformation/Lifting/JointAlgebra.lean#L20), [`joint_section`](../CRT/Algebraic/Deformation/Lifting/JointAlgebra.lean#L43), [`border_chart`](../CRT/Algebraic/Deformation/Lifting/JointAlgebra.lean#L111)
+* [`PairedChart.factor`](../CRT/Algebraic/Deformation/Lifting/PairedAction.lean#L24), [`PairedChart.dimension`](../CRT/Algebraic/Deformation/Lifting/PairedAction.lean#L44), [`Doubled`](../CRT/Algebraic/Deformation/Lifting/PairedAction.lean#L54), [`PairedChart.doubled`](../CRT/Algebraic/Deformation/Lifting/PairedAction.lean#L57)
+* [`doubled_closed`](../CRT/Algebraic/Deformation/Lifting/BorderAction.lean#L14), [`frame_nearby`](../CRT/Algebraic/Deformation/Lifting/BorderAction.lean#L33), [`frame_doubled`](../CRT/Algebraic/Deformation/Lifting/BorderAction.lean#L55), [`border_joint_bound`](../CRT/Algebraic/Deformation/Lifting/BorderAction.lean#L93), [`border_regular_action`](../CRT/Algebraic/Deformation/Lifting/BorderAction.lean#L102)
+* [`joint_directions`](../CRT/Algebraic/Deformation/Lifting/WordCoordinates.lean#L15), [`word_basis`](../CRT/Algebraic/Deformation/Lifting/WordCoordinates.lean#L53), [`coordinate_minor`](../CRT/Algebraic/Deformation/Lifting/WordCoordinates.lean#L73), [`word_minor`](../CRT/Algebraic/Deformation/Lifting/WordCoordinates.lean#L94)
+* [`actionMatrix_continuous`](../CRT/Algebraic/Deformation/Lifting/WordCoordinates.lean#L107), [`actionMatrix_column`](../CRT/Algebraic/Deformation/Lifting/WordCoordinates.lean#L119), [`paired_words_span`](../CRT/Algebraic/Deformation/Lifting/WordCoordinates.lean#L140), [`stable_word_action`](../CRT/Algebraic/Deformation/Lifting/WordCoordinates.lean#L157)
+* [`pairedFrames_span`](../CRT/Algebraic/Deformation/Lifting/PairedFrames.lean#L30), [`paired_basis_limit`](../CRT/Algebraic/Deformation/Lifting/PairedFrames.lean#L40), [`reconstruct_exact`](../CRT/Algebraic/Deformation/Lifting/PairedFrames.lean#L57), [`reconstruct_border`](../CRT/Algebraic/Deformation/Lifting/PairedFrames.lean#L70), [`border_iff_frame_limit`](../CRT/Algebraic/Deformation/Lifting/PairedFrames.lean#L84)
+* [`projection_rank`](../CRT/Algebraic/Deformation/Lifting/JointIdempotents.lean#L28), [`chart_commutes`](../CRT/Algebraic/Deformation/Lifting/JointIdempotents.lean#L35), [`invariant_image`](../CRT/Algebraic/Deformation/Lifting/JointIdempotents.lean#L50), [`border_idempotent`](../CRT/Algebraic/Deformation/Lifting/JointIdempotents.lean#L59)
+
+### Eight-dimensional commuting example
+
+* [`block`](../CRT/Algebraic/Deformation/Lifting/ForkBlocks.lean#L16), [`pad_exact`](../CRT/Algebraic/Deformation/Lifting/ForkBlocks.lean#L64), [`pad_border`](../CRT/Algebraic/Deformation/Lifting/ForkBlocks.lean#L97)
+* [`slices`](../CRT/Algebraic/Deformation/Lifting/ForkTuple.lean#L17), [`normalized`](../CRT/Algebraic/Deformation/Lifting/ForkTuple.lean#L33), [`commute`](../CRT/Algebraic/Deformation/Lifting/ForkTuple.lean#L41), [`pair_border`](../CRT/Algebraic/Deformation/Lifting/ForkTuple.lean#L46), [`border_five`](../CRT/Algebraic/Deformation/Lifting/ForkTuple.lean#L63), [`exact_six`](../CRT/Algebraic/Deformation/Lifting/ForkTuple.lean#L67)
+* [`multiplication`](../CRT/Algebraic/Deformation/Lifting/ForkObstruction.lean#L36), [`span_all`](../CRT/Algebraic/Deformation/Lifting/ForkObstruction.lean#L66), [`dimension`](../CRT/Algebraic/Deformation/Lifting/ForkObstruction.lean#L86), [`second_action`](../CRT/Algebraic/Deformation/Lifting/ForkObstruction.lean#L97), [`minimum`](../CRT/Algebraic/Deformation/Lifting/ForkObstruction.lean#L127)
+* [`two_pivot_lower`](../CRT/Algebraic/Deformation/Lifting/JointPencil.lean#L81)
+* [`exact_minimum`](../CRT/Algebraic/Deformation/Lifting/ForkMinimum.lean#L54), [`first_bound`](../CRT/Algebraic/Deformation/Lifting/ForkMinimum.lean#L57), [`nil_bound`](../CRT/Algebraic/Deformation/Lifting/ForkMinimum.lean#L61), [`flag`](../CRT/Algebraic/Deformation/Lifting/ForkMinimum.lean#L75)
+* [`flattenings`](../CRT/Algebraic/Deformation/Lifting/ForkControls.lean#L16), [`specialization`](../CRT/Algebraic/Deformation/Lifting/ForkControls.lean#L62), [`square`](../CRT/Algebraic/Deformation/Lifting/ForkControls.lean#L81), [`common_divisor`](../CRT/Algebraic/Deformation/Lifting/ForkControls.lean#L92)
+
+### Retractions and extensions
+
+* [`ReflectsDepth`](../CRT/Algebraic/Deformation/Lifting/LiftSplitting.lean#L16), [`HasRetraction`](../CRT/Algebraic/Deformation/Lifting/LiftSplitting.lean#L22), [`depth_ceiling`](../CRT/Algebraic/Deformation/Lifting/LiftSplitting.lean#L69), [`terminal_correction`](../CRT/Algebraic/Deformation/Lifting/LiftSplitting.lean#L78), [`reflectsDepth_iff`](../CRT/Algebraic/Deformation/Lifting/LiftSplitting.lean#L119), [`reflects_all_iff`](../CRT/Algebraic/Deformation/Lifting/LiftSplitting.lean#L161)
+* [`ReflectsDepth.compose`](../CRT/Algebraic/Deformation/Lifting/LayerReflection.lean#L19), [`ReflectsDepth.cancel`](../CRT/Algebraic/Deformation/Lifting/LayerReflection.lean#L27), [`finite_reflection`](../CRT/Algebraic/Deformation/Lifting/LayerReflection.lean#L36), [`extension_section_iff`](../CRT/Algebraic/Deformation/Lifting/LayerReflection.lean#L52)
+* [`jetLayer_iff`](../CRT/Algebraic/Deformation/Lifting/LayerReflection.lean#L89), [`jetLayer_reflection_iff`](../CRT/Algebraic/Deformation/Lifting/LayerReflection.lean#L98), [`socle_controls`](../CRT/Algebraic/Deformation/Lifting/LayerReflection.lean#L113)
+* [`centers_finite`](../CRT/Algebraic/Deformation/Lifting/ModuleReflection.lean#L17), [`extendIntertwiner`](../CRT/Algebraic/Deformation/Lifting/ModuleReflection.lean#L33), [`module_reflection`](../CRT/Algebraic/Deformation/Lifting/ModuleReflection.lean#L50), [`square_reflection`](../CRT/Algebraic/Deformation/Lifting/ModuleReflection.lean#L84)
+
+### Finite pivot covers
+
+* [`domain`](../CRT/Examples/Complexity/FinitePivots.lean#L23), [`prepare`](../CRT/Examples/Complexity/FinitePivots.lean#L33), [`validation`](../CRT/Examples/Complexity/FinitePivots.lean#L51), [`hit`](../CRT/Examples/Complexity/FinitePivots.lean#L62), [`accepted`](../CRT/Examples/Complexity/FinitePivots.lean#L81), [`overlap`](../CRT/Examples/Complexity/FinitePivots.lean#L92), [`total`](../CRT/Examples/Complexity/FinitePivots.lean#L97)
+* [`shared`](../CRT/Examples/Complexity/FinitePivots.lean#L123), [`charged`](../CRT/Examples/Complexity/FinitePivots.lean#L125), [`budget`](../CRT/Examples/Complexity/FinitePivots.lean#L127), [`stored`](../CRT/Examples/Complexity/FinitePivots.lean#L138)
+* [`local_solves`](../CRT/Examples/Complexity/PivotCover.lean#L20), [`covers_iff`](../CRT/Examples/Complexity/PivotCover.lean#L33), [`least_cover`](../CRT/Examples/Complexity/PivotCover.lean#L55), [`no_single`](../CRT/Examples/Complexity/PivotCover.lean#L60), [`forced_misses`](../CRT/Examples/Complexity/PivotCover.lean#L126)
+* [`same_output`](../CRT/Examples/Complexity/PivotCover.lean#L82), [`attained`](../CRT/Examples/Complexity/PivotCover.lean#L138), [`global_upper`](../CRT/Examples/Complexity/PivotCover.lean#L171), [`success_cost`](../CRT/Examples/Complexity/PivotCover.lean#L175), [`controls`](../CRT/Examples/Complexity/PivotCover.lean#L115)

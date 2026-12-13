@@ -77,15 +77,16 @@ private theorem two_pivots {t : ℕ} (c : Fin 3 → Fin t → ℂ)
     linear_combination f i * g j * h i j
   simp [hf,hg,hz] at he
 
-theorem chain_exact_lower {t : ℕ}
-    (ht : chainSlices ∈ Set.range (@tensorOfOutput 6 6 t 3)) : 5 ≤ t := by
+/-- Eliminate two weight columns while keeping an invertible contraction. -/
+theorem two_pivot_lower {n t : ℕ} (T : Tensor n n 3) (x₁ y₁ x₂ y₂ : Fin n)
+    (h₁ : T 1 x₁ y₁ = 1) (h₂ : T 2 x₂ y₂ = 1) (h₀ : T 2 x₁ y₁ = 0)
+    (hiu : ∀ x y, IsUnit (mixedContraction T ![1,x,y]).det)
+    (ht : T ∈ Set.range (@tensorOfOutput n n t 3)) : n ≤ 2 * (t-1-1) := by
   obtain ⟨c,u,v,h⟩ := (actual_mixed_iff_paired _).mp ht
-  let M (j : Fin t) (x y : Fin 6) := u j (Fin.castAdd 6 x) * v j (Fin.natAdd 6 y) +
-    v j (Fin.castAdd 6 x) * u j (Fin.natAdd 6 y)
-  obtain ⟨i,j,hij⟩ := two_pivots c (fun a => M a 0 1) (fun a => M a 1 2)
-    ((h 1 0 1).symm.trans (by simp [chainSlices,single]))
-    ((h 2 1 2).symm.trans (by simp [chainSlices,single]))
-    ((h 2 0 1).symm.trans (by simp [chainSlices,single]))
+  let M (j : Fin t) (x y : Fin n) := u j (Fin.castAdd n x) * v j (Fin.natAdd n y) +
+    v j (Fin.castAdd n x) * u j (Fin.natAdd n y)
+  obtain ⟨i,j,hij⟩ := two_pivots c (fun a => M a x₁ y₁) (fun a => M a x₂ y₂)
+    ((h 1 x₁ y₁).symm.trans h₁) ((h 2 x₂ y₂).symm.trans h₂) ((h 2 x₁ y₁).symm.trans h₀)
   have hne : i ≠ j := by rintro rfl; exact hij (by ring)
   let D := c 1 i * c 2 j - c 2 i * c 1 j
   have hn : D ≠ 0 := hij
@@ -104,10 +105,10 @@ theorem chain_exact_lower {t : ℕ}
     unfold D
     ring
   let S := (Finset.univ.erase i).erase j
-  have he : mixedContraction chainSlices b =
-      (show Matrix (Fin 6) (Fin 6) ℂ from fun p q => ∑ a : S, w a * M a p q) := by
+  have he : mixedContraction T b =
+      (show Matrix (Fin n) (Fin n) ℂ from fun p q => ∑ a : S, w a * M a p q) := by
     ext p q
-    change ∑ l, b l * chainSlices l p q = _
+    change ∑ l, b l * T l p q = _
     rw [Finset.sum_coe_sort S (fun a => w a * M a p q)]
     have hs : ∑ a, w a * M a p q = ∑ a ∈ S, w a * M a p q := by
       rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i),hi,zero_mul,zero_add,
@@ -116,16 +117,23 @@ theorem chain_exact_lower {t : ℕ}
     rw [← hs]
     simp only [h,w,M,Finset.mul_sum,Finset.sum_mul,mul_assoc]
     exact Finset.sum_comm
-  have hr : (mixedContraction chainSlices b).rank ≤ 2 * Fintype.card S := by
+  have hr : (mixedContraction T b).rank ≤ 2 * Fintype.card S := by
     rw [he]
-    exact rank_weighted_pairs (fun a : S => fun p => u a (Fin.castAdd 6 p))
-      (fun a => fun p => v a (Fin.castAdd 6 p)) (fun a => fun q => v a (Fin.natAdd 6 q))
-      (fun a => fun q => u a (Fin.natAdd 6 q)) (fun a => w a)
+    exact rank_weighted_pairs (fun a : S => fun p => u a (Fin.castAdd n p))
+      (fun a => fun p => v a (Fin.castAdd n p)) (fun a => fun q => v a (Fin.natAdd n q))
+      (fun a => fun q => u a (Fin.natAdd n q)) (fun a => w a)
   rw [rank_of_isUnit _ ((Matrix.isUnit_iff_isUnit_det _).mpr
-    (show IsUnit (mixedContraction chainSlices b).det by rw [chain_invertible]; exact isUnit_one)),
+    (hiu x y)),
     Fintype.card_fin,Fintype.card_coe,Finset.card_erase_of_mem (Finset.mem_erase.mpr
       ⟨hne.symm,Finset.mem_univ j⟩),Finset.card_erase_of_mem (Finset.mem_univ i),
       Finset.card_univ,Fintype.card_fin] at hr
+  exact hr
+
+theorem chain_exact_lower {t : ℕ}
+    (ht : chainSlices ∈ Set.range (@tensorOfOutput 6 6 t 3)) : 5 ≤ t := by
+  have h := two_pivot_lower chainSlices 0 1 1 2 (by simp [chainSlices,single])
+    (by simp [chainSlices,single]) (by simp [chainSlices,single])
+    (fun x y => by rw [chain_invertible]; exact isUnit_one) ht
   omega
 
 private def duo (i j : Fin 6) : Sq 6 := single i i 1 + single j j 1

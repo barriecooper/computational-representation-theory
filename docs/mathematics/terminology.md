@@ -90,6 +90,10 @@ The series with coefficient $A^k$ in degree $k$, inverse on both sides to $I-tA$
 
 One operation occurrence in a circuit. A gate uses operands at designated positions. Reusing a wire at two ordered input ports keeps both positions. [Ordered operands](../../lean/CRT/Foundations/DAG/Syntax.lean)
 
+### Generated algebra
+
+The smallest unital algebra containing specified operators. Its regular action multiplies elements of the algebra on the left. [Joint mixed costs](incidence/regular-pencils.md#the-generated-algebra)
+
 ### Gluing
 
 Identifying the images of a common interface in two presentations. The pushout is the joined presentation characterized by maps out of it. To assign values on it, the two assignments must agree on the interface, including required occurrence data. [Detailed construction](incidence/presentations-and-gluing.md) · [Lean gluing](../../lean/CRT/Foundations/Presentations/Pushout.lean#L64) · [Introduction](introduction.md#what-must-agree-when-computations-meet)
@@ -121,6 +125,10 @@ A property preserved under a specified notion of equivalence. A coefficient diff
 ### Lift
 
 Extra data mapping to data already supplied. An analytic section lifts inputs to states. A coefficient lift realizes a proposed output variation at fixed baseline coefficients. A reciprocal lift adds a coordinate satisfying an inverse equation. [Sections](#section) · [Coefficient paths](incidence/witness-coefficient-tangents.md#two-minimal-programs-with-nonzero-outputs) · [Reciprocal lifting](transformations/regular-implicit-differential-presentations.md)
+
+### Lift reflection
+
+A map reflects lifts at a specified depth if liftability of the image of each first-order cycle implies liftability of the cycle itself. [Finite tests for splitting](incidence/diamond-specialization.md#reflection-detects-splitting)
 
 ### Local cost
 

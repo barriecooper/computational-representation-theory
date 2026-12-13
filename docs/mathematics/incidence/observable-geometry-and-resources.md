@@ -645,3 +645,52 @@ complexity require separate analysis.
 The [regular pencil classification and sharp approximation theorem](regular-pencils.md)
 identify when the mixed rank bound is attained, exhibit a joint obstruction
 invisible on pairs and compute the leading constant for full truncated multiplication.
+
+## Finite rational pivot covers
+
+Take $n$ exact rational equations $a_i(x+s_i)=c_i$ with unknown $x$.
+The computational domain consists of readings with exactly one feasible
+$x$. Prepare a shared vector $y_i=c_i-a_i s_i$ and validate all ordered
+pairs by $a_i y_j=a_j y_i$. A reading belongs to the domain precisely
+when validation succeeds and some $a_i$ is nonzero. On that chart the
+forced value is $y_i/a_i$. Every overlap agrees. The executable dispatcher
+returns a value exactly for feasible solutions on this domain. All-zero
+pivots give no unique solution, including when the equations are consistent.
+
+### The minimum number of fixed pivots
+
+A chart can use a fixed rational linear functional $l$ to divide $l(y)$
+by $l(a)$ when the latter is nonzero. A family covers the domain exactly
+when the combined linear map on coefficient vectors is injective. Indeed,
+any nonzero vector in its kernel occurs in a valid reading with zero shifts
+and zero observations. Conversely, injectivity leaves some denominator
+nonzero for every valid reading. Dimension gives a lower bound of $n$,
+attained by coordinate projections. In any fixed order, some valid input
+forces the first $n-1$ tests to miss when $n>0$.
+
+This restriction on the denominator matters. Allowing coefficients that
+depend on the input gives a single expression
+
+$$
+x=\frac{\sum_i a_i y_i}{\sum_i a_i^2}.
+$$
+
+Use the same validation and test the denominator before division. Over the
+rationals a sum of squares vanishes precisely when all entries vanish.
+The guarded formula has exactly the same optional output as dispatch.
+
+### Shared charges
+
+The declared source budget reserves $S=2n+4n^2+n$ once for the corrected
+table, two products, equality and Boolean combination per ordered pair,
+and an outer Boolean fold. Coordinate tests each charge two and the selected
+evaluator one division. The bound $S+2n+1$ is attained for $n>0$ by placing
+the sole nonzero coefficient last. Storage counts $n$ test literals, no
+evaluator literals, $n$ selector entries and $n+1$ shared fields for the
+table and validity bit, excluding the supplied input.
+
+The alternative formula accumulates each dot product from zero and charges
+two for the guard. Its successful charge is $S+4n+3$ including division.
+The comparison concerns these implementations under the stated charges.
+It gives no bit complexity or optimality among all rational programs.
+[Lean dispatcher, coverage theorem and executable controls](../../../lean/statements/incidence.md#finite-pivot-covers)
