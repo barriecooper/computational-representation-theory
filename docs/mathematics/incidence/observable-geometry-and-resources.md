@@ -379,3 +379,49 @@ bound on actual witnesses within the same coefficient box and raw
 slot model. At any fixed sixth-power error budget, sufficiently large
 heights therefore exclude amplification of the newest effective linear
 coefficients. [Amplified bound](../../../lean/CRT/Algebraic/Deformation/Lifting/SharpWHeight.lean)
+
+## Intrinsic flags and output changes
+
+At dimension $k-s$ every contraction in the nested coefficient space
+must have rank at most $2(t-s)$. The next space has dimension greater
+than the number of orthogonality equations, giving an adapted frame
+starting with the empty frame. For independent slices the contraction
+map identifies the flag with subspaces of its image. The coefficient
+formulation also covers dependent slices.
+
+Mixing outputs by $L$ sends coefficients to $L^{\mathsf T}a$ by
+bilinearity. Hermitian orthogonality enters only in choosing the frame.
+Invertible mixing preserves the diagonal obstruction and the exact
+and border mixed images at fixed product count. The proof uses the
+program span for readouts and continuity for the border. It gives no
+fixed slot-height bound. With fewer outputs, pullback of a codimension
+$s$ space has codimension at most $s$. Choosing the frame inside
+these preimages retains the budget. Rectangular input maps cannot
+increase ranks, and invertible ones preserve the flag in both
+directions. General sufficiency remains open.
+[Lean proof](../../../lean/CRT/Algebraic/Deformation/Lifting/ContractionFlags.lean)
+
+## Constrained elimination
+
+On the projected feasible domain write a state as $x_0+Lv+Ju$.
+For a symmetric quadratic part $H$ and linear coefficient $2g$,
+substitution gives blocks $L^{\ast}HL,J^{\ast}HL,J^{\ast}HJ$, linear terms with twice the
+coefficients $L^{\ast}(Hx_0+g),J^{\ast}(Hx_0+g)$ and the original value at
+$x_0$. Only the private compression needs positive definiteness for
+conditional reconstruction. Completing the square gives the
+[transported metric](#transported-quadratic-metrics). Uniqueness
+of the actual optimizer gives independence of the section.
+
+A section on the range parameterizes each nonempty equation fibre
+by the kernel. Outside the range the infimum price is infinite.
+The seam instance retains balance and both exterior force equations
+even for singular interface blocks. On $x+y=1$ the least Euclidean
+lift has $y=1/2$, whereas $x^2+3y^2=3/4+4(y-1/4)^2$.
+The Euclidean lift costs one instead of the optimum $3/4$.
+
+Exact steps compose by composing projections and reconstructing in
+reverse order. Each step carries the projected domain and attained
+price. Under joint uniqueness, two such orders with attained final
+minima recover the same state and value. The existence proofs give
+no algorithmic cost bound.
+[Lean proof](../../../lean/CRT/Algebraic/Deformation/Lifting/AffineElimination.lean)

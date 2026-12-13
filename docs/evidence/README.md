@@ -25,6 +25,8 @@ rank tests. The shared terminal calculation distinguishes the
 polynomial relation kernel from its numerical counterpart.
 [Flags and metrics](../mathematics/incidence/observable-geometry-and-resources.md#compatible-contraction-flags) · [Diamond specialization](../mathematics/incidence/diamond-specialization.md#interacting-terminal-branches) · [Issue #279](https://github.com/barriecooper/computational-representation-theory/issues/279)
 
+[Issue #281](https://github.com/barriecooper/computational-representation-theory/issues/281) adds a [free-resolution computation](../mathematics/incidence/diamond-specialization.md#specializing-the-resolution), [intrinsic flags](../mathematics/incidence/observable-geometry-and-resources.md#intrinsic-flags-and-output-changes) and [constrained elimination](../mathematics/incidence/observable-geometry-and-resources.md#constrained-elimination). The [statement index](../../lean/statements/incidence.md#specialization-intrinsic-flags-and-constrained-elimination) separates concrete action results from conditional reconstruction.
+
 ## Lifting and coefficient geometry
 
 The table records Issue #229’s integrated checkpoints, including later progress beyond the five-checkpoint retrospective baseline. The PRs retain head-specific verification receipts and review findings. For current statements and scope, use the [coefficient geometry note](../mathematics/incidence/coefficient-geometry.md), [framed lifting and deformation note](../mathematics/incidence/witness-coefficient-tangents.md), [chart descent note](../mathematics/incidence/powered-chart-obstruction-gluing.md) and [Lean statement index](../../lean/statements/incidence.md#framed-lifting-and-coefficient-geometry).
