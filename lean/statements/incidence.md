@@ -669,8 +669,8 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 
 * [`truncated_fourier_bound`](../CRT/Algebraic/Deformation/Lifting/FourierBound.lean#L13), [`truncated_unrestricted_fourier_bound`](../CRT/Algebraic/Deformation/Lifting/FourierBound.lean#L41)
 * [`mixed_wedge_bound`](../CRT/Algebraic/Deformation/Lifting/SharpMinor.lean#L24)
-* [`sharp_row`](../CRT/Algebraic/Deformation/Lifting/SharpRow.lean#L84)
-* [`finite_sharp_lower`](../CRT/Algebraic/Deformation/Lifting/SharpConstant.lean#L93)
+* [`sharp_row`](../CRT/Algebraic/Deformation/Lifting/SharpRow.lean#L173)
+* [`finite_sharp_lower`](../CRT/Algebraic/Deformation/Lifting/SharpConstant.lean#L109)
 * [`full_error_limit`](../CRT/Algebraic/Deformation/Lifting/FourierLimit.lean#L133), [`parallel_error_limit`](../CRT/Algebraic/Deformation/Lifting/FourierLimit.lean#L153)
 * [`compile_quadratic`](../CRT/Algebraic/Deformation/Lifting/QuadraticCompiler.lean#L75)
 * [`controlled_quadratic`](../CRT/Algebraic/Deformation/Lifting/ControlledReadout.lean#L100)
@@ -680,3 +680,38 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 
 * [`away_kernel`](../CRT/Homological/Quivers/Results/Diamond/JetProfile.lean#L17), [`pencilJetTor`](../CRT/Homological/Quivers/Results/Diamond/JetProfile.lean#L72), [`jetProfile_dimension`](../CRT/Homological/Quivers/Results/Diamond/JetProfile.lean#L28), [`profile_recovers_blocks`](../CRT/Homological/Quivers/Results/Diamond/JetProfile.lean#L45), [`pencil_saturation`](../CRT/Homological/Quivers/Results/Diamond/JetProfile.lean#L94), [`four_profiles`](../CRT/Homological/Quivers/Results/Diamond/JetProfile.lean#L112)
 * [`torCycles_natural`](../CRT/Homological/Quivers/Results/Diamond/TorComparison.lean#L41)
+
+## Intrinsic jets and optimal programs
+
+[Issue #289](https://github.com/barriecooper/computational-representation-theory/issues/289) · [Presentation guide](../../docs/mathematics/incidence/diamond-specialization.md#intrinsic-cycles-and-liftability) · [Pencil and approximation guide](../../docs/mathematics/incidence/regular-pencils.md#testing-all-centers)
+
+### Principal reductions and liftability
+
+* [`cycleEquiv`](../CRT/Homological/Quivers/Results/Diamond/PrincipalCycles.lean#L76), [`cycleEquiv_apply`](../CRT/Homological/Quivers/Results/Diamond/PrincipalCycles.lean#L115), [`cycleEquiv_symm`](../CRT/Homological/Quivers/Results/Diamond/PrincipalCycles.lean#L119), [`cycle_natural`](../CRT/Homological/Quivers/Results/Diamond/PrincipalCycles.lean#L152)
+* [`transition_apply`](../CRT/Homological/Quivers/Results/Diamond/PrincipalCycles.lean#L193), [`jet_down`](../CRT/Homological/Quivers/Results/Diamond/PrincipalCycles.lean#L202), [`jet_up`](../CRT/Homological/Quivers/Results/Diamond/PrincipalCycles.lean#L209)
+* [`free_reduction`](../CRT/Homological/Quivers/Results/Diamond/SquareTor.lean#L29), [`squareLift`](../CRT/Homological/Quivers/Results/Diamond/SquareTor.lean#L16), [`torReduced_natural`](../CRT/Homological/Quivers/Results/Diamond/SquareTor.lean#L83), [`torAnn`](../CRT/Homological/Quivers/Results/Diamond/SquareTor.lean#L109), [`torAnn_natural`](../CRT/Homological/Quivers/Results/Diamond/SquareTor.lean#L114)
+* [`truncate_natural`](../CRT/Homological/Quivers/Results/Diamond/JetLifts.lean#L20), [`lifts_iff`](../CRT/Homological/Quivers/Results/Diamond/JetLifts.lean#L39), [`mapped_lifts_iff`](../CRT/Homological/Quivers/Results/Diamond/JetLifts.lean#L57), [`lifts_reflect`](../CRT/Homological/Quivers/Results/Diamond/JetLifts.lean#L64)
+* [`socle_injective`](../CRT/Homological/Quivers/Results/Diamond/JetLifts.lean#L86), [`socle_lift_change`](../CRT/Homological/Quivers/Results/Diamond/JetLifts.lean#L100)
+
+### All centers and joint slices
+
+* [`pencil_injective`](../CRT/Algebraic/Deformation/Lifting/PrimaryJets.lean#L18), [`pencil_primary_action`](../CRT/Algebraic/Deformation/Lifting/PrimaryJets.lean#L23), [`primaryAnn`](../CRT/Algebraic/Deformation/Lifting/PrimaryJets.lean#L29), [`pencilCycleEquiv`](../CRT/Algebraic/Deformation/Lifting/PrimaryJets.lean#L43)
+* [`primary_independent`](../CRT/Algebraic/Deformation/Lifting/PrimaryJets.lean#L48), [`pencil_cycle_bound`](../CRT/Algebraic/Deformation/Lifting/PrimaryJets.lean#L51), [`pencil_saturation`](../CRT/Algebraic/Deformation/Lifting/PrimaryJets.lean#L78), [`square_jet_bound`](../CRT/Algebraic/Deformation/Lifting/PrimaryJets.lean#L104), [`regular_jet_minimum`](../CRT/Algebraic/Deformation/Lifting/PrimaryJets.lean#L112)
+* [`paired_of_simple_jets`](../CRT/Algebraic/Deformation/Lifting/ExactJets.lean#L47), [`regular_exact_jets`](../CRT/Algebraic/Deformation/Lifting/ExactJets.lean#L118)
+* [`jetLayer_dimension`](../CRT/Algebraic/Deformation/Lifting/JetFiltration.lean#L36), [`jet_increments`](../CRT/Algebraic/Deformation/Lifting/JetFiltration.lean#L63), [`jetNullity_profile`](../CRT/Algebraic/Deformation/Lifting/JetFiltration.lean#L75), [`jet_block_count`](../CRT/Algebraic/Deformation/Lifting/JetFiltration.lean#L83)
+* [`intrinsicPencilTor`](../CRT/Algebraic/Deformation/Lifting/PencilLifts.lean#L16), [`pencil_lifts_iff`](../CRT/Algebraic/Deformation/Lifting/PencilLifts.lean#L24)
+* [`four_matrix_profiles`](../CRT/Algebraic/Deformation/Lifting/JetExamples.lean#L43), [`mixed_matrix_profiles`](../CRT/Algebraic/Deformation/Lifting/JetExamples.lean#L53)
+* [`scalar_on_separated`](../CRT/Algebraic/Deformation/Lifting/SeparatingSlice.lean#L114)
+* [`Separates`](../CRT/Algebraic/Deformation/Lifting/JointSeparation.lean#L17), [`PairTest`](../CRT/Algebraic/Deformation/Lifting/JointSeparation.lean#L22), [`joint_pair_tests`](../CRT/Algebraic/Deformation/Lifting/JointSeparation.lean#L91), [`separated_joint_iff`](../CRT/Algebraic/Deformation/Lifting/JointSeparation.lean#L103), [`separated_border_exact`](../CRT/Algebraic/Deformation/Lifting/JointSeparation.lean#L130)
+* [`commute`](../CRT/Algebraic/Deformation/Lifting/CommutingFork.lean#L52), [`pair_border`](../CRT/Algebraic/Deformation/Lifting/CommutingFork.lean#L116), [`minimum`](../CRT/Algebraic/Deformation/Lifting/CommutingFork.lean#L75)
+
+### Subsequential Fourier rigidity
+
+* [`sharp_row_profile`](../CRT/Algebraic/Deformation/Lifting/SharpRow.lean#L84)
+* [`gate_profile`](../CRT/Algebraic/Deformation/Lifting/SharpConstant.lean#L21)
+* [`Frame`](../CRT/Algebraic/Deformation/Lifting/FourierFrame.lean#L61), [`Realizes`](../CRT/Algebraic/Deformation/Lifting/FourierFrame.lean#L73), [`finite_frame`](../CRT/Algebraic/Deformation/Lifting/FourierFrame.lean#L79)
+* [`Optimal`](../CRT/Algebraic/Deformation/Lifting/FourierScale.lean#L15), [`scale`](../CRT/Algebraic/Deformation/Lifting/FourierScale.lean#L46), [`positive`](../CRT/Algebraic/Deformation/Lifting/FourierScale.lean#L62), [`cubic`](../CRT/Algebraic/Deformation/Lifting/FourierScale.lean#L89), [`exists_correction`](../CRT/Algebraic/Deformation/Lifting/FourierScale.lean#L118)
+* [`envelope`](../CRT/Algebraic/Deformation/Lifting/FourierCluster.lean#L33), [`Cluster`](../CRT/Algebraic/Deformation/Lifting/FourierCluster.lean#L43), [`extract`](../CRT/Algebraic/Deformation/Lifting/FourierCluster.lean#L48), [`moment_identity`](../CRT/Algebraic/Deformation/Lifting/FourierCluster.lean#L64)
+* [`readout`](../CRT/Algebraic/Deformation/Lifting/FourierCluster.lean#L99), [`moments`](../CRT/Algebraic/Deformation/Lifting/FourierCluster.lean#L111), [`rigidity`](../CRT/Algebraic/Deformation/Lifting/FourierCluster.lean#L142), [`pivot_limit`](../CRT/Algebraic/Deformation/Lifting/FourierCluster.lean#L152)
+* [`raw_error`](../CRT/Algebraic/Deformation/Lifting/FourierInverse.lean#L53), [`rows`](../CRT/Algebraic/Deformation/Lifting/FourierInverse.lean#L80), [`inverses`](../CRT/Algebraic/Deformation/Lifting/FourierInverse.lean#L86)
+* [`attained`](../CRT/Algebraic/Deformation/Lifting/OptimalFourier.lean#L18), [`asymptotic_fourier`](../CRT/Algebraic/Deformation/Lifting/OptimalFourier.lean#L30)

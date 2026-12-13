@@ -18,21 +18,19 @@ theorem sharpFactor_nonneg (n : ℕ) {ε : ℝ} (he : 0 ≤ ε) : 0 ≤ sharpFac
   dsimp
   positivity
 
-private theorem gate_last (hn : 2 ≤ n) (p : TupleProgram (n+n) n (Fin n))
+theorem gate_profile (hn : 2 ≤ n) (p : TupleProgram (n+n) n (Fin n))
     (hp : ∀ (a : Fin n → ℂ), ‖a‖ = 1 → (observed p a).rank ≤ 2 → 1/2 ≤ ‖a ⟨0,by omega⟩‖)
     (hs : 2*n*err p ≤ 1) (hb : tailBound n (err p) < 1)
     (a : Fin n → ℂ) (f g : Polynomials (n+n))
     (hq : part p 2 a = homogeneousComponent 1 f * homogeneousComponent 1 g)
-    (B : ℝ) (hf : ∀ i, ‖linearPart f i‖ ≤ B) (hg : ∀ i, ‖linearPart g i‖ ≤ B) :
-    (1-4*n*err p)*‖a ⟨n-1,by omega⟩‖ ≤ B^2 * lastBound n (err p) := by
+    (B : ℝ) (hf : ∀ i, ‖linearPart f i‖ ≤ B) (hg : ∀ i, ‖linearPart g i‖ ≤ B) (ha : a ≠ 0) :
+    let w := (‖a‖ : ℂ)⁻¹ • a
+    let z : Fin n := ⟨0,by omega⟩
+    let r := w ⟨1,by omega⟩ / w z
+    (1-4*n*err p)*‖a‖ ≤ B^2 ∧ ‖a ⟨n-1,by omega⟩‖ ≤ ‖a‖ * lastBound n (err p) ∧
+    ‖w z‖ = 1 ∧ ‖r‖^n ≤ sharpFactor n (err p) * err p ∧
+    ∀ j : Fin n, ‖w j - r^j.val * w z‖ ≤ recurrenceCost n * err p := by
   have hε : 0 ≤ err p := dist_nonneg
-  have hl : 0 ≤ lastBound n (err p) := by
-    have := sharpFactor_nonneg n hε
-    unfold lastBound recurrenceCost
-    positivity
-  by_cases ha : a = 0
-  · rw [ha,Pi.zero_apply,norm_zero,mul_zero]
-    exact mul_nonneg (sq_nonneg _) hl
   let s := (‖a‖ : ℂ)⁻¹
   let w := s • a
   let F := s • slopes n f
@@ -52,7 +50,7 @@ private theorem gate_last (hn : 2 ≤ n) (p : TupleProgram (n+n) n (Fin n))
     rw [he,Matrix.smul_apply,smul_eq_mul,hh]
     simp only [F,G,Pi.smul_apply,smul_eq_mul]
     ring
-  obtain ⟨hz,ht⟩ := sharp_row hn p w hw (hp w hw hr') hr' F G hD hs hb
+  obtain ⟨hz,ht,hsharp,hrc⟩ := sharp_row_profile hn p w hw (hp w hw hr') hr' F G hD hs hb
   let z : Fin n := ⟨0,by omega⟩
   let x : Blocks n := .inl z
   let y : Blocks n := .inr z
@@ -81,6 +79,24 @@ private theorem gate_last (hn : 2 ≤ n) (p : TupleProgram (n+n) n (Fin n))
   rw [le_inv_mul_iff₀ hnz,mul_comm] at h₀
   change ‖s*a ⟨n-1,by omega⟩‖ ≤ _ at ht
   rw [norm_mul,hs',inv_mul_le_iff₀ hnz] at ht
+  exact ⟨h₀,ht,hz,hsharp,hrc⟩
+
+private theorem gate_last (hn : 2 ≤ n) (p : TupleProgram (n+n) n (Fin n))
+    (hp : ∀ (a : Fin n → ℂ), ‖a‖ = 1 → (observed p a).rank ≤ 2 → 1/2 ≤ ‖a ⟨0,by omega⟩‖)
+    (hs : 2*n*err p ≤ 1) (hb : tailBound n (err p) < 1)
+    (a : Fin n → ℂ) (f g : Polynomials (n+n))
+    (hq : part p 2 a = homogeneousComponent 1 f * homogeneousComponent 1 g)
+    (B : ℝ) (hf : ∀ i, ‖linearPart f i‖ ≤ B) (hg : ∀ i, ‖linearPart g i‖ ≤ B) :
+    (1-4*n*err p)*‖a ⟨n-1,by omega⟩‖ ≤ B^2 * lastBound n (err p) := by
+  have hε : 0 ≤ err p := dist_nonneg
+  have hl : 0 ≤ lastBound n (err p) := by
+    have := sharpFactor_nonneg n hε
+    unfold lastBound recurrenceCost
+    positivity
+  by_cases ha : a = 0
+  · rw [ha,Pi.zero_apply,norm_zero,mul_zero]
+    exact mul_nonneg (sq_nonneg _) hl
+  obtain ⟨h₀,ht,_⟩ := gate_profile hn p hp hs hb a f g hq B hf hg ha
   by_cases h : 0 ≤ 1-4*n*err p
   · apply (mul_le_mul_of_nonneg_left ht h).trans
     rw [← mul_assoc]

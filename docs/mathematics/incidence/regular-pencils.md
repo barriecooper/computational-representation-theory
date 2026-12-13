@@ -52,6 +52,26 @@ In size four a nonzero square-zero second slice has exact cost three and
 border cost two. The independent collision construction cancels opposite
 poles on two planes. See also the [jet profiles](diamond-specialization.md#pencil-jets).
 
+## Testing all centers
+
+The [intrinsic jet comparison](diamond-specialization.md#intrinsic-cycles-and-liftability)
+turns the border criterion into a dimension test on the actual pencil.
+Write $d_m(z)=\dim\ker(B-zI)^m$, including $d_0(z)=0$.
+If the characteristic polynomial is $h^2$, let $s_z$ be the order of
+$z$ in $h$. At every length the dimension is at most $2s_z$.
+The maximum generalized eigenspace has precisely that dimension by
+Mathlib’s characteristic multiplicity theorem. The primary spaces at
+distinct centers are independent and together span the ambient space.
+
+The border minimum is $t$ exactly when a monic half of degree $t$ exists
+and $d_{s_z}(z)=2s_z$ for every $z$. To see necessity, factor
+$h=(X-z)^{s_z}q$. For a primary vector killed by $(B-zI)^k$, Bézout for
+$q$ and $(X-z)^k$ removes $q$ from the annihilation equation. Conversely,
+dimension equality fills every primary space, so $h(B)$ kills their span.
+The exact test asks for even characteristic multiplicities and saturation
+at length one. Collect bases of the eigenspaces in two equally indexed
+halves to obtain a paired basis. Neither test needs a Jordan basis.
+
 ## Why pairwise tests miss a joint obstruction
 
 Take $I,E_{12},E_{23}$ in size six, indexing from one. The flattening ranks
@@ -66,6 +86,49 @@ matrix unit separately, giving border four. For exact cost, pivot on two
 independent columns of the matrix-unit output weights. Eliminating those
 columns from the identity slice leaves a unit triangular matrix, requiring
 three more gates. Splitting the identity into three planes attains five.
+
+## A separating slice
+
+Normalize by an invertible contraction. Suppose one normalized combination
+$A$ has exactly $t$ distinct eigenvalues $a_i$ and each characteristic
+multiplicity is at most two. This permits defective eigenvalues initially.
+On this chart joint border cost $t$ implies exact cost $t$. Equivalently
+one can check commutation with $A$ and the regular polynomial test for
+**every** normalized direction. Commutation follows in closure from the
+adjugate identity. The polynomial test on $A$ gives length-one saturation
+because the half has only simple roots.
+
+Here is why the other slices are scalar on those same planes.
+For a commuting slice $B$, each eigenspace of $A$ is invariant. Choose
+one eigenvector of the restricted $B$ there, with value $b_i$. For small
+nonzero $x$, the numbers $u_i=a_i+xb_i$ are distinct and every matrix
+$(a_i-u_j)I+xB$ for $i\ne j$ is invertible by continuity at zero.
+An annihilator of $A+xB$ of degree $t$ has every $u_i$ as a root by the chosen
+vectors. On plane $i$, all factors except the one at $u_i$ are injective.
+Canceling them leaves $A+xB=u_i I$ there. Thus $B=b_i I$ on the entire
+plane. Applying this to every output gives one paired basis and the
+existing mixed compiler.
+
+### A commuting counterexample without separation
+
+In size four take $I,X=E_{13},Y=E_{14}$, with indices starting at one.
+All products of two of $X,Y$ vanish, so all combinations commute.
+Every two-output restriction has border cost at most two. Joint border
+cost is exactly three by output independence and the construction below.
+In particular this example fails the joint output rank bound.
+
+Let $P,Q$ project onto the first and last two coordinates respectively.
+Adding a linear combination of $X,Y$ to a multiple of $P$ uses only the
+first two rows, and doing so to a multiple of $Q$ uses only the last two
+columns. For two directions with identity coefficients $a,b$, perturb
+$a$ if necessary to make it nonzero and use diagonal coefficient columns
+$(a,b)$ and $(a,b+z)$ for $z\ne0$. Interpolate the two desired columns
+of $X,Y$ coefficients in this basis. Both matrices have rank at most two,
+and the resulting outputs converge even if the original directions were
+singular. For the joint upper bound use $zP+X,zQ+Y,-X-Y$. Their sum
+divided by $z$ gives the identity and the first two generators tend to
+$X,Y$. All three rank bounds hold before taking limits. This leaves the
+general repeated-character and singular cases open.
 
 ## Sharp full coefficient error
 
@@ -102,8 +165,46 @@ This leaves integer rounding and higher components unconstrained.
 For nodes and weights in the closed unit disk, zero weighted moments
 through degree $n-2$ and last moment $n$ force a rotated regular polygon,
 unit weights with $a_j z_j^{n-1}=1$, and the Fourier inverse.
-Extracting these limits from optimal programs and proving convergence
-of their rescaled readouts remain open.
+
+## Limits of optimal programs
+
+Consider any sequence of unrestricted programs in this model with
+integer heights $M\to\infty$ and actual errors $\varepsilon$ attaining
+the displayed leading constant asymptotically. Exact minimizers give
+examples by compactness. Put $r=\varepsilon^{1/n}$. Eventually $r$ is positive,
+and $M^3r^{n-1}\to 1/n$, so $\varepsilon M^3\to0$.
+
+Let $U$ be the raw readout and $A$ the corrected matrix whose rows give
+quadratic products. The finite estimates give invertibility, nonzero
+pivots $c_j=A_{j0}$ and $UA=I+O_n(\varepsilon M^3)$ entrywise.
+Write $C=\operatorname{diag}(c_j)$ and $D=\operatorname{diag}(r^k)$,
+with $0\le k\le n-1$. For $W=C^{-1}AD^{-1}$ set
+
+$$
+z_j=\frac{A_{j1}}{r c_j},\qquad
+\alpha_j=\frac{U_{n-1,j}c_j}{M^3}.
+$$
+
+The pivot bound gives $|\alpha_j|\le |c_j|/M^2\le 1+o(1)$.
+The sharp row estimate directly gives $|z_j|^n\le 1+o(1)$.
+The recurrence gives $W_{jk}=z_j^k+O_n(r^{n-k})$ uniformly over gates.
+The nodes and weights therefore have a common convergent subsequence.
+Along **any** such subsequence use
+
+$$
+\sum_j\alpha_j W_{jk}
+=\frac{(UA)_{n-1,k} r^{n-1-k}}{M^3r^{n-1}}.
+$$
+
+The limits are zero below the last degree and $n$ there. Moment rigidity
+applies, and unit limiting weights squeeze every $|c_j|/M^2$ to one.
+Only now substitute $U^{-1}$ for $A$. The entrywise correction is bounded
+by $O_n(\varepsilon M^2)$ before scaling and $O_n(r^{n-k})$ afterwards.
+Both normalized matrices tend to the same invertible node matrix.
+Continuity of inversion gives the Fourier inverse as the common limit
+of $DUC$ and $DA^{-1}C$. The subsequence may select a phase and ordering.
+There is no claim of a unique global orientation, program syntax, rate
+of convergence or simulation at the same integer cap.
 
 ## Sources
 
@@ -117,3 +218,10 @@ and [equality analysis](https://github.com/barriecooper/computational-representa
 also records the earlier Dot W quartic fallback. Its paper bound
 $1/(32768M^{10})$ is weaker than the checked order $M^{-6}$.
 Its intermediate constants remain unchecked.
+
+[Issue #289](https://github.com/barriecooper/computational-representation-theory/issues/289)
+continues the Codex paper arguments on
+[direct comparison](https://github.com/barriecooper/computational-representation-theory/pull/288#issuecomment-7680703214)
+and [limiting moments](https://github.com/barriecooper/computational-representation-theory/pull/288#issuecomment-7680694138).
+The [new statement index](../../../lean/statements/incidence.md#intrinsic-jets-and-optimal-programs)
+also covers separation and the commuting example.

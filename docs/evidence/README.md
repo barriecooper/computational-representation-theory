@@ -638,3 +638,16 @@ The [jet comparison](../mathematics/incidence/diamond-specialization.md#pencil-j
 uses a specified cyclic splitting. Fourier rigidity assumes limiting moments.
 The [statement index](../../lean/statements/incidence.md#regular-pencils-and-sharp-approximation)
 separates these implications from the unconditional cost results.
+
+### Intrinsic jets and optimal programs
+
+[Issue #289](https://github.com/barriecooper/computational-representation-theory/issues/289)
+uses [actual tensor cycles and lift maps](../mathematics/incidence/diamond-specialization.md#intrinsic-cycles-and-liftability)
+for the [regular two-slice tests](../mathematics/incidence/regular-pencils.md#testing-all-centers).
+The [joint result](../mathematics/incidence/regular-pencils.md#a-separating-slice)
+requires a separating anchor. The commuting control passes every pair
+test but violates the output rank bound. The [Fourier result](../mathematics/incidence/regular-pencils.md#limits-of-optimal-programs)
+derives the moment hypotheses for arbitrary sequences saturating the sharp
+constant and proves subsequential convergence for both scaled readouts.
+The [statement index](../../lean/statements/incidence.md#intrinsic-jets-and-optimal-programs)
+links the proofs, scope conditions and controls.

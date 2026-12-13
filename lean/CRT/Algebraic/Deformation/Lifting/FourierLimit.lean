@@ -52,7 +52,7 @@ theorem error_cubic_decay (n : ℕ) (hn : 2 ≤ n) :
   field_simp
   ring
 
-private theorem sharpFactor_limit (n : ℕ) (hn : 2 ≤ n) {E : ℕ → ℝ}
+theorem sharpFactor_limit (n : ℕ) (hn : 2 ≤ n) {E : ℕ → ℝ}
     (he : Tendsto E atTop (𝓝 0)) :
     Tendsto (fun i => tailBound n (E i)) atTop (𝓝 0) ∧
     Tendsto (fun i => sharpFactor n (E i)) atTop (𝓝 1) := by

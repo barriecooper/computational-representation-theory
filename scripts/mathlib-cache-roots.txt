@@ -41,3 +41,6 @@ Mathlib.RingTheory.AdjoinRoot
 Mathlib.Algebra.Field.Rat
 Mathlib.Tactic.Linarith
 Mathlib.Tactic.NormNum
+Mathlib.LinearAlgebra.TensorProduct.Quotient
+Mathlib.LinearAlgebra.Eigenspace.Zero
+Mathlib.LinearAlgebra.Eigenspace.Triangularizable
