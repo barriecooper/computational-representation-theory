@@ -14,6 +14,7 @@ How do pieces of a computation fit together, and when can a chosen solution exte
 
 How does a domain or gate set change the least cost of a function?
 
+- [Regular pencils and sharp approximation](incidence/regular-pencils.md) compares exact and border budgets and computes a full coefficient error limit.
 - [The exact local and global power gap](eml/README.md#two-local-gates-and-three-global-gates-for-x8) gives the model and checked result.
 - [Principal exp-minus-log disk powers](eml/principal-power-domains.md) explains the separate branch restriction and disk bounds.
 - [Maximal admissible domains](eml/maximal-mel-domains.md) follows the domains of logarithmic power witnesses. [Exact MEL gap](../../lean/statements/incidence.md#connected-multiplication-exponential-logarithm-gap) · [Checked exp-minus-log (EML) statements](../../lean/statements/eml.md)

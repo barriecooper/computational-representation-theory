@@ -641,3 +641,42 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 * [ShiftedPivots](../CRT/Examples/Complexity/ShiftedPivots.lean)
   proves `overlap`, `implements`, `total`, `budget`, `stored` and `controls`
   for exact rational readings in two coordinates.
+
+
+## Regular pencils and sharp approximation
+
+[Proof guide and scope](../../docs/mathematics/incidence/regular-pencils.md)
+
+### Mixed coefficient cost
+
+* [`regular_budget_lower`](../CRT/Algebraic/Deformation/Lifting/ExactPencil.lean#L102), [`exact_regular_iff`](../CRT/Algebraic/Deformation/Lifting/ExactPencil.lean#L56)
+* [`complete_direction`](../CRT/Algebraic/Deformation/Lifting/PencilTransport.lean#L16), [`regular_exact_pencil`](../CRT/Algebraic/Deformation/Lifting/PencilTransport.lean#L61), [`regular_border_pencil_iff`](../CRT/Algebraic/Deformation/Lifting/PencilTransport.lean#L87)
+* [`border_regular_pencil`](../CRT/Algebraic/Deformation/Lifting/BorderPencil.lean#L52)
+* [`adjugate_criterion`](../CRT/Algebraic/Deformation/Lifting/RegularPencil.lean#L49)
+* [`pencilPresentation`](../CRT/Algebraic/Deformation/Lifting/PencilPresentation.lean#L115), [`pencilConst_action`](../CRT/Algebraic/Deformation/Lifting/PencilPresentation.lean#L43), [`pencil_annihilator`](../CRT/Algebraic/Deformation/Lifting/PencilPresentation.lean#L134)
+* [`eigenplane`](../CRT/Algebraic/Deformation/Lifting/PlaneSelection.lean#L61)
+* [`plane_quotient`](../CRT/Algebraic/Deformation/Lifting/PlaneQuotient.lean#L72)
+* [`extend_border`](../CRT/Algebraic/Deformation/Lifting/PlaneDegeneration.lean#L102), [`border_of_annihilator`](../CRT/Algebraic/Deformation/Lifting/PlaneDegeneration.lean#L134)
+* [`four_border_iff`](../CRT/Algebraic/Deformation/Lifting/FourPencil.lean#L68), [`square_zero_gap`](../CRT/Algebraic/Deformation/Lifting/FourPencil.lean#L102)
+
+### Joint tests
+
+* [`joint_border_identity`](../CRT/Algebraic/Deformation/Lifting/JointPencil.lean#L13), [`chain_exact_lower`](../CRT/Algebraic/Deformation/Lifting/JointPencil.lean#L80), [`chain_exact_five`](../CRT/Algebraic/Deformation/Lifting/JointPencil.lean#L160), [`chain_border_four`](../CRT/Algebraic/Deformation/Lifting/JointPencil.lean#L176)
+* [`chain_border_lower`](../CRT/Algebraic/Deformation/Lifting/ChainControls.lean#L123), [`chainSlices_flattening_ranks`](../CRT/Algebraic/Deformation/Lifting/ChainControls.lean#L13), [`chain_flag`](../CRT/Algebraic/Deformation/Lifting/ChainControls.lean#L54), [`chain_common_divisor`](../CRT/Algebraic/Deformation/Lifting/ChainControls.lean#L103)
+* [`chain_pair_border`](../CRT/Algebraic/Deformation/Lifting/ChainRestrictions.lean#L64)
+
+### Full coefficients and conditional moment rigidity
+
+* [`truncated_fourier_bound`](../CRT/Algebraic/Deformation/Lifting/FourierBound.lean#L13), [`truncated_unrestricted_fourier_bound`](../CRT/Algebraic/Deformation/Lifting/FourierBound.lean#L41)
+* [`mixed_wedge_bound`](../CRT/Algebraic/Deformation/Lifting/SharpMinor.lean#L24)
+* [`sharp_row`](../CRT/Algebraic/Deformation/Lifting/SharpRow.lean#L84)
+* [`finite_sharp_lower`](../CRT/Algebraic/Deformation/Lifting/SharpConstant.lean#L93)
+* [`full_error_limit`](../CRT/Algebraic/Deformation/Lifting/FourierLimit.lean#L133), [`parallel_error_limit`](../CRT/Algebraic/Deformation/Lifting/FourierLimit.lean#L153)
+* [`compile_quadratic`](../CRT/Algebraic/Deformation/Lifting/QuadraticCompiler.lean#L75)
+* [`controlled_quadratic`](../CRT/Algebraic/Deformation/Lifting/ControlledReadout.lean#L100)
+* [`fourier_moment_rigidity`](../CRT/Algebraic/Deformation/Lifting/FourierMoments.lean#L91)
+
+### Presented modules and compatible chain lifts
+
+* [`away_kernel`](../CRT/Homological/Quivers/Results/Diamond/JetProfile.lean#L17), [`pencilJetTor`](../CRT/Homological/Quivers/Results/Diamond/JetProfile.lean#L72), [`jetProfile_dimension`](../CRT/Homological/Quivers/Results/Diamond/JetProfile.lean#L28), [`profile_recovers_blocks`](../CRT/Homological/Quivers/Results/Diamond/JetProfile.lean#L45), [`pencil_saturation`](../CRT/Homological/Quivers/Results/Diamond/JetProfile.lean#L94), [`four_profiles`](../CRT/Homological/Quivers/Results/Diamond/JetProfile.lean#L112)
+* [`torCycles_natural`](../CRT/Homological/Quivers/Results/Diamond/TorComparison.lean#L41)

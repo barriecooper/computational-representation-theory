@@ -221,6 +221,13 @@ public import CRT.Algebraic.Deformation.Lifting.FullWResources
 public import CRT.Algebraic.Deformation.Lifting.TruncatedMultiplication
 public import CRT.Algebraic.Deformation.Lifting.ParallelMultiplication
 public import CRT.Algebraic.Deformation.Lifting.PencilControls
+public import CRT.Algebraic.Deformation.Lifting.BorderPencil
+public import CRT.Algebraic.Deformation.Lifting.ExactPencil
+public import CRT.Algebraic.Deformation.Lifting.ChainControls
+public import CRT.Algebraic.Deformation.Lifting.PlaneCollision
+public import CRT.Algebraic.Deformation.Lifting.PencilTransport
+public import CRT.Algebraic.Deformation.Lifting.FourierLimit
+public import CRT.Algebraic.Deformation.Lifting.ControlledReadout
 public import CRT.Algebraic.Deformation.Lifting.ReflectedPairs
 public import CRT.Algebraic.Deformation.Lifting.SharpSequential
 public import CRT.Algebraic.Deformation.Lifting.SharpWHeight
@@ -240,4 +247,6 @@ public import CRT.Homological.Quivers.Results.Diamond.SharedTerminal
 public import CRT.Homological.Quivers.Results.Diamond.TerminalResolution
 public import CRT.Homological.Quivers.Results.Diamond.ActionTor
 public import CRT.Homological.Quivers.Results.Diamond.JetAction
+public import CRT.Homological.Quivers.Results.Diamond.JetProfile
+public import CRT.Homological.Quivers.Results.Diamond.TorComparison
 public import CRT.Examples.Foundations.Presentations.SingularSelection

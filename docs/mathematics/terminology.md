@@ -158,6 +158,10 @@ An incompatibility ruling out a lift or construction under specified rules. A mi
 
 Linear combinations of directed paths, including one length-zero path per vertex. Multiplication concatenates composable paths and is zero for incompatible endpoints. A representation acts through the compositions of the arrow maps. [Register quivers and path actions](incidence/register-quiver-transfer.md)
 
+### Pencil
+
+A linear family of matrices. A two-slice pencil is regular here when some combination is invertible. [Normalization and mixed cost](incidence/regular-pencils.md#when-the-rank-bound-is-attained)
+
 ### Point cost
 
 The infimum of costs on open neighbourhoods of the point within the specified domain. [Lean `WitnessClass.pointCost`](../../lean/CRT/Representations/Sections/IntrinsicCost.lean#L70)

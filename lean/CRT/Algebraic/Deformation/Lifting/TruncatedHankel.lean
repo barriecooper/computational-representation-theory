@@ -136,25 +136,17 @@ private theorem approximate_geometric (f : ℕ → ℂ) (ratio : ℂ) (E : ℝ)
         exact add_le_add (h j hjn) (mul_le_mul hratio (ih hjn.le) (norm_nonneg _) (by norm_num))
       _ = _ := by rw [pow_succ]; ring
 
-/-- With a normalized leading pivot, the truncated Hankel recurrence
-yields the last-weight exponent. The constants depend only on length. -/
-theorem truncatedHankel_last_weight_of_pivot (n : ℕ) (hn : 2 ≤ n) :
-    ∃ C : ℝ, 0 < C ∧ ∀ (a : Fin n → ℂ) (D : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℂ)
-      (δ : ℝ), 0 ≤ δ → δ ≤ 1 → ‖a‖ ≤ 1 →
-      1/2 ≤ ‖a ⟨0,by omega⟩‖ → D.rank ≤ 2 →
-      (∀ u v, ‖truncatedDilation a u v-D u v‖ ≤ δ) →
-      ‖a ⟨n-1,by omega⟩‖ ≤ C*δ^((n-1 : ℝ)/n) := by
-  let θ : ℝ := (n-1 : ℝ)/n
-  have hnR : (2 : ℝ) ≤ n := by exact_mod_cast hn
-  have hθ : 0 < θ := div_pos (by linarith) (by linarith)
-  have hθ₁ : θ ≤ 1 := by
-    dsimp [θ]
-    rw [div_le_iff₀ (by positivity)]
-    linarith
+/-- Uniform recurrence up to and including the first zero-extended coefficient. -/
+theorem truncatedHankel_recurrence (n : ℕ) (hn : 2 ≤ n)
+    (a : Fin n → ℂ) (D : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℂ)
+    (δ : ℝ) (hδ : 0 ≤ δ) (hδ₁ : δ ≤ 1) (ha : ‖a‖ ≤ 1)
+    (h0 : 1/2 ≤ ‖a ⟨0,by omega⟩‖) (hr : D.rank ≤ 2)
+    (he : ∀ u v, ‖truncatedDilation a u v-D u v‖ ≤ δ) :
+    let ratio := a ⟨1,by omega⟩ / a ⟨0,by omega⟩
+    ‖ratio‖^n ≤ 2^n*576*δ ∧
+    ∀ j ≤ n, ‖truncatedWeight a j - ratio^j * truncatedWeight a 0‖ ≤
+      (2^j : ℝ)*(288*δ) - 288*δ := by
   let K : ℝ := (2 : ℝ)^n*576
-  have hK : 0 < K := by positivity
-  refine ⟨K^θ+K, by positivity, ?_⟩
-  intro a D δ hδ hδ₁ ha h0 hr he
   let z : Fin n := ⟨0,by omega⟩
   let i : Fin n := ⟨1,by omega⟩
   let f := truncatedWeight a
@@ -190,6 +182,35 @@ theorem truncatedHankel_last_weight_of_pivot (n : ℕ) (hn : 2 ≤ n) :
     have hb := mul_le_mul_of_nonneg_left h0 (pow_nonneg (norm_nonneg ratio) n)
     dsimp [K]
     linarith only [hh,hb,hδ]
+  exact ⟨hration,hrec⟩
+
+/-- With a normalized leading pivot, the truncated Hankel recurrence
+yields the last-weight exponent. The constants depend only on length. -/
+theorem truncatedHankel_last_weight_of_pivot (n : ℕ) (hn : 2 ≤ n) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (a : Fin n → ℂ) (D : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℂ)
+      (δ : ℝ), 0 ≤ δ → δ ≤ 1 → ‖a‖ ≤ 1 →
+      1/2 ≤ ‖a ⟨0,by omega⟩‖ → D.rank ≤ 2 →
+      (∀ u v, ‖truncatedDilation a u v-D u v‖ ≤ δ) →
+      ‖a ⟨n-1,by omega⟩‖ ≤ C*δ^((n-1 : ℝ)/n) := by
+  let θ : ℝ := (n-1 : ℝ)/n
+  have hnR : (2 : ℝ) ≤ n := by exact_mod_cast hn
+  have hθ : 0 < θ := div_pos (by linarith) (by linarith)
+  have hθ₁ : θ ≤ 1 := by
+    dsimp [θ]
+    rw [div_le_iff₀ (by positivity)]
+    linarith
+  let K : ℝ := (2 : ℝ)^n*576
+  have hK : 0 < K := by positivity
+  refine ⟨K^θ+K, by positivity, ?_⟩
+  intro a D δ hδ hδ₁ ha h0 hr he
+  let z : Fin n := ⟨0,by omega⟩
+  let i : Fin n := ⟨1,by omega⟩
+  let f := truncatedWeight a
+  let ratio := a i / a z
+  have hf0 : f 0 = a z := by simp [f,truncatedWeight,z,show 0 < n by omega]
+  have hza : ‖a z‖ ≤ 1 := (norm_le_pi_norm a z).trans ha
+  obtain ⟨hration,hrec⟩ := truncatedHankel_recurrence n hn a D δ hδ hδ₁ ha h0 hr he
+  change ‖ratio‖^n ≤ K*δ at hration
   have hratiolast : ‖ratio‖^(n-1) ≤ K^θ*δ^θ := by
     have hh := Real.rpow_le_rpow (pow_nonneg (norm_nonneg ratio) n) hration hθ.le
     rw [← Real.rpow_natCast_mul (norm_nonneg ratio), Real.mul_rpow hK.le hδ] at hh
