@@ -40,8 +40,16 @@ See [verification by revision](../evidence/README.md#find-the-evidence) for the 
 
 For reuse in a formalisation template, trial a named claim and semantic-bridge record, an isolated audit fixture with both acceptance and rejection cases, and a check that a newly supplied source reaches the intended verification target. For the formalisation study, record tool-assisted proof checks, hypothesis review and independent reproduction as separate observations. Include a degenerate case and a known-negative example when the claim warrants them. These are proposals for separate review. Environment provenance remains tracked in [Issue #235](https://github.com/barriecooper/computational-representation-theory/issues/235).
 
+## Maintaining the reading routes
+
+Give each document an audience and purpose. Introduce concepts before the reader relies on them. A specialist note may name its prerequisites and link to an explanation. Expand acronyms and identify the model, notation and scope on independently entered pages.
+
+Maintain each result in one thematic note. Use the introduction for the motivating argument, the overview for connections between subjects and the directory for links. When a result changes, update its explanation and check existing routes to it. Add a glossary entry only when a term needs clarification. Keep version history in release notes and revision-specific checks in evidence. Preserve meaningful anchors when consolidating pages.
+
+Before review, follow the intended entry routes and check that each deeper link adds detail. Verify formulas, first uses, model assumptions and exact statement links.
+
 ## Markdown mathematics
 
-Use a fenced `math` block with blank lines around displayed equations. Check the authenticated GitHub Preview or rendered file for the display, nearby prose and table formulas containing bars or pipes. When checking via the Markdown API, compare source displays with the math payload before typesetting it. A missing math node can leave the typesetter with zero errors. [Rendering evidence and examples](../research/issue-210/README.md#display-math-findings)
+Use a fenced `math` block with blank lines around displayed equations. Check the authenticated GitHub Preview or rendered file for the display, nearby prose and table formulas containing bars or pipes. When checking via the Markdown API, compare source displays with the math payload before typesetting it. A missing math node can leave the typesetter with zero errors. A hyphen next to an inline delimiter or a subscript containing an asterisk can make GitHub treat a formula as prose. Rephrase the sentence or use the [GitHub inline math syntax](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions) with backticks inside the dollar signs. Check norms, braces and matrix rows against the original expression. [Rendering evidence and examples](../research/issue-210/README.md#display-math-findings)
 
 [Documentation guide](../README.md) · [Repository home](../../README.md)
