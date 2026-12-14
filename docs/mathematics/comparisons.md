@@ -9,9 +9,12 @@ full-text verification here. Attempts to fetch arXiv PDFs returned HTTP 403.
 
 ## Multiplication and conditioning
 
-Alder and Strassen, *On the algorithmic complexity of associative algebras*,
+Alder and Strassen, [*On the algorithmic complexity of associative algebras*](https://doi.org/10.1016/0304-3975%2881%2990070-0),
 Theoretical Computer Science 15 (1981), 201–211, give the classical
-$2\dim A-t(A)$ lower bound with $t(A)$ counting maximal two-sided ideals.
+$2\dim A-t(A)$ lower bound for nonscalar multiplications and divisions,
+where $t(A)$ counts maximal two-sided ideals. Their model goes beyond
+separated bilinear algorithms. CRT proves its bound directly for affine
+product programs without division.
 The truncated local algebra has one such ideal. Interpolation supplies the
 matching bilinear algorithm. Compare Olli Niemitalo's
 [companion algebra discussion and lower bound](https://github.com/OlliNiemitalo/kernel-rank-lean/blob/439b6a4eebaff21af25325666564820602cea814/paper/main.tex#L344-L380)
@@ -51,7 +54,7 @@ the quotient and shear construction with moving spectrum.
 
 Gerstenhaber, *On dominance and varieties of commuting matrices*, Annals of
 Mathematics 73 (1961), 324–348, gives the commuting-pair benchmark.
-Compare also Landsberg and Michałek, *Abelian tensors*, J. Math. Pures
+Compare also Landsberg and Michałek, [*Abelian tensors*](https://doi.org/10.1016/j.matpur.2016.11.004), J. Math. Pures
 Appl. 108 (2017), 333–371, for commuting spaces and tensor border rank.
 Density results for commuting pairs do not enforce simultaneous scalar
 planes with multiplicity two. Abstract smoothing asks for a degeneration

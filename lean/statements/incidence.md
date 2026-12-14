@@ -522,9 +522,14 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 
 ### Truncated multiplication
 
-* [`truncated_exact_minimum`](../CRT/Algebraic/Deformation/Lifting/TruncatedMultiplication.lean#L543), `truncated_box_exact_lower`,
-  [`truncated_border_minimum`](../CRT/Algebraic/Deformation/Lifting/TruncatedMultiplication.lean#L218) and `truncated_two_is_W` certify full
-  unrestricted exact and border costs and the dual-number case.
+* [`truncated_exact_minimum`](../CRT/Algebraic/Deformation/Lifting/TruncatedMultiplication.lean#L543)
+  uses polynomial equality. For a $t$-product competitor,
+  [`truncated_box_exact_lower`](../CRT/Algebraic/Deformation/Lifting/TruncatedMultiplication.lean#L798)
+  requires both $2\le 2^{\mathrm{ambient}}$ and $2^t\le 2^{\mathrm{ambient}}$
+  so the box contains the whole support.
+* [`truncated_border_minimum`](../CRT/Algebraic/Deformation/Lifting/TruncatedMultiplication.lean#L218)
+  needs only $2\le 2^{\mathrm{ambient}}$ for closure in the box.
+  `truncated_two_is_W` identifies the dual-number case.
 * `truncated_mixed_lower`, `truncated_three_mixed_minimum`,
   `truncated_four_mixed_minimum` and [`truncated_mixed_border_minimum`](../CRT/Algebraic/Deformation/Lifting/TruncatedMultiplication.lean#L875)
   cover the actual mixed projection.

@@ -26,8 +26,17 @@ keeps only $x_i y_j$. For positive $n$ the checked minima are
 
 | Observation | Exact | Euclidean border |
 | --- | --- | --- |
-| Full, common coefficient box retaining quadratics | $2n-1$ | $n$ |
+| Full output | $2n-1$ for polynomial equality | $n$ in any fixed coefficient box retaining quadratics |
 | Mixed | $n-1+\lceil n/2\rceil$ | $n$ |
+
+The box size matters differently in the two columns. For a competitor with
+$t$ products, the degree can reach $2^t$. To deduce the exact lower bound
+from agreement in a box, `truncated_box_exact_lower` assumes that the box
+retains quadratics and contains the entire possible support
+($2^t\le 2^{\mathrm{ambient}}$). Agreement on quadratics alone can hide
+higher terms. For the border minimum, $2\le 2^{\mathrm{ambient}}$ suffices
+because the lower bound uses only a quadratic minor and the approximating
+programs have purely quadratic outputs.
 
 Eliminate $n-1$ readout directions while retaining the last output pivot.
 The remaining contraction has invertible anti-triangular mixed matrix.
