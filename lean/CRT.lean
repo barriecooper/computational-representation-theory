@@ -5,6 +5,7 @@ public import CRT.Examples.Foundations.Presentations.CostExamples
 public import CRT.Examples.Foundations.Presentations.CompositionExample
 public import CRT.Examples.Representations.Unfolding.OperandDAGExamples
 public import CRT.Examples.Representations.Unfolding.UnfoldingExamples
+public import CRT.Representations.Sections.Marked
 public import CRT.Examples.Analytic.EML.Examples
 public import CRT.Examples.Analytic.EML.ScalarExamples
 public import CRT.Examples.Analytic.EML.ScaleExamples
@@ -41,6 +42,10 @@ public import CRT.Algebraic.Geometry.ProjectiveQuotients
 public import CRT.Algebraic.Deformation.Results.Minimal
 public import CRT.Algebraic.Deformation.Results.MinimalPath
 public import CRT.Algebraic.Deformation.Results.MinimalRanks
+public import CRT.Algebraic.Deformation.Batch
+public import CRT.Algebraic.Deformation.BatchMetric
+public import CRT.Algebraic.Deformation.Results.BatchWitness
+public import CRT.Algebraic.Deformation.Results.SlotEnergy
 public import CRT.Algebraic.Deformation.ParameterFamilies
 public import CRT.Algebraic.Deformation.Results.ZeroProductRanks
 public import CRT.Algebraic.Deformation.Results.QuiverSpecialization

@@ -46,6 +46,68 @@ Let $W=\mathop{\mathrm{span}}(1,x,y,x^2,xy)$. At either witness the readout vari
 
 Lean checks both inclusions of the image descriptions by expanding the actual slots and constructing directions for arbitrary coefficients in these row spaces. In the later row the cubic generators are $Rx$ and $Ry$. The coefficients of $x^3$ and $x^2y$ separate them by a triangular system. The earlier row at the mixed witness gains $y^2$ from the first left-operand direction. Coefficients of the remaining monomials prove independence. Counting all operand and readout slots gives $2(3+4)+2\cdot5=24$ and rank-nullity gives the kernel dimensions. The kernels are therefore not linearly isomorphic, so these two-term complexes cannot be quasi-isomorphic even after forgetting how their images sit in the same output space. The degree-four binary target has 15 monomials per component and dimension 30. Its two cokernel dimensions are 17 and 16. These dimension statements use the bounded target. [Checked rank and quotient calculations](../../../lean/CRT/Algebraic/Deformation/Results/MinimalRanks.lean)
 
+## What can a finite batch detect?
+
+Fix the program shape and vary all its complex slots. For a batch $Z$ of
+inputs in $\mathbb C^r$, let $S_Z$ evaluate every output on those inputs.
+The realization $\rho$ and its first variation factor through the same
+degree box, with $b=2^t$ for $t$ products. Evaluating the constant and
+linear parts of the dual output gives $S_Z\rho$ and $J_Z=S_ZJ_P$.
+Consequently no batch increases rank. A product grid with $b+1$ distinct
+complex numbers per axis separates the box by polynomial interpolation.
+It attains the **maximum** batch rank and preserves every lift fibre over
+a sampled polynomial target. The grid need not be smallest.
+[Checked evaluation and rank](../../../lean/CRT/Algebraic/Deformation/Batch.lean)
+
+For the two minimal witnesses, the [same 25 inputs](../../../lean/CRT/Algebraic/Deformation/Results/BatchWitness.lean)
+give identical observed values but ranks 13 and 14. They still distinguish
+the lift of $(y^2,0)$ through the mixed witness from its obstruction at the
+square witness. The kernel dimensions remain 11 and 10. The cokernel
+dimensions 17 and 16 are relative to the 30-dimensional image of the
+degree box. The full 50-entry table has another 20 dimensions of
+interpolation constraints. First-order separation leaves the ramified
+path above intact.
+
+This is a polynomial analogue of the finite-batch functional dimension
+of Grigsby, Lindsey, Meyerhoff and Wu in [Functional dimension of feedforward ReLU neural networks](https://arxiv.org/abs/2209.04036)
+(Definition 4.12). Their definition uses batches of parametrically smooth
+inputs; the connection with the neural tangent kernel is developed in
+Section 6. See also the [research discussion](https://github.com/barriecooper/computational-representation-theory/issues/299).
+Lean checks algebraic jets. On paper the slot formulas are polynomial,
+so the dual linear term is also the complex derivative. Restricting both
+spaces to real scalars doubles the rank of this complex-linear map.
+A real ReLU comparison must instead specify inputs where evaluation is
+differentiable in the parameters. Neither smoothness at a kink nor a
+polynomial degree bound transfers to that model.
+
+### Equal rank and unequal repair costs
+
+Choose inner products on directions and observations, and write $A$
+for the matrix of $J_Z$ in those metric coordinates. The empirical
+tangent Gram operator $AA^*$ is the [Hodge operator with zero outgoing differential](../../../lean/CRT/Algebraic/Deformation/BatchMetric.lean).
+Its image is the attainable space and its kernel is $\ker A^*$.
+The shortest least-squares lift $u$ is perpendicular to $\ker A$ and
+$y-Au$ is the orthogonal obstruction. A positive lower gain $s$ on the
+kernel complement gives $s\lVert u\rVert\le\lVert y\rVert$.
+Likewise a fixed injective evaluation has a positive lower gain in
+finite dimensions. Exact lift feasibility survives sampling, while
+least-squares distances depend on the metric.
+
+For a [seven-slot example](../../../lean/CRT/Algebraic/Deformation/Results/SlotEnergy.lean)
+store $x\cdot 0$ and read out $x+a(x\cdot 0)$ with $a\ne0$.
+The product is deliberately redundant. All scales give the identity
+and the same attainable space. Only the slope of the second operand
+can supply the quadratic term. To lift $x^2$ its variation must be
+$1/a$, and setting every other variation to zero suffices. The minimum
+sum of squared slot moduli is therefore $1/|a|^2$, also on separating
+batches. Doubling the readout scale quarters this cost while increasing
+the size of that slot. This compares absolute parameter changes at
+marked realizations. It gives no improvement in input stability, bit
+precision or learning performance. For a network with shared parameters,
+the comparable experiment would keep parameter tying and a fixed
+parameter metric, then compare the cost of the same requested output
+change alongside batch ranks.
+
 ## Morphisms and scope
 
 The coefficient differential gives the two-term complex from coefficient directions to output directions. An actual differentiable coefficient map and an output map that intertwine evaluation give a commuting square after differentiation. Lean checks the case that selects or repeats readouts by an index map: the product block stays fixed and the same index map acts on readout coefficients and polynomial output directions. The square takes kernels to kernels and descends to the quotient of output directions by liftable directions. For a scalar matrix $A$, the actual transformed readouts are the corresponding linear combinations of affine readouts. Operand directions stay fixed and readout directions are multiplied by $A$. An inverse matrix gives linear equivalences on coefficients, outputs, kernels and obstruction quotients. [Checked readout combinations](../../../lean/CRT/Algebraic/Deformation/ReadoutMix.lean)

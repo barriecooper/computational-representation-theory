@@ -46,3 +46,6 @@ Mathlib.LinearAlgebra.Eigenspace.Zero
 Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 Mathlib.Analysis.Matrix.Normed
 Mathlib.Tactic.NoncommRing
+Mathlib.Combinatorics.Nullstellensatz
+Mathlib.Analysis.Calculus.Deriv.Slope
+Mathlib.LinearAlgebra.Isomorphisms

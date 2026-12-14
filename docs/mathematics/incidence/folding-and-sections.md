@@ -39,6 +39,77 @@ The projection to the chosen representation category is also an opfibration when
 
 An observable-only preorder has objects $(U,f)$ with $f\in F_Y(U)$ for some allowed $Y$, and order $(U,f)\le(V,g)$ when $U\subseteq V$ and $`g|_U=f`$. Sending $(Y,U,s)$ to $(U,b s)$ is a functor since semantic maps preserve the output. A preorder comparison can exist without a semantic map transporting the chosen section.
 
+### Fixed frames and shared activations
+
+Armenta and Jodoin's [quiver representation approach to neural networks](https://arxiv.org/abs/2007.12213)
+and Armenta, Brüstle, Hassoun and Reineke's [double-framed quiver moduli](https://arxiv.org/abs/2109.14589)
+motivate these comparisons. The following are direct deductions in the
+specified models, not applications of a theorem about stable quivers.
+
+For linear maps $P \xrightarrow{f} V \xrightarrow{h} I$, take states
+$(p,v)$ satisfying $v=f(p)$, input $p$ and output $h(v)$. A map $g$
+with $gf=f'$ and $h'g=h$ acts by $(p,v)\mapsto(p,gv)$ and transports
+the unique section over each input map. The graph construction forgets
+the action on unreachable states. For example, with $f(p)=(p,0)$ and
+$h(x,y)=x$, both the identity and projection onto the first coordinate
+induce the same graph map. A general [boundary span](../../../lean/CRT/Representations/Sections/Core.lean)
+instead has an input map **out of** its state space and can have many
+sections. Even for linear frames the sum of two compatible maps sends
+$f$ to $2f'$, so fixed-frame morphisms need not admit addition.
+
+Restrict $h$ to the reachable subspace. Its kernel is
+$\mathrm{im}f\cap\ker h$ and its image is $\mathrm{im}(hf)$.
+The first isomorphism theorem thus gives a minimal vector space for
+factoring the composite. Every factorization has intermediate dimension
+at least its rank. This quotient need not support a later readout.
+With $f$ the identity on pairs and $h$ first projection, second projection
+cannot descend. For quiver maps these image and kernel constructions
+work vertexwise because the arrows intertwine. No stability or moduli
+classification follows from this calculation.
+
+For an expression built from linear labels, addition, composition and
+fixed nonlinear activations, evaluation into functions preserves these
+operations with their given order. In general $a\circ(b+c)$ need not
+equal $a\circ b+a\circ c$ for nonlinear $a$. Duplicating shared nodes
+preserves deterministic evaluation by induction on the DAG, provided
+each copy uses the same parameters. With squaring as activation, one
+square feeding both ports of a product gives $x^4$ in two charged gates.
+Its unfolded tree uses three. Allowing independent parameters on the
+two copies also changes the permitted variations. Recovering the shared
+model requires the occurrence map and equality constraints on copied
+slots. A comparison of differentials would additionally require a map
+from the proposed calculus to the actual slot variations compatible
+with evaluation. Equality of observables supplies none of that data.
+
+[Checked frames and sections](../../../lean/CRT/Representations/Sections/Marked.lean)
+include the graph map and the linear quotient. A separate test fixes the
+internal equation $za=\sigma(z)$. At nonzero inputs this forces
+$a=\sigma(z)/z$. A section over the real line with multiplier continuous
+at zero and value $c$ exists exactly when $\sigma(0)=0$ and the derivative
+there is $c$. This follows by filling in the difference quotient at zero.
+For ReLU the observable is continuous and the multiplier can be chosen
+piecewise, zero on the nonpositive half-line and one on the positive
+half-line. The two limits disagree. The obstruction requires both sides
+to accumulate at zero. It concerns this witness equation, even if a
+downstream observation discards the gate. No dispatch tariff is assumed.
+
+The [repeated-squaring DAG](../../../lean/CRT/Examples/Representations/Unfolding/OperandDAGExamples.lean)
+has checked stored and unfolded counts $n$ and $2^n-1$. The evaluation
+argument above is on paper. The [chronological quiver](../../../lean/CRT/Algebraic/Deformation/Quivers/Transfer.lean)
+propagates polynomial register variations with operand-dependent weights.
+Specializing at an input gives a linear propagation rule for variations.
+It need not reconstruct the operand forms or the cost of their evaluation.
+
+A useful comparison is the [path calculation in Lau’s separate learning-dynamics project](https://github.com/lau-bu/quiver-learning-dynamics/blob/6e55efae9033fa96662cef54ed391a16c6ee9fda/lean/Divergence/Paths.lean).
+Its path columns transport external basis vectors. Surjectivity at each
+vertex gives a right inverse, so a change of internal basis fixing every
+column is trivial. In contrast, a fixed observable alone need not see
+unreachable directions. That source was inspected, not compiled here.
+The [source review](https://github.com/barriecooper/computational-representation-theory/issues/300)
+records the limits on comparison with the [Jeffreys–Lau manuscript](https://arxiv.org/abs/2201.05900v2),
+which reports Lean verification. The companion formalization for that
+particular paper has not been independently located or audited.
+
 ## Gluing and obstructions
 
 Lean checks the concrete complex-coordinate restriction, transport, compatible gluing, and logarithm obstruction. The categorical statements about sheafification and fibrations remain prose. [Declaration index](../../../lean/README.md#sections-and-intrinsic-localglobal-cost)
