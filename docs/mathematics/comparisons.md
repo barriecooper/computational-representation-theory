@@ -1,6 +1,6 @@
 # Connections with existing mathematics
 
-How far can classical results explain the [examples in this project](milestone.md)? Each comparison starts with the data and cost model of a related problem. The distinctions matter when transferring a bound. These selected references give context without establishing priority.
+How far can classical results explain the [examples in this project](overview.md)? Each comparison starts with the data and cost model of a related problem. The distinctions matter when transferring a bound. These selected references give context without establishing priority.
 
 ## Multiplication and conditioning
 
@@ -33,7 +33,7 @@ expresses inverse DFT by reversal and division by the order (`invDFT_apply'`).
 This explains the interpolation weights after radial rescaling. Fast
 evaluation counts and the conditioning of a chosen Vandermonde matrix
 both leave open a lower bound over all programs. CRT's [sharp error and
-rigidity](milestone.md#truncated-products-and-the-price-of-approximation)
+rigidity](incidence/regular-pencils.md#sharp-full-coefficient-error)
 compare raw slots even with affine feedback. Look for the same normalization
 and universal subsequence conclusion in bounded-factor approximation work.
 
@@ -53,7 +53,7 @@ Compare also Landsberg and Michałek, [*Abelian tensors*](https://doi.org/10.101
 Appl. 108 (2017), 333–371, for commuting spaces and tensor border rank.
 Density results for commuting pairs do not enforce simultaneous scalar
 planes with multiplicity two. Abstract smoothing asks for a degeneration
-from a product of fields. [CRT's frame condition](milestone.md#what-the-entire-tuple-remembers)
+from a product of fields. [CRT's frame condition](incidence/regular-pencils.md#the-generated-algebra)
 keeps a specific representation on twice the algebra dimension. Compare
 embedded reductions with prescribed multiplicities before inferring any
 converse from smoothability.
@@ -66,7 +66,7 @@ splits a universally exact sequence with finitely presented **quotient**.
 Purity tests injectivity after tensoring. For a principal quotient this
 compares divisibility in a submodule and the ambient module. CRT instead
 starts with an arbitrary map and finite complex **source**. It tests only
-eigenvectors for bounded powers at source centers. [Terminal correction](milestone.md#when-lifting-in-the-target-detects-splitting)
+eigenvectors for bounded powers at source centers. [Terminal correction](incidence/diamond-specialization.md#reflection-detects-splitting)
 gives a retraction, hence purity. The broader classical comparison to
 check is pure-injectivity of finite-length modules and height criteria
 for bounded primary groups, especially the reduction to the socle.
@@ -87,7 +87,7 @@ Networks*, IEEE Trans. Circuits Syst. I 60 (2013), 150–163,
 [arXiv:1102.2950](https://arxiv.org/abs/1102.2950), provide the network
 Schur benchmark. The pinned [Mathlib block factorization](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/LinearAlgebra/Matrix/SchurComplement.lean)
 `fromBlocks_eq_of_invertible₁₁` uses an invertible pivot.
-[CRT's constrained comparison](milestone.md#singular-constraints-and-forces)
+[CRT's constrained comparison](incidence/folding-and-sections.md#singular-schur-composition-and-simultaneous-constraints)
 retains a relation, kernel ambiguity and reactions. Compare generalized
 Schur complements and convergence of linear relations before assigning
 any originality to the singular construction.

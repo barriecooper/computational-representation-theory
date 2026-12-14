@@ -2,7 +2,7 @@
 
 **Proposed, pending researcher acceptance.** [Commission and exact candidate receipt](https://github.com/barriecooper/computational-representation-theory/issues/293)
 · [Release policy](../contributing/release-readiness.md)
-· [Mathematical synthesis](../mathematics/milestone.md)
+· [Mathematical overview](../mathematics/overview.md)
 · [Mathematical comparisons](../mathematics/comparisons.md)
 
 The mathematical snapshot is accepted merge
@@ -52,6 +52,8 @@ Only `propext`, `Classical.choice` and `Quot.sound` are allowed transitively.
 Use the [worked consumer example](../../lean/README.md#use-the-algebra-results) against this checkout.
 
 ## Review history
+
+The [earlier synthesis at cb9b40d](https://github.com/barriecooper/computational-representation-theory/blob/cb9b40d8e00fe53e4bf0a0d865430286e725b31a/docs/mathematics/milestone.md) preserves the text and headings cited in the reader review. The overview and subject notes now carry those connections.
 
 - [Initial candidate a4c48cc](https://github.com/barriecooper/computational-representation-theory/pull/294#issuecomment-7691175227) and [surface and discovery checks](https://github.com/barriecooper/computational-representation-theory/pull/294#issuecomment-7690895284).
 - [Scope correction 05fe746](https://github.com/barriecooper/computational-representation-theory/pull/294#issuecomment-7691995404) distinguishes full exact equality from coefficient projection. Its pinned clean verification covered 18,463 declarations across 452 modules. These receipts apply to their named commits. See [the review discussion](https://github.com/barriecooper/computational-representation-theory/pull/294) for subsequent documentation changes. Recheck the final release target separately.

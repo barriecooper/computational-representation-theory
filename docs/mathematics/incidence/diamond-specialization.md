@@ -279,7 +279,7 @@ and [Lean statements](../../../lean/statements/incidence.md#intrinsic-jets-and-o
 
 ## Reflection detects splitting
 
-Let $f:V\to W$ commute with complex endomorphisms $T,S$. At a center
+In the [pencil test](regular-pencils.md#testing-all-centers) we counted how many vectors lift. Here we need to know **which** vectors lift. A complex polynomial module is a vector space with a chosen endomorphism giving the action of $X$. A module map $f:V\to W$ intertwines the two actions $T,S$, so $fT=Sf$. At a center
 $z$ put $F=T-zI$, $G=S-zI$ and define the source layer
 $H_m(V,z)=\ker F\cap F^m V$. These are exactly the terminal vectors
 in the [lift test](#intrinsic-cycles-and-liftability). For finite-dimensional

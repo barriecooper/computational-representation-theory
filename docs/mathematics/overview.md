@@ -1,24 +1,26 @@
 # Mathematics at a glance
 
-A computation has an answer, a way of obtaining it and a cost. Which of these does a proposed change preserve? Start with the [shared square](introduction.md) or choose a question below.
+A computation has an answer, a way of obtaining it and a cost. Sharing work changes the cost without changing the answer. Forgetting an intermediate value can change which computations are possible next. The examples below turn these two observations into tests.
 
 ## Can two computations share work?
 
-If two pieces use the same intermediate value, their internal choices must agree where they meet. [Gluing assignments](incidence/presentations-and-gluing.md) makes that condition precise. Counting a shared operation once can give a much smaller cost than expanding it at every use.
+In the [shared square](introduction.md), a single multiplication supplies two inputs to the next gate. If two pieces use the same intermediate value, their internal choices must agree where they meet. [Gluing assignments](incidence/presentations-and-gluing.md) makes that condition precise. Counting a shared operation once can give a much smaller cost than expanding it at every use.
 
 ## How many products does multiplication need?
 
-Multiply two polynomials and keep just the first $n$ coefficients. Over the complex numbers, with additions and multiplication by constants free, computing all those outputs exactly needs $2n-1$ products for positive $n$. With $n$ products we can approach them arbitrarily closely in a fixed coefficient box retaining quadratics. [Exact and border cost](milestone.md#truncated-products-and-the-price-of-approximation) explains the difference and the price in coefficient size.
+Multiply two complex polynomials and keep the first $n$ coefficients, with $n\ge 1$. If affine combinations are free, the [exact answer](incidence/observable-geometry-and-resources.md#truncated-multiplication) takes $2n-1$ products. With just $n$ products we can approach that answer in any fixed coefficient box retaining all quadratic terms. The saving has a price. At fixed $n\ge 2$, the [best error](incidence/regular-pencils.md#sharp-full-coefficient-error) with integer coefficient cap $M$ is asymptotic to $(nM^3)^{-n/(n-1)}$.
 
 ## When do several outputs fit the same budget?
 
-Each product can contribute to several outputs, but they must use the same stored products. Recording the coefficients that mix two groups of inputs gives one matrix per output. For [two matrices of even size with an invertible combination](incidence/regular-pencils.md), normalize that combination to the identity. The fewest products allowed by rank suffice exactly when the other matrix is diagonal in some basis with entries repeated in pairs. [Larger families](milestone.md#what-the-entire-tuple-remembers) can pass every pairwise test and still fail together.
+Each product can contribute to several outputs, but they must use the same stored products. Recording the coefficients that mix two groups of inputs gives one matrix per output. For [two matrices of even size with an invertible combination](incidence/regular-pencils.md), normalize that combination to the identity. The fewest products allowed by rank suffice exactly when the other matrix is diagonal in some basis with entries repeated in pairs. [Larger families](incidence/regular-pencils.md#the-generated-algebra) can pass every pairwise test and still fail together.
 
 ## Can a solution be extended or varied?
 
 The square of an input extends through zero even when a [recipe requiring its reciprocal](transformations/specialization-certification.md) fails there. Two optimal programs for the same output can also [respond differently to small changes](incidence/witness-coefficient-tangents.md).
 
-Relations between paths can change when a parameter is set to zero. [A four-register example](incidence/diamond-column-homology.md#scalar-extension-across-the-exceptional-quotient) uses homology to detect the resulting failure of exactness. For [polynomial modules](milestone.md#when-lifting-in-the-target-detects-splitting), tests on which vectors lift detect when a map has a left inverse respecting the action.
+Relations between paths can change when a parameter is set to zero. [A four-register example](incidence/diamond-column-homology.md#scalar-extension-across-the-exceptional-quotient) uses homology to detect the resulting failure of exactness.
+
+Lifting solutions through successive powers of a polynomial connects this question to product counts. [Kernel dimensions](incidence/regular-pencils.md#testing-all-centers) detect whether a regular pair of even-sized matrices attains the rank bound in the limit. For a [map of polynomial modules](incidence/diamond-specialization.md#reflection-detects-splitting) with finite-dimensional source, tracking **which** vectors lift detects whether the map has a module left inverse.
 
 ## Does a cheap local recipe work everywhere?
 
@@ -28,11 +30,11 @@ A collection of recipes covering a domain is an **atlas**. Using it requires cho
 
 ## How much disagreement is unavoidable?
 
-On a cycle, a nonzero total discrepancy prevents exact matching. The [least residual](incidence/folding-and-sections.md#restricted-graph-sections-and-uniform-subdivision) depends on the chosen lengths. Refining a graph can preserve the obstruction while changing its measured size. [Energy and elimination](incidence/folding-and-sections.md#finite-dimensional-hodge-and-schur-comparisons) explain how stability depends on the metric and the constraints.
+On a cycle, a nonzero total discrepancy prevents exact matching. For total discrepancy $s$ and positive edge lengths summing to $L$, the [smallest possible maximum discrepancy per unit length](incidence/folding-and-sections.md#restricted-graph-sections-and-uniform-subdivision) is $|s|/L$. Refining a graph can preserve the obstruction while changing its measured size. [Energy and elimination](incidence/folding-and-sections.md#finite-dimensional-hodge-and-schur-comparisons) explain how stability depends on the metric and the constraints.
 
 ## What happens when an output feeds back?
 
-A state fed back as input must reproduce itself. A quadratic equation can give two local states with the same observed value, yet no continuous global choice. [Feedback and dynamics](incidence/feedback.md) separates equilibrium, time evolution and observation.
+A state fed back as input must reproduce itself. In [quadratic feedback](incidence/feedback.md#complex-branches-and-actual-descent), two local states have the same squared displacement. That value can be reported globally even when no continuous state can be chosen. This is the [square-root obstruction](introduction.md#from-one-input-to-a-whole-domain) again. Failure of one state choice still leaves open the cost of other recipes. That is why the logarithm example needs a classification of all cheaper circuits.
 
 ## What information must a solver or a machine keep?
 
@@ -40,4 +42,4 @@ A state fed back as input must reproduce itself. A quadratic equation can give t
 
 ## Read further
 
-[What survives a change of computation?](milestone.md) develops the connections between the examples for readers familiar with linear algebra. The [topic directory](README.md) collects detailed notes and the [terminology index](terminology.md) explains the vocabulary.
+[Connections with existing mathematics](comparisons.md) compares the models and their limits. The [subject directory](README.md) leads to worked proofs and the [glossary](terminology.md) explains the vocabulary.

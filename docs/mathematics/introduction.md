@@ -14,13 +14,27 @@ Follow the shared value into a larger calculation, or jump to [local logarithms]
 
 Imagine handing the first multiplication to one person and the second to another. They need to agree on the value of $u$. Both input positions of the second multiplication use it. With subtraction the order of those positions would matter too.
 
-A **presentation** lists the wires, operations and constraints. An **assignment** fills in values satisfying them. It gives a **witness** that the constraints can be met. A **readout** selects the answer we see. The shared square has intermediate value $u$ even if the readout only reports $x^4$.
+A **presentation** lists wires, operations and constraints. An **assignment** gives values to the wires and supplies the relation data required at each operation, respecting the order of its inputs. At $x=2$ the assignment $u=4$, $v=16$ witnesses that the constraints can be met. A **readout** might report only $v$. When we [join two computations](incidence/presentations-and-gluing.md), their assignments must agree on everything they share, even the parts the readout hides.
 
-[Joining two presentations](incidence/presentations-and-gluing.md) requires agreement on the shared part, including any shared choices. A **section** chooses a compatible assignment for each input. We might require that choice to vary continuously. This extra requirement can change the cheapest way to compute a function.
+## From one input to a whole domain
+
+Let $W$ be the space of possible assignments and let $p:W\to D$ report the input. At one input $x$, the possible assignments form the **fibre** $p^{-1}(x)$. A **section** chooses one of them for each input in the domain. It is a map $s:D\to W$ satisfying
+
+$$
+p\circ s=\mathrm{id}_D.
+$$
+
+The word **witness** refers to the data that establish a particular claim. One assignment can witness solvability at one input. If the readout is $q$, the section reports the function $q\circ s$. The section itself can witness that this function is realized throughout the domain. Some problems require the choice to be continuous or holomorphic.
+
+Consider the assignments $(x,y)$ satisfying $y^2=x$. On the positive real numbers, $s(x)=(x,\sqrt{x})$ is a continuous section for $p(x,y)=x$. On the punctured plane $\mathbb C^*$, the set of nonzero complex numbers, every input has two square roots. Can we choose one continuously?
+
+Start at $x=1$ and travel once around zero along $x=e^{it}$ for $0\le t\le 2\pi$. A continuous root divided by $e^{it/2}$ takes only the values $1$ and $-1$, so the ratio stays constant. The root ends at the negative of its starting value. The input is back at $1$, so a section would have to give the original value. Thus every fibre is nonempty but there is no continuous global section.
+
+The [formal definition of a section](../../lean/CRT/Representations/Sections/Core.lean#L20) also allows a specified input map $j:U\to D$, for instance the inclusion of a smaller domain. The condition then reads $p\circ s=j$. This lets us ask how much work we save by choosing solutions locally.
 
 ## A cheap computation that exists only locally
 
-Consider $z^8$ on the **punctured plane**, the complex plane with zero removed. Near each input, choose a holomorphic logarithm $L$, so that $\exp(L(z))=z$. Scaling $L$ by eight and exponentiating gives
+Now consider $z^8$ on the same punctured plane. Near each input, choose a holomorphic logarithm $L$, so that $\exp(L(z))=z$. Scaling $L$ by eight and exponentiating gives
 ```math
 \exp(8L(z))=(\exp L(z))^8=z^8.
 ```
@@ -69,7 +83,7 @@ What if several outputs share the same products? Multiply $x_0+x_1X$ by $y_0+y_1
 
 Matching the entire polynomial output requires three products even with affine operands and earlier registers. Two suffice in the limit in any fixed coefficient box containing the quadratics. Why can two products suffice exactly if we only check terms involving both an $x$ and a $y$? Keep $x_0y_0$ and use $(x_0+y_0)(x_1+y_1)$ for the second product. Its two cross terms give the desired answer. It also produces $x_0x_1$ and $y_0y_1$. Ignoring those terms changes the problem.
 
-[The general multiplication problem](milestone.md#truncated-products-and-the-price-of-approximation) explains why the choice of coefficients matters.
+[The general multiplication problem](incidence/observable-geometry-and-resources.md#truncated-multiplication) explains why the choice of coefficients matters.
 
 ## What an invariant is allowed to see
 

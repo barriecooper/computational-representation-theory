@@ -98,10 +98,7 @@ which includes the PR #26 merge `84d854caceabccecf2550ff361f7978a6c3cdcfb`.
 The count follows the baseline [exact unfolding counts](https://github.com/barriecooper/computational-representation-theory/blob/7f020178b777fb1605cac6da72ac4c94d56e6b66/docs/quantitative-composition.md#exact-unfolding-counts)
 and the path indexing in [finite unfolding](https://github.com/barriecooper/computational-representation-theory/blob/7f020178b777fb1605cac6da72ac4c94d56e6b66/docs/folding-and-sections.md#folding-and-finite-unfolding).
 It uses the same ordered `Fin` positions as incidence syntax and adds DAG-specific
-hypotheses at the graph level. The upstream binary, single-output
-[`DAG.unfoldAt`, `DAG.fold_unfoldAt` and `DAG.occurrenceTags_unfoldAt`](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/lean/Formalisation/Circuit.lean)
-and [`DAG.evalPointed_unfold`](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/lean/Formalisation/PointedEvaluation.lean)
-provide tree and semantic comparisons. The ordered path counts use classical cardinalities.
+hypotheses at the graph level. The ordered path counts use classical cardinalities.
 
 ## Incidence unfolding and assignment descent
 
@@ -520,7 +517,7 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 
 ### Truncated multiplication
 
-[Mathematical explanation](../../docs/mathematics/milestone.md#truncated-products-and-the-price-of-approximation) · [Worked Lean application](../README.md#use-the-algebra-results)
+[Mathematical explanation](../../docs/mathematics/incidence/observable-geometry-and-resources.md#truncated-multiplication) · [Worked Lean application](../README.md#use-the-algebra-results)
 
 * [`truncated_exact_minimum`](../CRT/Algebraic/Deformation/Lifting/TruncatedMultiplication.lean#L543)
   uses polynomial equality. For a $t$-product competitor,

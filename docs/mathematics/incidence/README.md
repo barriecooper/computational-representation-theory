@@ -39,7 +39,7 @@ The [bounded-cost coefficient geometry](coefficient-geometry.md) gives the gener
 
 ### Shared products and approximation
 
-The [length-two multiplication example](../milestone.md#truncated-products-and-the-price-of-approximation) goes beyond separated operands. For arbitrary length, compare the [exact counts](observable-geometry-and-resources.md#truncated-multiplication), [sharp error constant](regular-pencils.md#sharp-full-coefficient-error) and [Fourier limits of optimal programs](regular-pencils.md#limits-of-optimal-programs).
+The [length-two multiplication example](../introduction.md#how-cheap-can-a-representation-be) goes beyond separated operands. For arbitrary length, compare the [exact counts](observable-geometry-and-resources.md#truncated-multiplication), [sharp error constant](regular-pencils.md#sharp-full-coefficient-error) and [Fourier limits of optimal programs](regular-pencils.md#limits-of-optimal-programs).
 
 When only cross terms matter, [regular pencils](regular-pencils.md) characterize the smallest budget for two outputs. Tests on [successive polynomial reductions](regular-pencils.md#testing-all-centers) distinguish exact from limiting computations. [Joint actions](regular-pencils.md#the-generated-algebra) and [splitting of module maps](diamond-specialization.md#reflection-detects-splitting) explain why the underlying representation matters.
 

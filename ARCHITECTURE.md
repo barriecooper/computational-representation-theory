@@ -29,12 +29,8 @@ The `crt` Lake package exposes the aggregate [`CRT` import](lean/CRT.lean). The 
 | Worked Euclid and countdown, or the bounded TM0 adapter | `CRT.Examples.Execution`, `CRT.Machines.TM0.Core` |
 | Native bounded Post and encoded SAT | [Construction cost](lean/CRT/Machines/NativePost/ConstructionCost.lean), [shared-prefix joins](lean/statements/execution.md#shared-prefix-joins) |
 
-The [dependency atlas](https://github.com/barriecooper/lean-dependency-atlas) may require separate repository access. Use its extracted Lean dependency information to investigate formal imports and dependencies. The [mathematical topic directory](docs/mathematics/README.md) follows curated connections between models, examples and open questions.
-
 For executable presentations, define semantic events in the authoritative implementation and derive specialized runners from observer support where the checked staging interfaces apply. Distinguish fuelled transition runs from structural scans. Keep declared tariffs, native measurements and bit-complexity claims separate. [Observer laws](docs/mathematics/execution/event-observer-laws.md)
 
 Native bounded Post belongs to the ordinary CRT library. Its ordered net and block interfaces retain the graph and its named outputs, and its controls and private declarations participate in the standard build and transitive audit. Frontier remains an independently certified historical comparison in Git. [Native Post](docs/mathematics/execution/native-post/README.md) · [Frontier archive and validation](docs/research/machine-foundation-validation.md)
-
-The [programme](docs/research/programme.md) contains proposed designs and open choices. The [roadmap](ROADMAP.md) contains current priorities. Lean implementation outside an approved commission, new pins and CI scope changes require researcher approval.
 
 [Worked imports](lean/README.md#use-the-algebra-results) · [Statement index](lean/statements/README.md) · [Historical module migration](docs/research/issue-210/README.md)

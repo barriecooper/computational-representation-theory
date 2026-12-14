@@ -34,7 +34,7 @@ Apply these checks in proportion to the claim and record the outcome at the revi
 | Audit regression fixtures | The pinned toolchain checks the production audit against disposable Lean sources. The suite accepts an explicit theorem premise and a newly imported source, and rejects direct and transitive forbidden axioms, an omitted source, a stale imported artifact and an out-of-layout tracked source. Fixtures stay outside normal imports. |
 | Revision and repetition | Hosted CI checks the requested head and calls the same `scripts/lean-dev verify` used locally. That result records the hosted run. An independent rebuild records the independently checked revision, cache state and commands. |
 
-See [candidate verification by revision](../evidence/2026-12-14-release-preparation.md#review-history) for the later audit scope.
+See [verification by revision](../evidence/README.md#find-the-evidence) for the later audit scope.
 
 **Historical consolidation checkpoint.** At that baseline, 279 source modules under CRT plus the root were audited, covering 12,631 declarations, of which 2,083 were private. The two benchmarks and the audit source account for the other three tracked Lean files. The audit checks a trust policy over the CRT declarations and their proof dependencies. Assessment of hypothesis strength, circularity, nonvacuity and the fidelity of an informal interpretation uses the semantic review above.
 

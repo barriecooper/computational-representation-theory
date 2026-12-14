@@ -57,11 +57,9 @@ lake env lean ObserverDemo.lean
 
 The example was tested in a new consumer project with the matching dependencies and build cache already available, using `MATHLIB_NO_CACHE_ON_UPDATE=1 lake update` to skip Mathlib’s automatic cache download. For a read-only home, point `MATHLIB_CACHE_DIR` at a writable cache directory when fetching.
 
-This is same-pin source reuse through a local Lake dependency. An `import` selects a module once Lake can resolve its package. Reusing distributed prebuilt modules and installing independently replayable certificates require the separate [downstream release checks](../docs/contributing/release-readiness.md#downstream-reuse).
-
 ## Use the algebra results
 
-What happens to the best approximation to truncated multiplication as the allowed coefficient size grows? The [mathematical argument](../docs/mathematics/milestone.md#truncated-products-and-the-price-of-approximation) predicts a precise limit. Here we apply its Lean theorem for every fixed length at least two. The last three lines show the types of the pencil, splitting and joint action results.
+What happens to the best approximation to truncated multiplication as the allowed coefficient size grows? The [mathematical argument](../docs/mathematics/incidence/regular-pencils.md#sharp-full-coefficient-error) predicts a precise limit. Here we apply its Lean theorem for every fixed length at least two. The last three lines show the types of the pencil, splitting and joint action results.
 
 Use the [consumer configuration above](#use-a-module-from-another-lean-project). Save this as `Use.lean` in that consumer directory.
 
@@ -98,140 +96,41 @@ dependency. Keep the checkout pinned separately from the consumer.
 
 ## Statement reference
 
-Browse [thematic source references](statements/README.md) for direct module and example links. The Lean source paths follow the public `CRT.*` import names.
+Use the [thematic source references](statements/README.md) from the same checkout as your imports. Each `CRT.*` import corresponds to a Lean source path. Check the hypotheses of the declaration, including any external premises. See the [evidence index](../docs/evidence/README.md) for verification by revision.
 
-Use the statements from the same checkout as your imports. The [version notes](../docs/releases/v0.2.0.md) describe changes and the [verification history](../docs/evidence/2026-12-14-release-preparation.md#review-history) ties checks to revisions. Checked claims retain their model hypotheses. Conditional checked claims also take an explicit external premise. Use the [mathematical reading paths](../docs/mathematics/README.md) for examples and the [evidence record](../docs/evidence/README.md) for review and source provenance.
-
-- [Incidence, gluing and extension](statements/incidence.md)
-- [Domain-dependent EML complexity](statements/eml.md)
-- [Quantitative transformations](statements/transformations.md)
-- [Boolean circuits and bounded-interface SAT](statements/boolean-sat.md)
-- [Certified observers and bounded TM0](statements/execution.md)
-
-## Links from the earlier theorem map
-
+<a name="links-from-the-earlier-theorem-map"></a>
 <details>
-<summary>Earlier section names and their current references</summary>
+<summary>Links from the earlier theorem map</summary>
 
-
-## Incidence quotient and coherence
-
-[Read the statements](statements/incidence.md#incidence-quotient-and-coherence).
-
-## Concrete pushouts and assignment gluing
-
-[Read the statements](statements/incidence.md#concrete-pushouts-and-assignment-gluing).
-
-## Compositional representation and charged gluing
-
-[Read the statements](statements/incidence.md#compositional-representation-and-charged-gluing).
-
-## Weighted stored cost
-
-[Read the statements](statements/incidence.md#weighted-stored-cost).
-
-## Ordered operand DAGs and unfolding counts
-
-[Read the statements](statements/incidence.md#ordered-operand-dags-and-unfolding-counts).
-
-## Incidence unfolding and assignment descent
-
-[Read the statements](statements/incidence.md#incidence-unfolding-and-assignment-descent).
-
-## Principal EML evaluation
-
-[Read the statements](statements/eml.md#principal-eml-evaluation).
-
-## Principal EML fragments
-
-[Read the statements](statements/eml.md#principal-eml-fragments).
-
-## Principal EML arithmetic and scaling
-
-[Read the statements](statements/eml.md#principal-eml-arithmetic-and-scaling).
-
-## Closed constant-one scalars
-
-[Read the statements](statements/eml.md#closed-constant-one-scalars).
-
-## Principal EML scale data
-
-[Read the statements](statements/eml.md#principal-eml-scale-data).
-
-## Principal EML disk powers
-
-[Read the statements](statements/eml.md#principal-eml-disk-powers).
-
-## Principal EML periodicity and the sharp radius
-
-[Read the statements](statements/eml.md#principal-eml-periodicity-and-the-sharp-radius).
-
-## Polynomial ODE for compatible holomorphic EML lifts
-
-[Read the statements](statements/eml.md#polynomial-ode-for-compatible-holomorphic-eml-lifts).
-
-## Conditional multiplicity lower bound
-
-[Read the statements](statements/eml.md#conditional-multiplicity-lower-bound).
-
-### Logarithmic disk-power bounds
-
-[Read the statements](statements/eml.md#logarithmic-disk-power-bounds).
-
-### Radius-one boundary growth
-
-[Read the statements](statements/eml.md#radius-one-boundary-growth).
-
-## Finite principal EML tables and concentric exhaustion
-
-[Read the statements](statements/eml.md#finite-principal-eml-tables-and-concentric-exhaustion).
-
-## Algebraic polynomial lifts
-
-[Read the statements](statements/transformations.md#algebraic-polynomial-lifts).
-
-## Ordered block polynomial lifts
-
-[Read the statements](statements/transformations.md#ordered-block-polynomial-lifts).
-
-## Based presentation contractions
-
-[Read the statements](statements/transformations.md#based-presentation-contractions).
-
-## Sections and intrinsic local–global cost
-
-[Read the statements](statements/incidence.md#sections-and-intrinsic-localglobal-cost).
-
-## Connected multiplication-exponential-logarithm gap
-
-[Read the statements](statements/incidence.md#connected-multiplication-exponential-logarithm-gap).
-
-## Reciprocal partition transport
-
-[Read the statements](statements/transformations.md#reciprocal-partition-transport).
-
-## Specialization and reciprocal obstructions
-
-[Read the statements](statements/transformations.md#specialization-and-reciprocal-obstructions).
-
-## Boolean circuits and Tseitin CNF
-
-[Read the statements](statements/boolean-sat.md#boolean-circuits-and-tseitin-cnf).
-
-## Bounded-interface SAT and semantic summaries
-
-[Read the statements](statements/boolean-sat.md#bounded-interface-sat-and-semantic-summaries).
-
-## Certified event observers and execution
-
-[Read the statements](statements/execution.md#certified-event-observers-and-execution).
-
-## Native bounded Post circuits and charged construction
-
-[Read the statements](statements/execution.md#native-bounded-post-construction).
-
-## Bounded Mathlib TM0
-
-[Read the statements](statements/execution.md#bounded-mathlib-tm0).
+- <a name="incidence-quotient-and-coherence"></a>[Incidence quotient and coherence](statements/incidence.md#incidence-quotient-and-coherence)
+- <a name="concrete-pushouts-and-assignment-gluing"></a>[Concrete pushouts and assignment gluing](statements/incidence.md#concrete-pushouts-and-assignment-gluing)
+- <a name="compositional-representation-and-charged-gluing"></a>[Compositional representation and charged gluing](statements/incidence.md#compositional-representation-and-charged-gluing)
+- <a name="weighted-stored-cost"></a>[Weighted stored cost](statements/incidence.md#weighted-stored-cost)
+- <a name="ordered-operand-dags-and-unfolding-counts"></a>[Ordered operand DAGs and unfolding counts](statements/incidence.md#ordered-operand-dags-and-unfolding-counts)
+- <a name="incidence-unfolding-and-assignment-descent"></a>[Incidence unfolding and assignment descent](statements/incidence.md#incidence-unfolding-and-assignment-descent)
+- <a name="principal-eml-evaluation"></a>[Principal EML evaluation](statements/eml.md#principal-eml-evaluation)
+- <a name="principal-eml-fragments"></a>[Principal EML fragments](statements/eml.md#principal-eml-fragments)
+- <a name="principal-eml-arithmetic-and-scaling"></a>[Principal EML arithmetic and scaling](statements/eml.md#principal-eml-arithmetic-and-scaling)
+- <a name="closed-constant-one-scalars"></a>[Closed constant-one scalars](statements/eml.md#closed-constant-one-scalars)
+- <a name="principal-eml-scale-data"></a>[Principal EML scale data](statements/eml.md#principal-eml-scale-data)
+- <a name="principal-eml-disk-powers"></a>[Principal EML disk powers](statements/eml.md#principal-eml-disk-powers)
+- <a name="principal-eml-periodicity-and-the-sharp-radius"></a>[Principal EML periodicity and the sharp radius](statements/eml.md#principal-eml-periodicity-and-the-sharp-radius)
+- <a name="polynomial-ode-for-compatible-holomorphic-eml-lifts"></a>[Polynomial ODE for compatible holomorphic EML lifts](statements/eml.md#polynomial-ode-for-compatible-holomorphic-eml-lifts)
+- <a name="conditional-multiplicity-lower-bound"></a>[Conditional multiplicity lower bound](statements/eml.md#conditional-multiplicity-lower-bound)
+- <a name="logarithmic-disk-power-bounds"></a>[Logarithmic disk-power bounds](statements/eml.md#logarithmic-disk-power-bounds)
+- <a name="radius-one-boundary-growth"></a>[Radius-one boundary growth](statements/eml.md#radius-one-boundary-growth)
+- <a name="finite-principal-eml-tables-and-concentric-exhaustion"></a>[Finite principal EML tables and concentric exhaustion](statements/eml.md#finite-principal-eml-tables-and-concentric-exhaustion)
+- <a name="algebraic-polynomial-lifts"></a>[Algebraic polynomial lifts](statements/transformations.md#algebraic-polynomial-lifts)
+- <a name="ordered-block-polynomial-lifts"></a>[Ordered block polynomial lifts](statements/transformations.md#ordered-block-polynomial-lifts)
+- <a name="based-presentation-contractions"></a>[Based presentation contractions](statements/transformations.md#based-presentation-contractions)
+- <a name="sections-and-intrinsic-localglobal-cost"></a>[Sections and intrinsic local–global cost](statements/incidence.md#sections-and-intrinsic-localglobal-cost)
+- <a name="connected-multiplication-exponential-logarithm-gap"></a>[Connected multiplication-exponential-logarithm gap](statements/incidence.md#connected-multiplication-exponential-logarithm-gap)
+- <a name="reciprocal-partition-transport"></a>[Reciprocal partition transport](statements/transformations.md#reciprocal-partition-transport)
+- <a name="specialization-and-reciprocal-obstructions"></a>[Specialization and reciprocal obstructions](statements/transformations.md#specialization-and-reciprocal-obstructions)
+- <a name="boolean-circuits-and-tseitin-cnf"></a>[Boolean circuits and Tseitin CNF](statements/boolean-sat.md#boolean-circuits-and-tseitin-cnf)
+- <a name="bounded-interface-sat-and-semantic-summaries"></a>[Bounded-interface SAT and semantic summaries](statements/boolean-sat.md#bounded-interface-sat-and-semantic-summaries)
+- <a name="certified-event-observers-and-execution"></a>[Certified event observers and execution](statements/execution.md#certified-event-observers-and-execution)
+- <a name="native-bounded-post-circuits-and-charged-construction"></a>[Native bounded Post circuits and charged construction](statements/execution.md#native-bounded-post-construction)
+- <a name="bounded-mathlib-tm0"></a>[Bounded Mathlib TM0](statements/execution.md#bounded-mathlib-tm0)
 
 </details>

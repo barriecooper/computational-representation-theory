@@ -21,7 +21,7 @@ Both recipes give $16$ at $x=2$. Looking at the answer alone hides the saving. H
 
 ## Research and contributions
 
-Browse [open questions](docs/research/README.md), [verification evidence](docs/evidence/README.md) and [ways to contribute](docs/contributing/README.md). The [documentation guide](docs/README.md) distinguishes checked results from proposals. See also the [proposed changes since v0.1.0](docs/releases/v0.2.0.md).
+Browse [open questions](docs/research/README.md), [verification evidence](docs/evidence/README.md) and [ways to contribute](docs/contributing/README.md). The [documentation guide](docs/README.md) distinguishes checked results from proposals.
 
 ## Licence and citation
 

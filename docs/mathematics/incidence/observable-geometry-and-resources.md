@@ -199,8 +199,18 @@ $$
 q_i=\sum_{j+k=i}x_jy_k,\qquad 0\le i<n.
 $$
 
-At $n=2$ this is full $W$ with the outputs reversed. The unrestricted
-exact product count is $2n-1$. The upper witness evaluates at the
+Count product registers. Operands and readouts can use affine combinations of inputs and earlier registers. **Full output** checks every coefficient, including unwanted terms. **Mixed observation** keeps only the coefficients of $x_jy_k$. At length two the [worked example](../introduction.md#how-cheap-can-a-representation-be) shows how ignoring pure terms saves a product. At that length the full target is $W$ with its outputs reversed.
+
+| Observation | Exact | Euclidean border |
+| --- | --- | --- |
+| Full output | $2n-1$ for polynomial equality | $n$ in any fixed coefficient box retaining quadratics |
+| Mixed | $n-1+\lceil n/2\rceil$ | $n$ |
+
+Exact cost requires a program realizing the target. Border cost allows a sequence at that budget whose outputs converge to the target.
+
+A coefficient box keeps monomials up to a specified exponent in each variable. For the exact lower bound, agreement inside a box implies polynomial equality when the box contains the whole support. For a competitor using $t$ products, the [box theorem](../../../lean/statements/incidence.md#truncated-multiplication) assumes both $2\le 2^{\mathrm{ambient}}$ and $2^t\le 2^{\mathrm{ambient}}$. For the border minimum, only the first condition is needed.
+
+The exact full construction evaluates at the
 roots of unity of order dividing $2n-1$ and recovers coefficients by the finite
 geometric sum. For the lower bound the common quadratic readout weights
 span the output space, as witnessed by the $x_0y_i$ coefficients.
@@ -216,14 +226,11 @@ quadratics. The border witnesses have purely quadratic outputs, and the
 lower bound uses the closed identity minor on the coefficients $x_0y_i$.
 Using $n$ roots at radius $\rho>0$ produces the wrapped coefficients
 $q_i+\rho^n q_{i+n}$, with $q_{i+n}$ given by the untruncated convolution.
-Taking $\rho$ to zero gives the border witness. The exact box lower bound
-applies when the box retains the full degree bound of the competitor.
+Taking $\rho$ to zero gives the border witness.
 The exact–border gap is $n-1$ and the ratio $2-1/n$ tends to two.
 
 For the mixed projection the contraction gives rank $n$, and each
-surviving product still contributes rank at most two. The exact lower
-bound is $n-1+\lceil n/2\rceil$. Explicit rank-two matrix decompositions
-reach it at $n=3$ and $n=4$, with four and five products respectively.
+surviving product still contributes rank at most two. The [reflected evaluation construction](#reflected-evaluations-and-sequential-height) reaches the lower bound at every length. The key is that two rank-one terms can share one readout direction. This is also the starting point for [matrix pencils](regular-pencils.md#when-the-rank-bound-is-attained).
 The mixed border count is $n$, certified by the wrapped family and a
 closed rank condition on the identity block.
 
@@ -236,7 +243,7 @@ $$
 
 all actual slots are bounded by $M$ and the full coefficient error is
 at most $\rho^n$. This gives an upper estimate on the height for parallel
-programs, using a separated witness. The matching parallel lower estimate and the exact mixed cost are given below.
+programs, using a separated witness. The [sharp error analysis](regular-pencils.md#sharp-full-coefficient-error) balances all three scales and shows why even sequential programs cannot improve the leading constant. [Use the limit theorem in Lean](../../../lean/README.md#use-the-algebra-results).
 
 The evaluation argument uses classical polynomial interpolation. The
 Astra audit supplied the quantitative proof leads used here. The checked

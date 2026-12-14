@@ -236,6 +236,8 @@ Issue #123 supplies a checked comparison between a shared staged execution and a
 
 ## Certified external results
 
+The earlier EML repositories require separate access. The source notes below describe the external results used in the mathematical arguments and distinguish them from proofs in this library.
+
 [EML theory PR #58](https://github.com/barriecooper/eml-theory/pull/58) consolidates previously certified results and reports a successful Lean build and transitive axiom audit. See the pinned [complexity bridge](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/docs/complexity-bridges.md), [pointed germ results](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/docs/pointed-germs.md) and [analytic jet results](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/docs/analytic-jets.md) for scope and hypotheses. The evidence here is the upstream verification record.
 
 ## Conditional and exploratory material
@@ -261,6 +263,11 @@ The following sources were read for the scope of the [foundational note](../math
 - *The Stacks Project*, Categories §4.14, gives the Hom characterisations of limits and colimits and their determination by Yoneda. The generalised-assignment proof uses these universal properties to establish the finite-colimit comparison, including the span pullback, for the incidence diagrams here. [Limits and colimits](https://stacks.math.columbia.edu/tag/002D)
 
 ## Folding and term graphs
+
+The upstream binary, single-output
+[`DAG.unfoldAt`, `DAG.fold_unfoldAt` and `DAG.occurrenceTags_unfoldAt`](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/lean/Formalisation/Circuit.lean)
+and [`DAG.evalPointed_unfold`](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/lean/Formalisation/PointedEvaluation.lean)
+provide tree and semantic comparisons. These pinned sources require access to the earlier EML repository.
 
 - The upstream pointed EML result `DAG.evalPointed_unfold` compares optional output germs for a finite binary DAG at its designated output. The variable and constant germs share a base point, and each tree copy uses its source vertex's prescribed lift. `DAG.evalPointed_unfoldAt_of_compatibleGerms` gives the compatible state entry at each reachable vertex, and `DAG.pointedRegular_iff_unfold_defined` preserves definedness at the output. For a particular EML circuit, `sharingTree_attains_new_germ` certifies that independently lifted copies can attain an output germ excluded by shared lifts. These results concern pointed germ evaluation and the reachable cone. The equaliser of incidence representations and its section consequence are the unformalised proofs in this repository. [Pinned upstream proof summary](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/docs/pointed-germs.md#pointed-eml)
 - Grabmayer and Rochel, *Term Graph Representations for Cyclic Lambda-Terms*, §2, define rooted term graphs by labels and ordered successor lists, with homomorphisms preserving the root, labels and successors. The source map for a single-output unfolding has the corresponding successor-preservation property when gates are encoded as labelled vertices. Here the incidence syntax also keeps explicit boundaries and occurrence witnesses, and coherence is tested in a chosen semantic model. Canonical sharing and bisimulation collapse are outside the present argument. [Author preprint](https://arxiv.org/pdf/1308.1034v3)
