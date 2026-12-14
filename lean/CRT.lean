@@ -5,6 +5,7 @@ public import CRT.Examples.Foundations.Presentations.CostExamples
 public import CRT.Examples.Foundations.Presentations.CompositionExample
 public import CRT.Examples.Representations.Unfolding.OperandDAGExamples
 public import CRT.Examples.Representations.Unfolding.UnfoldingExamples
+public import CRT.Representations.Sections.Marked
 public import CRT.Examples.Analytic.EML.Examples
 public import CRT.Examples.Analytic.EML.ScalarExamples
 public import CRT.Examples.Analytic.EML.ScaleExamples
