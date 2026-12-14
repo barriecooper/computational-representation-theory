@@ -1,12 +1,21 @@
 module
 public import CRT.Execution.Observers.EventObserver
 
+/-!
+# Running a transition system with a fuel bound
+
+A successful step emits one event. The algorithm cannot read the observer
+state. Compare the first component of `runObserved` with `runPlain` for
+algorithm results and use `observation_eq_trace_fold` for the recorded result.
+Fuel can run out before the algorithm halts.
+-/
+
 @[expose] public section
 
 namespace Incidence.Instrumentation
 
 /- Runners and correctness/independence proofs adapted from LeanAIseminar 534db0c.
-   See docs/event-observer-laws.md for exact source blobs. -/
+   See docs/evidence/observer-sources.md for exact source blobs. -/
 abbrev AlgorithmStep (S E : Type) :=
   Option (S × E)
 
@@ -14,8 +23,8 @@ def AlgorithmStep.event {S E : Type}
     (next : S) (e : E) : AlgorithmStep S E :=
   some (next, e)
 
--- Run with an observer.
-
+/-- Resume with the supplied observer state. Pass `o.initial` for a fresh run.
+A step returning `none` stops without emitting an event. -/
 def runObserved {S E : Type}
     (step : S → AlgorithmStep S E)
     (o : EventObserver E) :
@@ -28,8 +37,8 @@ def runObserved {S E : Type}
           runObserved step o fuel next
             (o.observe obs e)
 
--- Run the same algorithm without observing anything.
-
+/-- Discard the event component of each successful step. This specification
+does not guarantee that the implementation avoids constructing payloads. -/
 def runPlain {S E : Type}
     (step : S → AlgorithmStep S E) :
     Nat → S → S
@@ -59,6 +68,9 @@ theorem runObserved_correct
           simpa [runObserved, runPlain, h] using
             ih next (o.observe obs e)
 
+/-- Changing the observer or its incoming state leaves the algorithm state
+unchanged for the same step, starting state and fuel. The recorded results
+can differ, as can the cost of obtaining them. -/
 theorem observerIndependent
     {S E : Type}
     (step : S → AlgorithmStep S E)

@@ -2,6 +2,18 @@ module
 
 public import CRT.Execution.Observers.EventStaging
 
+/-!
+# Selective construction of event payloads
+
+A support chooses occurrences and fields by event kind. For example, a
+counter may need an occurrence but neither payload. Dropping that occurrence
+would suppress the update as well. The successor depends on neither choice.
+
+Use `Program.compile_correct` for an observer designed to read reduced packets.
+To recover the result of an existing full observer, prove `Factors` and apply
+`Program.compile_factorised`. These equalities concern results, not speed.
+-/
+
 @[expose] public section
 
 namespace Incidence.Instrumentation.EventErasure
@@ -185,6 +197,8 @@ def run (p : Program S A B) (need : Support n) (o : EventObserver (Packet A B))
   let step := fun s => (p.next s).map (fun t => (t, p.emit need s t))
   runObserved step (o.project id) fuel s x
 
+/-- Compare selective construction with projecting each full packet before
+observation. No claim about an unprojected observer is needed here. -/
 theorem run_correct (p : Program S A B) (need : Support n)
     (o : EventObserver (Packet A B)) (fuel : Nat) (s : S) (x : o.State) :
     p.run need o fuel s x = runObserved p.full.step (o.project (Packet.project need)) fuel s x :=
@@ -223,6 +237,9 @@ theorem compile_correct (p : Program S A B) (need : Support n) (o : EventObserve
           runObserved, EventObserver.project, StagedStep.runErased]
   · simp [compile, h, Support.lookup_ofFn]
 
+/-- Replace full observation even in the middle of a run. The factorization
+must work at every state and packet, including identity updates for dropped
+kinds. Agreement only at the initial state would not suffice. -/
 theorem compile_factorised (p : Program S A B) (need : Support n) {X : Type}
     (initial : X) {fullUpdate reducedUpdate : X → Packet A B → X}
     (h : Factors need fullUpdate reducedUpdate) (fuel : Nat) (s : S) (x : X) :

@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Optional Issue #295 sample. Run from the repository root with the separately
+# built doc-gen4 executable. The Lean build never imports the generator.
+set -euo pipefail
+gen=$(realpath "${1:?expected a path to doc-gen4}")
+[[ -x $gen && -f lean/CRT.lean ]] || { echo 'Check executable and working directory' >&2; exit 1; }
+git diff --quiet HEAD -- lean/CRT lean/lean-toolchain lean/lakefile.toml lean/lake-manifest.json ||
+  { echo 'Commit source changes before generating revision links' >&2; exit 1; }
+rev=$(git rev-parse HEAD)
+modules=(CRT.Execution.Observers.Event{Observer,Execution,Staging,Erasure}
+         CRT.Algebraic.Deformation.Lifting.{TruncatedMultiplication,RegularPencil})
+scripts/lean-dev exec lake build "${modules[@]}"
+out=$(mktemp -d)
+echo "Building sample in $out"
+scripts/lean-dev exec lake env bash -eu -s -- "$gen" "$out" "$rev" "${modules[@]}" <<'BUILD'
+gen=$1 out=$2 rev=$3
+shift 3
+for mod do
+  src="https://github.com/barriecooper/computational-representation-theory/blob/$rev/lean/${mod//.//}.lean"
+  "$gen" single --build "$out" "$mod" api-docs.db "$src"
+done
+"$gen" fromDb --build "$out" "$out/api-docs.db"
+"$gen" headerData --build "$out"
+BUILD
+echo "Partial site (external imports omitted): $out/doc"
+echo "JSON module records: $out/doc-data/declaration-data-*.bmp"
