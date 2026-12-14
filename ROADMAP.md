@@ -1,8 +1,19 @@
 # Research roadmap
 
+## Current priority
+
+First ask whether a joint action can be restricted to independent summands and recombined at the same minimum budget. Then test quantitative bounds on repair, equivalence under continuation and linear validation of rational pivots. The [research programme](docs/research/programme.md#predictions-to-test-next) gives falsifiable proposals. These remain open. Prioritize examples that reveal a mechanism, yield a reusable theorem or change the framework.
+
+[Current decision map](#current-decision-map) · [Release preparation](docs/evidence/2026-12-14-release-preparation.md) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/293)
+
+## Historical checkpoints
+
 [PR #130](https://github.com/barriecooper/computational-representation-theory/pull/130) established the mathematics-first documentation structure accepted under [Issue #129](https://github.com/barriecooper/computational-representation-theory/issues/129#issuecomment-7387695852). The accepted machine baseline is [PR #128](https://github.com/barriecooper/computational-representation-theory/pull/128), which completes the bounded TM0 pilot under Issue #127. [Issue #1](https://github.com/barriecooper/computational-representation-theory/issues/1) remains the standing research record. [Issue #106](https://github.com/barriecooper/computational-representation-theory/issues/106) is closed and documents the earlier consolidation.
 
-## Formalisation priorities
+<a name="formalisation-priorities"></a>
+### Formalisation priorities at earlier checkpoints
+
+The numbered entries record completed work alongside proposals as they stood at each checkpoint. They are not a current task queue.
 
 1. **Maximal extensions and geometric obstructions.** Compare specified internal witnesses with their observable extensions on analytic domains and across algebraic charts. For analytic continuation the exterior zero-count bridge and nonstraight cuts remain at paper scope. The unshifted $z^{32}$ intermediate budget remains open. For geometric continuation, the local transverse obstruction quotient is checked. The powered-chart tangent transitions now give a zero compatibility kernel and a finite Čech quotient of local obstruction classes. Gluing actual lifts and comparing analytic continuation require separate hypotheses. [Maximal MEL domains](docs/mathematics/eml/maximal-mel-domains.md) · [Joint replay and relative obstructions](docs/mathematics/incidence/joint-replay-obstructions.md) · [Powered chart gluing](docs/mathematics/incidence/powered-chart-obstruction-gluing.md)
 2. **Witnessed composition and complementary invariants.** Use compatible boundaries and charged gluing to compare presentations. The native shared-prefix and affine graph/row calibration supply accepted examples. For polynomial witnesses, joint prefix replay is checked in the supplied interface. The instruction-based ranked replay checks the downstream block and its joint lift equations. General suffix transport and fold naturality still need precise hypotheses. Broader quiver classification, Morita/derived comparisons and Koszul theory remain research questions to pursue where they explain a concrete witness phenomenon. [Shared-prefix evidence](docs/mathematics/execution/native-post/shared-prefix.md) · [Affine calibration](docs/mathematics/boolean-sat/affine-row-calibration.md) · [Programme and topical evidence](docs/research/programme.md#deformationmoduli)

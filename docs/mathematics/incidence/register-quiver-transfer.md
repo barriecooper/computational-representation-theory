@@ -14,9 +14,9 @@ $$
 
 Both occurrences count when both forms use the same register. The represented quiver has a permitted arrow for every earlier register slot, including slots with zero arrow maps. This aggregates the two affine forms into one arrow per register pair. The ordered-port incidence model retains the separate references and their positions. [Actual arrow maps and stage indexing](../../../lean/CRT/Algebraic/Deformation/Quivers/Transfer.lean) · [Ordered operand ports](../../../lean/CRT/Foundations/DAG/Syntax.lean)
 
-The local coefficient map $B_v$ evaluates the varied forms on the baseline basis and sends them to $(\delta L_{\rm coeff})M+L(\delta M_{\rm coeff})$. A readout has a register map $C$ using its baseline coefficients and a direct coefficient map $D$ using the baseline values. The homogeneous maps $A,C$ are $R$-linear. The coefficient maps $B,D$ are complex-linear on the original scalar slots. They would require scalar extension to be $R$-linear.
+The local coefficient map $B_v$ evaluates the varied forms on the baseline basis and sends them to $(\delta L_{\mathrm{coeff}})M+L(\delta M_{\mathrm{coeff}})$. A readout has a register map $C$ using its baseline coefficients and a direct coefficient map $D$ using the baseline values. The homogeneous maps $A,C$ are $R$-linear. The coefficient maps $B,D$ are complex-linear on the original scalar slots. They would require scalar extension to be $R$-linear.
 
-The actual chronological register derivative satisfies $\delta R=A\delta R+B\delta c$, and the actual readout derivative is $C\delta R+D\delta f$. A length-$k$ path must advance by at least $k$ stages. Lean checks the corresponding vanishing of matrix entries, $A^t=0$ including the empty program, and the weighted path recurrence by summing over the last earlier vertex. Length-zero paths act by the identity. Thus
+The actual chronological register derivative satisfies $\delta R=A\delta R+B\delta c$, and the actual readout derivative is $C\delta R+D\delta f$. A path of length $k$ must advance by at least $k$ stages. Lean checks the corresponding vanishing of matrix entries, $A^t=0$ including the empty program, and the weighted path recurrence by summing over the last earlier vertex. Length-zero paths act by the identity. Thus
 
 ```math
  S=\sum_{k<t}A^k,\qquad S(I-A)=(I-A)S=I,\qquad

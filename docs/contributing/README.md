@@ -1,6 +1,6 @@
 # Contributing
 
-With repository access, you can propose a focused correction, a worked example or an extension. For a prose correction, give the location, proposed wording and mathematical evidence. For a checked example, name the relevant declaration, expected result and reproduction commands. Use a fork and pull request where available. A small correction can be reviewed directly. [Mathematical topics](../mathematics/README.md) · [Lean quick start](../../lean/README.md)
+You can propose a focused correction, a worked example or an extension. For a prose correction, give the location, proposed wording and mathematical evidence. For a checked example, name the relevant declaration, expected result and reproduction commands. Use a fork and pull request where available. A small correction can be reviewed directly. [Mathematical topics](../mathematics/README.md) · [Lean quick start](../../lean/README.md)
 
 For Linux and Codex setup, cache maintenance and exact-revision checks, use the [Lean development environment guide](development-environment.md).
 
@@ -34,12 +34,22 @@ Apply these checks in proportion to the claim and record the outcome at the revi
 | Audit regression fixtures | The pinned toolchain checks the production audit against disposable Lean sources. The suite accepts an explicit theorem premise and a newly imported source, and rejects direct and transitive forbidden axioms, an omitted source, a stale imported artifact and an out-of-layout tracked source. Fixtures stay outside normal imports. |
 | Revision and repetition | Hosted CI checks the requested head and calls the same `scripts/lean-dev verify` used locally. That result records the hosted run. An independent rebuild records the independently checked revision, cache state and commands. |
 
-At the accepted consolidation baseline, 279 source modules under CRT plus the root were audited, covering 12,631 declarations, of which 2,083 were private. The two benchmarks and the audit source account for the other three tracked Lean files. The audit checks a trust policy over the CRT declarations and their proof dependencies. Assessment of hypothesis strength, circularity, nonvacuity and the fidelity of an informal interpretation uses the semantic review above.
+See [verification by revision](../evidence/README.md#find-the-evidence) for the later audit scope.
+
+**Historical consolidation checkpoint.** At that baseline, 279 source modules under CRT plus the root were audited, covering 12,631 declarations, of which 2,083 were private. The two benchmarks and the audit source account for the other three tracked Lean files. The audit checks a trust policy over the CRT declarations and their proof dependencies. Assessment of hypothesis strength, circularity, nonvacuity and the fidelity of an informal interpretation uses the semantic review above.
 
 For reuse in a formalisation template, trial a named claim and semantic-bridge record, an isolated audit fixture with both acceptance and rejection cases, and a check that a newly supplied source reaches the intended verification target. For the formalisation study, record tool-assisted proof checks, hypothesis review and independent reproduction as separate observations. Include a degenerate case and a known-negative example when the claim warrants them. These are proposals for separate review. Environment provenance remains tracked in [Issue #235](https://github.com/barriecooper/computational-representation-theory/issues/235).
 
+## Maintaining the reading routes
+
+Give each document an audience and purpose. Introduce concepts before the reader relies on them. A specialist note may name its prerequisites and link to an explanation. Expand acronyms and identify the model, notation and scope on independently entered pages.
+
+Maintain each result in one thematic note. Use the introduction for the motivating argument, the overview for connections between subjects and the directory for links. When a result changes, update its explanation and check existing routes to it. Add a glossary entry only when a term needs clarification. Keep version history in release notes and revision-specific checks in evidence. Preserve meaningful anchors when consolidating pages.
+
+Before review, follow the intended entry routes and check that each deeper link adds detail. Verify formulas, first uses, model assumptions and exact statement links.
+
 ## Markdown mathematics
 
-Use a fenced `math` block with blank lines around displayed equations. Check the authenticated GitHub Preview or rendered file for the display, nearby prose and table formulas containing bars or pipes. When checking via the Markdown API, compare source displays with the math payload before typesetting it. A missing math node can leave the typesetter with zero errors. [Rendering evidence and examples](../research/issue-210/README.md#display-math-findings)
+Use a fenced `math` block with blank lines around displayed equations. Check the authenticated GitHub Preview or rendered file for the display, nearby prose and table formulas containing bars or pipes. When checking via the Markdown API, compare source displays with the math payload before typesetting it. A missing math node can leave the typesetter with zero errors. A hyphen next to an inline delimiter or a subscript containing an asterisk can make GitHub treat a formula as prose. Rephrase the sentence or use the [GitHub inline math syntax](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions) with backticks inside the dollar signs. Check norms, braces and matrix rows against the original expression. [Rendering evidence and examples](../research/issue-210/README.md#display-math-findings)
 
 [Documentation guide](../README.md) · [Repository home](../../README.md)

@@ -4,6 +4,44 @@
 
 This is the canonical account of the research questions and mathematical design. The [roadmap](../../ROADMAP.md) records current formalisation priorities. The researcher’s decisions were recorded on 1 December 2026 and migrated from [study issue #6](https://github.com/barriecooper/ai-assisted-formalisation-study/issues/6) to [project issue #1](https://github.com/barriecooper/computational-representation-theory/issues/1), which preserves the decision history. The proposed constructions, examples and conjectural directions below are research material. The [claim and evidence index](../evidence/README.md#claim-dependencies) records established statements, reviewed revisions and external results.
 
+## Predictions to test next
+
+The proposed common structure is transport of **admissible extensions**
+over an observation, with separate bounds on the maps. It remains a
+research proposal. These tests follow the [researcher's priorities](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7682570263).
+
+1. **Decompose the action first.** For a regular normalized tuple and
+   orthogonal algebra idempotents summing to one, predict minimum border
+   $t$ iff each summand has even dimension and attains half its dimension
+   on restriction. Try correcting approximating idempotents and transporting
+   their images to fixed spaces, then recombine block programs. This includes
+   unsaturated algebras. The [local argument](https://github.com/barriecooper/computational-representation-theory/pull/292#issuecomment-7682267655)
+   and [size-ten stable low-rank-locus obstruction](https://github.com/barriecooper/computational-representation-theory/pull/292#issuecomment-7682252976)
+   from the #292 discussion are paper evidence only. The latter tests a
+   local square-zero radical where idempotents alone have no leverage.
+2. **Quantify repair.** For finite overlap complexes with cochain maps
+   bounded by $K$ and positive singular values of the target vertex
+   differential at least $\sigma$, predict that the transported exact
+   component of a source cocycle of norm one can be removed by a potential
+   of norm at most $K/\sigma$. Test uniformity on repeated subdivision
+   with the actual weighted patch norms. Losing the gap may destroy uniformity.
+3. **Test computational equivalence.** For finite deterministic labelled
+   runners predict that equality of result, observer and cumulative charge
+   for every legal finite continuation, including equality of legal words,
+   yields a common quotient by residual behaviour preserving each step
+   charge under additive cancellative tariffs. Test on erasure with a
+   payload-sensitive observer and on two feedback branches with equal
+   square readout. A separating continuation refutes equivalence of those
+   states even if their present answers match.
+4. **Price the pivot.** Predict linear many rational checks suffice by
+   validating only against the first nonzero pivot, rejecting the all-zero
+   case. Compare to the all-pairs validator on inconsistent readings too.
+   Then test quantitative chart transport with a pivot margin bounded
+   away from zero. A bit bound would require operand-size analysis.
+
+Prioritize an example when it reveals a different failure mechanism,
+produces a reusable theorem or changes the framework.
+
 ## Researcher decisions and provenance
 Following EML theory PR #58 and closure of #49/#54, researcher and ChatGPT discussed the next mathematical programme. Researcher explicitly agreed: graphs and observable functions equally central; general extension theory encompassing internal and observable extension; algebraic and analytic examples in parallel; cycles in definitions, initial theorems for DAGs; both local and global complexity important; related categories and morphisms connecting graphs, representations, functions and extensions; categorical (co)limits, pullbacks and filtrations should be natural. Computability and complexity are fundamental design criteria, not retrospective decorations. Presentation-first vs graph-first and weighted morphisms remain undecided. Permanent/P vs NP opportunities should be pursued when concrete, not dominate structural research. External certificate uncertainty does not block this programme.
 

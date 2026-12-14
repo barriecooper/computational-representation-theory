@@ -1,6 +1,6 @@
 # End-to-end construction cost
 
-The follow-up to PR #152 bounds the charged construction on every finite input bit list. The observed worker returns the exact result of the accepted reduction, and its total charge is bounded by `constructionBudget L` for request length `L`. For a valid request, `construct_valid` recovers the accepted SAT equivalence with bounded legal acceptance. For a rejected request the worker returns the parser charge and zero charges for the three subsequent stages. [Composition and theorems](../../../../lean/CRT/Machines/NativePost/ConstructionCost.lean) · [Accepted encoding and reduction](encoded-requests.md) · [Issue #151](https://github.com/barriecooper/computational-representation-theory/issues/151)
+How much work does the construction require, including on invalid inputs? The bound covers every finite input bit list. The observed worker returns the exact result of the accepted reduction, and its total charge is bounded by `constructionBudget L` for request length `L`. For a valid request, `construct_valid` recovers the accepted SAT equivalence with bounded legal acceptance. For a rejected request the worker returns the parser charge and zero charges for the three subsequent stages. [Composition and theorems](../../../../lean/CRT/Machines/NativePost/ConstructionCost.lean) · [Accepted encoding and reduction](encoded-requests.md) · [Issue #151](https://github.com/barriecooper/computational-representation-theory/issues/151)
 
 ## Word and record model
 

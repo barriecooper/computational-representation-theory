@@ -1,6 +1,6 @@
 # Certified observers and bounded machines
 
-The [bounded-interface SAT solver](../boolean-sat/README.md) checks what a supplied valid decomposition lets us compute and count. Certified erasure asks a different question about the same style of instrumented execution: which event data can we skip computing while preserving the result and the requested observation? The countdown below isolates producer cost, and the bounded machine shows how the checked runner fits a legal transition semantics.
+A running program can emit an **event** at each step, such as the quotient in a division. An **observer** updates a record from those events. One observer might count the divisions while another saves every quotient. Which data can we avoid producing while keeping both the answer and the requested observation?
 
 ## Matched observations and producer cost
 
@@ -8,7 +8,7 @@ In the synthetic countdown, start at $n$ with $n$ steps of fuel and incoming cou
 
 | Path | Data produced on each transition | Source tariff over the run |
 | --- | --- | --- |
-| Full then project | Construct the scalar and width-$n$ snapshot, then discard both fields for the counter. | At least $n(n+6)$. The checked full emission and dispatch cost excludes additional projection and downstream observer work. |
+| Full then project | Construct the scalar and a snapshot of width $n$, then discard both fields for the counter. | At least $n(n+6)$. The checked full emission and dispatch cost excludes additional projection and downstream observer work. |
 | Compiled occurrence-only | Retain the occurrence and skip both producers. | Exactly $10n$, including selection and the observer call in the declared tariff. |
 
 The native matched-counter trials include support compilation in the measured calls. At $n=512$, the medians were $1{,}865.8$ and $39.3$ microseconds, respectively. These are measurements of a synthetic payload stress control. The SAT observer uses its own counted join and has no corresponding selective-erasure speedup result. [Checked full tariff and matched run](../../../lean/CRT/Examples/Execution/EventErasureExamples.lean#L59) · [Native trial data](event-erasure-occurrence-control.csv) · [Measurement setup](event-erasure.md#matched-occurrence-counter-control)

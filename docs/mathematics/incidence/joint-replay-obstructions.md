@@ -1,6 +1,6 @@
 # Joint coefficient replay and relative obstructions
 
-[Issue #202](https://github.com/barriecooper/computational-representation-theory/issues/202) starts from the accepted [merge of PR #201](https://github.com/barriecooper/computational-representation-theory/commit/6137fbdbd8aa6e03e6099c7452e8577d2795662c). It extends [polynomial prefix replay](replay-and-fold-transport.md) to simultaneous coefficient directions of the two marked witnesses.
+What happens if both programs vary? We extend [polynomial prefix replay](replay-and-fold-transport.md) to simultaneous coefficient directions of the two marked witnesses.
 
 ## The joint replay
 
@@ -11,7 +11,7 @@ The joint direction map $L$ takes $(d_Q,d_P)$ to directions of that actual compo
 Lean verifies the exact dual-number identities on registers and outputs. The prefix registers carry their actual dual values. The later registers are computed with dual coefficients of the target and with each input given by the corresponding dual output of $Q$. The moving-input homomorphism substitutes those dual inputs into the baseline polynomial. It substitutes the baseline inputs into an already present epsilon coefficient, since the product of two epsilon terms is zero. A separate induction identifies the input jet with the evaluated sum of formal partial derivatives. Taking epsilon coefficients gives
 
 ```math
-J_{\rm replay}L(d_Q,d_P)=
+J_{\mathrm{replay}}L(d_Q,d_P)=
 D(P.\mathrm{output})\bigr|_{Q.\mathrm{output}}\, (J_Q d_Q)
 +\phi_* (J_P d_P).
 ```
@@ -60,3 +60,6 @@ The polynomial input Jacobian sends $(u,v)$ to $(n a^{n-1}u,v)$. At the exceptio
 A constant change in the transverse output has a coefficient lift by varying the actual readout constant, even on the exceptional axis. It has no polynomial input lift for $n>1$. This separates geometric input lifting from deformation of the marked witness and from injectivity of substitution on polynomials. [Weighted charts](weighted-chart-product-cost.md)
 
 The comparison tracks what happens under one specified composition, consistent with the earlier distinction between extension of a chosen witness and existence of an observable lift. Analytic maximal domains, geometric extensions, and effective construction and verification remain separate strands. General suffix tangent transport and arbitrary unfolding remain open. [Research programme](../../research/programme.md)
+
+
+[Issue #202](https://github.com/barriecooper/computational-representation-theory/issues/202) starts from the accepted [merge of PR #201](https://github.com/barriecooper/computational-representation-theory/commit/6137fbdbd8aa6e03e6099c7452e8577d2795662c).

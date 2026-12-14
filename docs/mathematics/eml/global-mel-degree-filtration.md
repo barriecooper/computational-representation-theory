@@ -23,7 +23,7 @@ On the punctured disk, $\exp(L-K)=z^r$, so differentiation gives $(L-K)'(z)=r/z$
 Use the polynomial-coefficient statement given on p. 2402 of Eremenko and Rubel. For nonzero complex polynomials $p_j$ and entire $g_j$, linear dependence over $\mathbb C$ among the functions $p_j\exp(g_j)$ forces two of the exponentials $\exp(g_j)$ to be proportional by a nonzero constant. The exponents may be arbitrary entire functions. Proportionality holds exactly when the exponent difference is constant. In one direction this follows from the exponential addition formula. In the other direction differentiate the nonzero constant $\exp(g_j-g_k)$ to see that $(g_j-g_k)'=0$. An equivalent form sufficient here is
 ```math
 \begin{gathered}
-g_1,\ldots,g_m\text{ entire and pairwise distinct},\qquad g_j(0)=0,\\
+g_1,\ldots,g_m\text{ entire and pairwise distinct},\qquad g_j(0)=0,\\[2pt]
 \sum_{j=1}^m p_j(z)\exp(g_j(z))=0\quad\text{for all }z\in\mathbb C
 \quad\Longrightarrow\quad p_j=0\text{ for all }j.
 \end{gathered}

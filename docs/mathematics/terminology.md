@@ -2,17 +2,14 @@
 
 Use this alphabetical index to look up a term or distinguish its meanings across models. The [mathematical introduction](introduction.md) explains concepts in context. The linked notes and Lean definitions give the exact hypotheses and scope.
 
-### Affine
-
-See [affine expression](#affine-expression).
-
+<a name="affine"></a>
 ### Affine expression
 
 A constant plus a linear combination of named quantities. Product programs permit inputs and earlier registers in operands, and inputs and all registers in readouts. Affine row constraints over the two-element field are a separate use of “affine.” [Product-program example](introduction.md#when-an-output-can-move-but-a-witness-cannot) · [Affine rows](boolean-sat/affine-row-calibration.md)
 
 ### Assignment
 
-For a presentation in a fixed model, values on the wires and relation data at occurrences, respecting the ordered ports. It can serve as a [witness](#witness) of solvability. [Lean `Assignment`](../../lean/CRT/Foundations/Presentations/Syntax.lean#L65) · [Introduction](introduction.md#what-must-agree-when-computations-meet)
+For a presentation in a fixed model, values on the wires and relation data at occurrences, respecting the ordered ports. With the input fixed it is a point in the corresponding [fibre](#fibre). [Lean `Assignment`](../../lean/CRT/Foundations/Presentations/Syntax.lean#L65) · [Introduction](introduction.md#what-must-agree-when-computations-meet)
 
 ### Border cost
 
@@ -42,6 +39,7 @@ The quotient of the target of a linear map by its image. For a feedback residual
 
 A sequence of maps in which consecutive maps compose to zero. See [homology](#homology) and the [Diamond example](introduction.md#what-an-invariant-is-allowed-to-see).
 
+<a name="representation"></a>
 ### Computational representation
 
 Informal umbrella term for a chosen realization of a computation or observable. See [presentation](#presentation) for the syntax, [boundary representation](#boundary-representation) for states with input and readout, and [quiver representation](#quiver-representation) for spaces with arrow maps. [Motivation](introduction.md)
@@ -54,6 +52,7 @@ A specified counting rule. Stored gates, unfolded occurrences, declared source c
 
 Directed acyclic graph. Its arrows admit an ordering that places dependencies before their use. Gluing two such graphs can create a cycle. [Counterexample](incidence/presentations-and-gluing.md#presentations-and-maps) · [Ordered dependency syntax](../../lean/CRT/Foundations/DAG/Syntax.lean)
 
+<a name="tariff"></a>
 ### Declared charge
 
 A count specified by the execution model, sometimes called a tariff. Charges can count producers, selections and observer updates without measuring runtime or bit operations. [Lean erasure cost](../../lean/CRT/Execution/Observers/EventErasureCost.lean#L11)
@@ -78,6 +77,10 @@ A comparison with a specified notion of inverse or sameness. An isomorphism of b
 
 For a specified section, enlargement of its domain while retaining the old choices. A function can have a larger domain by using a different witness. A maximal extension admits no allowed enlargement, while a greatest extension would include all others. [Maximal witness domains](eml/maximal-mel-domains.md)
 
+### Fibre
+
+All states reporting the same input $x$ under the input map $p$, written $p^{-1}(x)$. [Square roots and sections](introduction.md#from-one-input-to-a-whole-domain)
+
 ### Finite jet
 
 Reduction of a polynomial modulo a power of the ideal of a point. A length-one jet retains the value. Higher lengths can detect vanishing multiplicity. [Specialization over jets](incidence/diamond-specialization.md#finite-jets-and-multiplicity)
@@ -94,9 +97,10 @@ One operation occurrence in a circuit. A gate uses operands at designated positi
 
 The smallest unital algebra containing specified operators. Its regular action multiplies elements of the algebra on the left. [Joint mixed costs](incidence/regular-pencils.md#the-generated-algebra)
 
+<a name="pushout"></a>
 ### Gluing
 
-Identifying the images of a common interface in two presentations. The pushout is the joined presentation characterized by maps out of it. To assign values on it, the two assignments must agree on the interface, including required occurrence data. [Detailed construction](incidence/presentations-and-gluing.md) · [Lean gluing](../../lean/CRT/Foundations/Presentations/Pushout.lean#L64) · [Introduction](introduction.md#what-must-agree-when-computations-meet)
+Identifying the images of a common interface in two presentations. A **pushout** is the joined presentation characterized by a bijection between maps out of it and pairs of maps agreeing on the interface. To assign values on it, the two assignments must agree on the interface, including required occurrence data. [Detailed construction](incidence/presentations-and-gluing.md) · [Lean gluing](../../lean/CRT/Foundations/Presentations/Pushout.lean#L64) · [Introduction](introduction.md#what-must-agree-when-computations-meet)
 
 ### Homology
 
@@ -104,11 +108,12 @@ At a term of a sequence with consecutive composites zero, the kernel of the outg
 
 ### Idempotent
 
-An element $e$ with $e^2=e$. See [idempotent column](#idempotent-column) and the [matrix projection example](introduction.md#what-an-invariant-is-allowed-to-see).
+An element $e$ with $e^2=e$. As an endomorphism it projects onto a direct summand. See [idempotent column](#idempotent-column).
 
+<a name="projective-column"></a>
 ### Idempotent column
 
-For a ring $A$ and $e^2=e$, the left module $Ae$ is the image of the projection $x\mapsto xe$. Its inclusion splits, making it projective. [Lean `regularColumn`](../../lean/CRT/Homological/ProjectiveColumns.lean#L11)
+For a ring $A$ and $e^2=e$, the **projective column** $Ae$ is the image of the projection $x\mapsto xe$. Its inclusion splits, making it projective. [Lean `regularColumn`](../../lean/CRT/Homological/ProjectiveColumns.lean#L11)
 
 ### Interface
 
@@ -145,6 +150,10 @@ Elapsed time for a particular implementation and setup. See [declared charge](#d
 ### MEL
 
 Multiplication–exponential–logarithm. The ranked model uses three gate types, arbitrary complex scalar leaves, free nonzero scaling and relational logarithms. Its tariff counts all stored operation gates, while holomorphic gate validity concerns the wires feeding the output. [Exact power gap and model](eml/README.md#two-local-gates-and-three-global-gates-for-x8) · [Introduction](introduction.md#a-cheap-computation-that-exists-only-locally)
+
+### Mixed observation
+
+Keep only coefficients of terms with one variable from each input block, such as $x_i y_j$. Pure terms like $x_i x_j$ disappear. [Effect on product counts](incidence/observable-geometry-and-resources.md#truncated-multiplication)
 
 ### Morphism
 
@@ -186,17 +195,9 @@ In the incidence model, a finite typed diagram of wires and constraint occurrenc
 
 In the shared-product model, an ordered list of multiplication steps with affine operands in inputs and earlier registers, followed by affine readouts. The product tariff counts stored multiplication steps. “Program” is also used more broadly for execution rules elsewhere. [Shared product model](incidence/witness-coefficient-tangents.md) · [Introduction](introduction.md#when-an-output-can-move-but-a-witness-cannot)
 
-### Projective column
-
-See [idempotent column](#idempotent-column) for the split left module generated by a vertex idempotent.
-
 ### Projective resolution
 
 An exact sequence of projective modules ending in the module being resolved. The Diamond example uses columns for these modules and tests the transported sequence after a quotient. [Checked source resolution](incidence/diamond-column-homology.md#projective-columns-and-resolutions)
-
-### Pushout
-
-See [gluing](#gluing) for the construction and its characterization by compatible maps.
 
 ### Quiver representation
 
@@ -214,13 +215,13 @@ A map from an internal state to the reported output. In a shared product program
 
 A saved intermediate value that later operations can reuse. A product register differs from an operand position, since several positions can refer to one register. [Register propagation](incidence/register-quiver-transfer.md#actual-registers-and-the-transfer-equation)
 
-### Representation
-
-See [computational representation](#computational-representation), [boundary representation](#boundary-representation) and [quiver representation](#quiver-representation).
-
 ### SAT
 
 Boolean satisfiability. The problem asks whether truth values can make all clauses hold at once. The checked bounded-interface solver assumes a supplied valid decomposition. [Solver model and hypotheses](boolean-sat/bounded-interface-sat.md)
+
+### Saturation
+
+Attainment of a bound. For [joint actions](incidence/regular-pencils.md#the-generated-algebra) the generated algebra reaches dimension $t$ at budget $t$. For [pencil jets](incidence/regular-pencils.md#testing-all-centers) a kernel reaches the full dimension of its primary space.
 
 ### Secant tangent cone
 
@@ -228,7 +229,7 @@ The zero-scale fibre of the closure of the nonzero-scale secants, with both scal
 
 ### Section
 
-A choice of internal state for each prescribed input that reports that input. A holomorphic section adds complex differentiability on the domain. Agreement of sections on overlaps is stronger than agreement of readouts. [Lean boundary sections](../../lean/CRT/Representations/Sections/Core.lean) · [Holomorphic sections](../../lean/CRT/Analytic/Sections.lean)
+A map $s$ choosing a state in each prescribed [fibre](#fibre). For input map $p$ and prescribed inputs $j$, it satisfies $p\circ s=j$. Continuity or holomorphicity is an additional condition. Agreement of sections on overlaps is stronger than agreement of readouts. [Lean boundary sections](../../lean/CRT/Representations/Sections/Core.lean) · [Holomorphic sections](../../lean/CRT/Analytic/Sections.lean)
 
 ### Selective erasure
 
@@ -245,10 +246,6 @@ Cost assigned to the stored presentation, with a per-wire and per-occurrence wei
 ### Summary
 
 Data about an interface retained for a specified family of queries. For example, a Boolean boundary table records the assignments that can be extended to a solution on one side. [Checked bounded-interface tables](boolean-sat/bounded-interface-sat.md)
-
-### Tariff
-
-See [declared charge](#declared-charge).
 
 ### Tor
 
@@ -268,4 +265,4 @@ The operation count after recursively copying shared dependencies into an output
 
 ### Witness
 
-Data realizing or certifying a claim in the chosen model. An assignment witnesses satisfiability of one presentation. A section supplies a family of states. An intrinsic-cost witness belongs to a prescribed class and realizes a function on a specified domain. [Lean `WitnessClass`](../../lean/CRT/Representations/Sections/IntrinsicCost.lean#L15)
+Data realizing or certifying a claim in the chosen model. An [assignment](#assignment) can witness solvability at a point. A [section](#section) can witness realization over a domain. An intrinsic-cost witness belongs to a prescribed class and realizes a function on a specified domain. [Lean `WitnessClass`](../../lean/CRT/Representations/Sections/IntrinsicCost.lean#L15)

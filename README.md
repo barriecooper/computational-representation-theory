@@ -1,17 +1,27 @@
 # Computational representation theory
 
-The same function can have computations with different costs, different saved intermediate values and different ways to extend. Computational representation theory asks what the output forgets and what a change to the computation must preserve. Those questions connect shared circuits to local complex logarithms, algebraic obstructions and the information a machine has to produce.
-
-**Start with [One function, many ways to compute it](docs/mathematics/introduction.md).** The introduction builds the ideas from elementary examples and takes about 10–20 minutes to read. The [overview](docs/mathematics/overview.md) compares models and results. The [mathematical topic directory](docs/mathematics/README.md) finds worked calculations and sources. Use the [terminology index](docs/mathematics/terminology.md) to look up a term.
+Two computations can give the same answer and still differ in cost, in what they remember and in how easily they can be changed. This project studies those differences through mathematical examples and proofs checked in Lean.
 
 <a name="start-with-a-shared-square"></a>
-Two stored multiplications suffice for $x^4$ when the first square is reused. [Shared-square example](docs/mathematics/introduction.md)
+## Why share a square?
+
+To compute $x^4$, a recipe that evaluates both copies of $(x\cdot x)$ separately and multiplies the results uses three multiplications. Store $u=x\cdot x$ once and compute $u\cdot u$ instead. Now there are two.
+
+Both recipes give $16$ at $x=2$. Looking at the answer alone hides the saving. Here we count multiplication steps. The time taken to multiply large numbers and the memory needed to store them are separate questions.
+
+## Explore the mathematics
+
+- [One function, many ways to compute it](docs/mathematics/introduction.md) follows a few examples from sharing work to changing a computation.
+- [Mathematics at a glance](docs/mathematics/overview.md) introduces the main questions and results.
+- [Find a topic](docs/mathematics/README.md) for worked calculations and proofs, or [look up a term](docs/mathematics/terminology.md).
 
 ## Use and verify the library
 
-Import `CRT` for the full Lean library. The [Lean quick start](lean/README.md) gives pinned verification commands and narrow imports. The [architecture](ARCHITECTURE.md) explains how those imports fit together.
+[Build the Lean library and run an example](lean/README.md), [find a theorem](lean/statements/README.md) or [choose an import](ARCHITECTURE.md).
 
-The [documentation guide](docs/README.md) links the mathematics, evidence and contribution records. The [roadmap](ROADMAP.md) tracks current priorities. Some historical research records require repository access.
+## Research and contributions
+
+Browse [open questions](docs/research/README.md), [verification evidence](docs/evidence/README.md) and [ways to contribute](docs/contributing/README.md). The [documentation guide](docs/README.md) distinguishes checked results from proposals.
 
 ## Licence and citation
 

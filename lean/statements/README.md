@@ -1,6 +1,18 @@
 # Lean source by topic
 
-Source modules use the `CRT` import root and retain their mathematical declaration namespaces. The [live module and role index](../../docs/research/issue-210/live-module-map.csv) maps current sources and their roles. Choose a topic here to find the main source and executable examples before opening its full statement reference.
+Source modules use the `CRT` import root and retain their mathematical declaration namespaces. Use the statement pages below for precise hypotheses. Each declaration link opens its source.
+
+## Find a result by question
+
+- How many products suffice? [Truncated multiplication](incidence.md#truncated-multiplication), [mixed cost](incidence.md#mixed-coefficient-cost), [sharp error](incidence.md#full-coefficients-and-conditional-moment-rigidity) and [Fourier limits](incidence.md#subsequential-fourier-rigidity).
+- Can outputs share products? [Regular pencils](incidence.md#regular-pencils-and-sharp-approximation) and [joint actions](incidence.md#normalized-tuples-and-the-regular-action).
+- Which solutions lift? [Jets and tensor kernels](incidence.md#principal-reductions-and-liftability), [all centers](incidence.md#all-centers-and-joint-slices) and [retractions](incidence.md#retractions-and-extensions).
+- How stable is a repair? [Weighted subdivision](incidence.md#restricted-overlap-and-weighted-subdivision) and [energy and penalties](incidence.md#hodge-elimination-and-penalty-relations).
+- How do we close a loop or choose a chart? [Feedback](incidence.md#feedback-and-finite-dynamics), [dispatch](incidence.md#computational-atlases-and-charged-dispatch) and [precision](incidence.md#precision-sensitive-execution-and-residual-budgets).
+
+[Apply an algebra theorem in Lean](../README.md#use-the-algebra-results)
+
+## Browse by library area
 
 | Topic | Start with source | Examples and statements |
 | --- | --- | --- |

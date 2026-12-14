@@ -1,18 +1,45 @@
 # Mathematics at a glance
 
-Use this reference to compare reusable theory with selected checked results. The [mathematical introduction](introduction.md) explains the motivation and basic objects. The [terminology index](terminology.md) distinguishes uses across models.
+A computation has an answer, a way of obtaining it and a cost. Sharing work changes the cost without changing the answer. Forgetting an intermediate value can change which computations are possible next. The examples below turn these two observations into tests.
 
-| Topic | Reusable theory | Selected checked results |
-| --- | --- | --- |
-| Gluing and cost | Typed assignments, pushouts, sections and witness budgets. | Compatible assignments glue, and one interface map injective on wires and occurrences gives the exact charge. Holomorphic lifts glue when they agree on overlaps. [Gluing and charge](incidence/presentations-and-gluing.md#stored-cost-under-gluing) |
-| Analytic circuits | Ranked gates, holomorphic witnesses and intrinsic cost on a specified domain. | In ranked multiplication–exponential–logarithm (MEL) circuits, $z^8$ costs two gates locally and three on the whole punctured plane. [Exact MEL result](eml/README.md#two-local-gates-and-three-global-gates-for-x8) · [Verification](../evidence/README.md#connected-intrinsic-circuit-gap) |
-| Coefficient deformation | First-order variation of operands and readouts, with transport along fixed affine substitution. | Two minimum-cost presentations of the same output have coefficient differential ranks 13 and 14. [Coefficient rank calculation](incidence/witness-coefficient-tangents.md#exact-ranks-and-the-two-term-complexes) |
-| Exact and border product cost | Compare actual witnesses with limits in one coefficient space. | Scalar quadratics have the same exact and border minimum. The separated bilinear W tensor has costs three and two. [Coefficient geometry and model restrictions](incidence/coefficient-geometry.md) |
-| Rational pivot covers | Validate shifted readings once and dispatch on a nonzero pivot. | [Fixed linear pivots](incidence/observable-geometry-and-resources.md#finite-rational-pivot-covers) need as many charts as equations. A reading-dependent denominator recovers the value globally. |
-| Charts and specialization | Graded chart transport, tangent compatibility and obstruction quotients. | For the squared transverse chart the Laurent overlap quotient has one missing coefficient. A reciprocal-required witness fails at zero even though its square readout extends. [Chart quotient](incidence/powered-chart-obstruction-gluing.md#compatible-sections-and-the-čech-quotient) · [Specialization](transformations/specialization-certification.md) |
-| Joint actions and extensions | Compare the input action with multiplication in its generated algebra. Track liftability under maps. | [Dimension and trace tests](incidence/regular-pencils.md#the-generated-algebra) exclude joint border four even when all pairs pass. [Finite reflection](incidence/diamond-specialization.md#reflection-detects-splitting) detects split injections. |
-| Representation and homology | Projective columns from idempotents over arbitrary rings, character modules and their Hom maps. | Extending the marked Diamond resolution to its exceptional quotient leaves the sink column in degree-two homology. [Diamond calculation](incidence/diamond-column-homology.md#scalar-extension-across-the-exceptional-quotient) |
-| Boolean interfaces | Ranked circuit equations, Tseitin encoding and a Boolean satisfiability (SAT) solver on supplied valid decompositions. | The solver joins on shared variables. At the equality cut, each accepting rectangle covers at most one diagonal point. [Solver and work counts](boolean-sat/bounded-interface-sat.md) · [Rectangle bound](boolean-sat/README.md#a-lower-bound-at-a-fixed-cut) |
-| Observation and execution | Staged event semantics, observer factorization and bounded step models. | A compiled observer can skip unused fields. Charged successful machine steps equal legal trace length. [Matched erasure runs](execution/event-erasure.md#matched-occurrence-counter-control) · [Bounded machine counts](execution/bounded-tm0.md#operational-tariff) |
+## Can two computations share work?
 
-Use the [mathematical topic directory](README.md) to find worked calculations and exact statements, or the [research programme](../research/programme.md) for open questions.
+In the [shared square](introduction.md), a single multiplication supplies two inputs to the next gate. If two pieces use the same intermediate value, their internal choices must agree where they meet. [Gluing assignments](incidence/presentations-and-gluing.md) makes that condition precise. Counting a shared operation once can give a much smaller cost than expanding it at every use.
+
+## How many products does multiplication need?
+
+Multiply two complex polynomials and keep the first $n$ coefficients, with $n\ge 1$. If affine combinations are free, the [exact answer](incidence/observable-geometry-and-resources.md#truncated-multiplication) takes $2n-1$ products. With just $n$ products we can approach that answer in any fixed coefficient box retaining all quadratic terms. The saving has a price. At fixed $n\ge 2$, the [best error](incidence/regular-pencils.md#sharp-full-coefficient-error) with integer coefficient cap $M$ is asymptotic to $(nM^3)^{-n/(n-1)}$.
+
+## When do several outputs fit the same budget?
+
+Each product can contribute to several outputs, but they must use the same stored products. Recording the coefficients that mix two groups of inputs gives one matrix per output. For [two matrices of even size with an invertible combination](incidence/regular-pencils.md), normalize that combination to the identity. The fewest products allowed by rank suffice exactly when the other matrix is diagonal in some basis with entries repeated in pairs. [Larger families](incidence/regular-pencils.md#the-generated-algebra) can pass every pairwise test and still fail together.
+
+## Can a solution be extended or varied?
+
+The square of an input extends through zero even when a [recipe requiring its reciprocal](transformations/specialization-certification.md) fails there. Two optimal programs for the same output can also [respond differently to small changes](incidence/witness-coefficient-tangents.md).
+
+Relations between paths can change when a parameter is set to zero. [A four-register example](incidence/diamond-column-homology.md#scalar-extension-across-the-exceptional-quotient) uses homology to detect the resulting failure of exactness.
+
+Lifting solutions through successive powers of a polynomial connects this question to product counts. [Kernel dimensions](incidence/regular-pencils.md#testing-all-centers) detect whether a regular pair of even-sized matrices attains the rank bound in the limit. For a [map of polynomial modules](incidence/diamond-specialization.md#reflection-detects-splitting) with finite-dimensional source, tracking **which** vectors lift detects whether the map has a module left inverse.
+
+## Does a cheap local recipe work everywhere?
+
+Local choices of logarithm let a ranked circuit compute $z^8$ in two gates near any nonzero complex input. One circuit on the whole punctured plane needs three. The [analytic circuit guide](eml/README.md) specifies the gate set and explains why changing the local recipe cannot close the gap.
+
+A collection of recipes covering a domain is an **atlas**. Using it requires choosing a valid recipe for the input. [Rational equations](incidence/observable-geometry-and-resources.md#finite-rational-pivot-covers) separate the number of charts from the work of validating a choice and [controlling error](incidence/folding-and-sections.md#sequential-error-and-precision-sensitive-dispatch).
+
+## How much disagreement is unavoidable?
+
+On a cycle, a nonzero total discrepancy prevents exact matching. For total discrepancy $s$ and positive edge lengths summing to $L$, the [smallest possible maximum discrepancy per unit length](incidence/folding-and-sections.md#restricted-graph-sections-and-uniform-subdivision) is $|s|/L$. Refining a graph can preserve the obstruction while changing its measured size. [Energy and elimination](incidence/folding-and-sections.md#finite-dimensional-hodge-and-schur-comparisons) explain how stability depends on the metric and the constraints.
+
+## What happens when an output feeds back?
+
+A state fed back as input must reproduce itself. In [quadratic feedback](incidence/feedback.md#complex-branches-and-actual-descent), two local states have the same squared displacement. That value can be reported globally even when no continuous state can be chosen. This is the [square-root obstruction](introduction.md#from-one-input-to-a-whole-domain) again. Failure of one state choice still leaves open the cost of other recipes. That is why the logarithm example needs a classification of all cheaper circuits.
+
+## What information must a solver or a machine keep?
+
+[Boolean satisfiability](boolean-sat/README.md) illustrates how pieces of a formula can share just the assignments on their boundary. [Observed execution](execution/README.md) asks when a machine can skip generating event data without affecting a requested result. These bounds concern specific models and costs. They leave open whether efficient verification implies efficient solution (P versus NP) and the algebraic complexity question VP versus VNP.
+
+## Read further
+
+[Connections with existing mathematics](comparisons.md) compares the models and their limits. The [subject directory](README.md) leads to worked proofs and the [glossary](terminology.md) explains the vocabulary.

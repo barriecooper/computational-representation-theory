@@ -1,6 +1,6 @@
 # Transport through polynomial replay and coherent copies
 
-[Issue #200](https://github.com/barriecooper/computational-representation-theory/issues/200) starts from accepted main commit `244ba7084f4151352f4da467bca72282f2cf6b7a`. The marked objects are the indexed product programs, their actual affine operand slots and readouts, and their coefficient directions. The [chronological transfer](register-quiver-transfer.md) computes the derivative from propagation, injection and readout. This note compares those data under two specified transformations.
+The marked objects are the indexed product programs, their actual affine operand slots and readouts, and their coefficient directions. The [chronological transfer](register-quiver-transfer.md) computes the derivative from propagation, injection and readout. This note compares those data under two specified transformations.
 
 ## Replay after supplied readouts
 
@@ -33,3 +33,6 @@ The arithmetic copy control is a deterministic instance of the [ordered fold and
 For richer diagrams an intrinsic coalgebra could record ordered cuts of a path and distinguish coherent duplication from aggregation. The coproduct, ground bimodule conventions and a twisting cochain would need definitions supported by the actual transformation. The existing diamond pairing and Hilbert identity serve as calibration. A second algebra obtained by dualization is optional when it gives a specific mathematical advantage. [Researcher clarification](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7458765618)
 
 These comparisons preserve specified frame equations and direction maps. They leave semantic equivalence, general fold transport, simultaneous variation of the prefix and supplied readouts, and suffix tangent replay as separate questions. Analytic and geometric extension, effective complexity, and observer instrumentation and selective erasure retain their separate objectives. [Programme](../../research/programme.md)
+
+
+[Issue #200](https://github.com/barriecooper/computational-representation-theory/issues/200) starts from accepted main commit `244ba7084f4151352f4da467bca72282f2cf6b7a`.

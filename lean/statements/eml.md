@@ -384,7 +384,7 @@ preserves the partial result at every complex input, including undefinedness.
 [`realize_eval`](../CRT/Analytic/EML/Exhaustion.lean#L152) show that the
 realized circuit has exactly the table's count and the same partial evaluation.
 
-[`hasBoundedPrincipalEML_oneDisk_iff`](../CRT/Analytic/EML/Exhaustion.lean#L397)
+[`hasBoundedPrincipalEML_oneDisk_iff`](../CRT/Analytic/EML/Exhaustion.lean#L398)
 gives the exact stored-budget equivalence for an arbitrary fixed observable.
 A single circuit on the full open disk restricts to every smaller concentric
 disk. Conversely, if every table failed somewhere on the full disk, one

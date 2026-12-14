@@ -1,6 +1,6 @@
 # Semantic overlap and exact graded support costs
 
-[Issue #186](https://github.com/barriecooper/computational-representation-theory/issues/186) · [Filtered readout spans](filtered-product-spans.md)
+[Topic guide](README.md)
 
 ## Why semantic intersection does not give a cost discount
 
@@ -34,3 +34,5 @@ Products of compatible polynomials through degrees $D$ and $E$ lie in the space 
 For $D\ge1$, pull back $a=s^{2^m}$ with $b$ fixed. The ramification exponent is independent of the chart weight $n$. The mapped span has exact cost $N-2+m$. The upper bound uses $m$ repeated squares followed by the chart program. For $m>0$, discard all degrees through $2^{m-1}$. The $N-1$ nonconstant lifted basis monomials survive and remain independent, while the first $m-1$ registers contribute nothing to that projection. The resulting rank bound is $N-1\le t-(m-1)$. At $m=0$ the map is the identity. This tests the resource effect of preserving a whole family of simultaneous readouts, using independence and the elementary degree bound together. [Exact lifted support](../../../lean/CRT/Algebraic/Geometry/GradedChartSupport.lean) · [Projected-prefix theorem](weighted-chart-product-cost.md#bounds-and-a-sharp-cubic-control)
 
 The spaces $W(n,D)$ increase with $D$. Lean checks that their union has no finite support budget, even though each member does. This supplies a concrete contrast to fixed-budget stabilization. The argument concerns one polynomial ring and an explicit class of compatible charts. Analytic maximal-domain chains, varying presentations and the cyclic $\mathrm{SL}_2$ and McKay directions retain their separate questions. Exterior certification and the affine and Issue #151 investigations remain deferred. [Maximal solutions in filtrations](../../research/programme.md#maximal-solutions-in-filtrations)
+
+[Issue #186](https://github.com/barriecooper/computational-representation-theory/issues/186) · [Filtered readout spans](filtered-product-spans.md)

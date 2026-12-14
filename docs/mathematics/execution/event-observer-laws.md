@@ -2,8 +2,7 @@
 
 [Topic overview](README.md)
 
-[Issue #121](https://github.com/barriecooper/computational-representation-theory/issues/121)
-commissions this work on baseline `32a8fe5ac35b6a300a79d4ddf094fc6bf48bde45`.
+An observer can count steps, record a trace or ignore events. The runner laws explain why the final computational state is independent of that choice and how to recover an observation by replaying the trace.
 
 ## Imports and laws
 
@@ -25,17 +24,7 @@ SAT preserves ordered rows, the short-circuit sequence, the public entry points 
 
 ## Source provenance
 
-The graph-derived interface, reverse trace and optional projection were already in the baseline. Their exact graph source blobs and original port are recorded in the [Issue #119 observer notes](certified-event-observers.md#source-and-compatibility).
-
-The implementation uses the source snapshot specified in the commission. Both revisions were inspected. The selected snapshot already includes Lean module headers. The historical merge provides a comparison of blob identity.
-
-| Seminar file | Used at `534db0c3f27ef9808595a823b8d5c40a73615bc7` | At `24e8bccf3cb2ee641bb74d3a2bb474e65c4d6407` |
-| --- | --- | --- |
-| `Workshop/Instrumentation/Basic.lean` | `fdea688ba43bf8f23d8772205f0b7f0a398721ad` | `ec1223369dac092d4fee0b1a59bf98a1e8afe207` |
-| `Workshop/Instrumentation/Proofs.lean` | `57a1d927aa52aa7cbe252c197755af1bf42f78d9` | `56dd11ad1e21570a9016a573a0df96ae3a5c80ca` |
-| `Workshop/Algorithms/Euclid.lean` | `8e4b0738403e61d82f174658b50313779b75dfea` | `48faa4af4f8706092d3fea7e2344cbf00351b8a0` |
-
-The seminar's [PR #10](https://github.com/barriecooper/LeanAIseminar/pull/10) introduced the runners. [PR #12](https://github.com/barriecooper/LeanAIseminar/pull/12) added replay and Euclid proofs. The port retains `AlgorithmStep`, its event constructor, both runner equations, and the independence and GCD proofs. It replaces the duplicated observer definitions with the baseline interface and generalizes the trace-fold proof through relational simulation. The morphism, segmentation, status, exact count, structural simulation, SAT lifting, resource and staging proofs are new. The researcher confirmed authorship of the reused observer theory. Any public release still needs a rights and attribution review for the exact graph and seminar material.
+The [observer framework](../../contributing/source-provenance.md#observer-instrumentation) generalizes the trace-fold proof through relational simulation. [Seminar revision comparison](../../evidence/observer-sources.md#source-provenance)
 
 ## Staged instrumentation
 

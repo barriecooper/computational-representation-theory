@@ -6,7 +6,7 @@ A rank assigns a natural number to each object in a chosen domain. The domain ca
 
 On a family of open domains, a single within-budget witness gives a finite atlas, and a finite within-budget atlas gives a uniform local budget. Complementation reverses the inclusions, and images and closures preserve the resulting tail inclusions. The escape locus for the local filtration is therefore contained in the finite-atlas locus, which is contained in the single-presentation locus. The comparison uses the same observation map and also applies when a budget never becomes available. [General comparison](../../../lean/CRT/Representations/Sections/Atlas.lean)
 
-For the discrete pulse on $\{0,\ldots,n\}$, view the actual tasks by their index in the one-point compactification of the naturals. The single-polynomial degree sublevels give escape exactly at infinity. The finite chart-degree filtration and the supplied executable dispatch filtration each have a uniform budget and empty escape. Padding the same dispatchers with $n$ rejected tests gives worst cost $n+3$ and restores escape at infinity in that chosen implementation. This observation topology is on the task index. Coefficient-space comparison, charge transport across different models and effective uniform constructions require additional results. [Checked family and all four filtrations](../../../lean/CRT/Examples/Complexity/AtlasDispatch.lean) · [Atlas and dispatch models](folding-and-sections.md#computational-atlases-and-charged-dispatch)
+For the discrete pulse on $`\{0,\ldots,n\}`$, view the actual tasks by their index in the one-point compactification of the naturals. The single-polynomial degree sublevels give escape exactly at infinity. The finite chart-degree filtration and the supplied executable dispatch filtration each have a uniform budget and empty escape. Padding the same dispatchers with $n$ rejected tests gives worst cost $n+3$ and restores escape at infinity in that chosen implementation. This observation topology is on the task index. Coefficient-space comparison, charge transport across different models and effective uniform constructions require additional results. [Checked family and all four filtrations](../../../lean/CRT/Examples/Complexity/AtlasDispatch.lean) · [Atlas and dispatch models](folding-and-sections.md#computational-atlases-and-charged-dispatch)
 
 ### Fixed accuracy and fixed-budget closure
 
@@ -89,12 +89,12 @@ unit-mass two-vertex Laplacian with conductance $t/2$. The constant
 coordinate of that Laplacian always has zero force.
 
 In the common real space of symmetric two-by-two projection coefficients,
-the orthogonal projection onto the slope-$t$ graph has coefficients
+the orthogonal projection onto the graph of slope $t$ has coefficients
 $(1,t,t^2)/(1+t^2)$. The graph equals its orthogonal space for the
 alternating pairing $x f'-f x'$. At zero slope the projection tends
 to the horizontal projection. As the slope tends to positive infinity,
 including along slopes $n+1$, the projections tend to the vertical projection, whose range also equals its orthogonal space
-for the alternating pairing. The vertical relation has domain $\{0\}$
+for the alternating pairing. The vertical relation has domain $`\{0\}`$
 and permits every force there. The closed-tail escape locus for integer
 index $n$ in the common coefficient space is exactly the singleton
 vertical projection. This filtration measures the slope index. It gives

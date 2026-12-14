@@ -1,5 +1,7 @@
 # Local and global costs of analytic circuits
 
+Can a function be cheaper to compute near each point than on its entire domain? Around a nonzero complex number we can choose a logarithm. Taking that choice around zero changes its value. The cost of a circuit can depend on whether it must work all the way around.
+
 Fix a class of admissible circuits and count their stored gates. Lean defines intrinsic cost as an infimum in the extended naturals over witnesses defined on the whole domain. A nonempty witness class has an attained minimum because stored costs are natural numbers. The empty class has infimum infinity. Point cost is the infimum over open neighbourhoods within the domain, and local cost is the supremum of point costs (zero on an empty domain). Each point can use its own neighbourhood and circuit. [Cost definitions and finite-budget characterization](../../../lean/CRT/Representations/Sections/IntrinsicCost.lean#L30)
 
 ## Two local gates and three global gates for $x^8$
@@ -8,11 +10,11 @@ In the ranked directed acyclic graph (DAG) class with multiplication, exponentia
 
 Under the stated polynomial-coefficient exponential independence premise, Lean certifies that any nonzero polynomial output of a global MEL circuit with $s$ reachable multiplications has degree at most $2^s$, and that $z^{2^n}$ has global cost $n$ for $n\ge2$. Lean checks branch extension and the exact local cost of two unconditionally. [Proof and certification scope](global-mel-degree-filtration.md)
 
-Issue #168 certifies a stronger transfer under the same independence premise. A global MEL polynomial with $s$ reachable multiplications has a shared arithmetic program with at most $s$ products of affine forms. [Arithmetic extraction and cost model](global-mel-arithmetic-extraction.md)
+Under the same independence premise, a global MEL polynomial with $s$ reachable multiplications has a shared arithmetic program with at most $s$ products of affine forms. [Arithmetic extraction and cost model](global-mel-arithmetic-extraction.md)
 
-Issue #170 checks the multivariate arithmetic transfer under the same independence premise and derives the multivariate independence implication. Lean also unconditionally extends the actual torus witness, preserving the values of all reachable wires. [Multivariate proof, certification boundary and projective examples](multivariate-mel-arithmetic.md)
+The [multivariate argument](multivariate-mel-arithmetic.md) checks the multivariate arithmetic transfer under the same independence premise and derives the multivariate independence implication. Lean also unconditionally extends the actual torus witness, preserving the values of all reachable wires.
 
-Issue #173 identifies the connected domains supporting a two-gate witness of $z^m$ for $m>4$ and checks principal slit maximality. The paper proof extends actual polynomial witnesses from exteriors and related domains and gives a winding-one counterexample to extension of an individual log wire. [Maximal MEL power domains](maximal-mel-domains.md)
+The [domain classification](maximal-mel-domains.md) identifies the connected domains supporting a two-gate witness of $z^m$ for $m>4$ and checks principal slit maximality. The paper proof extends actual polynomial witnesses from exteriors and related domains and gives a winding-one counterexample to extension of an individual log wire.
 
 ## Principal EML disk bounds
 

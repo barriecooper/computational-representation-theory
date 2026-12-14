@@ -98,10 +98,7 @@ which includes the PR #26 merge `84d854caceabccecf2550ff361f7978a6c3cdcfb`.
 The count follows the baseline [exact unfolding counts](https://github.com/barriecooper/computational-representation-theory/blob/7f020178b777fb1605cac6da72ac4c94d56e6b66/docs/quantitative-composition.md#exact-unfolding-counts)
 and the path indexing in [finite unfolding](https://github.com/barriecooper/computational-representation-theory/blob/7f020178b777fb1605cac6da72ac4c94d56e6b66/docs/folding-and-sections.md#folding-and-finite-unfolding).
 It uses the same ordered `Fin` positions as incidence syntax and adds DAG-specific
-hypotheses at the graph level. The upstream binary, single-output
-[`DAG.unfoldAt`, `DAG.fold_unfoldAt` and `DAG.occurrenceTags_unfoldAt`](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/lean/Formalisation/Circuit.lean)
-and [`DAG.evalPointed_unfold`](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/lean/Formalisation/PointedEvaluation.lean)
-provide tree and semantic comparisons. The ordered path counts use classical cardinalities.
+hypotheses at the graph level. The ordered path counts use classical cardinalities.
 
 ## Incidence unfolding and assignment descent
 
@@ -520,11 +517,18 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 
 ### Truncated multiplication
 
-* `truncated_exact_minimum`, `truncated_box_exact_lower`,
-  `truncated_border_minimum` and `truncated_two_is_W` certify full
-  unrestricted exact and border costs and the dual-number case.
+[Mathematical explanation](../../docs/mathematics/incidence/observable-geometry-and-resources.md#truncated-multiplication) · [Worked Lean application](../README.md#use-the-algebra-results)
+
+* [`truncated_exact_minimum`](../CRT/Algebraic/Deformation/Lifting/TruncatedMultiplication.lean#L543)
+  uses polynomial equality. For a $t$-product competitor,
+  [`truncated_box_exact_lower`](../CRT/Algebraic/Deformation/Lifting/TruncatedMultiplication.lean#L798)
+  requires both $2\le 2^{\mathrm{ambient}}$ and $2^t\le 2^{\mathrm{ambient}}$
+  so the box contains the whole support.
+* [`truncated_border_minimum`](../CRT/Algebraic/Deformation/Lifting/TruncatedMultiplication.lean#L218)
+  needs only $2\le 2^{\mathrm{ambient}}$ for closure in the box.
+  `truncated_two_is_W` identifies the dual-number case.
 * `truncated_mixed_lower`, `truncated_three_mixed_minimum`,
-  `truncated_four_mixed_minimum` and `truncated_mixed_border_minimum`
+  `truncated_four_mixed_minimum` and [`truncated_mixed_border_minimum`](../CRT/Algebraic/Deformation/Lifting/TruncatedMultiplication.lean#L875)
   cover the actual mixed projection.
 * `truncated_balanced_parallel` checks the actual slot height and coefficient
   error for the separated wrapped family.

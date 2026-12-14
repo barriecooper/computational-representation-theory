@@ -12,9 +12,9 @@ The one-product path $(x_0+a x_1)^2$ has polarized matrix with rows $(2,2a)$ and
 
 At product count $t$, the homogeneous quadratic parts of all readouts lie in the common span of $t$ actual products of operand linear parts. This follows from chronological register semantics and homogeneous multiplication. A product’s constant–quadratic terms propagate existing directions. Its linear–linear term supplies the new generator. This argument allows higher-degree intermediates and cancellation in the readout. Flattening the polarized tuple with outputs as rows gives rank at most $t$. Restricting between disjoint variable blocks recovers the actual mixed coefficients and gives at most $2t$ separated tensor summands with common output weights. In particular the existing separated compiler realizes the extracted tensor with $2t$ product slots. The flattening with one input block as rows and output–other-input pairs as columns has rank at most $2t$. [Program resources](../../../lean/CRT/Algebraic/Deformation/Lifting/JointQuadraticResources.lean) · [Separated compiler and its semantics](coefficient-geometry.md)
 
-For the existing $W$ tensor, the tuple $((x_0+y_0)(x_1+y_1),x_0y_0)$ uses two actual products. Mixed extraction gives $W$, and two observed columns give an identity minor, so every unrestricted program realizing that mixed projection uses at least two products. Its first output also has a pure $x_0x_1$ term. This price is for the projection. The full bilinear tuple has exact minimum three and Euclidean border minimum two even with unrestricted sequential syntax. With two products the two independent outputs would span the two actual quadratic generators. Any vector in this output pencil with a nonzero first-output weight has a nonzero $3\times3$ polarization minor. Every individual product of linear forms has polarization rank at most two, so both generators would lie on the remaining line. The separated compiler supplies the three-product exact witness and the two-product border family. A joint minor excludes budget one on the unrestricted closure. [Projected witness and lower bound](../../../lean/CRT/Algebraic/Deformation/Lifting/JointQuadraticResources.lean) · [Full unrestricted cost](../../../lean/CRT/Algebraic/Deformation/Lifting/FullWResources.lean) · [Separated $W$](../../../lean/CRT/Algebraic/Deformation/Lifting/BilinearTensor.lean)
+For the existing $W$ tensor, the tuple $((x_0+y_0)(x_1+y_1),x_0y_0)$ uses two actual products. Mixed extraction gives $W$, and two observed columns give an identity minor, so every unrestricted program realizing that mixed projection uses at least two products. Its first output also has a pure $x_0x_1$ term. This price is for the projection. The full bilinear tuple has exact minimum three and Euclidean border minimum two even with unrestricted sequential syntax. With two products the two independent outputs would span the two actual quadratic generators. Any vector in this output pencil with a nonzero first-output weight has a nonzero $3\times3$ polarization minor. Every individual product of linear forms has polarization rank at most two, so both generators would lie on the remaining line. The separated compiler supplies the three-product exact witness and the two-product border family. A joint minor excludes budget one on the unrestricted closure. [Projected witness and lower bound](../../../lean/CRT/Algebraic/Deformation/Lifting/JointQuadraticResources.lean) · [Full unrestricted cost](../../../lean/CRT/Algebraic/Deformation/Lifting/FullWResources.lean) · [Separated W](../../../lean/CRT/Algebraic/Deformation/Lifting/BilinearTensor.lean)
 
-In a fixed coefficient ambient containing degree two, the output-flattening minors of size $t+1$ vanish throughout the Euclidean closure of the budget-$t$ image in that ambient. The minors use only degree-two coordinates, even when the box discards higher coefficients. In the full coefficient box for budget $t$, every closed slot box has compact image under the actual coefficient map. Consequently a converging budget-$t$ witness sequence towards a nonattained point eventually exceeds every fixed slot-magnitude bound. The same point lies in every closed tail of the natural ceiling of the maximum slot magnitude. The full $W$ gap supplies such a point in the degree-four box at budget two. This height measures complex coefficients under a specified bound. Computing bit lengths or intrinsic time requires an encoding and a different resource comparison. [Quantitative escape](escape-loci.md) · [Fixed-budget source](../../../lean/CRT/Algebraic/Deformation/Lifting/JointQuadraticResources.lean)
+In a fixed coefficient ambient containing degree two, the output-flattening minors of size $t+1$ vanish throughout the Euclidean closure of the image at budget $t$ in that ambient. The minors use only degree-two coordinates, even when the box discards higher coefficients. In the full coefficient box for budget $t$, every closed slot box has compact image under the actual coefficient map. Consequently a converging sequence of witnesses at budget $t$ towards a nonattained point eventually exceeds every fixed slot-magnitude bound. The same point lies in every closed tail of the natural ceiling of the maximum slot magnitude. The full $W$ gap supplies such a point in the degree-four box at budget two. This height measures complex coefficients under a specified bound. Computing bit lengths or intrinsic time requires an encoding and a different resource comparison. [Quantitative escape](escape-loci.md) · [Fixed-budget source](../../../lean/CRT/Algebraic/Deformation/Lifting/JointQuadraticResources.lean)
 
 ## Exact rational dispatch and conditioning
 
@@ -43,7 +43,7 @@ For the exposed Schur blocks the finite-price relation agrees with actual
 attainment at the external state and force. Its price is the infimum of
 the squared common state norm over the force-balanced lifts. The positive
 definite objective $x^2+y^2+xy$ has a nonzero mixed difference on the
-four pairs in $\{0,1\}^2$. It cannot be represented by independent
+four pairs in $`\{0,1\}^2`$. It cannot be represented by independent
 private costs plus a constant charge on a fixed seam. [Priced boundary](../../../lean/CRT/Algebraic/Deformation/Lifting/PricedBoundary.lean)
 
 ## Independent defects in parallel diagram actions
@@ -112,7 +112,7 @@ staged squared objective by substituting this reconstruction into the
 joint squared norm. The equivalence holds on any retained feasible set
 whose right-hand sides lie in the range of $D$. For the reconstructed lift
 $A'v+b'$, the transported real quadratic form has positive metric
-$I+(A')^*A'$ and linear term $2\langle v,(A')^* b'\rangle$.
+$`I+(A')^*A'`$ and linear term $`2\langle v,(A')^* b'\rangle`$.
 In the singular selection control the induced objective is
 $v^2+(p-v)^2$. Its unique retained minimizer $p/2$ reconstructs to the
 actual joint selected state $(p/2,p/2)$.
@@ -140,7 +140,7 @@ bounds that generator's entries. Combine the two output rows to cancel
 generator $j$. The resulting matrix has rank at most two, even when the
 effective readout matrix is singular. The same combination of the target
 rows has two transposed blocks of the form
-$\left(\begin{smallmatrix}b&a\\a&0\end{smallmatrix}\right)$.
+$`\left(\begin{smallmatrix}b&a\\a&0\end{smallmatrix}\right)`$.
 Solving against a normalized kernel vector of the actual matrix gives
 $|a|^2\le 4(|a|+|b|)\delta$, where $\delta$ bounds the coefficient
 perturbation of its polarization. The paired bound $B_jK_j\le 18M^7$
@@ -199,9 +199,19 @@ $$
 q_i=\sum_{j+k=i}x_jy_k,\qquad 0\le i<n.
 $$
 
-At $n=2$ this is full $W$ with the outputs reversed. The unrestricted
-exact product count is $2n-1$. The upper witness evaluates at the
-$(2n-1)$st roots of unity and recovers coefficients by the finite
+Count product registers. Operands and readouts can use affine combinations of inputs and earlier registers. **Full output** checks every coefficient, including unwanted terms. **Mixed observation** keeps only the coefficients of $x_jy_k$. At length two the [worked example](../introduction.md#how-cheap-can-a-representation-be) shows how ignoring pure terms saves a product. At that length the full target is $W$ with its outputs reversed.
+
+| Observation | Exact | Euclidean border |
+| --- | --- | --- |
+| Full output | $2n-1$ for polynomial equality | $n$ in any fixed coefficient box retaining quadratics |
+| Mixed | $n-1+\lceil n/2\rceil$ | $n$ |
+
+Exact cost requires a program realizing the target. Border cost allows a sequence at that budget whose outputs converge to the target.
+
+A coefficient box keeps monomials up to a specified exponent in each variable. For the exact lower bound, agreement inside a box implies polynomial equality when the box contains the whole support. For a competitor using $t$ products, the [box theorem](../../../lean/statements/incidence.md#truncated-multiplication) assumes both $2\le 2^{\mathrm{ambient}}$ and $2^t\le 2^{\mathrm{ambient}}$. For the border minimum, only the first condition is needed.
+
+The exact full construction evaluates at the
+roots of unity of order dividing $2n-1$ and recovers coefficients by the finite
 geometric sum. For the lower bound the common quadratic readout weights
 span the output space, as witnessed by the $x_0y_i$ coefficients.
 An output functional annihilates $n-1$ generator weights while taking
@@ -216,14 +226,11 @@ quadratics. The border witnesses have purely quadratic outputs, and the
 lower bound uses the closed identity minor on the coefficients $x_0y_i$.
 Using $n$ roots at radius $\rho>0$ produces the wrapped coefficients
 $q_i+\rho^n q_{i+n}$, with $q_{i+n}$ given by the untruncated convolution.
-Taking $\rho$ to zero gives the border witness. The exact box lower bound
-applies when the box retains the full degree bound of the competitor.
+Taking $\rho$ to zero gives the border witness.
 The exact–border gap is $n-1$ and the ratio $2-1/n$ tends to two.
 
 For the mixed projection the contraction gives rank $n$, and each
-surviving product still contributes rank at most two. The exact lower
-bound is $n-1+\lceil n/2\rceil$. Explicit rank-two matrix decompositions
-reach it at $n=3$ and $n=4$, with four and five products respectively.
+surviving product still contributes rank at most two. The [reflected evaluation construction](#reflected-evaluations-and-sequential-height) reaches the lower bound at every length. The key is that two rank-one terms can share one readout direction. This is also the starting point for [matrix pencils](regular-pencils.md#when-the-rank-bound-is-attained).
 The mixed border count is $n$, certified by the wrapped family and a
 closed rank condition on the identity block.
 
@@ -236,7 +243,7 @@ $$
 
 all actual slots are bounded by $M$ and the full coefficient error is
 at most $\rho^n$. This gives an upper estimate on the height for parallel
-programs, using a separated witness. The matching parallel lower estimate and the exact mixed cost are given below.
+programs, using a separated witness. The [sharp error analysis](regular-pencils.md#sharp-full-coefficient-error) balances all three scales and shows why even sequential programs cannot improve the leading constant. [Use the limit theorem in Lean](../../../lean/README.md#use-the-algebra-results).
 
 The evaluation argument uses classical polynomial interpolation. The
 Astra audit supplied the quantitative proof leads used here. The checked
@@ -591,7 +598,7 @@ two outer products. Hence $F=LDR$ where the diagonal of $D$ contains
 each of $t$ linear forms twice. Writing $h$ for their product gives
 
 $$
-\det F=c h^2,\qquad h\mid\operatorname{adj}(F)_{ij}.
+\det F=c h^2,\qquad h\mid\mathrm{adj}(F)_{ij}.
 $$
 
 Deleting one diagonal entry leaves at least one copy of every factor.
@@ -613,7 +620,7 @@ nonzero determinant hypothesis. [Proof](../../../lean/CRT/Algebraic/Deformation/
 Two regular pencils of size four have independent slices and full
 input flattenings. Both pass the intrinsic budget-two flag.
 
-* $\operatorname{diag}(s,s+t,t,t)$ has rank two at $(1,0)$.
+* $\mathrm{diag}(s,s+t,t,t)$ has rank two at $(1,0)$.
   Its determinant $s(s+t)t^2$ has a simple factor $s$, ruling out a square.
 * The direct sum of $sI_2$ and the upper triangular block with diagonal
   $t,t$ and upper entry $s$ has rank two at $(0,1)$. Its determinant
@@ -694,3 +701,5 @@ two for the guard. Its successful charge is $S+4n+3$ including division.
 The comparison concerns these implementations under the stated charges.
 It gives no bit complexity or optimality among all rational programs.
 [Lean dispatcher, coverage theorem and executable controls](../../../lean/statements/incidence.md#finite-pivot-covers)
+
+[Related mathematics and references](../comparisons.md#multiplication-and-conditioning)

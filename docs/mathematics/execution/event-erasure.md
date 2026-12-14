@@ -2,7 +2,7 @@
 
 [Topic overview](README.md)
 
-[Issue #123](https://github.com/barriecooper/computational-representation-theory/issues/123) commissions this work on merge commit `2faab16b20b5a62de5b1bddb69dc8047c8a6893a`. The staged transition, optional projection, runner and product laws are reused from [Issue #121](event-observer-laws.md). The support interface, generated emitters, cost model and countdown experiment are new.
+If an observer reads only a tag, can the runner avoid building a large snapshot? The proof connects the data an observer needs to the fields a program actually produces.
 
 ## Interface and theorem map
 
@@ -82,3 +82,5 @@ lake env lean SATBenchmark.lean
 The original focused and native build took 5.0 s, the native run 1.5 s, the warm full build 7.1 s and the separate transitive audit 4.0 s. The original audit checked 4,910 declarations. The toolchain and dependency pins match the base. Early proofs needed explicit transport across the dependent observer state and a branch-local bound for product cost. Initial benchmark elaboration exposed a name clash and a missing instance for variant indexing, both corrected before the recorded run. Development time per milestone was unmeasured.
 
 The cost-linkage revision requested in the [PR review](https://github.com/barriecooper/computational-representation-theory/pull/124#pullrequestreview-6170746019) adds the operational evaluator, compiled dispatch laws, and matched counter control. The recorded counter run took 0.09 s. After adding the single-pass erased evaluator, focused and native builds passed in 4.5 s and both benchmark commands passed their result checks again. The warm full build passed in 9.5 s and the separate audit checked 4,955 declarations in 4.2 s. The SAT benchmark elaboration, pin comparison and diff check also passed. Generated benchmark C places both counter calls between clock reads. The costed interpreter is a Lean source-level model.
+
+[Issue #123](https://github.com/barriecooper/computational-representation-theory/issues/123) commissions this work on merge commit `2faab16b20b5a62de5b1bddb69dc8047c8a6893a`. The staged transition, optional projection, runner and product laws are reused from [Issue #121](event-observer-laws.md). The support interface, generated emitters, cost model and countdown experiment are new.

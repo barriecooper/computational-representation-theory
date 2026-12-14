@@ -1,6 +1,6 @@
 # Filtered readout spans and bounded extension
 
-[Issue #184](https://github.com/barriecooper/computational-representation-theory/issues/184) · [Researcher direction on maximal extensions](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7437852941)
+[Topic guide](README.md)
 
 ## Stabilization in a fixed ring
 
@@ -36,3 +36,5 @@ Issue #186 checks the following compatible graded spaces. On the reciprocal over
 The subspace through transverse exponent $D$ has basis $a^j b^i$ for $0\le j\le D$ and $0\le i\le nj$, and dimension $N=\sum_{j=0}^D(nj+1)$. For $D\ge1$ and $n\ge1$ the chart input $b$ is independent of this basis, so supporting the span needs at least $N-2$ products by the three-dimensional affine ceiling. The shared row schedule attains this bound. Compute $a^j$ for $j=2,\ldots,D$ using the preceding power, and in each row multiply by $b$ until all $nj+1$ entries are available. After a power-of-two transverse substitution with $m\ge1$, project to the $N-1$ nonconstant monomials, of degree at least $n$. The first $m-1$ products contribute nothing to that projection, so the transported span needs at least $N-2+m$, attained by the same replay with $m$ extra squares. The weighted filtration gives a family of exact cost comparisons. [Checked graded support and transport](semantic-overlap-and-graded-support.md#power-transport-and-unbounded-chains)
 
 Chart gluing allows rational transition functions, and the reciprocal already has a polynomial obstruction on the full overlap. A chain of varying lifted spaces consequently needs a specified class of transport maps and a uniform cost structure before the stabilization criterion applies. The true cyclic $\mathrm{SL}_2$ chain, scheme resolution and McKay comparison remain deferred. The exterior zero count from Issue #173 and the affine and Issue #151 investigations remain deferred. [Programme on maximal solutions](../../research/programme.md#maximal-solutions-in-filtrations)
+
+[Issue #184](https://github.com/barriecooper/computational-representation-theory/issues/184) · [Researcher direction on maximal extensions](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7437852941)
