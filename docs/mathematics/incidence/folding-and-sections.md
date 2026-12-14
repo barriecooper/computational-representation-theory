@@ -80,6 +80,33 @@ slots. A comparison of differentials would additionally require a map
 from the proposed calculus to the actual slot variations compatible
 with evaluation. Equality of observables supplies none of that data.
 
+[Checked frames and sections](../../../lean/CRT/Representations/Sections/Marked.lean)
+include the graph map and the linear quotient. A separate test fixes the
+internal equation $za=\sigma(z)$. At nonzero inputs this forces
+$a=\sigma(z)/z$. A section over the real line with multiplier continuous
+at zero and value $c$ exists exactly when $\sigma(0)=0$ and the derivative
+there is $c$. This follows by filling in the difference quotient at zero.
+For ReLU the observable is continuous and the multiplier can be chosen
+piecewise, zero on the nonpositive half-line and one on the positive
+half-line. The two limits disagree. The obstruction requires both sides
+to accumulate at zero. It concerns this witness equation, even if a
+downstream observation discards the gate. No dispatch tariff is assumed.
+
+The [repeated-squaring DAG](../../../lean/CRT/Examples/Representations/Unfolding/OperandDAGExamples.lean)
+has checked stored and unfolded counts $n$ and $2^n-1$. The evaluation
+argument above is on paper. The [chronological quiver](../../../lean/CRT/Algebraic/Deformation/Quivers/Transfer.lean)
+propagates polynomial register variations with operand-dependent weights.
+Specializing at an input gives a linear propagation rule for variations.
+It need not reconstruct the operand forms or the cost of their evaluation.
+
+A useful comparison is the [path calculation in Lau’s separate learning-dynamics project](https://github.com/lau-bu/quiver-learning-dynamics/blob/6e55efae9033fa96662cef54ed391a16c6ee9fda/lean/Divergence/Paths.lean).
+Its path columns transport external basis vectors. Surjectivity at each
+vertex gives a right inverse, so a change of internal basis fixing every
+column is trivial. In contrast, a fixed observable alone need not see
+unreachable directions. That source was inspected, not compiled here.
+The [source review](https://github.com/barriecooper/computational-representation-theory/issues/300)
+records the limits on comparison with the Jeffreys–Lau manuscript.
+
 ## Gluing and obstructions
 
 Lean checks the concrete complex-coordinate restriction, transport, compatible gluing, and logarithm obstruction. The categorical statements about sheafification and fibrations remain prose. [Declaration index](../../../lean/README.md#sections-and-intrinsic-localglobal-cost)
