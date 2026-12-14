@@ -41,9 +41,10 @@ An observable-only preorder has objects $(U,f)$ with $f\in F_Y(U)$ for some allo
 
 ### Fixed frames and shared activations
 
-The [research leads](https://github.com/barriecooper/computational-representation-theory/issues/299)
-suggest two comparisons. The following are direct deductions in the
-specified models. They do not depend on a theorem about stable quivers.
+Armenta and Jodoin's [quiver representation approach to neural networks](https://arxiv.org/abs/2007.12213)
+and Armenta, Brüstle, Hassoun and Reineke's [double-framed quiver moduli](https://arxiv.org/abs/2109.14589)
+motivate these comparisons. The following are direct deductions in the
+specified models, not applications of a theorem about stable quivers.
 
 For linear maps $P \xrightarrow{f} V \xrightarrow{h} I$, take states
 $(p,v)$ satisfying $v=f(p)$, input $p$ and output $h(v)$. A map $g$
@@ -57,7 +58,7 @@ sections. Even for linear frames the sum of two compatible maps sends
 $f$ to $2f'$, so fixed-frame morphisms need not admit addition.
 
 Restrict $h$ to the reachable subspace. Its kernel is
-$\operatorname{im}f\cap\ker h$ and its image is $\operatorname{im}(hf)$.
+$\mathrm{im}f\cap\ker h$ and its image is $\mathrm{im}(hf)$.
 The first isomorphism theorem thus gives a minimal vector space for
 factoring the composite. Every factorization has intermediate dimension
 at least its rank. This quotient need not support a later readout.
@@ -105,7 +106,9 @@ vertex gives a right inverse, so a change of internal basis fixing every
 column is trivial. In contrast, a fixed observable alone need not see
 unreachable directions. That source was inspected, not compiled here.
 The [source review](https://github.com/barriecooper/computational-representation-theory/issues/300)
-records the limits on comparison with the Jeffreys–Lau manuscript.
+records the limits on comparison with the [Jeffreys–Lau manuscript](https://arxiv.org/abs/2201.05900v2),
+which reports Lean verification. The companion formalization for that
+particular paper has not been independently located or audited.
 
 ## Gluing and obstructions
 
