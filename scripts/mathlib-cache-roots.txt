@@ -46,3 +46,4 @@ Mathlib.LinearAlgebra.Eigenspace.Zero
 Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 Mathlib.Analysis.Matrix.Normed
 Mathlib.Tactic.NoncommRing
+Mathlib.Combinatorics.Nullstellensatz

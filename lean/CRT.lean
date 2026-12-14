@@ -41,6 +41,7 @@ public import CRT.Algebraic.Geometry.ProjectiveQuotients
 public import CRT.Algebraic.Deformation.Results.Minimal
 public import CRT.Algebraic.Deformation.Results.MinimalPath
 public import CRT.Algebraic.Deformation.Results.MinimalRanks
+public import CRT.Algebraic.Deformation.Batch
 public import CRT.Algebraic.Deformation.ParameterFamilies
 public import CRT.Algebraic.Deformation.Results.ZeroProductRanks
 public import CRT.Algebraic.Deformation.Results.QuiverSpecialization
