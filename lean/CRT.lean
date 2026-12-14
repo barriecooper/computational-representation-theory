@@ -233,6 +233,7 @@ public import CRT.Algebraic.Deformation.Lifting.JointSeparation
 public import CRT.Algebraic.Deformation.Lifting.CommutingFork
 public import CRT.Algebraic.Deformation.Lifting.WordCoordinates
 public import CRT.Algebraic.Deformation.Lifting.ForkControls
+public import CRT.Algebraic.Deformation.Lifting.PaddedFork
 public import CRT.Algebraic.Deformation.Lifting.ModuleReflection
 public import CRT.Algebraic.Deformation.Lifting.FourierLimit
 public import CRT.Algebraic.Deformation.Lifting.OptimalFourier
