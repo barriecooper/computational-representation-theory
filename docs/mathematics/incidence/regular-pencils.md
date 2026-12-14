@@ -241,7 +241,7 @@ tuples and agreement of all output coefficients are outside its scope.
 
 **What remains local.** Restriction identifies $eA$ faithfully with the
 algebra generated on $eV$, with inverse given by zero extension. Thus
-$2\dim(eA)\le\operatorname{rank}(e)$ at minimal border cost, with equality
+$2\dim(eA)\le\mathrm{rank}(e)$ at minimal border cost, with equality
 on every block at saturation. Given primary blocks with
 $eX_i-\lambda_i e$ nilpotent, exact minimality requires even block sizes
 and all these differences to vanish, and those conditions suffice.
