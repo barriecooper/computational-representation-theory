@@ -1,11 +1,6 @@
-# Comparing the models behind the milestone
+# Connections with existing mathematics
 
-Read alongside the [mathematical synthesis](milestone.md). This is a bounded
-claims audit for the proposed v0.2.0. A checked implication within CRT
-establishes a connection for the stated definitions. Priority remains
-unassessed. The linked source snapshots below were inspected. Other
-bibliographic leads are comparisons from classical context, without
-full-text verification here. Attempts to fetch arXiv PDFs returned HTTP 403.
+How far can classical results explain the [examples in this project](milestone.md)? Each comparison starts with the data and cost model of a related problem. The distinctions matter when transferring a bound. These selected references give context without establishing priority.
 
 ## Multiplication and conditioning
 
@@ -100,5 +95,5 @@ any originality to the singular construction.
 [Provenance](../contributing/source-provenance.md) and the
 [research notebook](../research/notebook/README.md) preserve the distinction
 between sources, AI-assisted development, informal reasoning and checked
-declarations. The [predictions](milestone.md#predictions-to-test-next)
+declarations. The [predictions](../research/programme.md#predictions-to-test-next)
 remain open.

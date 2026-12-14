@@ -2,7 +2,7 @@
 
 [Topic overview](README.md)
 
-Issue #127 uses the existing Mathlib Post Turing machine at revision
+How can we certify that a bounded run follows the transition rules? This example uses the Mathlib Post Turing machine at revision
 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` with Lean 4.36.0.
 The only newly imported Mathlib entry point is
 `Mathlib.Computability.TuringMachine.PostTuringMachine`.

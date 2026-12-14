@@ -1,15 +1,19 @@
 # Architecture
 
-Finite typed syntax and its ordered incidence ports are distinct from assignments, sections and observable functions. Keep internal witnesses available for gluing and transport, and retain the syntax for stored-cost and witness-class comparisons. [Incidence statements](lean/statements/incidence.md)
+The Lean library separates the description of a computation from its solutions and the answer it reports. The `CRT` import prefix stands for Computational representation theory.
+
+- **Foundations** describe wires, operations and their order. **Representations** attach assignments and expose inputs and outputs. Keep the assignments when joining computations and the syntax when counting stored operations.
+- **Algebraic**, **Analytic**, **Homological** and **Transformations** study how costs and solutions change under maps, limits and specialization.
+- **Boolean**, **Execution** and **Machines** supply solver and runner models. **Examples** exercise the interfaces on concrete computations.
+
+## Choose an import
 
 The `crt` Lake package exposes the aggregate [`CRT` import](lean/CRT.lean). The narrower entry points below are existing modules and carry their ordinary transitive dependencies. [Pinned verification and full statement reference](lean/README.md)
 
-The [mathematical topic directory](docs/mathematics/README.md) gives the reading paths. Use the [Lean statement index](lean/statements/README.md) for exact hypotheses, the [Lean guide](lean/README.md) for build and downstream use, and the [integration record](docs/research/issue-210/integration.md) for migration evidence.
-
-The [Boolean, SAT and machine checkpoint](docs/research/issue-210/machines.md) maps circuit semantics, solver interfaces and executable controls. The [foundations and homology checkpoint](docs/research/issue-210/foundations.md) maps syntax, witnesses and transformations. The [analytic checkpoint](docs/research/issue-210/analytic.md) records the section and MEL splits. The [live module and role index](docs/research/issue-210/live-module-map.csv) and [algebraic checkpoint](docs/research/issue-210/algebraic.md) record the topical paths. The [CRT root migration](docs/research/issue-210/crt-root.md) gives the import and file map. The [Issue #210 assessment](docs/research/issue-210/README.md) records the baseline module map. The [execution migration](docs/research/issue-210/execution.md) records the observer paths. The [deformation checkpoint](docs/research/issue-210/deformation.md) records the generic and concrete witness boundaries.
-
 | Use | Import |
 | --- | --- |
+| Truncated multiplication and sharp error | `CRT.Algebraic.Deformation.Lifting.TruncatedMultiplication`, `CRT.Algebraic.Deformation.Lifting.FourierLimit` |
+| Regular pencils, splitting and paired frames | `CRT.Algebraic.Deformation.Lifting.PencilTransport`, `CRT.Algebraic.Deformation.Lifting.ModuleReflection`, `CRT.Algebraic.Deformation.Lifting.PairedFrames` |
 | Assignment gluing and boundaries | `CRT.Foundations.Presentations`, `CRT.Representations.Sections`, `CRT.Analytic.Sections` |
 | Ranked analytic witnesses and cost | `CRT.Analytic.EML.Principal`, `CRT.Analytic.EML.Results.LogDiskPower`, `CRT.Analytic.MEL` |
 | Polynomial lifts and specialization | `CRT.Transformations.PolynomialLift`, `CRT.Transformations.PartitionWitness`, `CRT.Transformations.Specialization` |
@@ -32,3 +36,5 @@ For executable presentations, define semantic events in the authoritative implem
 Native bounded Post belongs to the ordinary CRT library. Its ordered net and block interfaces retain the graph and its named outputs, and its controls and private declarations participate in the standard build and transitive audit. Frontier remains an independently certified historical comparison in Git. [Native Post](docs/mathematics/execution/native-post/README.md) · [Frontier archive and validation](docs/research/machine-foundation-validation.md)
 
 The [programme](docs/research/programme.md) contains proposed designs and open choices. The [roadmap](ROADMAP.md) contains current priorities. Lean implementation outside an approved commission, new pins and CI scope changes require researcher approval.
+
+[Worked imports](lean/README.md#use-the-algebra-results) · [Statement index](lean/statements/README.md) · [Historical module migration](docs/research/issue-210/README.md)

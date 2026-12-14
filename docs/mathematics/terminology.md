@@ -1,7 +1,5 @@
 # Mathematical terminology index
 
-**[Mixed observation](milestone.md#truncated-products-and-the-price-of-approximation)** retains cross-block coefficients. **[Saturation](milestone.md#what-the-entire-tuple-remembers)** here means equality in the generated dimension bound. **[Reflection](milestone.md#when-lifting-in-the-target-detects-splitting)** tests whether target lifts imply source lifts.
-
 Use this alphabetical index to look up a term or distinguish its meanings across models. The [mathematical introduction](introduction.md) explains concepts in context. The linked notes and Lean definitions give the exact hypotheses and scope.
 
 ### Affine
@@ -148,6 +146,10 @@ Elapsed time for a particular implementation and setup. See [declared charge](#d
 
 Multiplication–exponential–logarithm. The ranked model uses three gate types, arbitrary complex scalar leaves, free nonzero scaling and relational logarithms. Its tariff counts all stored operation gates, while holomorphic gate validity concerns the wires feeding the output. [Exact power gap and model](eml/README.md#two-local-gates-and-three-global-gates-for-x8) · [Introduction](introduction.md#a-cheap-computation-that-exists-only-locally)
 
+### Mixed observation
+
+Keep only coefficients of terms with one variable from each input block, such as $x_i y_j$. Pure terms like $x_i x_j$ disappear. [Effect on product counts](milestone.md#truncated-products-and-the-price-of-approximation)
+
 ### Morphism
 
 A map that respects specified structure. Presentation maps respect typed incidence and ordered ports. Boundary maps preserve both input and readout. Quiver representation maps commute with the arrow actions. [Presentation maps](../../lean/CRT/Foundations/Presentations/Syntax.lean) · [Boundary maps](../../lean/CRT/Representations/Sections/Core.lean)
@@ -223,6 +225,10 @@ See [computational representation](#computational-representation), [boundary rep
 ### SAT
 
 Boolean satisfiability. The problem asks whether truth values can make all clauses hold at once. The checked bounded-interface solver assumes a supplied valid decomposition. [Solver model and hypotheses](boolean-sat/bounded-interface-sat.md)
+
+### Saturation
+
+Attainment of a bound. For [joint actions](milestone.md#what-the-entire-tuple-remembers) the generated algebra reaches dimension $t$ at budget $t$. For [pencil jets](incidence/regular-pencils.md#testing-all-centers) a kernel reaches the full dimension of its primary space.
 
 ### Secant tangent cone
 

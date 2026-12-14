@@ -1,24 +1,14 @@
 # What survives a change of computation?
 
-[Proposed v0.2.0](../releases/v0.2.0.md) · [Comparison with earlier work](comparisons.md) · [Verification evidence](../evidence/README.md)
+Suppose you can compute two outputs with three multiplications, or approximate them as closely as you like with two. What must happen to the numbers inside the cheaper program? Can you reuse its two multiplications for a third output?
 
-A limit of cheap computations can lose its gates. What evidence of the budget
-survives? Sometimes a closed rank condition suffices. Sometimes the limit has
-to remember how an entire algebra acts. Even when a limit exists, the sizes
-of the coefficients can make it expensive to approach.
+These questions lead to different kinds of evidence. A matrix rank bound can rule out a cheap program even in the limit. The size of a coefficient can tell us how expensive it is to approach that limit. When several outputs share a program we also need to know how their matrices act together.
 
-The [v0.1.0 tree](https://github.com/barriecooper/computational-representation-theory/tree/v0.1.0)
-already distinguished a function from the witnesses computing it. It had
-assignment gluing, the logarithmic local–global gap, chart and Diamond
-examples, Boolean interfaces and observed execution. The paths below trace
-the post-tag developments through [#292](https://github.com/barriecooper/computational-representation-theory/pull/292).
-Results described as checked refer to Lean. Each statement link gives the
-source modules under `CRT`. The four algebra paths use
-`Incidence.BilinearTensor` in `CRT.Algebraic.Deformation.Lifting`.
+This guide assumes linear algebra. The [introduction](introduction.md) gives the first examples. Start with the multiplication problem below, or follow the same question about what information to keep into [matching local solutions](#overlaps-energy-and-stability) or [observing execution](#boolean-interfaces-and-observed-machines).
 
 ## Truncated products and the price of approximation
 
-Multiply two length-$n$ vectors as polynomials over $\mathbb C$, keeping
+Multiply two vectors of length $n$ as polynomials over $\mathbb C$, keeping
 degrees below $n$. Count product registers, allowing affine operands on
 inputs and earlier registers and a shared affine output. Full observation
 sees every polynomial coefficient, including unwanted ones. Mixed observation
@@ -29,7 +19,9 @@ keeps only $x_i y_j$. For positive $n$ the checked minima are
 | Full output | $2n-1$ for polynomial equality | $n$ in any fixed coefficient box retaining quadratics |
 | Mixed | $n-1+\lceil n/2\rceil$ | $n$ |
 
-The box size matters differently in the two columns. For a competitor with
+Here **exact** means an actual program realizes the target. **Border** means that a sequence at the stated budget converges to the specified coefficients. For example, at length two the outputs are $x_0y_0$ and $x_0y_1+x_1y_0$. Three products give them exactly, while two can approach them. Under mixed observation two already suffice exactly.
+
+A coefficient box records only monomials up to a specified exponent in each variable. Its size matters differently in the two columns. For a competitor with
 $t$ products, the degree can reach $2^t$. To deduce the exact lower bound
 from agreement in a box, `truncated_box_exact_lower` assumes that the box
 retains quadratics and contains the entire possible support
@@ -38,8 +30,8 @@ higher terms. For the border minimum, $2\le 2^{\mathrm{ambient}}$ suffices
 because the lower bound uses only a quadratic minor and the approximating
 programs have purely quadratic outputs.
 
-Eliminate $n-1$ readout directions while retaining the last output pivot.
-The remaining contraction has invertible anti-triangular mixed matrix.
+Each product register contributes to the outputs with a vector of readout weights. A **contraction** takes one linear combination of the outputs. Choose its coefficients to eliminate $n-1$ readout directions while retaining the last output pivot.
+The resulting quadratic has an invertible anti-triangular mixed matrix.
 Its polarization has rank $2n$, but the mixed matrix alone has rank $n$.
 Each gate contributes at most two to either rank after extracting quadratic
 parts. Ordinary interpolation attains the full bound. For the mixed bound,
@@ -72,14 +64,13 @@ $k+n$ into $k$ costs $\rho^n$ per coefficient.
 Why can't feedback through earlier registers beat this? Constants propagate
 old quadratic terms. Discarding them changes the effective readout, and
 small quadratic error alone need not control products of linear and quadratic
-terms. Inverting the mixed pivot exposes each gate. Full error controls the
+terms. The matrix of coefficients of $x_0y_j$ is close to the identity. Inverting this block exposes each gate. Full error controls the
 [third differences](incidence/observable-geometry-and-resources.md#recovering-feedback)
-that bound this feedback. Under the finite smallness hypotheses with
-measurement error $\delta$, `ControlledReadout`, `controlled_quadratic`
-(module and declaration) recovers the homogeneous quadratic output in
-parallel at cap $M+1024n^2\delta M^4$. This need not round to $M$.
+that bound this feedback. Under the finite smallness hypotheses of `controlled_quadratic` in the `ControlledReadout` module, with
+measurement error $\delta$, a parallel program recovers the homogeneous quadratic output
+at cap $M+1024n^2\delta M^4$. This need not round to $M$.
 
-The corrected rows obey approximate Hankel recurrences. Pure coefficients
+The corrected rows nearly follow geometric progressions. The relations between successive entries are approximate Hankel recurrences. Pure coefficients
 control the two wedges in a mixed minor, giving a quadratic error estimate.
 The terminal minor and last inverse identity force
 $1\le(n+o(1))M^3 E_n(M)^{(n-1)/n}+o(1)$ at the optimum.
@@ -87,7 +78,7 @@ $1\le(n+o(1))M^3 E_n(M)^{(n-1)/n}+o(1)$ at the optimum.
 proves `full_error_limit` and `parallel_error_limit`.
 
 There is also a shape theorem. For any asymptotically optimal sequence
-let $r$ be the $n$th root of actual error, $A$ the corrected rows,
+the error is eventually positive. Write it as $r^n$ with $r>0$. Let $A$ denote the corrected rows,
 $c_j=A_{j0}$ and $U$ the raw readout. The normalized nodes
 $A_{j1}/(rc_j)$ and weights $U_{n-1,j}c_j/M^3$ admit convergent extractions.
 In every such limit their moduli are at most one and weighted moments
@@ -95,25 +86,23 @@ through degree $n-1$ are $0,\ldots,0,n$. Equality forces a rotated regular
 polygon, weights $z_j^{1-n}$ and inverse Fourier readout after row and
 column scaling. See [normalizations](incidence/regular-pencils.md#limits-of-optimal-programs)
 and [OptimalFourier, `asymptotic_fourier`](../../lean/statements/incidence.md#subsequential-fourier-rigidity).
-Ordering, phase and syntax can vary. Neither a uniform-in-$n$ estimate
-nor a bit algorithm follows.
+Ordering, phase and syntax can vary. The estimate is for fixed $n$ and supplies no bit algorithm.
 
 ## Two slices and the length of a jet
 
-A mixed gate contributes two outer products with a shared output direction.
+Arrange the coefficients of $x_i y_j$ for each output in a matrix, called a **slice**. Two slices and their linear combinations form a **pencil**. It is regular if some combination is invertible. One product of affine forms contributes two outer products with a shared output direction.
 Conversely multiply the two crossed sums of input forms to realize those
 terms, ignoring pure terms. In size $2t$ an invertible slice combination
 forces at least $t$ gates. Change output basis and left-normalize to $(I,B)$.
 At equality the $2t$ columns must be a basis and the rows dual.
-Exact attainment is equivalent to diagonal $B$ in such a basis with entries
-equal in pairs. For border attainment the test is
+Exact attainment means that $B$ is diagonal in such a basis with entries
+equal in pairs. In a limit, the basis may collapse. Write $\chi_B$ for the characteristic polynomial. The border test asks for a polynomial $h$ satisfying
 
 $$
 \chi_B=h^2,\qquad h(B)=0,\qquad h\text{ monic of degree }t.
 $$
 
-A surviving common adjugate factor gives annihilation by polynomial
-remainder. Conversely one can remove a factor $X-a$ so the remaining
+The square condition keeps the paired multiplicities. The second condition limits the lengths of generalized eigenvector chains. It follows by taking a polynomial remainder after extracting a common factor from the adjugate. Conversely one can remove a factor $X-a$ so the remaining
 polynomial evaluated at $B$ has image of dimension at most two. Take an
 eigenplane containing that image and induct on the quotient. A nearby scalar
 outside the quotient spectrum permits a shear inserting the missing corner.
@@ -124,11 +113,11 @@ gives actual programs. [Construction and attribution](incidence/regular-pencils.
 includes the square-zero case. The [subsequent arguments and formal work](incidence/regular-pencils.md#sources)
 extend beyond that case.
 
-Here is the bridge to intrinsic data. The cokernel of $XI-B$ carries $X$
+A **jet** of length $m$ at $z$ keeps polynomial data modulo $(X-z)^m$. This turns the matrix test into a question about lifting solutions. The cokernel of a map is its target modulo its image. The cokernel of $XI-B$ carries $X$
 acting by $B$. For an injective presentation $P$ over a domain with
 torsion-free ambient target, reduction modulo $a\ne0$ sends a cycle
 $Pv=aw$ to the cokernel class of $w$ killed by $a$. This is an isomorphism,
-also computing first Tor for projective terms. Taking $a=(X-z)^m$ reads
+also computing [first Tor](terminology.md#tor), a measure of the failure of exactness after tensoring, for projective terms. Taking $a=(X-z)^m$ reads
 $\ker(B-zI)^m$ directly. With the square characteristic condition, write
 $s_z$ for the multiplicity in $h$. Border attainment asks that the kernel
 reach dimension $2s_z$ at length $s_z$ at every center. Exact attainment
@@ -139,10 +128,10 @@ A singular pencil lacks the chosen normalization.
 
 ## When lifting in the target detects splitting
 
-A path relation can give a presentation whose kernel changes after base
+In the [four-register example](incidence/diamond-column-homology.md#scalar-extension-across-the-exceptional-quotient), two routes through the computation satisfy a linear relation. Such a path relation can give a presentation whose kernel changes after base
 change. Keep the presentation square and the maps between successive
 reductions. Just knowing kernel dimensions loses which vectors lift.
-For a complex polynomial module map $f:V\to W$ with actions $T,S$ and
+A polynomial module here is a complex vector space with a linear operator giving multiplication by $X$. For a complex polynomial module map $f:V\to W$ with actions $T,S$ and
 finite-dimensional source, test each source eigenvalue $z$ and
 $0\le m\le\dim V$. For $v\in\ker(T-zI)$ require
 
@@ -167,16 +156,16 @@ uses choices and gives no effective solver. [Proof and example](incidence/diamon
 
 ## What the entire tuple remembers
 
-On the same regular chart with several slices, retain the unital algebra
+Return to the matrix problem. Normalize an invertible combination to the identity. With several slices, retain the unital algebra
 $A$ generated by the normalized tuple **inside** the endomorphisms of $V$.
 At border budget $t$, $\dim A\le t$. Independent evaluated words stay
 independent nearby by a nonzero minor, while paired diagonal algebras have
-dimension $t$. At saturation a basis of words persists and its coordinate
+dimension $t$. At saturation, meaning $\dim A=t$, a basis of words persists and its coordinate
 decoder transports multiplication. Passing from paired diagonal matrices
 to the limit gives, for every $a\in A$,
 
 $$
-\operatorname{tr}_V(a)=2\operatorname{tr}_A(L_a),\qquad
+\mathrm{tr}_V(a)=2\mathrm{tr}_A(L_a),\qquad
 \chi_V(a)=\chi_A(L_a)^2,\qquad \dim eV=2\dim eA\quad(e^2=e).
 $$
 
@@ -243,7 +232,7 @@ and keeps the occurrence witnesses across the seam. Neither a unique
 equilibrium nor convergence of iteration is automatic.
 
 For $z=x+az^2$ with $a\ne0$, centered displacements obey
-$x-x_*=-a(z-z_*)^2$. The input displacement $-at^2$ lifts to state
+$`x-x_*=-a(z-z_*)^2`$. The input displacement $-at^2$ lifts to state
 displacement $t$, whereas $t^3$ passes first order and fails by parity.
 Over the punctured discriminant plane slit charts have roots but continuation
 around zero exchanges them. Squared displacement descends globally.
@@ -280,40 +269,9 @@ need erased data. Graph energy, slot height, charged source operations,
 precision, sequential bit work and measured runtime require separate
 comparisons. No P versus NP or VP versus VNP conclusion follows.
 
-## Predictions to test next
+## Further reading
 
-The proposed common structure is transport of **admissible extensions**
-over an observation, with separate bounds on the maps. It remains a
-research proposal. These tests follow the [researcher's priorities](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7682570263).
+Compare these results with [existing mathematics](comparisons.md) or [use the four algebra results in Lean](../../lean/README.md#use-the-algebra-results).
 
-1. **Decompose the action first.** For a regular normalized tuple and
-   orthogonal algebra idempotents summing to one, predict minimum border
-   $t$ iff each summand has even dimension and attains half its dimension
-   on restriction. Try correcting approximating idempotents and transporting
-   their images to fixed spaces, then recombine block programs. This includes
-   unsaturated algebras. The [local argument](https://github.com/barriecooper/computational-representation-theory/pull/292#issuecomment-7682267655)
-   and [size-ten stable low-rank-locus obstruction](https://github.com/barriecooper/computational-representation-theory/pull/292#issuecomment-7682252976)
-   from the #292 discussion are paper evidence only. The latter tests a
-   local square-zero radical where idempotents alone have no leverage.
-2. **Quantify repair.** For finite overlap complexes with cochain maps
-   bounded by $K$ and positive singular values of the target vertex
-   differential at least $\sigma$, predict that the transported exact
-   component of a source cocycle of norm one can be removed by a potential
-   of norm at most $K/\sigma$. Test uniformity on repeated subdivision
-   with the actual weighted patch norms. Losing the gap may destroy uniformity.
-3. **Test computational equivalence.** For finite deterministic labelled
-   runners predict that equality of result, observer and cumulative charge
-   for every legal finite continuation, including equality of legal words,
-   yields a common quotient by residual behaviour preserving each step
-   charge under additive cancellative tariffs. Test on erasure with a
-   payload-sensitive observer and on two feedback branches with equal
-   square readout. A separating continuation refutes equivalence of those
-   states even if their present answers match.
-4. **Price the pivot.** Predict linear many rational checks suffice by
-   validating only against the first nonzero pivot, rejecting the all-zero
-   case. Compare to the all-pairs validator on inconsistent readings too.
-   Then test quantitative chart transport with a pivot margin bounded
-   away from zero. A bit bound would require operand-size analysis.
-
-Prioritize an example when it reveals a different failure mechanism,
-produces a reusable theorem or changes the framework.
+<a name="predictions-to-test-next"></a>
+The [open research questions](../research/programme.md#predictions-to-test-next) ask when these comparisons extend to other computations.

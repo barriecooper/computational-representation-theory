@@ -1,6 +1,16 @@
 # Evidence index
 
-[Mathematical milestone](../mathematics/milestone.md) · [Candidate notes and reproduction](../releases/v0.2.0.md)
+Use this page to check what a claim depends on, which revision was tested and which questions remain open. Start with the [formal statements](../../lean/statements/README.md) for hypotheses or the [verification procedure](../../lean/README.md#reproduce-the-verification) to rerun the checks.
+
+## Find the evidence
+
+- [Release preparation and revision receipts](2026-12-14-release-preparation.md#review-history) cover the candidate checks, downstream use and limits of the review.
+- **Product programs and modules** — [sequential weights](#sequential-weights-and-derived-specialization), [sharp height](#sharp-sequential-height-and-finite-jets), [regular pencils](#regular-pencils-and-sharp-approximation), [intrinsic jets](#intrinsic-jets-and-optimal-programs) and [generated algebras and reflection](#generated-algebras-and-lift-reflection).
+- **Local solutions** — [analytic cost](#connected-intrinsic-circuit-gap), [overlap](#higher-overlap-descent-and-cycle-repair), [penalties](#hodge-elimination-and-penalty-relations), [feedback](#feedback-and-finite-dynamics) and [dispatch](#computational-atlases-and-charged-dispatch).
+- **Execution** — [Boolean interfaces](#bounded-interface-sat-and-semantic-summaries), [observer erasure](#observer-directed-erasure) and [machine foundations](#machine-foundation-assessment).
+- **Scope and history** — [claim dependencies](#claim-dependencies), [conditional results](#conditional-and-exploratory-material), [source provenance](../contributing/source-provenance.md) and [moved pages](#documentation-path-migration).
+
+## Earlier multiplication and specialization checks
 
 Issue #275 checks actual complex truncated multiplication in Lean. The full
 and mixed border certificates use the Euclidean coefficient topology,

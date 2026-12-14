@@ -1,6 +1,6 @@
 # Scalar extension of the diamond source resolution
 
-[Issue #198](https://github.com/barriecooper/computational-representation-theory/issues/198) starts from the accepted merge `c27dd7417e10df9040b038e1bd624cef40caaa19`. Use the [diamond family and its specialization](diamond-specialization.md) with $A_a$ the abstract family algebra, $B_0$ the actual zero image, and $\pi:A_0\twoheadrightarrow B_0$ the actual comparison. Its kernel is $\mathbb C e$, where $e:2\to3$ is the terminal right arrow. Write $b_L,b_R$ for the initial arrows, $c:1\to3$ for the terminal left arrow, and $p=c b_L,\ q=e b_R$. Products are composed from right to left.
+What changes when an arrow survives as a formal symbol but acts as zero? Use the [diamond family and its specialization](diamond-specialization.md) with $A_a$ the abstract family algebra, $B_0$ the actual zero image, and $\pi:A_0\twoheadrightarrow B_0$ the actual comparison. Its kernel is $\mathbb C e$, where $e:2\to3$ is the terminal right arrow. Write $b_L,b_R$ for the initial arrows, $c:1\to3$ for the terminal left arrow, and $p=c b_L,\ q=e b_R$. Products are composed from right to left.
 
 ## Projective columns and resolutions
 
@@ -59,3 +59,6 @@ harmonic and gives a nonzero degree-two class. This describes ordinary
 homology of the supplied column complex. Independent parameter torsion
 and derived comparisons retain their earlier scope.
 [Checked statements](../../../lean/statements/incidence.md#hermitian-deformation-and-boundary-relations)
+
+
+[Issue #198](https://github.com/barriecooper/computational-representation-theory/issues/198) starts from the accepted merge `c27dd7417e10df9040b038e1bd624cef40caaa19`.

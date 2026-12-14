@@ -1,6 +1,6 @@
 # Shared product transport on the blow-up of the plane
 
-[Issue #180](https://github.com/barriecooper/computational-representation-theory/issues/180) · [Researcher direction](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7440484728)
+[Topic guide](README.md)
 
 ## Supplied coordinate programs
 
@@ -40,3 +40,5 @@ Each cone chart projection costs exactly two products from its supplied paramete
 The differential comparison is a paper calculation. The cone relation has gradient $(v,-2w,u)$ in the order $(u,w,v)$, of rank one off the vertex and zero at the vertex. The first chart projection has derivative columns $(1,b,b^2)$ and $(0,a,2ab)$. It has rank two for $a\ne0$ and rank one for $a=0$, where the exceptional tangent direction is in its kernel. In the other chart the same calculation follows by swapping $u$ and $v$. This is a relative projection rank drop on a smooth chart. The McKay graph for the sign action has the trivial and sign characters, with the two copies of the sign representation in the defining representation giving the double edge. The classical correspondence relates the nontrivial vertex to the single exceptional curve. The computation here measures chart transport and identifies where its lift loses uniqueness. A product bound in terms of McKay data remains open here. [Differential witness comparison](deformation-and-obstruction.md#linearised-constraints) · [McKay reference](https://doi.org/10.1365/s13291-024-00291-5)
 
 A follow-up can ask whether orders of vanishing and the overlap exponents impose sharp lower bounds for a specified family of lifts or control transport along compatible chains. The exceptional fibre is a concrete obstruction to a single-valued extension on the original base. A filtration of chart overlaps or of transported witnesses would still need a specified order and admissible cost. The exterior zero count from Issue #173 remains deferred. [Maximal solutions in filtrations](../../research/programme.md#maximal-solutions-in-filtrations)
+
+[Issue #180](https://github.com/barriecooper/computational-representation-theory/issues/180) · [Researcher direction](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7440484728)

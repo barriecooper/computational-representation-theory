@@ -1,6 +1,6 @@
 # Joint coefficient replay and relative obstructions
 
-[Issue #202](https://github.com/barriecooper/computational-representation-theory/issues/202) starts from the accepted [merge of PR #201](https://github.com/barriecooper/computational-representation-theory/commit/6137fbdbd8aa6e03e6099c7452e8577d2795662c). It extends [polynomial prefix replay](replay-and-fold-transport.md) to simultaneous coefficient directions of the two marked witnesses.
+What happens if both programs vary? We extend [polynomial prefix replay](replay-and-fold-transport.md) to simultaneous coefficient directions of the two marked witnesses.
 
 ## The joint replay
 
@@ -60,3 +60,6 @@ The polynomial input Jacobian sends $(u,v)$ to $(n a^{n-1}u,v)$. At the exceptio
 A constant change in the transverse output has a coefficient lift by varying the actual readout constant, even on the exceptional axis. It has no polynomial input lift for $n>1$. This separates geometric input lifting from deformation of the marked witness and from injectivity of substitution on polynomials. [Weighted charts](weighted-chart-product-cost.md)
 
 The comparison tracks what happens under one specified composition, consistent with the earlier distinction between extension of a chosen witness and existence of an observable lift. Analytic maximal domains, geometric extensions, and effective construction and verification remain separate strands. General suffix tangent transport and arbitrary unfolding remain open. [Research programme](../../research/programme.md)
+
+
+[Issue #202](https://github.com/barriecooper/computational-representation-theory/issues/202) starts from the accepted [merge of PR #201](https://github.com/barriecooper/computational-representation-theory/commit/6137fbdbd8aa6e03e6099c7452e8577d2795662c).

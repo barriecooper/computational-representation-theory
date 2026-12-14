@@ -2,57 +2,11 @@
 
 [Topic overview](README.md)
 
-Issue #119 pilots observer-based execution on the accepted bounded-interface SAT
-decomposition. The baseline is `1b1c1575e16046ce78baf296bd15a9eb1d0a81f6`.
-[Commission and supplementary source assessment](https://github.com/barriecooper/computational-representation-theory/issues/119#issuecomment-7374661943)
+Can a solver produce its usual answer and count its work in the same run? An observer updates a separate record as the solver processes a [Boolean satisfiability problem](../boolean-sat/bounded-interface-sat.md). Choosing an observer changes what we learn about the run while preserving the solver result.
 
 ## Source and compatibility
 
-- The graph repository at commit `5a758b721293a5e06d6b242b8392d7f8c77e187c`
-  supplies the three-field `EventObserver` structure and identity update for
-  the no-op observer in `Basic.lean` (blob
-  `e97abaf6aebd4f077bbbd61fc8ad0c73d33bbf3b`). `SearchTrace.lean` (blob
-  `b803face61e2a4c38c3b6612c85cf0cb20c9c5d7`) supplies the optional
-  rich-to-coarse lifting pattern and reverse-list recording. The port factors
-  those patterns over arbitrary vocabularies. Graph events, resource profiles and
-  search instrumentation remain graph-specific. BFS relates visited sets and
-  queues, DFS relates its own search state, and the public
-  `run_visited_independent` results concern visited sets. Their traversal
-  proofs quantify over observers and use graph-specific transitions.
-  [Pinned graph source](https://github.com/barriecooper/graph-algorithms-complexity/tree/5a758b721293a5e06d6b242b8392d7f8c77e187c/GraphAlgorithmsComplexity)
-- The seminar repository at commit `43953c8cbe20d6d17a3c9abb863bd9bbb4ef8b80`
-  has the same observer structure. `Workshop/Instrumentation/Basic.lean`
-  (blob `fdea688ba43bf8f23d8772205f0b7f0a398721ad`) defines
-  `AlgorithmStep S E := Option (S × E)` and provides the fuelled runners
-  `runObserved` and `runPlain`. `Proofs.lean` (blob
-  `57a1d927aa52aa7cbe252c197755af1bf42f78d9`) proves
-  `runObserved_correct` and `observerIndependent` for arbitrary observers
-  and starting observation states. `observation_eq_trace_fold` starts at
-  the observer's initial state. The Euclid example (blob
-  `8e4b0738403e61d82f174658b50313779b75dfea`) proves fuel sufficiency and GCD
-  preservation separately from runner independence. The actual seminar pin is
-  Lean 4.37.0-rc1. All three unchanged files accepted Lean 4.36.0 without
-  workshop dependencies using the commands below.
-  [Pinned seminar source](https://github.com/barriecooper/LeanAIseminar/tree/43953c8cbe20d6d17a3c9abb863bd9bbb4ef8b80/Workshop)
-
-Neither checkout contained a licence file. The graph instrumentation history
-for the ported files lists the researcher who commissioned the reuse. The
-seminar instrumentation history also lists Gihan Marasingha. The seminar
-runner was checked in a temporary checkout. Confirm permission before
-vendoring seminar sources for the machine commission. Keeping the graph port
-local avoids a dependency on either teaching repository. The graph colouring
-teaching code provides examples of observer threading and concrete controls.
-The reusable runner laws come from the seminar instrumentation.
-
-From the pinned seminar checkout, with the target `lean` on PATH:
-
-```sh
-export LEAN_PATH=/tmp/issue119-seminar-oleans
-mkdir -p "$LEAN_PATH/Workshop/Instrumentation"
-lean -o "$LEAN_PATH/Workshop/Instrumentation/Basic.olean" Workshop/Instrumentation/Basic.lean
-lean -o "$LEAN_PATH/Workshop/Instrumentation/Proofs.olean" Workshop/Instrumentation/Proofs.lean
-lean Workshop/Algorithms/Euclid.lean
-```
+[Development of Events and Observers](../../contributing/source-provenance.md#observer-instrumentation) · [Earlier compatibility tests](../../evidence/observer-sources.md#source-and-compatibility)
 
 ## SAT kernel and laws
 

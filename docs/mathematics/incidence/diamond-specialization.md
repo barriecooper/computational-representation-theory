@@ -1,6 +1,6 @@
 # Base change for the four-product diamond
 
-[Issue #196](https://github.com/barriecooper/computational-representation-theory/issues/196) continues the [fixed path algebra computation](diamond-quiver-invariants.md) from the accepted merge `6dccaafc130ee900ab7ece9079cb513bf88dc551`. Write $R=\mathbb C[t]$. The two initial arrows $b_L,b_R$ leave vertex $0$, and the terminal arrows $c,e$ enter vertex $3$ from $1,2$, respectively. Write $p=c b_L$, $q=e b_R$. A matrix unit is indexed by target and source, so composition reads from right to left.
+When the weights of two paths vary, setting the parameter to zero can change which paths act independently. Start with the [four-register example](diamond-quiver-invariants.md). Write $R=\mathbb C[t]$. The two initial arrows $b_L,b_R$ leave vertex $0$, and the terminal arrows $c,e$ enter vertex $3$ from $1,2$, respectively. Write $p=c b_L$, $q=e b_R$. A matrix unit is indexed by target and source, so composition reads from right to left.
 
 ## The polynomial image and its fibers
 
@@ -82,7 +82,7 @@ induces a surjection of these image algebras.
 With $a=z(z-1)$ and $b=z(z+1)$ over $\mathbb C[z]$, the polynomial
 image has rank nine, and the terminal ideal equals $(z)$. Its
 coordinate cokernel is $\mathbb C[z]/(z)$. The numerical image has
-rank nine off $\{0,1,-1\}$, rank eight at $1$ and $-1$, and rank six
+rank nine off $`\{0,1,-1\}`$, rank eight at $1$ and $-1$, and rank six
 at $0$. At either single-arrow defect the other branch still spans
 the shared terminal coordinate. At the common root both branches fail.
 
@@ -164,7 +164,7 @@ is evaluation. The first Tor functor computed by resolving its first
 variable satisfies
 
 $$
-\operatorname{Tor}_1^R(J_e,J_m)\cong
+\mathrm{Tor}_1^R(J_e,J_m)\cong
 \ker(x^e:J_m\to J_m)\cong J_{\min(e,m)}.
 $$
 
@@ -199,7 +199,7 @@ The three terminal coordinates each contribute the annihilator of
 $w$. For the full ambient action cokernel $N_e$ this yields
 
 $$
-\operatorname{Tor}_1^R(N_e,J_m)\cong (J_{\min(e,m)})^3.
+\mathrm{Tor}_1^R(N_e,J_m)\cong (J_{\min(e,m)})^3.
 $$
 
 At the centre, exponents one and two both give dimension three at
@@ -213,7 +213,7 @@ ordinary overlap cohomology.
 
 Given a polynomial-module splitting of the cokernel of $XI-B$ into cyclic
 blocks of lengths $b_i$ at one center, first-variable Tor in degree one
-against the length-$m$ jet identifies with the product of jets of lengths
+against the jet of length $m$ identifies with the product of jets of lengths
 $\min(b_i,m)$. The dimension increment from $m$ to $m+1$ counts lengths
 greater than $m$. Differencing again recovers positive block counts.
 For partitions $(1,1,1,1),(2,2),(3,1),(4)$ the profiles at lengths one
@@ -235,7 +235,7 @@ commutative domain $R$. Suppose $P:M\to N$ is injective and $N$ is
 torsion-free. Write $V=N/P(M)$ and fix $a\ne 0$. The kernel of
 $P\otimes_R R/(a)$ identifies with the submodule $V[a]$ killed by $a$.
 When $M,N$ are projective the two-term resolution also identifies both
-with first-variable $\operatorname{Tor}_1^R(V,R/(a))$.
+with first-variable $\mathrm{Tor}_1^R(V,R/(a))$.
 
 Every tensor here has a representative $v\otimes 1$. In free coordinates
 these are just the entries of $v$ modulo $a$. A cycle gives $Pv=aw$.
@@ -323,3 +323,8 @@ The same coordinate inclusion into two trivial chains splits, while into
 the socle of a length-two chain it fails at depth one. These are existence
 tests and give no effective algorithm for computing a section.
 [Lean statements](../../../lean/statements/incidence.md#generated-algebras-and-lift-reflection)
+
+[Related mathematics and references](../comparisons.md#purity-and-finite-tests)
+
+
+[Issue #196](https://github.com/barriecooper/computational-representation-theory/issues/196) continues the [fixed path algebra computation](diamond-quiver-invariants.md) from the accepted merge `6dccaafc130ee900ab7ece9079cb513bf88dc551`.

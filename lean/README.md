@@ -1,18 +1,26 @@
 # Use and verify the Lean library
 
-[Mathematical milestone](../docs/mathematics/milestone.md) · [Candidate notes and reproduction](../docs/releases/v0.2.0.md)
-
-For the mathematical reading route, see the [introduction](../docs/mathematics/introduction.md) and [mathematical topic directory](../docs/mathematics/README.md). This guide covers verification and use of the Lean package.
+Build the library below, then [run Euclid’s algorithm](#run-a-small-example) or [apply a theorem about multiplication](#use-the-algebra-results). For the mathematical questions, start with the [introduction](../docs/mathematics/introduction.md).
 
 ## Reproduce the verification
 
-From the repository root, run `scripts/lean-dev setup` and `scripts/lean-dev verify`. Use the [development environment guide](../docs/contributing/development-environment.md) for requirements, state paths, Codex and historical reproduction. Setup and CI read the same [Mathlib cache roots](../scripts/mathlib-cache-roots.txt). The [toolchain](lean-toolchain) and [manifest](lake-manifest.json) pin Lean and the Lake dependencies.
+Start with Git and the [environment requirements](../docs/contributing/development-environment.md). In a shell, clone the project and record the exact revision. For an earlier result, check out its tag or full commit before setup.
+
+```sh
+git clone https://github.com/barriecooper/computational-representation-theory.git
+cd computational-representation-theory
+git rev-parse HEAD
+scripts/lean-dev setup
+scripts/lean-dev verify
+```
+
+Setup checks the toolchain and fetches missing Mathlib cache entries. Verification builds the library and runs the audit and regression checks. Use the [development environment guide](../docs/contributing/development-environment.md) for requirements, state paths, Codex and historical reproduction. Setup and CI read the same [Mathlib cache roots](../scripts/mathlib-cache-roots.txt). The [toolchain](lean-toolchain) and [manifest](lake-manifest.json) pin Lean and the Lake dependencies.
 
 The [CI workflow](../.github/workflows/lean.yml) checks the exact PR head with the same `scripts/lean-dev verify` command. The [coverage inventory](../docs/contributing/README.md#lean-assurance-coverage) describes the CRT transitive audit, standalone benchmarks, and isolated regression fixtures. Run `scripts/lean-dev audit-tests` to check the fixtures alone. Record setup and cache acquisition separately from compilation, incremental checks and proof development.
 
 ## Run a small example
 
-Save this as `ObserverDemo.lean` and run `lake env lean ObserverDemo.lean` from the directory containing your Lake project. This small core-only smoke test uses Euclid’s algorithm. Both runs use the same divisions. One returns the greatest common divisor and the division count, and the other reads the quotients in chronological order.
+For the commands below, use Elan’s `lake` on your PATH. From the repository root, run `cd lean`. Save this as `ObserverDemo.lean` there and run `lake env lean ObserverDemo.lean` from that directory. This small core-only smoke test uses Euclid’s algorithm. Both runs use the same divisions. One returns the greatest common divisor and the division count, and the other reads the quotients in chronological order.
 
 ```lean
 import CRT.Examples.Execution.EventExecutionExamples
@@ -29,7 +37,7 @@ Explore the [Euclid proof and controls](CRT/Examples/Execution/EventExecutionExa
 
 ## Use a module from another Lean project
 
-Use a checkout at the revision you want to depend on. Copy its `lean/lean-toolchain` into a separate consumer directory and create this `lakefile.toml`, substituting the absolute path to the producer’s `lean/` directory.
+Keep the producer checkout at your chosen revision. Run the following Lake commands in a new directory outside the checkout. Copy its `lean/lean-toolchain` into a separate consumer directory and create this `lakefile.toml`, substituting the absolute path to the producer’s `lean/` directory.
 
 ```toml
 name = "observer_consumer"
@@ -39,7 +47,7 @@ name = "crt"
 path = "/absolute/path/to/computational-representation-theory/lean"
 ```
 
-From the consumer, run the following and save the example above there. The consumer and producer must agree on the dependency pins. The Lake commands can acquire missing dependencies or build missing modules.
+Copy `ObserverDemo.lean` into the consumer directory before running the commands below. The consumer and producer must agree on the dependency pins. The Lake commands can acquire missing dependencies or build missing modules.
 
 ```sh
 lake update
@@ -51,11 +59,48 @@ The example was tested in a new consumer project with the matching dependencies 
 
 This is same-pin source reuse through a local Lake dependency. An `import` selects a module once Lake can resolve its package. Reusing distributed prebuilt modules and installing independently replayable certificates require the separate [downstream release checks](../docs/contributing/release-readiness.md#downstream-reuse).
 
+## Use the algebra results
+
+What happens to the best approximation to truncated multiplication as the allowed coefficient size grows? The [mathematical argument](../docs/mathematics/milestone.md#truncated-products-and-the-price-of-approximation) predicts a precise limit. Here we apply its Lean theorem for every fixed length at least two. The last three lines show the types of the pencil, splitting and joint action results.
+
+Use the [consumer configuration above](#use-a-module-from-another-lean-project). Save this as `Use.lean` in that consumer directory.
+
+```lean
+import CRT.Algebraic.Deformation.Lifting.FourierLimit
+import CRT.Algebraic.Deformation.Lifting.PencilTransport
+import CRT.Algebraic.Deformation.Lifting.ModuleReflection
+import CRT.Algebraic.Deformation.Lifting.PairedFrames
+
+open Incidence.BilinearTensor Filter Topology
+
+example (n : ℕ) (hn : 2 ≤ n) :
+    Tendsto (fun M : ℕ => (M:ℝ)^(3*(n:ℝ)/(n-1 : ℝ)) * fullError n M)
+      atTop (𝓝 ((n:ℝ)^(-((n:ℝ)/(n-1 : ℝ))))) :=
+  full_error_limit n hn
+
+#check regular_border_pencil_iff
+#check module_reflection
+#check border_iff_frame_limit
+```
+
+Run `lake update` in the consumer directory if you have not already done so. Check that the upstream revisions in your Lake manifest match the producer’s. Then run
+
+```sh
+lake build CRT.Algebraic.Deformation.Lifting.FourierLimit \
+  CRT.Algebraic.Deformation.Lifting.PencilTransport \
+  CRT.Algebraic.Deformation.Lifting.ModuleReflection \
+  CRT.Algebraic.Deformation.Lifting.PairedFrames
+lake env lean -DwarningAsError=true Use.lean
+```
+
+The example application type-checks silently. The three `#check` commands print the theorem statements. This uses a local path
+dependency. Keep the checkout pinned separately from the consumer.
+
 ## Statement reference
 
 Browse [thematic source references](statements/README.md) for direct module and example links. The Lean source paths follow the public `CRT.*` import names.
 
-The statement references describe the accepted scope at [the post-PR #128 baseline](https://github.com/barriecooper/computational-representation-theory/commit/1bf2363a34ed8c1101c9b4eb9e980af6cf5ccfff). Checked claims retain their model hypotheses. Conditional checked claims also take an explicit external premise. Use the [mathematical reading paths](../docs/mathematics/README.md) for examples and the [evidence record](../docs/evidence/README.md) for review and source provenance.
+Use the statements from the same checkout as your imports. The [version notes](../docs/releases/v0.2.0.md) describe changes and the [verification history](../docs/evidence/2026-12-14-release-preparation.md#review-history) ties checks to revisions. Checked claims retain their model hypotheses. Conditional checked claims also take an explicit external premise. Use the [mathematical reading paths](../docs/mathematics/README.md) for examples and the [evidence record](../docs/evidence/README.md) for review and source provenance.
 
 - [Incidence, gluing and extension](statements/incidence.md)
 - [Domain-dependent EML complexity](statements/eml.md)
@@ -65,7 +110,9 @@ The statement references describe the accepted scope at [the post-PR #128 baseli
 
 ## Links from the earlier theorem map
 
-The original section links resolve here. Each points to the corresponding detailed reference.
+<details>
+<summary>Earlier section names and their current references</summary>
+
 
 ## Incidence quotient and coherence
 
@@ -186,3 +233,5 @@ The original section links resolve here. Each points to the corresponding detail
 ## Bounded Mathlib TM0
 
 [Read the statements](statements/execution.md#bounded-mathlib-tm0).
+
+</details>

@@ -1,7 +1,5 @@
 # Mathematical topic directory
 
-[Mathematical milestone](milestone.md) · [Candidate notes and reproduction](../releases/v0.2.0.md)
-
 Start with the [mathematical introduction](introduction.md) for a continuous reading route. Use this directory to find detailed mathematics by question, the [overview](overview.md) for a comparison of theory and results, and the [terminology index](terminology.md) for definitions and distinctions.
 
 ## Sharing, compatibility and extension
@@ -16,11 +14,27 @@ How do pieces of a computation fit together, and when can a chosen solution exte
 
 How does a domain or gate set change the least cost of a function?
 
-- [Regular pencils and sharp approximation](incidence/regular-pencils.md) compares exact and border budgets, tests joint realizability on a separating chart and derives Fourier limits for asymptotically optimal programs.
-- [Generated algebras](incidence/regular-pencils.md#the-generated-algebra) test simultaneous mixed costs. [Finite rational pivots](incidence/observable-geometry-and-resources.md#finite-rational-pivot-covers) compare the size and charges of a cover with a global expression.
 - [The exact local and global power gap](eml/README.md#two-local-gates-and-three-global-gates-for-x8) gives the model and checked result.
 - [Principal exp-minus-log disk powers](eml/principal-power-domains.md) explains the separate branch restriction and disk bounds.
-- [Maximal admissible domains](eml/maximal-mel-domains.md) follows the domains of logarithmic power witnesses. [Exact MEL gap](../../lean/statements/incidence.md#connected-multiplication-exponential-logarithm-gap) · [Checked exp-minus-log (EML) statements](../../lean/statements/eml.md)
+- [Maximal admissible domains](eml/maximal-mel-domains.md) follows the domains of logarithmic power witnesses. [Multiplication–exponential–logarithm gap](../../lean/statements/incidence.md#connected-multiplication-exponential-logarithm-gap) · [Checked exp-minus-log (EML) statements](../../lean/statements/eml.md)
+
+## Exact cost and approximation
+
+How many stored products are needed, and how close can fewer products get?
+
+- [Multiplication modulo a power of X](milestone.md#truncated-products-and-the-price-of-approximation) distinguishes full output from selected coefficients. The [shape of optimal programs](incidence/regular-pencils.md#limits-of-optimal-programs) explains why Fourier interpolation appears in the limit.
+- [Pairs of matrices](incidence/regular-pencils.md#when-the-rank-bound-is-attained) and [joint actions](incidence/regular-pencils.md#the-generated-algebra) ask when several outputs can share one set of products.
+
+## Overlap, stability and feedback
+
+What if local solutions disagree, or an output must return as an input?
+
+- [Cycle repair](incidence/folding-and-sections.md#restricted-graph-sections-and-uniform-subdivision) measures the smallest remaining discrepancy. [Singular constraints](incidence/folding-and-sections.md#singular-schur-composition-and-simultaneous-constraints) track both state and force.
+- [Feedback](incidence/feedback.md) connects closed circuits to iteration, equilibrium and branching.
+
+## Choosing a local computation
+
+How do we find a valid chart and pay for the choice? [Computational atlases](incidence/folding-and-sections.md#computational-atlases-and-charged-dispatch) separate description, execution and precision. [Rational pivots](incidence/observable-geometry-and-resources.md#finite-rational-pivot-covers) give a worked example.
 
 ## Coordinates and specialization
 
@@ -37,6 +51,11 @@ What changes can an individual computation absorb, and what survives a map that 
 - [Two minimal witnesses](incidence/witness-coefficient-tangents.md#two-minimal-programs-with-nonzero-outputs) derives the first-order obstruction and the two ranks.
 - [Register transfer](incidence/register-quiver-transfer.md) distinguishes arrow propagation, direct coefficient changes and output readings.
 - [Diamond columns and scalar extension](incidence/diamond-column-homology.md#scalar-extension-across-the-exceptional-quotient) computes homology after the quotient. [Checked incidence statements](../../lean/statements/incidence.md)
+## Representations and module extensions
+
+When is there a way back from a map that preserves an algebra action?
+
+- [Lifting through successive reductions](incidence/diamond-specialization.md#intrinsic-cycles-and-liftability) relates kernels to elements killed by a polynomial.
 - [Lift reflection](incidence/diamond-specialization.md#reflection-detects-splitting) characterizes split maps using finitely many centers and depths.
 
 ## Boolean interfaces and SAT

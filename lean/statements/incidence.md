@@ -1,7 +1,5 @@
 # Incidence, gluing and extension
 
-[Mathematical milestone](../../docs/mathematics/milestone.md) · [Candidate notes and reproduction](../../docs/releases/v0.2.0.md)
-
 [Statement index and pinned verification](../README.md) · [Topic exposition](../../docs/mathematics/incidence/README.md)
 
 ## Incidence quotient and coherence
@@ -521,6 +519,8 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
   the induced minimizer on affine translates.
 
 ### Truncated multiplication
+
+[Mathematical explanation](../../docs/mathematics/milestone.md#truncated-products-and-the-price-of-approximation) · [Worked Lean application](../README.md#use-the-algebra-results)
 
 * [`truncated_exact_minimum`](../CRT/Algebraic/Deformation/Lifting/TruncatedMultiplication.lean#L543)
   uses polynomial equality. For a $t$-product competitor,

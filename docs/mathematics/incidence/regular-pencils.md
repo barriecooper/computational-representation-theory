@@ -1,8 +1,6 @@
 # Regular pencils and sharp approximation
 
-The [resource model](observable-geometry-and-resources.md) distinguishes
-mixed coefficients from full polynomial output. These two questions use
-different observations of actual complex product programs.
+Can two outputs share the smallest possible number of products? The first part of this note tests the matrices of coefficients mixing the two input groups. The [approximation problem](#sharp-full-coefficient-error) later in the note measures every coefficient, including unwanted terms. See the [resource model](observable-geometry-and-resources.md) for the program rules.
 [Checked statements](../../../lean/statements/incidence.md#regular-pencils-and-sharp-approximation)
 give the hypotheses and source locations.
 
@@ -30,7 +28,7 @@ directions. The resulting pair $(I,B)$ may have dependent slices.
   space with the cokernel of $XI-B$, where multiplication by $X$ acts by $B$.
 
 Here is a constructive proof of sufficiency. Select a factor $X-a$ of $h$
-so that $q=h/(X-a)$ has $\operatorname{rank} q(B)\le 2$.
+so that $q=h/(X-a)$ has $\mathrm{rank} q(B)\le 2$.
 During the search write $h=pg$ and keep the rank of $g(B)$ at most twice
 the degree of $p$. Try a root of $p$. If deleting its factor gives rank
 greater than two, the resulting image lies in the image of $g(B)$ and
@@ -144,7 +142,7 @@ At mixed border budget $t$, the algebra is commutative and $\dim A\le t$.
 When $\dim A=t$, every $a\in A$ satisfies
 
 $$
-\operatorname{tr}_V(a)=2\operatorname{tr}_A(L_a),
+\mathrm{tr}_V(a)=2\mathrm{tr}_A(L_a),
 \qquad \chi_V(a)=\chi_A(L_a)^2,
 \qquad L_a(x)=ax.
 $$
@@ -177,7 +175,7 @@ $a$ along the family one can use a fixed expression in the generators.
 In paired coordinates write $Z$ for the columns of weights of the $v_j$
 and $D_0$ for the decoder applied to the paired coordinate projections.
 Then $M=D_0 Z$. If $a$ has weights $z$, its multiplication matrix is
-$M^{-1}D_0\operatorname{diag}(z)Z$. Since $ZM^{-1}D_0=I$, its characteristic
+$M^{-1}D_0\mathrm{diag}(z)Z$. Since $ZM^{-1}D_0=I$, its characteristic
 polynomial has each coordinate factor once, while the input action has
 each twice. Trace follows by cycling factors. Testing the polynomials
 at every complex scalar makes the equality closed. This argument places
@@ -238,7 +236,7 @@ $$
 $$
 
 For $M\ge1$ evaluate both inputs at $\rho\omega$ scaled by $M$, over
-the $n$th roots of unity, with $\rho=(nM^3)^{-1/(n-1)}$.
+the roots of $X^n=1$, with $\rho=(nM^3)^{-1/(n-1)}$.
 Read coefficient $k$ with weights $\omega^{-k}/(nM^2\rho^k)$.
 The last weight has magnitude $M$. Only degree $k+n$ can wrap into $k$,
 with factor $\rho^n$. Each ordinary monomial contributes individually.
@@ -274,7 +272,7 @@ and $M^3r^{n-1}\to 1/n$, so $\varepsilon M^3\to0$.
 Let $U$ be the raw readout and $A$ the corrected matrix whose rows give
 quadratic products. The finite estimates give invertibility, nonzero
 pivots $c_j=A_{j0}$ and $UA=I+O_n(\varepsilon M^3)$ entrywise.
-Write $C=\operatorname{diag}(c_j)$ and $D=\operatorname{diag}(r^k)$,
+Write $C=\mathrm{diag}(c_j)$ and $D=\mathrm{diag}(r^k)$,
 with $0\le k\le n-1$. For $W=C^{-1}AD^{-1}$ set
 
 $$
@@ -322,3 +320,5 @@ continues the Codex paper arguments on
 and [limiting moments](https://github.com/barriecooper/computational-representation-theory/pull/288#issuecomment-7680694138).
 The [new statement index](../../../lean/statements/incidence.md#intrinsic-jets-and-optimal-programs)
 also covers separation and the commuting example.
+
+[Related mathematics and references](../comparisons.md#pencils-and-embedded-algebras)
