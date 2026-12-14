@@ -165,7 +165,7 @@ The reported result or function of inputs obtained from a given choice of intern
 
 ### Observer
 
-An event observer specifies a state type, an initial state and an update for each event. The final state can serve as the recorded result, or a separate function can read information from it. [Lean `EventObserver`](../../lean/CRT/Execution/Observers/EventObserver.lean#L12) · [Introduction](introduction.md#from-shared-variables-to-shared-observations)
+An event observer specifies a state type, an initial state and an update for each event. The final state can serve as the recorded result, or a separate function can read information from it. [Lean `EventObserver`](../../lean/CRT/Execution/Observers/EventObserver.lean#L22) · [Introduction](introduction.md#from-shared-variables-to-shared-observations)
 
 ### Obstruction
 

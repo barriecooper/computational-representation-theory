@@ -1,5 +1,15 @@
 module
 
+/-!
+# Observing an event stream
+
+An observer reads events without choosing the next transition. Use
+`EventObserver.project` to change the vocabulary before updating the state,
+or `EventObserver.product` to feed one stream to two observers.
+The trace stores the newest event first. Replay restores chronological order
+even when updates do not commute.
+-/
+
 @[expose] public section
 
 namespace Incidence.Instrumentation
@@ -21,7 +31,8 @@ abbrev noOp (EventType : Type) : EventObserver EventType where
   initial := ()
   observe state _ := state
 
-/-- Interpret rich events through an optional coarse projection. -/
+/-- A projection returning `none` skips the update entirely. This differs from
+sending a distinguished “empty” event, which could still change the state. -/
 abbrev project {Rich Coarse : Type} (observer : EventObserver Coarse)
     (projection : Rich → Option Coarse) : EventObserver Rich where
   State := observer.State
@@ -51,6 +62,8 @@ theorem fold_product {EventType : Type} (left right : EventObserver EventType)
   | nil => rfl
   | cons event events ih => exact ih _
 
+/-- Move projection outside a fold to reason directly about the retained events.
+The incoming state need not be the initial state. -/
 theorem fold_project {Rich Coarse : Type} (observer : EventObserver Coarse)
     (projection : Rich → Option Coarse) (events : List Rich) (state : observer.State) :
     events.foldl (observer.project projection).observe state =
@@ -128,6 +141,8 @@ theorem replay_update {E : Type} (o : EventObserver E) (s : o.State)
       o.observe (events.reverse.foldl o.observe s) event := by
   simp [List.reverse_cons, List.foldl_append]
 
+/-- Replay a reverse trace starting at the target's initial state. For a
+partially processed stream use a fold from its incoming state instead. -/
 def fromTrace {E : Type} (o : EventObserver E) : Hom (trace E) o :=
   ⟨fun events => events.reverse.foldl o.observe o.initial, rfl,
     fun events event => replay_update o o.initial events event⟩

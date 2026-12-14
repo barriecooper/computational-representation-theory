@@ -14,8 +14,8 @@ also records the runner boundary convention, source provenance and benchmark.
 
 Import [`CRT.Execution.Observers.EventErasure`](../CRT/Execution/Observers/EventErasure.lean) for `Program`, `Support`, `Packet.project` and the compiled runner. Give each event kind an occurrence bit and two field bits. The two typed producers are independent functions of the tag and endpoints. Supply a projected update or a `Factors` witness for an existing full update.
 
-- [`Program.run_correct`](../CRT/Execution/Observers/EventErasure.lean#L188) equates the selected runner with full execution followed by support projection.
-- [`Program.compile_correct`](../CRT/Execution/Observers/EventErasure.lean#L212) connects executable compilation to that runner. [`Program.compile_factorised`](../CRT/Execution/Observers/EventErasure.lean#L226) uses the factorization witness to recover the full observer’s result.
+- [`Program.run_correct`](../CRT/Execution/Observers/EventErasure.lean#L202) equates the selected runner with full execution followed by support projection.
+- [`Program.compile_correct`](../CRT/Execution/Observers/EventErasure.lean#L226) connects executable compilation to that runner. [`Program.compile_factorised`](../CRT/Execution/Observers/EventErasure.lean#L243) uses the factorization witness to recover the full observer’s result.
 - Import [`CRT.Execution.Observers.EventErasureCost`](../CRT/Execution/Observers/EventErasureCost.lean) for [`Program.compileCosted_eq`](../CRT/Execution/Observers/EventErasureCost.lean#L350) and [`Program.compiled_zero_instrumentation`](../CRT/Execution/Observers/EventErasureCost.lean#L401). The former connects the costed interpreter to the executable path and the latter gives zero instrumentation charge for empty support.
 - The [countdown controls](../CRT/Examples/Execution/EventErasureExamples.lean) instantiate the compiler with full, selected and erased observations. The [erasure notes](../../docs/mathematics/execution/event-erasure.md#interface-and-theorem-map) give the projection, product and tariff statements.
 
