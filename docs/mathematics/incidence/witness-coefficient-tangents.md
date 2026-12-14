@@ -69,7 +69,10 @@ interpolation constraints. First-order separation leaves the ramified
 path above intact.
 
 This is a polynomial analogue of the finite-batch functional dimension
-question in [the research discussion](https://github.com/barriecooper/computational-representation-theory/issues/299).
+of Grigsby, Lindsey, Meyerhoff and Wu in [Functional dimension of feedforward ReLU neural networks](https://arxiv.org/abs/2209.04036)
+(Definition 4.12). Their definition uses batches of parametrically smooth
+inputs; the connection with the neural tangent kernel is developed in
+Section 6. See also the [research discussion](https://github.com/barriecooper/computational-representation-theory/issues/299).
 Lean checks algebraic jets. On paper the slot formulas are polynomial,
 so the dual linear term is also the complex derivative. Restricting both
 spaces to real scalars doubles the rank of this complex-linear map.
