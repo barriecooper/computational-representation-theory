@@ -39,6 +39,47 @@ The projection to the chosen representation category is also an opfibration when
 
 An observable-only preorder has objects $(U,f)$ with $f\in F_Y(U)$ for some allowed $Y$, and order $(U,f)\le(V,g)$ when $U\subseteq V$ and $`g|_U=f`$. Sending $(Y,U,s)$ to $(U,b s)$ is a functor since semantic maps preserve the output. A preorder comparison can exist without a semantic map transporting the chosen section.
 
+### Fixed frames and shared activations
+
+The [research leads](https://github.com/barriecooper/computational-representation-theory/issues/299)
+suggest two comparisons. The following are direct deductions in the
+specified models. They do not depend on a theorem about stable quivers.
+
+For linear maps $P \xrightarrow{f} V \xrightarrow{h} I$, take states
+$(p,v)$ satisfying $v=f(p)$, input $p$ and output $h(v)$. A map $g$
+with $gf=f'$ and $h'g=h$ acts by $(p,v)\mapsto(p,gv)$ and transports
+the unique section over each input map. The graph construction forgets
+the action on unreachable states. For example, with $f(p)=(p,0)$ and
+$h(x,y)=x$, both the identity and projection onto the first coordinate
+induce the same graph map. A general [boundary span](../../../lean/CRT/Representations/Sections/Core.lean)
+instead has an input map **out of** its state space and can have many
+sections. Even for linear frames the sum of two compatible maps sends
+$f$ to $2f'$, so fixed-frame morphisms need not admit addition.
+
+Restrict $h$ to the reachable subspace. Its kernel is
+$\operatorname{im}f\cap\ker h$ and its image is $\operatorname{im}(hf)$.
+The first isomorphism theorem thus gives a minimal vector space for
+factoring the composite. Every factorization has intermediate dimension
+at least its rank. This quotient need not support a later readout.
+With $f$ the identity on pairs and $h$ first projection, second projection
+cannot descend. For quiver maps these image and kernel constructions
+work vertexwise because the arrows intertwine. No stability or moduli
+classification follows from this calculation.
+
+For an expression built from linear labels, addition, composition and
+fixed nonlinear activations, evaluation into functions preserves these
+operations with their given order. In general $a\circ(b+c)$ need not
+equal $a\circ b+a\circ c$ for nonlinear $a$. Duplicating shared nodes
+preserves deterministic evaluation by induction on the DAG, provided
+each copy uses the same parameters. With squaring as activation, one
+square feeding both ports of a product gives $x^4$ in two charged gates.
+Its unfolded tree uses three. Allowing independent parameters on the
+two copies also changes the permitted variations. Recovering the shared
+model requires the occurrence map and equality constraints on copied
+slots. A comparison of differentials would additionally require a map
+from the proposed calculus to the actual slot variations compatible
+with evaluation. Equality of observables supplies none of that data.
+
 ## Gluing and obstructions
 
 Lean checks the concrete complex-coordinate restriction, transport, compatible gluing, and logarithm obstruction. The categorical statements about sheafification and fibrations remain prose. [Declaration index](../../../lean/README.md#sections-and-intrinsic-localglobal-cost)
