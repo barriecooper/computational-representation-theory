@@ -1,5 +1,7 @@
 # From presentations to observable extension
 
+[Mathematical milestone](../milestone.md) · [Candidate notes and reproduction](../../releases/v0.2.0.md)
+
 This topic studies typed constraints, how their solutions combine and when a specified solution extends. The [shared square in the introduction](../introduction.md#what-must-agree-when-computations-meet) gives the concrete gluing example.
 
 ## Sharing and gluing

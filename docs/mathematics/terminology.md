@@ -1,5 +1,7 @@
 # Mathematical terminology index
 
+**[Mixed observation](milestone.md#truncated-products-and-the-price-of-approximation)** retains cross-block coefficients. **[Saturation](milestone.md#what-the-entire-tuple-remembers)** here means equality in the generated dimension bound. **[Reflection](milestone.md#when-lifting-in-the-target-detects-splitting)** tests whether target lifts imply source lifts.
+
 Use this alphabetical index to look up a term or distinguish its meanings across models. The [mathematical introduction](introduction.md) explains concepts in context. The linked notes and Lean definitions give the exact hypotheses and scope.
 
 ### Affine

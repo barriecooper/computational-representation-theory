@@ -1,5 +1,9 @@
 # Research roadmap
 
+## Current priority
+
+[Issue #293](https://github.com/barriecooper/computational-representation-theory/issues/293) commissions synthesis and review of the [v0.2.0 proposal](docs/releases/v0.2.0.md). The next [research tests](docs/mathematics/milestone.md#predictions-to-test-next) prioritize idempotent restriction and recombination, quantitative transport and equivalence under continuation. Pursue counterexamples that isolate a mechanism, yield a reusable result or change the framework. Earlier commissions below record checkpoints and continuing questions. Further implementation needs its own scope.
+
 [PR #130](https://github.com/barriecooper/computational-representation-theory/pull/130) established the mathematics-first documentation structure accepted under [Issue #129](https://github.com/barriecooper/computational-representation-theory/issues/129#issuecomment-7387695852). The accepted machine baseline is [PR #128](https://github.com/barriecooper/computational-representation-theory/pull/128), which completes the bounded TM0 pilot under Issue #127. [Issue #1](https://github.com/barriecooper/computational-representation-theory/issues/1) remains the standing research record. [Issue #106](https://github.com/barriecooper/computational-representation-theory/issues/106) is closed and documents the earlier consolidation.
 
 ## Formalisation priorities

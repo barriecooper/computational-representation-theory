@@ -1,5 +1,7 @@
 # Mathematical topic directory
 
+[Mathematical milestone](milestone.md) · [Candidate notes and reproduction](../releases/v0.2.0.md)
+
 Start with the [mathematical introduction](introduction.md) for a continuous reading route. Use this directory to find detailed mathematics by question, the [overview](overview.md) for a comparison of theory and results, and the [terminology index](terminology.md) for definitions and distinctions.
 
 ## Sharing, compatibility and extension

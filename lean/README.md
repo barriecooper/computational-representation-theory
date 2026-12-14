@@ -1,5 +1,7 @@
 # Use and verify the Lean library
 
+[Mathematical milestone](../docs/mathematics/milestone.md) · [Candidate notes and reproduction](../docs/releases/v0.2.0.md)
+
 For the mathematical reading route, see the [introduction](../docs/mathematics/introduction.md) and [mathematical topic directory](../docs/mathematics/README.md). This guide covers verification and use of the Lean package.
 
 ## Reproduce the verification

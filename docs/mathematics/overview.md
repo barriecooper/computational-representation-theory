@@ -1,5 +1,9 @@
 # Mathematics at a glance
 
+[Mathematical milestone](milestone.md) · [Candidate notes and reproduction](../releases/v0.2.0.md)
+
+[Feedback](incidence/feedback.md) imposes agreement on whole witnesses. [Overlap energy](incidence/folding-and-sections.md#finite-dimensional-hodge-and-schur-comparisons) prices residuals in a chosen metric.
+
 Use this reference to compare reusable theory with selected checked results. The [mathematical introduction](introduction.md) explains the motivation and basic objects. The [terminology index](terminology.md) distinguishes uses across models.
 
 | Topic | Reusable theory | Selected checked results |
@@ -7,7 +11,7 @@ Use this reference to compare reusable theory with selected checked results. The
 | Gluing and cost | Typed assignments, pushouts, sections and witness budgets. | Compatible assignments glue, and one interface map injective on wires and occurrences gives the exact charge. Holomorphic lifts glue when they agree on overlaps. [Gluing and charge](incidence/presentations-and-gluing.md#stored-cost-under-gluing) |
 | Analytic circuits | Ranked gates, holomorphic witnesses and intrinsic cost on a specified domain. | In ranked multiplication–exponential–logarithm (MEL) circuits, $z^8$ costs two gates locally and three on the whole punctured plane. [Exact MEL result](eml/README.md#two-local-gates-and-three-global-gates-for-x8) · [Verification](../evidence/README.md#connected-intrinsic-circuit-gap) |
 | Coefficient deformation | First-order variation of operands and readouts, with transport along fixed affine substitution. | Two minimum-cost presentations of the same output have coefficient differential ranks 13 and 14. [Coefficient rank calculation](incidence/witness-coefficient-tangents.md#exact-ranks-and-the-two-term-complexes) |
-| Exact and border product cost | Compare actual witnesses with limits in one coefficient space. | Scalar quadratics have the same exact and border minimum. The separated bilinear W tensor has costs three and two. [Coefficient geometry and model restrictions](incidence/coefficient-geometry.md) |
+| Exact and border product cost | Compare actual witnesses with limits in one coefficient space. | Scalar quadratics have the same exact and border minimum. Full W has costs three and two even with [unrestricted product registers](milestone.md#truncated-products-and-the-price-of-approximation). [Coefficient geometry and model restrictions](incidence/coefficient-geometry.md) |
 | Rational pivot covers | Validate shifted readings once and dispatch on a nonzero pivot. | [Fixed linear pivots](incidence/observable-geometry-and-resources.md#finite-rational-pivot-covers) need as many charts as equations. A reading-dependent denominator recovers the value globally. |
 | Charts and specialization | Graded chart transport, tangent compatibility and obstruction quotients. | For the squared transverse chart the Laurent overlap quotient has one missing coefficient. A reciprocal-required witness fails at zero even though its square readout extends. [Chart quotient](incidence/powered-chart-obstruction-gluing.md#compatible-sections-and-the-čech-quotient) · [Specialization](transformations/specialization-certification.md) |
 | Joint actions and extensions | Compare the input action with multiplication in its generated algebra. Track liftability under maps. | [Dimension and trace tests](incidence/regular-pencils.md#the-generated-algebra) exclude joint border four even when all pairs pass. [Finite reflection](incidence/diamond-specialization.md#reflection-detects-splitting) detects split injections. |

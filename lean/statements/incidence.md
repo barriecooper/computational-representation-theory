@@ -1,5 +1,7 @@
 # Incidence, gluing and extension
 
+[Mathematical milestone](../../docs/mathematics/milestone.md) · [Candidate notes and reproduction](../../docs/releases/v0.2.0.md)
+
 [Statement index and pinned verification](../README.md) · [Topic exposition](../../docs/mathematics/incidence/README.md)
 
 ## Incidence quotient and coherence
@@ -520,11 +522,11 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 
 ### Truncated multiplication
 
-* `truncated_exact_minimum`, `truncated_box_exact_lower`,
-  `truncated_border_minimum` and `truncated_two_is_W` certify full
+* [`truncated_exact_minimum`](../CRT/Algebraic/Deformation/Lifting/TruncatedMultiplication.lean#L543), `truncated_box_exact_lower`,
+  [`truncated_border_minimum`](../CRT/Algebraic/Deformation/Lifting/TruncatedMultiplication.lean#L218) and `truncated_two_is_W` certify full
   unrestricted exact and border costs and the dual-number case.
 * `truncated_mixed_lower`, `truncated_three_mixed_minimum`,
-  `truncated_four_mixed_minimum` and `truncated_mixed_border_minimum`
+  `truncated_four_mixed_minimum` and [`truncated_mixed_border_minimum`](../CRT/Algebraic/Deformation/Lifting/TruncatedMultiplication.lean#L875)
   cover the actual mixed projection.
 * `truncated_balanced_parallel` checks the actual slot height and coefficient
   error for the separated wrapped family.

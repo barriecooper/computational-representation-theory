@@ -1,5 +1,7 @@
 # Evidence index
 
+[Mathematical milestone](../mathematics/milestone.md) · [Candidate notes and reproduction](../releases/v0.2.0.md)
+
 Issue #275 checks actual complex truncated multiplication in Lean. The full
 and mixed border certificates use the Euclidean coefficient topology,
 and the full projected-box exact lower bound requires support for the

@@ -1,5 +1,7 @@
 # Documentation guide
 
+[Mathematical milestone](mathematics/milestone.md) · [Candidate notes and reproduction](releases/v0.2.0.md)
+
 - [Mathematical introduction](mathematics/introduction.md) develops the motivation and ideas from elementary examples.
 - [Mathematics at a glance](mathematics/overview.md) compares reusable theory and selected results. The [mathematical topic directory](mathematics/README.md) routes readers to detailed examples and exact statements.
 - [Terminology index](mathematics/terminology.md) supports lookup and distinguishes meanings across models.

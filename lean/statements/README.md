@@ -1,5 +1,7 @@
 # Lean source by topic
 
+[Mathematical milestone](../../docs/mathematics/milestone.md) · [Candidate notes and reproduction](../../docs/releases/v0.2.0.md)
+
 Source modules use the `CRT` import root and retain their mathematical declaration namespaces. The [live module and role index](../../docs/research/issue-210/live-module-map.csv) maps current sources and their roles. Choose a topic here to find the main source and executable examples before opening its full statement reference.
 
 | Topic | Start with source | Examples and statements |

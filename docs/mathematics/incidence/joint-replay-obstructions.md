@@ -11,7 +11,7 @@ The joint direction map $L$ takes $(d_Q,d_P)$ to directions of that actual compo
 Lean verifies the exact dual-number identities on registers and outputs. The prefix registers carry their actual dual values. The later registers are computed with dual coefficients of the target and with each input given by the corresponding dual output of $Q$. The moving-input homomorphism substitutes those dual inputs into the baseline polynomial. It substitutes the baseline inputs into an already present epsilon coefficient, since the product of two epsilon terms is zero. A separate induction identifies the input jet with the evaluated sum of formal partial derivatives. Taking epsilon coefficients gives
 
 ```math
-J_{\rm replay}L(d_Q,d_P)=
+J_{\mathrm{replay}}L(d_Q,d_P)=
 D(P.\mathrm{output})\bigr|_{Q.\mathrm{output}}\, (J_Q d_Q)
 +\phi_* (J_P d_P).
 ```
