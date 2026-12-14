@@ -2,7 +2,7 @@
 
 ## Current priority
 
-First ask whether a joint action can be restricted to independent summands and recombined at the same minimum budget. Then test quantitative bounds on repair, equivalence under continuation and linear validation of rational pivots. The [research programme](docs/research/programme.md#predictions-to-test-next) gives falsifiable proposals. These remain open. Prioritize examples that reveal a mechanism, yield a reusable theorem or change the framework.
+[Issue #296](https://github.com/barriecooper/computational-representation-theory/issues/296) establishes [restriction and recombination](docs/mathematics/incidence/regular-pencils.md#restriction-and-recombination-at-minimum-cost) at the minimum regular mixed budget for invariant algebra summands. The remaining local question concerns paired approximation on a single primary block. Other open tests concern quantitative bounds on repair, equivalence under continuation and linear validation of rational pivots. The [research programme](docs/research/programme.md#predictions-to-test-next) gives falsifiable proposals. Prioritize examples that reveal a mechanism, yield a reusable theorem or change the framework.
 
 [Current decision map](#current-decision-map) · [Release preparation](docs/evidence/2026-12-14-release-preparation.md) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/293)
 

@@ -10,15 +10,18 @@ The proposed common structure is transport of **admissible extensions**
 over an observation, with separate bounds on the maps. It remains a
 research proposal. These tests follow the [researcher's priorities](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7682570263).
 
-1. **Decompose the action first.** For a regular normalized tuple and
-   orthogonal algebra idempotents summing to one, predict minimum border
-   $t$ iff each summand has even dimension and attains half its dimension
-   on restriction. Try correcting approximating idempotents and transporting
-   their images to fixed spaces, then recombine block programs. This includes
-   unsaturated algebras. The [local argument](https://github.com/barriecooper/computational-representation-theory/pull/292#issuecomment-7682267655)
-   and [size-ten stable low-rank-locus obstruction](https://github.com/barriecooper/computational-representation-theory/pull/292#issuecomment-7682252976)
-   from the #292 discussion are paper evidence only. The latter tests a
-   local square-zero radical where idempotents alone have no leverage.
+1. **Decompose the action first.** [Restriction and recombination](../mathematics/incidence/regular-pencils.md#restriction-and-recombination-at-minimum-cost)
+   now hold for invariant algebra summands at the minimum regular mixed
+   budget, exactly and in closure, including unsaturated algebras.
+   [Issue #296](https://github.com/barriecooper/computational-representation-theory/issues/296)
+   follows the [original local argument](https://github.com/barriecooper/computational-representation-theory/pull/292#issuecomment-7682267655).
+   Which embedded actions on a single primary block admit paired
+   approximation? The [size-ten stable low-rank-locus obstruction](https://github.com/barriecooper/computational-representation-theory/pull/292#issuecomment-7682252976)
+   remains paper evidence for this question. For [feedback](../mathematics/incidence/feedback.md#whole-witnesses-across-the-temporal-seam),
+   fix the outer frames and a middle bank with fixed charge. Does the
+   minimum over admissible implementations equal the sum of the two
+   minima at that bank minus its charge? Test whether both optimizers
+   admit one shared runner. The checked split fixes the runner in advance.
 2. **Quantify repair.** For finite overlap complexes with cochain maps
    bounded by $K$ and positive singular values of the target vertex
    differential at least $\sigma$, predict that the transported exact

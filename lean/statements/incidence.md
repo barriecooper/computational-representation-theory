@@ -734,6 +734,22 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 * [`pairedFrames_span`](../CRT/Algebraic/Deformation/Lifting/PairedFrames.lean#L30), [`paired_basis_limit`](../CRT/Algebraic/Deformation/Lifting/PairedFrames.lean#L40), [`reconstruct_exact`](../CRT/Algebraic/Deformation/Lifting/PairedFrames.lean#L57), [`reconstruct_border`](../CRT/Algebraic/Deformation/Lifting/PairedFrames.lean#L70), [`border_iff_frame_limit`](../CRT/Algebraic/Deformation/Lifting/PairedFrames.lean#L84)
 * [`projection_rank`](../CRT/Algebraic/Deformation/Lifting/JointIdempotents.lean#L28), [`chart_commutes`](../CRT/Algebraic/Deformation/Lifting/JointIdempotents.lean#L35), [`invariant_image`](../CRT/Algebraic/Deformation/Lifting/JointIdempotents.lean#L50), [`border_idempotent`](../CRT/Algebraic/Deformation/Lifting/JointIdempotents.lean#L59)
 
+### Local budgets
+
+[Restriction and recombination](../../docs/mathematics/incidence/regular-pencils.md#restriction-and-recombination-at-minimum-cost)
+uses `budget false` for exact mixed programs and `budget true` for
+closure. The inputs to the local test are normalized. The last row
+uses namespace `PaddedFork`.
+
+* [`cubic_step`](../CRT/Algebraic/Deformation/Lifting/LocalCorrection.lean#L22), [`cubic_defect`](../CRT/Algebraic/Deformation/Lifting/LocalCorrection.lean#L27), [`correct_near`](../CRT/Algebraic/Deformation/Lifting/LocalCorrection.lean#L38), [`nearby_projection_rank`](../CRT/Algebraic/Deformation/Lifting/LocalCorrection.lean#L99), [`lift_projection`](../CRT/Algebraic/Deformation/Lifting/LocalCorrection.lean#L117)
+* [`compile_pairs`](../CRT/Algebraic/Deformation/Lifting/LocalPairs.lean#L21), [`PairedChart.projector`](../CRT/Algebraic/Deformation/Lifting/LocalPairs.lean#L47), [`local_pairs`](../CRT/Algebraic/Deformation/Lifting/LocalPairs.lean#L93)
+* [`budget`](../CRT/Algebraic/Deformation/Lifting/BlockPrograms.lean#L18), [`transport_budget`](../CRT/Algebraic/Deformation/Lifting/BlockPrograms.lean#L27), [`sum_budget`](../CRT/Algebraic/Deformation/Lifting/BlockPrograms.lean#L67), [`Block`](../CRT/Algebraic/Deformation/Lifting/BlockPrograms.lean#L83), [`block_exists`](../CRT/Algebraic/Deformation/Lifting/BlockPrograms.lean#L91), [`Block.restrict`](../CRT/Algebraic/Deformation/Lifting/BlockPrograms.lean#L131)
+* [`Block.unit`](../CRT/Algebraic/Deformation/Lifting/LocalBudget.lean#L29), [`LocalBudget`](../CRT/Algebraic/Deformation/Lifting/LocalBudget.lean#L38), [`local_of_one_block`](../CRT/Algebraic/Deformation/Lifting/LocalBudget.lean#L43), [`local_minimum`](../CRT/Algebraic/Deformation/Lifting/LocalBudget.lean#L54), [`restrict_budget`](../CRT/Algebraic/Deformation/Lifting/LocalBudget.lean#L77), [`budget_iff_blocks`](../CRT/Algebraic/Deformation/Lifting/LocalBudget.lean#L109), [`budget_iff_invariant_blocks`](../CRT/Algebraic/Deformation/Lifting/LocalBudget.lean#L140)
+* [`Block.generated`](../CRT/Algebraic/Deformation/Lifting/JointCorner.lean#L24), [`cornerEquiv`](../CRT/Algebraic/Deformation/Lifting/JointCorner.lean#L62), [`border_corner_bound`](../CRT/Algebraic/Deformation/Lifting/JointCorner.lean#L107)
+* [`exact_iff_primary`](../CRT/Algebraic/Deformation/Lifting/PrimaryBudget.lean#L51)
+* [`collision_gap`](../CRT/Algebraic/Deformation/Lifting/BlockCollision.lean#L58)
+* [`slices`](../CRT/Algebraic/Deformation/Lifting/PaddedFork.lean#L48), [`normalized`](../CRT/Algebraic/Deformation/Lifting/PaddedFork.lean#L64), [`independent`](../CRT/Algebraic/Deformation/Lifting/PaddedFork.lean#L165), [`dimension`](../CRT/Algebraic/Deformation/Lifting/PaddedFork.lean#L161), [`first_rank`](../CRT/Algebraic/Deformation/Lifting/PaddedFork.lean#L175), [`corner_dimension`](../CRT/Algebraic/Deformation/Lifting/PaddedFork.lean#L184), [`not_border_five`](../CRT/Algebraic/Deformation/Lifting/PaddedFork.lean#L215), [`one_direction_gap`](../CRT/Algebraic/Deformation/Lifting/PaddedFork.lean#L226)
+
 ### Eight-dimensional commuting example
 
 * [`block`](../CRT/Algebraic/Deformation/Lifting/ForkBlocks.lean#L16), [`pad_exact`](../CRT/Algebraic/Deformation/Lifting/ForkBlocks.lean#L64), [`pad_border`](../CRT/Algebraic/Deformation/Lifting/ForkBlocks.lean#L97)
