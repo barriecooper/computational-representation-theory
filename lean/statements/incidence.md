@@ -84,6 +84,10 @@ quotient construction or runtime estimate.
 
 ## Ordered operand DAGs and unfolding counts
 
+[Unrestricted graphs](../CRT/Foundations/DAG/Multigraph.lean) and [ordered walks](../CRT/Foundations/DAG/Walks.lean) compare incoming fibres with port graphs. [Transport](../CRT/Foundations/DAG/Transport.lean) covers vertex renaming, solution equivalences and evaluator uniqueness. [Cone finiteness](../CRT/Foundations/DAG/Cone.lean) allows unreachable cycles. [Full forest descent](../CRT/Representations/Unfolding/FullForest.lean) retains model witnesses.
+
+[Schedule search](../CRT/Execution/Observers/Frontier.lean) and [optimal execution](../CRT/Execution/Observers/Optimize.lean) apply to the allocate-before-release policy. [Compression](../CRT/Algebraic/Affine/FoldCompression.lean) concerns endpoint operators. [Shared residuals](../CRT/Algebraic/Deformation/SharedResidual.lean) concern linearized gate equations. [Time windows](../CRT/Representations/Feedback/GraphWindows.lean) preserve specified initial banks.
+
 [Intrinsic incidence](../CRT/Foundations/DAG/Intrinsic.lean) proves finite ranking equivalences and transports paths and counts. [Six vertices](../CRT/Examples/Representations/Unfolding/SixVertices.lean) checks the multiplicities and two observer traces. [Operand graph](../CRT/Algebraic/Affine/OperandGraph.lean) proves energy transport with conductance aggregation. [Assumptions and migration](../../docs/mathematics/incidence/operand-incidence.md)
 
 [Issue #28](https://github.com/barriecooper/computational-representation-theory/issues/28)

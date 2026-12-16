@@ -67,7 +67,7 @@ Codex environment refresh is separate setup work. Keep setup and cache acquisiti
 
 ## Current decision map
 
-- [Issue #302 activation](https://github.com/barriecooper/computational-representation-theory/issues/302#issuecomment-7769042459) authorizes an [intrinsic operand comparison](docs/mathematics/incidence/operand-incidence.md). Keep ranked execution available while testing transport of paths, counts and graph energies.
+- [Issue #302 activation](https://github.com/barriecooper/computational-representation-theory/issues/302#issuecomment-7769042459) authorizes an [intrinsic operand comparison](docs/mathematics/incidence/operand-incidence.md). [Issue #310](https://github.com/barriecooper/computational-representation-theory/issues/310) extends this to unrestricted graphs, renamings, assignment descent, [optimal once-only storage](docs/mathematics/incidence/operand-incidence.md#exact-space-under-a-fixed-execution-policy) and weighted compression. General residual compilation and recomputation remain open.
 
 - **Definition of proved and done.** Use the precisely intended formal statement, passed checks on the exact reviewed head, and verified integrity of the process. Record named external premises, partial formalisation and paper arguments at their actual scope. [Researcher decision](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7438104768)
 
