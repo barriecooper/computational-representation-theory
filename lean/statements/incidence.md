@@ -2,6 +2,15 @@
 
 [Statement index and pinned verification](../README.md) · [Topic exposition](../../docs/mathematics/incidence/README.md)
 
+## Common sections
+
+[Model and paper comparison](../../docs/mathematics/incidence/common-sections.md) · [Issue #320](https://github.com/barriecooper/computational-representation-theory/issues/320)
+
+* [CommonSection](../CRT/Algebraic/Deformation/CommonSection.lean) proves independence, vanishing and closure under algebra generation. [SectionCocycle](../CRT/Algebraic/Deformation/SectionCocycle.lean) gives the represented product rule, naturality and the complex finite-kernel reflection criterion for separate lifts.
+* [SectionTransport](../CRT/Algebraic/Deformation/SectionTransport.lean) transports the tests and constructs the filtered sequence. [SectionPencil](../CRT/Algebraic/Deformation/SectionPencil.lean) proves separate splitting and certifies joint failure.
+* [SignalChart](../CRT/Algebraic/Deformation/SignalChart.lean) gives reachable rigidity and the slot comparison. [OrbitSignals](../CRT/Algebraic/Deformation/OrbitSignals.lean) computes actual translated gain responses. [OrbitExtension](../CRT/Algebraic/Deformation/OrbitExtension.lean) compares unrestricted and tied gains and proves `prediction` via [MeasuredElimination](../CRT/Algebraic/Deformation/MeasuredElimination.lean).
+* [SectionPrice](../CRT/Algebraic/Deformation/SectionPrice.lean) proves attainment, Pythagoras, the faithful zero criterion and the sharp weighted minimum.
+
 ## Interface exactness and symmetry
 
 [Issue #318](https://github.com/barriecooper/computational-representation-theory/issues/318) · [Model and scope](../../docs/mathematics/incidence/interface-defect.md) · [Analytic application](eml.md#shared-analytic-corrections)

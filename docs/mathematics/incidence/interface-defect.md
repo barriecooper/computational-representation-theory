@@ -66,6 +66,8 @@ A compatible projector splits the obstruction test. For an action on a two-stage
 * For one complex endomorphism and finite-dimensional new classes, the section exists exactly when the inclusion reflects [socle depth](diamond-specialization.md#reflection-detects-splitting). For each scalar $z$ and eigenvector in the new space, membership after inclusion in the image of the $m$th power of the shifted action must imply membership before inclusion. It suffices to test through the dimension of the new space.
 * [ShearDefect](../../../lean/CRT/Algebraic/Deformation/ShearDefect.lean) gives a failure for any injective local operator intertwining $(a,b)\mapsto(0,a)$ with an output action. Test the first coordinate and then the second. The action on the first defect is zero. Any lift of its unit class has first coordinate one and therefore maps to a nonzero second class. The sequence splits linearly but admits no intertwining section. This endomorphism is nilpotent. It is outside the finite group argument.
 
+For several endomorphisms even reflection for **every element of the generated algebra** can miss joint failure. [Common sections](common-sections.md) derives the single correction equation, proves rigidity for reachable observations and realizes the failure for internal signals with tied gains. The distinction survives internal elimination.
+
 These are actions on correction spaces. A [generated-algebra idempotent](regular-pencils.md#the-generated-algebra) can carry additional witness information in a mixed-budget problem. An arbitrary commuting projector supplies no such budget theorem.
 
 ## What does repair cost?
