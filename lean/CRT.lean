@@ -1,5 +1,6 @@
 module
 
+public import CRT.Examples.Representations.Unfolding.TowerReplay
 public import CRT.Examples.Representations.Unfolding.NestedSquare
 public import CRT.Examples.Representations.Unfolding.SquareLifts
 public import CRT.Examples.Representations.Unfolding.SquareForest
