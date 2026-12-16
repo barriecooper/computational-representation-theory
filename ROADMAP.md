@@ -90,6 +90,8 @@ Codex environment refresh is separate setup work. Keep setup and cache acquisiti
 
 ## Classical complexity programme
 
+[Issue #305](https://github.com/barriecooper/computational-representation-theory/issues/305) narrows [one-defect sharing](docs/mathematics/boolean-sat/chronological-defect.md) to cancellations between products with quadratic operands. The nonsimple cubic and quartic cases remain open.
+
 [Issue #303](https://github.com/barriecooper/computational-representation-theory/issues/303) studies [quadratic Boolean sharing](docs/mathematics/boolean-sat/quadratic-sharing.md). The outstanding comparison concerns higher-degree intermediate registers versus rational wedge covers, beyond the normalized budgets and at least six inputs and three independent quadratic classes. The classical Mirwald–Schnorr pair theorem excludes all two-dimensional pencils; see the topical note for the reviewed literature and evidence boundaries.
 
 The checked sequence runs from Boolean circuits and Tseitin CNF through supplied-interface SAT, reusable observers and certified erasure to the bounded TM0 pilot. The integrated bounded Post library gives the checked machine-to-circuit construction and source-tariff checkpoint. General lower-bound proposals must address the relevant barriers and specify their witness model and uniformity. [Researcher direction](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7372778910) · [Reading paths](docs/mathematics/boolean-sat/README.md)

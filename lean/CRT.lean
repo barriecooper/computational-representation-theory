@@ -75,6 +75,7 @@ public import CRT.Boolean.Quadratic.ANF
 public import CRT.Boolean.Quadratic.Incidence
 public import CRT.Boolean.Quadratic.Polarization
 public import CRT.Boolean.Quadratic.Frontier
+public import CRT.Boolean.Quadratic.Anchor
 public import CRT.SAT.Bounded.Core
 public import CRT.SAT.Bounded.Cost
 public import CRT.Controls.SAT.Bounded
