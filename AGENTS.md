@@ -16,6 +16,8 @@ Use mathematical notes for exploration and the pinned Lean library for approved 
 
 ## Planning
 
+Before implementation, answer the [programme checkpoints](docs/research/programme.md#commission-and-review) in the commission. Identify the general question, reusable mechanism, intended contribution, prior work and witness scope. Give transfer hypotheses or explain why they do not apply. State the purpose and stopping rule for examples.
+
 Recover the relevant methodological decisions as well as the mathematical ones. Choose commission, PR, commit and thread boundaries independently. When continuing an existing thread, verify the accepted baseline, clean source and retained artifacts. Record internal verification milestones and useful partial outcomes. [Commission and thread decision](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7395624929)
 
 Explore objectives, definitions, libraries, dependencies, architecture and roadmap with the researcher, including before an Issue exists. Agree significant decisions and use the Issue templates to draft bounded commissions for human approval before implementation. Informal planning can end in discussion.
@@ -44,10 +46,14 @@ During local checks and hosted CI, use otherwise idle time for independent mathe
 
 ## Review
 
+Compare the evidence with the intended contribution and any prior prediction. Identify what is explained, what transfers under which assumptions and where the argument stops. Recommend a next priority with reasons.
+
 Assess the reviewed commit independently against the Issue and informal intent. Check the actual statement and hypotheses for semantic fidelity and vacuity, and check transitive dependencies, executable controls and exact-head verification evidence. Post findings in the PR and recheck revisions. Implementers reply with changes, evidence or blockers. Leave acceptance and merge to the researcher. Apply the [semantic and hypothesis review](docs/contributing/README.md#semantic-and-hypothesis-review) in proportion to the claim.
 
 ## Reporting
 
 Post an outcome on the originating Issue when work stops or is handed over, including planning, review, interruptions and outcomes without a PR. Give the objective and outcome, baseline and revision, exact checks and results, approaches and informative failures, outstanding goals, observed costs and stopping reason. Link the PR or identify any recoverable artifacts. If posting is unavailable, provide the report and its intended destination.
+
+Record the next-priority decision and rationale on the Issue even without a PR. Distinguish recommendations from researcher approval.
 
 At closeout, check whether a substantive decision changed. Update the canonical topical guidance or roadmap, link the exact originating decision, and mark superseded policy as historical. Preserve research decisions and evidence. Release, licensing, visibility and distribution require separate researcher approval. [Release and rights decisions](docs/contributing/release-readiness.md)
