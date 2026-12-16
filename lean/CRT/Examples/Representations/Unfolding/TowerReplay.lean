@@ -108,7 +108,7 @@ theorem loses_output : ¬ Retains folded ∅ fullPlan := by
 All later input and inner copies then have live coarse images. -/
 def retained : Plan (Fin 10) :=
   [(4,{4}),(5,{4,5}),(0,{0,4}),(6,{0,4,6}),(7,{0,4,6,7}),(2,{0,4,2}),
-    (8,{0,4,2,8}),(9,{0,4,2,8,9}),(3,{0,4,2,3}),(1,{0,1})]
+    (8,{0,4,2,8}),(9,{0,4,2,8,9}),(3,{0,2,3}),(1,{0,1})]
 
 theorem retained_valid : valid expanded Finset.univ ∅ retained {0,1} = true ∧
     high ∅ retained = 6 ∧ Retains folded ∅ retained := by
