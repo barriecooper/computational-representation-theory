@@ -4,6 +4,8 @@ Use this page to check what a claim depends on, which revision was tested and wh
 
 ## Find the evidence
 
+- [Semantic descent and replay](2026-12-16-semantic-descent.md) records the checked comparisons and their scope.
+
 - [Operand incidence](../mathematics/incidence/operand-incidence.md) covers checked renaming, forest descent, schedule optimization, graph compression and residual tangents. [Schedule measurements](operand-schedules.md) give a reproducible interpreter probe.
 
 - [Chronological defect](../mathematics/boolean-sat/chronological-defect.md) separates the Lean budget and feedback theorems, paper cubic and quartic reductions, and targeted controls including a [chronological obstruction to a common anchor](../mathematics/boolean-sat/chronological-defect.md#a-chronological-obstruction-to-the-local-criterion).

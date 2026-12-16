@@ -113,7 +113,7 @@ $$
 $$
 The formal derivative is checked by dual numbers at the specified base values. Varying the product coefficient adds $-u^2δk$ in the middle row while incidence stays fixed. The concrete expanded system has four separate copies of $x,y,u$, one each for the two product ports, the direct addend and the second output. On copied base points and directions its Jacobian is the row duplication of the shared Jacobian. Summing row weights therefore preserves the entire residual bilinear form. At a compatible base point with positive weights, vanishing penalty on copied directions is equivalent to membership in the shared linearized kernel.
 
-This calculation explicitly indexes the four uses. A general compiler from arbitrary labelled path presentations to these residual matrices remains open. Linearized compatibility alone does not imply integrability at singular points. Real positivity has no automatic counterpart over finite fields.
+This calculation explicitly indexes the four uses. [Generic scalar rows](semantic-descent.md) now cover arbitrary ordered polynomial gate systems and weighted repair. A general compiler from arbitrary labelled path presentations to these residual matrices remains open. Linearized compatibility alone does not imply integrability at singular points. Real positivity has no automatic counterpart over finite fields.
 
 ## Cycles and finite time
 
@@ -123,4 +123,4 @@ This calculation explicitly indexes the four uses. A general compiler from arbit
 
 The ranked syntax, existing evaluation paths, operator namespace and assignment APIs remain available. The bare graph definition moved to Foundations. The port graph realization moved out of the real-energy module. Those old imports still expose the definitions. Only the endpoint layer and intrinsic path comparisons are universe-general throughout. The concrete real graph operators and explicit residual banks use small types. Signature universes, finite presentations, effective enumeration, decidable equality and the order used for tie breaking should be introduced where needed.
 
-A next comparison could transport arbitrary relational gate models with changing signatures or certify a compiler from labelled incidence to residual operators. Recomputing schedules would require a richer state than a pending set. No general feedback trace, runtime lower bound or identification of geometric mass with storage slots is assumed.
+A next comparison could transport arbitrary relational gate models with changing signatures or certify a compiler from labelled incidence to residual operators. The [recomputation search](semantic-descent.md#which-histories-can-be-forgotten) uses available values and permits charged replay. No general feedback trace, runtime lower bound or identification of geometric mass with storage slots is assumed.

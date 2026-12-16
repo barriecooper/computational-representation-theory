@@ -84,6 +84,8 @@ quotient construction or runtime estimate.
 
 ## Ordered operand DAGs and unfolding counts
 
+[Issue #312 statement guide](../../docs/mathematics/incidence/semantic-descent.md) links witnessed descent, forced polynomial responses, boundary cokernels, weighted obstruction transport and replay. [Replay certificates](../CRT/Examples/Representations/Unfolding/ReplayChecks.lean) compare a legal seven-step plan with every once-only schedule.
+
 [Unrestricted graphs](../CRT/Foundations/DAG/Multigraph.lean) and [ordered walks](../CRT/Foundations/DAG/Walks.lean) compare incoming fibres with port graphs. [Transport](../CRT/Foundations/DAG/Transport.lean) covers vertex renaming, solution equivalences and evaluator uniqueness. [Cone finiteness](../CRT/Foundations/DAG/Cone.lean) allows unreachable cycles. [Full forest descent](../CRT/Representations/Unfolding/FullForest.lean) retains model witnesses.
 
 [Schedule search](../CRT/Execution/Observers/Frontier.lean) and [optimal execution](../CRT/Execution/Observers/Optimize.lean) apply to the allocate-before-release policy. [Compression](../CRT/Algebraic/Affine/FoldCompression.lean) concerns endpoint operators. [Shared residuals](../CRT/Algebraic/Deformation/SharedResidual.lean) concern linearized gate equations. [Time windows](../CRT/Representations/Feedback/GraphWindows.lean) preserve specified initial banks.

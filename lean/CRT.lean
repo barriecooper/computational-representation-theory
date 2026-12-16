@@ -1,14 +1,14 @@
 module
+
 public import CRT.Algebraic.Deformation.BoundaryResponse
+public import CRT.Algebraic.Deformation.Feedback
 public import CRT.Algebraic.Deformation.ObstructionRepair
+public import CRT.Algebraic.Deformation.PortJet
+public import CRT.Algebraic.Deformation.SemanticEnergy
 public import CRT.Examples.Representations.Unfolding.ReplayChecks
 public import CRT.Execution.Observers.Recompute
-public import CRT.Algebraic.Deformation.SemanticEnergy
-public import CRT.Algebraic.Deformation.Feedback
-public import CRT.Algebraic.Deformation.PortJet
-public import CRT.Representations.Morphisms.Linear
 public import CRT.Representations.Morphisms.Descent
-
+public import CRT.Representations.Morphisms.Linear
 public import CRT.Foundations.DAG.Walks
 public import CRT.Algebraic.Deformation.SharedResidual
 public import CRT.Representations.Feedback.GraphWindows
