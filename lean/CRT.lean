@@ -1,5 +1,6 @@
 module
 
+public import CRT.Examples.Representations.Unfolding.FoldPrices
 public import CRT.Execution.Observers.FibreCost
 public import CRT.Execution.Observers.StickyProjection
 public import CRT.Algebraic.Deformation.BoundaryLifts
