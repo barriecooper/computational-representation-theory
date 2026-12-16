@@ -1,5 +1,6 @@
 module
 
+public import CRT.Algebraic.Deformation.SectionTransport
 public import CRT.Algebraic.Deformation.BoundaryLifts
 public import CRT.Algebraic.Deformation.DescentDefect
 public import CRT.Algebraic.Deformation.EliminatedDefect
