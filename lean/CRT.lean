@@ -1,5 +1,6 @@
 module
 
+public import CRT.Algebraic.Deformation.HigherResponse
 public import CRT.Algebraic.Deformation.RepairGain
 public import CRT.Algebraic.Deformation.ForestResponse
 public import CRT.Algebraic.Deformation.BoundaryResponse
