@@ -4,15 +4,15 @@
 
 Work over the binary field. Let $A$ be the span of the polarizations of a tuple of quadratic truth tables, $d$ its dimension, $s$ the minimum chronological AND count and $p$ the minimum with affine operands. Free affine readout is shared across the tuple. Write $ij$ for the product of coordinates $i,j$ or its polar wedge when discussing classes.
 
-**A strict saving requires $d < s < p$, a register of degree at least three and $p ≥ d+2$. If $A$ contains no nonzero rational wedge it requires $s ≥ d+2$ and $p ≥ d+3$.** The general comparison remains open here. These are deductions of this investigation. No priority claim is intended.
+**A strict saving requires $d < s < p$, a register of degree at least three and $p ≥ d+2$. If $A$ contains no nonzero rational wedge it requires $s ≥ d+2$ and $p ≥ d+3$.** The classical scalar and pair results also exclude all $d≤2$ (see [Attribution and limits](#attribution-and-limits)). Together with the five-input computation below, the remaining general search frontier requires at least six inputs and three independent quadratic classes. The threshold deductions are checked in CRT; no priority claim is intended.
 
 ## Why an independent quadratic gate flattens
 
 The key [Lean argument](../../../lean/CRT/Boolean/Quadratic/Cells.lean) concerns actual functions. Suppose $f,g,h=fg$ are quadratic (degree at most two), and $h$ is independent of the earlier store modulo affine terms. The four joint fibre indicators are
 
-$$
+```math
 h,\quad h+f,\quad h+g,\quad 1+f+g+h.
-$$
+```
 
 All four are non-affine since $f,g$ are available. For each indicator choose directions $a,b$ on which its polarization is one. Its parity on every translate of their plane is odd, so it occupies at least a quarter of the space. The indicators partition the space, forcing equality for each, even though their chosen planes can differ. In particular each translate for $h$ contains exactly one hit. At $x$ both differences $h(x+a)+h(x)$ and $h(x+b)+h(x)$ are one precisely when $h(x)=1$. Their product is $h$ itself and both are affine.
 
@@ -30,7 +30,7 @@ Polarization $P(f)(x,y)=f(x+y)+f(x)+f(y)+f(0)$ is linear on **all** truth tables
 
 ## Small budgets and examples (paper deductions)
 
-**Through three ANDs, arbitrary input dimension.** Only three gates and $d=2$ need work by the scalar and tight cases. Discard redundant gates. If the third is the first nonquadratic register, the quadratic part of the store is exactly the first two classes. Otherwise suppose the second register $t$ is nonquadratic. Write the first product as $z=ab$ and the next as
+**Through three ANDs, arbitrary input dimension (independent illustration of a classical case).** The scalar and dimension-tight theorems leave only three gates and $d=2$ in this argument. Mirwald–Schnorr Theorem 4.6 already covers this case without an AND budget restriction. Discard redundant gates. If the third is the first nonquadratic register, the quadratic part of the store is exactly the first two classes. Otherwise suppose the second register $t$ is nonquadratic. Write the first product as $z=ab$ and the next as
 $t=(c+αz)(e+βz)$, with affine $a,b,c,e$ and at least one of $α,β$ nonzero. The last product is
 $(u+γz+δt)(v+ηz+θt)$ with affine $u,v$. The quadratic classes in the store are exactly $A$, containing $z$ and a combination of the last product with earlier registers.
 
@@ -40,7 +40,7 @@ If the six affine linear parts are independent, use the affine functions themsel
 
 * For $12,13$ the hyperplane $x_1=0$ gives isotropic codimension one, but two outputs require two ANDs. The sequential product $(12)x_3$ illustrates a genuine cubic intermediate. Multiplying $12$ by $x_1$ instead gives a redundant register.
 * For $12+34,12+13+24$ all three nonzero classes have rank four. The parallel products $12,34,(x_1+x_4)(x_2+x_3)$ suffice. Two are impossible by the tight criterion. This saves one over separate scalar minima. The plane spanned by the first and fourth coordinate vectors is common isotropic, so dimension, isotropic codimension and maximum half-rank all give only two.
-* For $13+24,15+26$ again every nonzero class has rank four and $x_1=x_2=0$ is common isotropic. **Four ANDs are necessary even sequentially.** If three wedges covered this plane they would be independent, all outside it, with all three pairwise sums its nonzero elements. For a rank-four sum of two wedges the image of the polar map is the span of their four factors. The three images here are spanned by $1,2$ and respectively the pairs $(3,4),(5,6),(3+5,4+6)$ of coordinate covectors. Any two images intersect in just $⟨1,2⟩$. Each generator must therefore be the same wedge $12$, impossible. The wedge-free theorem excludes a sequential saving, and four edge products suffice.
+* For $13+24,15+26$ again every nonzero class has rank four and $x_1=x_2=0$ is common isotropic. **Four ANDs are necessary even sequentially.** If three wedges covered this plane they would be independent, all outside it, with all three pairwise sums its nonzero elements. For a rank-four sum of two wedges the image of the polar map is the span of their four factors. The three images here are spanned by $1,2$ and respectively the pairs $(3,4),(5,6),(3+5,4+6)$ of coordinate covectors. Any two images intersect in just $⟨1,2⟩$. Each generator must therefore be the same wedge $12$, impossible. The wedge-free theorem independently excludes a sequential saving, as does the classical pair theorem. Four edge products suffice. This pencil illustrates the gap between the elementary lower bounds and actual cost, not an unresolved sequential-versus-parallel case.
 
 ### Reproduction
 
@@ -57,7 +57,7 @@ Run `python3 docs/mathematics/boolean-sat/five-inputs.py` with Python 3.10 or ne
 5. A five-gate saving would need a nonquadratic register. The final space must be $A$ plus that one class. Its quadratic part is exactly $A$, so the quadratic prefix flattens inside $G$. The first nonquadratic gate must therefore be a product available from inputs and $G$. Enumerate every such product modulo $A$ to get 196 possible final spaces. **Do not grant the reduced product as a register.** For each candidate restart with just $G$, then close under all products lying in that candidate, taking spans after each round. This contains every chronological prefix by induction. A full closure would also give a program by selecting independent products round by round.
 6. The closure uses 32-bit truth tables. All representatives vanish at zero. Operand constants can be removed because the difference in the product is an available affine combination of the two operands and a constant. Reducing modulo input linear functions is therefore exact. Equal operands give only a previous class, and operand order does not matter. The final closure dimension is two in 28 cases and three in 168 cases. None reaches five.
 
-The search concerns exact binary feasibility with all affine operations free. It leaves six and more inputs open in general.
+The search concerns exact binary feasibility with all affine operations free. A future counterexample search can exclude dimensions zero, one and two by the classical pair theorem and affine-readout equivalence, as well as input dimensions at most five by the results above. No exhaustive six-input search is commissioned. The remaining general comparison for at least six inputs and at least three independent classes is unresolved here.
 
 ## Marked incidence
 
@@ -69,4 +69,16 @@ For a graph with separate edge forms, an independent vertex set gives an isotrop
 
 ## Attribution and limits
 
-Literature leads recorded in [the standing discussion](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7713204214) include [Mirwald–Schnorr](https://doi.org/10.1016/0304-3975(92)90235-8), [Bei et al.](https://arxiv.org/abs/1904.03950) and [Qiao](https://arxiv.org/abs/2408.09963). Direct retrieval was blocked during this investigation. Exact literature coverage and priority, especially for multiple outputs, remain to be checked. The proofs here use no imported literature assumptions. The small-budget analysis, examples, Plücker and graph arguments above are paper results. The finite check is separate from Lean certification.
+The original investigation was blocked from retrieving the literature. The [independent PR review](https://github.com/barriecooper/computational-representation-theory/pull/304#issuecomment-7765983975) subsequently accessed the following sources.
+
+* R. Mirwald and C. P. Schnorr, [The multiplicative complexity of quadratic boolean forms](https://doi.org/10.1016/0304-3975(92)90235-8), Theoretical Computer Science 102 (1992), 307–328 ([publisher full text](https://www.sciencedirect.com/science/article/pii/0304397592902358)). Theorems 3.4–3.6 give the scalar theory, including optimal one-level circuits and the half-rank formula. Theorem 4.4 characterizes when two forms admit sharing and provides an algorithm to find a useful shared product; Theorem 4.5 gives the maximal pair cost as the integer part of $3n/4$. **Theorem 4.6 proves equality of unrestricted and one-level AND minima for every pair of quadratic forms, for any number of inputs.** In our model any required space of dimension at most two reduces to such a pair (or a scalar or affine output) by free affine readouts. Thus two-dimensional pencils cannot witness a separation. The examples above remain useful independent CRT deductions about sharpness of lower bounds.
+* Section 5 of Mirwald–Schnorr poses the arbitrary-output comparison and notes the one-level reduction for computations without higher-degree intermediates. Theorem 5.2 identifies the one-level minimum with minimum tensor rank modulo symmetric slice additions. Indeed, a product of linear forms has rank-one coefficient tensor in each output slice, and polarization removes symmetric additions; the induced generators are the rational decomposable wedges of our cover criterion. This is a direct antecedent of the quotient/lifting geometry studied in CRT, not a separate new complexity model. Our checked four-cell argument, trace transport and threshold consequences provide an independent formulation and proofs; we do not claim priority for the general quadratic-only normalization principle.
+* J. Boyar and M. G. Find, [Multiplicative complexity of vector valued Boolean functions](https://findresearcher.sdu.dk/ws/portalfiles/portal/141816342/Multiplicative_Complexity_of_Vector_Valued_Boolean_Functions.pdf), Theoretical Computer Science (2018), §4, reiterate the scalar/pair result and the arbitrary-output finite-field question, contrasting the infinite-field quadratic-circuit theorem of Strassen. Their coding-theoretic bounds for quadratic circuits offer another potential comparison with rational wedge covers.
+
+Further leads for later comparison, not independently audited or dependencies of this work:
+
+* G. Morse, [Unrestricted Boolean Multiplicative Complexity of Four-Term Binary Polynomial Multiplication: Rational Places, Hasse Jets, and the Failure of Nonlinear Feedback](https://arxiv.org/abs/2608.30238) (2026), reports a Lean-backed nine-AND unrestricted lower bound using chronological flags, defect, rational places and Hasse jets. This is especially relevant to our filtered lifts and marked deformation geometry; its claims and formal statements need independent review before reuse.
+* [MF-165 in the Slop Dealer Research index](https://slopdealer.com/research/papers/) reports an exhaustive check for three-dimensional quadratic spaces on at most five variables. This is overlapping computational evidence to compare, not an externally verified claim or a CRT dependency.
+* [Bei et al.](https://arxiv.org/abs/1904.03950) and [Qiao](https://arxiv.org/abs/2408.09963) remain leads for alternating spaces and graph incidence from [the standing discussion](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7713204214).
+
+Exact priority of the checked threshold consequences and five-input comparison remains unverified. The CRT proofs use no imported literature assumptions. The small-budget analysis, examples, Plücker and graph arguments above are paper results; the five-input check is independently reproduced computational evidence, not Lean certification.

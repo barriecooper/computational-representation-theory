@@ -6,7 +6,7 @@ This is the canonical account of the research questions and mathematical design.
 
 ## Boolean observation and sharing
 
-The [Boolean geometry decision](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7713204214) asks what survives passage from truth tables to alternating forms. [Quadratic sharing](../mathematics/boolean-sat/quadratic-sharing.md) identifies the parallel minimum and explains when chronological programs must attain it. A possible saving needs higher-degree registers, so its analysis must retain more than the associated graded multiplication.
+The [Boolean geometry decision](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7713204214) asks what survives passage from truth tables to alternating forms. [Quadratic sharing](../mathematics/boolean-sat/quadratic-sharing.md) identifies the parallel minimum and explains when chronological programs must attain it. A possible saving needs higher-degree registers, so its analysis must retain more than the associated graded multiplication. Classical pair optimality and the CRT five-input comparison restrict the remaining search to at least three independent quadratic classes and six inputs (see the topical note for the evidence distinctions).
 
 ## Predictions to test next
 
