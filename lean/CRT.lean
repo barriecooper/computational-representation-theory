@@ -1,5 +1,6 @@
 module
 
+public import CRT.Execution.Observers.StickyProjection
 public import CRT.Algebraic.Deformation.BoundaryLifts
 public import CRT.Execution.Observers.ReplayValues
 public import CRT.Algebraic.Deformation.JetEscape
