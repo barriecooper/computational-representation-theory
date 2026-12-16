@@ -2,15 +2,18 @@
 
 ## Recover context before work
 
-Read [how we publish](README.md#how-we-publish) before planning, auditing, reviewing or handing over work. The public repository is the publication and a transparent case study of human–AI research. Do not propose traditional papers or journal submission for CRT unless the researcher explicitly changes [this decision](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7789055401). Direct originality checks, exposition and reproducibility work to the repository. Preserve the distinction between an AI suggestion, an independent check and researcher acceptance.
+Before planning, auditing, implementing, reviewing or handing over work, consult the [current decision map](ROADMAP.md#current-decision-map) and the guidance for the affected topic. Check the latest relevant researcher-approved decisions in [standing Issue #1 and its comments](https://github.com/barriecooper/computational-representation-theory/issues/1#comments). Read the originating Issue discussion for the approved commission and its limits. Read prior PR reviews and replies for outstanding findings and acceptance at the reviewed revision.
 
-Before planning, implementation, review or release, read the latest relevant researcher-approved decisions in [standing Issue #1 and its comments](https://github.com/barriecooper/computational-representation-theory/issues/1#comments). Read the originating Issue discussion for the approved commission and its limits. Read prior PR reviews and replies for outstanding findings and acceptance at the reviewed revision.
-
-Use the [roadmap and decision map](ROADMAP.md#current-decision-map) for priorities and topical sources, the [architecture](ARCHITECTURE.md) for repository design, and the [thematic statements](lean/README.md), [evidence](docs/evidence/README.md) and [dated notebook](docs/research/notebook/README.md) for claims, verification and historical context. Follow only the cross-repository records relevant to the task. Before publication or reuse decisions, read [release readiness](docs/contributing/release-readiness.md) and the [researcher’s distribution and reuse guidance](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7388259409).
+Use the [roadmap and decision map](ROADMAP.md#current-decision-map) for priorities and topical sources, the [architecture](ARCHITECTURE.md) for repository design, and the [thematic statements](lean/README.md), [evidence](docs/evidence/README.md) and [dated notebook](docs/research/notebook/README.md) for claims, verification and historical context. Follow only the cross-repository records relevant to the task. Before release or reuse decisions, read [release readiness](docs/contributing/release-readiness.md).
 
 Give recorded researcher approval precedence over newer summaries. Record access gaps and ask the researcher to resolve genuine conflicts or missing decisions. Preserve intent, integrity and confidentiality.
 
-For documentation work, follow the [reading-route maintenance guidance](docs/contributing/README.md#maintaining-the-reading-routes).
+Two standing decisions apply together.
+
+- **Publication.** This public repository is the publication and a transparent case study of human–AI research. Direct synthesis, attribution and verification here. Do not propose traditional research papers or journal submission unless the researcher changes [this decision](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7789055401).
+- **Reader entry.** Keep the root README focused on mathematical motivation and first steps. Preserve the [reading routes](docs/contributing/README.md#maintaining-the-reading-routes). Record working practices and decision history in their designated locations.
+
+For a change involving standing decisions, identify the governing sources and affected audience in the existing Issue or PR. At review, check the actual diff against both. If a correction reaffirms an existing decision, fix the missed guidance or retrieval path. Do not infer a new public-facing requirement.
 
 ## Current scope
 
