@@ -83,3 +83,19 @@ theorem gain_slot (a : ℂ) :
 
 end
 end Incidence.NestedSquare
+
+namespace Incidence.ProductWitnessTangent
+open MvPolynomial
+
+/-- The unit gain response of a multiplication is the very same sampled
+request used by the redundant-product slot metric, for any separating batch.
+Only the target is identified, not the parameter spaces. -/
+theorem gain_slot_cost {a : ℂ} (ha : a ≠ 0) {n : ℕ} {Z : Fin n → Fin 1 → ℂ}
+    (hz : Function.Injective (sample 2 Unit Z)) :
+    IsLeast {q | ∃ d : SlotEnergy.Slots, batchJ (SlotEnergy.point a) Z d =
+      (fun j _ => SquareForest.gains 1 (Z j 0) 1 (fun _ => 1) 0) ∧
+        SlotEnergy.energy d = q} (‖a⁻¹‖^2) := by
+  simpa only [SlotEnergy.target,map_pow,eval_X,SquareForest.gains_apply,one_mul] using
+    SlotEnergy.batch_minimum ha hz
+
+end Incidence.ProductWitnessTangent

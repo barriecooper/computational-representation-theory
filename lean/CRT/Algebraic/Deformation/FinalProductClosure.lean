@@ -1,7 +1,6 @@
 module
 
 public import CRT.Algebraic.Deformation.FinalProduct
-public import CRT.Examples.Representations.Unfolding.SquareForest
 
 /-! # Joint coefficient limits and finite tests for marked output jets -/
 
@@ -59,17 +58,6 @@ theorem border_minimum : IsLeast {t | (coords target,coords request) ∈ closure
   simp [coords,target,coeff_X_pow] at bad
 
 end FourthPower
-
-/-- The unit gain response of a multiplication is the very same sampled
-request used by the redundant-product slot metric, for any separating batch.
-Only the target is identified, not the parameter spaces. -/
-theorem gain_slot_cost {a : ℂ} (ha : a ≠ 0) {n : ℕ} {Z : Fin n → Fin 1 → ℂ}
-    (hz : Function.Injective (sample 2 Unit Z)) :
-    IsLeast {q | ∃ d : SlotEnergy.Slots, batchJ (SlotEnergy.point a) Z d =
-      (fun j _ => SquareForest.gains 1 (Z j 0) 1 (fun _ => 1) 0) ∧
-        SlotEnergy.energy d = q} (‖a⁻¹‖^2) := by
-  simpa only [SlotEnergy.target,map_pow,eval_X,SquareForest.gains_apply,one_mul] using
-    SlotEnergy.batch_minimum ha hz
 
 def pairTarget : boundedOutputs 2 4 (Fin 2) :=
   ⟨![X 1 ^ 2,X 1 ^ 4],by intro i; fin_cases i <;> simp [totalDegree_X_pow]⟩

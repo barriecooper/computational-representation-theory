@@ -14,7 +14,6 @@ noncomputable section
 
 variable {r n : ℕ} {ι : Type}
 
-
 def High (n : ℕ) (f : Polynomials r →ₗ[ℂ] ℂ) :=
   ∀ x, x.totalDegree ≤ 2^n → f x = 0
 
@@ -32,11 +31,11 @@ theorem high_basis (f : Polynomials r →ₗ[ℂ] ℂ) (hf : High n f)
 
 theorem high_readout (f : Polynomials r →ₗ[ℂ] ℂ) (hf : High n f)
     (p : Program r (n+1)) (u : AffineForm r (n+1)) :
-    f (p.output u) = u ((registerSlot (r := r) (0 : Fin (n+1)))) * f (p.registers 0) := by
+    f (p.output u) = u (registerSlot (r := r) (0 : Fin (n+1))) * f (p.registers 0) := by
   have low (i : Fin n) : (p.registers i.succ).totalDegree ≤ 2^n := by
     cases p with
     | push q l h => exact q.register_degree_le i
-  rw [Program.output,AffineForm.eval,map_sum,Finset.sum_eq_single ((registerSlot (r := r) (0 : Fin (n+1))))]
+  rw [Program.output,AffineForm.eval,map_sum,Finset.sum_eq_single (registerSlot (r := r) (0 : Fin (n+1)))]
   · simp [registerSlot,basis]
   · intro i _ ne
     rw [map_smul,(high_basis f hf _ low i ne).1,smul_zero]
@@ -44,14 +43,14 @@ theorem high_readout (f : Polynomials r →ₗ[ℂ] ℂ) (hf : High n f)
 
 theorem high_variation (f : Polynomials r →ₗ[ℂ] ℂ) (hf : High n f)
     (p : TupleProgram r (n+1) ι) (d : Direction r (n+1) ι) (i : ι) :
-    f (J p d i) = d.2 i ((registerSlot (r := r) (0 : Fin (n+1)))) * f (p.program.registers 0) +
-      p.readout i ((registerSlot (r := r) (0 : Fin (n+1)))) * f (registerDerivative p.program d.1 0) := by
+    f (J p d i) = d.2 i (registerSlot (r := r) (0 : Fin (n+1))) * f (p.program.registers 0) +
+      p.readout i (registerSlot (r := r) (0 : Fin (n+1))) * f (registerDerivative p.program d.1 0) := by
   have low (j : Fin n) : (registerDerivative p.program d.1 j.succ).totalDegree ≤ 2^n := by
     cases p.program with
     | push q l h =>
       rw [registerDerivative_push]
       exact registerDerivative_degree_le q d.1.prefix j
-  rw [J_apply,formVariation,map_add,map_sum,Finset.sum_eq_single ((registerSlot (r := r) (0 : Fin (n+1))))]
+  rw [J_apply,formVariation,map_add,map_sum,Finset.sum_eq_single (registerSlot (r := r) (0 : Fin (n+1)))]
   · refine congrArg₂ (· + ·) (high_readout f hf p.program (d.2 i)) ?_
     simp [registerSlot,tangentBasis]
   · intro j _ ne
