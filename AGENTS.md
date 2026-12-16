@@ -2,6 +2,10 @@
 
 ## Recover context before work
 
+**The repository, including its Issues and PR discussions, is the sole project record.** Never rely on conversation history or assistant memory, even as a supplementary record. Follow the [standing decision](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7789238629) and [template methodology](https://github.com/barriecooper/ai-math-formalisation-template/blob/b8421043601e605644f27cbaae79c426f81fb298/METHODOLOGY.md).
+
+When substantive project information arises elsewhere, record it promptly on the relevant Issue. Include the instruction or proposal, its source, rationale and approval status. Preserve relevant prompts and unsuccessful approaches subject to confidentiality. Link PR reviews and replies back to the Issue and update affected standing guidance. If a decision is missing, ask the researcher and record the answer.
+
 Before planning, auditing, implementing, reviewing or handing over work, consult the [current decision map](ROADMAP.md#current-decision-map) and the guidance for the affected topic. Check the latest relevant researcher-approved decisions in [standing Issue #1 and its comments](https://github.com/barriecooper/computational-representation-theory/issues/1#comments). Read the originating Issue discussion for the approved commission and its limits. Read prior PR reviews and replies for outstanding findings and acceptance at the reviewed revision.
 
 Use the [roadmap and decision map](ROADMAP.md#current-decision-map) for priorities and topical sources, the [architecture](ARCHITECTURE.md) for repository design, and the [thematic statements](lean/README.md), [evidence](docs/evidence/README.md) and [dated notebook](docs/research/notebook/README.md) for claims, verification and historical context. Follow only the cross-repository records relevant to the task. Before release or reuse decisions, read [release readiness](docs/contributing/release-readiness.md).
@@ -60,5 +64,7 @@ Assess the reviewed commit independently against the Issue and informal intent. 
 Post an outcome on the originating Issue when work stops or is handed over, including planning, review, interruptions and outcomes without a PR. Give the objective and outcome, baseline and revision, exact checks and results, approaches and informative failures, outstanding goals, observed costs and stopping reason. Link the PR or identify any recoverable artifacts. If posting is unavailable, provide the report and its intended destination.
 
 Record the next-priority decision and rationale on the Issue even without a PR. Distinguish recommendations from researcher approval.
+
+Before handover, verify that a fresh participant can recover the decisions, evidence, current state and unresolved work from the repository alone. Repair omissions or report any recording blocker and the intended destination.
 
 At closeout, check whether a substantive decision changed. Update the canonical topical guidance or roadmap, link the exact originating decision, and mark superseded policy as historical. Preserve research decisions and evidence. Release, licensing, visibility and distribution require separate researcher approval. [Release and rights decisions](docs/contributing/release-readiness.md)
