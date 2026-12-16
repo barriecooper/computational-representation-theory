@@ -1,5 +1,6 @@
 module
 
+public import CRT.Algebraic.Deformation.Lifting.RankEscape
 public import CRT.Algebraic.Deformation.Lifting.MovingBoundary
 public import CRT.Algebraic.Deformation.Lifting.PlaneDistance
 public import CRT.Algebraic.Deformation.Lifting.RestrictedComplex
