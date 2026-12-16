@@ -6,6 +6,8 @@ This is the canonical account of the research questions and mathematical design.
 
 ## Research strategy
 
+Follow the [publication model](../../README.md#how-we-publish). At synthesis and review, make each contribution understandable here and traceable through the human–AI research record. Link the original question, the competing approaches, the evidence that changed the conclusion and the researcher’s decision. Keep the mathematical explanation readable without reconstructing the discussion.
+
 Which features of a computation explain its behaviour and predict what survives a change of representation? Study diagrams and their maps, representations and their symmetries or decompositions, extension and descent, deformation obstructions and resource bounds together. An invariant can reveal structure precisely because it forgets implementation costs. A claim about cost needs its own model, measure and transport bound.
 
 ### Commission and review
