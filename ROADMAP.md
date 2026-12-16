@@ -2,7 +2,9 @@
 
 ## Current priority
 
-[Issue #314](https://github.com/barriecooper/computational-representation-theory/issues/314) tests [actual forest folds](docs/mathematics/incidence/forest-repair.md) and classifies [univariate two-product jets](docs/mathematics/incidence/two-product-jets.md). Next proposal for researcher approval is to [test composition of obstructions across polynomial and analytic diagrams](docs/research/programme.md#from-forest-folds-to-a-transfer-test). The [programme](docs/research/programme.md#targeted-obstruction-tests) separates the Boolean and primary-block questions.
+[Issue #318](https://github.com/barriecooper/computational-representation-theory/issues/318) connects [staged interface obstructions](docs/mathematics/incidence/interface-defect.md) to [holomorphic substitution and weighted repair](docs/mathematics/eml/jet-matching.md). Next proposal for researcher approval is to test [simultaneous splitting under several diagram actions](docs/research/programme.md#from-forest-folds-to-a-transfer-test). The Boolean whole-prefix and primary size-ten tests remain deferred.
+
+[Issue #314](https://github.com/barriecooper/computational-representation-theory/issues/314) tests [actual forest folds](docs/mathematics/incidence/forest-repair.md) and classifies [univariate two-product jets](docs/mathematics/incidence/two-product-jets.md). The [programme](docs/research/programme.md#targeted-obstruction-tests) separates the Boolean and primary-block questions.
 
 [Issue #312](https://github.com/barriecooper/computational-representation-theory/issues/312) separates [solution descent, weighted repair and replay](docs/mathematics/incidence/semantic-descent.md). The follow-up above checks these comparisons separately.
 

@@ -4,6 +4,8 @@ This topic studies typed constraints, how their solutions combine and when a spe
 
 ## Sharing and gluing
 
+[Interface defects](interface-defect.md) explain when local lifts survive several matching tests, which splittings respect signal actions and when weighted minima add.
+
 [Which features depend on rank?](operand-incidence.md) compares unrestricted incidence, ordered paths, semantic transport, optimal once-only storage and weighted compression.
 
 Repeating the shared squaring construction $n$ times gives $n$ stored squaring gates. In the checked unfolding, each reference to a shared operand becomes a separate subtree, giving exactly $2^n-1$ operation occurrences. The cost contrast is for unfolding this circuit. [Stored gates](../../../lean/CRT/Examples/Representations/Unfolding/OperandDAGExamples.lean#L40) · [Unfolded count](../../../lean/CRT/Examples/Representations/Unfolding/OperandDAGExamples.lean#L104)

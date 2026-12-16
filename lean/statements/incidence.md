@@ -2,6 +2,14 @@
 
 [Statement index and pinned verification](../README.md) · [Topic exposition](../../docs/mathematics/incidence/README.md)
 
+## Interface exactness and symmetry
+
+[Issue #318](https://github.com/barriecooper/computational-representation-theory/issues/318) · [Model and scope](../../docs/mathematics/incidence/interface-defect.md) · [Analytic application](eml.md#shared-analytic-corrections)
+
+* [Gluing](../CRT/Algebraic/Deformation/Gluing.lean) proves `mono`, `exact_left`, `exact_middle`, `exact_right` and `onto` with the attainable signal space. [SequenceSquares](../CRT/Algebraic/Deformation/SequenceSquares.lean) proves naturality. [EliminatedDefect](../CRT/Algebraic/Deformation/EliminatedDefect.lean) compares the full port Jacobian with its eliminated response.
+* [StagedObstruction](../CRT/Algebraic/Deformation/StagedObstruction.lean) identifies the second-stage kernel and the injectivity test for separate checking. [StagedAction](../CRT/Algebraic/Deformation/StagedAction.lean) gives the finite-source reflection criterion for one complex endomorphism. [EquivariantSection](../CRT/Algebraic/Deformation/EquivariantSection.lean) gives a common section for finite groups of invertible order.
+* [InterfaceMetric](../CRT/Algebraic/Deformation/InterfaceMetric.lean) computes least mismatch and [SplitPrice](../CRT/Algebraic/Deformation/SplitPrice.lean) requires metric orthogonality for independent component optimization. These statements concern specified linear spaces.
+
 ## Incidence quotient and coherence
 
 Issue [#14](https://github.com/barriecooper/computational-representation-theory/issues/14)
