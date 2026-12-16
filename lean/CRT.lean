@@ -1,4 +1,5 @@
 module
+public import CRT.Execution.Observers.Recompute
 public import CRT.Algebraic.Deformation.SemanticEnergy
 public import CRT.Algebraic.Deformation.Feedback
 public import CRT.Algebraic.Deformation.PortJet
