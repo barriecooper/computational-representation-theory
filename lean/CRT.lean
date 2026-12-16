@@ -1,5 +1,6 @@
 module
 
+public import CRT.Algebraic.Deformation.FourthTangent
 public import CRT.Algebraic.Deformation.InputTranslation
 public import CRT.Algebraic.Deformation.QuadraticSlice
 public import CRT.Algebraic.Deformation.FinalProductClosure
