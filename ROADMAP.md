@@ -2,7 +2,7 @@
 
 ## Current priority
 
-[Issue #314](https://github.com/barriecooper/computational-representation-theory/issues/314) tests [actual forest folds](docs/mathematics/incidence/forest-repair.md) and classifies [univariate two-product jets](docs/mathematics/incidence/two-product-jets.md). A next arithmetic test is to characterize the extra low-degree span conditions for two inputs. The [programme](docs/research/programme.md#targeted-obstruction-tests) separates the Boolean and primary-block questions.
+[Issue #314](https://github.com/barriecooper/computational-representation-theory/issues/314) tests [actual forest folds](docs/mathematics/incidence/forest-repair.md) and classifies [univariate two-product jets](docs/mathematics/incidence/two-product-jets.md). Next proposal for researcher approval is to [test composition of obstructions across polynomial and analytic diagrams](docs/research/programme.md#from-forest-folds-to-a-transfer-test). The [programme](docs/research/programme.md#targeted-obstruction-tests) separates the Boolean and primary-block questions.
 
 [Issue #312](https://github.com/barriecooper/computational-representation-theory/issues/312) separates [solution descent, weighted repair and replay](docs/mathematics/incidence/semantic-descent.md). The follow-up above checks these comparisons separately.
 
@@ -70,6 +70,8 @@ The numbered entries record completed work alongside proposals as they stood at 
 Codex environment refresh is separate setup work. Keep setup and cache acquisition, cold builds, incremental checks and proof development costs distinct.
 
 ## Current decision map
+
+- **Research direction.** Use the [programme checkpoints](docs/research/programme.md#research-strategy) at commissioning, review and closeout. Reassess priorities at substantive milestones and release reviews. [Standing strategy](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7783369802) · [Issue #316](https://github.com/barriecooper/computational-representation-theory/issues/316)
 
 - [Issue #302 activation](https://github.com/barriecooper/computational-representation-theory/issues/302#issuecomment-7769042459) authorizes an [intrinsic operand comparison](docs/mathematics/incidence/operand-incidence.md). [Issue #310](https://github.com/barriecooper/computational-representation-theory/issues/310) extends this to unrestricted graphs, renamings, assignment descent, [optimal once-only storage](docs/mathematics/incidence/operand-incidence.md#exact-space-under-a-fixed-execution-policy) and weighted compression. General residual compilation and recomputation remain open.
 

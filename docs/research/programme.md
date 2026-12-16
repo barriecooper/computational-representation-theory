@@ -4,6 +4,32 @@
 
 This is the canonical account of the research questions and mathematical design. The [roadmap](../../ROADMAP.md) records current formalisation priorities. The researcher’s decisions were recorded on 1 December 2026 and migrated from [study issue #6](https://github.com/barriecooper/ai-assisted-formalisation-study/issues/6) to [project issue #1](https://github.com/barriecooper/computational-representation-theory/issues/1), which preserves the decision history. The proposed constructions, examples and conjectural directions below are research material. The [claim and evidence index](../evidence/README.md#claim-dependencies) records established statements, reviewed revisions and external results.
 
+## Research strategy
+
+Which features of a computation explain its behaviour and predict what survives a change of representation? Study diagrams and their maps, representations and their symmetries or decompositions, extension and descent, deformation obstructions and resource bounds together. An invariant can reveal structure precisely because it forgets implementation costs. A claim about cost needs its own model, measure and transport bound.
+
+### Commission and review
+
+Answer briefly in the Issue before implementation and revisit against evidence in review. Exploration can start with competing conjectures or a missing mechanism. Cite an existing answer when unchanged.
+
+1. **Question and mechanism.** What general question motivates the work? Which reusable construction, theorem or counterexample would change our understanding? Separate prior results from the proposed advance and one marked implementation from every witness at a stated budget.
+2. **Contribution.** Infrastructure enables a test. Explanation identifies why an effect occurs. Prediction states a consequence and a possible refutation before testing. Transfer specifies what carries between settings. Identify the intended contribution and what was achieved. No task owes all four, and filling in these answers cannot establish explanatory power.
+3. **Bridge.** Distinguish shared vocabulary, reuse of a method and a theorem predicting a target result from source data. For the last, give the map, preserved hypotheses, target prediction and failure test. Otherwise say why cross-model transfer is outside scope.
+4. **Examples and exit.** Which example discovers a mechanism, refutes a claim, tests sharpness or validates a necessary step? Stop adding cases once that purpose is met. Set a stopping condition even without examples.
+5. **Decision.** At closeout record what to pursue, revise, defer or stop next and why, including when no PR results. At substantive milestones and release reviews, synthesise what now explains or predicts more across the programme and revisit priorities.
+
+[Standing decision](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7783369802) · [Deliberate forgetting](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7407600216) · [Explanatory synthesis](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7682570263) · [Symmetry and decomposition](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7709723983) · [Witness scope](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7712177654)
+
+### From forest folds to a transfer test
+
+[PR #315](https://github.com/barriecooper/computational-representation-theory/pull/315) asked when copying preserves attainable boundary changes. The [general recurrence and transport](../mathematics/incidence/forest-repair.md) reduce each positive order to a linear response problem with forcing from earlier coefficients. Copying a well-founded polynomial diagram preserves the test with tied directions. Splitting gains in nested squaring can enlarge a marked image, yet free readouts absorb those gains at every minimum implementation.
+
+The [univariate classification](../mathematics/incidence/two-product-jets.md) needs a separate argument. One square supplies all missing low degrees. At zero cubic and quartic output coefficients, differentiating the last product’s high coefficient factorisation leaves at most one rank-one term. Moving the base allows rank two in the limit. This explains the exact versus border gap across witnesses. It supplies no general low-degree compiler for several inputs.
+
+**Proposed next commission.** Derive a composition law for the obstruction to joining two local lifts along a shared interface. Fix compatible lower coefficients. In each component project the order-$n$ correction solutions onto the interface. Predict that the difference of two chosen interface values modulo the sum of the projected homogeneous kernels is choice-independent and vanishes exactly when the lifts glue. Assume linear correction equations over the same field and no other coupling. Require elimination of internal variables to commute with this comparison.
+
+Transfer the polynomial test to [principal exp-minus-log diagrams](../mathematics/eml/README.md) by truncating holomorphic germs at a common base, keeping every right operand off the branch cut on a neighbourhood. Prove that truncation respects substitution and the permitted shared input corrections. Before testing, predict that for $E(x,1)$ and $E(1,x)$ at $x=1$ with zero first input coefficient, second output coefficients $(e,0)$ lift separately but fail jointly, while $(e,-1)$ lift jointly. A shared lift of the first pair or failure of the second refutes the prediction. Stop at a proved comparison with these controls or isolate a failed hypothesis. This concerns marked finite jets. Global continuation and cost preservation remain separate. Defer further multivariate classification unless it tests the mechanism.
+
 ## Boolean observation and sharing
 
 [Chronological defect](../mathematics/boolean-sat/chronological-defect.md) tracks the quotient discarded by a quadratic observation. Each new high direction can amplify Walsh correlation by at most two. In the one-defect case, high operands can be removed even though high products can remain. The remaining question is when one choice of representative permits simultaneous wedge replacement.
