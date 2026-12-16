@@ -55,6 +55,20 @@ theorem RankGenerated.cover {k : ℕ} (h : RankGenerated A (2*k)) (n : ℕ)
     obtain ⟨l,hl,T,w,x⟩ := ih _ _ (g.join t) (by omega)
     exact ⟨l,by rw [Nat.mul_succ]; omega,T,w,x⟩
 
+/-- Cover the actual final core from an internal wedge basis, then restrict
+the free readout to the requested outputs. No rank flag on their span is needed. -/
+theorem Trace.parallel_budget {ι : Type} {q : ι → V → F} (hq : ∀ i, Quad (q i))
+    (t : Trace false s A) (read : required q ≤ A)
+    (basis : Wedges (finrank F G) G) (inside : G ≤ core A) :
+    ∃ m ≤ finrank F G + (defect A + 1) * (finrank F (core A) - finrank F G),
+      Computes true q m := by
+  have sub : required q ≤ core A := le_inf read (span_le.mpr (by
+    rintro _ ⟨i,rfl⟩
+    exact (mem_additive _).mpr (hq i)))
+  obtain ⟨m,b,T,w,u⟩ := t.rank_flag.cover (finrank F (core A) - finrank F G)
+    G _ basis (by rw [inf_eq_right.mpr inside]; omega)
+  exact ⟨m,b,T,parallel_iff.mpr w,sub.trans u⟩
+
 /-- In a strict one-spare comparison the required space itself must
 have rank-four generators. A codimension-one wedge family then suffices
 to match the sequential cost. -/

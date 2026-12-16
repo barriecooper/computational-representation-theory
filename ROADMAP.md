@@ -90,7 +90,7 @@ Codex environment refresh is separate setup work. Keep setup and cache acquisiti
 
 ## Classical complexity programme
 
-[Issue #305](https://github.com/barriecooper/computational-representation-theory/issues/305) narrows [one-defect sharing](docs/mathematics/boolean-sat/chronological-defect.md) to cancellations between products with quadratic operands. The nonsimple cubic and quartic cases remain open.
+[Issue #305](https://github.com/barriecooper/computational-representation-theory/issues/305) narrows [one-defect sharing](docs/mathematics/boolean-sat/chronological-defect.md) to cancellations between products with quadratic operands. [Issue #307](https://github.com/barriecooper/computational-representation-theory/issues/307) extends the paper argument to cubic symbols with a linear factor. A six-gate trace defeats the local anchor test but admits equal-cost parallel readout. General factor-free cubic and quartic normalization remain open.
 
 [Issue #303](https://github.com/barriecooper/computational-representation-theory/issues/303) studies [quadratic Boolean sharing](docs/mathematics/boolean-sat/quadratic-sharing.md). The outstanding comparison concerns higher-degree intermediate registers versus rational wedge covers, beyond the normalized budgets and at least six inputs and three independent quadratic classes. The classical Mirwald–Schnorr pair theorem excludes all two-dimensional pencils; see the topical note for the reviewed literature and evidence boundaries.
 

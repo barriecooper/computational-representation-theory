@@ -4,7 +4,7 @@ Use this page to check what a claim depends on, which revision was tested and wh
 
 ## Find the evidence
 
-- [Chronological defect](../mathematics/boolean-sat/chronological-defect.md) separates the Lean rank and feedback theorems, the paper cubic replacement proof and three targeted six-input controls.
+- [Chronological defect](../mathematics/boolean-sat/chronological-defect.md) separates the Lean budget and feedback theorems, paper cubic and quartic reductions, and targeted controls including a [chronological obstruction to a common anchor](../mathematics/boolean-sat/chronological-defect.md#a-chronological-obstruction-to-the-local-criterion).
 
 - [Observer documentation pilot](2026-12-14-observer-docs.md) compares generated reference with manually maintained statements.
 - [Release preparation and revision receipts](2026-12-14-release-preparation.md#review-history) cover the candidate checks, downstream use and limits of the review.
