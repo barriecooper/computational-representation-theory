@@ -1,5 +1,6 @@
 module
 
+public import CRT.Analytic.EML.GermCorrection
 public import CRT.Algebraic.Deformation.PortMatching
 public import CRT.Algebraic.Deformation.InterfaceMaps
 public import CRT.Algebraic.Deformation.Gluing
