@@ -12,6 +12,8 @@ The [Boolean geometry decision](https://github.com/barriecooper/computational-re
 
 ## Predictions to test next
 
+[Semantic descent](../mathematics/incidence/semantic-descent.md) gives a test for folded polynomial systems. Check whether averaging fine responses preserves the coarse image, then separately test whether a chosen deletion policy simulates across the fold. A difference row and a charged replay give distinct failure mechanisms.
+
 The proposed common structure is transport of **admissible extensions**
 over an observation, with separate bounds on the maps. It remains a
 research proposal. These tests follow the [researcher's priorities](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7682570263).

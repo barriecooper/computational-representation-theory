@@ -49,7 +49,7 @@ theorem backtrack_spec (s : Finset V) (b : Nat) (r : Finset V)
 
 def budgets (s : Finset V) := (Finset.range (s.card+1)).filter fun b => P.fits s b = true
 
-/-- Return none exactly on cyclic work. For physical execution callers
+/-- Return none exactly when dependencies induced on the chosen work contain a cycle. For physical execution callers
 must choose a dependency-closed set containing all outputs. -/
 def optimize (s : Finset V) : Option (Nat × List V) :=
   if h : (P.budgets s).Nonempty then

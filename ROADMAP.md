@@ -2,6 +2,8 @@
 
 ## Current priority
 
+[Issue #312](https://github.com/barriecooper/computational-representation-theory/issues/312) separates [solution descent, weighted repair and replay](docs/mathematics/incidence/semantic-descent.md). The next transfer test is to check row averaging and execution simulation independently for a specific forest fold with shared parameters.
+
 [Issue #296](https://github.com/barriecooper/computational-representation-theory/issues/296) establishes [restriction and recombination](docs/mathematics/incidence/regular-pencils.md#restriction-and-recombination-at-minimum-cost) at the minimum regular mixed budget for invariant algebra summands. The remaining local question concerns paired approximation on a single primary block. Other open tests concern quantitative bounds on repair, equivalence under continuation and linear validation of rational pivots. The [research programme](docs/research/programme.md#predictions-to-test-next) gives falsifiable proposals. Prioritize examples that reveal a mechanism, yield a reusable theorem or change the framework.
 
 [Current decision map](#current-decision-map) · [Release preparation](docs/evidence/2026-12-14-release-preparation.md) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/293)
