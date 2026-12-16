@@ -75,6 +75,7 @@ public import CRT.Boolean.Quadratic.ANF
 public import CRT.Boolean.Quadratic.Incidence
 public import CRT.Boolean.Quadratic.Polarization
 public import CRT.Boolean.Quadratic.Frontier
+public import CRT.Boolean.Quadratic.Cancellation
 public import CRT.Boolean.Quadratic.Feedback
 public import CRT.Boolean.Quadratic.Recovery
 public import CRT.Boolean.Quadratic.Bias
