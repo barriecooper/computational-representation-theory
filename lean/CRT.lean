@@ -1,5 +1,6 @@
 module
 
+public import CRT.Algebraic.Deformation.JetEscape
 public import CRT.Algebraic.Deformation.UnivariateBorder
 public import CRT.Algebraic.Deformation.UnivariateJets
 public import CRT.Algebraic.Deformation.UnivariateTwo
