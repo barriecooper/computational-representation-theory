@@ -1,5 +1,7 @@
 module
 
+public import CRT.Representations.Sections.PolynomialTransport
+public import CRT.Representations.Unfolding.FullForest
 public import CRT.Foundations.DAG.Transport
 public import CRT.Algebraic.Affine.OperandGraph
 public import CRT.Examples.Representations.Unfolding.SixVertices
