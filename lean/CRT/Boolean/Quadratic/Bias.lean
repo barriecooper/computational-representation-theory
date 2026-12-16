@@ -94,4 +94,18 @@ theorem bias_rank (h : Quad q) (k : ℕ)
   unfold polarRank
   omega
 
+/-- Strict bias gives a strict rank improvement at a power-of-two threshold. -/
+theorem bias_rank_lt (h : Quad q) (k : ℕ)
+    (e : (Fintype.card V : ℤ) < 2^k * |walsh q|) : polarRank h < 2*k := by
+  rw [binary_card] at e
+  have sqr := pow_lt_pow_left₀ e (pow_nonneg (by decide : (0:ℤ) ≤ 2) _) (by decide : 2 ≠ 0)
+  rw [mul_pow, sq_abs, ← pow_mul, ← pow_mul] at sqr
+  have b := sqr.trans_le (mul_le_mul_of_nonneg_left (bias_square h)
+    (pow_nonneg (by decide : (0:ℤ) ≤ 2) _))
+  rw [← pow_add] at b
+  have c := (pow_lt_pow_iff_right₀ (by decide : (1:ℤ) < 2)).mp b
+  have d := (form h).finrank_range_add_finrank_ker
+  unfold polarRank
+  omega
+
 end Incidence.BooleanQuadratic
