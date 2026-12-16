@@ -1,4 +1,5 @@
 module
+public import CRT.Algebraic.Deformation.Feedback
 public import CRT.Algebraic.Deformation.PortJet
 public import CRT.Representations.Morphisms.Linear
 public import CRT.Representations.Morphisms.Descent
