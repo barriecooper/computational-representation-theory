@@ -84,6 +84,8 @@ quotient construction or runtime estimate.
 
 ## Ordered operand DAGs and unfolding counts
 
+[Intrinsic incidence](../CRT/Foundations/DAG/Intrinsic.lean) proves finite ranking equivalences and transports paths and counts. [Six vertices](../CRT/Examples/Representations/Unfolding/SixVertices.lean) checks the multiplicities and two observer traces. [Operand graph](../CRT/Algebraic/Affine/OperandGraph.lean) proves energy transport with conductance aggregation. [Assumptions and migration](../../docs/mathematics/incidence/operand-incidence.md)
+
 [Issue #28](https://github.com/barriecooper/computational-representation-theory/issues/28)
 uses main at `7f020178b777fb1605cac6da72ac4c94d56e6b66`, the PR #27 merge,
 which includes the PR #26 merge `84d854caceabccecf2550ff361f7978a6c3cdcfb`.

@@ -4,6 +4,8 @@ Use this page to check what a claim depends on, which revision was tested and wh
 
 ## Find the evidence
 
+- [Operand incidence](../mathematics/incidence/operand-incidence.md) distinguishes checked rank independence, schedule witnesses and fold energy from paper comparisons of semantic residuals.
+
 - [Chronological defect](../mathematics/boolean-sat/chronological-defect.md) separates the Lean budget and feedback theorems, paper cubic and quartic reductions, and targeted controls including a [chronological obstruction to a common anchor](../mathematics/boolean-sat/chronological-defect.md#a-chronological-obstruction-to-the-local-criterion).
 
 - [Observer documentation pilot](2026-12-14-observer-docs.md) compares generated reference with manually maintained statements.
