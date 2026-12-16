@@ -4,6 +4,8 @@ Use this page to check what a claim depends on, which revision was tested and wh
 
 ## Find the evidence
 
+- [Common sections](../mathematics/incidence/common-sections.md) compares the [prediction](https://github.com/barriecooper/computational-representation-theory/issues/320#issuecomment-7785998939) with [checked results](../../lean/statements/incidence.md#common-sections) on free and tied gains before and after elimination. The presented-algebra classification is a paper argument.
+
 - [Interface defects and analytic transfer](2026-12-16-interface-defect.md) traces exactness, symmetry and weighted repair to the checked comparisons.
 
 - [Forest jets and replay](2026-12-16-forest-jets.md) records the two-product classification, simulation certificates and measured shortest-plan search.

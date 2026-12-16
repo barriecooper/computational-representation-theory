@@ -1,5 +1,7 @@
 module
 
+public import CRT.Algebraic.Deformation.SectionPrice
+public import CRT.Algebraic.Deformation.OrbitExtension
 public import CRT.Algebraic.Deformation.BoundaryLifts
 public import CRT.Algebraic.Deformation.DescentDefect
 public import CRT.Algebraic.Deformation.EliminatedDefect
