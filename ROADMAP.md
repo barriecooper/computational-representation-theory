@@ -75,6 +75,8 @@ Codex environment refresh is separate setup work. Keep setup and cache acquisiti
 
 ## Current decision map
 
+- **Publication.** [How we publish](README.md#how-we-publish) governs research planning, synthesis and reviews. The [researcher’s decision](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7789055401) applies independently of branch and release choices.
+
 - **Research direction.** Use the [programme checkpoints](docs/research/programme.md#research-strategy) at commissioning, review and closeout. Reassess priorities at substantive milestones and release reviews. [Standing strategy](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7783369802) · [Issue #316](https://github.com/barriecooper/computational-representation-theory/issues/316)
 
 - [Issue #302 activation](https://github.com/barriecooper/computational-representation-theory/issues/302#issuecomment-7769042459) authorizes an [intrinsic operand comparison](docs/mathematics/incidence/operand-incidence.md). [Issue #310](https://github.com/barriecooper/computational-representation-theory/issues/310) extends this to unrestricted graphs, renamings, assignment descent, [optimal once-only storage](docs/mathematics/incidence/operand-incidence.md#exact-space-under-a-fixed-execution-policy) and weighted compression. General residual compilation and recomputation remain open.
