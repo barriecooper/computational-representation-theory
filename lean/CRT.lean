@@ -1,5 +1,7 @@
 module
 
+public import CRT.Examples.Representations.Unfolding.ScheduleChecks
+public import CRT.Execution.Observers.Schedule
 public import CRT.Representations.Sections.PolynomialTransport
 public import CRT.Representations.Unfolding.FullForest
 public import CRT.Foundations.DAG.Transport
