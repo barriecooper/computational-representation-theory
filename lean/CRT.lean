@@ -1,5 +1,6 @@
 module
 
+public import CRT.Algebraic.Deformation.EquivariantSection
 public import CRT.Analytic.EML.CompositionalTest
 public import CRT.Algebraic.Deformation.StagedPrice
 public import CRT.Analytic.EML.TruncatedSubstitution
