@@ -75,6 +75,8 @@ Codex environment refresh is separate setup work. Keep setup and cache acquisiti
 
 ## Current decision map
 
+- **Shared record.** [Repository-only continuity](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7789238629) applies to all work, including planning and interruptions. Follow [context recovery](AGENTS.md#recover-context-before-work) and [reporting](AGENTS.md#reporting).
+
 - **Publication and readership.** Apply the [repository publication decision](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7789055401) together with the [reading routes](docs/contributing/README.md#maintaining-the-reading-routes). See [agent guidance](AGENTS.md#recover-context-before-work), [release and reuse](docs/contributing/release-readiness.md), [newcomer introduction](https://github.com/barriecooper/computational-representation-theory/issues/220) and [document roles](https://github.com/barriecooper/computational-representation-theory/issues/222).
 
 - **Research direction.** Use the [programme checkpoints](docs/research/programme.md#research-strategy) at commissioning, review and closeout. Reassess priorities at substantive milestones and release reviews. [Standing strategy](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7783369802) · [Issue #316](https://github.com/barriecooper/computational-representation-theory/issues/316)
