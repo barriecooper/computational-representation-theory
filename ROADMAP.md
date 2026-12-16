@@ -2,7 +2,9 @@
 
 ## Current priority
 
-[Issue #312](https://github.com/barriecooper/computational-representation-theory/issues/312) separates [solution descent, weighted repair and replay](docs/mathematics/incidence/semantic-descent.md). The next transfer test is to check row averaging and execution simulation independently for a specific forest fold with shared parameters.
+[Issue #314](https://github.com/barriecooper/computational-representation-theory/issues/314) tests [actual forest folds](docs/mathematics/incidence/forest-repair.md) and classifies [univariate two-product jets](docs/mathematics/incidence/two-product-jets.md). A next arithmetic test is to characterize the extra low-degree span conditions for two inputs. The [programme](docs/research/programme.md#targeted-obstruction-tests) separates the Boolean and primary-block questions.
+
+[Issue #312](https://github.com/barriecooper/computational-representation-theory/issues/312) separates [solution descent, weighted repair and replay](docs/mathematics/incidence/semantic-descent.md). The follow-up above checks these comparisons separately.
 
 [Issue #296](https://github.com/barriecooper/computational-representation-theory/issues/296) establishes [restriction and recombination](docs/mathematics/incidence/regular-pencils.md#restriction-and-recombination-at-minimum-cost) at the minimum regular mixed budget for invariant algebra summands. The remaining local question concerns paired approximation on a single primary block. Other open tests concern quantitative bounds on repair, equivalence under continuation and linear validation of rational pivots. The [research programme](docs/research/programme.md#predictions-to-test-next) gives falsifiable proposals. Prioritize examples that reveal a mechanism, yield a reusable theorem or change the framework.
 

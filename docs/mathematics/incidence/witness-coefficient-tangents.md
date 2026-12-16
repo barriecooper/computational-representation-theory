@@ -4,6 +4,8 @@ A tuple of polynomials can have two minimum-cost shared programs with the same r
 
 ## The coefficient differential
 
+[Univariate two-product jets](two-product-jets.md) characterize the union over implementations, its joint closure and a case with the same obstruction line at every minimum witness.
+
 Fix an indexed program with $r$ inputs, $t$ products and a finite tuple of affine readouts. At chronological stage $j$, each of the two operand forms has $1+r+j$ scalar slots. Each readout has $1+r+t$ scalar slots. A direction varies all of these coefficients, including currently zero coefficients. The coordinate inputs remain fixed. The number of products and the available registers at each stage are fixed. In particular, a new coefficient may turn on a reference to an earlier register that the baseline operand omits.
 
 Write $R=LM$ at a stage. The variation of $L$ is the sum of its coefficient variation evaluated on the old basis and its old register coefficients applied to the register variations. The product has variation $\delta R=(\delta L)M+L(\delta M)$. The readouts obey the same affine variation rule. Lean identifies the constant part of dual-number evaluation with the actual indexed program and identifies the linear part with this forward recurrence. [Tangent implementation](../../../lean/CRT/Algebraic/Deformation/Tangent.lean)

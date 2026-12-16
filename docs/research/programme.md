@@ -12,6 +12,8 @@ The [Boolean geometry decision](https://github.com/barriecooper/computational-re
 
 ## Predictions to test next
 
+[Two-product jets](../mathematics/incidence/two-product-jets.md) show that a closed output locus can have a nonclosed joint jet locus. [Forest repair](../mathematics/incidence/forest-repair.md) tests which marked response gaps persist when readout slots become free.
+
 [Semantic descent](../mathematics/incidence/semantic-descent.md) gives a test for folded polynomial systems. Check whether averaging fine responses preserves the coarse image, then separately test whether a chosen deletion policy simulates across the fold. A difference row and a charged replay give distinct failure mechanisms.
 
 The proposed common structure is transport of **admissible extensions**
@@ -53,7 +55,14 @@ research proposal. These tests follow the [researcher's priorities](https://gith
 Prioritize an example when it reveals a different failure mechanism,
 produces a reusable theorem or changes the framework.
 
+## Targeted obstruction tests
+
+* For [#307](https://github.com/barriecooper/computational-representation-theory/issues/307), fix the actual Boolean prefix and its available quadratic span. After high-operand elimination, take a block of products with the same high residue. Test whether all pairwise differences modulo the prefix fit simultaneously in the span of at most as many projected decomposable wedges as there are products in the block. Require a replacement preserving later operand availability at every use, or exhibit a prefix where this fails. Start with the [six-input obstruction](../mathematics/boolean-sat/chronological-defect.md#a-chronological-obstruction-to-the-local-criterion) and quartic families. Use truth tables and Boolean finite differences. The complex high-coefficient argument does not respect Boolean reduction.
+* For the [size-ten primary example](https://github.com/barriecooper/computational-representation-theory/pull/292#issuecomment-7682252976), certify the eight signed minors on the five-slice space. Normalize a nonzero rank-at-most-two direction by its largest coefficient. Bound the four cubic errors under arbitrary slice perturbations to force the chart with scalar coordinate $a=1$. On that unit polydisk prove the remaining four minor errors have Lipschitz constant below one, giving at most one projective direction. Combine this with persistence of independence and the need for five independent low-rank generators at budget five. The immediate target is border cost at least six. The paper argument leaves sharpness open.
+
 ## Researcher decisions and provenance
+
+[Issue #314](https://github.com/barriecooper/computational-representation-theory/issues/314) asks for explicit next tests following the arithmetic and forest results.
 Following EML theory PR #58 and closure of #49/#54, researcher and ChatGPT discussed the next mathematical programme. Researcher explicitly agreed: graphs and observable functions equally central; general extension theory encompassing internal and observable extension; algebraic and analytic examples in parallel; cycles in definitions, initial theorems for DAGs; both local and global complexity important; related categories and morphisms connecting graphs, representations, functions and extensions; categorical (co)limits, pullbacks and filtrations should be natural. Computability and complexity are fundamental design criteria, not retrospective decorations. Presentation-first vs graph-first and weighted morphisms remain undecided. Permanent/P vs NP opportunities should be pursued when concrete, not dominate structural research. External certificate uncertainty does not block this programme.
 
 Completed theorem claims use the precise reviewed Lean statement and its exact-head verification. The evidence record distinguishes unconditional certified theorems, certified implications with named external premises, partial formalisation and paper arguments. The last two guide research and can ground decisions about worthwhile certification work. [Researcher decision on proof status](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7438104768)
