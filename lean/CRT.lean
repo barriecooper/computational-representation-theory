@@ -1,5 +1,6 @@
 module
 
+public import CRT.Algebraic.Affine.SilentRows
 public import CRT.Algebraic.Affine.BlockIncidence
 public import CRT.Algebraic.Affine.BlockPlane
 public import CRT.Algebraic.Deformation.Lifting.RelativeMaps
