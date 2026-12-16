@@ -4,6 +4,8 @@ Use this page to check what a claim depends on, which revision was tested and wh
 
 ## Find the evidence
 
+- [Chronological defect](../mathematics/boolean-sat/chronological-defect.md) separates the Lean rank and feedback theorems, the paper cubic replacement proof and three targeted six-input controls.
+
 - [Observer documentation pilot](2026-12-14-observer-docs.md) compares generated reference with manually maintained statements.
 - [Release preparation and revision receipts](2026-12-14-release-preparation.md#review-history) cover the candidate checks, downstream use and limits of the review.
 - **Product programs and modules** — [sequential weights](#sequential-weights-and-derived-specialization), [sharp height](#sharp-sequential-height-and-finite-jets), [regular pencils](#regular-pencils-and-sharp-approximation), [intrinsic jets](#intrinsic-jets-and-optimal-programs) and [generated algebras and reflection](#generated-algebras-and-lift-reflection).

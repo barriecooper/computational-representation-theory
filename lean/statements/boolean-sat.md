@@ -4,6 +4,8 @@
 
 [Quadratic AND complexity and shared wedge covers](../../docs/mathematics/boolean-sat/quadratic-sharing.md) · [Proof modules](../CRT/Boolean/Quadratic)
 
+[Chronological defect and cancellation](../../docs/mathematics/boolean-sat/chronological-defect.md) · [Common replacement criterion](../CRT/Boolean/Quadratic/Anchor.lean)
+
 ## Boolean circuits and Tseitin CNF
 
 | Statement | Checked declarations |
