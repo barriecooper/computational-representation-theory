@@ -69,6 +69,7 @@ public import CRT.Analytic.MEL.Results.AnnulusControl
 public import CRT.Analytic.MEL.Results.ThreeGateRigidity
 public import CRT.Analytic.MEL.Results.ShiftedPowers
 public import CRT.Boolean.Circuits.Core
+public import CRT.Boolean.Quadratic.Cells
 public import CRT.SAT.Bounded.Core
 public import CRT.SAT.Bounded.Cost
 public import CRT.Controls.SAT.Bounded
