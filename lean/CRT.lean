@@ -1,4 +1,5 @@
 module
+public import CRT.Algebraic.Deformation.ObstructionRepair
 public import CRT.Examples.Representations.Unfolding.ReplayChecks
 public import CRT.Execution.Observers.Recompute
 public import CRT.Algebraic.Deformation.SemanticEnergy
