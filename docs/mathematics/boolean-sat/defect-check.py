@@ -100,6 +100,23 @@ def cancellation(x):
     return [z, t ^ r, t ^ s]
 
 
+def check_cubic_anchor():
+    """Test the common lift identity for the fixed cubic x1*x2*x3 on four bits."""
+    x = [sum((j >> i & 1) << j for j in range(16)) for i in range(4)]
+    anchor = x[0] & x[1] & x[2]
+    linear = span(x)
+    quadratic = span(list(x) + [a & b for a, b in combinations(x, 2)])
+    flat = {(a & b) ^ c for a in linear for b in linear for c in linear}
+    hits = 0
+    for a, b in combinations(quadratic, 2):
+        q = (a & b) ^ anchor
+        if q in quadratic:
+            hits += 1
+            assert any((q ^ u) in flat for u in (0, a, b, a ^ b))
+    assert hits
+    print("four-input products with fixed cubic residue", hits)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run with assertions enabled")
@@ -113,3 +130,4 @@ if __name__ == "__main__":
     check(6, cancellation, lambda x: [x[0] & x[1], x[2] & x[3],
           x[4] & (x[2] ^ x[0]), x[5] & (x[2] ^ x[1])], 4,
           lambda x: (x[0] & x[1] ^ x[3], x[2]))
+    check_cubic_anchor()

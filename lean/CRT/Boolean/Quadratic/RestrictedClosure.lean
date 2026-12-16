@@ -71,7 +71,7 @@ theorem Trace.first_departure {s b} {S G : Space V} (t : Trace b s S) (low : G �
     exact .inr ⟨a,b,u,v,k,sub m⟩
 
 /-- In a strict one-spare computation the candidate is exactly the target
-plus one genuine product of two internal wedge-span wires. The closure condition still
+plus one genuine product of two wires from the internal wedge span. Closure still
 has to justify their availability chronologically. -/
 theorem one_spare_candidate {ι : Type} {q : ι → V → F} (hq : ∀ i, Quad (q i))
     {s : ℕ} (budget : s ≤ finrank F (required q) + 1)

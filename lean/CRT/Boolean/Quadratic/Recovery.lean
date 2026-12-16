@@ -7,7 +7,7 @@ public import CRT.Boolean.Quadratic.Bias
 
 A quadratic class first acquired at a gate has a small-rank representative
 modulo the earlier quadratic store. Thus the quadratic part of every prefix
-is generated internally by forms of rank at most twice one plus its defect.
+is generated internally by forms of rank at most 2(k+1) for defect k.
 -/
 
 @[expose] public section
@@ -19,7 +19,7 @@ variable {V : Type} [AddCommGroup V] [Fintype V] [Module F V]
 variable {S : Space V} {s : ℕ} {b : Bool}
 
 /-- A recovered direction can be adjusted by an already available
-quadratic to have rank at most twice the number of high pivots plus two. -/
+quadratic to have rank at most 2(k+1) for k high pivots. -/
 theorem Trace.recover_rank (t : Trace b s S) {f g u : V → F}
     (hf : pol f ∈ S) (hg : pol g ∈ S) (hu : pol u ∈ S) (k : Quad (u+f*g)) :
     ∃ r, pol r ∈ S ∧ Quad r ∧ ∃ h : Quad (u+f*g+r),

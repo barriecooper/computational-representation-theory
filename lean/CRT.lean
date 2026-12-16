@@ -76,15 +76,6 @@ public import CRT.Boolean.Quadratic.Incidence
 public import CRT.Boolean.Quadratic.Polarization
 public import CRT.Boolean.Quadratic.Frontier
 public import CRT.Boolean.Quadratic.Anchor
-public import CRT.Boolean.Quadratic.RestrictedClosure
-public import CRT.Boolean.Quadratic.CoverBound
-public import CRT.Boolean.Quadratic.Cancellation
-public import CRT.Boolean.Quadratic.Feedback
-public import CRT.Boolean.Quadratic.Recovery
-public import CRT.Boolean.Quadratic.Bias
-public import CRT.Boolean.Quadratic.Walsh
-public import CRT.Boolean.Quadratic.Closure
-public import CRT.Boolean.Quadratic.Defect
 public import CRT.SAT.Bounded.Core
 public import CRT.SAT.Bounded.Cost
 public import CRT.Controls.SAT.Bounded
