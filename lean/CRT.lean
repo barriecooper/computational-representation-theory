@@ -1,5 +1,6 @@
 module
 
+public import CRT.Algebraic.Deformation.InterfaceMaps
 public import CRT.Algebraic.Deformation.Gluing
 public import CRT.Algebraic.Deformation.BoundaryLifts
 public import CRT.Algebraic.Deformation.FinalProduct
