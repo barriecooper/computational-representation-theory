@@ -1,5 +1,6 @@
 module
 
+public import CRT.Algebraic.Deformation.OrbitExtension
 public import CRT.Algebraic.Deformation.OrbitSignals
 public import CRT.Algebraic.Deformation.SignalChart
 public import CRT.Algebraic.Deformation.SectionPencil
