@@ -44,6 +44,8 @@ For reuse in a formalisation template, trial a named claim and semantic-bridge r
 
 ## Maintaining the reading routes
 
+The root README introduces the mathematical problem and offers first steps for a newcomer. Keep it understandable without project history. Put working instructions in [AGENTS.md](../../AGENTS.md), standing decision links in the [decision map](../../ROADMAP.md#current-decision-map) and the research trail in Issues, reviews and notebooks. When reviewing a change, check that each affected page still serves its intended reader. [Introduction brief](https://github.com/barriecooper/computational-representation-theory/issues/220) · [Document roles](https://github.com/barriecooper/computational-representation-theory/issues/222)
+
 Give each document an audience and purpose. Introduce concepts before the reader relies on them. A specialist note may name its prerequisites and link to an explanation. Expand acronyms and identify the model, notation and scope on independently entered pages.
 
 Maintain each result in one thematic note. Use the introduction for the motivating argument, the overview for connections between subjects and the directory for links. When a result changes, update its explanation and check existing routes to it. Add a glossary entry only when a term needs clarification. Keep version history in release notes and revision-specific checks in evidence. Preserve meaningful anchors when consolidating pages.
