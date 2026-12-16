@@ -5,7 +5,10 @@ about: Formalise a bounded mathematical result
 
 ## Mathematical intent and sources
 State the informal result, definitions, hypotheses, and relevant source locations.
-State the original research question served, the concrete theorem or counterexample, and what success or failure would establish.
+
+## Research contribution
+Apply the [programme checkpoints](https://github.com/barriecooper/computational-representation-theory/blob/main/docs/research/programme.md#commission-and-review). Name the general question and reusable mechanism, theorem or counterexample sought. What would success or failure establish?
+Distinguish infrastructure, explanation, prediction and transfer as relevant. Separate known from new and marked from all-witness claims. Give cross-model hypotheses and a falsifiable prediction or explain why transfer is outside scope. State each example’s purpose and when to stop adding cases.
 
 ## Acceptance criteria
 Describe semantic fidelity, expected deliverables, and verification and proof-integrity checks.
