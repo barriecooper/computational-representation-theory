@@ -75,7 +75,7 @@ theorem lift_eq (q : Q) : S.π (S.lift q) = q :=
 def back : E →ₗ[K] N :=
   (S.inc.exists_leftInverse_of_injective (ker_eq_bot.mpr S.mono)).choose
 
-private theorem recover {x : E} (h : S.π x = 0) : S.inc (S.back x) = x := by
+theorem recover {x : E} (h : S.π x = 0) : S.inc (S.back x) = x := by
   obtain ⟨n,rfl⟩ := show x ∈ range S.inc by rw [← S.exactness,mem_ker]; exact h
   exact congrArg S.inc (DFunLike.congr_fun
     (S.inc.exists_leftInverse_of_injective (ker_eq_bot.mpr S.mono)).choose_spec n)

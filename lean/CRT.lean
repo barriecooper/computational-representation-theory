@@ -1,10 +1,7 @@
 module
 
+public import CRT.Algebraic.Deformation.SectionPrice
 public import CRT.Algebraic.Deformation.OrbitExtension
-public import CRT.Algebraic.Deformation.OrbitSignals
-public import CRT.Algebraic.Deformation.SignalChart
-public import CRT.Algebraic.Deformation.SectionPencil
-public import CRT.Algebraic.Deformation.SectionTransport
 public import CRT.Algebraic.Deformation.BoundaryLifts
 public import CRT.Algebraic.Deformation.DescentDefect
 public import CRT.Algebraic.Deformation.EliminatedDefect
