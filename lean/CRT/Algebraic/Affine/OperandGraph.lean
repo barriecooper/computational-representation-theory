@@ -1,6 +1,6 @@
 module
 
-public import CRT.Foundations.DAG.Intrinsic
+public import CRT.Foundations.DAG.Multigraph
 public import CRT.Algebraic.Affine.GraphEnergy
 
 /-! # Endpoint incidence and energy of fully unfolded operand paths -/
@@ -13,10 +13,6 @@ open AffineGraph
 
 variable {V : Type}
 
-/-- Realize each consumer port as an edge from the operand to the consumer. -/
-def OperandPorts.graph (P : OperandPorts V) : Graph V P.Edge where
-  source e := P.operand e.1 e.2
-  target e := e.1
 
 /-- Use the existing binary endpoint signature with a supplied edge marking.
 This forgets gate relations and keeps parallel edge occurrences distinct. -/

@@ -1,5 +1,6 @@
 module
 
+public import CRT.Foundations.DAG.Transport
 public import CRT.Algebraic.Affine.OperandGraph
 public import CRT.Examples.Representations.Unfolding.SixVertices
 public import CRT.Examples.Foundations.Presentations.PushoutExamples
