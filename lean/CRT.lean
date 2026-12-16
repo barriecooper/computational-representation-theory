@@ -1,5 +1,6 @@
 module
 
+public import CRT.Examples.Representations.Unfolding.SquareForest
 public import CRT.Execution.Observers.ReplayTransport
 public import CRT.Examples.Representations.Unfolding.ReplayFrontier
 public import CRT.Execution.Observers.ReplaySearch
