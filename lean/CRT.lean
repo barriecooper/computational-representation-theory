@@ -1,5 +1,6 @@
 module
 
+public import CRT.Algebraic.Deformation.SplitPrice
 public import CRT.Algebraic.Deformation.SequenceSquares
 public import CRT.Algebraic.Deformation.DescentDefect
 public import CRT.Algebraic.Deformation.EquivariantSection
