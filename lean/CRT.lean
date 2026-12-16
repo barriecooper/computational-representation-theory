@@ -73,6 +73,7 @@ public import CRT.Boolean.Quadratic.Scalar
 public import CRT.Boolean.Quadratic.Code
 public import CRT.Boolean.Quadratic.ANF
 public import CRT.Boolean.Quadratic.Incidence
+public import CRT.Boolean.Quadratic.Polarization
 public import CRT.SAT.Bounded.Core
 public import CRT.SAT.Bounded.Cost
 public import CRT.Controls.SAT.Bounded
