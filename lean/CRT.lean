@@ -1,5 +1,6 @@
 module
 
+public import CRT.Algebraic.Deformation.SequenceSquares
 public import CRT.Algebraic.Deformation.DescentDefect
 public import CRT.Algebraic.Deformation.EquivariantSection
 public import CRT.Analytic.EML.CompositionalTest
