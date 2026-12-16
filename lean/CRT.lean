@@ -1,5 +1,12 @@
 module
 
+public import CRT.Foundations.DAG.Walks
+public import CRT.Algebraic.Deformation.SharedResidual
+public import CRT.Representations.Feedback.GraphWindows
+public import CRT.Foundations.DAG.Cone
+public import CRT.Examples.Representations.Unfolding.ScheduleChecks
+public import CRT.Representations.Sections.PolynomialTransport
+public import CRT.Representations.Unfolding.FullForest
 public import CRT.Algebraic.Affine.OperandGraph
 public import CRT.Examples.Representations.Unfolding.SixVertices
 public import CRT.Examples.Foundations.Presentations.PushoutExamples

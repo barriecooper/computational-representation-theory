@@ -1,5 +1,6 @@
 module
 
+public import CRT.Foundations.DAG.Graph
 public import CRT.Foundations.Presentations.Syntax
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.LinearAlgebra.Quotient.Basic
@@ -10,11 +11,6 @@ import Mathlib.Tactic.Abel
 namespace Incidence.AffineGraph
 
 abbrev F₂ := ZMod 2
-
-/-- Ordered endpoints. Parallel edges and loops are distinct named occurrences. -/
-structure Graph (V E : Type) where
-  source : E → V
-  target : E → V
 
 abbrev C0 (V : Type) := V → F₂
 abbrev C1 (E : Type) := E → F₂
