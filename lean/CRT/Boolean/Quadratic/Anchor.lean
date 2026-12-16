@@ -24,6 +24,29 @@ def Anchored (A : Space V) (t : V → F) :=
     ∃ (l r : Dual F V) (i j c : F),
       pol (f*g) = wedge l r + i • pol f + j • pol g + c • pol t
 
+/-- Boolean lift in the five-coordinate cubic case. The equality is
+pointwise, including all lower terms created by repeated variables. -/
+theorem cubic_lift (x y z a c b : F) :
+    (x*y+z)*(x*a+b*y*z+c) = z*(c+b*y)+x*(y*(a+c+b*z)+z*a) := by
+  revert x y z a c b
+  decide
+
+/-- After clearing the xa and xy coefficients, adjusting the lift by xz
+and xc still costs only one wedge modulo the first operand. -/
+theorem cubic_clear (x y z c : Dual F V) (g d e : F) :
+    pol (fun v => z v*(c v+g*y v)+x v*(d*z v+e*c v)) =
+      wedge (z+e • x) (c+g • y+d • x) +
+        (e*g) • pol (fun v => x v*y v+z v) := by
+  have h : (fun v => z v*(c v+g*y v)+x v*(d*z v+e*c v)) =
+      ⇑(z+e • x) * ⇑(c+g • y+d • x) +
+      (e*g) • (fun v => x v*y v+z v) + ⇑((e*d) • x + (e*g) • z) := by
+    funext v
+    simp only [Pi.add_apply, Pi.mul_apply, Pi.smul_apply, LinearMap.add_apply,
+      LinearMap.smul_apply, smul_eq_mul]
+    exact (show ∀ x y z c g d e : F, z*(c+g*y)+x*(d*z+e*c) =
+      (z+e*x)*(c+g*y+d*x)+e*g*(x*y+z)+(e*d*x+e*g*z) by decide) _ _ _ _ _ _ _
+  rw [h, map_add, affine_of_linear, add_zero, map_add, pol_mul, map_smul]
+
 omit [Module F V] in
 private theorem drop_anchor {B : Space V} {t : V → F} (bad : ¬ Quad t)
     (low : B ≤ additive V) (u : V → F) (h : pol u ∈ push B t)
