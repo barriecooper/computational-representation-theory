@@ -4,6 +4,8 @@ Use this page to check what a claim depends on, which revision was tested and wh
 
 ## Find the evidence
 
+- [Interface defects and analytic transfer](2026-12-16-interface-defect.md) traces exactness, symmetry and weighted repair to the checked comparisons.
+
 - [Forest jets and replay](2026-12-16-forest-jets.md) records the two-product classification, simulation certificates and measured shortest-plan search.
 
 - [Semantic descent and replay](2026-12-16-semantic-descent.md) records the checked comparisons and their scope.

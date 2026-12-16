@@ -2,6 +2,12 @@
 
 [Statement index and pinned verification](../README.md) · [Topic exposition](../../docs/mathematics/eml/README.md)
 
+## Shared analytic corrections
+
+[Jet matching](../../docs/mathematics/eml/jet-matching.md) · [Interface sequence](incidence.md#interface-exactness-and-symmetry)
+
+For every positive order, [CompositionalTest.tables](../CRT/Analytic/EML/CompositionalTest.lean) identifies a two-table polynomial test with existence of convergent germs realizing a requested increment. [MatchedCircuits](../CRT/Analytic/EML/MatchedCircuits.lean) checks common branch safety for finite ranked circuit families. [JetRepair.best](../CRT/Analytic/EML/JetRepair.lean) transfers the exact minimum squared error. [SignalExtension](../CRT/Analytic/EML/Results/SignalExtension.lean) transfers failure of equivariant splitting at regular pairs. These results keep the circuit and base data fixed.
+
 ## Principal EML evaluation
 
 The [principal semantics](../CRT/Analytic/EML/Principal.lean) interprets a one-output
