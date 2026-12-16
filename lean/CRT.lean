@@ -1,5 +1,6 @@
 module
 
+public import CRT.Algebraic.Affine.BlockPlane
 public import CRT.Algebraic.Deformation.Lifting.RelativeMaps
 public import CRT.Algebraic.Deformation.Lifting.FrameMotion
 public import CRT.Algebraic.Deformation.Lifting.RankEscape
