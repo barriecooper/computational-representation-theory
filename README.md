@@ -9,14 +9,6 @@ To compute $x^4$, a recipe that evaluates both copies of $(x\cdot x)$ separately
 
 Both recipes give $16$ at $x=2$. Looking at the answer alone hides the saving. Here we count multiplication steps. The time taken to multiply large numbers and the memory needed to store them are separate questions.
 
-## How we publish
-
-**This public repository is the publication.** We are experimenting with a way to publish mathematics as it develops. Readers can follow a question from its first formulation through failed approaches and revisions to a precise statement, a proof and the evidence for it. The project has no plans to turn these results into traditional research papers.
-
-The repository also serves as a transparent case study of human–AI research. For example, compare the [question about simultaneous lifting](https://github.com/barriecooper/computational-representation-theory/issues/320), the [implementation and its review](https://github.com/barriecooper/computational-representation-theory/pull/321), and the [mathematical account](docs/mathematics/incidence/common-sections.md). The discussion shows what was predicted, what was checked and which conclusions the researcher accepted. A conjecture, an argument in prose and a theorem checked in Lean carry different kinds of evidence.
-
-You can question a claim in an issue, propose a correction or build on a particular revision. Cite a tag or commit so that others can inspect the same result. [Publication decision](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7789055401)
-
 ## Explore the mathematics
 
 - [One function, many ways to compute it](docs/mathematics/introduction.md) follows a few examples from sharing work to changing a computation.
