@@ -1,5 +1,6 @@
 module
 
+public import CRT.Algebraic.Deformation.GainBound
 public import CRT.Examples.Representations.Unfolding.SharedLeaves
 public import CRT.Examples.Representations.Unfolding.TowerReplay
 public import CRT.Examples.Representations.Unfolding.NestedSquare
