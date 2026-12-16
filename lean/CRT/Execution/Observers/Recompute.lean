@@ -223,5 +223,43 @@ theorem once (cl : P.Closed s) (h : P.fits s b = true) :
   rw [List.length_map] at len
   rw [len,← List.toFinset_card_of_nodup l.cover.2,l.cover.1]
 
+variable {W : Type} [DecidableEq W] {Q : RootedPorts W} (f : P.Substitution Q)
+
+def project (us : Plan V) : Plan W :=
+  us.map fun u => (f.vertex u.1,u.2.image f.vertex)
+
+/-- Project only if each target is fresh and coarse output values survive
+the chosen deletions, even when an internal vertex maps to an output. -/
+def safe : Finset V → Plan V → Prop
+  | _, [] => True
+  | a, (v,c)::us => f.vertex v ∉ a.image f.vertex ∧
+    (∀ j, Q.output j ∈ insert (f.vertex v) (a.image f.vertex) →
+      Q.output j ∈ c.image f.vertex) ∧ safe c us
+
+theorem simulate (h : valid P s a us t = true) (ok : safe f a us) :
+    valid Q (s.image f.vertex) (a.image f.vertex) (project f us) (t.image f.vertex) = true ∧
+    high (a.image f.vertex) (project f us) ≤ high a us := by
+  induction us generalizing a with
+  | nil =>
+    simp [valid] at h
+    simp [project,valid,h,high]
+  | cons u us ih =>
+    obtain ⟨v,c⟩ := u
+    rw [safe] at ok
+    simp only [valid,Bool.and_eq_true,allowed,decide_eq_true_eq] at h
+    obtain ⟨l,k⟩ := ih h.2 ok.2.2
+    change valid _ _ _ ((f.vertex v,c.image f.vertex)::project f us) _ = true ∧
+      high _ ((f.vertex v,c.image f.vertex)::project f us) ≤ _
+    rw [valid,Bool.and_eq_true,high,high]
+    refine ⟨⟨decide_eq_true ⟨Finset.mem_image_of_mem _ h.1.1,ok.1,?_,?_,ok.2.1⟩,l⟩,
+      max_le_max (Nat.add_le_add_right Finset.card_image_le _) k⟩
+    · intro j
+      obtain ⟨i,rfl⟩ := (finCongr (f.arity v)).surjective j
+      change Q.operand _ (Fin.cast (f.arity v) i) ∈ _
+      rw [f.operand]
+      exact Finset.mem_image_of_mem _ (h.1.2.2.1 i)
+    · rw [← Finset.image_insert]
+      exact Finset.image_mono _ h.1.2.2.2.1
+
 end Replay
 end Incidence.RootedPorts
