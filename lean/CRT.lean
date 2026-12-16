@@ -1,5 +1,6 @@
 module
 
+public import CRT.Algebraic.Deformation.SignalChart
 public import CRT.Algebraic.Deformation.SectionPencil
 public import CRT.Algebraic.Deformation.SectionTransport
 public import CRT.Algebraic.Deformation.BoundaryLifts
