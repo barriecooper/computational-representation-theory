@@ -1,5 +1,7 @@
 module
 
+public import CRT.Algebraic.Deformation.SharedResidual
+public import CRT.Algebraic.Affine.FoldCompression
 public import CRT.Representations.Feedback.GraphWindows
 public import CRT.Foundations.DAG.Cone
 public import CRT.Examples.Representations.Unfolding.ScheduleChecks
