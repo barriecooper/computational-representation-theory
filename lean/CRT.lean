@@ -1,5 +1,6 @@
 module
 
+public import CRT.Execution.Observers.ReplaySearch
 public import CRT.Algebraic.Deformation.HigherResponse
 public import CRT.Algebraic.Deformation.RepairGain
 public import CRT.Algebraic.Deformation.ForestResponse
