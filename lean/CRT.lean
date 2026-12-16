@@ -1,5 +1,6 @@
 module
 
+public import CRT.Analytic.EML.JetRepair
 public import CRT.Algebraic.Deformation.SignalAction
 public import CRT.Algebraic.Deformation.InterfaceSymmetry
 public import CRT.Algebraic.Deformation.InterfaceMetric
