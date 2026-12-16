@@ -1,5 +1,6 @@
 module
 
+public import CRT.Algebraic.Deformation.EliminatedDefect
 public import CRT.Algebraic.Deformation.StagedObstruction
 public import CRT.Analytic.EML.Results.SharedPrice
 public import CRT.Analytic.EML.Results.SharedCorrection
