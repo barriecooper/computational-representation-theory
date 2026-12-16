@@ -1,5 +1,6 @@
 module
 
+public import CRT.Algebraic.Deformation.Lifting.PlaneDistance
 public import CRT.Algebraic.Deformation.Lifting.RestrictedComplex
 public import CRT.Algebraic.Deformation.Lifting.RelativeHodge
 public import CRT.Algebraic.Deformation.Lifting.RelativeSequence
