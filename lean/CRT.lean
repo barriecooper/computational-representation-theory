@@ -1,5 +1,6 @@
 module
 
+public import CRT.Algebraic.Deformation.ShearDefect
 public import CRT.Algebraic.Deformation.StagedAction
 public import CRT.Algebraic.Deformation.EliminatedDefect
 public import CRT.Algebraic.Deformation.StagedObstruction
