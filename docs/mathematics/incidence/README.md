@@ -4,6 +4,8 @@ This topic studies typed constraints, how their solutions combine and when a spe
 
 ## Sharing and gluing
 
+[Which features depend on rank?](operand-incidence.md) compares two rankings, two schedules and the graph energy of a shared computation.
+
 Repeating the shared squaring construction $n$ times gives $n$ stored squaring gates. In the checked unfolding, each reference to a shared operand becomes a separate subtree, giving exactly $2^n-1$ operation occurrences. The cost contrast is for unfolding this circuit. [Stored gates](../../../lean/CRT/Examples/Representations/Unfolding/OperandDAGExamples.lean#L40) · [Unfolded count](../../../lean/CRT/Examples/Representations/Unfolding/OperandDAGExamples.lean#L104)
 
 In a finite typed presentation an occurrence has ordered ports, and an assignment includes a witness for each occurrence. Gluing along an interface identifies compatible pairs of assignments, so compatibility is tested on witnesses as well as vertex values. In a fixed type-valued model this comparison is natural in maps of spans. The exact weighted charge is the sum of the two presentation costs less the interface cost when the right leg in the theorem is injective on both vertices and occurrences. [Assignment comparison](../../../lean/CRT/Foundations/Presentations/Pushout.lean#L116) · [Cost identity](../../../lean/CRT/Foundations/Presentations/Cost.lean#L134) · [Checked gluing and transport](../../../lean/statements/incidence.md#compositional-representation-and-charged-gluing)

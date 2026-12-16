@@ -67,6 +67,8 @@ Codex environment refresh is separate setup work. Keep setup and cache acquisiti
 
 ## Current decision map
 
+- [Issue #302 activation](https://github.com/barriecooper/computational-representation-theory/issues/302#issuecomment-7769042459) authorizes an [intrinsic operand comparison](docs/mathematics/incidence/operand-incidence.md). Keep ranked execution available while testing transport of paths, counts and graph energies.
+
 - **Definition of proved and done.** Use the precisely intended formal statement, passed checks on the exact reviewed head, and verified integrity of the process. Record named external premises, partial formalisation and paper arguments at their actual scope. [Researcher decision](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7438104768)
 
 - **Commission and thread scope.** Recover methodological decisions alongside the mathematics. Trial a coherent larger commission with internal checks, reviewable boundaries and useful partial outcomes. Continue a thread when the context and environment remain usable, and verify both before relying on them. [Renewed trial](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7395624929) · [Earlier approval](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7330127907) · [Strategic checkpoint](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7340964047) · [Study record](https://github.com/barriecooper/ai-assisted-formalisation-study/issues/11#issuecomment-7330129232)
