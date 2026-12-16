@@ -90,6 +90,8 @@ Codex environment refresh is separate setup work. Keep setup and cache acquisiti
 
 ## Classical complexity programme
 
+[Issue #303](https://github.com/barriecooper/computational-representation-theory/issues/303) studies [quadratic Boolean sharing](docs/mathematics/boolean-sat/quadratic-sharing.md). The outstanding comparison is between chronological ANDs with higher-degree registers and rational wedge covers beyond the normalized budgets.
+
 The checked sequence runs from Boolean circuits and Tseitin CNF through supplied-interface SAT, reusable observers and certified erasure to the bounded TM0 pilot. The integrated bounded Post library gives the checked machine-to-circuit construction and source-tariff checkpoint. General lower-bound proposals must address the relevant barriers and specify their witness model and uniformity. [Researcher direction](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7372778910) · [Reading paths](docs/mathematics/boolean-sat/README.md)
 
 ## A+B commission

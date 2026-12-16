@@ -4,6 +4,10 @@
 
 This is the canonical account of the research questions and mathematical design. The [roadmap](../../ROADMAP.md) records current formalisation priorities. The researcher’s decisions were recorded on 1 December 2026 and migrated from [study issue #6](https://github.com/barriecooper/ai-assisted-formalisation-study/issues/6) to [project issue #1](https://github.com/barriecooper/computational-representation-theory/issues/1), which preserves the decision history. The proposed constructions, examples and conjectural directions below are research material. The [claim and evidence index](../evidence/README.md#claim-dependencies) records established statements, reviewed revisions and external results.
 
+## Boolean observation and sharing
+
+The [Boolean geometry decision](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7713204214) asks what survives passage from truth tables to alternating forms. [Quadratic sharing](../mathematics/boolean-sat/quadratic-sharing.md) identifies the parallel minimum and explains when chronological programs must attain it. A possible saving needs higher-degree registers, so its analysis must retain more than the associated graded multiplication.
+
 ## Predictions to test next
 
 The proposed common structure is transport of **admissible extensions**

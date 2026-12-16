@@ -2,6 +2,8 @@
 
 [Statement index and pinned verification](../README.md) · [Topic exposition](../../docs/mathematics/boolean-sat/README.md)
 
+[Quadratic AND complexity and shared wedge covers](../../docs/mathematics/boolean-sat/quadratic-sharing.md) · [Proof modules](../CRT/Boolean/Quadratic)
+
 ## Boolean circuits and Tseitin CNF
 
 | Statement | Checked declarations |
