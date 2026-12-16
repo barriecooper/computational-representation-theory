@@ -1,5 +1,6 @@
 module
 
+public import CRT.Analytic.EML.MatchedCircuits
 public import CRT.Analytic.EML.Interface
 public import CRT.Analytic.EML.GermCorrection
 public import CRT.Algebraic.Deformation.PortMatching
