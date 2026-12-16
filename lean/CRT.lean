@@ -1,5 +1,6 @@
 module
 
+public import CRT.Algebraic.Deformation.UnivariateJets
 public import CRT.Algebraic.Deformation.UnivariateTwo
 public import CRT.Algebraic.Deformation.FourthTangent
 public import CRT.Algebraic.Deformation.InputTranslation
