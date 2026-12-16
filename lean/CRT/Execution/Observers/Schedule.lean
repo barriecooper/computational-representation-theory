@@ -135,19 +135,22 @@ def peak (s : Finset V) : Finset V → List V → Nat
   | _, [] => 0
   | r, v :: rest => max ((P.live s r).card + 1) (peak s (r.erase v) rest)
 
+/-- A single event pair cannot release more than the allocated live set. -/
+theorem tick_step (s r : Finset V) (v : V) (b : Nat) :
+    LiveUsage.tick (LiveUsage.tick (some ⟨(P.live s r).card,b⟩) (.alloc 1))
+      (.release ((P.live s r).card + 1 - (P.live s (r.erase v)).card)) =
+      some ⟨(P.live s (r.erase v)).card, max b ((P.live s r).card + 1)⟩ := by
+  have bound := (Finset.card_le_card (P.live_step s r v)).trans (Finset.card_insert_le _ _)
+  simp [LiveUsage.tick,Nat.sub_sub_self bound]
+  omega
+
 theorem observe_suffix (l : P.Legal r xs) (s : Finset V) (b : Nat) :
     (P.events s r xs).foldl LiveUsage.tick (some ⟨(P.live s r).card,b⟩) =
       some ⟨(P.live s ∅).card, max b (P.peak s r xs)⟩ := by
   induction l generalizing b with
   | nil => simp [events, peak]
   | @cons r v xs m ok tail ih =>
-    have bound := (Finset.card_le_card (P.live_step s r v)).trans (Finset.card_insert_le _ _)
-    have step : LiveUsage.tick (LiveUsage.tick (some ⟨(P.live s r).card,b⟩) (.alloc 1))
-        (.release ((P.live s r).card + 1 - (P.live s (r.erase v)).card)) =
-        some ⟨(P.live s (r.erase v)).card, max b ((P.live s r).card + 1)⟩ := by
-      simp [LiveUsage.tick, Nat.sub_sub_self bound]
-      omega
-    rw [events, List.foldl_cons, List.foldl_cons, step, ih, peak, max_assoc]
+    rw [events, List.foldl_cons, List.foldl_cons, P.tick_step s r v b, ih, peak, max_assoc]
 
 theorem observe (h : P.Closed s) (l : P.Legal s xs) :
     (P.events s s xs).foldl LiveUsage.tick LiveUsage.observer.initial =

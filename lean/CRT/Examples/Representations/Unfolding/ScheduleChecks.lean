@@ -1,6 +1,6 @@
 module
 
-public import CRT.Execution.Observers.Schedule
+public import CRT.Execution.Observers.Frontier
 public import CRT.Examples.Representations.Unfolding.SixVertices
 
 /-! # Small exact schedule certificates -/
@@ -18,6 +18,10 @@ theorem cone_exact (v : Fin 6) : v ∈ cone ↔ serial.Reachable v := by
   decide
 
 theorem all_orders : (serial.ports.orders 6 allWork).card = 8 := by decide
+
+/-- Budget search independently certifies the threshold. -/
+theorem budgets : serial.ports.fits allWork 2 = false ∧
+    serial.ports.fits allWork 3 = true := by decide
 
 theorem peaks : serial.ports.costs allWork = {3,4,5} := by decide
 

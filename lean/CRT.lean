@@ -1,5 +1,6 @@
 module
 
+public import CRT.Execution.Observers.Frontier
 public import CRT.Algebraic.Deformation.SharedResidual
 public import CRT.Algebraic.Affine.FoldCompression
 public import CRT.Representations.Feedback.GraphWindows
