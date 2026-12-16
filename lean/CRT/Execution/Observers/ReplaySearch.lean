@@ -68,11 +68,18 @@ theorem record_spec (xs ys : Table V) :
       exact (l x hx).imp_right (fun m => ⟨m.1,List.mem_cons_of_mem _ m.2⟩)
 
 def choices (a : Finset V) (v : V) :=
-  (((insert v a).sort (· ≤ ·)).sublists.map List.toFinset).filter (allowed P s a v)
+  if v ∉ a ∧ (∀ i, P.operand v i ∈ a) then
+    (((insert v a).sort (· ≤ ·)).sublists.map List.toFinset).filter (allowed P s a v)
+  else []
 
 theorem choices_iff (a c : Finset V) (v : V) :
     c ∈ choices P s a v ↔ allowed P s a v c = true := by
-  rw [choices,List.mem_filter]
+  unfold choices
+  split
+  case isFalse neg =>
+    simp only [List.not_mem_nil,false_iff]
+    exact fun ok => neg ⟨(of_decide_eq_true ok).2.1,(of_decide_eq_true ok).2.2.1⟩
+  rw [List.mem_filter]
   apply and_iff_right_of_imp
   intro ok
   have sub := (of_decide_eq_true ok).2.2.2.1
@@ -163,13 +170,57 @@ theorem correct (n : ℕ) : Correct P s b n (table P s b n) := by
     simp [Seen,table,reach]
   | succ n ih => exact advance_correct P s b ih
 
-/-- Stop at the first goal or exhausted work bound. -/
+theorem unique_keys (xs ys : Table V) (h : (xs.map Prod.fst).Nodup) :
+    ((record xs ys).map Prod.fst).Nodup := by
+  induction ys generalizing xs with
+  | nil => exact h
+  | cons y ys ih =>
+    obtain ⟨a,u⟩ := y
+    rw [record]
+    apply ih
+    split
+    · exact h
+    rename_i miss
+    have k := lookup_spec xs a
+    cases e : lookup a xs with
+    | some v => simp [e] at miss
+    | none =>
+      rw [e] at k
+      rw [List.map_cons,List.nodup_cons]
+      refine ⟨?_,h⟩
+      intro m
+      obtain ⟨⟨t,v⟩,mem,rfl⟩ := List.mem_map.mp m
+      exact k ⟨v,mem⟩
+
+theorem table_size (n : ℕ) :
+    (table P s b n).length = (reach P s b n).card := by
+  have unique : ((table P s b n).map Prod.fst).Nodup := by
+    induction n with
+    | zero => simp [table]
+    | succ n ih => exact unique_keys _ _ ih
+  have e : ((table P s b n).map Prod.fst).toFinset = reach P s b n := by
+    ext t
+    rw [← (correct P s b n).2]
+    simp [Seen]
+  rw [← e,List.toFinset_card_of_nodup unique,List.length_map]
+
+theorem saturated (n : ℕ) (e : reach P s b (n+1) = reach P s b n) (k : ℕ) :
+    reach P s b (n+k) = reach P s b n := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    rw [← Nat.add_assoc,reach,ih]
+    exact e
+
+/-- Stop at the first goal, a fixed point or the work bound. -/
 def search (t : Finset V) : ℕ → ℕ → Table V → Option (Plan V)
   | 0, _, xs => lookup t xs
   | k+1, n, xs =>
     match lookup t xs with
     | some u => some u
-    | none => search t k (n+1) (record xs (expand P s b n xs))
+    | none =>
+      let next := record xs (expand P s b n xs)
+      if next = xs then none else search t k (n+1) next
 
 theorem search_spec (t : Finset V) (fuel n : ℕ) (xs : Table V) (h : Correct P s b n xs) :
     match search P s b t fuel n xs with
@@ -187,8 +238,16 @@ theorem search_spec (t : Finset V) (fuel n : ℕ) (xs : Table V) (h : Correct P 
     have e := lookup_spec xs t
     rw [search]
     cases l : lookup t xs <;> rw [l] at e
-    · rw [show n+(k+1) = n+1+k by omega]
-      exact ih _ _ (advance_correct P s b h)
+    · have next := advance_correct P s b h
+      by_cases fixed : record xs (expand P s b n xs) = xs
+      · rw [fixed] at next
+        have eq : reach P s b (n+1) = reach P s b n := by
+          ext z; rw [← next.2,← h.2]
+        simp only [fixed,↓reduceIte,saturated _ _ _ _ eq]
+        exact fun m => e ((h.2 t).mpr m)
+      simp only [fixed,↓reduceIte]
+      rw [show n+(k+1) = n+1+k by omega]
+      exact ih _ _ next
     obtain ⟨f,bound,m⟩ := h.1 _ _ e
     exact ⟨f,by omega,m⟩
 
