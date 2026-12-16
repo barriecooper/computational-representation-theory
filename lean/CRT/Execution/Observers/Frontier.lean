@@ -61,11 +61,20 @@ theorem layers_spec (s : Finset V) (b n : Nat) (layer : Finset (Finset V)) :
         exact ⟨_,(P.mem_advance _ _ _ _).mpr ⟨_,m,h.1,v,mem,ok,rfl⟩,
           xs,tail,Nat.succ.inj e,h.2⟩
 
-theorem fits_iff (s : Finset V) (b : Nat) :
-    P.fits s b = true ↔ ∃ xs, P.Legal s xs ∧ P.peak s s xs ≤ b := by
-  simp only [fits,decide_eq_true_eq,layers_spec,Finset.mem_singleton,exists_eq_left]
+/-- A suffix starts with the live values induced by its complement in s.
+Search from this pending set with the original retention policy. -/
+def finish (s r : Finset V) (b : Nat) : Bool :=
+  decide (∅ ∈ P.layers s b r.card {r})
+
+theorem finish_iff (s r : Finset V) (b : Nat) :
+    P.finish s r b = true ↔ ∃ xs, P.Legal r xs ∧ P.peak s r xs ≤ b := by
+  simp only [finish,decide_eq_true_eq,layers_spec,Finset.mem_singleton,exists_eq_left]
   exact exists_congr fun xs => ⟨fun h => ⟨h.1,h.2.2⟩, fun ⟨l,h⟩ =>
     ⟨l,by rw [← l.cover.1,List.toFinset_card_of_nodup l.cover.2],h⟩⟩
+
+theorem fits_iff (s : Finset V) (b : Nat) :
+    P.fits s b = true ↔ ∃ xs, P.Legal s xs ∧ P.peak s s xs ≤ b := by
+  exact P.finish_iff s s b
 
 theorem fits_minimum (s : Finset V) (b : Nat) (h : (P.costs s).Nonempty) :
     P.fits s b = true ↔ P.minimum s h ≤ b := by

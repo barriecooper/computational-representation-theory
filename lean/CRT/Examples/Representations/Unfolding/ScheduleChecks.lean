@@ -1,6 +1,6 @@
 module
 
-public import CRT.Execution.Observers.Frontier
+public import CRT.Execution.Observers.Optimize
 public import CRT.Examples.Representations.Unfolding.SixVertices
 
 /-! # Small exact schedule certificates -/
@@ -27,9 +27,6 @@ theorem peaks : serial.ports.costs allWork = {3,4,5} := by decide
 
 theorem pruned : serial.ports.costs cone = {3} := by decide
 
-end Incidence.OperandDAG.Six
-
-namespace Incidence.OperandDAG.Six
 
 theorem policies : serial.ports.Closed allWork ∧ serial.ports.Closed cone := by
   have all : allWork = Finset.univ := by decide
@@ -40,6 +37,9 @@ theorem minimum_three :
     ∃ h, serial.ports.minimum allWork h = 3 := by
   have h : (serial.ports.costs allWork).Nonempty := ⟨3,by rw [peaks]; decide⟩
   exact ⟨h,by decide +revert⟩
+
+/-- Solving the budget problem recovers a witness including the dead gate. -/
+theorem optimized : serial.ports.optimize allWork = some (3,[0,1,5,2,3,4]) := by decide
 
 /-- A fixed tie breaker finds a legal order but can miss the optimum. -/
 theorem greedy_peak :
@@ -57,6 +57,10 @@ def deadJoin : RootedPorts (Fin 4) where
   outputCount := 2
   output _ := 0
 
+theorem deadJoin_closed : deadJoin.Closed {0} := by
+  unfold Closed
+  decide
+
 theorem deadJoin_peaks :
     deadJoin.costs Finset.univ = {4} ∧ deadJoin.costs {0} = {1} := by decide
 
@@ -69,6 +73,9 @@ def hiddenLoop : RootedPorts Bool where
 
 theorem hiddenLoop_costs :
     hiddenLoop.costs Finset.univ = ∅ ∧ hiddenLoop.costs {false} = {1} := by decide
+
+theorem hiddenLoop_reject : hiddenLoop.optimize Finset.univ = none ∧
+    hiddenLoop.optimize {false} = some (1,[false]) := by decide
 
 theorem hiddenLoop_paths : IsEmpty (hiddenLoop.Path true) ∧ Nonempty (Unique (hiddenLoop.Path false)) := by
   have h {v} (p : hiddenLoop.Path v) : v = false := by
