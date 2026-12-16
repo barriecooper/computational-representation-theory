@@ -11,6 +11,7 @@ Mathlib.Analysis.Complex.Polynomial.Basic
 Mathlib.Computability.TuringMachine.PostTuringMachine
 Mathlib.Logic.Equiv.Fin.Basic
 Mathlib.Data.ZMod.Basic
+Mathlib.Algebra.Field.ZMod
 Mathlib.LinearAlgebra.Quotient.Basic
 Mathlib.Tactic.Abel
 Mathlib.Algebra.DualNumber

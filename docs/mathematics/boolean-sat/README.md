@@ -1,5 +1,7 @@
 # Boolean circuits and bounded-interface SAT
 
+[Quadratic Boolean sharing](quadratic-sharing.md) studies the AND-only cost with free affine readout, including normalization of unrestricted chronological programs.
+
 Boolean satisfiability (SAT) asks whether all clauses have a common satisfying assignment. The solver assumes a supplied decomposition. Finding one of small width is a separate problem. [Worked join across one shared variable](../introduction.md#from-shared-variables-to-shared-observations)
 
 A finite ranked Boolean directed acyclic graph (DAG) has a unique full assignment for each input. The Tseitin encoding uses gate constraints and a required output, and existentially projecting auxiliary wires preserves satisfiability. Stored gates and encoding size have separate bounds. The rank-bucket interpreter scans the numeric rank bound, which may be exponential in its binary encoding length. [Equisatisfiability](../../../lean/CRT/Boolean/Circuits/Tseitin.lean#L166) · [Representation and counts](boolean-circuits.md)
