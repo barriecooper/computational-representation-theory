@@ -75,6 +75,8 @@ public import CRT.Boolean.Quadratic.ANF
 public import CRT.Boolean.Quadratic.Incidence
 public import CRT.Boolean.Quadratic.Polarization
 public import CRT.Boolean.Quadratic.Frontier
+public import CRT.Boolean.Quadratic.Bias
+public import CRT.Boolean.Quadratic.Walsh
 public import CRT.Boolean.Quadratic.Closure
 public import CRT.Boolean.Quadratic.Defect
 public import CRT.SAT.Bounded.Core
