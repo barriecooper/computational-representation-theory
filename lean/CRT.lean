@@ -1,5 +1,6 @@
 module
 
+public import CRT.Algebraic.Deformation.FinalProductClosure
 public import CRT.Algebraic.Deformation.FinalProduct
 public import CRT.Algebraic.Deformation.GainBound
 public import CRT.Examples.Representations.Unfolding.SharedLeaves
