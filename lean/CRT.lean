@@ -1,4 +1,5 @@
 module
+public import CRT.Representations.Morphisms.Descent
 
 public import CRT.Foundations.DAG.Walks
 public import CRT.Algebraic.Deformation.SharedResidual
