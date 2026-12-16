@@ -84,6 +84,8 @@ quotient construction or runtime estimate.
 
 ## Ordered operand DAGs and unfolding counts
 
+[Forest repair](../../docs/mathematics/incidence/forest-repair.md) indexes eliminated responses, higher coefficients, weighted bounds and both replay simulations. [FoldPrices](../CRT/Examples/Representations/Unfolding/FoldPrices.lean) checks the nested example.
+
 [Issue #312 statement guide](../../docs/mathematics/incidence/semantic-descent.md) links witnessed descent, forced polynomial responses, boundary cokernels, weighted obstruction transport and replay. [Replay certificates](../CRT/Examples/Representations/Unfolding/ReplayChecks.lean) compare a legal seven-step plan with every once-only schedule.
 
 [Unrestricted graphs](../CRT/Foundations/DAG/Multigraph.lean) and [ordered walks](../CRT/Foundations/DAG/Walks.lean) compare incoming fibres with port graphs. [Transport](../CRT/Foundations/DAG/Transport.lean) covers vertex renaming, solution equivalences and evaluator uniqueness. [Cone finiteness](../CRT/Foundations/DAG/Cone.lean) allows unreachable cycles. [Full forest descent](../CRT/Representations/Unfolding/FullForest.lean) retains model witnesses.
@@ -224,6 +226,8 @@ The continuation in `MELMaximalExtensions` checks `normalized_log_of_within_two`
 `GradedChartSupport.compatible_iff_rows` checks the coefficient-degree criterion, and `compatible_row_reflect` checks padded reversal at the prescribed weight. `mem_chartSpan_iff` identifies the compatible truncated span, and `chartSpan_mul` checks that products add truncation degrees. `chartSpan_finrank` and `size_formula` give its dimension. `chartSpan_exact` gives cost `N-2` in truncated natural subtraction. `lifted_chartSpan_exact` gives cost `N-2+m` through positive transverse degree after the `2^m` lift. `no_finite_support_for_union` rules out a common finite budget for the increasing graded spaces. [Proofs and scope](../../docs/mathematics/incidence/semantic-overlap-and-graded-support.md)
 
 ## Witness coefficient tangents
+
+[Two-product classification](../../docs/mathematics/incidence/two-product-jets.md) gives the exact and limiting images. [UnivariateBorder](../CRT/Algebraic/Deformation/UnivariateBorder.lean) proves the joint gap. [FourthTangent](../CRT/Algebraic/Deformation/FourthTangent.lean) proves the common obstruction line.
 
 Import `CRT.Algebraic.Deformation` for the generic slot, differential, transport and replay interfaces. Add the topic-local result modules for named zero-product or square witnesses. [Deformation import map](../../docs/research/issue-210/deformation.md#reading-paths)
 

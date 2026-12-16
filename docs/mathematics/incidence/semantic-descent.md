@@ -14,6 +14,8 @@ An ordered substitution additionally fixes arities, each operand position and ea
 
 ## Residuals and the boundary target
 
+[Actual forest folds](forest-repair.md) extend this calculation to tied external banks, successive orders, repair bounds and replay frontiers.
+
 [PortJet](../../../lean/CRT/Algebraic/Deformation/PortJet.lean) works over a commutative ring. At vertex $v$ let $a_v,b_v$ be external input and label parameter. Write $s(v,i)$ for operand $i$. The rule at its label and arity defines
 
 $$
@@ -59,7 +61,7 @@ Here $j^*$ averages with row weights. Test the forward inclusion against a coars
 
 Replay starts empty. One instruction computes a missing vertex in the allowed set with every operand present, charges one allocation, then deletes any subset except available outputs. Deletions are encoded by an explicit post-state. This groups deletions between computations with the preceding allocation. There is no overwrite, input exemption or free replay. Work counts computations. Success here means ending with exactly the output set. The search may skip dead work. The once-only comparison includes all selected work.
 
-The observer sees exactly the recorded final cardinality and the maximum of incoming peak and successive pre-deletion sizes. Inflationary search retains each reachable available set at most once per round. After at most $2^{|S|}$ rounds it stabilizes by strict growth until equality. Each expansion itself enumerates deletion choices. This is a state bound only. The once-only embedding uses live sets, preserves peak and yields a replay within $|S|$ computations. Projection along a substitution is sound when every image computation is fresh and deletions keep all coarse outputs. Image cardinalities can shrink. Unconditional simulation in either direction remains open under more flexible policies.
+The observer sees exactly the recorded final cardinality and the maximum of incoming peak and successive pre-deletion sizes. Inflationary search retains each reachable available set at most once per round. After at most $2^{|S|}$ rounds it stabilizes by strict growth until equality. Each expansion itself enumerates deletion choices. This is a state bound only. The once-only embedding uses live sets, preserves peak and yields a replay within $|S|$ computations. Projection along a substitution is sound when every image computation is fresh and deletions keep all coarse outputs. Image cardinalities can shrink. The [extended simulation](forest-repair.md#replay-and-simulation) skips live images, keeps coarse outputs with explicit overhead and lifts closed work in batches.
 
 [Strict example](../../../lean/CRT/Examples/Representations/Unfolding/ReplayChecks.lean) uses $0\to1$, $1\to2,3$, $(2,3)\to4$, $(4,0)\to5$. The final join forces source 0 to stay live through both branches under once-only execution. The optimum is four. Replay computes $0,1,2,3,4,0,5$ with successive retained sets
 

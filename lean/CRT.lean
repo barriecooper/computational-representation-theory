@@ -1,5 +1,33 @@
 module
 
+public import CRT.Algebraic.Deformation.BoundaryLifts
+public import CRT.Algebraic.Deformation.FinalProduct
+public import CRT.Algebraic.Deformation.FinalProductClosure
+public import CRT.Algebraic.Deformation.ForestResponse
+public import CRT.Algebraic.Deformation.FourthTangent
+public import CRT.Algebraic.Deformation.GainBound
+public import CRT.Algebraic.Deformation.HigherResponse
+public import CRT.Algebraic.Deformation.InputTranslation
+public import CRT.Algebraic.Deformation.JetEscape
+public import CRT.Algebraic.Deformation.QuadraticSlice
+public import CRT.Algebraic.Deformation.RepairGain
+public import CRT.Algebraic.Deformation.UnivariateBorder
+public import CRT.Algebraic.Deformation.UnivariateJets
+public import CRT.Algebraic.Deformation.UnivariateTwo
+public import CRT.Examples.Representations.Unfolding.ArithmeticBridge
+public import CRT.Examples.Representations.Unfolding.FoldPrices
+public import CRT.Examples.Representations.Unfolding.NestedSquare
+public import CRT.Examples.Representations.Unfolding.ReplayFrontier
+public import CRT.Examples.Representations.Unfolding.SharedLeaves
+public import CRT.Examples.Representations.Unfolding.SquareForest
+public import CRT.Examples.Representations.Unfolding.SquareLifts
+public import CRT.Examples.Representations.Unfolding.TowerReplay
+public import CRT.Execution.Observers.FibreCost
+public import CRT.Execution.Observers.ReplaySearch
+public import CRT.Execution.Observers.ReplayTransport
+public import CRT.Execution.Observers.ReplayValues
+public import CRT.Execution.Observers.StickyProjection
+
 public import CRT.Algebraic.Deformation.BoundaryResponse
 public import CRT.Algebraic.Deformation.Feedback
 public import CRT.Algebraic.Deformation.ObstructionRepair

@@ -4,6 +4,8 @@ Use this page to check what a claim depends on, which revision was tested and wh
 
 ## Find the evidence
 
+- [Forest jets and replay](2026-12-16-forest-jets.md) records the two-product classification, simulation certificates and measured shortest-plan search.
+
 - [Semantic descent and replay](2026-12-16-semantic-descent.md) records the checked comparisons and their scope.
 
 - [Operand incidence](../mathematics/incidence/operand-incidence.md) covers checked renaming, forest descent, schedule optimization, graph compression and residual tangents. [Schedule measurements](operand-schedules.md) give a reproducible interpreter probe.
