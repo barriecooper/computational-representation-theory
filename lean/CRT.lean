@@ -1,5 +1,6 @@
 module
 
+public import CRT.Algebraic.Deformation.StagedPrice
 public import CRT.Analytic.EML.TruncatedSubstitution
 public import CRT.Analytic.EML.Results.SignalExtension
 public import CRT.Algebraic.Deformation.ShearDefect
