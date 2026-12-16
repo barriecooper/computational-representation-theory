@@ -14,8 +14,8 @@ variable {I U H W : Type} [AddCommGroup U] [Module ℂ U] [AddCommGroup H] [Modu
   [AddCommGroup W] [Module ℂ W]
   (f h : I → ℂ → ℂ) (T : U →ₗ[ℂ] (I → ℂ)) (D : U →ₗ[ℂ] H) (F : U →ₗ[ℂ] W)
 
-/-- After taking two finite tables per component, only ordinary polynomial
-composition and coefficient comparison remain. -/
+/-- Compare the substituted request with the original output jet.
+The latter can itself be computed by substitution, as shown below. -/
 def Test (n : ℕ) (u : U) (y : I → ℂ) : Prop :=
   ∀ i k, k ≤ n →
     ((truncation (fun t => f i (t + h i 0)) n).comp
@@ -61,6 +61,38 @@ theorem test_iff (u : U) (y : I → ℂ) : Test f h T n u y ↔ Realizes f h T n
     exact t
   intro e i k hk
   rw [eq i k hk,e]
+
+/-- The data needed per component are the input polynomial and the centred
+outer polynomial. Subtract the unperturbed composition computed from the
+same tables. No analytic output oracle is required. -/
+def PolynomialTest (outer inner : I → Polynomial ℂ) (n : ℕ) (u : U) (y : I → ℂ) : Prop :=
+  ∀ i k, k ≤ n →
+    ((outer i).comp (PortJet.bump n (inner i) (T u i) - Polynomial.C ((inner i).coeff 0))).coeff k -
+      ((outer i).comp (inner i - Polynomial.C ((inner i).coeff 0))).coeff k =
+      if k = n then y i else 0
+
+include hh hf hn in
+theorem tables (u : U) (y : I → ℂ) :
+    PolynomialTest T (fun i => truncation (fun t => f i (t + h i 0)) n)
+      (fun i => truncation (h i) n) n u y ↔ Realizes f h T n u y := by
+  rw [← test_iff f h T hh hf hn]
+  unfold PolynomialTest Test
+  apply forall_congr'
+  intro i
+  apply forall_congr'
+  intro k
+  apply forall_congr'
+  intro hk
+  have c := composition (hf i) (hh i) n k hk
+  unfold compose at c
+  rw [trunc_coeff _ _ _ (Nat.zero_le _),coeff,c,sub_eq_iff_eq_add,add_comm]
+  conv =>
+    rhs
+    rhs
+    rw [PortJet.bump,Polynomial.coeff_add,trunc_coeff _ _ _ hk,
+      Polynomial.X_pow_mul_C,Polynomial.C_mul_X_pow_eq_monomial,Polynomial.coeff_monomial,
+      Finsupp.single_apply]
+  simp only [eq_comm]
 
 def Feasible (n : ℕ) (y : I → ℂ) := ∃ u, D u = 0 ∧ Realizes f h T n u y
 
