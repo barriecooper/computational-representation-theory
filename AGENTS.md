@@ -25,6 +25,8 @@ Use mathematical notes for exploration and the pinned Lean library for approved 
 
 ## Planning
 
+A fresh agent should be able to continue from the Issue and its comments alone. Before handoff, record scope changes, priorities, acceptance criteria, residuals and rationale there. Link concrete revisions and evidence in the PR. Preserve [earlier decisions and explicit supersession](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7614222354). For substantial mathematical work, follow the [current guidance on commission size and checkpoints](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7769923777).
+
 Before implementation, answer the [programme checkpoints](docs/research/programme.md#commission-and-review) in the commission. Identify the general question, reusable mechanism, intended contribution, prior work and witness scope. Give transfer hypotheses or explain why they do not apply. State the purpose and stopping rule for examples.
 
 Recover the relevant methodological decisions as well as the mathematical ones. Choose commission, PR, commit and thread boundaries independently. When continuing an existing thread, verify the accepted baseline, clean source and retained artifacts. Record internal verification milestones and useful partial outcomes. [Commission and thread decision](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7395624929)
