@@ -1,5 +1,6 @@
 module
 
+public import CRT.Representations.Morphisms.SingletonRank
 public import CRT.Representations.Morphisms.AffineDegree
 public import CRT.Representations.Morphisms.SquarefreeTests
 public import CRT.Representations.Morphisms.AffineSigns
