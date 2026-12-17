@@ -1,5 +1,7 @@
 module
 
+public import CRT.Representations.Morphisms.MedianImage
+public import CRT.Representations.Morphisms.BinaryEvents
 public import CRT.Representations.Morphisms.MomentImage
 public import CRT.Representations.Morphisms.EventMoments
 public import CRT.Representations.Morphisms.PortProbeImage
