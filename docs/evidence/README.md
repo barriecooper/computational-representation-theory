@@ -4,6 +4,8 @@ Use this page to check what a claim depends on, which revision was tested and wh
 
 [Relative Hodge comparison](2026-12-17-relative-hodge.md) records the restriction, deformation and transfer checkpoints for #322.
 
+[Proposed v0.3.0 preparation](2026-12-17-release-preparation.md) links the mathematical cutoff, comparison and checks still due on a frozen candidate.
+
 ## Find the evidence
 
 - [Signed rows of ordered substitutions](2026-12-17-port-rows.md) records the tree criterion, shared-pair separation and recovered probe comparison.

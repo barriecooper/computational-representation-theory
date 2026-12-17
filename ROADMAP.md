@@ -2,6 +2,8 @@
 
 ## Current priority
 
+[Proposed v0.3.0](docs/evidence/2026-12-17-release-preparation.md) takes #340 as the mathematical cutoff. The [approved sequence](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7822901759) puts source-generated reference work next, preserving the authored reading route, then reconnects decomposition and reconstruction to resource bounds and implementation. The research proposals below remain open.
+
 [Issue #339](https://github.com/barriecooper/computational-representation-theory/issues/339) explains [field dependence for affine observations](docs/mathematics/incidence/affine-tables.md). Restricted signs work away from characteristic two. Squarefree relations work in characteristic two, including on every ordered ternary parity row. Proposed next test for researcher review is whether cancellation among cubic observations yields new quadratic directions beyond the observed pair products. All leaf forms are available in the ternary parity case, which resolves the analogous lower-degree issue there. First syzygies, general residue data, graded theory and #326 second-order repair stay open.
 
 [Issue #337](https://github.com/barriecooper/computational-representation-theory/issues/337) settles the [cyclic Boolean test](docs/mathematics/incidence/boolean-moments.md) proposed after [#336](docs/mathematics/incidence/port-rows.md). With semantic support, identified literals and repeated full pairs account for all signed obstructions for unary and binary constraints.
@@ -22,7 +24,7 @@
 
 [Issue #296](https://github.com/barriecooper/computational-representation-theory/issues/296) establishes [restriction and recombination](docs/mathematics/incidence/regular-pencils.md#restriction-and-recombination-at-minimum-cost) at the minimum regular mixed budget for invariant algebra summands. The remaining local question concerns paired approximation on a single primary block. Other open tests concern quantitative bounds on repair, equivalence under continuation and linear validation of rational pivots. The [research programme](docs/research/programme.md#predictions-to-test-next) gives falsifiable proposals. Prioritize examples that reveal a mechanism, yield a reusable theorem or change the framework.
 
-[Current decision map](#current-decision-map) · [Release preparation](docs/evidence/2026-12-14-release-preparation.md) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/293)
+[Current decision map](#current-decision-map) · [v0.2.0 preparation](docs/evidence/2026-12-14-release-preparation.md) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/293)
 
 ## Historical checkpoints
 
@@ -84,6 +86,8 @@ The numbered entries record completed work alongside proposals as they stood at 
 Codex environment refresh is separate setup work. Keep setup and cache acquisition, cold builds, incremental checks and proof development costs distinct.
 
 ## Current decision map
+
+- **Explorations.** [Researcher clarification](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7823153098) and [#243](https://github.com/barriecooper/computational-representation-theory/issues/243#issuecomment-7823152696) place Explorations in this repository. A separate Lake project inside it is optional. [#267](https://github.com/barriecooper/computational-representation-theory/pull/267) is pilot evidence. Build layout and deployment remain undecided.
 
 - **Shared record.** [Repository-only continuity](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7789238629) applies to all work, including planning and interruptions. Follow [context recovery](AGENTS.md#recover-context-before-work) and [reporting](AGENTS.md#reporting).
 
