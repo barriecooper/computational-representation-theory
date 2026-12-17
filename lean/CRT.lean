@@ -1,5 +1,6 @@
 module
 
+public import CRT.Representations.Summands.ActionResidue
 public import CRT.Representations.Summands.ProbePolicy
 public import CRT.Representations.Summands.ProbeMatrices
 public import CRT.Representations.Summands.ProbeRadical
