@@ -42,6 +42,8 @@ Transfer the polynomial test to [principal exp-minus-log diagrams](../mathematic
 
 [Issue #337](https://github.com/barriecooper/computational-representation-theory/issues/337) uses [solution events](../mathematics/incidence/boolean-moments.md) to replace a tree hypothesis by intersection and majority closure. The actual row transfer uses a shared Boolean relation and arbitrary edge incidence. Ternary parity suggests a next test on affine supports. Compare character restrictions away from characteristic two with a direct moment calculation in characteristic two. Keep the field of coefficients separate from the bits describing assignments.
 
+[Issue #339](https://github.com/barriecooper/computational-representation-theory/issues/339) carries out the [affine comparison](../mathematics/incidence/affine-tables.md). The complete parity row rank reduces to leaf bits and gate products. In characteristic two the leaves span the linear part, allowing a paper deduction by exterior squares. For larger observations, test whether relations in the highest degree leave additional lower terms. A marginal rank counts available linear directions and gives no direct bound on optimal sequential implementations.
+
 ## Boolean observation and sharing
 
 [Chronological defect](../mathematics/boolean-sat/chronological-defect.md) tracks the quotient discarded by a quadratic observation. Each new high direction can amplify Walsh correlation by at most two. In the one-defect case, high operands can be removed even though high products can remain. The remaining question is when one choice of representative permits simultaneous wedge replacement.
