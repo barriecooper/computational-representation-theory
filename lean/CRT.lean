@@ -1,5 +1,6 @@
 module
 
+public import CRT.Algebraic.Deformation.Lifting.BudgetTransport
 public import CRT.Algebraic.Deformation.Lifting.BudgetEstimate
 public import CRT.Algebraic.Deformation.GainPremium
 public import CRT.Examples.Representations.Unfolding.GainBudget
