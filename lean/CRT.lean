@@ -1,5 +1,6 @@
 module
 
+public import CRT.Algebraic.Deformation.Lifting.BudgetThreshold
 public import CRT.Algebraic.Deformation.Lifting.BudgetLaw
 public import CRT.Algebraic.Deformation.Lifting.BudgetRecovery
 public import CRT.Algebraic.Deformation.Lifting.BudgetLower
