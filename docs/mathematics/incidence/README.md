@@ -2,6 +2,8 @@
 
 This topic studies typed constraints, how their solutions combine and when a specified solution extends. The [shared square in the introduction](../introduction.md#what-must-agree-when-computations-meet) gives the concrete gluing example.
 
+[Relative Hodge comparison](relative-hodge.md) predicts the additional harmonic modes and squared error created by graph contraction and parameter sharing.
+
 ## Sharing and gluing
 
 [Interface defects](interface-defect.md) explain when local lifts survive several matching tests, which splittings respect signal actions and when weighted minima add.

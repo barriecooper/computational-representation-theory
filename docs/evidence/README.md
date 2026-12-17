@@ -2,6 +2,8 @@
 
 Use this page to check what a claim depends on, which revision was tested and which questions remain open. Start with the [formal statements](../../lean/statements/README.md) for hypotheses or the [verification procedure](../../lean/README.md#reproduce-the-verification) to rerun the checks.
 
+[Relative Hodge comparison](2026-12-17-relative-hodge.md) records the restriction, deformation and transfer checkpoints for #322.
+
 ## Find the evidence
 
 - [Common sections](../mathematics/incidence/common-sections.md) compares the [prediction](https://github.com/barriecooper/computational-representation-theory/issues/320#issuecomment-7785998939) with [checked results](../../lean/statements/incidence.md#common-sections) on free and tied gains before and after elimination. The presented-algebra classification is a paper argument.
