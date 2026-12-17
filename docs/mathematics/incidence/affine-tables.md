@@ -100,7 +100,7 @@ In the second line the three products come from the first, second and fourth con
 **Paper deduction.** In characteristic two the leaf forms span the full dual of the solution space over the bit field. Indeed each functional extends from this subspace to the ambient leaf space by extending a basis. They therefore span all linear coordinates over $k$ after scalar extension. For solution dimension $n$ and nonempty leaves the exact rank above becomes
 
 ```math
-1+n+dim_koperatorname{span}_k{f_{u_i}wedge f_{v_i}:iin I}.
+1+n+\dim_k\operatorname{span}_k\{f_{u_i}\wedge f_{v_i}\mid i\in I\}.
 ```
 
 To see this, quotient the squarefree functions of degree at most two by those of degree at most one. In coordinates the product of linear forms with coefficients $a_j,b_j$ has cross coefficients $a_j b_l+a_l b_j$ for $j<l$. These are precisely the exterior coordinates in characteristic two. Diagonal terms $a_j b_j x_j$ land in the already available linear span. Independence of the squarefree basis identifies the quotient with the exterior square. This counts observed quadratic directions. It does not optimize a sequential computation.
