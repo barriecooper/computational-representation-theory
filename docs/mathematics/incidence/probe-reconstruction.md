@@ -10,6 +10,8 @@ A two-dimensional shear already distinguishes three questions. Can we see a map 
 | Residue multiplicity spaces | Arrows modulo the categorical radical | Also use separated probes with local residues |
 | Ordered correction coordinates | Permitted repairs | Carry the joint policy and differential along |
 
+[Presentations and port maps](probe-presentations.md) extend arrow recovery to nonsplit cokernels and test a genuine intertwiner against ordered substitutions.
+
 ## A finite identity in place of sums
 
 Work over a field $k$ in a linear category $C$. Use a small family $P_i$ with **every** ambient arrow between probes. Lean takes small Hom spaces and allows larger object universes. Put $h_X(i)=C(P_i,X)$, contravariant by precomposition. Full linear Yoneda takes all objects when size permits. An arrow between old objects is recovered by evaluating its natural transformation on the source identity. Linearizing an ordinary diagram category first freely spans each Hom over $k$ and extends composition bilinearly. That changes the arrows. Extending a realization linearly can further identify combinations with the same action. Neither step supplies execution or cost semantics for sums.

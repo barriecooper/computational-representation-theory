@@ -2,6 +2,21 @@
 
 [Statement index and pinned verification](../README.md) · [Topic exposition](../../docs/mathematics/incidence/README.md)
 
+## Presentations and port maps
+
+[Account](../../docs/mathematics/incidence/probe-presentations.md) · [Evidence](../../docs/evidence/2026-12-17-presentations.md)
+
+| Declarations | Scope |
+| --- | --- |
+| [`presented`](../CRT/Representations/Summands/ProbePresentation.lean) | Unique recovery for arbitrary targets from resolved terms, a cokernel and probe lifts. |
+| [`comparison, evaluation_iff, evaluation_range, injective_iff`](../CRT/Representations/Summands/ProbeCokernel.lean) | Pointwise presentation computes the coend. Lifts and a resolved middle suffice for the range. |
+| [`presents_line, exact_line, maps_from_line, no_resolution, forget_bijective, not_onto`](../CRT/Representations/Summands/ShearPresentation.lean) | Nonsplit control and two realizations. |
+| [`pull_comp, pull_port, faithful, lift_iff`](../CRT/Representations/Morphisms/PortAction.lean) | Contravariant pullback and image test over any field. |
+| [`fixed_reachable, rigid, reflects_idempotent, split`](../CRT/Representations/Morphisms/PortSplitting.lean) | Rigidity and actual splitting through fixed vertices. |
+| [`constant_rows, Twin.commutes, Twin.projector, Twin.nontrivial, Twin.outside, Twin.fold_splits`](../CRT/Representations/Morphisms/PortProjector.lean) | A genuine projector outside the span and a splitting fold. |
+| [`determined, row_or_zero, reachable_lift, imageRanking, observed_iff, Twin.recovered_without_lift`](../CRT/Representations/Morphisms/PortRecovery.lean) | Reachable coordinates, ranking and comparison with full action probes. |
+| [`average_span, average_boundary, average_port, average_projector, average_no_lift, isolated_control`](../CRT/Representations/Morphisms/PortAverage.lean) | Dot’s isolated swap gives an affine projector with no single lift. |
+
 ## Probe reconstruction
 
 [Account](../../docs/mathematics/incidence/probe-reconstruction.md) · [Evidence](../../docs/evidence/2026-12-17-probes.md)

@@ -1,5 +1,13 @@
 module
 
+public import CRT.Representations.Morphisms.PortAverage
+public import CRT.Representations.Morphisms.PortAction
+public import CRT.Representations.Morphisms.PortProjector
+public import CRT.Representations.Morphisms.PortRecovery
+public import CRT.Representations.Morphisms.PortSplitting
+public import CRT.Representations.Summands.ProbeCokernel
+public import CRT.Representations.Summands.ProbePresentation
+public import CRT.Representations.Summands.ShearPresentation
 public import CRT.Representations.Summands.ActionProbes
 public import CRT.Representations.Summands.ActionResidue
 public import CRT.Representations.Summands.BrickRecovery
