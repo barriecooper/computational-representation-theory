@@ -2,6 +2,25 @@
 
 [Statement index and pinned verification](../README.md) · [Topic exposition](../../docs/mathematics/incidence/README.md)
 
+## Affine tables and parity rows
+
+[Account](../../docs/mathematics/incidence/affine-tables.md) · [Evidence](../../docs/evidence/2026-12-17-affine-tables.md)
+
+The first six modules use `Incidence.Tables.Affine`. The four adapters use `Incidence.RootedPorts.Parity`.
+
+| Declarations | Scope |
+| --- | --- |
+| [`test_image, test_rank`](../CRT/Representations/Morphisms/TableDual.lean) | Extend a functional on pulled-back test functions. |
+| [`independent_signs, walsh_bijective`](../CRT/Representations/Morphisms/SignBasis.lean) | Finite bit spaces over coefficient fields with two nonzero. |
+| [`sign_push, sign_image, sign_rank`](../CRT/Representations/Morphisms/AffineSigns.lean) | Adjust for offsets and compare identical restricted frequencies. |
+| [`polynomial, basis_eval, square, local_bijective, moment_image, moment_rank`](../CRT/Representations/Morphisms/SquarefreeTests.lean) | Invertible cube evaluation, relations among expansions and their rank. |
+| [`affine_degree, mul_degree, product_degree`](../CRT/Representations/Morphisms/AffineDegree.lean) | Degree filtration for affine bit products in characteristic two. |
+| [`singleton_rank`](../CRT/Representations/Morphisms/SingletonRank.lean) | One mass plus the dimension of the span of the linear parts for nonempty singleton families. |
+| [`correspondence`](../CRT/Representations/Morphisms/ParityPorts.lean) | All genuine substitutions and the linear parity space. |
+| [`row_image, sign_rows, sign_row_rank, moment_rows, moment_row_rank`](../CRT/Representations/Morphisms/ParityRows.lean) | Shape, all rows and the earlier cokernel. |
+| [`all_ones`](../CRT/Representations/Morphisms/ParityKernel.lean) | All-ones cancellation above four solutions in characteristic two. |
+| [`product_set, exact_rank`](../CRT/Representations/Morphisms/ParityProducts.lean) | Constant, leaf bits and gate products for nonempty finite leaves. |
+
 ## Cyclic Boolean moments
 
 [Account](../../docs/mathematics/incidence/boolean-moments.md) · [Evidence](../../docs/evidence/2026-12-17-moments.md)
