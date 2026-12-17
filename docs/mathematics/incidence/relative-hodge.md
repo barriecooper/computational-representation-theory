@@ -40,7 +40,7 @@ fixes $S$ and satisfies $dx-dRx=P_{E_S}dx$. For any competing $s\in S$ the squar
 
 ## Moving planes
 
-For $\dim S=k$, $\dim E_S=\operatorname{rank}d-k+\dim(S\cap\ker d)$. With the same positive active lower bound $c$ on two restrictions,
+For $\dim S=k$, $\dim E_S=\mathop{\mathrm{rank}}\nolimits d-k+\dim(S\cap\ker d)$. With the same positive active lower bound $c$ on two restrictions,
 
 $$
 \|P_{H_S}-P_{H_T}\|\le\|d\|\,\|P_S-P_T\|/c .
@@ -51,16 +51,16 @@ Lift a unit vector in $dS$ orthogonally to the restricted kernel, project the li
 For differentiable frames put $A(t)=dB(t)$ and $A=A(0)$. The map
 
 $$
-V=P_{(\operatorname{im}A)^\perp}A'(0)|_{\ker A}
+V=P_{(\mathop{\mathrm{im}}\nolimits A)^\perp}A'(0)|_{\ker A}
 $$
 
 kills $u$ precisely when $Av+A'(0)u=0$ is solvable. Adding $AR$ to the derivative leaves $V$ unchanged. For every sufficiently small nonzero $t$,
 
 $$
-\operatorname{rank} A(t)\ge\operatorname{rank} A+\operatorname{rank} V .
+\mathop{\mathrm{rank}}\nolimits A(t)\ge\mathop{\mathrm{rank}}\nolimits A+\mathop{\mathrm{rank}}\nolimits V .
 $$
 
-Indeed $A(t)u/t$ tends to $A'(0)u$ for $u\in\ker A$. Subtract $A(t)v$ lifting the old range component at zero. These limits in the extra summand at zero, together with ordinary moving columns, approximate a basis of $\operatorname{im}A\oplus\operatorname{im}V$. Independence persists. Thus at least this many extra modes appear at specialization. The converse fails for the line $(u,t^2u)$ observed by second projection. Its derivative vanishes at zero while every nearby nonzero parameter gives full response.
+Indeed $A(t)u/t$ tends to $A'(0)u$ for $u\in\ker A$. Subtract $A(t)v$ lifting the old range component at zero. These limits in the extra summand at zero, together with ordinary moving columns, approximate a basis of $\mathop{\mathrm{im}}\nolimits A\oplus\mathop{\mathrm{im}}\nolimits V$. Independence persists. Thus at least this many extra modes appear at specialization. The converse fails for the line $(u,t^2u)$ observed by second projection. Its derivative vanishes at zero while every nearby nonzero parameter gives full response.
 
 ## Two transfers
 

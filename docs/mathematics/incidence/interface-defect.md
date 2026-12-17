@@ -9,7 +9,7 @@ A local solver can choose the wrong representative of a perfectly good solution.
 For two modules take $A=A_1\oplus A_2$ and $D(x_1,x_2)=r_1x_1-r_2x_2$. First solve each equation locally. Two choices for the same right hand side differ by an element of $\ker A$. Thus the mismatch is well defined in
 
 $$
-B(A,D)=\operatorname{im}D / D(\ker A).
+B(A,D)=\mathop{\mathrm{im}}\nolimits D / D(\ker A).
 $$
 
 Here $D(\ker A)=r_1(\ker A_1)+r_2(\ker A_2)$. A zero class means one can subtract a homogeneous solution to match the lifts. A nonzero class excludes every matched lift **of this system**. If local solving failed, there is no representative to test. These quantifiers are important when $A$ comes from a particular circuit.
@@ -20,14 +20,14 @@ Here $D(\ker A)=r_1(\ker A_1)+r_2(\ker A_2)$. A zero class means one can subtrac
 
 $$
 0\longrightarrow\ker A_D\longrightarrow\ker A
-\xrightarrow{D}\operatorname{im}D
-\xrightarrow{\delta}\operatorname{coker} A_D
-\longrightarrow\operatorname{coker} A\longrightarrow 0 .
+\xrightarrow{D}\mathop{\mathrm{im}}\nolimits D
+\xrightarrow{\delta}\mathop{\mathrm{coker}}\nolimits A_D
+\longrightarrow\mathop{\mathrm{coker}}\nolimits A\longrightarrow 0 .
 $$
 
-The connecting map sends $Dx$ to $[Ax]$. Changing $x$ by a matched vector adds an element of $\operatorname{im}A_D$. The kernel of $\delta$ consists of differences of local homogeneous solutions. Its image consists precisely of the global obstructions lost by forgetting matching. Using all of $H$ here would require a further argument whenever some signals cannot occur.
+The connecting map sends $Dx$ to $[Ax]$. Changing $x$ by a matched vector adds an element of $\mathop{\mathrm{im}}\nolimits A_D$. The kernel of $\delta$ consists of differences of local homogeneous solutions. Its image consists precisely of the global obstructions lost by forgetting matching. Using all of $H$ here would require a further argument whenever some signals cannot occur.
 
-A comparison transports states, targets and signals by $s,t,r$ with $A's=tA$ and $D's=rD$. The [cochain map](../../../lean/CRT/Algebraic/Deformation/InterfaceMaps.lean) sends $[Dx]$ to $[D'sx]$. [SequenceSquares](../../../lean/CRT/Algebraic/Deformation/SequenceSquares.lean) checks all the kernel and quotient squares using the existing linear representation of an arrow. The overlap complex has incoming map $D|_{\ker A}$ into $\operatorname{im}D$ and outgoing map zero. [DescentDefect](../../../lean/CRT/Algebraic/Deformation/DescentDefect.lean) identifies $B$ with the **image** of the [two-chart](../../../lean/CRT/Algebraic/Deformation/Lifting/Descent.lean) or [higher-descent](../../../lean/CRT/Algebraic/Deformation/Lifting/HigherDescent.lean) connecting map on its corresponding system. In higher descent the pre-existing triple condition is already in the cocycle space. No claim says that every ambient cohomology class occurs.
+A comparison transports states, targets and signals by $s,t,r$ with $A's=tA$ and $D's=rD$. The [cochain map](../../../lean/CRT/Algebraic/Deformation/InterfaceMaps.lean) sends $[Dx]$ to $[D'sx]$. [SequenceSquares](../../../lean/CRT/Algebraic/Deformation/SequenceSquares.lean) checks all the kernel and quotient squares using the existing linear representation of an arrow. The overlap complex has incoming map $D|_{\ker A}$ into $\mathop{\mathrm{im}}\nolimits D$ and outgoing map zero. [DescentDefect](../../../lean/CRT/Algebraic/Deformation/DescentDefect.lean) identifies $B$ with the **image** of the [two-chart](../../../lean/CRT/Algebraic/Deformation/Lifting/Descent.lean) or [higher-descent](../../../lean/CRT/Algebraic/Deformation/Lifting/HigherDescent.lean) connecting map on its corresponding system. In higher descent the pre-existing triple condition is already in the cocycle space. No claim says that every ambient cohomology class occurs.
 
 ## Several tests on the same states
 

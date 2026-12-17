@@ -15,7 +15,7 @@ d_D(y,r)=\min_{\|u\|\le r}\|Du-y\|,\qquad r\ge 0 .
 The minimum exists by compactness. Let $A_t=A+tL_t$ with $L_t\to B$ in operator norm as real $t\to0$ through nonzero values. This allows an $o(|t|)$ remainder. Define
 
 ```math
-K=\ker A,\quad P=P_{(\operatorname{im} A)^\perp},\quad V=PB|_K .
+K=\ker A,\quad P=P_{(\mathop{\mathrm{im}}\nolimits A)^\perp},\quad V=PB|_K .
 ```
 
 For **every fixed positive** $R$ the checked law is
@@ -63,7 +63,7 @@ Together the bounds give an $O(|t|)$ error for fixed $R>0$ and a quadratic opera
 
 ### What the threshold means
 
-If $Py\in\operatorname{im}V$, the least limiting scaled norm for vanishing residual is $`\|V^\dagger Py\|`$. Lean proves a minimum among families with a convergent scaled norm. It also proves that a failed positive budget eventually excludes **every** vanishing-error family, allowing oscillation. When $Py$ is outside the range, any such family's scaled norm tends to infinity. Existence of a family in that case is a separate question.
+If $Py\in\mathop{\mathrm{im}}\nolimits V$, the least limiting scaled norm for vanishing residual is $`\|V^\dagger Py\|`$. Lean proves a minimum among families with a convergent scaled norm. It also proves that a failed positive budget eventually excludes **every** vanishing-error family, allowing oscillation. When $Py$ is outside the range, any such family's scaled norm tends to infinity. Existence of a family in that case is a separate question.
 
 The literal budget $R=0$ forces $x=0$ for $t\ne0$ and costs $`\|y\|`$ in residual. The right limit of the positive-budget answer is $`\|Py\|`$. A limiting threshold of zero may therefore be attained by a bounded correction even when the literal zero budget fails.
 
@@ -71,9 +71,9 @@ For the scalar response $t^2x$, every nonzero time has full rank, yet $V=0$ and 
 
 ## The price of sharing
 
-Restrict the actual corrections to an equality space $S$ with inherited norm. Assume $A(S)=\operatorname{im}A$, so the old [harmonic increment](relative-hodge.md) vanishes. Now $T=K\cap S$ inside $K$ and the new normal response is $V|_T$. The checked restriction theorem applies to the whole family. If the old images differ, the new projection must use $A(S)$, so keeping $P$ can discard real error.
+Restrict the actual corrections to an equality space $S$ with inherited norm. Assume $A(S)=\mathop{\mathrm{im}}\nolimits A$, so the old [harmonic increment](relative-hodge.md) vanishes. Now $T=K\cap S$ inside $K$ and the new normal response is $V|_T$. The checked restriction theorem applies to the whole family. If the old images differ, the new projection must use $A(S)$, so keeping $P$ can discard real error.
 
-* All directions survive iff $K=T+\ker V$. The added harmonic space is $\operatorname{im}V\cap V(T)^\perp$. Applying the [matching quotient](interface-defect.md) inside $K$ identifies it with $K/(T+\ker V)$, or $D(K)/D(\ker V)$ for an equality test $D$ with kernel $T$ on $K$.
+* All directions survive iff $K=T+\ker V$. The added harmonic space is $\mathop{\mathrm{im}}\nolimits V\cap V(T)^\perp$. Applying the [matching quotient](interface-defect.md) inside $K$ identifies it with $K/(T+\ker V)$, or $D(K)/D(\ker V)$ for an equality test $D$ with kernel $T$ on $K$.
 * Every positive-budget price for every target survives iff $(\ker V)^\perp\subseteq T$, with the complement inside $K$. Orthogonal projection onto the active complement preserves response and contracts norm. Conversely test the target $Vx$ at radius $`\|x\|`$ for nonzero active $x$. Any tied representative $u$ has $`\|u\|^2=\|x\|^2+\|u-x\|^2`$. An equally cheap one must be $x$.
 
 **Sharp uniform multiplier.** For $k\ge0$, the comparison
@@ -125,7 +125,7 @@ The old kernel is $\ker D$ and the normal variation on it is $`(0,E|_{\ker D})`$
 Constancy along edges and paths establishes the kernel before using a metric. The mass formula makes $J$ an isometry. The existing incidence compression identifies $EJ$ with the weak quotient incidence $Q$. Hence the limiting **squared** price for fixed observations $(s,y)$ is
 
 ```math
-\|P_{(\operatorname{im}D)^\perp}s\|^2+d_Q(y,R)^2 .
+\|P_{(\mathop{\mathrm{im}}\nolimits D)^\perp}s\|^2+d_Q(y,R)^2 .
 ```
 
 This predicts the curve before solving the fine problem. Isolated vertices are components too. Parallel edges keep separate readings. Internal weak edges including loops become zero rows. If those indices are $I$, the checked deletion formula at every nonnegative radius is

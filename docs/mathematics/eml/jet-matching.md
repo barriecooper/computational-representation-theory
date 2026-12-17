@@ -55,7 +55,7 @@ An injective output embedding makes zero residual a feasibility test. Alternativ
 
 ## Calibration on actual principal gates
 
-For $E(x,y)=\exp(x)-\operatorname{Log} y$, use [two one-gate tables](../../../lean/CRT/Analytic/EML/Results/SharedCorrection.lean) in opposite orientations $E(x,1),E(1,x)$ at constant input one. Their derivatives are $e$ and $-1$. The output increments $(p,q)$ from one input are exactly the line $p=-eq$ at every positive order. In particular at order two, $(e,0)$ works separately and fails jointly, while $(e,-1)$ works jointly. The baseline fixes the first input coefficient at zero.
+For $E(x,y)=\exp(x)-\mathop{\mathrm{Log}}\nolimits y$, use [two one-gate tables](../../../lean/CRT/Analytic/EML/Results/SharedCorrection.lean) in opposite orientations $E(x,1),E(1,x)$ at constant input one. Their derivatives are $e$ and $-1$. The output increments $(p,q)$ from one input are exactly the line $p=-eq$ at every positive order. In particular at order two, $(e,0)$ works separately and fails jointly, while $(e,-1)$ works jointly. The baseline fixes the first input coefficient at zero.
 
 Suppose the separate input requests are $u,v$, so the output request is $(eu,-v)$. For positive output weights $a,b$, set $w=a|e|^2$. With a common input change $x$ the loss is
 

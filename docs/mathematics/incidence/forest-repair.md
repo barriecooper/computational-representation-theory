@@ -14,16 +14,16 @@ $$
 H=-OT^{-1}B.
 $$
 
-`read_pull` commutes with copying both external banks, up to the output index cast. `forest_response` gives the composite with the original output indices. Tying by a linear map $S$ restricts the image to $\operatorname{im}(HS)$. The induced map of output quotients kills exactly the classes represented by $\operatorname{im}H$. Invertible internal response does not imply surjectivity at the boundary.
+`read_pull` commutes with copying both external banks, up to the output index cast. `forest_response` gives the composite with the original output indices. Tying by a linear map $S$ restricts the image to $\mathop{\mathrm{im}}\nolimits(HS)$. The induced map of output quotients kills exactly the classes represented by $\mathop{\mathrm{im}}\nolimits H$. Invertible internal response does not imply surjectivity at the boundary.
 
 ### Higher coefficients
 
-[HigherResponse](../../../lean/CRT/Algebraic/Deformation/HigherResponse.lean) compares polynomial arcs $a$ and $a+t^ne$ for $n>0$. The gate evaluation difference factors as $t^n q(t)$ with $q(0)$ the derivative at $a(0)$ applied to $e$. Induction on multivariate polynomials constructs the factor without cancellation or division. Hence earlier residual coefficients are unchanged and the new coefficient is $r_n+Je$, where $r_n$ was the old coefficient. Given lower-order solutions and allowed corrections $e=Su$, lifting is equivalent to $-r_n\in\operatorname{im}(JS)$. For $a=z+td$ at a compatible base and tangent, this gives the quadratic obstruction without dividing by two.
+[HigherResponse](../../../lean/CRT/Algebraic/Deformation/HigherResponse.lean) compares polynomial arcs $a$ and $a+t^ne$ for $n>0$. The gate evaluation difference factors as $t^n q(t)$ with $q(0)$ the derivative at $a(0)$ applied to $e$. Induction on multivariate polynomials constructs the factor without cancellation or division. Hence earlier residual coefficients are unchanged and the new coefficient is $r_n+Je$, where $r_n$ was the old coefficient. Given lower-order solutions and allowed corrections $e=Su$, lifting is equivalent to $-r_n\in\mathop{\mathrm{im}}\nolimits(JS)$. For $a=z+td$ at a compatible base and tangent, this gives the quadratic obstruction without dividing by two.
 
 [BoundaryLifts](../../../lean/CRT/Algebraic/Deformation/BoundaryLifts.lean) eliminates the internal correction at every order. For requested output **increment** $y$ and external constraint $S$, the criterion becomes
 
 $$
-y+OT^{-1}r_n\in\operatorname{im}(HS).
+y+OT^{-1}r_n\in\mathop{\mathrm{im}}\nolimits(HS).
 $$
 
 `demand_pull` and `tied_iff` preserve this test on a copied arc with copied external corrections. Untying can only enlarge the image. The recursion tests the next coefficient given a chosen history. It neither chooses compatible solutions across all orders nor proves convergence. Analytic EML would require a local domain, fixed logarithm branches avoiding singularities, compatible analytic derivatives and separate control of continuation.
@@ -34,7 +34,7 @@ The [budget comparison](repair-budget.md#three-actual-banks) uses the eliminated
 
 ## Quantitative loss
 
-Use positive finite real row weights. Copying a coarse forcing by $j$ sums weights over its fibres on the coarse side. Let $J$ be the fine response, $L$ the tied response in fine coordinates and $\operatorname{im}L\subseteq\operatorname{im}J$. Let $r$ be the residual after optimal tied repair. [RepairGain](../../../lean/CRT/Algebraic/Deformation/RepairGain.lean) projects $r$ to a unique response $d$ in the fine image. It lies perpendicular to the tied image. The new residual is $r-d$ and
+Use positive finite real row weights. Copying a coarse forcing by $j$ sums weights over its fibres on the coarse side. Let $J$ be the fine response, $L$ the tied response in fine coordinates and $\mathop{\mathrm{im}}\nolimits L\subseteq\mathop{\mathrm{im}}\nolimits J$. Let $r$ be the residual after optimal tied repair. [RepairGain](../../../lean/CRT/Algebraic/Deformation/RepairGain.lean) projects $r$ to a unique response $d$ in the fine image. It lies perpendicular to the tied image. The new residual is $r-d$ and
 
 $$
 \|r\|_w^2-\|r-d\|_w^2=\|d\|_w^2.

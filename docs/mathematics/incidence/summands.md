@@ -13,7 +13,7 @@ $X_e f_{j,s(e)}=f_{j,t(e)}(D_a)_e$.
 The reverse system uses covectors. Then
 
 $$
-m_a(X)=\operatorname{rank}\big[g_{i,0}(f_{j,0}(1))\big]_{ij}.
+m_a(X)=\mathop{\mathrm{rank}}\nolimits\big[g_{i,0}(f_{j,0}(1))\big]_{ij}.
 $$
 
 Every composite acts by the same scalar at all four vertices, so vertex zero suffices. The result counts direct summands isomorphic to $D_a$, even at $a=0$ and in the presence of arbitrary other summands. For instance $D_a\oplus D_b\oplus D_a$ gives two when $a\ne b$. The three unit arrows force the vertex scalars to agree. The fourth equation kills that common value between distinct parameters. These are **bricks** (scalar endomorphisms). The subrepresentation supported at the sink shows why they need not be simple in the ambient category.
@@ -25,8 +25,8 @@ The checked comparison sends a diagram to the total space of vertex vectors with
 Work over $\mathbb C$ with a fixed indexed family of operators and all simultaneous intertwiners. Only the vector space dimension must be finite. Linear sums and invariant direct summands stay in this category. Prescribed dimensions, program shapes and resource budgets require separate closure checks.
 
 1. **Split.** The image and kernel of an intertwining idempotent are complementary invariant spaces. Conversely projection along an invariant complement intertwines. A nonzero object is indecomposable exactly when its only such idempotents are zero and one. Splitting by dimension descent gives a finite resolution of the identity, empty for zero.
-2. **Take the residue.** For an indecomposable $W$, Fitting gives complementary kernel and image of a sufficiently high power of each endomorphism. A singular one must therefore be nilpotent. Subtract an eigenvalue from $u$ to obtain a singular map. Nilpotent trace vanishes, so the eigenvalue is $\rho(u)=\operatorname{tr}(u)/\dim W$. This functional vanishes precisely on the nonunits. Multiplying $u-\rho(u)1$ on the left still gives a singular map. Linearity now gives multiplicativity. The commutant is local and $\rho$ identifies its Jacobson quotient with $\mathbb C$.
-3. **Pair.** Send $f:W\to X$ to the functional $g\mapsto\rho(gf)$. Its kernel consists exactly of maps with no left inverse. Indeed, a nonzero value makes $gf$ invertible in the commutant, giving a left inverse. Membership in the kernel is equivalent to requiring that every $1-gf$ is invertible, the categorical radical test. Thus the rank measures the dimension of the quotient of $\operatorname{Hom}(W,X)$ by this radical.
+2. **Take the residue.** For an indecomposable $W$, Fitting gives complementary kernel and image of a sufficiently high power of each endomorphism. A singular one must therefore be nilpotent. Subtract an eigenvalue from $u$ to obtain a singular map. Nilpotent trace vanishes, so the eigenvalue is $\rho(u)=\mathop{\mathrm{tr}}\nolimits(u)/\dim W$. This functional vanishes precisely on the nonunits. Multiplying $u-\rho(u)1$ on the left still gives a singular map. Linearity now gives multiplicativity. The commutant is local and $\rho$ identifies its Jacobson quotient with $\mathbb C$.
+3. **Pair.** Send $f:W\to X$ to the functional $g\mapsto\rho(gf)$. Its kernel consists exactly of maps with no left inverse. Indeed, a nonzero value makes $gf$ invertible in the commutant, giving a left inverse. Membership in the kernel is equivalent to requiring that every $1-gf$ is invertible, the categorical radical test. Thus the rank measures the dimension of the quotient of $\mathop{\mathrm{Hom}}\nolimits(W,X)$ by this radical.
 4. **Count.** In any indecomposable decomposition, a nonzero pairing through one summand makes $W$ a retract of it, hence isomorphic to it. Identify each matching summand with $W$. Projection onto these copies followed by $\rho$ gives independent scalar coordinates, since the inclusions realize the coordinate vectors. Multiplicativity and the resolution of identity give exactly the same kernel as the whole pairing. This proves the count and equality of the multisets of isomorphism classes. Matching coordinates depend on choices. The count survives any intertwining isomorphism.
 
 **Extract a retract.** Select independent columns and a scalar left inverse of their pairing matrix. Combining rows gives maps $r_i$ with $\rho(r_i f_j)=\delta_{ij}$. At step $k$ put $p=(r_k f_k)^{-1}r_k$. Update every row by
@@ -42,7 +42,7 @@ The added coefficient has zero residue, so duality survives. The pivot fixes col
 For a finite family of pairwise Hom-orthogonal bricks $W_t$, evaluation is an equivariant natural isomorphism on their additive closure,
 
 $$
-\bigoplus_t W_t\otimes_{\mathbb C}\operatorname{Hom}(W_t,X)
+\bigoplus_t W_t\otimes_{\mathbb C}\mathop{\mathrm{Hom}}\nolimits(W_t,X)
   \longrightarrow X,\qquad w\otimes f\longmapsto f(w).
 $$
 
