@@ -2,6 +2,26 @@
 
 [Statement index and pinned verification](../README.md) · [Topic exposition](../../docs/mathematics/incidence/README.md)
 
+## Signed gluing of port rows
+
+[Image criterion](../../docs/mathematics/incidence/port-rows.md) · [Evidence](../../docs/evidence/2026-12-17-port-rows.md)
+
+The first two modules use `Incidence.Tables`. The adapters use `Incidence.RootedPorts`. The field is arbitrary through the defect test.
+
+| Source | Declarations and scope |
+| --- | --- |
+| [SignedJoin](../CRT/Representations/Morphisms/SignedJoin.lean) | `couple_iff` gives exact two-table conditions including support on both sides. |
+| [JoinTree](../CRT/Representations/Morphisms/JoinTree.lean) | `Tree.attach` records running intersection. `Cover.induction_step` proves individual surjectivity together with joint realization. `Cover.criterion` uses mutual availability. |
+| [PortRows](../CRT/Representations/Morphisms/PortRows.lean) | `operator_rows`, `entry`, `operator_onto`, `span_iff`, `span_port`, `rows_extend`, `rows_arity`, `rows_output` and `boundary_iff` compare coefficients, operators and outputs. |
+| [PortBags](../CRT/Representations/Morphisms/PortBags.lean) | `Local`, `force_eq`, `Ready` and `gap_zero` implement bag choices and necessary joint equations. |
+| [PortImage](../CRT/Representations/Morphisms/PortImage.lean) | `whole_local`, `recover`, `greatest`, `local_test` and `image_iff` transfer gluing to actual substitutions for equal counts. |
+| [PortPrune](../CRT/Representations/Morphisms/PortPrune.lean) | `stops`, `final_stage` and `finite_test` replace enumeration by finite pruning on a supplied tree. |
+| [PortBoundary](../CRT/Representations/Morphisms/PortBoundary.lean) | `affine_iff`, `empty_image`, `no_outputs` and `boundary_test` isolate the fixed boundary constraints. |
+| [PortSingleton](../CRT/Representations/Morphisms/PortSingleton.lean) | `marginal`, `small_gap` and `singleton_iff` reduce small intersections to mass, port equations and extendable support. |
+| [PortDefect](../CRT/Representations/Morphisms/PortDefect.lean) | `separator_apply`, `detected` and `exact_on_tree` compare the cokernel with joint differences. |
+| [PortPair](../CRT/Representations/Morphisms/PortPair.lean) | `SharedPair.tree`, `passes`, `constants`, `overlap`, `detects` and `exact_failure` exhibit and separate two different joint distributions over the complex numbers. |
+| [PortProbeImage](../CRT/Representations/Morphisms/PortProbeImage.lean) | `observed_span_iff`, `probe_test` and `SharedPair.not_observed` compare recovered arrows with linear combinations of observed substitutions. |
+
 ## Presentations and port maps
 
 [Account](../../docs/mathematics/incidence/probe-presentations.md) · [Evidence](../../docs/evidence/2026-12-17-presentations.md)

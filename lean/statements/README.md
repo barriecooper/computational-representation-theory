@@ -4,6 +4,8 @@ Source modules use the `CRT` import root and retain their mathematical declarati
 
 ## Find a result by question
 
+- Which linear maps come from whole diagram substitutions? [Signed gluing of port rows](incidence.md#signed-gluing-of-port-rows).
+
 - How many products suffice? [Truncated multiplication](incidence.md#truncated-multiplication), [mixed cost](incidence.md#mixed-coefficient-cost), [sharp error](incidence.md#full-coefficients-and-conditional-moment-rigidity) and [Fourier limits](incidence.md#subsequential-fourier-rigidity).
 - Can outputs share products? [Regular pencils](incidence.md#regular-pencils-and-sharp-approximation) and [joint actions](incidence.md#normalized-tuples-and-the-regular-action).
 - Which summands occur? [Composition rank, diamonds and ordered repairs](incidence.md#summands-and-ordered-repairs).

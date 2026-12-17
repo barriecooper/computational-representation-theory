@@ -8,6 +8,8 @@ This topic studies typed constraints, how their solutions combine and when a spe
 
 ## Sharing and gluing
 
+[Signed gluing of port rows](port-rows.md) characterizes linear combinations of ordered substitutions on join trees and tests why shared operands must be compared jointly.
+
 [Interface defects](interface-defect.md) explain when local lifts survive several matching tests, which splittings respect signal actions and when weighted minima add.
 
 [Which features depend on rank?](operand-incidence.md) compares unrestricted incidence, ordered paths, semantic transport, optimal once-only storage and weighted compression.

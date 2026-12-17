@@ -1,5 +1,7 @@
 module
 
+public import CRT.Representations.Morphisms.PortProbeImage
+public import CRT.Representations.Morphisms.PortBoundary
 public import CRT.Representations.Morphisms.PortAverage
 public import CRT.Representations.Morphisms.PortAction
 public import CRT.Representations.Morphisms.PortProjector
