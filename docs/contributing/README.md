@@ -50,6 +50,8 @@ When consolidating guidance, compare the old and new obligations, including late
 
 Give each document an audience and purpose. Introduce concepts before the reader relies on them. A specialist note may name its prerequisites and link to an explanation. Expand acronyms and identify the model, notation and scope on independently entered pages.
 
+Keep the [mathematical introduction](../mathematics/introduction.md) stable. Revise it infrequently when a change improves the reader’s path through the ideas. Use the mathematical overview, thematic notes, statement index and evidence index to record new results.
+
 Maintain each result in one thematic note. Use the introduction for the motivating argument, the overview for connections between subjects and the directory for links. When a result changes, update its explanation and check existing routes to it. Add a glossary entry only when a term needs clarification. Keep version history in release notes and revision-specific checks in evidence. Preserve meaningful anchors when consolidating pages.
 
 Before review, follow the intended entry routes and check that each deeper link adds detail. Verify formulas, first uses, model assumptions and exact statement links.
