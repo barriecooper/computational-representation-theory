@@ -1,13 +1,14 @@
 module
 
-public import CRT.Representations.Morphisms.ParityKernel
-public import CRT.Representations.Morphisms.ParityRows
-public import CRT.Representations.Morphisms.ParityPorts
-public import CRT.Representations.Morphisms.SingletonRank
 public import CRT.Representations.Morphisms.AffineDegree
-public import CRT.Representations.Morphisms.SquarefreeTests
 public import CRT.Representations.Morphisms.AffineSigns
+public import CRT.Representations.Morphisms.ParityKernel
+public import CRT.Representations.Morphisms.ParityPorts
+public import CRT.Representations.Morphisms.ParityProducts
+public import CRT.Representations.Morphisms.ParityRows
 public import CRT.Representations.Morphisms.SignBasis
+public import CRT.Representations.Morphisms.SingletonRank
+public import CRT.Representations.Morphisms.SquarefreeTests
 public import CRT.Representations.Morphisms.TableDual
 public import CRT.Representations.Morphisms.BinaryDefect
 public import CRT.Representations.Morphisms.BinaryEvents

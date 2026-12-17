@@ -82,9 +82,21 @@ theorem moment_image (t : ∀ i, Y i →₀ k) :
   rw [← apply_linearCombination]
   simp
 
-theorem moment_rank :
+theorem local_bijective [∀ i, Finite (A i)] (d : ∀ i, Y i ≃ Set (A i)) :
+    Function.Bijective (localMom (k := k) d) := by
+  refine ⟨local_inj d,fun y => ?_⟩
+  have aux (i : I) : ∃ m : Set (A i) →₀ k, ∀ u, weight (Set.Ici u) m = y ⟨i,u⟩ := by
+    obtain ⟨m,h⟩ := lower_onto (A := (Set (A i))ᵒᵈ) (fun u => y ⟨i,u⟩)
+    exact ⟨m,fun u => congrFun h u⟩
+  choose m hm using aux
+  refine ⟨fun i => send (d i).symm (m i),?_⟩
+  funext u
+  rw [localMom,compose,identity ((d u.1) ∘ (d u.1).symm) (fun x => (d u.1).apply_symm_apply x)]
+  exact hm u.1 u.2
+
+theorem product_rank (r : ∀ i, S → Y i) (d : ∀ i, Y i ≃ Set (A i)) :
     finrank k (LinearMap.range (marginal (k := k) r)) =
-      finrank k (Submodule.span k (Set.range (expand r d k e))) := by
+      finrank k (Submodule.span k (Set.range (products r d k))) := by
   have h : LinearMap.ker (marginal (k := k) r) = LinearMap.ker (test (products r d k)) := by
     apply Submodule.ext
     intro m
@@ -93,7 +105,12 @@ theorem moment_rank :
   have a := (marginal (k := k) r).finrank_range_add_finrank_ker
   rw [h] at a
   rw [Nat.add_right_cancel (a.trans (test (products r d k)).finrank_range_add_finrank_ker.symm),
-    test_rank,expand,Set.range_comp,← Submodule.map_span]
+    test_rank]
+
+theorem moment_rank :
+    finrank k (LinearMap.range (marginal (k := k) r)) =
+      finrank k (Submodule.span k (Set.range (expand r d k e))) := by
+  rw [product_rank r d,expand,Set.range_comp,← Submodule.map_span]
   exact (Submodule.equivMapOfInjective _ (polynomial k e).symm.injective _).finrank_eq
 
 end Incidence.Tables.Affine
