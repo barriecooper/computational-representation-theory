@@ -1,5 +1,6 @@
 module
 
+public import CRT.Representations.Summands.ProbePresentation
 public import CRT.Representations.Summands.ActionProbes
 public import CRT.Representations.Summands.ActionResidue
 public import CRT.Representations.Summands.BrickRecovery
