@@ -87,6 +87,31 @@ theorem chart_injective (h : ∀ p, Function.Injective (C p)) :
   intro p
   exact h p (congrArg (fun z : PiLp 2 H => z p) a)
 
+/-- Each projected global least-squares problem uses only the corresponding
+small differential, even if the marking of the middle term is complicated. -/
+theorem local_residual (p : J × K) :
+    S.residual ((C p).comp (rows A B p)) =
+      C p (rows A B p (S.error S.lift)) -
+        (range ((C p).comp (differential (A.obj p.1) (B.obj p.2)))).starProjection
+          (C p (rows A B p (S.error S.lift))) := by
+  have e : range (((C p).comp (rows A B p)).comp S.boundary) =
+      range ((C p).comp (differential (A.obj p.1) (B.obj p.2))) := by
+    ext x
+    constructor
+    · rintro ⟨h,rfl⟩
+      exact ⟨cut A B p h,congrArg (C p) (S.boundary_rows A B p h).symm⟩
+    · rintro ⟨u,rfl⟩
+      let h := (A.inc p.1).comp (u.comp (B.out p.2))
+      have eq : cut A B p h = u := by
+        ext y
+        simp [cut,h,A.diag,B.diag]
+      refine ⟨h,?_⟩
+      change C p (rows A B p (S.boundary h)) = _
+      rw [S.boundary_rows,eq]
+      rfl
+  let y := C p (rows A B p (S.error S.lift))
+  exact congrArg (fun L : Submodule ℂ (H p) => y - L.starProjection y) e
+
 /-- One actual section realizes every separately projected residual. -/
 theorem simultaneous_minima :
     ∃ t : Q →ₗ[ℂ] E, (∀ q, S.π (t q) = q) ∧ ∀ p,

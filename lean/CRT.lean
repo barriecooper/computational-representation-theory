@@ -30,6 +30,12 @@ public import CRT.Algebraic.Deformation.Lifting.RelativeMaps
 public import CRT.Algebraic.Deformation.Lifting.RelativeSequence
 public import CRT.Algebraic.Deformation.Lifting.RestrictedComplex
 public import CRT.Examples.Representations.Unfolding.GainHodge
+public import CRT.Representations.Summands.Local
+public import CRT.Representations.Summands.Unique
+public import CRT.Representations.Summands.Lift
+public import CRT.Homological.Quivers.Results.Diamond.Summands
+public import CRT.Algebraic.Deformation.ShearSummands
+public import CRT.Algebraic.Deformation.SectionBlocks
 public import CRT.Algebraic.Deformation.SectionPrice
 public import CRT.Algebraic.Deformation.OrbitExtension
 public import CRT.Algebraic.Deformation.BoundaryLifts
