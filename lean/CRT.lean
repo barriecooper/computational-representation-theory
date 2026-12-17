@@ -1,5 +1,6 @@
 module
 
+public import CRT.Representations.Morphisms.SquarefreeTests
 public import CRT.Representations.Morphisms.AffineSigns
 public import CRT.Representations.Morphisms.SignBasis
 public import CRT.Representations.Morphisms.TableDual
