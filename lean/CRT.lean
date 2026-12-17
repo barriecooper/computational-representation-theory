@@ -1,5 +1,6 @@
 module
 
+public import CRT.Representations.Morphisms.ParityKernel
 public import CRT.Representations.Morphisms.ParityRows
 public import CRT.Representations.Morphisms.ParityPorts
 public import CRT.Representations.Morphisms.SingletonRank
