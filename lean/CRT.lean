@@ -1,5 +1,6 @@
 module
 
+public import CRT.Examples.Representations.Unfolding.GainHodge
 public import CRT.Algebraic.Affine.ContractedHodge
 public import CRT.Algebraic.Affine.SilentRows
 public import CRT.Algebraic.Affine.BlockIncidence
