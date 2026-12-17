@@ -1,5 +1,7 @@
 module
 
+public import CRT.Algebraic.Deformation.Lifting.BudgetLaw
+public import CRT.Algebraic.Deformation.Lifting.BudgetRecovery
 public import CRT.Algebraic.Deformation.Lifting.BudgetLower
 public import CRT.Algebraic.Deformation.Lifting.BudgetBall
 public import CRT.Algebraic.Affine.BlockIncidence
