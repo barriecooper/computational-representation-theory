@@ -136,5 +136,47 @@ theorem evaluation_iff :
   rw [H.evaluation F R S]
   exact (H.comparison F R S).bijective.of_comp_iff (H.induced F)
 
+include S in
+theorem evaluation_range (q : B ⟶ X)
+    (lift : ∀ i (f : P i ⟶ X), ∃ b : P i ⟶ B, b ≫ q = f) :
+    LinearMap.range (evalAt P F X) = LinearMap.range (F.map q) := by
+  let m := (LinearMap.range (F.map q)).mkQ
+  have e : m.comp (evalAt P F X) = 0 := by
+    apply on_generators
+    intro i f v
+    obtain ⟨b,rfl⟩ := lift i f
+    rw [LinearMap.comp_apply,eval_pair,F.comp]
+    exact (Submodule.Quotient.mk_eq_zero _).mpr ⟨_,rfl⟩
+  apply le_antisymm
+  · rintro _ ⟨u,rfl⟩
+    exact (Submodule.Quotient.mk_eq_zero _).mp (DFunLike.congr_fun e u)
+  · rintro _ ⟨x,rfl⟩
+    refine ⟨send F S q x,?_⟩
+    rw [← total S F x,map_sum,map_sum,map_sum]
+    exact Finset.sum_congr rfl fun j _ => by rw [send_pair,eval_pair,F.comp]
+
+include R S H in
+theorem injective_iff :
+    Function.Injective (evalAt P F X) ↔
+      LinearMap.ker (F.map q) ≤ LinearMap.range (F.map d) := by
+  rw [H.evaluation F R S]
+  constructor
+  · intro inj x hx
+    have a : Function.Injective (H.induced F) :=
+      by
+        intro u v h
+        obtain ⟨s,rfl⟩ := (H.comparison F R S).surjective u
+        obtain ⟨t,rfl⟩ := (H.comparison F R S).surjective v
+        exact congrArg (H.comparison F R S) (inj h)
+    apply (Submodule.Quotient.mk_eq_zero _).mp
+    apply a
+    rw [map_zero]
+    exact LinearMap.mem_ker.mp hx
+  · intro e
+    have a : Function.Injective (H.induced F) := by
+      rw [← LinearMap.ker_eq_bot]
+      exact Submodule.ker_liftQ_eq_bot _ _ _ e
+    exact a.comp (H.comparison F R S).injective
+
 end Pointwise
 end Incidence.Probes
