@@ -19,6 +19,37 @@ def costs : Set ℝ := {r | ∃ x : ℝ → X,
   Tendsto (fun t => |t| * ‖x t‖) (𝓝[≠] 0) (𝓝 r) ∧
   Tendsto (fun t => path A L t (x t) - y) (𝓝[≠] 0) (𝓝 0)}
 
+/-- A failed budget eventually excludes every vanishing-error family,
+even if its scaled norm oscillates. -/
+theorem excluded (hR : 0 < R)
+    (hL : Tendsto L (𝓝[≠] 0) (𝓝 B.toContinuousLinearMap))
+    (bad : curve A B y R ≠ 0)
+    (x : ℝ → X) (hx : Tendsto (fun t => path A L t (x t) - y) (𝓝[≠] 0) (𝓝 0)) :
+    ∀ᶠ t in 𝓝[≠] (0 : ℝ), R < |t| * ‖x t‖ := by
+  have h := hx.norm
+  rw [norm_zero] at h
+  have pos : 0 < curve A B y R := lt_of_le_of_ne (norm_nonneg _) (Ne.symm bad)
+  filter_upwards [self_mem_nhdsWithin,
+    h.eventually_lt (law A B y R L hR hL) pos] with t (ne : t ≠ 0) lt
+  by_contra! a
+  exact (not_le.mpr lt) (least _ _ _ (x t)
+    ((le_div_iff₀ (abs_pos.mpr ne)).mpr (by rw [mul_comm]; exact a)))
+
+theorem escape
+    (hL : Tendsto L (𝓝[≠] 0) (𝓝 B.toContinuousLinearMap))
+    (bad : (range A)ᗮ.starProjection y ∉ range (velocity A B))
+    (x : ℝ → X) (hx : Tendsto (fun t => path A L t (x t) - y) (𝓝[≠] 0) (𝓝 0)) :
+    Tendsto (fun t => |t| * ‖x t‖) (𝓝[≠] 0) atTop := by
+  apply tendsto_atTop.2
+  intro b
+  have pos : 0 < max 1 b := lt_of_lt_of_le zero_lt_one (le_max_left _ _)
+  have e : curve A B y (max 1 b) ≠ 0 := by
+    intro eq
+    obtain ⟨u,_,hu⟩ := (vanishes _ _ _ pos.le).mp eq
+    exact bad ⟨u,hu⟩
+  filter_upwards [excluded A B y _ L pos hL e x hx] with t ht
+  exact (le_max_right _ _).trans ht.le
+
 theorem necessary (hR : 0 < R)
     (hL : Tendsto L (𝓝[≠] 0) (𝓝 B.toContinuousLinearMap))
     {r : ℝ} (hr : r ∈ costs A y L) (lt : r < R) :
