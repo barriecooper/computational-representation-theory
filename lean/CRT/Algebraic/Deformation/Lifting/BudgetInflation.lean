@@ -12,7 +12,6 @@ open scoped Topology InnerProductSpace
 variable {X Y : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
   [FiniteDimensional ℝ X] [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
 
-
 variable (D : X →ₗ[ℝ] Y) (S : Submodule ℝ X)
 
 /-- Reproduce an unrestricted response using the least-norm allowed lift.

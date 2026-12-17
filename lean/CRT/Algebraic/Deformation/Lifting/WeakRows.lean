@@ -1,7 +1,6 @@
 module
 
 public import CRT.Algebraic.Deformation.Lifting.BudgetSharing
-
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
 
 /-! # Separate fixed observations from weak rows -/
