@@ -1,5 +1,7 @@
 module
 
+public import CRT.Representations.Summands.ProbeImage
+public import CRT.Representations.Summands.Probes
 public import CRT.Algebraic.Affine.WeakGraph
 public import CRT.Algebraic.Deformation.GainBanks
 public import CRT.Algebraic.Deformation.GainBudget
