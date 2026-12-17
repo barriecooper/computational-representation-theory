@@ -38,6 +38,10 @@ Transfer the polynomial test to [principal exp-minus-log diagrams](../mathematic
 
 [Issue #333](https://github.com/barriecooper/computational-representation-theory/issues/333) tests this on [ordered pullbacks](../mathematics/incidence/probe-presentations.md). A projector outside the linear span and a splitting fold occur on the same diagram. A shared operand can conceal a signed difference of consumer coordinates even when constants and outputs are preserved. The next proposed test is to characterize which compatible linear combinations on individual paths arise from a single combination of global substitutions. Separate span membership from single substitutions and implementation cost.
 
+### Cyclic observations with hard support
+
+[Issue #337](https://github.com/barriecooper/computational-representation-theory/issues/337) uses [solution events](../mathematics/incidence/boolean-moments.md) to replace a tree hypothesis by intersection and majority closure. The actual row transfer uses a shared Boolean relation and arbitrary edge incidence. Ternary parity suggests a next test on affine supports. Compare character restrictions away from characteristic two with a direct moment calculation in characteristic two. Keep the field of coefficients separate from the bits describing assignments.
+
 ## Boolean observation and sharing
 
 [Chronological defect](../mathematics/boolean-sat/chronological-defect.md) tracks the quotient discarded by a quadratic observation. Each new high direction can amplify Walsh correlation by at most two. In the one-defect case, high operands can be removed even though high products can remain. The remaining question is when one choice of representative permits simultaneous wedge replacement.

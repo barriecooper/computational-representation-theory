@@ -2,6 +2,23 @@
 
 [Statement index and pinned verification](../README.md) · [Topic exposition](../../docs/mathematics/incidence/README.md)
 
+## Cyclic Boolean moments
+
+[Account](../../docs/mathematics/incidence/boolean-moments.md) · [Evidence](../../docs/evidence/2026-12-17-moments.md)
+
+The first six modules use `Incidence.Tables`. The final two use `Incidence.RootedPorts.BinaryPorts`.
+
+| Declarations | Scope |
+| --- | --- |
+| [`lower_inj, lower_onto, independent, event_image`](../CRT/Representations/Morphisms/EventMoments.lean) | One coordinate per nonempty observed event under the witness hypothesis. |
+| [`closed_events, marginal_image, marginal_rank`](../CRT/Representations/Morphisms/MomentImage.lean) | Subset restrictions for intersection-closed families and general exposed charts. |
+| [`prime_event, reduced_le, median_exposed`](../CRT/Representations/Morphisms/BinaryEvents.lean) | Majority with a zero base gives witnesses and unique reduced conjunctions. |
+| [`Chart.reduce, Chart.image, Chart.rank`](../CRT/Representations/Morphisms/MedianImage.lean) | Exact support and reduced-key comparisons for charts admitting subcollections. |
+| [`Binary.vote, Binary.changed, Binary.criterion, Binary.rank`](../CRT/Representations/Morphisms/BooleanChart.lean) | Full solution set, original tables and reoriented tests. |
+| [`Binary.identified, Binary.four, Binary.unsatisfiable`](../CRT/Representations/Morphisms/PairKeys.lean) | Complementary literals, full pairs and zero image. |
+| [`assign_decode, decode_assign, cyclic_image, row_rank`](../CRT/Representations/Morphisms/BinaryPorts.lean) | All two-layer substitutions for one shared hard relation. |
+| [`contrast, detects`](../CRT/Representations/Morphisms/BinaryDefect.lean) | Moment differences detect the class of every individually supported row family. |
+
 ## Signed gluing of port rows
 
 [Image criterion](../../docs/mathematics/incidence/port-rows.md) · [Evidence](../../docs/evidence/2026-12-17-port-rows.md)
