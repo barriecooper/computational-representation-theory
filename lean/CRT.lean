@@ -1,5 +1,6 @@
 module
 
+public import CRT.Representations.Morphisms.TableDual
 public import CRT.Representations.Morphisms.BinaryDefect
 public import CRT.Representations.Morphisms.BinaryEvents
 public import CRT.Representations.Morphisms.BinaryPorts
