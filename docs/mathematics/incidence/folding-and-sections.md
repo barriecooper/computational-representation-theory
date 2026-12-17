@@ -257,8 +257,8 @@ the middle state yields conductance $ab/(a+b)$ and the exact squared
 error about the weighted mean, for $a+b>0$, in particular for positive
 conductances.
 
-The checked spectral example is the two-vertex model. General contraction
-spectral convergence, general finite-dimensional Hodge equivalence,
+The two-vertex spectral calculation is complemented by the [relative Hodge comparison](relative-hodge.md) for arbitrary vertex partitions. General contraction
+spectral convergence,
 unequal-length refinement with vertex interpolation, cellular sheaf
 restriction comparisons, and charged interface solvers remain open.
 [Checked statements](../../../lean/statements/incidence.md#quadratic-overlap-energy-and-relation-limits)

@@ -2,6 +2,18 @@
 
 [Statement index and pinned verification](../README.md) · [Topic exposition](../../docs/mathematics/incidence/README.md)
 
+## Relative Hodge comparison
+
+[Explanation and hypotheses](../../docs/mathematics/incidence/relative-hodge.md) · [Evidence](../../docs/evidence/2026-12-17-relative-hodge.md)
+
+In [Lifting](../CRT/Algebraic/Deformation/Lifting/RelativeSequence.lean), see the following modules.
+
+* `RelativeSequence` proves `mono`, `middle`, `onto` and `policy` over a commutative ring. `RelativeHodge` realizes the quotient and proves `nested`, `price` and `preserved` in finite-dimensional inner product spaces. `RelativeMaps` separates `natural` and `split_natural`.
+* `RestrictedComplex` gives `relax_apply`, `split_harmonic`, `minimum` on cocycles and `cut_laplacian`. `CommutingRepair` proves `best`, `commuting_iff` and `repair_bound`.
+* `PlaneDistance` supports `MovingBoundary.movement` (module and theorem), with positive active bounds. See also `rank_loss`. `RankEscape.variation` bounds punctured rank from below and `FrameMotion` proves `lift_velocity`, `gauge`, `frame` and `higher_contact`.
+
+In [Affine](../CRT/Algebraic/Affine/BlockIncidence.lean), `BlockPlane` and `BlockIncidence` give weighted projection, `new_count` under fibre connectivity in the ambient graph and `block_laplacian`. `SilentRows` and `ContractedHodge` give `discardEquiv`, `balance` and `penalty_plane`. [GainHodge](../CRT/Examples/Representations/Unfolding/GainHodge.lean) proves `equality_bank`, `count`, `insensitive` and `variance` for actual gain slots.
+
 ## Common sections
 
 [Model and paper comparison](../../docs/mathematics/incidence/common-sections.md) · [Issue #320](https://github.com/barriecooper/computational-representation-theory/issues/320)

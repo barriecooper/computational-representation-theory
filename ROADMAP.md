@@ -2,7 +2,9 @@
 
 ## Current priority
 
-[Issue #320](https://github.com/barriecooper/computational-representation-theory/issues/320) tests [common sections](docs/mathematics/incidence/common-sections.md). Reachable observations force splitting. Internal observations with tied gains separate individual from joint lifting even after restoring internal equations. Next proposal for researcher approval is to test whether parameter sharing required by a computational model can force such ties. The orbit construction deliberately chooses them and unrestricted gains split. The Boolean whole-prefix and primary size-ten tests remain deferred.
+[Issue #322](https://github.com/barriecooper/computational-representation-theory/issues/322) compares [harmonic classes under restriction](docs/mathematics/incidence/relative-hodge.md). The kernel-to-cokernel derivative predicts a punctured rank gain. Next proposal for researcher review is to recover low spectral coefficients for orthonormal frames, since the derivative detects rank but misses higher contact.
+
+[Issue #320](https://github.com/barriecooper/computational-representation-theory/issues/320) tests [common sections](docs/mathematics/incidence/common-sections.md). Reachable observations force splitting. Internal observations with tied gains separate individual from joint lifting even after restoring internal equations. Whether a computational model forces these ties remains open. The orbit construction deliberately chooses them and unrestricted gains split. The Boolean whole-prefix and primary size-ten tests remain deferred.
 
 [Issue #318](https://github.com/barriecooper/computational-representation-theory/issues/318) connects [staged interface obstructions](docs/mathematics/incidence/interface-defect.md) to [holomorphic substitution and weighted repair](docs/mathematics/eml/jet-matching.md).
 

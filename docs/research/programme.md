@@ -125,6 +125,12 @@ Issue #229 connects marked state equations, ranked register elimination and the 
 
 Issue #231 retains the escape-locus direction. Study compactification and complexity filtrations with explicit witness ranks and a faithful comparison to the represented cost. The singleton escape locus, pointwise spectral contraction without a uniform gap, and invariant averaging that discards rank serve as distinct controls. These proposals remain research directions. [Escape-locus discussion and scope](https://github.com/barriecooper/computational-representation-theory/issues/231)
 
+### Which harmonic modes survive restriction?
+
+[Relative Hodge comparison](../mathematics/incidence/relative-hodge.md) isolates the matching quotient and bounds motion under active conditioning. Next test the proposed singular-value asymptotic on orthonormal frames against higher contact. Which tangent maps are realizable by legal decorated comparisons or graph weights? Discrete partitions alone supply no differentiable family. For penalty limits separate low spectral convergence from convergence of relations with reactions.
+
+Duality would require complementary degrees, metrics and a specified star intertwining the differentials. A derived comparison should identify the mapping cone of restriction and account for changes of endpoints before applying the result to extensions. Equality-only joint nonsplitting, the Boolean whole-prefix question and primary size-ten test remain open.
+
 ### Which deformations lift through a specified witness?
 
 The checked coefficient differential varies the actual shared product program. Two minimal two-product presentations of the same nonzero tuple have the same readout span and different liftable variations. The fixed-witness quotient records this difference, and explicit polynomial paths compare order-one lifting with ramification. [Witness coefficient tangents](../mathematics/incidence/witness-coefficient-tangents.md)

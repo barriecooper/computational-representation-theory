@@ -1,5 +1,19 @@
 module
 
+public import CRT.Algebraic.Affine.BlockIncidence
+public import CRT.Algebraic.Affine.BlockPlane
+public import CRT.Algebraic.Affine.ContractedHodge
+public import CRT.Algebraic.Affine.SilentRows
+public import CRT.Algebraic.Deformation.Lifting.CommutingRepair
+public import CRT.Algebraic.Deformation.Lifting.FrameMotion
+public import CRT.Algebraic.Deformation.Lifting.MovingBoundary
+public import CRT.Algebraic.Deformation.Lifting.PlaneDistance
+public import CRT.Algebraic.Deformation.Lifting.RankEscape
+public import CRT.Algebraic.Deformation.Lifting.RelativeHodge
+public import CRT.Algebraic.Deformation.Lifting.RelativeMaps
+public import CRT.Algebraic.Deformation.Lifting.RelativeSequence
+public import CRT.Algebraic.Deformation.Lifting.RestrictedComplex
+public import CRT.Examples.Representations.Unfolding.GainHodge
 public import CRT.Algebraic.Deformation.SectionPrice
 public import CRT.Algebraic.Deformation.OrbitExtension
 public import CRT.Algebraic.Deformation.BoundaryLifts

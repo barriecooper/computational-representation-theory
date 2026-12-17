@@ -2,6 +2,8 @@
 
 [Incidence](README.md) · [Analytic transfer](../eml/jet-matching.md) · [Evidence](../../evidence/2026-12-16-interface-defect.md)
 
+[Relative Hodge comparison](relative-hodge.md) identifies the attainable quotient with the new harmonic summand and computes its metric price.
+
 A local solver can choose the wrong representative of a perfectly good solution. Which part of the mismatch survives *every* choice? Fix a bank of linear equations $A:X\to Y$ and an interface test $D:X\to H$ over a commutative ring. A matched solution of $Ax=y$ also satisfies $Dx=0$. Write $A_D$ for the restriction to $\ker D$.
 
 For two modules take $A=A_1\oplus A_2$ and $D(x_1,x_2)=r_1x_1-r_2x_2$. First solve each equation locally. Two choices for the same right hand side differ by an element of $\ker A$. Thus the mismatch is well defined in
