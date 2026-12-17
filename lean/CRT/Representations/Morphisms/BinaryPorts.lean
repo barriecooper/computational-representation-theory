@@ -156,4 +156,26 @@ theorem cyclic_image [Finite V] (o : Sol p R) (r : Rows (V ⊕ I) (Bool ⊕ R) k
   rw [span_iff,row_image]
   exact and_congr_right fun _ => (system p R).criterion _ o _
 
+def readImage :
+    LinearMap.range (rows (k := k) (layer p) (target R)) →ₗ[k]
+      LinearMap.range (Tables.marginal (k := k) (raw p R)) where
+  toFun r := ⟨tables R r.val,((row_image p R r.val).mp r.property).2⟩
+  map_add' r s := Subtype.ext (funext fun v => map_add (send (label R)) (r.val v) (s.val v))
+  map_smul' c r := Subtype.ext (funext fun v => map_smul (send (label R)) c (r.val v))
+
+theorem row_rank [Finite V] (o : Sol p R) :
+    Module.finrank k (LinearMap.range (rows (k := k) (layer p) (target R))) =
+      Nat.card (Keys (factors (scopes p) ((system p R).dev o))) := by
+  have h : Function.Bijective (readImage (k := k) p R) := by
+    constructor
+    · intro r s eq
+      have a := ((row_image p R r.val).mp r.property).1
+      have b := ((row_image p R s.val).mp s.property).1
+      have e : tables R r.val = tables R s.val := congrArg Subtype.val eq
+      exact Subtype.ext (funext fun v => (a v).symm.trans
+        ((congrArg (send (put R v)) (congrFun e v)).trans (b v)))
+    rintro ⟨_,m,rfl⟩
+    exact ⟨⟨_,⟨send (assign p R) m,rfl⟩⟩,Subtype.ext (read_rows p R m)⟩
+  exact (LinearEquiv.ofBijective _ h).finrank_eq.trans ((system p R).rank _ o)
+
 end Incidence.RootedPorts.BinaryPorts
