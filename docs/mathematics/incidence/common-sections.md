@@ -22,6 +22,8 @@ Fix a presentation $A=k⟨X_i⟩/J$ and endpoint modules. In coordinates $N⊕Q$
 
 Every extension admits these coordinates by vector space splitting. An isomorphism fixing the ends is precisely a shear $(n,q)↦(n+hq,q)$, intertwining exactly when the old error minus the new is $Dh$. Pullback along the diagonal of $Q$ puts two errors side by side and pushout by addition on $N$ adds them. Pushout by a scalar scales the error. This identifies Yoneda $\mathrm{Ext}^1_A(Q,N)$ with the **relation-compatible subspace modulo boundaries** inside the ambient cokernel. For example the relation $X=0$ forces zero error even though trivial endpoint actions give $D=0$. The checked represented product rule and naturality do not require a formal Yoneda construction.
 
+[Ordered repairs](summands.md#ordered-repairs-for-a-marked-extension) separates this class by kernel and quotient summands, with a separate metric hypothesis for price.
+
 ## A certificate invisible to single operators
 
 On $(x,y,z,u,v,t)$ over $ℂ$, project to $t$. Only the $u,v$ rows of $P,Q$ are nonzero, respectively $(x,y+t)$ and $(y,z)$. All pair products vanish. Each algebra element is $cI+aP+bQ$ with quotient action $cI$. Lift one with $t=1$, all other entries zero except

@@ -2,6 +2,18 @@
 
 [Statement index and pinned verification](../README.md) · [Topic exposition](../../docs/mathematics/incidence/README.md)
 
+## Summands and ordered repairs
+
+[Mathematical account](../../docs/mathematics/incidence/summands.md) · [Evidence](../../docs/evidence/2026-12-17-summands.md)
+
+The neutral layer uses `Incidence.Summands`, finite-dimensional complex vector spaces with arbitrary indexed operators, and all simultaneous intertwiners.
+
+* [Blocks](../CRT/Representations/Summands/Blocks.lean) gives `idempotents` for nonzero objects and unconditional `decompose`. [Residue](../CRT/Representations/Summands/Residue.lean) proves `fitting`, `res_mul` and `radical`. [Local](../CRT/Representations/Summands/Local.lean) identifies the commutant's `local_ring`, `scalarQuotient` and `categorical` kernel test.
+* [Multiplicity](../CRT/Representations/Summands/Multiplicity.lean) proves `count`, `extract`, `quotient_dim` and `matrix_rank`. [Unique](../CRT/Representations/Summands/Unique.lean) proves `uniqueness` of the multiset and `invariant` under isomorphism. [Lift](../CRT/Representations/Summands/Lift.lean) turns a scalar left inverse into exact splitting maps by `lift_matrix`.
+* [Evaluation](../CRT/Representations/Summands/Evaluation.lean) proves `canonical`, `natural` and `equivariant` for tensor evaluation, with `present` for repeated types. [ShearSummands](../CRT/Algebraic/Deformation/ShearSummands.lean) checks `atom`, `nonscalar` and `hom_without_copy` for the shift.
+* [Diagram](../CRT/Representations/Summands/Diagram.lean) gives the vertex-square equivalence and composition formula. [Diamond adapter](../CRT/Homological/Quivers/Results/Diamond/Summands.lean) proves `ambient_hom`, `atom`, `evaluate_diamonds`, `repetitions` and `arrow_rank`. The last takes bases of the two arrow solution spaces for an arbitrary ambient diagram.
+* [Cells](../CRT/Representations/Summands/Cells.lean) constructs `coordinates` and `classEquiv`. [SectionBlocks](../CRT/Algebraic/Deformation/SectionBlocks.lean) proves `independent_blocks`, `indecomposable_test`, `repeated`, `local_residual`, `simultaneous_minima`, `additive_price` and `orthogonal_residual`. Only the two endpoints require finite dimension for the decomposition. Each metric target is finite-dimensional.
+
 ## Repair at a rank change
 
 [Mathematical account](../../docs/mathematics/incidence/repair-budget.md) · [Evidence and scope](../../docs/evidence/2026-12-17-repair-budget.md)

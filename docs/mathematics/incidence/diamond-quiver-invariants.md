@@ -2,6 +2,8 @@
 
 The same four-product program shape realizes a family of rank-one diamond representations. Their internal geometry distinguishes the parameter even though their program shape and stored product budget agree. The comparison uses vertexwise isomorphisms on a fixed labeled quiver. It gives a test for source equivalences that induce those isomorphisms. [Issue #194](https://github.com/barriecooper/computational-representation-theory/issues/194) · [Researcher direction](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7454913944)
 
+[Counting diamond summands](summands.md#read-a-diamond-from-arrow-equations) uses these Hom equations in both directions to recover copies in larger representations.
+
 ## Actual programs and a complete invariant on the active stratum
 
 The indexed programs are $R_1=x^2$, $R_2=xR_1$, $R_3=xR_1$, and $R_4=x(R_2-aR_3)$ for $a\in\mathbb C$. At $a=1$ this gives the previously checked difference program. In zero-based chronological order the entries on $0\to1,0\to2,1\to3,2\to3$ are $x,x,x,-ax$. The other two permitted arrows have zero entries. The two length-two path weights are $x^2,-ax^2$ and their endpoint transfer is $(1-a)x^2$. [Actual program, weights and transfer](../../../lean/CRT/Algebraic/Deformation/Results/QuiverSpecialization.lean)
