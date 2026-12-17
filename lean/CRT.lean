@@ -1,5 +1,6 @@
 module
 
+public import CRT.Algebraic.Affine.WeakGraph
 public import CRT.Algebraic.Deformation.Lifting.WeakPrice
 public import CRT.Algebraic.Deformation.Lifting.WeakRows
 public import CRT.Algebraic.Deformation.Lifting.BudgetSharing
