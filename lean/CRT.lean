@@ -1,5 +1,7 @@
 module
 
+public import CRT.Representations.Morphisms.AffineSigns
+public import CRT.Representations.Morphisms.SignBasis
 public import CRT.Representations.Morphisms.TableDual
 public import CRT.Representations.Morphisms.BinaryDefect
 public import CRT.Representations.Morphisms.BinaryEvents
