@@ -1,5 +1,6 @@
 module
 
+public import CRT.Representations.Morphisms.BooleanChart
 public import CRT.Representations.Morphisms.MedianImage
 public import CRT.Representations.Morphisms.BinaryEvents
 public import CRT.Representations.Morphisms.MomentImage
