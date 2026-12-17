@@ -1,5 +1,6 @@
 module
 
+public import CRT.Representations.Morphisms.PortRecovery
 public import CRT.Representations.Summands.ShearPresentation
 public import CRT.Representations.Summands.ProbeCokernel
 public import CRT.Representations.Morphisms.PortProjector
