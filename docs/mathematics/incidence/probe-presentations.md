@@ -32,7 +32,7 @@ Detection on $A$ gives $bd=0$. Hence $b=gq$ uniquely. For $f=qu$ from a probe, $
 For a covariant linear realization $F$ let $E(X)$ be the [balanced coend](probe-reconstruction.md#balanced-reconstruction) with generators $[f,v]$ and evaluation $\epsilon_X[f,v]=F(f)v$. Assume only that $B$ is resolved and the probe lifts exist. Then
 
 ```math
-\operatorname{im}\epsilon_X=\operatorname{im} F(q).
+\mathop{\mathrm{im}}\nolimits\epsilon_X=\mathop{\mathrm{im}}\nolimits F(q).
 ```
 
 Every generator evaluates into this image. Conversely transport the inverse expansion on $B$ through $q$. Thus surjectivity is decided before introducing any relations object.
@@ -40,14 +40,14 @@ Every generator evaluates into this image. Conversely transport the inverse expa
 For the full comparison suppose $A$ is also resolved, $qd=0$ and the probe sequence is pointwise right exact. That is, in addition to lifts, each $b:P_i\to B$ killed by $q$ factors through $d$. This time the ambient cokernel property is unnecessary. The checked linear equivalence and evaluation formula are
 
 ```math
-E(X)\ \simeq\ F(B)/\operatorname{im}F(d),\qquad
+E(X)\ \simeq\ F(B)/\mathop{\mathrm{im}}\nolimits F(d),\qquad
 [qu,v]\longmapsto [F(u)v],\qquad
 \epsilon_X=\overline{F(q)}\circ\text{comparison}.
 ```
 
 Differences of lifts factor through $d$, so the class is independent of the lift. Comparing chosen lifts with sums, scalar multiples and precompositions gives linearity and every balancing relation. In reverse expand a vector in $F(B)$ and transport to $X$. This kills $F(d)$ by expanding first on $A$ and using $qd=0$. The inverse equations reduce to generators in one direction and the split expansion on $B$ in the other.
 
-Thus evaluation is injective exactly when $\ker F(q)\subseteq\operatorname{im}F(d)$, with reverse inclusion automatic. It is bijective exactly when the realized sequence is right exact. The arbitrary choices in the construction produce the same comparison on all generators.
+Thus evaluation is injective exactly when $\ker F(q)\subseteq\mathop{\mathrm{im}}\nolimits F(d)$, with reverse inclusion automatic. It is bijective exactly when the realized sequence is right exact. The arbitrary choices in the construction produce the same comparison on all generators.
 
 ## The same nonsplit presentation, two realizations
 
@@ -68,7 +68,7 @@ Use [RootedPorts.Substitution](../../../lean/CRT/Foundations/DAG/Transport.lean)
 ```math
 (D^P_n x)(v)=
 \begin{cases}
-x(P_n(v)) & n < \operatorname{arity}_P(v),\\
+x(P_n(v)) & n < \mathop{\mathrm{arity}}\nolimits_P(v),\\
 0 & \text{otherwise}.
 \end{cases}
 ```
@@ -109,4 +109,4 @@ Thus single pullbacks can be strictly contained in the linear span **intersected
 
 The proofs use the universal properties directly. Compare pinned Mathlib's [cokernel cofork factorization](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/CategoryTheory/Limits/Shapes/Kernels.lean), [linear Yoneda](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/CategoryTheory/Linear/Yoneda.lean), [finite module presentations](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Algebra/Module/FinitePresentation.lean), [quotient lifts](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/LinearAlgebra/Quotient/Basic.lean) and [Karoubi objects](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/CategoryTheory/Idempotents/Karoubi.lean). The finite probe assumption replaces finite free terms by retracts of finite probe sums. Compare the existing [diamond resolution](../../../lean/CRT/Homological/Quivers/Results/Diamond/SourceResolution.lean) and [semantic descent](../../../lean/CRT/Representations/Morphisms/Descent.lean). The current test concerns linear observations of ordered incidence, without deterministic operation values or additional witnesses.
 
-**Paper interpretation.** The first syzygy of the presented presheaf is the kernel of $h_B\to h_X$. Relations among the chosen generators of this kernel form $\ker h_d$. A next term $h_U$ covering that latter kernel gives a test for residual cycles $\ker F(d)/\operatorname{im}F(U\to A)$. In a projective resolution of modules on the probe category this computes first derived tensor homology. It measures exactness one step earlier than the cokernel comparison. No such resolution or grading is asserted here. The researcher's [Koszul motivation](https://github.com/barriecooper/computational-representation-theory/issues/331) still needs graded generators, relations and exactness in the proposed degrees. General existence of residue data and [second-order repair](repair-budget.md) remain separate.
+**Paper interpretation.** The first syzygy of the presented presheaf is the kernel of $h_B\to h_X$. Relations among the chosen generators of this kernel form $\ker h_d$. A next term $h_U$ covering that latter kernel gives a test for residual cycles $\ker F(d)/\mathop{\mathrm{im}}\nolimits F(U\to A)$. In a projective resolution of modules on the probe category this computes first derived tensor homology. It measures exactness one step earlier than the cokernel comparison. No such resolution or grading is asserted here. The researcher's [Koszul motivation](https://github.com/barriecooper/computational-representation-theory/issues/331) still needs graded generators, relations and exactness in the proposed degrees. General existence of residue data and [second-order repair](repair-budget.md) remain separate.

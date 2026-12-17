@@ -60,6 +60,8 @@ Before review, follow the intended entry routes and check that each deeper link 
 
 ## Markdown mathematics
 
+Avoid the TeX command `operatorname` in repository Markdown. Use `\mathop{\mathrm{im}}\nolimits` for an upright image operator with operator spacing, for example. From the repository root run `git grep -nF '\'operatorname -- '*.md'`. Expect no matches (exit 1). The shell joins the quoted backslash to the command name so the check skips its own example. Counting math nodes alone misses unsupported commands. [Researcher report](https://github.com/barriecooper/computational-representation-theory/issues/343#issuecomment-7824346128)
+
 Use a fenced `math` block with blank lines around displayed equations. Check the authenticated GitHub Preview or rendered file for the display, nearby prose and table formulas containing bars or pipes. When checking via the Markdown API, compare source displays with the math payload before typesetting it. A missing math node can leave the typesetter with zero errors. A hyphen next to an inline delimiter or a subscript containing an asterisk can make GitHub treat a formula as prose. Rephrase the sentence or use the [GitHub inline math syntax](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions) with backticks inside the dollar signs. Check norms, braces and matrix rows against the original expression. [Rendering evidence and examples](../research/issue-210/README.md#display-math-findings)
 
 [Documentation guide](../README.md) · [Repository home](../../README.md)

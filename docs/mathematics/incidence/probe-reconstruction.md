@@ -70,7 +70,7 @@ For a less full diagram realization a projector requires an **idempotent** preim
 
 ## What multiplicities remember
 
-This part only needs a preadditive category. For each probe $W$ supply a surjection $\rho:\operatorname{End}(W)\to D$ of unital rings to a division ring detecting units by nonzero residue. Use operator multiplication. Thus the kernel consists of the nonunits and is the Jacobson radical. Define $\operatorname{rad}(X,Y)$ by invertibility of $1_X-gf$ for every $g:Y\to X$. The swap identity gives inverse $1+f(1-gf)^{-1}g$ for $1-fg$. Together with factoring out a unit in the addition test, this gives the two-sided additive ideal laws.
+This part only needs a preadditive category. For each probe $W$ supply a surjection $\rho:\mathop{\mathrm{End}}\nolimits(W)\to D$ of unital rings to a division ring detecting units by nonzero residue. Use operator multiplication. Thus the kernel consists of the nonunits and is the Jacobson radical. Define $\mathop{\mathrm{rad}}\nolimits(X,Y)$ by invertibility of $1_X-gf$ for every $g:Y\to X$. The swap identity gives inverse $1+f(1-gf)^{-1}g$ for $1-fg$. Together with factoring out a unit in the addition test, this gives the two-sided additive ideal laws.
 
 The checked model of the quotient is the image of the test map
 
@@ -84,8 +84,8 @@ Its kernel is exactly the radical. If any residue is nonzero then $gf$ is invert
 Assume distinct labels have only radical maps between them. For resolved $X$ and arbitrary $Y$, the checked surjectivity and equality criterion give
 
 ```math
-C(X,Y)/\operatorname{rad}(X,Y)
-\ \cong\ \prod_i\operatorname{Hom}_{D_i}(M_{P_i}(X),M_{P_i}(Y)).
+C(X,Y)/\mathop{\mathrm{rad}}\nolimits(X,Y)
+\ \cong\ \prod_i\mathop{\mathrm{Hom}}\nolimits_{D_i}(M_{P_i}(X),M_{P_i}(Y)).
 ```
 
 Indeed choose lifts $b_j:P_{t_j}\to Y$ of the prescribed images of $[c_j]$. The arrow $\sum b_j r_j$ realizes every matrix since $r_j f$ is either radical or acts by a residue scalar. Conversely a map inducing zero takes each $c_j$ into the radical, so expansion by the rows makes the map radical. This kernel argument needs no separation. The same expansion shows that matching columns span each space and labels outside the finite resolution give zero. The quotient identification is natural by the action laws. Choosing lifts or bases upstairs has no such guarantee.

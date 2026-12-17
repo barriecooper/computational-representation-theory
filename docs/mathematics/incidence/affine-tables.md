@@ -27,7 +27,7 @@ c_{i,a}=(-1)^{a(b_i)}\sum_{z\in Y_i}(-1)^{a(z)}t_i(z),
 
 Substitute the marginal formula. The translation signs cancel and $c_{i,a}$ is the global unnormalized Walsh coefficient at $q_{i,a}$. Distinct bit-linear forms give distinct multiplicative characters because $1\ne-1$. Linear independence of characters and equality of the cardinalities of a finite vector space and its dual give bijective Walsh transforms. Lean uses this argument over $k$ without an inner product. Fill unobserved frequencies freely, for example by zero. Invert on $H$ and push forward. Local invertibility recovers the specified tables. Equivalently the classical inverse sums the same signs and divides by $|H|$, a power of two. Surjectivity onto the observed frequencies gives the count.
 
-The proof constructs a supported vector even if $L_i$ is far from surjective. In particular every cell outside $b_i+\operatorname{im}L_i$ must vanish. Redundant coordinates introduce additional comparisons within an observation. For coordinate bags on a subspace of a larger cube, extend local forms by zero. Two extensions restrict identically precisely when their difference annihilates $H$. Moving the origin by $h_0$ multiplies each adjusted coefficient by $(-1)^{q_{i,a}(h_0)}$, the same factor throughout its class. Hence the test is intrinsic.
+The proof constructs a supported vector even if $L_i$ is far from surjective. In particular every cell outside $b_i+\mathop{\mathrm{im}}\nolimits L_i$ must vanish. Redundant coordinates introduce additional comparisons within an observation. For coordinate bags on a subspace of a larger cube, extend local forms by zero. Two extensions restrict identically precisely when their difference annihilates $H$. Moving the origin by $h_0$ multiplies each adjusted coefficient by $(-1)^{q_{i,a}(h_0)}$, the same factor throughout its class. Hence the test is intrinsic.
 
 ## Squarefree coordinates in characteristic two
 
@@ -55,7 +55,7 @@ The rank is the dimension over $k$ of the span of the expansion vectors. Indeed 
 A product of $d$ observed bits has degree at most $d$, since union adds at most the sum of the two set sizes. In $n$ global coordinates the resulting rank is at most $\sum_{j=0}^{\min(d,n)}\binom nj$ if every observation uses at most $d$ bits. This numerical bound follows by counting the basis elements. For a nonempty family of singleton observations the checked exact rank is
 
 ```math
-1+\dim_k\operatorname{span}_k\{h\mapsto L_i h\text{ embedded in }k\}.
+1+\dim_k\mathop{\mathrm{span}}\nolimits_k\{h\mapsto L_i h\text{ embedded in }k\}.
 ```
 
 The common mass removes the affine offsets. Every linear part vanishes at zero, so the constant direction contributes independently. On $(a,b,a+b)$ the parts span two directions and the rank is three. Away from characteristic two the three nonzero frequencies and zero give four. Reading any determining pair makes the observation injective on the four solutions, giving rank four over every field. These numerical specializations are paper deductions.
@@ -75,7 +75,7 @@ Read every leaf row as a pair table via $a\mapsto(a,a)$ and every consumer row b
 For nonempty $V$, write $f_v$ for the zero-one function reading leaf $v$ on the solution space. Over **every** field `exact_rank` identifies the row rank with
 
 ```math
-\dim_k\operatorname{span}_k
+\dim_k\mathop{\mathrm{span}}\nolimits_k
 \left(\{1\}\cup\{f_v:v\in V\}\cup
        \{f_{u_i}f_{v_i}:i\in I\}\right).
 ```
@@ -100,7 +100,7 @@ In the second line the three products come from the first, second and fourth con
 **Paper deduction.** In characteristic two the leaf forms span the full dual of the solution space over the bit field. Indeed each functional extends from this subspace to the ambient leaf space by extending a basis. They therefore span all linear coordinates over $k$ after scalar extension. For solution dimension $n$ and nonempty leaves the exact rank above becomes
 
 ```math
-1+n+\dim_k\operatorname{span}_k\{f_{u_i}\wedge f_{v_i}\mid i\in I\}.
+1+n+\dim_k\mathop{\mathrm{span}}\nolimits_k\{f_{u_i}\wedge f_{v_i}\mid i\in I\}.
 ```
 
 To see this, quotient the squarefree functions of degree at most two by those of degree at most one. In coordinates the product of linear forms with coefficients $a_j,b_j$ has cross coefficients $a_j b_l+a_l b_j$ for $j<l$. These are precisely the exterior coordinates in characteristic two. Diagonal terms $a_j b_j x_j$ land in the already available linear span. Independence of the squarefree basis identifies the quotient with the exterior square. This counts observed quadratic directions. It does not optimize a sequential computation.

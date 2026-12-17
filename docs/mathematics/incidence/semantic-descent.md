@@ -36,7 +36,7 @@ For instantaneous feedback $x=x+x^2+b$ at zero the Jacobian row is $-db$. At fix
 
 ## Which corrections survive splitting?
 
-For a commuting square $Li=jJ$ with coarse $J$ and fine $L$, [linear arrows](../../../lean/CRT/Representations/Morphisms/Linear.lean) form an additive space of squares with componentwise kernel and cokernel constructions. A class modulo $\operatorname{im}i$ represented by $u$ has a tangent representative precisely if $Lu$ lies in $\operatorname{im}(jJ)$. For injective $j$ and $Lu=jy$ this is vanishing of $[y]$ in the coarse cokernel. The induced map between residual cokernels is injective exactly when fine solvability of every transported forcing implies coarse solvability.
+For a commuting square $Li=jJ$ with coarse $J$ and fine $L$, [linear arrows](../../../lean/CRT/Representations/Morphisms/Linear.lean) form an additive space of squares with componentwise kernel and cokernel constructions. A class modulo $\mathop{\mathrm{im}}\nolimits i$ represented by $u$ has a tangent representative precisely if $Lu$ lies in $\mathop{\mathrm{im}}\nolimits(jJ)$. For injective $j$ and $Lu=jy$ this is vanishing of $[y]$ in the coarse cokernel. The induced map between residual cokernels is injective exactly when fine solvability of every transported forcing implies coarse solvability.
 
 For [weighted operators](../../../lean/CRT/Algebraic/Deformation/SemanticEnergy.lean) use finite real banks. Now $i,j$ duplicate coordinates. Sum fine masses and row weights over the respective fibres. Bilinear pullback requires only commutation. Positive masses and weights and onto maps give genuine inner products on both sides. Empty fibres would have zero aggregate weight. With mass adjoint $i^*$ given by averaging, the normal operators satisfy
 
@@ -49,8 +49,8 @@ The fine normal intertwines exactly when it preserves copied directions. Positiv
 Weighted Euclidean projection supplies a least-squares repair even for singular maps. The excess cost is the squared norm of the response difference. Thus optimal responses are unique and optimal directions can differ by the kernel. [ObstructionRepair](../../../lean/CRT/Algebraic/Deformation/ObstructionRepair.lean) gives the stronger comparison
 
 $$
-j^*(\operatorname{im} L)\subseteq\operatorname{im} J
-\iff j((\operatorname{im}J)^\perp)\subseteq(\operatorname{im}L)^\perp.
+j^*(\mathop{\mathrm{im}}\nolimits L)\subseteq\mathop{\mathrm{im}}\nolimits J
+\iff j((\mathop{\mathrm{im}}\nolimits J)^\perp)\subseteq(\mathop{\mathrm{im}}\nolimits L)^\perp.
 $$
 
 Here $j^*$ averages with row weights. Test the forward inclusion against a coarse orthogonal residual. Conversely project each averaged response onto the coarse image and test against its own remainder. The squared norm of the remainder vanishes. This criterion reflects solvability and preserves optimality of every copied repair for copied data. For a difference row on two inputs the tied map vanishes but independent directions attain one. Even exact normal intertwining on the tied line cannot prevent this gain.

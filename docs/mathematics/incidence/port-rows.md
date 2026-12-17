@@ -56,13 +56,13 @@ Induct along the tree, maintaining both a joint table and the fact that each ret
 
 ## The obstruction after recovery
 
-Let $L$ be the subspace passing individual extendability, common mass and all port equations, and $A$ the coefficient-to-row map. Write $\Delta$ for the family of joint restriction differences. Every difference kills $\operatorname{im}A$. It descends to the row cokernel and on a join tree
+Let $L$ be the subspace passing individual extendability, common mass and all port equations, and $A$ the coefficient-to-row map. Write $\Delta$ for the family of joint restriction differences. Every difference kills $\mathop{\mathrm{im}}\nolimits A$. It descends to the row cokernel and on a join tree
 
 $$
-\operatorname{im}A=L\cap\ker\Delta .
+\mathop{\mathrm{im}}\nolimits A=L\cap\ker\Delta .
 $$
 
-Equivalently the descended differences detect the entire defect $L/\operatorname{im}A$, represented in Lean by the image of $L$ in the ambient cokernel. The diagonal functional above detects a nonzero class. Compare [overlap cochains](../../../lean/CRT/Representations/Sections/OverlapCochains.lean) and [semantic descent](semantic-descent.md). The common idea is a difference on a shared interface. Here it compares pushforwards of weights on whole assignments. No identification with a derived functor or a higher cohomology group is needed.
+Equivalently the descended differences detect the entire defect $L/\mathop{\mathrm{im}}\nolimits A$, represented in Lean by the image of $L$ in the ambient cokernel. The diagonal functional above detects a nonzero class. Compare [overlap cochains](../../../lean/CRT/Representations/Sections/OverlapCochains.lean) and [semantic descent](semantic-descent.md). The common idea is a difference on a shared interface. Here it compares pushforwards of weights on whole assignments. No identification with a derived functor or a higher cohomology group is needed.
 
 For finite complex port actions the [full singleton probe](probe-presentations.md) recovers the intertwiner. The checked transfer compares its span membership with writing the probe family as a linear combination of observed substitutions using **one coefficient vector for all probe inputs**. This tests the recovered arrow itself. A single substitution still needs evaluation rows, and an execution claim would need an implementation and a cost model.
 
