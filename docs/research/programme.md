@@ -36,6 +36,8 @@ Transfer the polynomial test to [principal exp-minus-log diagrams](../mathematic
 
 [Issue #331](https://github.com/barriecooper/computational-representation-theory/issues/331) tests [split probes](../mathematics/incidence/probe-reconstruction.md). Retaining every intertwiner recovers resolved actions, while passage to residue multiplicities can erase a nonzero operator. A proposed next test fixes a diagram functor and an intertwiner projector before computing the image on arrows. Compare membership in that image, existence of an idempotent lift and splitting by diagram maps. Stop at an obstruction or an explicit splitting. A linear combination in the image needs its own implementation test.
 
+[Issue #333](https://github.com/barriecooper/computational-representation-theory/issues/333) tests this on [ordered pullbacks](../mathematics/incidence/probe-presentations.md). A projector outside the linear span and a splitting fold occur on the same diagram. A shared operand can conceal a signed difference of consumer coordinates even when constants and outputs are preserved. The next proposed test is to characterize which compatible linear combinations on individual paths arise from a single combination of global substitutions. Separate span membership from single substitutions and implementation cost.
+
 ## Boolean observation and sharing
 
 [Chronological defect](../mathematics/boolean-sat/chronological-defect.md) tracks the quotient discarded by a quadratic observation. Each new high direction can amplify Walsh correlation by at most two. In the one-defect case, high operands can be removed even though high products can remain. The remaining question is when one choice of representative permits simultaneous wedge replacement.
