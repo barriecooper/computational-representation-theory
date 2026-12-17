@@ -27,6 +27,47 @@ theorem determined (b : (V → k) →ₗ[k] (V → k))
     rw [← i.property]
     exact e
 
+/-- Each reachable row follows an output path or vanishes at a missing port. -/
+theorem row_or_zero (b : (W → k) →ₗ[k] (V → k))
+    (comm : ∀ n x, b (port Q n x) = port P n (b x)) (out : Boundary P Q b)
+    {v : V} (h : P.Reachable v) :
+    (∀ x, b x v = 0) ∨ ∃ w, ∀ x, b x v = x w := by
+  obtain ⟨p⟩ := h
+  induction p with
+  | root j =>
+    obtain ⟨e,a⟩ := out
+    rw [← j.property]
+    exact Or.inr ⟨_,a j.val⟩
+  | @step w v _ i ih =>
+    have eq (x : W → k) : b x v = b (port Q i.val.val x) w := by
+      rw [comm]
+      simp only [port,LinearMap.coe_mk,AddHom.coe_mk,dite_eq_left i.val.isLt]
+      exact congrArg (b x) i.property.symm
+    rcases ih with z|⟨u,r⟩
+    · exact Or.inl fun x => (eq x).trans (z _)
+    by_cases a : i.val.val < Q.arity u
+    · right
+      refine ⟨Q.operand u ⟨_,a⟩,fun x => ?_⟩
+      rw [eq,r]
+      simp [port,a]
+    left
+    intro x
+    rw [eq,r]
+    simp [port,a]
+
+theorem reachable_lift (b : (W → k) →ₗ[k] (V → k))
+    (comm : ∀ n x, b (port Q n x) = port P n (b x)) (out : Boundary P Q b)
+    (all : ∀ v, P.Reachable v) :
+    (∃ f : Substitution P Q, pull f = b) ↔ b (fun _ => 1) = fun _ => 1 := by
+  constructor
+  · rintro ⟨f,rfl⟩
+    rfl
+  intro e
+  apply (lift_iff b).mpr
+  refine ⟨comm,out,fun v => ?_⟩
+  exact (row_or_zero b comm out (all v)).resolve_left fun z =>
+    one_ne_zero (α := k) ((congrFun e v).symm.trans (z _))
+
 def imageRanking (f : Substitution P P) (r : P.toOperandPorts.Ranking) :
     (imagePorts f).toOperandPorts.Ranking where
   bound := r.bound
