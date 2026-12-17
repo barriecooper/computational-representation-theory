@@ -12,6 +12,10 @@ Use the [roadmap and decision map](ROADMAP.md#current-decision-map) for prioriti
 
 Give recorded researcher approval precedence over newer summaries. Record access gaps and ask the researcher to resolve genuine conflicts or missing decisions. Preserve intent, integrity and confidentiality.
 
+For consequential commissions, implementations, reviews, audits, releases and handovers, keep a brief context recovery record in the existing Issue or PR. Identify the commission and accepted baseline or exact head under review. Link the governing instructions and researcher decisions and explain how they limit the work. Cite the latest accepted evidence, scope, open questions, conflicts or access gaps and any decision needed from the researcher.
+
+Each new participant must read the governing sources directly. Recheck material decisions when the task, baseline or phase changes. If a required source is inaccessible, report the blocker and seek the researcher’s decision before proceeding on the affected point. A minor correction can cite a still-current record. A short starting prompt may point here but carries no project history.
+
 Two standing decisions apply together.
 
 - **Publication.** This public repository is the publication and a transparent case study of human–AI research. Direct synthesis, attribution and verification here. Do not propose traditional research papers or journal submission unless the researcher changes [this decision](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7789055401).
