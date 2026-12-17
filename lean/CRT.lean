@@ -1,5 +1,6 @@
 module
 
+public import CRT.Representations.Morphisms.BinaryDefect
 public import CRT.Representations.Morphisms.BinaryPorts
 public import CRT.Representations.Morphisms.BooleanChart
 public import CRT.Representations.Morphisms.MedianImage
