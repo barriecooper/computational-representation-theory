@@ -6,6 +6,8 @@ Use this page to check what a claim depends on, which revision was tested and wh
 
 ## Find the evidence
 
+- [Signed rows of ordered substitutions](2026-12-17-port-rows.md) records the tree criterion, shared-pair separation and recovered probe comparison.
+
 - [Counting summands](2026-12-17-summands.md) traces the composition rank, actual diamond comparison and ordered repair theorem.
 
 - [Common sections](../mathematics/incidence/common-sections.md) compares the [prediction](https://github.com/barriecooper/computational-representation-theory/issues/320#issuecomment-7785998939) with [checked results](../../lean/statements/incidence.md#common-sections) on free and tied gains before and after elimination. The presented-algebra classification is a paper argument.
