@@ -87,6 +87,8 @@ The checked weighted projection gives the fitted output. Dividing the means by $
 
 For [common sections](common-sections.md), changing an extension may change both endpoints and boundary. Transfer requires a fixed comparison identifying the admissible lifts with a restriction. The orbit table allows sums. Equality-only simultaneous nonsplitting remains open.
 
+[Repair at a rank change](repair-budget.md) now tests the usable scale of the normal response and the effect of ties on actual gain banks. The spectral question below remains distinct.
+
 ## Source comparison and next test
 
 These scope comparisons use the [original lead](https://github.com/barriecooper/computational-representation-theory/issues/258#issuecomment-7635311001) and [project notes](../comparisons.md). Direct PDF requests returned HTTP 403. No new page-level source verification is claimed.

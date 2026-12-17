@@ -2,7 +2,9 @@
 
 ## Current priority
 
-[Issue #322](https://github.com/barriecooper/computational-representation-theory/issues/322) compares [harmonic classes under restriction](docs/mathematics/incidence/relative-hodge.md). The kernel-to-cokernel derivative predicts a punctured rank gain. Next proposal for researcher review is to recover low spectral coefficients for orthonormal frames, since the derivative detects rank but misses higher contact.
+[Issue #326](https://github.com/barriecooper/computational-representation-theory/issues/326) determines [repair at a rank change](docs/mathematics/incidence/repair-budget.md). Repeated parameter labels can preserve all limiting directions and still raise the sharp budget. Weak-edge repair reduces to the component graph. Next proposal for researcher review is to identify which second-order corrections remain accessible when the first variation vanishes. Quadratic contact shows why a first-order test can miss them.
+
+[Issue #322](https://github.com/barriecooper/computational-representation-theory/issues/322) compares [harmonic classes under restriction](docs/mathematics/incidence/relative-hodge.md). The kernel-to-cokernel derivative predicts a punctured rank gain. Low spectral coefficients for orthonormal frames remain a separate question.
 
 [Issue #320](https://github.com/barriecooper/computational-representation-theory/issues/320) tests [common sections](docs/mathematics/incidence/common-sections.md). Reachable observations force splitting. Internal observations with tied gains separate individual from joint lifting even after restoring internal equations. Whether a computational model forces these ties remains open. The orbit construction deliberately chooses them and unrestricted gains split. The Boolean whole-prefix and primary size-ten tests remain deferred.
 

@@ -2,6 +2,18 @@
 
 [Statement index and pinned verification](../README.md) · [Topic exposition](../../docs/mathematics/incidence/README.md)
 
+## Repair at a rank change
+
+[Mathematical account](../../docs/mathematics/incidence/repair-budget.md) · [Evidence and scope](../../docs/evidence/2026-12-17-repair-budget.md)
+
+The following declarations use real inner product spaces, fixed observation coordinates and the inherited input norm. Time tends to zero through either sign.
+
+* [BudgetBall](../CRT/Algebraic/Deformation/Lifting/BudgetBall.lean) defines the attained minimum `value` at nonnegative radius and proves `threshold`. [BudgetLaw](../CRT/Algebraic/Deformation/Lifting/BudgetLaw.lean) proves `law` at positive scaled radius. [BudgetLower](../CRT/Algebraic/Deformation/Lifting/BudgetLower.lean), [BudgetRecovery](../CRT/Algebraic/Deformation/Lifting/BudgetRecovery.lean) and [BudgetEstimate](../CRT/Algebraic/Deformation/Lifting/BudgetEstimate.lean) give `lower`, `recover` and `upper`.
+* [BudgetThreshold](../CRT/Algebraic/Deformation/Lifting/BudgetThreshold.lean) proves `minimum_cost`, `excluded`, `escape`, `small_budget` and `quadratic`. [BudgetTransport](../CRT/Algebraic/Deformation/Lifting/BudgetTransport.lean) gives `derivative`, `moving` and `fixed_policy`.
+* [BudgetSharing](../CRT/Algebraic/Deformation/Lifting/BudgetSharing.lean) proves `premium`, `directions_iff` and `prices_iff`. [BudgetInflation](../CRT/Algebraic/Deformation/Lifting/BudgetInflation.lean) gives `curve_inflation` for a fixed policy retaining the old image.
+* [WeakRows](../CRT/Algebraic/Deformation/Lifting/WeakRows.lean) and [WeakPrice](../CRT/Algebraic/Deformation/Lifting/WeakPrice.lean) split the orthogonal stack. [WeakGraph](../CRT/Algebraic/Affine/WeakGraph.lean) proves `component_kernel`, `quotient_value`, `component_limit` and `deleted_price` with positive masses and reference weights.
+* [GainBanks](../CRT/Algebraic/Deformation/GainBanks.lean) proves label equality and the cancellation identity. [GainBudget](../CRT/Algebraic/Deformation/GainBudget.lean) gives `calibration` and the free and outer limits. [GainPremium](../CRT/Algebraic/Deformation/GainPremium.lean) proves `adjacent_limit`. The [actual forest program](../CRT/Examples/Representations/Unfolding/GainBudget.lean) has `semantics`, `base_image`, `proper_kernel` given a nonzero slot vector, `comparison` and `adjacent_comparison`.
+
 ## Relative Hodge comparison
 
 [Explanation and hypotheses](../../docs/mathematics/incidence/relative-hodge.md) · [Evidence](../../docs/evidence/2026-12-17-relative-hodge.md)

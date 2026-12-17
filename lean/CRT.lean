@@ -1,5 +1,21 @@
 module
 
+public import CRT.Algebraic.Affine.WeakGraph
+public import CRT.Algebraic.Deformation.GainBanks
+public import CRT.Algebraic.Deformation.GainBudget
+public import CRT.Algebraic.Deformation.GainPremium
+public import CRT.Algebraic.Deformation.Lifting.BudgetBall
+public import CRT.Algebraic.Deformation.Lifting.BudgetEstimate
+public import CRT.Algebraic.Deformation.Lifting.BudgetInflation
+public import CRT.Algebraic.Deformation.Lifting.BudgetLaw
+public import CRT.Algebraic.Deformation.Lifting.BudgetLower
+public import CRT.Algebraic.Deformation.Lifting.BudgetRecovery
+public import CRT.Algebraic.Deformation.Lifting.BudgetSharing
+public import CRT.Algebraic.Deformation.Lifting.BudgetThreshold
+public import CRT.Algebraic.Deformation.Lifting.BudgetTransport
+public import CRT.Algebraic.Deformation.Lifting.WeakPrice
+public import CRT.Algebraic.Deformation.Lifting.WeakRows
+public import CRT.Examples.Representations.Unfolding.GainBudget
 public import CRT.Algebraic.Affine.BlockIncidence
 public import CRT.Algebraic.Affine.BlockPlane
 public import CRT.Algebraic.Affine.ContractedHodge

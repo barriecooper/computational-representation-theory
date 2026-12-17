@@ -127,7 +127,11 @@ Issue #231 retains the escape-locus direction. Study compactification and comple
 
 ### Which harmonic modes survive restriction?
 
-[Relative Hodge comparison](../mathematics/incidence/relative-hodge.md) isolates the matching quotient and bounds motion under active conditioning. Next test the proposed singular-value asymptotic on orthonormal frames against higher contact. Which tangent maps are realizable by legal decorated comparisons or graph weights? Discrete partitions alone supply no differentiable family. For penalty limits separate low spectral convergence from convergence of relations with reactions.
+[Relative Hodge comparison](../mathematics/incidence/relative-hodge.md) isolates the matching quotient and bounds motion under active conditioning. [Budgeted repair](../mathematics/incidence/repair-budget.md) identifies the effective ball, its sharp inflation under sharing and the metric needed for component compression. The singular-value question for orthonormal frames remains separate.
+
+For a proposed next test take a fixed response with expansion $A+tB+t^2C+o(t^2)$ and vanishing normal first variation. On the old kernel the first correction $-A^\dagger Bz$ cancels the order-one leakage. Does projecting $(C-BA^\dagger B)z$ determine the whole curve at radius $R/t^2$? Check invariance under allowed first corrections and repeated labels before transferring the prediction. This is a question for approval.
+
+Which tangent maps are realizable by legal decorated comparisons or graph weights? Discrete partitions alone supply no differentiable family. For penalty limits separate low spectral convergence from convergence of relations with reactions.
 
 Duality would require complementary degrees, metrics and a specified star intertwining the differentials. A derived comparison should identify the mapping cone of restriction and account for changes of endpoints before applying the result to extensions. Equality-only joint nonsplitting, the Boolean whole-prefix question and primary size-ten test remain open.
 
