@@ -2,6 +2,27 @@
 
 [Statement index and pinned verification](../README.md) · [Topic exposition](../../docs/mathematics/incidence/README.md)
 
+## Probe reconstruction
+
+[Account](../../docs/mathematics/incidence/probe-reconstruction.md) · [Evidence](../../docs/evidence/2026-12-17-probes.md)
+
+| Declarations | Scope |
+| --- | --- |
+| [`fullyFaithful`](../CRT/Representations/Summands/Probes.lean) | Recovery requires a resolved source. |
+| [`fixed_range, descent, columns, matrix`](../CRT/Representations/Summands/ProbeImage.lean) | Image and splitting test for resolved source and candidate. |
+| [`expand_apply, independent`](../CRT/Representations/Summands/ProbeDensity.lean) | Balanced expansion is independent of the resolution. |
+| [`descend, on_generators`](../CRT/Representations/Summands/ProbeCoend.lean) | Tensor quotient by every slide. |
+| [`natural, reconstruction, inverse_natural`](../CRT/Representations/Summands/Reconstruction.lean) | Evaluation and its natural inverse. |
+| [`Blocks.reconstruct`](../CRT/Representations/Summands/ActionProbes.lean) | All simultaneous intertwiners. |
+| [`brickCoend, from_density`](../CRT/Representations/Summands/BrickRecovery.lean) | Recover orthogonal brick evaluation. |
+| [`invisible, cover, missed, fails_to_lift, restored, relation_needed`](../CRT/Representations/Summands/ShearProbes.lean) | Loss of probes, relations and projector lift. |
+| [`Point.action_class, Point.identity, Point.compose`](../CRT/Representations/Summands/ResidueProbe.lean) | Right division spaces via tests. |
+| [`Point.zero_iff, kernel`](../CRT/Representations/Summands/ProbeRadical.lean) | Categorical radical detected by resolved sources. |
+| [`full, matrix_kernel`](../CRT/Representations/Summands/ProbeMatrices.lean) | Lift matrices under separation. Kernel needs no separation. |
+| [`same_matrices, finite_space, unsupported`](../CRT/Representations/Summands/ProbeSupport.lean) | Equality modulo radical and finite support. |
+| [`localPoint, agree, descend_id, descend_comp, top_count, lost_shift`](../CRT/Representations/Summands/ActionResidue.lean) | Complex quotient and the forgotten shear shift. |
+| [`coverage, permitted, all_permitted`](../CRT/Representations/Summands/ProbePolicy.lean) | Joint subspace and ordered corrections. |
+
 ## Summands and ordered repairs
 
 [Mathematical account](../../docs/mathematics/incidence/summands.md) · [Evidence](../../docs/evidence/2026-12-17-summands.md)

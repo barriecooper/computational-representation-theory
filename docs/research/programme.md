@@ -32,6 +32,10 @@ Transfer the polynomial test to [principal exp-minus-log diagrams](../mathematic
 
 [Issue #318](https://github.com/barriecooper/computational-representation-theory/issues/318) tests this prediction. The [successive exact sequence](../mathematics/incidence/interface-defect.md) isolates the obstruction that only appears after the first match. The [polynomial comparison](../mathematics/eml/jet-matching.md) transfers the test, weighted repair and a nonsplit extension to analytic coefficients. A proposed next test is whether sections commuting with each generator separately can be replaced by a common section for the algebra of diagram endomorphisms. Require the generators to arise from the diagram comparison and test a common section by solving all intertwining equations together. A failure with individually split generators would distinguish the new obstruction from single-operator reflection.
 
+### From actions to diagram maps
+
+[Issue #331](https://github.com/barriecooper/computational-representation-theory/issues/331) tests [split probes](../mathematics/incidence/probe-reconstruction.md). Retaining every intertwiner recovers resolved actions, while passage to residue multiplicities can erase a nonzero operator. A proposed next test fixes a diagram functor and an intertwiner projector before computing the image on arrows. Compare membership in that image, existence of an idempotent lift and splitting by diagram maps. Stop at an obstruction or an explicit splitting. A linear combination in the image needs its own implementation test.
+
 ## Boolean observation and sharing
 
 [Chronological defect](../mathematics/boolean-sat/chronological-defect.md) tracks the quotient discarded by a quadratic observation. Each new high direction can amplify Walsh correlation by at most two. In the one-defect case, high operands can be removed even though high products can remain. The remaining question is when one choice of representative permits simultaneous wedge replacement.

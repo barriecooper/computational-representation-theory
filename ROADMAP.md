@@ -2,7 +2,7 @@
 
 ## Current priority
 
-[Issue #328](https://github.com/barriecooper/computational-representation-theory/issues/328) connects [diamond multiplicities and ordered repairs](docs/mathematics/incidence/summands.md). Next proposal for researcher review is to characterize which parameter-sharing constraints preserve independent correction by endpoint pairs. The unrestricted theorem identifies the reconstruction map to test. The second-order question from #326 remains open.
+[Issue #331](https://github.com/barriecooper/computational-representation-theory/issues/331) develops [reconstruction by probes](docs/mathematics/incidence/probe-reconstruction.md) from [#330’s ordered repairs](docs/mathematics/incidence/summands.md). A split identity recovers linear actions. Residues retain only maps modulo the radical. The joint policy determines whether all repairs survive. Proposed next test for researcher review is to lift an intertwiner projector through actual diagram morphisms and check its splitting there. The shear explains why vector-space splitting is insufficient. Keep the #326 second-order question open.
 
 [Issue #326](https://github.com/barriecooper/computational-representation-theory/issues/326) determines [repair at a rank change](docs/mathematics/incidence/repair-budget.md). Repeated parameter labels can preserve all limiting directions and still raise the sharp budget. Weak-edge repair reduces to the component graph. Next proposal for researcher review is to identify which second-order corrections remain accessible when the first variation vanishes. Quadratic contact shows why a first-order test can miss them.
 
