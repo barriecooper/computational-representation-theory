@@ -4,6 +4,8 @@ This topic studies typed constraints, how their solutions combine and when a spe
 
 [Relative Hodge comparison](relative-hodge.md) predicts the additional harmonic modes and squared error created by graph contraction and parameter sharing.
 
+[Counting summands](summands.md) recovers repeated diamonds from arrow equations and separates common-section repairs by ordered pairs of endpoint summands.
+
 ## Sharing and gluing
 
 [Interface defects](interface-defect.md) explain when local lifts survive several matching tests, which splittings respect signal actions and when weighted minima add.

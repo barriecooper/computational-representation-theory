@@ -14,6 +14,10 @@ Multiply two complex polynomials and keep the first $n$ coefficients, with $n\ge
 
 Each product can contribute to several outputs, but they must use the same stored products. Recording the coefficients that mix two groups of inputs gives one matrix per output. For [two matrices of even size with an invertible combination](incidence/regular-pencils.md), normalize that combination to the identity. The fewest products allowed by rank suffice exactly when the other matrix is diagonal in some basis with entries repeated in pairs. [Larger families](incidence/regular-pencils.md#the-generated-algebra) can pass every pairwise test and still fail together.
 
+## Which pieces occur repeatedly?
+
+A map into a computation can detect a subspace without exhibiting an independent piece. [Counting summands](incidence/summands.md) pairs maps in opposite directions to find copies of a four-register diagram and explains when repairs separate.
+
 ## Can a solution be extended or varied?
 
 The square of an input extends through zero even when a [recipe requiring its reciprocal](transformations/specialization-certification.md) fails there. Two optimal programs for the same output can also [respond differently to small changes](incidence/witness-coefficient-tangents.md).
