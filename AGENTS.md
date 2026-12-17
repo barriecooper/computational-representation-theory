@@ -73,4 +73,6 @@ Record the next-priority decision and rationale on the Issue even without a PR. 
 
 Before handover, verify that a fresh participant can recover the decisions, evidence, current state and unresolved work from the repository alone. Repair omissions or report any recording blocker and the intended destination.
 
+Once the researcher accepts the agreed scope, record the outcome and close the commissioned Issue. Follow the [commission closeout guidance](docs/contributing/README.md#closing-a-commission) to preserve new questions without extending the commission. This [decision](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7824918493) supersedes the practice of keeping accepted commissions open solely for follow-up questions.
+
 At closeout, check whether a substantive decision changed. Update the canonical topical guidance or roadmap, link the exact originating decision, and mark superseded policy as historical. Preserve research decisions and evidence. Release, licensing, visibility and distribution require separate researcher approval. [Release and rights decisions](docs/contributing/release-readiness.md)
