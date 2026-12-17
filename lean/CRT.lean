@@ -1,5 +1,7 @@
 module
 
+public import CRT.Algebraic.Deformation.GainBudget
+public import CRT.Algebraic.Deformation.GainBanks
 public import CRT.Algebraic.Affine.WeakGraph
 public import CRT.Algebraic.Deformation.Lifting.WeakPrice
 public import CRT.Algebraic.Deformation.Lifting.WeakRows

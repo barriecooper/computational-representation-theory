@@ -1,0 +1,87 @@
+module
+
+public import CRT.Algebraic.Deformation.Lifting.WeakPrice
+public import CRT.Algebraic.Deformation.PortJet
+
+/-! # Cancellation between three gain banks under an outer label tie -/
+
+@[expose] public section
+noncomputable section
+namespace Incidence.GainBanks
+open LinearMap Budget
+open scoped RealInnerProductSpace
+variable {U Z : Type} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+  [NormedAddCommGroup Z] [InnerProductSpace ℝ Z]
+
+
+abbrev Slots (V : Type) [NormedAddCommGroup V] := Pair V (Pair V V)
+
+def triple (a b c : U) : Slots U := WithLp.toLp 2 (a,WithLp.toLp 2 (b,c))
+
+def front : Slots U →ₗ[ℝ] U where
+  toFun x := x.fst + x.snd.fst
+  map_add' _ _ := by simp; abel
+  map_smul' _ _ := by simp [smul_add]
+
+def back : Slots U →ₗ[ℝ] U where
+  toFun x := x.snd.fst + x.snd.snd
+  map_add' _ _ := by simp; abel
+  map_smul' _ _ := by simp [smul_add]
+
+/-- Banks one and three use the same parameter vector. -/
+def labels : Fin 3 → Bool := fun i => decide (i = 1)
+
+def assign : (Bool → U) →ₗ[ℝ] Slots U where
+  toFun u := let v := PortJet.copy ℝ U labels u
+             triple (v 0) (v 1) (v 2)
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+
+abbrev shared (U : Type) [NormedAddCommGroup U] [InnerProductSpace ℝ U] :=
+  range (assign (U := U))
+
+theorem equality (x : Slots U) : x ∈ shared U ↔ x.fst = x.snd.snd := by
+  constructor
+  · rintro ⟨u,rfl⟩
+    rfl
+  intro h
+  refine ⟨fun i => if i then x.snd.fst else x.fst,?_⟩
+  change triple x.fst x.snd.fst x.fst = x
+  calc
+    _ = triple x.fst x.snd.fst x.snd.snd := congrArg (triple x.fst x.snd.fst) h
+    _ = x := rfl
+
+theorem unchanged : (shared U).map front = range front := by
+  refine le_antisymm (Relative.image_le _ _) ?_
+  rintro _ ⟨x,rfl⟩
+  exact ⟨triple (front x) 0 (front x),(equality _).mpr rfl,add_zero _⟩
+
+theorem cancel (x : shared U) : back x.val = front x.val := by
+  change x.val.snd.fst + x.val.snd.snd = x.val.fst + x.val.snd.fst
+  rw [(equality x.val).mp x.property,add_comm]
+
+theorem kernel_price (x : ker (front (U := U))) :
+    3 * ‖x.val‖ ^ 2 = 2 * ‖back x.val‖ ^ 2 + ‖(2 : ℝ) • x.val.snd.fst - x.val.snd.snd‖ ^ 2 := by
+  have h : x.val.fst + x.val.snd.fst = 0 := mem_ker.mp x.property
+  change 3 * ‖x.val‖ ^ 2 = 2 * ‖x.val.snd.fst + x.val.snd.snd‖ ^ 2 + _
+  rw [WithLp.prod_norm_sq_eq_of_L2,WithLp.prod_norm_sq_eq_of_L2,
+    eq_neg_of_add_eq_zero_left h,norm_neg,norm_add_sq_real,norm_sub_sq_real,
+    real_inner_smul_left,norm_smul,Real.norm_ofNat]
+  ring
+
+def optimal (y : U) : ker (front (U := U)) :=
+  ⟨triple (-((1 / 3 : ℝ) • y)) ((1 / 3 : ℝ) • y) ((2 / 3 : ℝ) • y),
+    mem_ker.mpr (neg_add_cancel _)⟩
+
+theorem realizes (y : U) : back (optimal y).val = y := by
+  change (1 / 3 : ℝ) • y + (2 / 3 : ℝ) • y = y
+  rw [← add_smul]
+  norm_num
+
+theorem optimal_price (y : U) : 3 * ‖(optimal y).val‖ ^ 2 = 2 * ‖y‖ ^ 2 := by
+  rw [kernel_price,realizes]
+  change _ + ‖(2 : ℝ) • ((1 / 3 : ℝ) • y) - (2 / 3 : ℝ) • y‖ ^ 2 = _
+  rw [smul_smul,show (2 : ℝ) * (1 / 3) = 2 / 3 by norm_num,sub_self,norm_zero]
+  ring
+
+end Incidence.GainBanks
