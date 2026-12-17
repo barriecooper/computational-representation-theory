@@ -1,5 +1,7 @@
 module
 
+public import CRT.Algebraic.Deformation.Lifting.WeakPrice
+public import CRT.Algebraic.Deformation.Lifting.WeakRows
 public import CRT.Algebraic.Deformation.Lifting.BudgetSharing
 public import CRT.Algebraic.Deformation.Lifting.BudgetThreshold
 public import CRT.Algebraic.Deformation.Lifting.BudgetLaw
