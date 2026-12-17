@@ -1,5 +1,6 @@
 module
 
+public import CRT.Algebraic.Deformation.GainPremium
 public import CRT.Examples.Representations.Unfolding.GainBudget
 public import CRT.Algebraic.Deformation.GainBudget
 public import CRT.Algebraic.Deformation.GainBanks

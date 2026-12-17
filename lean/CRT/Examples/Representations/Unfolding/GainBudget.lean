@@ -1,7 +1,7 @@
 module
 
 public import CRT.Examples.Representations.Unfolding.GainHodge
-public import CRT.Algebraic.Deformation.GainBudget
+public import CRT.Algebraic.Deformation.GainPremium
 
 /-! # Marked program with three output-rooted gain banks and a fixed weak channel -/
 
@@ -86,5 +86,11 @@ theorem comparison (y : Z) {R : ℝ} (hr : 0 < R) :
   intro target
   simp only [factors]
   exact ⟨free_limit C y hr,tied_limit C y hr⟩
+
+theorem adjacent_comparison (y : Z) {R : ℝ} (hr : 0 < R) :
+    Tendsto (fun t => tiedPrice (program k C t) (adjacent (Outputs n))
+      (WithLp.toLp 2 ((0 : Outputs n),y)) (R / |t|)) (𝓝[≠] 0) (𝓝 (value C y R)) := by
+  simp only [factors]
+  exact adjacent_limit C y hr
 
 end Incidence.SquareForest
