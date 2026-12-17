@@ -1,5 +1,8 @@
 module
 
+public import CRT.Representations.Summands.ProbeMatrices
+public import CRT.Representations.Summands.ProbeRadical
+public import CRT.Representations.Summands.ResidueProbe
 public import CRT.Representations.Summands.ShearProbes
 public import CRT.Representations.Summands.BrickRecovery
 public import CRT.Representations.Summands.ActionProbes
