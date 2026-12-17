@@ -1,5 +1,7 @@
 module
 
+public import CRT.Representations.Morphisms.MomentImage
+public import CRT.Representations.Morphisms.EventMoments
 public import CRT.Representations.Morphisms.PortProbeImage
 public import CRT.Representations.Morphisms.PortBoundary
 public import CRT.Representations.Morphisms.PortAverage
