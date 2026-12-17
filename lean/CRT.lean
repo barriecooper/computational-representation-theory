@@ -1,18 +1,19 @@
 module
 
-public import CRT.Representations.Summands.ActionResidue
-public import CRT.Representations.Summands.ProbePolicy
-public import CRT.Representations.Summands.ProbeMatrices
-public import CRT.Representations.Summands.ProbeRadical
-public import CRT.Representations.Summands.ResidueProbe
-public import CRT.Representations.Summands.ShearProbes
-public import CRT.Representations.Summands.BrickRecovery
 public import CRT.Representations.Summands.ActionProbes
-public import CRT.Representations.Summands.Reconstruction
+public import CRT.Representations.Summands.ActionResidue
+public import CRT.Representations.Summands.BrickRecovery
 public import CRT.Representations.Summands.ProbeCoend
 public import CRT.Representations.Summands.ProbeDensity
 public import CRT.Representations.Summands.ProbeImage
+public import CRT.Representations.Summands.ProbeMatrices
+public import CRT.Representations.Summands.ProbePolicy
+public import CRT.Representations.Summands.ProbeRadical
+public import CRT.Representations.Summands.ProbeSupport
 public import CRT.Representations.Summands.Probes
+public import CRT.Representations.Summands.Reconstruction
+public import CRT.Representations.Summands.ResidueProbe
+public import CRT.Representations.Summands.ShearProbes
 public import CRT.Algebraic.Affine.WeakGraph
 public import CRT.Algebraic.Deformation.GainBanks
 public import CRT.Algebraic.Deformation.GainBudget
