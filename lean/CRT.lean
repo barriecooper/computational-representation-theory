@@ -1,5 +1,8 @@
 module
 
+public import CRT.Representations.Summands.Reconstruction
+public import CRT.Representations.Summands.ProbeCoend
+public import CRT.Representations.Summands.ProbeDensity
 public import CRT.Representations.Summands.ProbeImage
 public import CRT.Representations.Summands.Probes
 public import CRT.Algebraic.Affine.WeakGraph
