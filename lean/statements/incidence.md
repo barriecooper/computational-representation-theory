@@ -15,6 +15,7 @@
 | [`fixed_reachable, rigid, reflects_idempotent, split`](../CRT/Representations/Morphisms/PortSplitting.lean) | Rigidity and actual splitting through fixed vertices. |
 | [`constant_rows, Twin.commutes, Twin.projector, Twin.nontrivial, Twin.outside, Twin.fold_splits`](../CRT/Representations/Morphisms/PortProjector.lean) | A genuine projector outside the span and a splitting fold. |
 | [`determined, row_or_zero, reachable_lift, imageRanking, observed_iff, Twin.recovered_without_lift`](../CRT/Representations/Morphisms/PortRecovery.lean) | Reachable coordinates, ranking and comparison with full action probes. |
+| [`average_span, average_boundary, average_port, average_projector, average_no_lift, isolated_control`](../CRT/Representations/Morphisms/PortAverage.lean) | Dot’s isolated swap gives an affine projector with no single lift. |
 
 ## Probe reconstruction
 

@@ -89,6 +89,18 @@ Every pullback maps one to one, hence every linear combination maps one to a **c
 
 For finite vertices over $\mathbb C$ the operators define an actual [simultaneous action](../../../lean/CRT/Representations/Summands/ActionProbes.lean). Use the full singleton probe given by the source action $Q$ of the linear map. The comparison sends $f$ to postcomposition by $f^*$ on probe maps. The split inverse of #332 recovers every intertwiner here. `observed_iff` and `recovered_without_lift` test membership of the **recovered family** in the substitution image. The presentation theorem likewise recovers arrows of its specified linear category. Bare substitutions need not even contain a zero map on functions. Free linearization enlarges the syntax and maps into the span tested above. Neither construction assigns an execution cost to a linear combination. Passing further to [residue matrices](probe-reconstruction.md#what-multiplicities-remember) forgets radical maps.
 
+## Between single maps and intertwiners
+
+[Dot’s observation relayed by the researcher](https://github.com/barriecooper/computational-representation-theory/issues/333#issuecomment-7813774191) also gives the path argument for endomorphisms above. For the complementary control adjoin two isolated nullary vertices to any diagram, leaving outputs and all old operands unchanged. Exchange them by a substitution $s$. Over $\mathbb C$ put
+
+```math
+T=\tfrac12 I+\tfrac12 s^*.
+```
+
+For any involutive substitution this is a projector, intertwines and fixes the output evaluations. The displayed coefficients sum to one, so it belongs to the affine hull. At a moved vertex its value on the indicator of that vertex is one half. Any single pullback would give zero or one. Lean checks the general involution test, span membership and the actual isolated swap.
+
+Thus single pullbacks can be strictly contained in the linear span **intersected with the output equations**, which can in turn be strictly contained in boundary-preserving intertwiners. Arbitrary linear combinations need not preserve outputs. Both strict inclusions hold on one diagram by adjoining the pair to the two edges and extending the deletion projector by the identity on the pair (paper deduction). The constant test still excludes this extended projector.
+
 **Limit of the constant test (paper deduction).** Take a leaf $l$ as sole output, two unreachable unary consumers $r,s$ of that same leaf and an isolated leaf $u$. Add to the identity the correction $x(r)-x(s)$ only at $u$, keeping the identity on all other coordinates. The correction annihilates the port image since the two consumers read the same leaf, and its image is killed by every port since $u$ is unused. The resulting map intertwines, preserves one and fixes the output. No combination of substitutions can send consumer coefficients to the row at $u$, since arity must be preserved. Thus the constant test is only a necessary span condition away from reachability.
 
 ## Classical inputs and further questions
