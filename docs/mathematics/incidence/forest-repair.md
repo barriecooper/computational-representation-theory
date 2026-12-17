@@ -30,6 +30,8 @@ $$
 
 [SquareLifts](../../../lean/CRT/Examples/Representations/Unfolding/SquareLifts.lean) checks both failure modes. At zero input and unit gain the first-order output vanishes, but a nonzero leading input $d$ over a domain forces output coefficient $d^2$ at order two even with free second-order inputs and gains. For two singular feedback components $x=x+x^2+b$, the same leading parameter zero allows arbitrary leading states. Independent second parameters cancel each negative square. A tied parameter works exactly when the squares agree. Here only the second parameters are tied, so the first states need not descend.
 
+The [budget comparison](repair-budget.md#three-actual-banks) uses the eliminated gain response with two different label maps on fixed slots. These are parameter policies. No decorated fold is inferred from the labels.
+
 ## Quantitative loss
 
 Use positive finite real row weights. Copying a coarse forcing by $j$ sums weights over its fibres on the coarse side. Let $J$ be the fine response, $L$ the tied response in fine coordinates and $\operatorname{im}L\subseteq\operatorname{im}J$. Let $r$ be the residual after optimal tied repair. [RepairGain](../../../lean/CRT/Algebraic/Deformation/RepairGain.lean) projects $r$ to a unique response $d$ in the fine image. It lies perpendicular to the tied image. The new residual is $r-d$ and
