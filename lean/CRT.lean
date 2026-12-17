@@ -1,5 +1,6 @@
 module
 
+public import CRT.Representations.Morphisms.PortAverage
 public import CRT.Representations.Morphisms.PortAction
 public import CRT.Representations.Morphisms.PortProjector
 public import CRT.Representations.Morphisms.PortRecovery
