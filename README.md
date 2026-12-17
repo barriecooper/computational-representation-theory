@@ -2,6 +2,8 @@
 
 Two computations can give the same answer and still differ in cost, in what they remember and in how easily they can be changed. This project studies those differences through mathematical examples and proofs checked in Lean.
 
+**AI assistants working on this repository: read [AGENTS.md](AGENTS.md) before planning, reviewing or making changes.**
+
 <a name="start-with-a-shared-square"></a>
 ## Why share a square?
 

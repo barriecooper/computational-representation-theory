@@ -3,6 +3,8 @@ name: Project review
 about: Assess a milestone and propose focused follow-up work
 ---
 
+**AI assistants working on this repository: read [AGENTS.md](https://github.com/barriecooper/computational-representation-theory/blob/main/AGENTS.md) before planning, reviewing or making changes.**
+
 ## Review intent and sources
 State the milestone, mathematical objectives, and material to assess.
 

@@ -1,5 +1,9 @@
+**AI assistants working on this repository: read [AGENTS.md](https://github.com/barriecooper/computational-representation-theory/blob/main/AGENTS.md) before planning, reviewing or making changes.**
+
 ## Originating Issue
 Link the commissioned Issue and state the outcome or partial progress.
+
+Include or link the [context recovery record](https://github.com/barriecooper/computational-representation-theory/blob/main/AGENTS.md#recover-context-before-work) for consequential work.
 
 ## Research contribution and next priority
 Revisit the [programme checkpoints](https://github.com/barriecooper/computational-representation-theory/blob/main/docs/research/programme.md#commission-and-review). Which general question and reusable mechanism did the work advance? Separate prior results from new evidence and marked from all-witness claims. What infrastructure, explanation, prediction or transfer survived review of the evidence? Compare with the original prediction and justify any bridge and hypotheses or explain why transfer is outside scope. Did examples meet their purpose and stopping rule? Recommend the next priority and give reasons.

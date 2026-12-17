@@ -3,6 +3,8 @@ name: Formalisation task
 about: Formalise a bounded mathematical result
 ---
 
+**AI assistants working on this repository: read [AGENTS.md](https://github.com/barriecooper/computational-representation-theory/blob/main/AGENTS.md) before planning, reviewing or making changes.**
+
 ## Mathematical intent and sources
 State the informal result, definitions, hypotheses, and relevant source locations.
 

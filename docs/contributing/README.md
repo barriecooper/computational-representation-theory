@@ -8,6 +8,8 @@ For Linux and Codex setup, cache maintenance and exact-revision checks, use the 
 
 For a new mathematical direction or formalisation, agree the model, scope and stopping conditions with the researcher in a bounded Issue. Link the Issue from the PR. Record exact commands and results, changed hypotheses, unresolved goals and the evidence for review. Use the repository’s Issue and PR templates where applicable. The researcher decides acceptance and merge. [Project requirements and reporting](../../AGENTS.md) · [Current priorities](../../ROADMAP.md)
 
+For consequential work, use the [context recovery record](../../AGENTS.md#recover-context-before-work). In independent review, follow its sources and compare the actual diff and decisions with the approved scope and evidence. Identify any discrepancy even if the author confirms reading the instructions.
+
 Apply the [programme checkpoints](../research/programme.md#commission-and-review) in the Issue and revisit them in independent review. Compare predictions with outcomes, check any claimed bridge and record the next priority and rationale at closeout. For exploratory work, name the uncertainty the investigation should resolve. For maintenance, explain which research activity benefits and mark irrelevant mathematical questions as such.
 
 Independent work can use a separate repository. The [same-pin source example](../../lean/README.md#use-a-module-from-another-lean-project) shows how to import a selected module when you have source access and permission. Access and redistribution rights are separate decisions. [Release readiness and rights](release-readiness.md)

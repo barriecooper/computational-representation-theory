@@ -3,6 +3,8 @@ name: Mathematical investigation
 about: Investigate a conjecture, obstruction, or missing lemma
 ---
 
+**AI assistants working on this repository: read [AGENTS.md](https://github.com/barriecooper/computational-representation-theory/blob/main/AGENTS.md) before planning, reviewing or making changes.**
+
 ## Mathematical intent and sources
 State the question, context, hypotheses, and relevant source locations.
 
