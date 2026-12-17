@@ -1,5 +1,13 @@
 module
 
+public import CRT.Representations.Morphisms.BinaryDefect
+public import CRT.Representations.Morphisms.BinaryEvents
+public import CRT.Representations.Morphisms.BinaryPorts
+public import CRT.Representations.Morphisms.BooleanChart
+public import CRT.Representations.Morphisms.EventMoments
+public import CRT.Representations.Morphisms.MedianImage
+public import CRT.Representations.Morphisms.MomentImage
+public import CRT.Representations.Morphisms.PairKeys
 public import CRT.Representations.Morphisms.PortProbeImage
 public import CRT.Representations.Morphisms.PortBoundary
 public import CRT.Representations.Morphisms.PortAverage
