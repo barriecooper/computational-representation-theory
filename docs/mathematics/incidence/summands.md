@@ -4,6 +4,8 @@ How many copies of a [four-register diamond](diamond-quiver-invariants.md) occur
 
 [Checked statements](../../../lean/statements/incidence.md#summands-and-ordered-repairs) · [Evidence and limits](../../evidence/2026-12-17-summands.md)
 
+[Reconstruction by probes](probe-reconstruction.md) derives brick evaluation from a balanced sum, makes the count functorial modulo the radical and tests tied corrections in the ordered coordinates.
+
 ## Read a diamond from arrow equations
 
 Write $D_a$ for the actual diamond at input one. Its arrows $0\to1$, $0\to2$, $1\to3$, $2\to3$ have weights $1,1,1,-a$. Keep this labeled quiver fixed. For any finite-dimensional representation $X$ of it, take bases $f_j:D_a\to X$ and $g_i:X\to D_a$ of the two intertwiner spaces. For example the first system has one vector $f_{j,v}(1)$ per vertex and equations
