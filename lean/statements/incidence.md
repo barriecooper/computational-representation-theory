@@ -8,7 +8,7 @@
 
 | Declarations | Scope |
 | --- | --- |
-| [`fullyFaithful`](../CRT/Representations/Summands/Probes.lean) | Recovery requires a resolved source. |
+| [`fullyFaithful`](../CRT/Representations/Summands/Probes.lean) | A resolved source suffices for recovery against any target. |
 | [`fixed_range, descent, columns, matrix`](../CRT/Representations/Summands/ProbeImage.lean) | Image and splitting test for resolved source and candidate. |
 | [`expand_apply, independent`](../CRT/Representations/Summands/ProbeDensity.lean) | Balanced expansion is independent of the resolution. |
 | [`descend, on_generators`](../CRT/Representations/Summands/ProbeCoend.lean) | Tensor quotient by every slide. |
