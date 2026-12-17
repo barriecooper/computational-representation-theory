@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import CRT.Algebraic.Deformation.Lifting.RankEscape
 
 /-! # Moving frames, gauge independence and a higher contact -/
@@ -53,5 +54,24 @@ theorem frame (B : K → U →ₗ[K] X) (L : U →ₗ[K] X)
     simp [slope_def_module]
   filter_upwards [variation (fun t => d.comp (B t)) (d.comp L) e] with t ht
   rwa [← LinearMap.range_comp,← LinearMap.range_comp]
+
+/-- An injective frame of lines tangent to the kernel of second projection.
+The response gains rank despite a zero derivative. -/
+theorem higher_contact :
+    let F := fun t : ℝ => (LinearMap.id : ℝ →ₗ[ℝ] ℝ).prod ((t * t) • LinearMap.id)
+    let A := fun t => (LinearMap.snd ℝ ℝ ℝ).comp (F t)
+    (∀ t, Function.Injective (F t)) ∧ (∀ u, HasDerivAt (fun t => A t u) 0 0) ∧
+      range (A 0) = ⊥ ∧ ∀ t ≠ 0, range (A t) = ⊤ := by
+  intro F A
+  refine ⟨fun _ _ _ e => congrArg Prod.fst e, ?_, ?_, ?_⟩
+  · intro u
+    have h := hasDerivAt_id' (0 : ℝ)
+    change HasDerivAt (fun t : ℝ => t * t * u) 0 0
+    simpa using (h.mul h).mul_const u
+  · exact range_eq_bot.mpr (LinearMap.ext fun u => show (0 : ℝ) * 0 * u = 0 by simp)
+  · intro t ht
+    apply range_eq_top.mpr
+    intro u
+    exact ⟨u / (t * t),mul_div_cancel₀ u (mul_ne_zero ht ht)⟩
 
 end Incidence.Relative
