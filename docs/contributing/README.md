@@ -44,6 +44,12 @@ See [verification by revision](../evidence/README.md#find-the-evidence) for the 
 
 For reuse in a formalisation template, trial a named claim and semantic-bridge record, an isolated audit fixture with both acceptance and rejection cases, and a check that a newly supplied source reaches the intended verification target. For the formalisation study, record tool-assisted proof checks, hypothesis review and independent reproduction as separate observations. Include a degenerate case and a known-negative example when the claim warrants them. These are proposals for separate review. Environment provenance remains tracked in [Issue #235](https://github.com/barriecooper/computational-representation-theory/issues/235).
 
+### Closing a commission
+
+When the researcher accepts the agreed scope, link the outcome, evidence and limitations on the originating Issue and close it. Distinguish unfinished commitments from questions raised by the results. Keep incomplete commitments visible and respect explicit holds until the researcher resolves them.
+
+For each new research question, link the existing thematic account or record the question there with its hypotheses, what remains unknown and a link back to the Issue. Use the roadmap to signal priorities and point to that account. Open a separate bounded commission when the researcher prioritises the work. Standing discussions can remain open. See the [researcher decision](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7824918493).
+
 ## Maintaining the reading routes
 
 The root README introduces the mathematical problem and offers first steps for a newcomer. Keep it understandable without project history. Put working instructions in [AGENTS.md](../../AGENTS.md), standing decision links in the [decision map](../../ROADMAP.md#current-decision-map) and the research trail in Issues, reviews and notebooks. When reviewing a change, check that each affected page still serves its intended reader. [Introduction brief](https://github.com/barriecooper/computational-representation-theory/issues/220) · [Document roles](https://github.com/barriecooper/computational-representation-theory/issues/222)
