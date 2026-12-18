@@ -1,0 +1,72 @@
+import CRT.Algebraic.Deformation.Results.SquareFold
+
+/- Does knowing every answer tell you how many products were stored?
+Ctrl-click sharedSquare and copiedSquare. Each push stores one product
+of affine forms. Register 0 is newest. The final push reads (0,0)
+in one program and (0,1) in the other. Unit labels a single readout. -/
+open Incidence.ProductWitnessQuiver Incidence.ProjectiveProductPrograms MvPolynomial
+namespace SharingLab
+
+#check sharedSquare
+#check copiedSquare
+#check copiedSquarePrefix_registers
+
+-- Read the product budget directly from the type, then count dense
+-- instruction gates before readout (including scalar work).
+def observe {n : ℕ} (p : TupleProgram 1 n Unit) : ℕ × ℕ :=
+  (n, p.program.instructionGates)
+
+theorem counts :
+    observe sharedSquare = (2,14) ∧ observe copiedSquare = (3,27) := by
+  constructor <;> rfl
+
+-- Complex coefficients make this a symbolic evaluator. Change x freely.
+theorem answers (x : ℂ) :
+    eval (fun _ => x) (sharedSquare.output ()) = x^4 ∧
+    eval (fun _ => x) (copiedSquare.output ()) = x^4 := by
+  rw [sharedSquare_output, copiedSquare_output]
+  simp
+
+-- Task: does the answer at 2 distinguish the programs?
+theorem atTwo :
+    eval (fun _ => 2) (copiedSquare.output ()) = 16 := by
+  rw [(answers 2).2]
+  norm_num
+
+-- Switch the readout to the first stored square and vary the input.
+theorem earlier (x : ℂ) :
+    eval (fun _ => x) (firstSquare.registers 0) = x^2 := by
+  rw [firstSquare_register]
+  simp
+
+-- Negative control: at 1 even the earlier square agrees. At 2 it fails.
+-- Try exponent 3 instead of 2. Which of these tests detects the edit?
+theorem probe :
+    eval (fun _ => 2) (sharedSquare.output ()) ≠ (2 : ℂ)^2 := by
+  rw [(answers 2).1]
+  norm_num
+
+/- Extension: could an entirely different one-product witness work?
+Use the degree bound on arbitrary affine readouts. This supplies a lower
+bound in this program model. Dense gates and elapsed time are separate. -/
+theorem tooSmall (p : TupleProgram 1 1 Unit) :
+    p.output () ≠ sharedSquare.output () := by
+  intro eq
+  have h : (p.output ()).totalDegree ≤ 2^1 :=
+    p.program.output_degree_le (p.readout ())
+  rw [eq, sharedSquare_output, totalDegree_X_pow] at h
+  norm_num at h
+
+-- Beyond values: inspect the opposite perturbations of the two copies.
+-- Their first-order contributions cancel. This does not identify states.
+#check squareDifference_output_blind
+#check squareFold_transfer
+
+#print axioms observe
+#print axioms counts
+#print axioms answers
+#print axioms atTwo
+#print axioms earlier
+#print axioms probe
+#print axioms tooSmall
+end SharingLab
