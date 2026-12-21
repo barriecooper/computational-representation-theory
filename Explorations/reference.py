@@ -72,8 +72,6 @@ for file in site.rglob("*.html"):
 inventory["omittedPageTargets"] = sorted(omissions)
 print(f"{len(omissions)} distinct unavailable page targets disabled")
 (site / "inventory.json").write_text(json.dumps(inventory, indent=2))
-cache = site / "declaration-data.js"
-cache.write_text(cache.read_text().replace('"declaration-data";', f'"declaration-data-{revision}-{mode}";'))
 
 pages = ["Sharing"] if mode == "sharing" else ["Sharing", "Cycle", "Diamond"]
 nav = " · ".join(f'<a href="{p}.html">{p}</a>' for p in pages)

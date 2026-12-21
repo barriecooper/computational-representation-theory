@@ -58,3 +58,13 @@ tar -C "$out/preview" -chzf "$out/crt-reference.tar.gz" computational-representa
 The inventory links each count to a module name and lists omitted modules and unavailable page targets. The postprocessor checks module pages, declaration anchors, source paths and line positions against local files, and compares names with doc-gen4's search index. Counts describe generated entries. Private helpers and every constant counted by the axiom audit need not have public documentation. Lean and dependency reference pages are outside the build. Missing import links are disabled. Remote font and typesetting requests are removed. Lean notation stays textual and TeX in comments may remain raw. Search covers the chapters, generated names and docstrings. It does not infer equivalent theorem statements.
 
 For the original measurements, controls and limitations see the [implementation report](https://github.com/barriecooper/computational-representation-theory/issues/348).
+
+## Why use the Lean editor for the changes?
+
+On Lean 4.36.0 the local language server sent the new replay counts after a single document change. This exercises the diagnostics behind Infoview. It does not test the VS Code interface. Keeping the calculations in small editable files lets you try incorrect answers without modifying the library. The reference and chapter text remain static.
+
+The [tooling discussion](https://github.com/barriecooper/computational-representation-theory/issues/243#issuecomment-7823039910) suggests three other routes. These comparisons concern fit and maintenance. None of the three was installed.
+
+- [Verso](https://github.com/leanprover/verso/tree/6674cf83c82a2c260bf5827d44e58f26568f7cbe) could check snippets inside the prose. The 4.36 release identified in the observer pilot would require a separate authoring build. Here you can change the actual lab and compare the result with the prediction, but the prose itself is not typechecked.
+- [Verso Blueprint](https://github.com/leanprover/verso-blueprint/tree/d9b96c1f54f3347213fd7aa34ae757eb8df77ab5) has a 4.36 port. A maintained dependency graph could connect the two diamond complexes. It would need informal nodes and links in addition to the declaration index.
+- [Lean Workbench](https://github.com/leanprover/lean-workbench) could remove local installation for readers. Its experimental multi-user server requires sandbox administration and toolchain provisioning. Compatibility with this checkout was not tested. Hosting is outside this local exercise.
