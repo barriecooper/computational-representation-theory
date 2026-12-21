@@ -2,13 +2,22 @@ module
 
 public import CRT.Execution.Observers.EventErasureCost
 
+/-!
+# Countdown packets
+
+Compare retained tags and payloads on a decreasing counter. Snapshot width
+controls producer work independently of the number of successful steps.
+-/
+
 @[expose] public section
 
 namespace Incidence.Instrumentation.EventErasure.Examples
 
+/-- Deferred list payload starting at the successor. -/
 @[noinline] def snapshot (start width : Nat) : List Nat :=
   List.range' start width
 
+/-- Stop at zero and otherwise consume one unit. -/
 def countdown : Nat → Option Nat
   | 0 => none
   | n + 1 => some n
@@ -20,20 +29,28 @@ def exampleProgram (width : Nat) : Program Nat (fun _ : Fin 2 => Nat) (fun _ => 
   first := fun _ s _ => s
   second := fun _ _ t => snapshot t width
 
+/-- A tagged optional scalar and optional snapshot. -/
 abbrev ExamplePacket := Packet (fun _ : Fin 2 => Nat) (fun _ => List Nat)
 
+/-- Retain every tag but neither payload. -/
 def occurrences : Support 2 := fun _ => ⟨true, false, false⟩
+/-- Retain the tag and source counter. -/
 def scalar : Support 2 := fun _ => ⟨true, true, false⟩
+/-- Retain the counter only for kind zero. -/
 def evenScalar : Support 2 := fun k => ⟨k == 0, true, false⟩
 
+/-- Count received packets. -/
 abbrev count : EventObserver ExamplePacket := ⟨Nat, 0, fun x _ => x + 1⟩
 
+/-- Accumulate retained source counters, treating absent fields as zero. -/
 abbrev sumScalar : EventObserver ExamplePacket :=
   ⟨Nat, 0, fun x e => x + e.first.getD 0⟩
 
+/-- Charge one unit for a scalar and the declared width for a snapshot. -/
 def weights (width : Nat) : Weights Nat 2 :=
   ⟨fun _ _ _ => 1, fun _ _ _ => width⟩
 
+/-- Six cost components of the complete countdown. -/
 theorem full_profile (width n : Nat) :
     (exampleProgram width).fullCost (weights width) n n =
       ⟨n, n, n, n * (1 + width), n, n⟩ := by
@@ -45,6 +62,7 @@ theorem full_profile (width n : Nat) :
     rw [ih]
     simp [Nat.succ_mul, Nat.add_comm]
 
+/-- Component counts when only tags are needed. -/
 theorem occurrence_profile (width n : Nat) :
     (exampleProgram width).specialisedCost occurrences (weights width) n n =
       ⟨n, n, 6 * n, 0, n, n⟩ := by
@@ -56,12 +74,14 @@ theorem occurrence_profile (width n : Nat) :
     rw [ih]
     simp [Cost.add, Nat.mul_succ, Nat.add_comm]
 
+/-- Total full-construction tariff for a complete countdown. -/
 theorem full_total (width n : Nat) :
     ((exampleProgram width).fullCost (weights width) n n).total = n * (width + 6) := by
   rw [full_profile]
   simp [Cost.total, Nat.mul_add]
   omega
 
+/-- Tag-only cost independent of snapshot width. -/
 theorem occurrence_total (width n : Nat) :
     ((exampleProgram width).specialisedCost occurrences (weights width) n n).total = 10 * n := by
   rw [occurrence_profile]
@@ -84,6 +104,7 @@ theorem compiled_occurrence_profile (width n incoming : Nat) :
   rw [Program.compileCosted_eq, Program.compile_correct, Program.run_correct,
     Program.compiledCost_nonempty _ _ _ (by decide), occurrence_profile]
 
+/-- The compiled tag counter incurs the stated total. -/
 theorem compiled_occurrence_total (width n incoming : Nat) :
     ((exampleProgram width).compileCosted occurrences (weights width) count n n incoming).2.total =
       10 * n := by

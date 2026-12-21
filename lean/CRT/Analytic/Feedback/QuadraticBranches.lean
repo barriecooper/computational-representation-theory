@@ -5,44 +5,61 @@ public import CRT.Analytic.Sections
 public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 import Mathlib.Tactic.LinearCombination
 
+/-!
+# Quadratic feedback in root coordinates
+
+Convert between equilibria and square roots of the discriminant to
+describe branch choices and their analytic continuation.
+-/
+
 @[expose] public section
 
 namespace Incidence.QuadraticFeedback
 
 open Complex Set
 
+/-- Input admitting this equilibrium for the given coefficient. -/
 def inputOf (a z : ℂ) : ℂ := z - a * z ^ 2
 
+/-- Square of the root coordinate at an equilibrium. -/
 def discriminant (a x : ℂ) : ℂ := 1 - 4 * a * x
 
+/-- Signed root coordinate of an equilibrium. -/
 def rootOf (a z : ℂ) : ℂ := 1 - 2 * a * z
 
+/-- Recover a branch value from a signed root for nonzero coefficient. -/
 noncomputable def branchOf (a q : ℂ) : ℂ := (1 - q) / (2 * a)
 
+/-- Invert the affine discriminant for nonzero coefficient. -/
 noncomputable def inputFromDiscriminant (a q : ℂ) : ℂ := (1 - q) / (4 * a)
 
+/-- The square forgets the sign and depends only on the input. -/
 theorem rootOf_sq (a z : ℂ) : rootOf a z ^ 2 = discriminant a (inputOf a z) := by
   unfold rootOf discriminant inputOf
   ring
 
+/-- Recover the chosen root on a parametrised branch. -/
 theorem rootOf_branchOf {a : ℂ} (ha : a ≠ 0) (q : ℂ) :
     rootOf a (branchOf a q) = q := by
   unfold rootOf branchOf
   field_simp
   ring
 
+/-- Recover the original equilibrium in branch coordinates. -/
 theorem branchOf_rootOf {a : ℂ} (ha : a ≠ 0) (z : ℂ) :
     branchOf a (rootOf a z) = z := by
   unfold rootOf branchOf
   field_simp
   ring
 
+/-- The input parametrisation has the specified discriminant. -/
 theorem discriminant_inputFrom {a : ℂ} (ha : a ≠ 0) (q : ℂ) :
     discriminant a (inputFromDiscriminant a q) = q := by
   unfold discriminant inputFromDiscriminant
   field_simp
   ring
 
+/-- The square constraint characterises equilibria. -/
 theorem root_equation_iff {a x z : ℂ} (ha : a ≠ 0) :
     rootOf a z ^ 2 = discriminant a x ↔ inputOf a z = x := by
   rw [rootOf_sq]
@@ -62,6 +79,7 @@ theorem double_cover_branch {a : ℂ} (ha : a ≠ 0) (t : ℂ) :
   apply (root_equation_iff ha).mp
   rw [rootOf_branchOf ha, discriminant_inputFrom ha]
 
+/-- Opposite nonzero roots yield distinct states over one input. -/
 theorem double_cover_opposite_states {a t : ℂ} (ha : a ≠ 0) (ht : t ≠ 0) :
     inputOf a (branchOf a t) = inputOf a (branchOf a (-t)) ∧
       branchOf a t ≠ branchOf a (-t) := by

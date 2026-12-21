@@ -2,6 +2,13 @@ module
 
 public import CRT.Execution.Observers.EventErasure
 
+/-!
+# Accounting for selective event construction
+
+Separate producer work from dispatch and observer invocation. The source
+tariff counts explicit operations and makes no wall-clock prediction.
+-/
+
 @[expose] public section
 
 namespace Incidence.Instrumentation.EventErasure
@@ -17,6 +24,7 @@ structure Cost where
   packets : Nat := 0
   deriving Repr, DecidableEq
 
+/-- Combine component charges across consecutive operations. -/
 def Cost.add (a b : Cost) : Cost :=
   ⟨a.tests + b.tests, a.transitions + b.transitions, a.selection + b.selection,
    a.payload + b.payload, a.updates + b.updates, a.packets + b.packets⟩
@@ -26,19 +34,23 @@ Producer weights already express the caller's corresponding work units. -/
 def Cost.total (c : Cost) : Nat :=
   c.tests + c.transitions + c.selection + c.payload + c.updates + c.packets
 
+/-- Total charge excluding payload production. -/
 def Cost.overhead (c : Cost) : Nat :=
   c.tests + c.transitions + c.selection + c.updates + c.packets
 
+/-- Compare implementations after accounting for selection work. -/
 theorem Cost.total_lt_of_savings (full reduced : Cost)
     (h : reduced.overhead + reduced.payload < full.overhead + full.payload) :
     reduced.total < full.total := by
   simp only [Cost.overhead, Cost.total] at *
   omega
 
+/-- Producer costs indexed by kind and both endpoints. -/
 structure Weights (S : Type) (n : Nat) where
   first : Fin n → S → S → Nat
   second : Fin n → S → S → Nat
 
+/-- Charge only fields actually requested at a retained occurrence. -/
 def Mask.payload (m : Mask) (first second : Nat) : Nat :=
   if m.occurrence then (if m.first then first else 0) + (if m.second then second else 0) else 0
 
@@ -128,6 +140,7 @@ def executionCost (next : S → Option S) (charge : S → S → Cost) :
     | some t => ({ tests := 1, transitions := 1 } : Cost).add
         ((charge s t).add (executionCost next charge fuel t))
 
+/-- Execution profile for the selected producers and dispatches. -/
 def specialisedCost (p : Program S A B) (need : Support n) (w : Weights S n) :
     Nat → S → Cost :=
   executionCost p.next fun s t =>

@@ -25,11 +25,13 @@ structure Mask where
   first : Bool
   second : Bool
 
+/-- Assign a retention mask to each event kind. -/
 abbrev Support (kinds : Nat) := Fin kinds → Mask
 
 namespace Support
 
 def empty : Support n := fun _ => ⟨false, false, false⟩
+/-- Retain every occurrence and both fields. -/
 def full : Support n := fun _ => ⟨true, true, true⟩
 
 def union (a b : Support n) : Support n := fun k =>
@@ -124,6 +126,7 @@ structure Packet {n : Nat} (A B : Fin n → Type) where
 
 variable {n : Nat} {A B : Fin n → Type}
 
+/-- Drop excluded occurrences and clear unrequested fields of retained packets. -/
 def Packet.project (need : Support n) (p : Packet A B) : Option (Packet A B) :=
   let m := need p.kind
   if m.occurrence then
@@ -170,11 +173,13 @@ structure Program (S : Type) {n : Nat} (A B : Fin n → Type) where
 
 namespace Program
 
+/-- Construct exactly the fields selected by the two flags. -/
 @[inline] def packet (p : Program S A B) (k : Fin n) (s t : S)
     (first second : Bool) : Packet A B :=
   ⟨k, if first then some (p.first k s t) else none,
       if second then some (p.second k s t) else none⟩
 
+/-- Emit both fields after every successful step. -/
 def full (p : Program S A B) : StagedStep S (Packet A B) :=
   ⟨p.next, fun s t => p.packet (p.kind s t) s t true true⟩
 
@@ -185,13 +190,16 @@ def emit (p : Program S A B) (need : Support n) (s t : S) : Option (Packet A B) 
   let m := need k
   if m.occurrence then some (p.packet k s t m.first m.second) else none
 
+/-- Selective emission equals projection of the full packet. -/
 theorem emit_correct (p : Program S A B) (need : Support n) (s t : S) :
     p.emit need s t = (p.full.emit s t).project need := rfl
 
+/-- Package the projection law for the staged step. -/
 def specialise (p : Program S A B) (need : Support n) :
     p.full.Projection (Packet.project need) :=
   ⟨p.emit need, fun s t _ => p.emit_correct need s t⟩
 
+/-- Accumulate the observer across selectively emitted packets. -/
 def run (p : Program S A B) (need : Support n) (o : EventObserver (Packet A B))
     (fuel : Nat) (s : S) (x : o.State) : S × o.State :=
   let step := fun s => (p.next s).map (fun t => (t, p.emit need s t))

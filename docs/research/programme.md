@@ -86,6 +86,11 @@ research proposal. These tests follow the [researcher's priorities](https://gith
    payload-sensitive observer and on two feedback branches with equal
    square readout. A separating continuation refutes equivalence of those
    states even if their present answers match.
+   **Outcome.** [Charged residuals and linear repair](../mathematics/incidence/feedback.md#which-data-must-survive-a-charged-step)
+   prove the prediction with cancellation for issued increments. Erasure
+   can preserve a sum while changing price. A branch permission can
+   distinguish equal squares. Linear packets can require full dimension
+   for just two behaviours.
 4. **Price the pivot.** Predict linear many rational checks suffice by
    validating only against the first nonzero pivot, rejecting the all-zero
    case. Compare to the all-pairs validator on inconsistent readings too.
