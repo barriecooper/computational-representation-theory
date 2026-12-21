@@ -15,6 +15,8 @@ Distinguish infrastructure, explanation, prediction and transfer as relevant. Se
 ## Acceptance criteria
 Describe semantic fidelity, expected deliverables, and verification and proof-integrity checks.
 
+Include [Lean documentation](https://github.com/barriecooper/computational-representation-theory/blob/main/docs/contributing/README.md#lean-documentation) with new code. Identify the direct CRT dependencies whose missing introductions or declaration docstrings should be supplied alongside it.
+
 ## Dependencies and prior reports
 Link relevant issues, libraries, and attempts. Describe what has changed since any prior failure.
 

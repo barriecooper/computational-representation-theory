@@ -27,6 +27,15 @@ Apply these checks in proportion to the claim and record the outcome at the revi
 
 [Applied reviews of quadratic cost, W and marked tangents](../evidence/README.md#semantic-review-of-three-checked-results) · [Verification coverage and limits](#lean-assurance-coverage) · [Research motivation](https://github.com/barriecooper/computational-representation-theory/issues/231)
 
+### Lean documentation
+
+Write documentation in the defining Lean file in the same PR as the code. A reader arriving through search should be able to understand a result without reading its commission.
+
+- Give each new Lean file a `/-! … -/` introduction after the imports. Explain the question, conventions, main results and how to start using the module. For an import index or executable, explain its role and entry point.
+- Place `/-- … -/` docstrings on new public definitions, structures, classes, instances and results. Explain the meaning of the objects, significant hypotheses and limits of the conclusion. Give a small example when it clarifies usage. Distinguish a bound for a chosen implementation from a minimum over all witnesses. Avoid paraphrasing the type. Document non-obvious private arguments where they occur. Generated declarations do not need duplicate prose.
+- Inspect the existing CRT modules directly used by the argument. Add missing introductions and document the definitions and lemmas a reader needs to follow it. Keep these edits local to the dependency path, preserve existing statements and proofs, and leave third-party sources alone. Record broader gaps on the originating Issue.
+- In review, compare the prose with the Lean statements and inspect representative generated pages or Infoview hovers. Check a search starting from the mathematical idea and follow a source link. Report what was tested, any unavailable checks and any exceptions. See the [reference guide](reference.md) and [researcher decision](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7921179195).
+
 ### Lean assurance coverage
 
 | Surface | Check and boundary |
