@@ -3,7 +3,12 @@ module
 public import CRT.Algebraic.Deformation.Lifting.RelativeSequence
 public import CRT.Algebraic.Deformation.Lifting.OrthogonalReconstruction
 
-/-! # Orthogonal realization and the exact price of losing boundaries -/
+/-! # Orthogonal realization and the exact price of losing boundaries
+
+Restrict admissible corrections to a subspace while keeping the observation space and its
+inner product fixed. A direction once correctable can now contribute to the residual. Its
+contribution is orthogonal to the old residual, which makes the squared prices additive.
+-/
 
 @[expose] public section
 noncomputable section
@@ -13,6 +18,8 @@ open scoped InnerProductSpace
 variable {K X Y : Type} [RCLike K] [AddCommGroup X] [Module K X] [NormedAddCommGroup Y] [InnerProductSpace K Y]
   [FiniteDimensional K Y] (d : X →ₗ[K] Y) (S : Submodule K X)
 
+/-- For nested response spaces split the smaller space's residual into the old residual and the
+lost component. Nesting and a common metric make these terms orthogonal. -/
 theorem nested {U V : Submodule K Y} (h : U ≤ V) (y : Y) :
     Uᗮ.starProjection y = Vᗮ.starProjection y + (V ⊓ Uᗮ).starProjection y := by
   have a : V.starProjection y - U.starProjection y ∈ Uᗮ := by
@@ -41,6 +48,8 @@ theorem nested_cost {U V : Submodule K Y} (h : U ≤ V) (y : Y) :
 
 abbrev extra := range d ⊓ (S.map d)ᗮ
 
+/-- Project a response to the part of the unrestricted range perpendicular to the restricted
+range. The result isolates the extra obstruction created by restriction. -/
 def signal : X →ₗ[K] extra d S := (extra d S).orthogonalProjectionOnto.toLinearMap.comp d
 
 theorem signal_apply (x : X) : (signal d S x).val = (S.map d)ᗮ.starProjection (d x) := by
@@ -48,6 +57,8 @@ theorem signal_apply (x : X) : (signal d S x).val = (S.map d)ᗮ.starProjection 
     (range d).starProjection_eq_self_iff.mpr (mem_range_self d x),sub_self,zero_add]
   rfl
 
+/-- A correction is invisible to the extra obstruction exactly when an allowed correction has the
+same response. Their difference lies in the original kernel. -/
 theorem signal_ker : ker (signal d S) = S ⊔ ker d := by
   ext x
   rw [mem_ker,← lost,← Subtype.val_inj,signal_apply,Submodule.starProjection_orthogonal_val]
@@ -60,17 +71,24 @@ theorem signal_onto : Function.Surjective (signal d S) := by
   exact ⟨x,Subtype.ext (by rw [signal_apply,e]
                            exact Submodule.starProjection_eq_self_iff.mpr y.property.2)⟩
 
+/-- Relative Hodge comparison identifies the extra observed component with input directions
+modulo both admissible corrections and null directions. This linear equivalence does not
+assert preservation of input costs. -/
 def realize : (X ⧸ (S ⊔ ker d)) ≃ₗ[K] extra d S :=
   (Submodule.quotEquivOfEq _ _ (signal_ker d S).symm).trans
     ((signal d S).quotKerEquivOfSurjective (signal_onto d S))
 
 theorem realize_apply (x : X) : realize d S ((S ⊔ ker d).mkQ x) = signal d S x := rfl
 
+/-- The increase in squared residual is the squared projection onto the lost response directions.
+The target and observation norm are fixed throughout the comparison. -/
 theorem price (y : Y) :
     ‖(S.map d)ᗮ.starProjection y‖^2 =
       ‖(range d)ᗮ.starProjection y‖^2 + ‖(extra d S).starProjection y‖^2 :=
   nested_cost (image_le d S) y
 
+/-- All response directions survive exactly when every input is admissible up to a kernel vector.
+A replacement input may still require a larger norm. -/
 theorem preserved : extra d S = ⊥ ↔ S ⊔ ker d = ⊤ := by
   rw [← signal_ker,ker_eq_top]
   constructor

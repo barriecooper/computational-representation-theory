@@ -5,3 +5,6 @@
   body main { overflow-wrap: anywhere; padding-inline: .6rem; }
   body .decl > div, body main pre { overflow-x: auto; }
 }
+a[aria-disabled="true"] { color: inherit; opacity: .8; cursor: help; }
+.route { padding-block: .6rem; border-bottom: 1px solid currentColor; }
+.route a { margin-inline-end: .4rem; }

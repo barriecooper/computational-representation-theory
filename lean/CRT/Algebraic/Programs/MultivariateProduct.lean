@@ -4,6 +4,16 @@ public import CRT.Analytic.MEL.MultivariateAugmentation
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.Algebra.MvPolynomial.Degrees
 
+/-!
+# Paying once for a reusable product
+
+A program with `r` inputs and `n` products can read every earlier register when forming the
+next two factors. Reusing a register costs no extra product. In the Sharing experiment one
+square supplies both inputs to the next multiplication. Compare the separate dense arithmetic
+charge in `Program.instructionGates` with the degree obstruction in
+`Program.output_degree_le`.
+-/
+
 @[expose] public section
 
 namespace Incidence.MELMultivariateArithmetic
@@ -39,17 +49,23 @@ inductive Program (r : ℕ) : ℕ → Type
   | empty : Program r 0
   | push : Program r n → AffineForm r n → AffineForm r n → Program r (n + 1)
 
+/-- The polynomial state after the last push, newest register first. Reading the same index twice
+shares its construction. Equal polynomials at distinct indices still occupy two slots. -/
 noncomputable def Program.registers : Program r n → Fin n → Polynomials r
   | .empty => Fin.elim0
   | .push prev left right =>
     Fin.cons (left.eval prev.registers * right.eval prev.registers) prev.registers
 
+/-- Read an affine combination of the constant, inputs and stored products. Allowing another
+multiplication here would change the budget in the degree bound. -/
 noncomputable def Program.output (p : Program r n) (f : AffineForm r n) : Polynomials r :=
   f.eval p.registers
 
 noncomputable def Program.span (p : Program r n) : Submodule ℂ (Polynomials r) :=
   Submodule.span ℂ (Set.range (basis p.registers))
 
+/-- Exactly the elements of the stored span can be read without another product. Membership
+supplies readout coefficients for this particular register bank. -/
 theorem Program.mem_span_iff (p : Program r n) (y : Polynomials r) :
     y ∈ p.span ↔ ∃ f : AffineForm r n, p.output f = y :=
   Submodule.mem_span_range_iff_exists_fun ℂ
@@ -133,6 +149,8 @@ theorem Program.gates_with_output (p : Program r n) :
     _ = (p.instructionGates + n) + (n + 2 * r) := by ring
     _ = _ := by rw [h]; ring
 
+/-- An affine read cannot raise a common degree bound once it covers the original variables. The
+premise `1 ≤ d` accounts for those variables even with no stored products. -/
 theorem AffineForm.degree_le {d : ℕ} (f : AffineForm r n)
     (rs : Fin n → Polynomials r) (hd : 1 ≤ d) (hr : ∀ i, (rs i).totalDegree ≤ d) :
     (f.eval rs).totalDegree ≤ d := by
@@ -144,6 +162,8 @@ theorem AffineForm.degree_le {d : ℕ} (f : AffineForm r n)
   · simpa [basis, MvPolynomial.totalDegree_X] using hd
   · simpa [basis] using hr j
 
+/-- At a push each factor has the preceding degree bound. Multiplication adds the two bounds, so
+the worst possible degree doubles at each step. -/
 theorem Program.register_degree_le (p : Program r n) (i : Fin n) :
     (p.registers i).totalDegree ≤ 2 ^ n := by
   induction p with
@@ -157,6 +177,10 @@ theorem Program.register_degree_le (p : Program r n) (i : Fin n) :
     · simp only [registers, Fin.cons_succ]
       exact (ih j).trans (Nat.pow_le_pow_right (by decide) (Nat.le_succ _))
 
+/-- A lower bound across all witnesses in the shared product model. With one product even an
+arbitrary affine readout has degree at most two. Computing the fourth power therefore
+requires at least two products. This argument does not bound the dense gate count of an
+optimal implementation. -/
 theorem Program.output_degree_le (p : Program r n) (f : AffineForm r n) :
     (p.output f).totalDegree ≤ 2 ^ n :=
   f.degree_le p.registers (by exact Nat.one_le_pow _ _ (by decide)) p.register_degree_le

@@ -2,7 +2,12 @@ module
 
 public import CRT.Representations.Summands.Blocks
 
-/-! # The complex residue and the radical composition test -/
+/-! # The complex residue and the radical composition test
+
+To look for a copy of W inside X, send W into X and test all ways back. Composition lands in
+the endomorphisms of W. For an indecomposable complex W the normalized trace detects
+invertibility there. Its rank pairing discards directions that cannot split off a copy.
+-/
 
 @[expose] public section
 noncomputable section
@@ -12,6 +17,8 @@ variable {I : Type} {W X Y : Rep I}
 
 theorem one_map (W : Rep I) : (1 : End ℂ W.V) ∈ Hom W W := fun _ _ => rfl
 
+/-- For a commuting nonunit, high powers split the space into stable kernel and range.
+Indecomposability rules out both a surviving invertible part and a nontrivial split. -/
 theorem fitting (h : Indecomp W) {f : End ℂ W.V} (m : f ∈ Hom W W)
     (u : ¬ IsUnit f) : IsNilpotent f := by
   obtain ⟨n,c,t⟩ := (f.eventually_isCompl_ker_pow_range_pow.and
@@ -25,6 +32,8 @@ theorem fitting (h : Indecomp W) {f : End ℂ W.V} (m : f ∈ Hom W W)
   · exact (u ((isUnit_pow_iff t.ne').mp ((isUnit_iff_ker_eq_bot _).mpr e))).elim
   · exact ⟨n,range_eq_bot.mp e⟩
 
+/-- Normalized trace on endomorphisms of W. The normalization makes the identity worth one for
+nonzero W. Multiplicativity below uses much more than linearity of trace. -/
 def res (W : Rep I) : End ℂ W.V →ₗ[ℂ] ℂ :=
   (finrank ℂ W.V : ℂ)⁻¹ • (Matrix.traceLinearMap _ ℂ ℂ).comp
     (toMatrixAlgEquiv (Module.finBasis ℂ W.V)).toLinearMap
@@ -53,6 +62,8 @@ theorem res_zero (h : Indecomp W) {f : End ℂ W.V} (m : f ∈ Hom W W) :
   rw [map_sub,z,map_smul,res_one h,smul_eq_mul,mul_one,zero_sub,neg_eq_zero] at e
   simpa [e] using ha
 
+/-- The residue multiplies on endomorphisms commuting with all actions of an indecomposable. For
+arbitrary matrices normalized trace need not multiply. -/
 theorem res_mul (h : Indecomp W) {f g : End ℂ W.V} (m : f ∈ Hom W W)
     (n : g ∈ Hom W W) : res W (f * g) = res W f * res W g := by
   have a := (Hom W W).sub_mem n ((Hom W W).smul_mem (res W g) (one_map W))
@@ -66,6 +77,8 @@ theorem res_mul (h : Indecomp W) {f g : End ℂ W.V} (m : f ∈ Hom W W)
   rw [mul_sub,mul_smul_comm,mul_one,map_sub,map_smul,smul_eq_mul,sub_eq_zero,mul_comm] at e
   exact e
 
+/-- Pair an incoming intertwiner with every return map by taking the residue of the round trip. A
+single unsuccessful return map cannot certify invisibility. -/
 def pairing (W X : Rep I) : Hom W X →ₗ[ℂ] (Hom X W →ₗ[ℂ] ℂ) where
   toFun f :=
     { toFun := fun g => res W (g.val.comp f.val)
@@ -74,6 +87,8 @@ def pairing (W X : Rep I) : Hom W X →ₗ[ℂ] (Hom X W →ₗ[ℂ] ℂ) where
   map_add' := by intro f k; ext g; simp [comp_add]
   map_smul' := by intro a f; ext g; simp [comp_smul]
 
+/-- The rank of the composition pairing. For indecomposable W this detects copies without
+choosing a decomposition of X in advance. -/
 def mult (W X : Rep I) := finrank ℂ (range (pairing W X))
 
 theorem inverse_map {f : End ℂ W.V} (m : f ∈ Hom W W) (u : IsUnit f) :
@@ -87,6 +102,8 @@ theorem inverse_map {f : End ℂ W.V} (m : f ∈ Hom W W) (u : IsUnit f) :
   rw [e.apply_symm_apply,m i]
   exact congrArg (W.act i) (e.apply_symm_apply x).symm
 
+/-- For indecomposable W, vanishing against all return maps means exactly that the proposed
+inclusion has no intertwining left inverse. Injectivity alone would not give a splitting. -/
 theorem radical (h : Indecomp W) (f : Hom W X) :
     f ∈ ker (pairing W X) ↔ ¬ ∃ g ∈ Hom X W, ∀ x, g (f.val x) = x := by
   rw [mem_ker]

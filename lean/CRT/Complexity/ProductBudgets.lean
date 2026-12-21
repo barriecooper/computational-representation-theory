@@ -4,6 +4,14 @@ public import CRT.Complexity.QuantitativeEscape
 public import CRT.Algebraic.Deformation.Lifting.ExactImage
 public import CRT.Algebraic.Deformation.Replay
 
+/-!
+# Padding without changing the answer
+
+Adding unused products raises the stored count without changing the output tuple. This gives
+a control for interpreting escape loci. A large marked implementation can have an observable
+with a cheap alternative.
+-/
+
 @[expose] public section
 
 namespace Incidence.ProductWitnessTangent
@@ -21,6 +29,8 @@ def padBy : (k : ℕ) → TupleProgram r t ι → TupleProgram r (t + k) ι
   | 0, p => p
   | k + 1, p => padProgram (padBy k p)
 
+/-- Iterate unused product insertion while transporting all readout indices. Every output
+polynomial is preserved, regardless of how many slots are appended. -/
 theorem padBy_output (k : ℕ) (p : TupleProgram r t ι) : (padBy k p).output = p.output := by
   induction k with
   | zero => rfl

@@ -2,7 +2,12 @@ module
 
 public import CRT.Representations.Morphisms.TableDual
 
-/-! # Testing tables by squarefree expansion in global bit coordinates -/
+/-! # Testing tables by squarefree expansion in global bit coordinates
+
+On a finite bit cube each coordinate is idempotent as a function. Squarefree monomials test
+subsets of the active coordinates. This description works in characteristic two, where the
+two possible signs cannot distinguish a bit.
+-/
 
 @[expose] public section
 noncomputable section
@@ -18,6 +23,8 @@ def polynomial (k : Type) [Field k] (e : S ≃ Set V) :
   (LinearEquiv.ofBijective lower ⟨lower_inj,lower_onto⟩).trans
     (LinearEquiv.funCongrLeft k k e)
 
+/-- The monomial for U is one exactly when every bit in U is active. The empty subset gives the
+constant test. -/
 def mono (k : Type) [Field k] (e : S ≃ Set V) (U : Set V) (s : S) : k :=
   if U ⊆ e s then 1 else 0
 
@@ -94,6 +101,9 @@ theorem local_bijective [∀ i, Finite (A i)] (d : ∀ i, Y i ≃ Set (A i)) :
   rw [localMom,compose,identity ((d u.1) ∘ (d u.1).symm) (fun x => (d u.1).apply_symm_apply x)]
   exact hm u.1 u.2
 
+/-- Marginal rank is the dimension of the span of the pulled-back local products. Count
+independent functions rather than their formal labels, since products from different
+observations may coincide. -/
 theorem product_rank (r : ∀ i, S → Y i) (d : ∀ i, Y i ≃ Set (A i)) :
     finrank k (LinearMap.range (marginal (k := k) r)) =
       finrank k (Submodule.span k (Set.range (products r d k))) := by
@@ -107,6 +117,8 @@ theorem product_rank (r : ∀ i, S → Y i) (d : ∀ i, Y i ≃ Set (A i)) :
   rw [Nat.add_right_cancel (a.trans (test (products r d k)).finrank_range_add_finrank_ker.symm),
     test_rank]
 
+/-- Expand the same product tests in squarefree coordinates on the global cube. Their span
+retains the rank without dividing by two or assuming that signs form a basis. -/
 theorem moment_rank :
     finrank k (LinearMap.range (marginal (k := k) r)) =
       finrank k (Submodule.span k (Set.range (expand r d k e))) := by

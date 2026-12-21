@@ -6,6 +6,14 @@ import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Data.Finset.NatAntidiagonal
 
+/-!
+# Sharing across outputs
+
+Fix the register bank before choosing the output forms. The cost counts the products in that
+single bank even when many outputs use one register. The common span condition below explains
+why optimizing each coordinate separately can miss sharing.
+-/
+
 @[expose] public section
 
 namespace Incidence.ProjectiveProductPrograms
@@ -19,9 +27,13 @@ structure TupleProgram (r t : ℕ) (ι : Type) where
   program : Program r t
   readout : ι → AffineForm r t
 
+/-- Read coordinate `i` from the common bank. In Sharing the output type has one element, so the
+two programs can agree on every readout position even with different bank sizes. -/
 noncomputable def TupleProgram.output (p : TupleProgram r t ι) (i : ι) : Polynomials r :=
   p.program.output (p.readout i)
 
+/-- Each requested polynomial may use its own affine coefficients. Requiring membership in one
+and the same span is what permits a simultaneous realization at the given product budget. -/
 theorem tuple_of_mem_span (p : Program r t) (F : ι → Polynomials r)
     (h : ∀ i, F i ∈ p.span) : ∃ q : TupleProgram r t ι, q.output = F := by
   classical

@@ -2,6 +2,14 @@ module
 
 public import CRT.Complexity.QuantitativeEscape
 
+/-!
+# What a local budget buys
+
+A point may have several admissible witnesses on different neighbourhoods. The budget region
+records where one can be chosen locally. Compactness gives a finite list of patches, leaving
+their compatibility and the price of dispatch to separate arguments.
+-/
+
 @[expose] public section
 
 namespace Incidence.WitnessClass
@@ -27,6 +35,8 @@ theorem isOpen_budgetRegion (U : Set A) (f : A → B) (k : ℕ) :
 theorem budgetRegion_subset (k : ℕ) : C.budgetRegion U f k ⊆ U :=
   fun _ ⟨N, _⟩ => N.property.2.2 N.property.2.1
 
+/-- Membership tests the least local cost against a finite budget. An unavailable local witness
+has infinite cost and belongs to none of these regions. -/
 theorem budgetRegion_eq_pointCost_sublevel (U : Set A) (f : A → B) (k : ℕ) :
     C.budgetRegion U f k = {x | C.pointCost U f x ≤ (k : ℕ∞)} :=
   Set.ext fun _ => C.pointCost_le_iff.symm
@@ -63,7 +73,8 @@ theorem pointCost_restrict_open (hV : IsOpen V) (hVU : V ⊆ U) {x : A} (hx : x 
   exact and_iff_right hx
 
 /-- Compact sets of points with budget k admit a finite cover by actual
-budget-k witness domains. Each member has its own witness. -/
+budget-k witness domains. Each member has its own witness. No compatibility on
+overlaps or cost of finding an applicable patch follows from compactness. -/
 theorem compact_budget_cover {K : Set A} (hK : IsCompact K) (k : ℕ) :
     K ⊆ C.budgetRegion U f k ↔
       ∃ (N : ℕ) (D : Fin N → Set A), K ⊆ ⋃ j, D j ∧

@@ -1,0 +1,108 @@
+// Keep the page in the query string so refresh and Back work without a server router.
+const query = document.querySelector("#query");
+const hits = document.querySelector("#hits");
+const statusLine = document.querySelector("#status");
+const pager = document.querySelector("#pager");
+const previous = document.querySelector("#previous");
+const next = document.querySelector("#next");
+const size = 30;
+let page = 1;
+let rows;
+
+function element(tag, text) {
+  const item = document.createElement(tag);
+  item.textContent = text;
+  return item;
+}
+
+function render() {
+  hits.replaceChildren();
+  pager.hidden = true;
+  const text = query.value.trim().toLowerCase();
+  if (!text) {
+    statusLine.textContent = "Search by a phenomenon or browse the reading paths below.";
+    return;
+  }
+  const terms = text.split(/\s+/);
+  const matches = rows.filter(row => terms.every(term => row.key.includes(term)));
+  const count = matches.length;
+  if (!count) {
+    statusLine.textContent = "No results. Try fewer words or use the name search below.";
+    return;
+  }
+  const pages = Math.ceil(count / size);
+  page = Math.min(page, pages);
+  const start = (page - 1) * size;
+  const end = Math.min(start + size, count);
+  statusLine.textContent = `${start+1}–${end} of ${count} results · Page ${page} of ${pages}`;
+  hits.start = start + 1;
+  for (const row of matches.slice(start, end)) {
+    const li = element("li", "");
+    const link = element("a", row.name);
+    link.href = row.url;
+    li.append(link, element("small", row.context));
+    if (row.summary) li.append(element("p", row.summary));
+    hits.append(li);
+  }
+  previous.disabled = page === 1;
+  next.disabled = page === pages;
+  pager.hidden = pages === 1;
+}
+
+function restore() {
+  const params = new URLSearchParams(location.search);
+  query.value = params.get("q") || "";
+  page = Math.max(1, parseInt(params.get("page"), 10) || 1);
+  render();
+  if (history.state?.result) {
+    const link = [...hits.querySelectorAll("a")].find(a => a.href === history.state.result);
+    link?.focus();
+  }
+}
+
+function save(method) {
+  const url = new URL(location.href);
+  if (query.value.trim()) url.searchParams.set("q", query.value);
+  else url.searchParams.delete("q");
+  if (page > 1) url.searchParams.set("page", page);
+  else url.searchParams.delete("page");
+  history[method](null, "", url);
+}
+
+function turn(step) {
+  page += step;
+  render();
+  save("pushState");
+  hits.querySelector("a").focus();
+}
+
+async function start() {
+  try {
+    const response = await fetch("topics.json");
+    if (!response.ok) throw Error(response.status);
+    const data = await response.json();
+    rows = data.map(([name, url, doc, context, signature]) => ({
+      name, url, context, summary: (doc || signature).slice(0, 260),
+      key: [name, doc, context, signature].join(" ").toLowerCase()
+    }));
+  } catch {
+    statusLine.textContent = "The index could not load. Reload over HTTP or browse the module links below.";
+    query.disabled = true;
+    return;
+  }
+  query.addEventListener("input", () => {
+    page = 1;
+    render();
+    save("replaceState");
+  });
+  hits.addEventListener("click", event => {
+    if (event.target.href) history.replaceState({result: event.target.href}, "");
+  });
+  previous.onclick = () => turn(-1);
+  next.onclick = () => turn(1);
+  window.addEventListener("popstate", restore);
+  window.addEventListener("pageshow", e => { if (e.persisted) restore(); });
+  if (query.value && !location.search) query.dispatchEvent(new Event("input"));
+  else restore();
+}
+start();

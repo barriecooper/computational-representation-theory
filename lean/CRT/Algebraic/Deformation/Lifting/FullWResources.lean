@@ -2,6 +2,14 @@ module
 
 public import CRT.Algebraic.Deformation.Lifting.JointQuadraticResources
 
+/-!
+# Exact versus limiting realization of two quadratic outputs
+
+The first output adds two mixed monomials and the second is a single product. The question
+concerns every coefficient, including those required to vanish. The exact minimum and the
+minimum in coefficient space closure differ even when gates can reuse earlier products.
+-/
+
 @[expose] public section
 
 namespace Incidence.ProductWitnessTangent
@@ -11,6 +19,8 @@ open scoped Matrix
 
 noncomputable section
 
+/-- With inputs numbered from zero the outputs are `x₀ x₃ + x₁ x₂` and `x₀ x₂`. Keeping both
+outputs fixes the sharing problem. -/
 abbrev targetW : Fin 2 → Polynomials 4 := BilinearTensor.tensorPolynomial BilinearTensor.W
 
 private theorem targetW_formula :
@@ -804,6 +814,8 @@ theorem fullW_not_two (p : TupleProgram 4 2 (Fin 2)) : p.output ≠ targetW := b
   norm_num [BilinearTensor.tensorPolynomial_mixed, BilinearTensor.W, lcoeff_apply, coeff_sum,
     coeff_smul, hline] at hz
 
+/-- Three stored products suffice and no smaller witness realizes both outputs exactly. Compare
+`fullW_border_minimum` before inferring a lower bound for approximation. -/
 theorem fullW_exact_minimum : IsLeast {t | targetW ∈ ExactOutput 4 t (Fin 2)} 3 := by
   constructor
   · obtain ⟨d, hd⟩ := BilinearTensor.W_cost_three
@@ -819,6 +831,8 @@ def unrestrictedWImage (t ambient : ℕ) : Set (Fin 2 × DegreeBox 4 ambient →
   Set.range (fun p : TupleProgram 4 t (Fin 2) =>
     fun (i,e) => coefficientsInBox (ambient := ambient) (p.output i) e)
 
+/-- Allowing limits in a coefficient box containing the quadratic entries reduces the minimum to
+two. Closure need not supply a program at the limiting point. -/
 theorem fullW_border_minimum (hbox : 2 ≤ 2 ^ ambient) :
     IsLeast {t | BilinearTensor.encodeTensor ambient BilinearTensor.W ∈
       closure (unrestrictedWImage t ambient)} 2 := by

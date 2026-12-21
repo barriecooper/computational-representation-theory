@@ -1,0 +1,58 @@
+"""Check a generated site from the corresponding checkout, including deep links."""
+from functools import cache
+from html import unescape
+import json
+from pathlib import Path
+import re
+import sys
+from urllib.parse import unquote, urlsplit
+
+site = Path(sys.argv[1]).resolve()
+inventory = json.loads((site / "inventory.json").read_text())
+revision = inventory["revision"]
+for omitted in inventory["omittedPageTargets"]:
+    assert not (site / omitted).exists(), f"Disabled link to available page: {omitted}"
+repo = f"https://github.com/barriecooper/computational-representation-theory/blob/{revision}/"
+
+
+@cache
+def lines(path):
+    return len(path.read_text().splitlines())
+
+
+pages = sorted(site.rglob("*.html"))
+anchors = {p: set(map(unescape, re.findall(r' id="([^"]+)"', p.read_text()))) for p in pages}
+sources = set()
+
+
+def check(page, url):
+    parts = urlsplit(url)
+    if parts.scheme or parts.netloc:
+        if "/lean/CRT" in url:
+            assert url.startswith(repo), url
+            source = Path(unquote(url[len(repo):].partition("#")[0]))
+            assert source.is_file(), source
+            if parts.fragment:
+                match = re.fullmatch(r"L(\d+)(?:-L(\d+))?", parts.fragment)
+                assert match and 1 <= int(match[1]) <= int(match[2] or match[1]) <= lines(source), url
+                sources.add(url)
+        return
+    if parts.path == "/computational-representation-theory/":
+        assert (site / "index.html").is_file()
+        return
+    target = (page.parent / unquote(parts.path)).resolve() if parts.path else page
+    if target.is_dir():
+        target = target / "index.html"
+    assert target.is_relative_to(site) and target.is_file(), (page, url)
+    if parts.fragment:
+        assert unquote(parts.fragment) in anchors[target], (page, url)
+
+
+for page in pages:
+    text = page.read_text()
+    assert not re.search(r'<(?:script|img|iframe|link) [^>]*(?:src|href)="(?:https?:)?//', text), page
+    for url in re.findall(r' (?:href|src)="([^"]+)"', text):
+        check(page, unescape(url))
+for row in json.loads((site / "topics.json").read_text()):
+    check(site / "index.html", row[1])
+print(f"{len(pages)} HTML pages, {len(sources)} distinct source ranges at {revision}")

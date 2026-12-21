@@ -3,6 +3,14 @@ module
 public import CRT.Machines.NativePost.CNFCost
 public import CRT.Machines.NativePost.WriteCost
 
+/-!
+# Erasing observations in the encoded reduction
+
+The clause generator and bit writer each carry an observer. Erase both observation states and
+compare the remaining bit sequence with the plain reduction. Separate event counters measure
+the two stages after decoding succeeds.
+-/
+
 @[expose] public section
 
 namespace NativePost.Request
@@ -23,6 +31,8 @@ def runObserved (c : EventObserver CNFCost.Event) (w : EventObserver WriteCost.E
   let stream := WriteCost.runClauses w cnf.1
   ⟨stream.1, cnf.2, stream.2⟩
 
+/-- Arbitrary clause and writer observers leave the output bits unchanged on a decoded request.
+Their final states need not agree. -/
 theorem bits_erasure (c : EventObserver CNFCost.Event) (w : EventObserver WriteCost.Event)
     (r : Input) : (runObserved c w r).bits = fixedBits r := by
   unfold runObserved
@@ -34,12 +44,17 @@ def reduceObserved (c : EventObserver CNFCost.Event) (w : EventObserver WriteCos
     (bits : List Bool) : Option (Observed c w) :=
   (decode bits).map (runObserved c w)
 
+/-- Projecting to bits also preserves rejection of malformed input. The optional result retains
+the difference between failure and successful emission of an empty list. -/
 theorem observed_erasure (c : EventObserver CNFCost.Event) (w : EventObserver WriteCost.Event)
     (bits : List Bool) : (reduceObserved c w bits).map Observed.bits = reduce bits := by
   cases h : decode bits <;> simp [reduceObserved, reduce, h, bits_erasure]
 
 def cnfEnvelope (L : Nat) : Nat := CNFCost.envelope (vertexEnvelope L)
 
+/-- Given successful decoding, the two selected counters obey separate envelopes in the encoded
+input length. This bound covers the generation and writing suffix, without timing parsing or
+native execution. -/
 theorem charged_suffix_bound {bs : List Bool} {r : Input} (h : decode bs = some r) :
     let out := runObserved CNFCost.counter WriteCost.counter r
     out.cnf ≤ cnfEnvelope bs.length ∧ out.writer ≤ 3 * outputEnvelope bs.length := by

@@ -2,7 +2,12 @@ module
 
 public import CRT.Algebraic.Deformation.GainBudget
 
-/-! # A different equality policy keeps directions but charges a premium -/
+/-! # A different equality policy keeps directions but charges a premium
+
+Tying slots one and two has a different effect from tying one and three. Keeping the front
+sum zero forces both adjacent slots to vanish. Slot three can still produce any back reading,
+but now carries its full norm.
+-/
 
 @[expose] public section
 noncomputable section
@@ -33,6 +38,8 @@ theorem adjacent_iff (x : Slots U) : x ∈ adjacent U ↔ x.fst = x.snd.fst := b
   change triple x.fst x.fst x.snd.snd = x
   exact congrArg (fun a => triple x.fst a x.snd.snd) h
 
+/-- The adjacent tie preserves the front image. A requested sum can be split equally between the
+two tied slots. -/
 theorem adjacent_base : (adjacent U).map front = range front := by
   refine le_antisymm (Relative.image_le _ _) ?_
   rintro _ ⟨x,rfl⟩
@@ -42,6 +49,9 @@ theorem adjacent_base : (adjacent U).map front = range front := by
   unfold u
   rw [← add_smul,show (1 / 2 : ℝ) + 1 / 2 = 1 by norm_num,one_smul]
 
+/-- Tied gains can preserve directions yet change prices. With the first two slots equal and
+their sum zero, a unit back reading costs norm one. Free slots need only squared norm 2/3.
+The tariff measures the triple, not the number of distinct labels. -/
 theorem adjacent_price (x : Slots U) (hx : x ∈ adjacent U) (he : front x = 0) :
     ‖back x‖ = ‖x‖ := by
   have e := (adjacent_iff x).mp hx
@@ -80,6 +90,9 @@ theorem quotient_limit {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ 
   rw [stack_zero _ _ _ hr.le,eq] at h
   exact h
 
+/-- In the punctured limit at input radius `R / |t|`, the adjacent policy offers the downstream
+map radius R. The free limit offers a larger radius. The hypothesis R positive keeps this
+scaling regime separate from zero budget. -/
 theorem adjacent_limit [FiniteDimensional ℝ U] (C : U →ₗ[ℝ] Z)
     (y : Z) {R : ℝ} (hr : 0 < R) :
     Tendsto (fun t => tiedPrice (stack front (C.comp back) t) (adjacent U)

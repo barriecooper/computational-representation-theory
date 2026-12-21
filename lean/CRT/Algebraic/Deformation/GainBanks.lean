@@ -3,7 +3,12 @@ module
 public import CRT.Algebraic.Deformation.Lifting.WeakPrice
 public import CRT.Algebraic.Deformation.PortJet
 
-/-! # Cancellation between three gain banks under an outer label tie -/
+/-! # Cancellation between three gain banks under an outer label tie
+
+Three slots feed two readings. The front sums the first two and the back sums the last two.
+Tying the outer slots makes both readings identical, so preserving the front image alone
+cannot guarantee access to independent corrections.
+-/
 
 @[expose] public section
 noncomputable section
@@ -18,11 +23,14 @@ abbrev Slots (V : Type) [NormedAddCommGroup V] := Pair V (Pair V V)
 
 def triple (a b c : U) : Slots U := WithLp.toLp 2 (a,WithLp.toLp 2 (b,c))
 
+/-- The strong observation of a triple. Keeping it fixed forces the first two changes to cancel. -/
 def front : Slots U →ₗ[ℝ] U where
   toFun x := x.fst + x.snd.fst
   map_add' _ _ := by simp; abel
   map_smul' _ _ := by simp [smul_add]
 
+/-- The second reading shares the middle bank. On the kernel of the front it measures the
+available weak response. -/
 def back : Slots U →ₗ[ℝ] U where
   toFun x := x.snd.fst + x.snd.snd
   map_add' _ _ := by simp; abel
@@ -51,15 +59,21 @@ theorem equality (x : Slots U) : x ∈ shared U ↔ x.fst = x.snd.snd := by
     _ = triple x.fst x.snd.fst x.snd.snd := congrArg (triple x.fst x.snd.fst) h
     _ = x := rfl
 
+/-- Tying the outer slots still permits every front reading. This is an image comparison before
+imposing zero front response. -/
 theorem unchanged : (shared U).map front = range front := by
   refine le_antisymm (Relative.image_le _ _) ?_
   rintro _ ⟨x,rfl⟩
   exact ⟨triple (front x) 0 (front x),(equality _).mpr rfl,add_zero _⟩
 
+/-- Under the outer tie, a change invisible at the front is invisible at the back too. Compare
+the adjacent tie, which retains the third slot. -/
 theorem cancel (x : shared U) : back x.val = front x.val := by
   change x.val.snd.fst + x.val.snd.snd = x.val.fst + x.val.snd.fst
   rw [(equality x.val).mp x.property,add_comm]
 
+/-- Complete the square on the front kernel. The excess term vanishes when twice the middle slot
+equals the last, exposing the cheapest lift of a back response. -/
 theorem kernel_price (x : ker (front (U := U))) :
     3 * ‖x.val‖ ^ 2 = 2 * ‖back x.val‖ ^ 2 + ‖(2 : ℝ) • x.val.snd.fst - x.val.snd.snd‖ ^ 2 := by
   have h : x.val.fst + x.val.snd.fst = 0 := mem_ker.mp x.property
@@ -78,6 +92,8 @@ theorem realizes (y : U) : back (optimal y).val = y := by
   rw [← add_smul]
   norm_num
 
+/-- For a free triple the displayed lift spends two thirds of the squared response norm. This
+accounts for the square root factor in the limiting radius. -/
 theorem optimal_price (y : U) : 3 * ‖(optimal y).val‖ ^ 2 = 2 * ‖y‖ ^ 2 := by
   rw [kernel_price,realizes]
   change _ + ‖(2 : ℝ) • ((1 / 3 : ℝ) • y) - (2 / 3 : ℝ) • y‖ ^ 2 = _

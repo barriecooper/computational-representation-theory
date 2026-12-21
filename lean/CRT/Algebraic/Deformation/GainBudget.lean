@@ -2,7 +2,12 @@ module
 
 public import CRT.Algebraic.Deformation.GainBanks
 
-/-! # Exact gain budget transfer through any fixed downstream observation -/
+/-! # Exact gain budget transfer through any fixed downstream observation
+
+The input ball grows as the weak reading shrinks. Compare free and tied gains at the same
+positive radius parameter. The limiting residual depends on which kernel directions survive
+and on the norm required to realize each one.
+-/
 
 @[expose] public section
 noncomputable section
@@ -65,6 +70,8 @@ theorem silent_cut {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
       (WithLp.toLp 2 ((0 : U),y)) (R / |t|)) (𝓝[≠] 0) (𝓝 ‖y‖) :=
   silent_limit y (cut D S) (cut E S) silent hr
 
+/-- For free banks the least norm calculation enlarges the effective radius by the square root of
+3/2. The limiting price is the downstream residual at that radius. -/
 theorem free_limit (hr : 0 < R) :
     Tendsto (fun t => value (stack front (C.comp back) t)
       (WithLp.toLp 2 ((0 : U),y)) (R / |t|)) (𝓝[≠] 0)
@@ -73,6 +80,8 @@ theorem free_limit (hr : 0 < R) :
   rw [stack_zero _ _ _ hr.le,free _ _ hr.le] at h
   exact h
 
+/-- The outer equality tie eliminates weak corrections on the kernel of the front. The limiting
+distance is the entire norm of the weak target, even though the front range was unchanged. -/
 theorem tied_limit (hr : 0 < R) :
     Tendsto (fun t => tiedPrice (stack front (C.comp back) t) (shared U)
       (WithLp.toLp 2 ((0 : U),y)) (R / |t|)) (𝓝[≠] 0) (𝓝 ‖y‖) := by
@@ -80,6 +89,8 @@ theorem tied_limit (hr : 0 < R) :
     change C (back x.val) = 0
     rw [cancel,hx,map_zero]) hr
 
+/-- For a unit target the free bank first attains zero residual at radius equal to the square
+root of 2/3. This comparison uses the actual input norm on the front kernel. -/
 theorem calibration (u : U) (hu : ‖u‖ = 1) (hr : 0 ≤ R) :
     value (cut back (ker (front (U := U)))) u R = 0 ↔ Real.sqrt (2 / 3) ≤ R := by
   have e := free (LinearMap.id : U →ₗ[ℝ] U) u hr

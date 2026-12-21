@@ -6,6 +6,14 @@ public import CRT.Algebraic.Geometry.Results.StableLaurent
 public import CRT.Complexity.Escape
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
+/-!
+# Losing one matrix coordinate
+
+The orthogonal projection tests what the image retains. The price of an exact lift tests how
+much input is needed to produce a fixed observation. These tests differ even when the image
+stays constant throughout the punctured parameter domain.
+-/
+
 @[expose] public section
 
 namespace Incidence.DiamondRepresentation
@@ -24,6 +32,8 @@ def matrixCoordinates : MatrixFour ℂ ≃ₗ[ℂ] MatrixMetric where
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
+/-- View the image algebra as a subspace of the marked Euclidean matrix coordinates. The
+coordinate choice matters for both projection and norm. -/
 def imageMetric (a : ℂ) : Submodule ℂ MatrixMetric :=
   (imageAlgebra a).toSubmodule.map matrixCoordinates.toLinearMap
 
@@ -84,6 +94,8 @@ theorem imageMetric_projection (a : ℂ) (x : MatrixMetric) :
     · simp [h]
     · rw [(imageMetric_support a y).mp hy ij h,inner_zero_right]
 
+/-- Every nonzero parameter keeps the same supported slots. Consequently the orthogonal
+projections agree even as the inverse response becomes unbounded. -/
 theorem generic_projection (a : ℂ) (ha : a ≠ 0) :
     (imageMetric a).starProjection = (imageMetric 1).starProjection := by
   classical
@@ -95,6 +107,8 @@ theorem generic_projection (a : ℂ) (ha : a ≠ 0) :
     (if imageSlot 1 ij.1 ij.2 then x ij else 0)
   simp [imageSlot,ha]
 
+/-- The marked matrix unit from 2 to 3 survives orthogonal projection at one and projects to zero
+at zero. Cancellation of the two long paths at one cannot explain this loss. -/
 theorem exceptional_terminal_projection :
     (imageMetric 1).starProjection (matrixCoordinates terminalUnit) = matrixCoordinates terminalUnit ∧
     (imageMetric 0).starProjection (matrixCoordinates terminalUnit) = 0 := by
@@ -109,6 +123,9 @@ theorem exceptional_terminal_projection :
     rcases ij with ⟨i,j⟩
     fin_cases i <;> fin_cases j <;> simp [imageMask,terminalUnit,Matrix.single,imageSlot]
 
+/-- Every exact lift of the terminal unit must solve `−a · u = 1` in the last arrow coordinate.
+Its magnitude is `1 / ‖a‖`, hence two at one half. This price concerns one fixed observation
+in the chosen coordinates, with no runtime estimate. -/
 theorem terminal_preimage_size (a : ℂ) (ha : a ≠ 0) (u : QuotientCoordinates ℂ)
     (h : (comparison a (familyLinear a u)).val = terminalUnit) :
     ‖u.2.1 3‖ = ‖a‖⁻¹ := by
@@ -144,6 +161,8 @@ theorem specialization_projection_escape :
   · rintro rfl U _ hp k
     exact ⟨k+1,by rwa [specializationProjection_constant],Nat.lt_succ_self _⟩
 
+/-- The image loses exactly one dimension at zero. The path sum vanishes at one without any rank
+drop there. -/
 theorem imageMetric_rank (a : ℂ) :
     Module.finrank ℂ (imageMetric a) = if a = 0 then 8 else 9 := by
   unfold imageMetric
@@ -154,6 +173,8 @@ theorem imageMetric_rank (a : ℂ) :
     simpa using zeroImage_finrank
   · simpa [h] using activeImage_finrank h
 
+/-- A nonzero arrow weight can be rescaled to produce the unit matrix entry. At zero there is no
+exact lift, so the inverse norm calculation cannot be extended to that parameter. -/
 theorem terminal_unit_in_image (a : ℂ) : terminalUnit ∈ imageAlgebra a ↔ a ≠ 0 := by
   constructor
   · intro h ha

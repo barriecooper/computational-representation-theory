@@ -2,6 +2,14 @@ module
 
 public import Mathlib.Data.Matrix.Block
 
+/-!
+# Forgetting and restoring an auxiliary block
+
+Projection drops coordinates and inclusion restores them. The small presentation is recovered
+exactly in one order. In the larger presentation the difference from the identity is
+controlled by the supplied homotopy. The append calculation gives a concrete test on columns.
+-/
+
 public section
 
 namespace Incidence.PresentationContraction
@@ -84,6 +92,8 @@ theorem refl_trans (u : Contraction X Y) : (refl X).trans u = u := by
 theorem trans_refl (u : Contraction X Y) : u.trans (refl Y) = u := by
   apply ext_data <;> simp [refl, trans]
 
+/-- Composing three contractions in either order gives the same recorded contraction. This
+compares the supplied maps, without minimizing the cost of any sequence of eliminations. -/
 theorem trans_assoc (u : Contraction X Y) (v : Contraction Y Z)
     (w : Contraction Z W) : (u.trans v).trans w = u.trans (v.trans w) := by
   apply ext_data <;> simp [trans, Matrix.mul_assoc, Matrix.mul_add, Matrix.add_mul, add_assoc]
@@ -113,6 +123,8 @@ def map (u : Contraction X Y) (φ : R →+* S) :
       Matrix.map_one _ (map_zero φ) (map_one φ)] using
       congrArg (fun M => M.map φ) u.hom₁
 
+/-- Change coefficients before or after composing contractions. The comparison transports
+existing witnesses, so it requires no new choice of pivot after specialization. -/
 theorem map_trans (u : Contraction X Y) (v : Contraction Y Z) (φ : R →+* S) :
     (u.trans v).map φ = (u.map φ).trans (v.map φ) := by
   apply ext_data <;> simp only [map, trans, Matrix.map_mul, Matrix.map_add φ (map_add φ)]
@@ -220,10 +232,14 @@ def append (X : Matrix b a R) (D : Matrix e a R) :
   hom₀ := by simp [col_row, fromBlocks_multiply, fromBlocks_add]
   hom₁ := by simp [col_row, fromBlocks_multiply, fromBlocks_add]
 
+/-- On input w the lift keeps the old coordinates and computes the extra block as D applied to w.
+This states the reconstruction rule hidden by projection. -/
 theorem append_i₀_mulVec (X : Matrix b a R) (D : Matrix e a R) (w : a → R) :
     (append X D).i₀ *ᵥ w = Sum.elim w (D *ᵥ w) := by
   ext (i | i) <;> simp [append, blockCol, Matrix.mulVec, dotProduct, Matrix.one_apply, ite_mul]
 
+/-- Forgetting the appended coordinate returns the original block. Recovering the entire large
+vector requires the appended equation to hold. -/
 theorem append_p₀_mulVec (X : Matrix b a R) (D : Matrix e a R) (z : a ⊕ e → R) :
     (append X D).p₀ *ᵥ z = z ∘ Sum.inl := by
   ext i
