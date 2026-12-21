@@ -1,0 +1,30 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "CRT: Prepare or retry",
+      "type": "process",
+      "command": "bash",
+      "args": ["../Explorations/start.sh"],
+      "problemMatcher": []
+    },
+    {
+      "label": "CRT: Check saved labs",
+      "type": "process",
+      "command": "bash",
+      "args": ["Explorations/check.sh", "--saved", "lean/Explorations/Sharing.lean", "lean/Explorations/Cycle.lean", "lean/Explorations/Diamond.lean"],
+      "options": { "cwd": "${workspaceFolder}/.." },
+      "problemMatcher": []
+    },
+    {
+      "label": "CRT: Compare chapter revision",
+      "type": "process",
+      "command": "bash",
+      "args": ["../Explorations/start.sh", "--compare", "${input:revision}"],
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    { "id": "revision", "type": "promptString", "description": "Full 40-character revision from the chapter" }
+  ]
+}

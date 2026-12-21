@@ -1,0 +1,15 @@
+{
+  "name": "CRT Explorations",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "remoteUser": "vscode",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/lean",
+  "remoteEnv": { "PATH": "/home/vscode/.elan/bin:${containerEnv:PATH}" },
+  "postStartCommand": ["bash", "../Explorations/start.sh"],
+  "waitFor": "postStartCommand",
+  "customizations": {
+    "vscode": {
+      "extensions": ["leanprover.lean4"],
+      "settings": { "files.exclude": { "**/.lake": true } }
+    }
+  }
+}

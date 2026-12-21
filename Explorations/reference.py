@@ -203,7 +203,15 @@ search = []
 for page in pages:
     article = subprocess.check_output(["pandoc", "-f", "gfm", "-t", "html", "--wrap=none",
                                        f"Explorations/{page}.md"], text=True)
-    write_page(page, re.sub(r'<a href="([^"]+)">([^<]+)</a>', resolve, article))
+    launch = "https://codespaces.new/barriecooper/computational-representation-theory/tree/main?quickstart=1"
+    editor = f"""<aside aria-label="Editable Lean lab">
+<strong><a href="{launch}">Open in Codespaces</a></strong> · {edit}
+<p>Sign in and choose whether to resume or create. Compute and stored files can cost money.
+Stop after use and export edits before deleting the workspace to end storage charges.</p>
+<p>Once ready, open <strong>Explorations → {page}.lean</strong> in the editor.
+Compare its first line with <code>{revision}</code>. Main can move and resumed files can be older.
+<a href="{repo}Explorations/README.md#match-a-revision">Recover this revision</a>.</p></aside>"""
+    write_page(page, editor + re.sub(r'<a href="([^"]+)">([^<]+)</a>', resolve, article))
     search.append([page, page + ".html", unescape(re.sub("<[^>]+>", " ", article)), "Exploration", ""])
 for name, item in entries.items():
     module = item["docLink"][2:].split(".html#")[0].replace("/", ".")

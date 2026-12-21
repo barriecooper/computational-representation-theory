@@ -5,6 +5,11 @@ import CRT.Algebraic.Deformation.Results.SquareFold
 Ctrl-click sharedSquare and copiedSquare. Each push stores one product
 of affine forms. Register 0 is newest. The final push reads (0,0)
 in one program and (0,1) in the other. Unit labels a single readout. -/
+/- First pass. Put the cursor on #eval and read the Lean Infoview.
+A list records the products you supply, in order. A blank slip still
+arrives (some ()), whereas none skips an update. Predict the result
+when you change only the second true to false, then change both.
+Expect [2, 3] → [2, 0] → [0, 0]. Undo to repeat. -/
 open Incidence.ProductWitnessQuiver Incidence.ProjectiveProductPrograms MvPolynomial
 namespace SharingLab
 
@@ -46,6 +51,12 @@ theorem counts :
     observe sharedSquare = (2,14) ∧ observe copiedSquare = (3,27) := by
   constructor <;> rfl
 
+/- Why does observe still give 2 and 3 in its first coordinates?
+The replay never runs either program. The product count is an index
+of the program type. The second coordinate also counts dense gates.
+In the next statement ∧ means both equalities must hold. The empty
+tuple () selects the single output. Try replacing 16 by 15 in atTwo.
+Inspect the unsolved goal, then undo. -/
 -- Complex coefficients make this a symbolic evaluator. Change x freely.
 theorem answers (x : ℂ) :
     eval (fun _ => x) (sharedSquare.output ()) = x^4 ∧
@@ -75,6 +86,15 @@ theorem probe :
 /- Extension: could an entirely different one-product witness work?
 Use the degree bound on arbitrary affine readouts. This supplies a lower
 bound in this program model. Dense gates and elapsed time are separate. -/
+/- Proof challenge. Write a new example with the same statement as
+tooSmall. Assume equality, apply output_degree_le to the readout,
+rewrite the polynomial using the assumed equality and sharedSquare_output,
+then compare 4 with 2. Can erasing observations help? The quantifier
+ranges over every one-product program of this type, even a program
+with an entirely different trace. Try changing the budget to two.
+Which step fails? sharedSquare itself now supplies a counterexample.
+
+Solution below. Fold the theorem at its gutter before attempting it. -/
 theorem tooSmall (p : TupleProgram 1 1 Unit) :
     p.output () ≠ sharedSquare.output () := by
   intro eq
@@ -83,6 +103,8 @@ theorem tooSmall (p : TupleProgram 1 1 Unit) :
   rw [eq, sharedSquare_output, totalDegree_X_pow] at h
   norm_num at h
 
+-- Investigation: what extra evidence could recover sharing from
+-- equal outputs? Try an input of zero and compare the registers.
 -- Beyond values: inspect the opposite perturbations of the two copies.
 -- Their first-order contributions cancel. This does not identify states.
 #check squareDifference_output_blind

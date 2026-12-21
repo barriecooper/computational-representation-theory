@@ -68,3 +68,18 @@ The [tooling discussion](https://github.com/barriecooper/computational-represent
 - [Verso](https://github.com/leanprover/verso/tree/6674cf83c82a2c260bf5827d44e58f26568f7cbe) could check snippets inside the prose. The 4.36 release identified in the observer pilot would require a separate authoring build. Here you can change the actual lab and compare the result with the prediction, but the prose itself is not typechecked.
 - [Verso Blueprint](https://github.com/leanprover/verso-blueprint/tree/d9b96c1f54f3347213fd7aa34ae757eb8df77ab5) has a 4.36 port. A maintained dependency graph could connect the two diamond complexes. It would need informal nodes and links in addition to the declaration index.
 - [Lean Workbench](https://github.com/leanprover/lean-workbench) could remove local installation for readers. Its experimental multi-user server requires sandbox administration and toolchain provisioning. Compatibility with this checkout was not tested. Hosting is outside this local exercise.
+
+## Match a revision
+
+Compare the full revision printed on the chapter with the first line in the lab. Run **Tasks: Run Task → CRT: Compare chapter revision** and paste that revision. A branch link can open a different checkout. The check compares HEAD and the three origin stamps. It does not check that your files are unedited.
+
+Keep the original folder and edits. For a mismatch, run the following from the repository root, replacing the value with the chapter’s full commit. Inspect the revision before trusting its setup. A detached worktree has separate build files and needs additional disk space.
+
+```bash
+rev=PASTE_FULL_COMMIT_HERE
+git fetch origin main
+git worktree add --detach "../crt-$rev" "$rev"
+bash "../crt-$rev/Explorations/start.sh"
+```
+
+Open the new folder’s **lean** subdirectory with File → Open Folder. If the directory already exists, use a fresh name or reopen it and check the revision. Compare or copy your own edits explicitly. Save copies outside the Codespace before deleting it.
