@@ -27,26 +27,51 @@ for file in sorted((out / "doc-data").glob("declaration-data-*.bmp")):
         info = declaration["info"]
         name = info["name"]
         link = info["sourceLink"]
-        if link.split("#")[0] != repo + source or not 0 <= info["line"] <= lines:
+        if link.split("#")[0] != repo + source or not 1 <= info["line"] <= lines:
             raise ValueError(f"Unexpected source for {name}: {link}")
-        if name not in anchors:
+        if info["docLink"] != f"./{path}.html#{name}" or name not in anchors:
             raise ValueError(f"Missing anchor for {name}")
         entries[name] = info
 if set(modules) != expected or not expected <= library:
     raise ValueError(f"Module mismatch: {set(modules) ^ expected}, outside CRT: {expected - library}")
+stock = json.loads((site / "declarations/declaration-data.bmp").read_text())["declarations"]
+if set(stock) != set(entries):
+    raise ValueError(f"Search index mismatch: {set(stock) ^ set(entries)}")
 inventory = {"revision": revision, "generated": modules, "omitted": sorted(library - expected)}
-(site / "inventory.json").write_text(json.dumps(inventory, indent=2))
+
 coverage = f"{len(modules)} of {len(library)} CRT modules · {len(entries)} indexed declarations"
 print(coverage, flush=True)
 
 # The stock template loads remote MathJax and a polyfill. Stay local.
+style = site / "style.css"
+css = re.sub(r"^@import .*https:.*$", "", style.read_text(), flags=re.M)
+style.write_text(css + Path("Explorations/mobile.css").read_text())
+omissions = set()
+
+
+def check_target(match):
+    target = match[1]
+    relative = target.split("#")[0]
+    if not relative.endswith(".html") or ":" in relative:
+        return match[0]
+    dest = (file.parent / relative).resolve()
+    if dest.is_file():
+        return match[0]
+    path = dest.relative_to(site).as_posix()
+    omissions.add(path)
+    return 'title="Outside this build" aria-disabled="true"'
+
+
 for file in site.rglob("*.html"):
     text = re.sub(r'<script[^>]*src="https?://[^"]+"[^>]*></script>', '', file.read_text())
     root = "../" * len(file.relative_to(site).parent.parts)
     back = f'<a href="{root}index.html">CRT · {revision[:8]}</a>'
     text = text.replace("<span>Documentation</span>", back)
     text = text.replace('name="q"', 'aria-label="Search declarations" name="q"')
-    file.write_text(text)
+    file.write_text(re.sub(r'href="([^"]+)"', check_target, text))
+inventory["omittedPageTargets"] = sorted(omissions)
+print(f"{len(omissions)} distinct unavailable page targets disabled")
+(site / "inventory.json").write_text(json.dumps(inventory, indent=2))
 cache = site / "declaration-data.js"
 cache.write_text(cache.read_text().replace('"declaration-data";', f'"declaration-data-{revision}-{mode}";'))
 
@@ -75,9 +100,9 @@ def resolve(match):
     if path in {p + ".md" for p in pages}:
         return f'<a href="{path[:-3]}.html">{label}</a>'
     dest = (Path("Explorations") / path.split("#")[0]).resolve().relative_to(Path.cwd())
+    if mode == "sharing" and path == "Cycle.md":
+        return label
     if not dest.exists():
-        if mode == "sharing" and path == "Cycle.md":
-            return label
         raise FileNotFoundError(path)
     if path.endswith(".lean"):
         candidates = [v for n, v in entries.items() if n.endswith("." + label)
@@ -87,7 +112,8 @@ def resolve(match):
         item = candidates[0]
         return (f'<a href="{escape(item["docLink"])}">{label}</a> '
                 f'<small>(<a href="{escape(item["sourceLink"])}">source</a>)</small>')
-    return f'<a href="{repo}{path.removeprefix("../") if path.startswith("../") else "Explorations/" + path}">{label}</a>'
+    fragment = path[len(path.split("#")[0]):]
+    return f'<a href="{repo}{dest}{fragment}">{label}</a>'
 
 
 search = []

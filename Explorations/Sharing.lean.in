@@ -10,13 +10,14 @@ namespace SharingLab
 
 open Incidence.Instrumentation
 
--- Count product occurrences. Feed one payload per stored product in a
--- single forward pass. These are schematic traces, not timed executions.
+/-- Count occurrences even when each payload is reduced to a blank. -/
 abbrev counter : EventObserver Unit where
   State := Nat
   initial := 0
   observe n _ := n + 1
 
+/-- Replay a supplied product trace. This measures retained events in a single
+forward pass and makes no assertion about native execution time. -/
 def replay (keep : Bool) (payloads : List Nat) : Nat :=
   let reader := counter.project (fun _ : Nat => if keep then some () else none)
   let recorder := EventObserver.trace Nat

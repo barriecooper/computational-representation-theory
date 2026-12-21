@@ -30,20 +30,37 @@ case "$mode" in
   *) echo "Expected full, journey or sharing" >&2; exit 2 ;;
 esac
 time scripts/lean-dev exec lake build "${targets[@]}"
-time scripts/lean-dev exec lake env bash -eu -s -- "$gen" "$out" "$rev" <<'BUILD'
-export gen=$1 out=$2 rev=$3
-# Start the SQLite database with one writer before concurrent updates.
-extract() {
-  local mod=$1
-  local src="https://github.com/barriecooper/computational-representation-theory/blob/$rev/lean/${mod//.//}.lean"
-  "$gen" single --build "$out" "$mod" api-docs.db "$src"
-}
-export -f extract
-extract "$(head -1 "$out/modules")"
-tail -n +2 "$out/modules" | xargs -P "${JOBS:-3}" -n1 bash -ec 'extract "$1"' _
+time scripts/lean-dev exec lake env bash -eu -s -- "$gen" "$out" "$rev" "$mode" <<'BUILD'
+gen=$1 out=$2 rev=$3
+repo="https://github.com/barriecooper/computational-representation-theory/blob/$rev/lean"
+if [[ $4 == full ]]; then
+  # This pinned command loads one root and analyzes all imports with that prefix.
+  # Unlike single, it has no source URL argument. Supply only this missing metadata.
+  time "$gen" genCore --build "$out" CRT api-docs.db
+  python3 - "$out" "$repo" <<'LINKS'
+from pathlib import Path
+import sqlite3
+import sys
+
+out, repo = Path(sys.argv[1]), sys.argv[2]
+expected = set((out / "modules").read_text().splitlines())
+with sqlite3.connect(out / "api-docs.db") as db:
+    actual = {row[0] for row in db.execute("SELECT name FROM modules")}
+    if actual != expected:
+        raise SystemExit(f"CRT import coverage mismatch: {expected ^ actual}")
+    db.executemany("UPDATE modules SET source_url=? WHERE name=?",
+                   [(repo + "/" + name.replace(".", "/") + ".lean", name)
+                    for name in expected])
+LINKS
+else
+  while read -r mod; do
+    "$gen" single --build "$out" "$mod" api-docs.db "$repo/${mod//.//}.lean"
+  done < "$out/modules"
+fi
 "$gen" fromDb --build "$out" "$out/api-docs.db"
 "$gen" headerData --build "$out"
 BUILD
 python3 Explorations/reference.py "$out" "$rev" "$mode"
-du -sh "$out/doc" "$out"
+du -sh "$out/doc"
+du -sh "$out"
 echo "Serve $out/preview and open /computational-representation-theory/"
