@@ -290,11 +290,15 @@ public import CRT.Algebraic.Feedback.Quadratic
 public import CRT.Algebraic.Feedback.Periodic
 public import CRT.Representations.Feedback.TemporalSplit
 public import CRT.Representations.Feedback.SharedRunner
+public import CRT.Representations.Feedback.Replacement
+public import CRT.Representations.Feedback.PricedPath
 public import CRT.Algebraic.Feedback.RamifiedLift
 public import CRT.Analytic.Feedback.QuadraticBranches
 public import CRT.Analytic.Feedback.ScalarDynamics
 public import CRT.Examples.Feedback.CompositionControls
 public import CRT.Examples.Feedback.SharedToggle
+public import CRT.Examples.Feedback.Switching
+public import CRT.Examples.Feedback.Continuation
 public import CRT.Algebraic.Deformation.Lifting.Ranked
 public import CRT.Algebraic.Deformation.Lifting.QuadraticComparison
 public import CRT.Algebraic.Geometry.Results.ActualChartDescent

@@ -52,6 +52,38 @@ Here is the general test in [SharedRunner](../../../lean/CRT/Representations/Fee
 
 These are repeated execution and recording charges. The [expanded storage identity](../../../lean/CRT/Representations/Feedback/TemporalSplit.lean) counts syntactic vertices and occurrences under fixed weights. With unit weights the two-tick toggle has three banks and two occurrences even on a miss. Storing one reusable default takes one bit in a fixed decoder, independent of horizon. Neither count prices the decoder or measures native runtime. As with [joint replay](joint-replay-obstructions.md), separate realisations need a common choice. Here even joint feasibility leaves a price gap. No representation-theoretic transport or unrestricted complexity lower bound follows.
 
+### When is it safe to discard a prefix?
+
+Suppose a toggle is followed by two holds. A copy or a negation costs one instruction. The installed default runs first, with a correcting negation on a miss. The first installation is free. Changing the default before any subsequent tick costs two. The choice is offline, with the entire input known. Dispatch is free and there is no separate communication fee.
+
+After the toggle, both prefixes reach the same bit. Installing negation costs three including the two banks. Installing copy costs four because it needs a correction. Keeping only the cheaper prefix is a mistake. On the holds it must pay either two corrections or the switch fee. The copy prefix needs neither. Including the four units for two more instructions and two new banks, the totals are nine and eight. The output lists agree throughout. The tagged histories differ.
+
+[Continuation](../../../lean/CRT/Examples/Feedback/Continuation.lean) proves the general decision for these two installed defaults. Search **uniform threshold** in the reference and open `Switching.threshold`. The prefix with negation at price $a$ can replace the one with copy at price $b$ for every future input exactly when
+
+```math
+a+d \le b.
+```
+
+Here $d$ is the natural switch fee. The sufficient direction copies the very same suffix assignment. Only the first incoming fee can rise. For necessity request $d$ holds. Even a different suffix assignment cannot avoid either the change or all $d$ misses. The bank is fixed, and each request fixes all output bits and the final bank through the deterministic transition. A request prescribing the *past* occurrence tags would be different.
+
+#### How the comparison works
+
+- [Replacement](../../../lean/CRT/Representations/Feedback/Replacement.lean) compares actual completions for each request. `values` proves equivalence to ordering attained minima, requiring a new feasible witness whenever the old request is feasible. Natural costs give attainment by well ordering. `bounded` uses a uniform transfer bound and prefix savings. `prune` requires coverage by survivors, so mutually replaceable ties cannot all disappear. Its proof recovers an optimiser. A comparison of values alone gives neither an effective translator nor an inverse restoring every discarded history.
+- [PricedPath](../../../lean/CRT/Representations/Feedback/PricedPath.lean) uses the usual weighted automaton recurrence. For each available first edge add its charge to the optimal feasible tail at the new runner, then take the least candidate. No candidate means infeasibility. The empty suffix has variable cost zero. At one tick only the edge remains. The full word in `Opt` supplies a legal reconstruction. A missing edge forbids a transition at any budget. `none` denotes no incoming runner and `some` prescribes one. The toggle permits either choice initially. This relational proof does not require or provide an enumeration algorithm.
+- The [tagged bridge](../../../lean/CRT/Examples/Feedback/Continuation.lean) reads every occurrence through `expandedListEquiv`. Conversely `reconstruct` assembles the chosen ticks and inverts that equivalence. Thus `expandedOpt` covers all licensed assignments. The split passes the installed default to the suffix. `glue` appends complete matching histories, preserving their tag order. The first suffix tick pays the seam switch and the middle bank is recorded once.
+
+#### When does switching pay?
+
+For two nonempty opposite constant blocks of lengths $m$ and $n$, [Switching.blocks](../../../lean/CRT/Examples/Feedback/Switching.lean) gives the following total with `accounting`. The Lean parameters count ticks after the first in each block.
+
+```math
+1+2(m+n)+\min(d,m,n).
+```
+
+Each tick contributes a bank and at least one instruction. Any schedule with a change pays at least $d$ extra, even with several changes. A constant default misses an entire block. Switching once at the cut or keeping either default realises the three candidates. Ties require no special rule. Two opposite single ticks therefore cost six at a positive fee and five at zero. Equal inputs hit throughout with a matching default. Two blocks of length two at fee one cost ten instead of eleven with a fixed default. The fee is stipulated, while instruction counts follow from the existing executable code. `persistent` conditions on a prescribed default with changes prohibited. `free` gives zero excess on every input at zero fee.
+
+The underlying arguments are cost simulation and dynamic programming. In [SharedRunner](../../../lean/CRT/Representations/Feedback/SharedRunner.lean), `portable` moves a piece without increasing cost and `conditioned` keeps the runner fixed. Here a paid first transition allows transport. Comparisons compose for the same requests. To extend beyond a suffix one must preserve the interface needed by the next piece, including the outgoing default where relevant, or quantify over the longer request from the start. Pointwise choices need not agree online. [Joint replay](joint-replay-obstructions.md#instruction-based-ranked-replay) similarly retains register data. Applying this price test there would require a licensed transport preserving the demanded registers and a common additive tariff. Neither follows from output equality. The cost of discovering representatives and results for richer instruction sets remain open.
+
 ### Closing a forced path
 
 [Periodic feedback](../../../lean/CRT/Algebraic/Feedback/Periodic.lean) tests a prescribed starting vector over a ring. For transition $A$ and forcing $b_k$, endpoint equality after $n$ ticks is equivalent to
