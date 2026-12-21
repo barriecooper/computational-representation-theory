@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import shutil
 
 out = Path(sys.argv[1])
 revision, mode = sys.argv[2:]
@@ -15,6 +16,7 @@ library = set((out / "library").read_text().splitlines())
 expected = set((out / "modules").read_text().splitlines())
 modules = {}
 entries = {}
+signatures = {}
 for file in sorted((out / "doc-data").glob("declaration-data-*.bmp")):
     data = json.loads(file.read_text())
     module = data["name"]
@@ -33,6 +35,7 @@ for file in sorted((out / "doc-data").glob("declaration-data-*.bmp")):
         if info["docLink"] != f"./{path}.html#{name}" or name not in anchors:
             raise ValueError(f"Missing anchor for {name}")
         entries[name] = info
+        signatures[name] = unescape(re.sub("<[^>]+>", "", declaration["header"]))
 if set(modules) != expected or not expected <= library:
     raise ValueError(f"Module mismatch: {set(modules) ^ expected}, outside CRT: {expected - library}")
 stock = json.loads((site / "declarations/declaration-data.bmp").read_text())["declarations"]
@@ -46,7 +49,65 @@ print(coverage, flush=True)
 # The stock template loads remote MathJax and a polyfill. Stay local.
 style = site / "style.css"
 css = re.sub(r"^@import .*https:.*$", "", style.read_text(), flags=re.M)
-style.write_text(css + Path("Explorations/mobile.css").read_text())
+style.write_text("/* Adapted for CRT: local assets and narrow displays */\n" + css + Path("Explorations/mobile.css").read_text())
+# Keep stock name lookup but use our own input scheduler.
+script = site / "search.js"
+js = script.read_text()
+start = js.index("// https://www.joshwcomeau.com/")
+end = js.index("// The debounce delay", start)
+script.write_text(js[:start] + """// CRT adaptation for local search
+function debounce(run, delay) {
+  let sequence = 0;
+  return event => {
+    const current = ++sequence;
+    setTimeout(() => { if (current === sequence) run(event); }, delay);
+  };
+}
+""" + js[end:])
+shutil.copyfile("LICENSE", site / "LICENSE.txt")
+(site / "NOTICE.txt").write_text(Path("NOTICE").read_text() + """
+Reference generated with https://github.com/leanprover/doc-gen4
+b3ed25bf7905565f793c47f2a13737d742d96f14 (Apache 2.0).
+CRT adapts the HTML, asset loading, search scheduler and responsive styles.
+Copyright (c) 2021, 2022 Henrik Böving. All rights reserved.
+Copyright (c) 2021 Wojciech Nawrocki. All rights reserved.
+Copyright (c) 2023 Jeremy Salwen. All rights reserved.
+Copyright (c) 2025 Anne Baanen. All rights reserved.
+Copyright (c) 2026 Lean FRO, LLC. All rights reserved.
+""")
+
+# Guide, representative module and optional calculation. Fail on route drift.
+routes = [
+    ("Which events still count?", "execution/event-observer-laws", "EventObserver", "Sharing"),
+    ("How much does a cycle cost to repair?", "incidence/folding-and-sections", "CycleHarmonic", "Cycle"),
+    ("Can two paths cancel?", "incidence/diamond-column-homology", "PathAlgebra", "Diamond"),
+    ("What fixes the number of copies?", "incidence/summands", "Multiplicity", None),
+    ("What do probes reconstruct?", "incidence/probe-reconstruction", "Reconstruction", None),
+    ("Which substitutions preserve order?", "incidence/port-rows", "PortAction", None),
+    ("When does sign rank collapse?", "incidence/affine-tables", "AffineSigns", None),
+    ("Which directions survive restriction?", "incidence/relative-hodge", "RelativeHodge", None),
+    ("Do ties fix the price?", "incidence/repair-budget", "GainBanks", None),
+    ("Does a limit give an exact program?", "incidence/escape-loci", "ProjectivePrograms", None),
+]
+paths = []
+related = {}
+for question, guide, short, chapter in routes:
+    guide_file = f"docs/mathematics/{guide}.md"
+    if not Path(guide_file).is_file():
+        raise FileNotFoundError(guide_file)
+    candidates = [m for m in library if m.endswith("." + short)]
+    if len(candidates) != 1:
+        raise ValueError(candidates)
+    module, = candidates
+    if module not in expected:
+        continue
+    filename = module.replace(".", "/") + ".html"
+    reading = f'<a href="{repo}{guide_file}">Guide</a>'
+    if chapter:
+        reading += f' · <a href="{{root}}{chapter}.html">{chapter}</a>'
+    related[filename] = reading
+    paths.append(f'<li>{question}<br>{reading.format(root="")} · <a href="{filename}">{short}</a></li>')
+edit = f'<a href="{repo}Explorations/README.md#edit-one-calculation">Edit locally</a>'
 omissions = set()
 html_files = {p.relative_to(site).as_posix() for p in site.rglob("*.html")}
 
@@ -71,6 +132,10 @@ for filename in sorted(html_files):
     back = f'<a href="{root}index.html">CRT · {revision[:8]}</a>'
     text = text.replace("<span>Documentation</span>", back)
     text = text.replace('name="q"', 'aria-label="Search declarations" name="q"')
+    text = text.replace("<body>", '<body id="top"><!-- CRT navigation and local assets -->')
+    if filename.startswith("CRT"):
+        links = related.get(filename, "").format(root=root)
+        text = text.replace("<main>", f'<main><p class="route">{links} {edit} · Dependency pages omitted</p>')
     file.write_text(re.sub(r'href="([^"]+)"', lambda m: check_target(m, directory), text))
 if mode == "full" and any(p.startswith("CRT/") for p in omissions):
     raise ValueError("Missing internal CRT pages in full build")
@@ -93,9 +158,13 @@ h1,h2{{line-height:1.18;margin-top:1.4em}} h1{{font-family:Georgia,serif;font-si
 a{{color:#00695e;text-underline-offset:.16em}} a:focus-visible{{outline:3px solid #df8522}}
 table{{display:block;overflow:auto;border-collapse:collapse}} td,th{{padding:.45em;border-bottom:1px solid #ccd9dc}}
 input{{font:inherit;width:100%;padding:.5em;box-sizing:border-box}} code{{background:#edf4f3}}
-</style><nav><a href="index.html">CRT reference</a> · {nav}</nav>
+.lookup{{background:#edf4f3;padding:1rem}} #hits small{{display:block}} li{{margin-bottom:1em}}
+button{{font:inherit;padding:.3rem 1rem}} :focus-visible{{outline:3px solid #a84900}}
+.eyebrow,label{{font-weight:bold;color:#215452}} #hits p{{margin:0;font-size:1rem}}
+</style><nav><a href="index.html">CRT reference</a> · {nav} · {edit}</nav>
 <main>{article}</main><footer>{coverage} · <a href="inventory.json">Inventory</a><br>
-Revision {revision} · Dependency pages omitted</footer></html>""")
+Revision {revision} · Dependency pages omitted<br>
+<a href="LICENSE.txt">Apache 2.0</a> · <a href="NOTICE.txt">Notices</a></footer></html>""")
 
 
 def resolve(match):
@@ -124,10 +193,24 @@ for page in pages:
     article = subprocess.check_output(["pandoc", "-f", "gfm", "-t", "html", "--wrap=none",
                                        f"Explorations/{page}.md"], text=True)
     write_page(page, re.sub(r'<a href="([^"]+)">([^<]+)</a>', resolve, article))
-    search.append([page, page + ".html", re.sub("<[^>]+>", " ", article)])
-search.extend([name, item["docLink"], item["doc"]] for name, item in entries.items())
-(site / "topics.json").write_text(json.dumps(search))
-write_page("index", Path("Explorations/start.html").read_text())
+    search.append([page, page + ".html", unescape(re.sub("<[^>]+>", " ", article)), "Exploration", ""])
+for name, item in entries.items():
+    module = item["docLink"][2:].split(".html#")[0].replace("/", ".")
+    search.append([name, item["docLink"], item["doc"], f'{item["kind"]} · {module}', signatures[name]])
+(site / "topics.json").write_text(json.dumps(search, ensure_ascii=False))
+shutil.copyfile("Explorations/topics.js", site / "topics.js")
+write_page("index", Path("Explorations/start.html").read_text() + f"""
+<h2>Read a calculation or change it</h2>
+<p>Start with {nav}. Predict the outcome before reading each table.
+Follow a theorem to its assumptions and use its source link to see the proof.
+These pages are static. To run your own example, check out <code>{revision}</code>
+and follow <strong>{edit}</strong>. The chapters and updated commentary postdate v0.3.0.</p>
+<h2>Choose a question</h2><ol>{"".join(paths)}</ol>
+<p>Guides open at this revision on GitHub. Search covers CRT and the chapters.
+Dimmed references lead outside this build and are disabled.</p>""")
+# Pages can serve the error document at any nesting depth.
+(site / "404.html").write_text('<!doctype html><html lang="en"><title>Page missing</title>'
+    '<h1>Page missing</h1><a href="/computational-representation-theory/">Search CRT</a></html>')
 preview = out / "preview"
 preview.mkdir(exist_ok=True)
 link = preview / "computational-representation-theory"

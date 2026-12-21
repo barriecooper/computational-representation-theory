@@ -4,7 +4,7 @@ set -euo pipefail
 gen=$(realpath "${1:?pass the doc-gen4 executable}")
 mode=${2:-full}
 [[ -x $gen && -f lean/CRT.lean ]] || exit 2
-if [[ -n $(git status --porcelain -- lean/CRT lean/CRT.lean lean/lean-toolchain lean/lakefile.toml lean/lake-manifest.json Explorations) ]]; then
+if [[ -n $(git status --porcelain -- lean/CRT lean/CRT.lean lean/lean-toolchain lean/lakefile.toml lean/lake-manifest.json Explorations scripts/crt-reference LICENSE NOTICE docs/mathematics) ]]; then
   echo "Commit sources and chapters before building revision links" >&2
   exit 1
 fi
@@ -61,6 +61,8 @@ fi
 "$gen" headerData --build "$out"
 BUILD
 python3 Explorations/reference.py "$out" "$rev" "$mode"
+test "$(git rev-parse HEAD)" = "$rev"
+python3 Explorations/check-site.py "$out/doc"
 du -sh "$out/doc"
 du -sh "$out"
 echo "Serve $out/preview and open /computational-representation-theory/"
