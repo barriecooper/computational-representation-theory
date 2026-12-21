@@ -1,0 +1,32 @@
+<h1>What can a computation forget?</h1>
+<p>Keep the answer fixed. Can you still tell how much work went into it?
+Start with <a href="Sharing.html">two ways to compute a fourth power</a>.
+Follow the chapter links to test each prediction without installing Lean.</p>
+<h2>Find an argument or a declaration</h2>
+<label for="query">Try “payload”, “closing edge” or “terminal arrow”.</label>
+<input id="query" type="search" autocomplete="off">
+<p id="status" role="status">Loading chapter text, names and docstrings…</p>
+<ol id="hits"></ol>
+<p><a href="search.html">doc-gen4 name search</a> · <a href="navbar.html">Modules</a></p>
+<script>
+const input = document.getElementById("query");
+const statusLine = document.getElementById("status");
+fetch("topics.json").then(r => r.json()).then(rows => {
+  const indexed = rows.map(([name, url, doc]) => [name, url, (name+" "+doc).toLowerCase()]);
+  function update() {
+    const terms = input.value.toLowerCase().trim().split(/\s+/);
+    const matches = terms[0] ? indexed.filter(row => terms.every(term => row[2].includes(term))) : [];
+    statusLine.textContent = terms[0] ? matches.length+" matches · showing up to 30" : "Ready to search";
+    const list = document.getElementById("hits");
+    list.replaceChildren();
+    for (const [name, url] of matches.slice(0,30)) {
+      const a = document.createElement("a");
+      a.textContent = name;
+      a.href = url;
+      list.appendChild(document.createElement("li")).appendChild(a);
+    }
+  }
+  input.addEventListener("input", update);
+  update();
+}).catch(() => statusLine.textContent = "Could not load the index. Serve the preview over HTTP.");
+</script>
