@@ -3,6 +3,14 @@ module
 public import CRT.SAT.Affine.Rows.Projection
 import Mathlib.SetTheory.Cardinal.NatCard
 
+/-!
+# Recovering hidden bits after affine elimination
+
+With no boundary bits, any consistent collection of pinning equations has the same successful
+visible summary. The complete result also stores a lift. Counting hidden assignments measures
+how much information an alternative decoder must keep.
+-/
+
 @[expose] public section
 
 namespace Incidence.AffineRows
@@ -92,10 +100,14 @@ theorem empty_summary (h : Nat) (rs : Rows (0 + h)) (ok : ∃ z, Holds rs z) :
     have hLen : ts.length = 0 := by simpa [bitAllowance] using hz
     rw [List.eq_nil_of_length_eq_zero hLen]
 
+/-- Every prescribed hidden string gives the same empty visible constraint list. The visible
+answer alone cannot distinguish even the two possible single-bit witnesses. -/
 theorem pin_summary (x : Bits (0 + h)) :
     (summarize (k := 0) h (pinRows x)).1 = some [] :=
   empty_summary h _ ⟨x, (holds_pinRows x x).mpr rfl⟩
 
+/-- The lift component recovers the prescribed string from the unique empty boundary assignment.
+Discarding it changes what the result can answer. -/
 theorem pin_lift (x : Bits (0 + h)) :
     (summarize (k := 0) h (pinRows x)).2.lift Fin.elim0 = x := by
   apply (holds_pinRows x _).mp
