@@ -2,6 +2,14 @@ module
 
 public import Mathlib.Data.Matrix.Basic
 
+/-!
+# Propagation under external forcing
+
+Follow a linear state transition with a possibly different forcing vector
+at each tick. The finite power sum separates the initial condition from
+the propagated inputs. Over a ring the residual detects fixed points.
+-/
+
 @[expose] public section
 
 namespace Incidence.AffineFeedback
@@ -19,6 +27,7 @@ def state (A : Matrix ι ι R) (b : Nat → ι → R) (initial : ι → R) : Nat
   | 0 => initial
   | k + 1 => A *ᵥ state A b initial k + b k
 
+/-- Propagate each input through the remaining ticks and add the homogeneous response. -/
 theorem state_eq_power_sum (A : Matrix ι ι R) (b : Nat → ι → R)
     (initial : ι → R) (n : Nat) :
     state A b initial n =
@@ -57,6 +66,7 @@ section Ring
 
 variable [Ring R]
 
+/-- Test a proposed stationary state by applying identity minus transition. -/
 theorem equilibrium_iff_residual (A : Matrix ι ι R) (z b : ι → R) :
     z = A *ᵥ z + b ↔ (1 - A) *ᵥ z = b := by
   rw [Matrix.sub_mulVec, Matrix.one_mulVec, sub_eq_iff_eq_add, add_comm]

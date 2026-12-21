@@ -35,6 +35,33 @@ The tagged two-tick control uses inputs `true, false` and banks `false, true, tr
 
 The checked seam is a pullback condition on actual assignments and trajectories. A canonical isomorphism to a chosen quotient syntax pushout remains a separate construction. The ranked coefficient application below the joint replay interface uses a linear residual with a shared register variation. The temporal theorem supplies no map that identifies these different witness spaces. [Instruction-based replay](joint-replay-obstructions.md#instruction-based-ranked-replay)
 
+### When can local optima use a shared runner?
+
+Try two inputs, first toggle and then hold. Start at zero. Both instructions see the expected state at the cut, and the last two banks both contain one. Can we implement the two cheapest ticks with the same program?
+
+[SharedToggle](../../../lean/CRT/Examples/Feedback/SharedToggle.lean) permits exactly two defaults. Issue a copy or a negation according to the installed default. On a mismatch issue a correcting negation. The occurrence tag records the installed instruction. Both programs compute the requested transition on every bit (`executes`). Charge one per issued instruction and one per recorded bank position. Dispatch is free. A tick in isolation costs at least three, attained by installing its requested instruction. Two such minima predict five after identifying the middle bank. Either fixed default incurs one correction, so the optimum is six. Equal inputs attain five. The proof `price` ranges over **every licensed assignment** in the prescribed fibre. A program free to select its first instruction anew could avoid the gap.
+
+Here is the general test in [SharedRunner](../../../lean/CRT/Representations/Feedback/SharedRunner.lean).
+
+1. Fix the input and output sequences, outer banks and middle bank. Apply `atMiddle` to `splitFramedEquiv`. A full witness now corresponds to two complete pieces. For each runner specify which pieces it permits. This assumes no further coupling once runner and bank are fixed.
+2. Test feasibility by intersecting runner supports (`feasible_iff`). A minimum requires an attaining witness. For natural charges any nonempty feasible set has a least realised price by well ordering. Empty fibres contribute no candidate.
+3. Use the same tariff on each side. Require that whole price plus duplicate bank charge equals the sum of restricted prices for every runner and witness. Restriction gives the lower bound. At equality both nonnegative local excesses vanish. Conversely, glue two minimisers with one runner. Search for **shared runner** in the reference, follow `SharedRunner.Shared` to its two permission predicates and inspect the `account` hypothesis of `optimal_iff`. The source link gives both directions.
+4. If right witnesses can move to any runner without increasing price, `portable` gives equality without knowing the joint optimum. In ordinary dynamic programming take the runner to be a pair of independent choices, each side reading only its coordinate. Equivalently put independent decisions in the witnesses and use a singleton runner. For a free middle bank minimise the resulting whole prices across feasible banks, correcting each candidate for its own bank charge before comparing.
+
+`sameFuture` shows that projecting (default, bit) to the bit preserves every finite future output list. Yet two different tags cannot be recovered from that list. In particular the two individually optimal tags on opposite inputs cannot be licensed together (`compatible`). Keep the default in the interface and minimise conditionally, then minimise over defaults. The theorem `augmented` charges one additional unit for sending that bit once. Of the two units added to the whole price in its equation, one pays for transmission and one restores the duplicate bank for comparison. Retaining the label makes the recurrence exact without eliminating the correction.
+
+These are repeated execution and recording charges. The [expanded storage identity](../../../lean/CRT/Representations/Feedback/TemporalSplit.lean) counts syntactic vertices and occurrences under fixed weights. With unit weights the two-tick toggle has three banks and two occurrences even on a miss. Storing one reusable default takes one bit in a fixed decoder, independent of horizon. Neither count prices the decoder or measures native runtime. As with [joint replay](joint-replay-obstructions.md), separate realisations need a common choice. Here even joint feasibility leaves a price gap. No representation-theoretic transport or unrestricted complexity lower bound follows.
+
+### Closing a forced path
+
+[Periodic feedback](../../../lean/CRT/Algebraic/Feedback/Periodic.lean) tests a prescribed starting vector over a ring. For transition $A$ and forcing $b_k$, endpoint equality after $n$ ticks is equivalent to
+
+$$
+(I-A^n)z = \sum_{k=0}^{n-1} A^{n-1-k} b_k.
+$$
+
+For a free start the right side must lie in the residual image. For identity propagation every start works exactly when the forcing sums to zero. This is the additive cycle obstruction. Choosing a least-energy repair additionally requires a metric and a space of permitted corrections. For example, in a real inner product space with unrestricted corrections and equal squared weights on a nonempty cycle, subtract the mean forcing at each tick. Any other feasible correction differs by a zero-sum family orthogonal to this constant one. This last observation is a paper argument.
+
 ## Singular equilibrium and framed response
 
 The residual linear map is $L=I-A$. The [singular fibre theorems](../../../lean/CRT/Algebraic/Feedback/Singular.lean) identify consistency with membership of the forcing vector in the image of $L$, equivalently the vanishing of its class in the cokernel. Relative to a supplied solution every equilibrium has a unique displacement in $\ker L$. Attainable outputs form the readout of that affine translate plus any direct term. On a nonempty fibre they coincide exactly when the linear readout vanishes on $\ker L$. This separates solvability from visibility of equilibrium ambiguities.

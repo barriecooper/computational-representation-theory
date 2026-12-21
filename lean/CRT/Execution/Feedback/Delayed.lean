@@ -3,6 +3,15 @@ module
 public import CRT.Execution.Observers.EventExecution
 public import Mathlib.Logic.Equiv.Defs
 
+/-!
+# Delayed execution as a path of witnesses
+
+A tick consumes an input, emits an output and hands its successor state to
+the next tick. Split a path with `Trajectory.splitEquiv` to retain the
+intermediate state and both histories. A deterministic run fixes the output
+list but mapping a richer witness to it can erase occurrence tags.
+-/
+
 @[expose] public section
 
 namespace Incidence.Delayed
@@ -21,6 +30,7 @@ namespace Trajectory
 variable {I : Type u} {S : Type v} {O : Type w}
   {W : I → S → S → O → Type x}
 
+/-- Read emitted outputs in chronological order, forgetting the tick witnesses. -/
 def outputs : {inputs : List I} → {s t : S} → Trajectory W inputs s t → List O
   | [], _, _, _ => []
   | _ :: _, _, _, ⟨_, output, _, rest⟩ => output :: outputs rest
@@ -33,12 +43,14 @@ def outputs : {inputs : List I} → {s t : S} → Trajectory W inputs s t → Li
     obtain ⟨next, output, w, rest⟩ := r
     simp only [outputs, List.length_cons, ih]
 
+/-- Concatenate complete histories with the same state at the join. -/
 def append : {xs ys : List I} → {s m t : S} →
     Trajectory W xs s m → Trajectory W ys m t → Trajectory W (xs ++ ys) s t
   | [], _, _, _, _, h, r => h.down.down.symm ▸ r
   | _ :: _, _, _, _, _, ⟨next, output, w, rest⟩, r =>
       ⟨next, output, w, append rest r⟩
 
+/-- Restrict after the given input prefix and expose the intermediate state. -/
 def split (xs : List I) {ys : List I} {s t : S}
     (r : Trajectory W (xs ++ ys) s t) :
     Σ m, Trajectory W xs s m × Trajectory W ys m t :=
@@ -147,8 +159,10 @@ namespace Step
 
 variable {I S O : Type} (step : Step I S O)
 
+/-- Certify that the step produces precisely the proposed successor and output. -/
 def Witness (i : I) (s t : S) (o : O) : Type := PLift (step i s = (t, o))
 
+/-- Iterate the fixed step, returning the final state and all emitted outputs. -/
 def run : List I → S → S × List O
   | [], s => (s, [])
   | i :: inputs, s =>

@@ -4,24 +4,37 @@ public import CRT.Examples.Feedback.ExecutionBridge
 public import CRT.Representations.Feedback.TemporalSplit
 public import CRT.Analytic.Feedback.QuadraticBranches
 
+/-!
+# Regression tests for temporal composition
+
+The toggle carries an occurrence tag invisible in the state and output.
+Split a two-tick assignment to see the tag survive and compare with the
+deterministic trace. These controls also test mismatched and empty pieces.
+-/
+
 @[expose] public section
 
 namespace Incidence.FeedbackControls
 
 open TimeExpansion Delayed
 
+/-- Toggle the prior bit precisely on true input. -/
 abbrev signal (input prior : Bool) : Bool := if input then !prior else prior
 
+/-- Store input, prior state and a free tag while exposing only state ports. -/
 abbrev taggedGate : Model sig where
   Vertex _ := Bool
   Occurrence _ := Bool × Bool × Bool
   port _ i w := if i = 0 then w.2.1 else signal w.1 w.2.1
 
+/-- Read input from the occurrence and output from the successor wire. -/
 abbrev taggedReadouts : toggleSlice.Readouts taggedGate Bool Bool :=
   ⟨fun p => (p.occurrence () ()).1, fun p => p.vertex () (.inr (true, ()))⟩
 
+/-- Fill the single state wire with the given bit. -/
 abbrev taggedBank (b : Bool) : toggleSlice.Bank taggedGate := fun _ _ => b
 
+/-- Return the updated bank and its bit, forgetting the occurrence tag. -/
 abbrev taggedStep : Step Bool (toggleSlice.Bank taggedGate) Bool :=
   fun input state =>
     let next := signal input (state () ())

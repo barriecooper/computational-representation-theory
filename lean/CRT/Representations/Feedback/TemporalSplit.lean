@@ -2,6 +2,15 @@ module
 
 public import CRT.Representations.Feedback.SliceTrajectory
 
+/-!
+# Restricting and gluing paths at a temporal boundary
+
+The end of the prefix and start of the suffix refer to one bank. Agreement
+there permits gluing whole frames, even with repeated states or hidden
+occurrences. Use `splitFramedEquiv` for fixed observations and `split_cost`
+for expanded storage. A shared runner imposes a further compatibility test.
+-/
+
 @[expose] public section
 
 namespace Incidence.TimeExpansion
@@ -91,6 +100,7 @@ theorem glueBank_suffix {m n : Nat} (p : B.SplitAssignments (M := M) m n)
   · congr 2
     simp [Fin.natAdd]
 
+/-- Join frame sequences while identifying exactly the shared state bank. -/
 def glueSchedule {m n : Nat} (p : B.SplitAssignments (M := M) m n) :
     B.Schedule (m + n) M where
   state := glueBank p
@@ -116,9 +126,11 @@ def glueSchedule {m n : Nat} (p : B.SplitAssignments (M := M) m n) :
       rw [Fin.addCases_right]
       exact (glueBank_suffix p s k.succ w).symm
 
+/-- Reassemble matching assignments by reading their glued schedule. -/
 def glue {m n : Nat} (p : B.SplitAssignments (M := M) m n) :
     Assignment (B.expand (m + n)) M := B.fromSchedule (glueSchedule p)
 
+/-- Gluing preserves the entire left assignment. -/
 theorem glue_prefix {m n : Nat} (p : B.SplitAssignments (M := M) m n) :
     (glue p).restrict (B.prefix (Nat.le_add_right m n)) = p.val.1 := by
   apply Hom.ext_components
@@ -134,6 +146,7 @@ theorem glue_prefix {m n : Nat} (p : B.SplitAssignments (M := M) m n) :
     simp only [glueSchedule, Fin.addCases_left]
     rfl
 
+/-- Gluing preserves the entire right assignment. -/
 theorem glue_suffix {m n : Nat} (p : B.SplitAssignments (M := M) m n) :
     (glue p).restrict (B.suffix m n) = p.val.2 := by
   apply Hom.ext_components
@@ -304,6 +317,7 @@ section WitnessSplit
 
 variable {I O : Type*} (read : B.Readouts M I O)
 
+/-- Fix the outer banks and both observations at every tick. -/
 abbrev FramedAssignments {n : Nat} (ins : Fin n → I) (outs : Fin n → O)
     (initial final : B.Bank M) :=
   {p : Assignment (B.expand n) M //

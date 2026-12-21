@@ -3,23 +3,36 @@ module
 public import CRT.Representations.Feedback.TimeExpansion
 public import CRT.Execution.Feedback.Delayed
 
+/-!
+# Reading a static assignment as a trajectory
+
+Fix input and output sequences and both endpoints. Each frame must witness
+the specified ports and neighbouring banks. Use `Slice.expandedTrajectoryEquiv`
+to transport complete witnesses. Choosing a deterministic realisation can
+select just one of several assignments with identical observations.
+-/
+
 @[expose] public section
 
 namespace Incidence.TimeExpansion
 
 variable {S : Signature} (B : Slice S) (M : Model S)
 
+/-- A simultaneous value for every state wire, sorted by its vertex type. -/
 abbrev Slice.Bank := (s : S.VSort) → B.StateWire s → M.Vertex s
 
+/-- Extract the previous (false) or successor (true) boundary of a frame. -/
 def Slice.readBank (p : Assignment B.openPresentation M) (next : Bool) : B.Bank M :=
   fun s w => p.vertex s (.inr (next, w))
 
+/-- Designate input and output observations of a full slice assignment. -/
 structure Slice.Readouts (I O : Type*) where
   input : Assignment B.openPresentation M → I
   output : Assignment B.openPresentation M → O
 
 variable {B M} {I O : Type*}
 
+/-- Keep the whole frame together with its boundary and observation equations. -/
 def Slice.Readouts.Witness (read : B.Readouts M I O)
     (input : I) (before after : B.Bank M) (output : O) :=
   {p : Assignment B.openPresentation M //
@@ -37,12 +50,14 @@ structure IndexedTrajectory (read : B.Readouts M I O) {n : Nat}
   last : bank (Fin.last n) = final
   tick : ∀ k, read.Witness (inputs k) (bank k.castSucc) (bank k.succ) (outputs k)
 
+/-- Impose both endpoints and all external observations on a schedule. -/
 def ConstrainedSchedule (read : B.Readouts M I O) {n : Nat}
     (inputs : Fin n → I) (outputs : Fin n → O) (initial final : B.Bank M) :=
   {p : B.Schedule n M //
     (fun s w => p.state s 0 w) = initial ∧ (fun s w => p.state s (Fin.last n) w) = final ∧
       ∀ k, read.input (p.frame k) = inputs k ∧ read.output (p.frame k) = outputs k}
 
+/-- Regroup the schedule constraints into a witness at each tick. -/
 def scheduleTrajectoryEquiv (read : B.Readouts M I O) {n : Nat}
     (inputs : Fin n → I) (outputs : Fin n → O) (initial final : B.Bank M) :
     ConstrainedSchedule read inputs outputs initial final ≃

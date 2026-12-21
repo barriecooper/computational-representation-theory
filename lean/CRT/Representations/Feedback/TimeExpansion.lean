@@ -2,6 +2,15 @@ module
 
 public import CRT.Foundations.Presentations.Cost
 
+/-!
+# Static path space of a finite slice
+
+For n ticks, store n local frames and n+1 state banks. The two state ports
+at tick k read positions k and k+1. Use `Slice.assignmentEquiv` to pass
+between this sequence interpretation and copied syntax. At zero ticks the
+only data are a bank, which can still carry a storage charge.
+-/
+
 @[expose] public section
 
 namespace Incidence.TimeExpansion
@@ -23,6 +32,7 @@ structure Slice (S : Signature.{u}) where
 
 variable {S : Signature.{u}} (B : Slice.{u,v} S)
 
+/-- Expose both state boundaries of one tick as separate vertices. -/
 def Slice.openPresentation : Presentation.{u,v} S where
   Vertex s := B.Local s ⊕ (Bool × B.StateWire s)
   Occurrence := B.Occurrence
@@ -33,6 +43,7 @@ def Slice.openPresentation : Presentation.{u,v} S where
     infer_instance
   finiteOccurrence := B.finiteOccurrence
 
+/-- Place local wires at the tick and shift next-state wires forward by one. -/
 def Slice.atTime {n : Nat} {s : S.VSort} (k : Fin n) :
     B.Local s ⊕ (Bool × B.StateWire s) →
       (Fin n × B.Local s) ⊕ (Fin (n + 1) × B.StateWire s)
@@ -54,6 +65,7 @@ def Slice.expand (n : Nat) : Presentation.{u,v} S where
     let := B.finiteOccurrence r
     infer_instance
 
+/-- Embed a single tick, including its occurrences, into the expansion. -/
 def Slice.include {n : Nat} (k : Fin n) :
     Hom B.openPresentation.toDiagram (B.expand n).toDiagram :=
   ⟨fun _ => B.atTime k, fun _ e => (k, e), fun _ _ _ => rfl⟩
@@ -74,6 +86,7 @@ structure Slice.Schedule (n : Nat) (M : Model.{u,w} S) where
   cases hf
   rfl
 
+/-- Restrict an assignment to its banks and complete frames in time order. -/
 def Slice.toSchedule {n : Nat} {M : Model.{u,w} S}
     (p : Assignment (B.expand n) M) : B.Schedule n M where
   state s k w := p.vertex s (.inr (k, w))
@@ -95,6 +108,7 @@ theorem Slice.Schedule.read_atTime {n : Nat} {M : Model.{u,w} S}
     · exact (p.previous k s v).symm
     · exact (p.next k s v).symm
 
+/-- Reconstruct an expansion from consistent frames without choosing new tags. -/
 def Slice.fromSchedule {n : Nat} {M : Model.{u,w} S} (p : B.Schedule n M) :
     Assignment (B.expand n) M where
   vertex := p.read B

@@ -4,6 +4,14 @@ public import CRT.Foundations.Presentations.Pushout
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.SetTheory.Cardinal.Finite
 
+/-!
+# Stored incidence cost
+
+A tariff prices vertices by sort and occurrences by label. Shared vertices
+are counted once. Compare presentations under one tariff, for example when
+identifying two copies of a boundary. Runtime is a separate quantity.
+-/
+
 @[expose] public section
 
 open scoped BigOperators
@@ -12,6 +20,7 @@ universe u h a b
 
 namespace Incidence
 
+/-- Natural storage charges per vertex and per occurrence, allowing zero. -/
 structure Weights (S : Signature) where
   vertex : S.VSort → Nat
   occurrence : S.Label → Nat
