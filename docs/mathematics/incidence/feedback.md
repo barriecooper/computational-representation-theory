@@ -56,9 +56,9 @@ These are repeated execution and recording charges. The [expanded storage identi
 
 [Periodic feedback](../../../lean/CRT/Algebraic/Feedback/Periodic.lean) tests a prescribed starting vector over a ring. For transition $A$ and forcing $b_k$, endpoint equality after $n$ ticks is equivalent to
 
-$$
+```math
 (I-A^n)z = \sum_{k=0}^{n-1} A^{n-1-k} b_k.
-$$
+```
 
 For a free start the right side must lie in the residual image. For identity propagation every start works exactly when the forcing sums to zero. This is the additive cycle obstruction. Choosing a least-energy repair additionally requires a metric and a space of permitted corrections. For example, in a real inner product space with unrestricted corrections and equal squared weights on a nonempty cycle, subtract the mean forcing at each tick. Any other feasible correction differs by a zero-sum family orthogonal to this constant one. This last observation is a paper argument.
 
