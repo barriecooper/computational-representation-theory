@@ -62,6 +62,13 @@ with sync_playwright() as playwright:
                                        ("Cycle", "harmonic_energy", "2/3"),
                                        ("Diamond", "terminal_preimage_size", "−a")]:
             tab.goto(url + chapter + ".html")
+            launch = tab.get_by_role("link", name="Open in Codespaces")
+            assert launch.get_attribute("href") == (
+                "https://codespaces.new/barriecooper/computational-representation-theory/tree/main?quickstart=1")
+            assert chapter + ".lean" in tab.inner_text("aside")
+            for label in ("Edit locally", "Recover this revision"):
+                href = tab.locator("aside").get_by_role("link", name=label).get_attribute("href")
+                assert tab.inner_text("aside code") in href
             assert cell in str(tab.locator("table").all_inner_texts())
             assert tab.evaluate("document.documentElement.scrollWidth") == width
             tab.get_by_role("link", name=theorem, exact=True).click()

@@ -7,6 +7,13 @@
   "postStartCommand": "bash \"$(git rev-parse --show-toplevel)/Explorations/start.sh\"",
   "waitFor": "postStartCommand",
   "customizations": {
+    "codespaces": {
+      "openFiles": [
+        "lean/Explorations/Sharing.lean",
+        "lean/Explorations/Cycle.lean",
+        "lean/Explorations/Diamond.lean"
+      ]
+    },
     "vscode": {
       "extensions": ["leanprover.lean4"],
       "settings": { "files.exclude": { "**/.lake": true } }
