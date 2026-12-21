@@ -256,6 +256,67 @@ Cyclic ownership costs four setups plus seven words. Tiles cost four setups plus
 
 The theorem `slack` gives each diagonal owner the whole square as footprint. This meets an owner-only limit at the old price but violates whole-footprint capacity for side greater than one. Charging one additional unit per required site also changes the comparison. Singleton ownership gives a rectangular plan costing three times the area, while every plan must pay at least the area. The growing ratio concerns setups and entries under the stated protocol.
 
+### When does replication buy anything?
+
+**A path.** Suppose one chart executes a source and a second executes both that source and its only child. The first chart owns the source. Simply deleting the second copy leaves the child needing a delivery. Instead move ownership to the second chart. Its source was already billed, the child still reads locally, and the first chart keeps its footprint and setup even if it falls idle.
+
+**A fork.** Give each of two fixed charts two exclusive leaves reading one shared external root. With the root active in both charts there are two paid source reads. With the root active in just one there is one source read and two remote leaf reads. Add the same two setups. At fee zero the totals are four and five. At fee one they tie. A free remote cache would collapse the two leaf reads into one. Moving the leaves would change the footprints. Neither is licensed here.
+
+#### What survives reassignment?
+
+[Elimination](../../../lean/CRT/Representations/Feedback/Elimination.lean) works on arbitrary finite incidence footprints. All sites are demanded. Process ranks from high to low, ignoring source self-reads when identifying children. The proper children already have new owners. Among charts previously active at the parent, choose one serving the largest number of those children. With no demand any active label works. Equal ranks need no coordination. Retain only the selected executions. The finite proof uses classical choices. Enumerated data and a tie order would implement the backwards scan, which needs future demand.
+
+On paths the sole child keeps a local read whenever its chosen chart had the parent active. Otherwise the read was already paid. Thus every new paid set is a subset of the old one **in that chart**. This also handles isolated sources and idle labels. The theorem `budgets` needs the licence to survive this operation. Fixing old owners can invalidate the argument.
+
+The [original projection](../../../lean/CRT/Representations/Feedback/Replica.lean) keeps the old owner. Instead `inclusion` maps each retained chart into its original parent by identity on sites. A newly external input is still a port of the retained gate. Pull back matching assignments along this refinement. By [SiteCover.naturality](../../../lean/CRT/Representations/Feedback/SiteCover.lean), `assemble` gives the same global assignment, both words and occurrence tags. Physical execution identities are forgotten. Agreement of copies permits substitution. Descent alone supplies neither permission to change ownership nor a price bound.
+
+This last map is a Lean bridge. The following comparisons are methodological. [Compatible gluing](https://github.com/barriecooper/computational-representation-theory/issues/248) needs matching sections. [Domain-relative dispatch](https://github.com/barriecooper/computational-representation-theory/issues/250) and [shared scans](https://github.com/barriecooper/computational-representation-theory/issues/252) require their own charging rules. Like [prefix replacement](#when-is-it-safe-to-discard-a-prefix), the comparison needs an admissible substitute at the required observations. In [folds](semantic-descent.md) and [replay](joint-replay-obstructions.md), transport must preserve the required responses or registers. No cost comparison transfers there without a map and accounting law.
+
+#### How much can branches save?
+
+For each parent count only proper children whose selected chart previously ran that parent. Group them by selected chart. In [Fanout](../../../lean/CRT/Representations/Feedback/Fanout.lean), `balance` subtracts the largest group by partitioning demand into retained and lost local reads. The sum of lost reads bounds the extra entries. Previously paid entries can disappear too. Only duplicated parents can lose a local read, and at least one demand survives whenever there is any. Thus charge at most the proper outdegree minus one, floored at zero, per duplicated parent.
+
+Write $B$ for setups plus entries, $R$ for extra copies, $U$ for minimum single-execution cost and $F(p)$ for minimum cost including fee $p$ per extra copy. With proper outdegree at most $D+1$, each plan can be replaced at cost at most $B+DR$. For an optimiser using $R_p$ extra copies the [fee theorems](../../../lean/CRT/Representations/Feedback/ReplicaFee.lean) give
+
+```math
+F(p)+\Delta(p)=U,\qquad 0\le\Delta(p)\le\max(D-p,0)R_p.
+```
+
+Search **excess fan-out** in the reference and open `Replica.cutoff_bound` to see the degree hypothesis. The [two-chart family](../../../lean/CRT/Representations/Feedback/Branch.lean) shows why that bound is only sufficient. With $m$ exclusive leaves per side, every leaf is forced. The only decision affecting price is whether the root runs twice. For positive $m$,
+
+```math
+U=m+3,\qquad F(p)=\min(m+3,4+p).
+```
+
+The first fee allowing single execution to win or tie is $m-1$, including zero for one leaf. Replication saves an unbounded amount at zero fee as the family grows. The local loss count is $m$ and deleting the duplicate also saves a source bill.
+
+#### Which fees change the optimum?
+
+The Lean envelope uses natural well ordering and a real single-execution comparator. It needs no finite enumeration of ranks. The minimum is nondecreasing and discretely concave. At distinct fees every higher-fee optimiser uses at most as many copies as every lower-fee optimiser. At the first sufficient fee all positive-copy bills are at least $U$. Above it none can tie. These statements concern the same feasible family throughout.
+
+For nonnegative real fees the following is a paper argument. Fixed finite footprints give finitely many distinct resource pairs. Each contributes an affine line of slope $R$. The lower envelope is concave because every line at a convex combination dominates the corresponding combination of the two minimum values. A slope change requires two distinct slopes to meet on that envelope. Comparing each positive slope with the horizontal single-execution line gives the first sufficient fee as the maximum of zero and all ratios $(U-B)/R$ with $R>0$. Round up for natural fees. Supported efficient pairs minimise some such linear price. Other Pareto-efficient pairs can be missed. In the abstract table of (copies, base) pairs (0,10), (1,8), (2,4), the middle pair needs a fee at most two to beat the first and at least four to beat the last. This table is illustrative, with no asserted CRT realisation.
+
+### Diagonal bands inside rectangles
+
+For the open shift, [ShiftBands.sameBudgets](../../../lean/CRT/Representations/Feedback/ShiftBands.lean) removes replicas at every finite size and fee. It keeps each box and its capacity. The improvement over full rectangular ownership comes from **irregular activity inside the boxes**.
+
+On a square of side $n=k^2$, choose width $w$ and duration $L=k-w+1$. Group sites by the pair
+
+```math
+\left(\left\lfloor\frac{x+n-1-t}{w}\right\rfloor,
+      \left\lfloor\frac{t}{L}\right\rfloor\right).
+```
+
+The first index is constant along a dependency path. A group spans at most $L$ times and $L+w-1=k$ spatial positions since space is the sum of the diagonal offset and time up to a constant. Clip the bounding rectangle to the square. Activate only the group. Every site has one owner, and `complete` recovers the prescribed words and tags. Provision $A$ diagonal groups and $B$ time blocks with $Aw\ge 2n-1$ and $BL\ge n$. Here the letters count labels. Even paying for empty labels costs only $AB$ setups. Only time-block starts and the space-zero boundary can need entries, at most $nB+n$.
+
+At $k=16$ take width four, duration thirteen, 128 groups and 20 blocks. The checked upper bound is 7936, below the [full rectangular minimum](../../../lean/CRT/Representations/Feedback/SharpShift.lean) of 8192. For $k\ge9$ take $s=\lceil\sqrt{k}\rceil$, width $s$, $A=2ks$ and $B=k+2s$. Combining [incoming](../../../lean/CRT/Representations/Feedback/OverlapShift.lean) with `Band.leading_bound` sandwiches the best box price at any fee between
+
+```math
+k^3 \quad\text{and}\quad k^3+7k^2\lceil\sqrt{k}\rceil.
+```
+
+Dividing by the lower bound leaves excess at most $7(\sqrt{k}+1)/k$, which tends to zero. This limit argument is informal. Exact finite optima remain open. The proof prices one predecessor per destination with no free cache. Multiple operands, repeated requests, owner-only capacity and per-site work change the accounting. Could a representation-dependent sufficient quotient, perhaps linear, compress the communicated data while still reconstructing all required observations? That needs a different protocol and lower bound.
+
 ### Beyond one window
 
 For the existing [time expansion](../../../lean/CRT/Representations/Feedback/TimeExpansion.lean), use the prefix inclusion as the diagram map. When each earlier chart maps inside a later parent, `SiteCover.prefix_frame` recovers the same complete earlier frame. Naturality covers every retained bank as well, including the initial bank at zero ticks. This complements the [two-window seam](../../../lean/CRT/Representations/Feedback/TemporalSplit.lean).
