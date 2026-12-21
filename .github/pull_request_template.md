@@ -18,5 +18,7 @@ Record the base commit, exact commands, results, and evidence. Include failures 
 
 If guidance changes, identify where each affected obligation survives and link the researcher decision for any relaxation.
 
+For Lean changes, report module introductions, public declaration docstrings, gaps addressed in direct CRT dependencies and any deferrals. Give one [reader check](https://github.com/barriecooper/computational-representation-theory/blob/main/docs/contributing/README.md#lean-documentation) using a generated page or Infoview and identify any checks still pending.
+
 ## Limitations and review
 State unresolved goals, unverified behavior, and decisions for the independent reviewer. Link evidence and follow-up issues where available.
