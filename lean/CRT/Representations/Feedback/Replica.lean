@@ -104,7 +104,7 @@ noncomputable def cost (fee : ℕ) := Fintype.card I + P.entries +
 /-- Paid entry bound for dependency paths. It suffices to limit the
 number of owned sites per label, irrespective of how many replicas
 are available. Local fan-out is free within this bound. -/
-theorem charging (label : X → L) (step : ∀ x, label (d x) = label x)
+theorem charging [DecidableEq L] (label : X → L) (step : ∀ x, label (d x) = label x)
     (h : ℕ) (limit : ∀ i l, (univ.filter fun x => P.owner x = i ∧ label x = l).card ≤ h) :
     Fintype.card X ≤ h * P.entries := by
   classical
