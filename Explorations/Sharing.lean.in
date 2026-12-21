@@ -1,18 +1,78 @@
 import CRT.Execution.Observers.EventObserver
 import CRT.Algebraic.Deformation.Results.SquareFold
 
-/- Does knowing every answer tell you how many products were stored?
-Ctrl-click sharedSquare and copiedSquare. Each push stores one product
-of affine forms. Register 0 is newest. The final push reads (0,0)
-in one program and (0,1) in the other. Unit labels a single readout. -/
-/- First pass. Put the cursor on #eval and read the Lean Infoview.
-A list records the products you supply, in order. A blank slip still
-arrives (some ()), whereas none skips an update. Predict the result
-when you change only the second true to false, then change both.
-Expect [2, 3] → [2, 0] → [0, 0]. Undo to repeat. -/
+/- Which would you rather store?
+
+      x → x² ─┬→ multiply       x → x² → multiply
+              └→    ↑           x → x² →    ↑
+
+At x=2 both return 16. How many different values occur? How many
+products were formed? An affine form is a constant plus a weighted
+sum of inputs and stored products. We only need selectors: inputForm
+chooses x and registerForm chooses a previous product. Fin n means
+one of 0,...,n−1. New products go at index 0 and older ones shift.
+A readout selects the final answer. Unit means we have just one.
+
+The CRT program uses symbolic complex coefficients. To see each
+instruction run on natural numbers, build once with a choice of
+interpretation. Below none selects x and some i selects register i.
+Read the two fourth-power recipes first. Then inspect how the same
+choices feed Program.push and the numerical display. -/
 open Incidence.ProductWitnessQuiver Incidence.ProjectiveProductPrograms MvPolynomial
+open Incidence.MELMultivariateArithmetic Incidence.ProductWitnessTangent
 namespace SharingLab
 
+inductive Recipe : ℕ → Type
+  | input : Recipe 0
+  | mul {n : ℕ} (prev : Recipe n) (left right : Option (Fin n)) : Recipe (n+1)
+
+def square := Recipe.input.mul none none
+def shared := square.mul (some 0) (some 0)
+def copied := (square.mul none none).mul (some 0) (some 1)
+
+noncomputable def selectForm {n : ℕ} : Option (Fin n) → AffineForm 1 n
+  | none => inputForm n 0
+  | some i => registerForm i
+
+noncomputable def Recipe.program : {n : ℕ} → Recipe n → Program 1 n
+  | _, .input => .empty
+  | _, .mul prev a b => prev.program.push (selectForm a) (selectForm b)
+
+noncomputable def readNewest {n : ℕ} (p : Recipe (n+1)) : TupleProgram 1 (n+1) Unit :=
+  ⟨p.program, fun _ => registerForm 0⟩
+
+-- Both compiled objects are the actual library programs, including readouts.
+example : readNewest shared = sharedSquare := rfl
+example : readNewest copied = copiedSquare := rfl
+
+def pick {n : ℕ} (x : ℕ) (rs : Fin n → ℕ) : Option (Fin n) → ℕ
+  | none => x
+  | some i => rs i
+
+def bank (x : ℕ) : {n : ℕ} → Recipe n → Fin n → ℕ
+  | _, .input => Fin.elim0
+  | _, .mul prev a b =>
+    let rs := bank x prev
+    Fin.cons (pick x rs a * pick x rs b) rs
+
+-- Reverse newest-first storage for the chronological display.
+def packets {n : ℕ} (x : ℕ) (p : Recipe n) := (List.ofFn (bank x p)).reverse
+#eval (packets 2 shared, packets 2 copied)
+
+/- Design x⁶ using three multiplications. Try both
+x → x² → x³ → x⁶ and x → x² → x⁴ → x⁶. In the second chain
+which index now holds x²? Before scrolling to the solutions, write
+your own def using square.mul and compare packets at 2 and 1.
+A product layer may read any earlier layer. Both fourth powers have
+product depth two since the copies can be parallel. Dense accounting
+instead visits all slots even when a coefficient vanishes. With k
+stored products the next instruction costs 4(k+1)+1 gates for two
+dense forms and a multiplication. Predict counts before inspecting
+the proof below. This charge excludes the final readout.
+
+What can a counter detect? In Infoview change just the second true
+in the replay evaluation to false, then both. A blank event still
+arrives (some ()), whereas none skips an update. -/
 open Incidence.Instrumentation
 
 /-- Count occurrences even when each payload is reduced to a blank. -/
@@ -30,9 +90,9 @@ def replay (keep : Bool) (payloads : List Nat) : Nat :=
 
 -- At x = 2, the second program computes the square twice.
 -- Change true to false. The programs below have not changed.
-#eval [replay true [4, 16], replay true [4, 4, 16]]
+#eval [replay true (packets 2 shared), replay true (packets 2 copied)]
 
-theorem replayTest : replay true [4, 4, 16] = 3 ∧ replay false [4, 4, 16] = 0 := by
+theorem replayTest : replay true (packets 2 copied) = 3 ∧ replay false (packets 2 copied) = 0 := by
   constructor <;> rfl
 
 #check EventObserver.fold_project
@@ -119,4 +179,65 @@ theorem tooSmall (p : TupleProgram 1 1 Unit) :
   norm_num at h
 
 #print axioms tooSmall
+
+/- Why trust the numerical display? Cast each natural to ℂ and compare
+with polynomial evaluation in every register. The selector proof splits
+on input versus register. The product case uses multiplication of values. -/
+theorem matchesBank (x : ℕ) {n : ℕ} (p : Recipe n) (i : Fin n) :
+    eval (fun _ => (x : ℂ)) (p.program.registers i) = (bank x p i : ℂ) := by
+  induction p with
+  | input => exact Fin.elim0 i
+  | @mul n prev a b ih =>
+    have read (j : Option (Fin n)) :
+        eval (fun _ => (x : ℂ)) ((selectForm j).eval prev.program.registers) =
+          (pick x (bank x prev) j : ℂ) := by
+      cases j <;> simp [selectForm, pick, ih]
+    cases i using Fin.cases with
+    | zero => simp [Recipe.program, Program.registers, bank, read]
+    | succ i => simpa [Recipe.program, Program.registers, bank] using ih i
+
+-- Solutions. The two intermediate packets differ, yet the depth and
+-- product count (both three) and dense charge (27) agree.
+def viaCube := (square.mul (some 0) none).mul (some 0) (some 0)
+def viaFourth := shared.mul (some 0) (some 1)
+#eval (packets 2 viaCube, packets 2 viaFourth)
+
+-- Hint 1: unfold the readout. Hint 2: use the selector lemmas, then ring.
+theorem sixth :
+    (readNewest viaCube).output () = X 0 ^ 6 ∧
+    (readNewest viaFourth).output () = X 0 ^ 6 := by
+  constructor <;>
+    simp [readNewest, TupleProgram.output, viaCube, viaFourth, shared, square,
+      Recipe.program, selectForm, Program.output, Program.registers] <;> ring
+
+-- Affine readout cannot raise degree. Two products give at most four.
+theorem optimal {n : ℕ} (p : TupleProgram 1 n Unit)
+    (h : p.output () = X 0 ^ 6) : 3 ≤ n := by
+  have bound := p.program.output_degree_le (p.readout ())
+  change (p.output ()).totalDegree ≤ 2^n at bound
+  rw [h, totalDegree_X_pow] at bound
+  by_contra! small
+  interval_cases n <;> norm_num at bound
+
 end SharingLab
+
+-- BEGIN REUSE
+-- Use import CRT.Algebraic.Deformation.Results.SquarePrograms
+namespace AnotherPower
+open Incidence.ProductWitnessQuiver Incidence.ProductWitnessTangent
+open Incidence.MELMultivariateArithmetic MvPolynomial
+noncomputable def cube : Program 1 2 :=
+  firstSquare.push (registerForm 0) (inputForm 1 0)
+example : cube.output (registerForm 0) = X 0 ^ 3 := by
+  rw [Program.output, eval_registerForm]
+  change (registerForm 0).eval firstSquare.registers * (inputForm 1 0).eval firstSquare.registers = _
+  rw [eval_registerForm, eval_inputForm, firstSquare_register]
+  ring
+end AnotherPower
+-- END REUSE
+
+/- Can you build x⁵ with the same budget as x⁶? Try a final factor x.
+Search output_degree_le for the general bound. A research question
+beyond the exercise: which partial identifications of equal registers
+preserve every first-order output response at the same repair radius?
+See docs/mathematics/incidence/forest-repair.md. -/
