@@ -131,6 +131,79 @@ Joyal, Street and Verity's traced monoidal categories provide a comparison for c
 
 [Commission #225](https://github.com/barriecooper/computational-representation-theory/issues/225) extends the existing [presentation and gluing semantics](presentations-and-gluing.md#boundaries-and-feedback) and [ranked transfer](register-quiver-transfer.md). The accepted base is `a9cc47bb76338547298cae49e07cd57af455f1d9`. The cyclic and complex-phase directions are recorded in the [standing issue](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7569790896) and its [phase discussion](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7559497456).
 
+## When does rectangular refinement preserve cost?
+
+A gate may want different chunks of time from its neighbour, even a subsequence. Can following a dependency across gates save communication when a global solution already exists? The [researcher’s design decision](https://github.com/barriecooper/computational-representation-theory/issues/361) is to allow arbitrary regions of the product space from the start.
+
+### Which data have to agree?
+
+Start with any [finite incidence presentation](../../../lean/CRT/Foundations/Presentations/Syntax.lean). A chart selects vertices and occurrences. Include every port of every selected occurrence, copying boundary vertices as needed. Select one owner among the copies of each vertex and each occurrence. There is no connectedness condition. Regions can be empty, overlap, or repeat an entire constraint. Even a gate without ports needs an owner.
+
+[SiteCover.descent](../../../lean/CRT/Representations/Feedback/SiteCover.lean) identifies complete assignments with local assignments matching their owners. Read a gate witness from its owner. Its local equation refers to local vertex copies, each equal to the value read from the corresponding vertex owner. This proves the global equation at every **position**, including repeated positions addressing the same vertex. Restricting back recovers every choice. Thus existence is equivalent too. Agreement only on outputs can lose a hidden tag. If a shared implementation is required, include its identity and check its permitted uses or separately supply a compatible implementation. Selecting different feasible witnesses need not do that.
+
+This is ordinary gluing of compatible functions (compare the sheaf condition in Mac Lane and Moerdijk, *Sheaves in Geometry and Logic*) applied to both fields, like the two-piece [pushout comparison](../../../lean/CRT/Foundations/Presentations/Pushout.lean). The [input cover](folding-and-sections.md#budgeted-gluing-of-actual-sections) instead varies the request to one template. Relating them requires a choice of matching site assignments for each input, respecting whatever uniformity the input section requires.
+
+A refinement gives each child a parent and maps **both** fields into it, including exposed vertices. The map must commute with ports. Restrict from the parent to each child and then assemble. By `naturality` this is the same as assembling first and restricting the complete assignment. On fixed syntax the latter restriction is the identity. This says nothing yet about how many copies must move.
+
+### A common transmission protocol
+
+In the [owner model](../../../lean/CRT/Representations/Feedback/OwnerCost.lean), each site owns one equation reading its predecessor. A self read denotes one externally supplied word. Other reads copy a word from the predecessor. Each occurrence retains a freely chosen Boolean tag. The equivalence `recurrence` identifies all assignments with precisely the word recurrence and these tags. The observer may read the whole array. Reconstruction also retains tags.
+
+Partition the sites by owner. Charge one setup per provisioned label, including idle labels, and one word per external or inter-owner read. Capacity counts owned sites. Each read-only boundary copy is available in the receiving chart, without occupying another owned slot. A receiver can use a transient word per read. The model does not budget peak storage, scheduling, addresses, template descriptions, tag generation, verification or local computation. Topology and routing are known. No multicast discount, compression, re-evaluation or extra free replicas are allowed. Multiple readers of the same remote value each pay. The lemma `received` identifies the actual local payload with the assembled sender value.
+
+Write $P$ for price, $L$ for provisioned labels and $R$ for the set of incoming destinations. If child ownership $q$ factors to old ownership $o$ through the parent map, then every old crossing persists. The lemma `refine` transports even the ghost vertices. The exact balance in `accounting` is
+
+```math
+P(q)+|L_o|=P(o)+|L_q|+|R_q\setminus R_o|.
+```
+
+If new provisioning plus newly separated reads costs at most $k$ times old provisioning, `bounded` gives a factor of at most $k+1$. This permission to copy named reads is a protocol assumption. A [shared runner](#when-can-local-optima-use-a-shared-runner) or [priced switch](#when-is-it-safe-to-discard-a-prefix) requires its own licence and compatible state transfer. The price here counts no runner changes.
+
+### Follow one diagonal
+
+In an $n$ by $n$ square, space runs down and time runs right. At space zero or time zero supply a fresh word. Else copy from one row up and one column left. Here letters denote independent input addresses, with repeated letters indicating forced copies.
+
+```text
+         time
+         0 1 2 3
+space 0  A B C D
+      1  E A B C
+      2  F E A B
+      3  G F E A
+```
+
+For example the chart of A contains four sites and all their equations. Under singleton ownership the chart at (1,1) must also read (0,0). Giving the two sites different values passes the test on disjoint vertex sets but violates this equation. In [DiagonalShift](../../../lean/CRT/Representations/Feedback/DiagonalShift.lean), `missed` checks that failure on the two by two square. The overlapping construction `point_recovery` recovers every chosen tag. The control `hidden` shows how identical vertex values can conceal incompatible copies of a gate.
+
+The shapes below concern **owned sites** before adding read copies.
+
+- Arbitrary charts include these diagonal paths and disconnected regions.
+- A rectangular chart is $A \times B$ for any spatial and temporal subsets, gaps allowed. Different charts can choose different factors. Using one spatial singleton per gate with its own time chunks gives such a family.
+- A grid takes **all** pairs of members of two fixed covers. Using the entire time or space axis as the only factor gives a purely spatial or temporal scheme. Gate-specific chunks may require splitting further to obtain a grid. For the price comparison these families must partition ownership. The descent theorem also accepts overlaps.
+
+Refining the displayed paths into rectangles forces singleton nonempty pieces. Two distinct sites on one path would force an off-path corner. The theorem `singleton` proves this even with gaps. With no idle labels these points cost 16 setups and 16 words. The path plan provisions eight labels, one idle, and reads seven words. Choosing four contiguous two by two squares instead costs four setups and twelve words. This new partition is cheaper than singleton refinement, so refinement alone cannot settle optimal replacement.
+
+### Can a different rectangular partition escape?
+
+Set $n=k^2$ with $k \gt 0$ and allow at most $n$ owned sites per chart. The path label is space plus $n$ minus time. The boundary addresses have distinct labels. Each label holds at most one site per time and remains constant along every edge. The path plan therefore costs at most $4n$ including the external boundary.
+
+Consider **any** nonempty rectangular fibre with side counts $a,b$. Every site on its least occupied row and every site on its least occupied column needs an incoming word. Even with holes in the factors its predecessor cannot be internal there. Thus the request count $r$ is at least the larger side. If $a \le k$, then $ab \le kb \le kr$. Otherwise $ab \le k^2 \le ka \le kr$. Summing over disjoint owners counts each incoming site once. The result `rectangle_bound` gives
+
+```math
+n^2 \le k |R|.
+```
+
+For every proposed natural factor $c$, take $k \gt 4c$. Then every feasible rectangular plan costs more than $c$ times the displayed feasible path price, hence also more than $c$ times the unrestricted partition optimum. This is `gap`, with `points` ensuring rectangular feasibility. Search the [generated reference](https://barriecooper.github.io/computational-representation-theory/) for **rectangular partition overhead**, open `rectangle_bound`, inspect `Rectangles`, `Fits` and the side equation, then follow its source link.
+
+The counting step is a graph cut argument for prescribed messages. Compare the edge-cut objective in Karypis and Kumar, *A Fast and High Quality Multilevel Scheme for Partitioning Irregular Graphs*. Here the number of parts can vary and each has a setup fee. The role of the count here is to price the same assignments and legal reconstructions under two ownership rules. It gives no lower bound on information content. With relaxed capacity, `whole` uses one rectangle with exactly the same incoming sites as the path plan. With one additional unit per site the singleton plan costs three times the area including all work, while every plan pays at least the area. Even without charging external inputs, subtracting the same $2n-1$ from each nonempty-square plan leaves an unbounded interface ratio by the displayed bound.
+
+If capacity counts only selected work inside an arbitrary footprint, one could declare a whole-square footprint per diagonal and keep diagonal ownership. If full replication is free, give every worker the input array and reproduce its reads locally. Neither strategy obeys this protocol. Transferring the bound requires actual rectangular ownership, a capacity constraint on it and a lower comparison between forced entries and paid traffic. No unrestricted speedup follows.
+
+### Beyond one window
+
+For the existing [time expansion](../../../lean/CRT/Representations/Feedback/TimeExpansion.lean), use the prefix inclusion as the diagram map. When each earlier chart maps inside a later parent, `SiteCover.prefix_frame` recovers the same complete earlier frame. Naturality covers every retained bank as well, including the initial bank at zero ticks. This complements the [two-window seam](../../../lean/CRT/Representations/Feedback/TemporalSplit.lean).
+
+An infinite history needs choices compatible under **all** prefix restrictions. Nonempty finite fibres alone can fail, for example when an initial natural number must strictly decrease at each tick. A coherent family would define each finite position consistently. Uniform cost bounds and a causal rule choosing outputs without future inputs are further requirements. Which ownership and licensing rules let compatible prefix plans keep a uniform comparison as the horizon grows?
+
 ## What must cross a time boundary
 
 The [temporal comparison](https://github.com/barriecooper/computational-representation-theory/issues/225#issuecomment-7614497782) splits whole assignments. A deterministic trace forgets occurrence tags, so reversing it needs witnesses. Can the time copies be assembled by a canonical syntax pushout with the same assignments and charges? The [independent replay construction](https://github.com/barriecooper/computational-representation-theory/issues/229#issuecomment-7614498315) still reads baseline registers and slots. Determine when supplied input variations alone suffice for the downstream variation, with an inverse comparison on the retained witness data. [Forgetting histories](semantic-descent.md#which-histories-can-be-forgotten) tests a specified projection. It does not construct this interface.

@@ -1,5 +1,8 @@
 module
 
+public import CRT.Representations.Feedback.DiagonalShift
+public import CRT.Representations.Feedback.OwnerCost
+public import CRT.Representations.Feedback.SiteCover
 public import CRT.Representations.Morphisms.AffineDegree
 public import CRT.Representations.Morphisms.AffineSigns
 public import CRT.Representations.Morphisms.ParityKernel

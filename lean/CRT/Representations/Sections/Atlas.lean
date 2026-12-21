@@ -3,6 +3,14 @@ module
 public import CRT.Complexity.SectionProfiles
 public import CRT.Representations.Sections.Cover
 
+/-!
+# Templates on input patches
+
+Each patch chooses a template and supplies a realisation proof. Start
+with `Atlas.refine` to inherit parent templates. This cover concerns
+requests and does not divide the sites inside a template.
+-/
+
 @[expose] public section
 
 namespace Incidence.WitnessClass
@@ -25,6 +33,7 @@ namespace Atlas
 
 variable {C} {ι κ : Type*}
 
+/-- Intersect all patches with a smaller input domain, retaining empty patches. -/
 def restrict (a : C.Atlas ι D f) (h : E ⊆ D) : C.Atlas ι E f where
   patch j := a.patch j ∩ E
   subset _ := inter_subset_right
@@ -32,6 +41,7 @@ def restrict (a : C.Atlas ι D f) (h : E ⊆ D) : C.Atlas ι E f where
   template := a.template
   realizes j := C.restrict inter_subset_left (a.realizes j)
 
+/-- Use the covering child patches with the template specified by their parent. -/
 def refine (a : C.Atlas ι D f) (p : κ → Set A) (parent : κ → ι)
     (sub : ∀ j, p j ⊆ a.patch (parent j)) (cover : ∀ x ∈ D, ∃ j, x ∈ p j) :
     C.Atlas κ D f :=

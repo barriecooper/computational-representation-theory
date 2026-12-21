@@ -2,10 +2,19 @@ module
 
 public import CRT.Representations.Unfolding.Unfolding
 
+/-!
+# Actual sections and their observations
+
+A point in the state space records a choice above the input. Start with
+`BoundarySpan.Section` to keep those choices or `Represents` when only
+existence of a prescribed readout matters.
+-/
+
 @[expose] public section
 
 namespace Incidence
 
+/-- States carry both an input address and an observable output. -/
 structure BoundarySpan (A B : Type*) where
   State : Type*
   input : State → A
@@ -19,11 +28,14 @@ variable {U V T : Type*}
 /-- A section over a specified input map. -/
 def Section (Y : BoundarySpan A B) (j : U → A) := {s : U → Y.State // Y.input ∘ s = j}
 
+/-- Read the output at each selected state, possibly losing hidden choices. -/
 def Section.observe {j : U → A} (s : Y.Section j) : U → B := Y.output ∘ s.val
 
+/-- Some section over the specified input map has exactly this readout. -/
 def Represents (Y : BoundarySpan A B) (j : U → A) (f : U → B) : Prop :=
   ∃ s : Y.Section j, s.observe = f
 
+/-- Reindex the selected states along a map of parameter domains. -/
 def Section.restrict {j : V → A} (s : Y.Section j) (i : U → V) :
     Y.Section (j ∘ i) :=
   ⟨s.val ∘ i, congrArg (fun g => g ∘ i) s.property⟩

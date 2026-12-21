@@ -4,6 +4,14 @@ public import CRT.Representations.Gluing.Composition
 public import CRT.Foundations.Presentations.Cost
 public import CRT.Representations.Sections.IntrinsicCost
 
+/-!
+# Charging a glued presentation
+
+Fix the interface, observations and site tariff. Start with `composed_within`
+to obtain a budgeted realisation from matching sections. The charge is
+for the stored quotient diagram, without a transmission fee.
+-/
+
 @[expose] public section
 
 namespace Incidence
@@ -30,6 +38,7 @@ noncomputable def composedClass (w : Weights S) (i : Assignment A M → I)
     obtain ⟨s, hs⟩ := hg
     exact ⟨s, fun x => (hs x).trans (h x.property)⟩
 
+/-- Matching sections with the requested joint readout suffice at the stored budget. -/
 theorem composed_within (w : Weights S) (i : Assignment A M → I) (j : Assignment B M → I)
     (o : Assignment A M → O) (p : Assignment B M → P)
     (input_eq : ∀ q : Compatible f g M, i q.val.1 = j q.val.2)
