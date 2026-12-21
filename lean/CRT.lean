@@ -1,5 +1,6 @@
 module
 
+public import CRT.Representations.Feedback.LinearMessage
 public import CRT.Representations.Feedback.SharpShift
 public import CRT.Representations.Feedback.OverlapShift
 public import CRT.Representations.Feedback.ShiftBands
