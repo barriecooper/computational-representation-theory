@@ -60,6 +60,13 @@ theorem origin (label : X → L) (step : ∀ x, label (d x) = label x)
 termination_by P.rank x
 decreasing_by exact P.earlier x (fun he => e (Or.inl he))
 
+/-- A paid non-source delivery really crosses charts. The predecessor's
+output owner has already run at a smaller rank. -/
+theorem sender (i : I) (x : X) (h : x ∈ P.paid i) (ne : d x ≠ x) :
+    P.owner (d x) ≠ i ∧ P.rank (d x) < P.rank x := by
+  refine ⟨fun e => ?_,P.earlier x ne⟩
+  exact ((P.billed i x).mp h).2.resolve_left ne (e ▸ P.runs (d x))
+
 variable [Fintype X]
 
 /-- Keep each active gate and both its ports. An inactive predecessor
@@ -90,6 +97,34 @@ theorem payload (a : P.charts.Matching (words W)) (i : I) (x : X)
       (P.charts.join a).vertex () (d x) ∧
     (a.val i).occurrence () ⟨x,hx⟩ = (P.charts.join a).occurrence () x :=
   ⟨a.property.1 i () (d x) _,a.property.2 i () x hx⟩
+
+/-- Trace the actual word as well as its class. The paid read at y
+carries the word output at x, even when equal words occur on other paths. -/
+theorem trace_word (a : P.charts.Matching (words W))
+    (label : X → L) (step : ∀ x, label (d x) = label x)
+    (i : I) (x : X) (hx : x ∈ P.active i) :
+    ∃ y ∈ P.paid i, label y = label x ∧
+      (P.charts.join a).vertex () (d y) = (P.charts.join a).vertex () x := by
+  let f := P.charts.join a
+  obtain ⟨y,hy,e⟩ := P.origin (fun z => (label z,f.vertex () z))
+    (fun z => Prod.ext (step z) (copy d f z)) i x hx
+  exact ⟨y,hy,congrArg Prod.fst e,(copy d f y).trans (congrArg Prod.snd e)⟩
+
+/-- Discard non-owner equations but keep the owner's port reads. The
+resulting owner charts refine the replica charts over the same syntax. -/
+def owners : P.charts.Refinement (cover d P.owner) (Hom.id _) where
+  parent := id
+  vertices _ _ x hx := by
+    rcases hx with e | ⟨y,h,rfl⟩
+    · exact Or.inl (e ▸ P.runs x)
+    · exact Or.inr ⟨y,h ▸ P.runs y,rfl⟩
+  gates _ _ x h := h ▸ P.runs x
+
+/-- Projection to the old owner charts preserves the assembled witness,
+so the protocol comparison asks for the same observations and tags. -/
+theorem project (a : P.charts.Matching (words W)) :
+    (cover d P.owner).join (P.charts.pull _ P.owners a) = P.charts.join a := by
+  rw [SiteCover.naturality,Assignment.restrict_id]
 
 variable [Fintype I]
 

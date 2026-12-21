@@ -198,6 +198,64 @@ The counting step is a graph cut argument for prescribed messages. Compare the e
 
 If capacity counts only selected work inside an arbitrary footprint, one could declare a whole-square footprint per diagonal and keep diagonal ownership. If full replication is free, give every worker the input array and reproduce its reads locally. Neither strategy obeys this protocol. Transferring the bound requires actual rectangular ownership, a capacity constraint on it and a lower comparison between forced entries and paid traffic. No unrestricted speedup follows.
 
+### Does replication erase the advantage?
+
+A chart can recompute a neighbour’s value to save a transmission. Does this remove the advantage of following a dependency path? [Issue #363](https://github.com/barriecooper/computational-representation-theory/issues/363) keeps the full array, all its equations and the same hidden gate choices. It changes where they can be computed.
+
+#### Trace one word
+
+The [replica plan](../../../lean/CRT/Representations/Feedback/Replica.lean) distinguishes four roles.
+
+- A **footprint** reserves sites, including any unused space. Footprints can overlap.
+- An **active copy** executes its gate inside the footprint. Each chart keeps at most one result per site. Any local consumers can reuse it.
+- An **owner** is one designated active copy of each required output. Ownership inside a footprint can have any shape.
+- A **transient read** supplies a port value. An inactive predecessor has no local gate, even if its vertex occurs in several local equations.
+
+A self read costs one external word per active copy. Otherwise the predecessor has strictly smaller rank. If active here it supplies the result locally. If absent, the destination pays one delivery from its earlier owner, even if another gate just read the same word. There is no initial cache. Add one setup per provisioned label and optionally a fixed fee per active non-owner copy. The comparison allows fee zero. Addresses, routing, peak storage, verification and local arithmetic are outside this tariff. Tags are supplied consistently as part of the request, with no separate fee.
+
+The chart assignment keeps every active equation and its ports. Duplicated equations must agree on their full witnesses. `payload` identifies the sender value and the tag-bearing occurrence. `project` drops replica equations by restriction to the old owner charts and preserves the assembled assignment. Conversely any complete witness restricts to these overlapping charts and `recover` returns it. For a ranked partition choose the owner fibres as both footprints and active sets. Then `partition_cost` recovers the old tariff including idle labels.
+
+Trace an active result backwards inside its chart. At every unpaid step the rank drops. Eventually there is a paid destination in this chart. Any label preserved by predecessor steps is unchanged along the trace. In `trace_word` even the word on that paid read equals the required output. This is why a paid source per used class follows from the execution rule. A free preinstalled word or a cycle of unpaid reads would invalidate the reasoning.
+
+If a chart owns at most $h$ sites of any one class, each owned class has at least one paid representative. Sum the class sizes over the image of the paid destinations, then sum over owners. With $E$ paid entries and required sites $X$, `charging` proves
+
+```math
+|X| \le hE.
+```
+
+Only the owned multiplicity needs a bound. Several sites can share one origin and several origins can have the same label. An empty chart contributes no words. The counting is elementary. The transfer to tagged computations uses the licensing rule and complete witness comparison. Compare Hong and Kung’s red-blue pebble game for data movement. Here copies persist within fixed charts, with no eviction schedule. As in [joint replay](joint-replay-obstructions.md#the-joint-replay), which values are supplied matters. Coded messages, free broadcast, arbitrary substitution or shared initial caches would need a new comparison between path origins and the actual tariff.
+
+#### Three regimes on the same square
+
+Let $n=k^2$ with $k$ positive. Reserve at most $n$ sites per chart. A rectangle may have gaps in both factors and need not come from a grid.
+
+| Regime | Checked comparison including external inputs |
+| --- | --- |
+| Arbitrary owner partitions | Minimum $3n-1$ |
+| Rectangular owner partitions | Minimum $2k^3$ |
+| Overlapping rectangular footprints, arbitrary ownership | At least $k^3$ incoming words before setups, at most $2k^3$ total for the tile plan |
+
+For the third row, a single path has distinct spatial and distinct time coordinates. If one owner has $m$ sites of this path inside an $a$ by $b$ footprint, then $m^2 \le ab \le k^2$. Consequently $m \le k$ and $n^2 \le kE$. No disjointness of footprints enters this proof. [The incoming theorem](../../../lean/CRT/Representations/Feedback/OverlapShift.lean) gives the word bound. The tile upper bound follows by embedding a partition. The theorem `separation` compares any such replica plan with the path plan costing at most $4n$, under the same fee and area rule. For $k \gt 4c$ every rectangular plan costs more than $c$ times that path plan even after re-optimising and even if charts are chosen for this particular history. Search the [reference](https://barriecooper.github.io/computational-representation-theory/) for **overlapping rectangles with replication** and inspect `incoming`, especially `Boxes` and `Capacity`.
+
+For the first two rows [SharpShift](../../../lean/CRT/Representations/Feedback/SharpShift.lean) verifies the [review conjectures](https://github.com/barriecooper/computational-representation-theory/pull/362#pullrequestreview-6448450226) on the original tariff.
+
+1. Area forces at least $n$ setups. The incoming boundary has $2n-1$ sites. Assign the difference of space and time modulo $n$ as owner. This pairs complementary diagonals without wrapping any edge. Each owner occurs at time zero and has at most one site per time. No internal path is cut. See `unrestricted_lower` and `cyclic_optimal`.
+2. A nonempty rectangular fibre pays at least $a+b-1$ reads on its least row and column. Setup restores the subtracted corner. If $a+b \le 2k$, use $4ab \le (a+b)^2$. Otherwise use $ab \le k^2$. In both cases $2ab \le k(a+b)$. Summing gives the lower bound, with idle labels only adding cost. Contiguous tiles of side $k$ attain it. Quotient coordinates change only at block starts. The first rows and columns intersect in exactly one corner per tile. See `rectangular_lower` and `tile_optimal`.
+
+For side four, the letters here are **owner labels**, each used four times. Time runs right.
+
+```text
+cyclic       tiles       extra footprint
+A D C B      A A B B     . . . .
+B A D C      A A B B     . r - .
+C B A D      C C D D     . - r .
+D C B A      C C D D     . . . .
+```
+
+Cyclic ownership costs four setups plus seven words. Tiles cost four setups plus twelve words. For a manual overlap test keep those tiles and add the indicated central square. Only the two r sites execute there. They copy the original tags, read (0,0) once for (1,1), then locally reuse (1,1) for (2,2). The dashes are reserved but inactive. With zero surcharge this plan costs 18, including the fifth setup. The separate checked control `duplicate` puts two active singleton charts at every site and bills both reads. Exhaustive small-set calculations for sides one through four gave prices 2, 6, 12 and 16 for the overlapping regime with zero fee. These are numerical checks. The general exact optimum in that regime remains open here.
+
+The theorem `slack` gives each diagonal owner the whole square as footprint. This meets an owner-only limit at the old price but violates whole-footprint capacity for side greater than one. Charging one additional unit per required site also changes the comparison. Singleton ownership gives a rectangular plan costing three times the area, while every plan must pay at least the area. The growing ratio concerns setups and entries under the stated protocol.
+
 ### Beyond one window
 
 For the existing [time expansion](../../../lean/CRT/Representations/Feedback/TimeExpansion.lean), use the prefix inclusion as the diagram map. When each earlier chart maps inside a later parent, `SiteCover.prefix_frame` recovers the same complete earlier frame. Naturality covers every retained bank as well, including the initial bank at zero ticks. This complements the [two-window seam](../../../lean/CRT/Representations/Feedback/TemporalSplit.lean).
