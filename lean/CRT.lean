@@ -1,5 +1,6 @@
 module
 
+public import CRT.Representations.Feedback.Replica
 public import CRT.Representations.Feedback.DiagonalShift
 public import CRT.Representations.Feedback.OwnerCost
 public import CRT.Representations.Feedback.SiteCover
