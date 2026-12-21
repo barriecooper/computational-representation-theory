@@ -1,1 +1,4 @@
 /lean/.lake/
+/lean/Explorations/Sharing.lean
+/lean/Explorations/Cycle.lean
+/lean/Explorations/Diamond.lean
