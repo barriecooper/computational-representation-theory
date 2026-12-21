@@ -120,13 +120,17 @@ omissions = set()
 html_files = {p.relative_to(site).as_posix() for p in site.rglob("*.html")}
 
 
+# The chapters are written after the stock pages. The final crawl checks both.
+available = html_files | {chapter + ".html" for chapter in pages}
+
+
 def check_target(match, directory):
     target = match[1]
     relative = target.split("#")[0]
     if not relative.endswith(".html") or ":" in relative:
         return match[0]
     path = posixpath.normpath(posixpath.join(directory, relative))
-    if path in html_files:
+    if path in available:
         return match[0]
     omissions.add(path)
     return 'title="Outside this build" aria-disabled="true"'

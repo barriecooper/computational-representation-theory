@@ -10,6 +10,8 @@ from urllib.parse import unquote, urlsplit
 site = Path(sys.argv[1]).resolve()
 inventory = json.loads((site / "inventory.json").read_text())
 revision = inventory["revision"]
+for omitted in inventory["omittedPageTargets"]:
+    assert not (site / omitted).exists(), f"Disabled link to available page: {omitted}"
 repo = f"https://github.com/barriecooper/computational-representation-theory/blob/{revision}/"
 
 

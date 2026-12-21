@@ -68,6 +68,8 @@ with sync_playwright() as playwright:
             tab.wait_for_selector(":target")
             assert tab.evaluate("document.documentElement.scrollWidth") == width
             print(width, tab.url)
+            tab.locator(".route").get_by_role("link", name=chapter, exact=True).click()
+            tab.wait_for_url(url + chapter + ".html")
     tab.goto(url + "search.html?q=sharedSquare_output")
     tab.wait_for_selector('#search_results a[href*="sharedSquare_output"]')
     assert not errors, errors
