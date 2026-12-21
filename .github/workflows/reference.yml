@@ -1,0 +1,104 @@
+name: CRT reference
+
+on:
+  pull_request:
+    paths: &inputs
+      - 'lean/CRT.lean'
+      - 'lean/CRT/**'
+      - 'lean/lean-toolchain'
+      - 'lean/lake*'
+      - 'Explorations/**'
+      - 'docs/mathematics/**'
+      - 'scripts/crt-reference'
+      - 'scripts/lean-dev'
+      - 'scripts/mathlib-cache-roots.txt'
+      - '.github/workflows/reference.yml'
+      - 'LICENSE'
+      - 'NOTICE'
+  push:
+    branches: [main]
+    paths: *inputs
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reference:
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.REVISION }}
+          persist-credentials: false
+      - name: Check revision and prepare pinned tools
+        run: |
+          test "$(git rev-parse HEAD)" = "$REVISION"
+          sudo apt-get update
+          sudo apt-get install -y pandoc
+          scripts/lean-dev setup
+      - name: Verify CRT and the separate labs
+        run: |
+          scripts/lean-dev verify
+          Explorations/check.sh
+      - name: Build isolated generator and check the full site
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          tool=$(mktemp -d)
+          git clone --depth 1 --branch v4.36.0 https://github.com/leanprover/doc-gen4.git "$tool"
+          test "$(git -C "$tool" rev-parse HEAD)" = b3ed25bf7905565f793c47f2a13737d742d96f14
+          (cd "$tool" && lake build)
+          mkdir "$RUNNER_TEMP/reference"
+          TMPDIR="$RUNNER_TEMP/reference" scripts/crt-reference "$tool/.lake/build/bin/doc-gen4" full
+          sites=("$RUNNER_TEMP"/reference/*/doc)
+          test "${#sites[@]}" = 1
+          site=${sites[0]}
+          test "$(jq -r .revision "$site/inventory.json")" = "$REVISION"
+          test "$(du -sb "$site" | cut -f1)" -lt 1000000000
+          test -z "$(find "$site" -type l -print -quit)"
+          echo "SITE=$site" >> "$GITHUB_ENV"
+          tar -C "$site/../preview" -chzf "$RUNNER_TEMP/crt-reference.tar.gz" computational-representation-theory
+      - name: Attach review archive
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reference-${{ env.REVISION }}
+          path: ${{ runner.temp }}/crt-reference.tar.gz
+          if-no-files-found: error
+          retention-days: 14
+      - name: Package verified main for Pages
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: ${{ env.SITE }}
+
+  deploy:
+    needs: reference
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: crt-pages
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pull-requests: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Require a merged PR at the current main tip
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" |
+            jq -e --arg sha "$GITHUB_SHA" 'any(.[]; .base.ref == "main" and .merged_at != null and .merge_commit_sha == $sha)'
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+      - name: Publish this run's artifact
+        id: publish
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
