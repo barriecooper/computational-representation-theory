@@ -1,7 +1,8 @@
 module
 
 public import CRT.Representations.Feedback.ChargedRunner
-import CRT.Representations.Feedback.ChargedImage
+public import CRT.Representations.Feedback.ChargedImage
+public import CRT.Representations.Feedback.ChargedLinear
 public import CRT.Representations.Feedback.MessagePrice
 public import CRT.Representations.Feedback.ForcedMessage
 public import CRT.Representations.Feedback.PersistentMessage
