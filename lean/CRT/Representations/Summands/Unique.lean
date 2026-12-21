@@ -2,7 +2,11 @@ module
 
 public import CRT.Representations.Summands.Multiplicity
 
-/-! # Krull–Schmidt uniqueness including change of the ambient coordinates -/
+/-! # Krull–Schmidt uniqueness including change of the ambient coordinates
+
+Rank counts are intrinsic although the chosen subspaces need not be. Passing to a multiset
+forgets ordering while retaining repetitions of isomorphic blocks.
+-/
 
 @[expose] public section
 noncomputable section
@@ -36,6 +40,8 @@ theorem occurrences (h : Indecomp W) (a : ∀ j, Indecomp (A.obj j)) :
   rw [← Fintype.card_subtype]
   exact Fintype.card_congr (Equiv.subtypeEquiv (Equiv.refl J) fun _ => Quotient.eq)
 
+/-- Two splittings of the same object into indecomposables have equal multisets of isomorphism
+types. This does not identify their inclusion maps. -/
 theorem uniqueness (B : Blocks X K) (a : ∀ j, Indecomp (A.obj j)) (b : ∀ k, Indecomp (B.obj k)) :
     types A = types B := by
   apply Multiset.ext.mpr
@@ -58,6 +64,8 @@ def move (e : Iso X Y) : Blocks Y J where
   off := by intro j k n x; simp [e.left,A.off j k n]
   total := by intro x; simp only [comp_apply,← map_sum,A.total,e.right]
 
+/-- An isomorphism of the ambient representations transports the decomposition and hence
+preserves the number of copies of a given indecomposable. -/
 theorem invariant (h : Indecomp W) (e : Iso X Y) : mult W X = mult W Y := by
   obtain ⟨J,t,A,a⟩ := decompose X
   exact (occurrences A h a).symm.trans (occurrences (move A e) h a)

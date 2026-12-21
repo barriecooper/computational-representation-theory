@@ -3,6 +3,15 @@ module
 public import CRT.Algebraic.Affine.GraphEnergy
 public import CRT.Algebraic.Affine.BalancedSubdivision
 
+/-!
+# Two prices for the same repair
+
+For positive lengths the harmonic residual spreads the defect in proportion to length. A unit
+defect on lengths 1, 1, 2 leaves residuals 1/4, 1/4, 1/2. Both prices are 1/4 in this
+example. Double the defect to see the difference between the uniform rate and quadratic
+energy.
+-/
+
 @[expose] public section
 
 namespace Incidence.AffineGraph.Cycle
@@ -13,10 +22,16 @@ noncomputable section
 
 variable {n : ℕ}
 
+/-- Pair integrated edge values with reciprocal length weights. A longer edge can carry a larger
+residual at the same cost per unit length. -/
 def edgePair (l e f : Edges n ℝ) : ℝ := pairing (fun i => (l i)⁻¹) e f
 
+/-- Sum squared edge residuals divided by their lengths. Positivity of lengths is imposed in the
+minimizing theorems. This energy is independent of the operations used to find a potential. -/
 def edgeEnergy (l e : Edges n ℝ) : ℝ := edgePair l e e
 
+/-- Multiply each length by the signed mean rise per unit length. Reversing the sign of the total
+reverses every component. -/
 def harmonic (l : Edges n ℝ) (s : ℝ) : Edges n ℝ :=
   fun i => (s / total n l) * l i
 
@@ -29,6 +44,8 @@ theorem total_harmonic (l : Edges n ℝ) (hl : ∀ i, 0 < l i) (s : ℝ) :
   rw [map_smul]
   exact div_mul_cancel₀ _ (total_length_pos l hl).ne'
 
+/-- Pairing against the harmonic vector sees only the total. In particular a change by a gradient
+contributes zero to the cross term. -/
 theorem edgePair_harmonic (l : Edges n ℝ) (hl : ∀ i, 0 < l i) (s : ℝ) (e : Edges n ℝ) :
     edgePair l (harmonic l s) e = (s / total n l) * total n e := by
   rw [total_sum e, Finset.mul_sum]
@@ -38,6 +55,9 @@ theorem edgePair_harmonic (l : Edges n ℝ) (hl : ∀ i, 0 < l i) (s : ℝ) (e :
   have h := (hl i).ne'
   field_simp
 
+/-- Doubling the cycle defect quadruples energy. For total `s` and total length `L` the value is
+`s² / L`. Strict positivity permits the length cancellations. At length four in total,
+defects one and two cost 1/4 and 1. -/
 theorem harmonic_energy (l : Edges n ℝ) (hl : ∀ i, 0 < l i) (s : ℝ) :
     edgeEnergy l (harmonic l s) = s^2 / total n l := by
   rw [edgeEnergy, edgePair_harmonic l hl, total_harmonic l hl]
@@ -67,6 +87,8 @@ theorem energy_decomposition (l e : Edges n ℝ) (hl : ∀ i, 0 < l i) :
   rw [he] at hp
   exact hp.trans (congrArg (fun x => x + edgeEnergy l (e-h)) (harmonic_energy l hl _))
 
+/-- Among edge lists of a fixed total, only the proportional allocation attains the energy bound.
+Uniqueness concerns the residual vector. Adding a constant to all heights remains invisible. -/
 theorem unique_energy_minimum (l e : Edges n ℝ) (hl : ∀ i, 0 < l i) :
     (total n e)^2 / total n l ≤ edgeEnergy l e ∧
     (edgeEnergy l e = (total n e)^2 / total n l ↔ e = harmonic l (total n e)) := by
@@ -85,6 +107,8 @@ theorem unique_energy_minimum (l e : Edges n ℝ) (hl : ∀ i, 0 < l i) :
     have hc := hz.mpr (sub_eq_zero.mpr he)
     rw [h, hc, add_zero]
 
+/-- The minimizing residual can actually be reached from the given marks by subtracting a
+gradient. The same heights witness the weighted uniform bound. -/
 theorem harmonic_attained (l e : Edges n ℝ) (hl : ∀ i, 0 < l i) :
     ∃ u : Vertices n ℝ, e - (graph n).deltaOver u = harmonic l (total n e) ∧
       Weighted l (e - (graph n).deltaOver u) ‖weightedMean l e‖ := by
@@ -187,6 +211,8 @@ def harmonicClassEquiv (l : Edges n ℝ) (hl : ∀ i, 0 < l i)
     rw [LinearEquiv.apply_symm_apply]
     exact ((cycle_harmonic_kernel l e.val hl mass hm).mp e.property).symm
 
+/-- The harmonic representative attains the uniform optimum too. Coincidence of the optimizer
+does not identify the linear and quadratic price functions. -/
 theorem weighted_inf_attained_by_harmonic (l e : Edges n ℝ) (hl : ∀ i, 0 < l i) :
     Weighted l (harmonic l (total n e)) (repairInf l e) := by
   obtain ⟨u, hu, hw⟩ := harmonic_attained l e hl

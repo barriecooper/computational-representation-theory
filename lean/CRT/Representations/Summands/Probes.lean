@@ -3,7 +3,12 @@ module
 public import Mathlib.CategoryTheory.Linear.Basic
 public import Mathlib.LinearAlgebra.Quotient.Basic
 
-/-! # Finite split density for a full family of probes -/
+/-! # Finite split density for a full family of probes
+
+Restricted Yoneda reconstruction asks whether observing arrows out of the chosen probes
+suffices to recover a map. The finite identity expansion at the source gives an explicit
+inverse. Naturality must hold for every arrow between probes, including repeated probe types.
+-/
 
 @[expose] public section
 noncomputable section
@@ -26,6 +31,8 @@ structure Family (k : Type) [Field k] {C : Type u} [Category.{0} C] [Preadditive
   app : ∀ i, (P i ⟶ X) →ₗ[k] (P i ⟶ Y)
   natural : ∀ i j (a : P i ⟶ P j) (f : P j ⟶ X), app i (a ≫ f) = a ≫ app j f
 
+/-- Postcompose each probe observation with the proposed arrow. The family records what the arrow
+does to incoming maps, without requiring coordinates in the target. -/
 def post (g : X ⟶ Y) : Family k P X Y where
   app _ :=
     { toFun := fun f => f ≫ g
@@ -34,8 +41,12 @@ def post (g : X ⟶ Y) : Family k P X Y where
   natural := fun _ _ _ _ => Category.assoc _ _ _
 
 variable [Fintype J] (R : Resolution P X J)
+/-- Apply the family to the incoming columns of the identity resolution and sum after the
+corresponding rows. The finite sum uses the linear structure on morphisms. -/
 def recover (h : Family k P X Y) : X ⟶ Y := ∑ j, R.row j ≫ h.app _ (R.col j)
 
+/-- Precomposition with any probe recovers the prescribed response. Naturality allows the probe
+to move through each term of the identity expansion. -/
 theorem recover_apply (h : Family k P X Y) (i : T) (f : P i ⟶ X) :
     f ≫ recover R h = h.app i f := by
   have e : ∑ j, (f ≫ R.row j) ≫ R.col j = f := by
@@ -56,6 +67,9 @@ theorem ext {f g : Family k P X Y} (h : ∀ i x, f.app i x = g.app i x) : f = g 
   cases g
   congr
 
+/-- Restricted Yoneda on this pair of objects is bijective given a split resolution of the
+source. A compatible family recovers one arrow. Whether it comes from a computational
+substitution is a further question. -/
 def fullyFaithful : (X ⟶ Y) ≃ Family k P X Y where
   toFun := post
   invFun := recover R

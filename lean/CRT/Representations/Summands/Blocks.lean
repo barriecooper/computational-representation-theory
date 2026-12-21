@@ -4,7 +4,12 @@ public import Mathlib.LinearAlgebra.Eigenspace.Zero
 public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 
-/-! # Finite resolutions of the identity by invariant summands -/
+/-! # Finite resolutions of the identity by invariant summands
+
+To split a representation one needs a projection commuting with every marked operator. An
+arbitrary vector space complement may fail this test. The inclusion and retraction maps
+retain enough information to assemble the identity and later count repeated types.
+-/
 
 @[expose] public section
 noncomputable section
@@ -12,6 +17,8 @@ noncomputable section
 namespace Incidence.Summands
 open LinearMap Module
 
+/-- A finite-dimensional complex space with a family of endomorphisms. The index set labels
+observations. There is no requirement that the operators commute. -/
 structure Rep (I : Type) where
   V : Type
   [add : AddCommGroup V]
@@ -23,6 +30,8 @@ attribute [instance] Rep.add Rep.modV Rep.finite
 
 variable {I : Type} {X Y Z : Rep I}
 
+/-- Linear maps that respect each marked action separately. Testing just the sum of the actions
+could conceal a mismatch between labels. -/
 def Hom (X Y : Rep I) : Submodule ℂ (X.V →ₗ[ℂ] Y.V) where
   carrier := {f | ∀ i x, f (X.act i x) = Y.act i (f x)}
   zero_mem' := by intro i x; simp
@@ -47,6 +56,8 @@ theorem stable_range {f : End ℂ X.V} (h : f ∈ Hom X X) : Stable X (range f) 
   rintro i _ ⟨x,rfl⟩
   exact ⟨_,h i x⟩
 
+/-- A nonzero representation with no decomposition into two nonzero stable complements. This
+permits proper invariant subspaces that have no invariant complement. -/
 def Indecomp (X : Rep I) := Nontrivial X.V ∧
   ∀ p q, Stable X p → Stable X q → IsCompl p q → p = ⊥ ∨ q = ⊥
 
@@ -65,6 +76,8 @@ theorem proj_map (a : Stable X p) (b : Stable X q) (c : IsCompl p q) :
     Submodule.projectionOnto_apply_of_mem_right c (b i _ v.2),add_zero]
   rfl
 
+/-- On a nonzero object, indecomposability can be tested inside the commuting algebra. A
+nontrivial idempotent separates its invariant image from its invariant kernel. -/
 theorem idempotents (nz : Nontrivial X.V) : Indecomp X ↔
     ∀ f ∈ Hom X X, IsIdempotentElem f → f = 0 ∨ f = 1 := by
   constructor
@@ -146,6 +159,8 @@ def Blocks.join {J K : Type} [Fintype J] [Fintype K]
     rw [← map_sum,← map_sum,A.total,B.total]
     exact Submodule.projection_add_projection_eq_self c x
 
+/-- Existence of a finite splitting into indecomposables. The zero space may use the empty
+splitting. This supplies no preferred basis or algorithmic cost. -/
 theorem decompose (X : Rep I) :
     ∃ (J : Type) (_ : Fintype J) (A : Blocks X J), ∀ j, Indecomp (A.obj j) := by
   classical

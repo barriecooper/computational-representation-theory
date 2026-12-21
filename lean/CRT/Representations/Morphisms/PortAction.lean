@@ -3,18 +3,27 @@ module
 public import CRT.Foundations.DAG.Transport
 public import Mathlib.LinearAlgebra.Pi
 
-/-! # Pullbacks for ordered ports, including the missing-port test -/
+/-! # Pullbacks for ordered ports, including the missing-port test
+
+A substitution sends each source vertex to one target vertex, preserving the order of
+operands. Observations pull back in the reverse direction. To lift a linear map back to
+syntax one must recover actual vertex choices, not merely linear combinations of them.
+-/
 
 @[expose] public section
 namespace Incidence.RootedPorts
 variable {V W U k : Type} [Field k] {P : RootedPorts V} {Q : RootedPorts W}
   {R : RootedPorts U}
 
+/-- Read the value at operand number n, returning zero when the port is absent. On the constant
+one function this distinguishes an absent port from a present one. -/
 def port (P : RootedPorts V) (n : ℕ) : (V → k) →ₗ[k] (V → k) where
   toFun x v := if h : n < P.arity v then x (P.operand v ⟨n,h⟩) else 0
   map_add' := by intros; funext v; simp only [Pi.add_apply]; split <;> simp
   map_smul' := by intros; funext v; simp only [RingHom.id_apply,Pi.smul_apply]; split <;> simp
 
+/-- Copy a target signal back along the vertex map. Several source vertices may read the same
+target coordinate. -/
 def pull (f : Substitution P Q) : (W → k) →ₗ[k] (V → k) where
   toFun x v := x (f.vertex v)
   map_add' _ _ := rfl
@@ -40,6 +49,8 @@ theorem separate_vertex {v w : V} (e : ∀ x : V → k, x v = x w) : v = w := by
   by_contra h
   simpa [Ne.symm h] using e (fun u => if u = v then 1 else 0)
 
+/-- Signals separate vertices, so equality on every pulled-back signal forces equality of
+substitutions. This gives uniqueness when a lift exists. -/
 theorem faithful (f g : Substitution P Q) (e : pull (k := k) f = pull g) : f = g := by
   have a : f.vertex = g.vertex := funext fun v =>
     separate_vertex (k := k) fun x => congrFun (DFunLike.congr_fun e x) v
@@ -48,10 +59,15 @@ theorem faithful (f g : Substitution P Q) (e : pull (k := k) f = pull g) : f = g
   cases a
   rfl
 
+/-- Match the ordered list of outputs including its length. Commuting with the internal port maps
+alone does not specify which outputs are exposed. -/
 def Boundary (P : RootedPorts V) (Q : RootedPorts W) (b : (W → k) →ₗ[k] (V → k)) :=
   ∃ e : P.outputCount = Q.outputCount, ∀ j x,
     b x (P.output j) = x (Q.output (Fin.cast e j))
 
+/-- Ordered substitution requires three tests. Respect each port, preserve the output boundary
+and have every row evaluate at a single target vertex for all signals. The last quantifier
+forbids choosing a different vertex for each input. -/
 theorem lift_iff (b : (W → k) →ₗ[k] (V → k)) :
     (∃ f : Substitution P Q, pull f = b) ↔
       (∀ n x, b (port Q n x) = port P n (b x)) ∧ Boundary P Q b ∧

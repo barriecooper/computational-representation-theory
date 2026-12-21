@@ -3,7 +3,12 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Rank
 public import CRT.Representations.Summands.Residue
 
-/-! # Counting and extracting all copies of a supplied candidate -/
+/-! # Counting and extracting all copies of a supplied candidate
+
+A multiplicity counts copies up to isomorphism. To extract them together, their retractions
+must also vanish on the other copies. The pairing from `Residue` computes the count using
+only compositions. The decomposition theorem supplies compatible maps.
+-/
 
 @[expose] public section
 noncomputable section
@@ -41,6 +46,8 @@ theorem through (h : Indecomp W) (k : Indecomp X)
     exact (hx ((l x).symm.trans (by rw [y,map_zero]))).elim
   · exact ⟨f,r,a,chain m b,l,fun x => DFunLike.congr_fun o x⟩
 
+/-- Inclusions and retractions with identity on the diagonal and zero off it. These certify
+simultaneous independent copies. Further summands of X may remain. -/
 structure Copies (W X : Rep I) (J : Type) where
   ins : J → Hom W X
   get : J → Hom X W
@@ -117,6 +124,8 @@ theorem coord_kernel (h : Indecomp W) (k : ∀ j, Indecomp (A.obj j)) :
     exact DFunLike.congr_fun z ((A.copies W).get j)
 
 open scoped Classical in
+/-- Multiplicity spaces recover the number of matching summands when the candidate and each block
+are indecomposable. Counting matches with an unsplit block would miss copies inside it. -/
 theorem count (h : Indecomp W) (k : ∀ j, Indecomp (A.obj j)) :
     mult W X = Fintype.card (A.Matches W) := by
   let C := A.copies W
@@ -124,15 +133,21 @@ theorem count (h : Indecomp W) (k : ∀ j, Indecomp (A.obj j)) :
   rw [range_eq_top.mpr (coords_onto C h),finrank_top,finrank_pi,coord_kernel A h k] at e
   exact Nat.add_right_cancel ((pairing W X).finrank_range_add_finrank_ker.trans e.symm)
 
+/-- Turn the intrinsic rank into a family of split copies with mutually separating projections.
+Existence does not select canonical coordinates among repeated isomorphic summands. -/
 theorem extract (h : Indecomp W) (X : Rep I) :
     ∃ (J : Type) (_ : Fintype J), Fintype.card J = mult W X ∧ Nonempty (Copies W X J) := by
   classical
   obtain ⟨J,t,A,k⟩ := decompose X
   exact ⟨_,inferInstance,(count A h k).symm,⟨A.copies W⟩⟩
 
+/-- The multiplicity space quotients incoming maps by those undetectable to every return test.
+Its dimension is the rank even before interpreting that rank as a count. -/
 theorem quotient_dim : finrank ℂ (Hom W X ⧸ ker (pairing W X)) = mult W X :=
   (pairing W X).quotKerEquivRange.finrank_eq
 
+/-- For computation, choose bases of the two intertwiner spaces and tabulate residues of return
+compositions. The resulting matrix rank is independent of these bases. -/
 theorem matrix_rank {K : Type} [Fintype K] [DecidableEq J]
     (u : Basis J ℂ (Hom W X)) (v : Basis K ℂ (Hom X W)) :
     Matrix.rank (fun i j => res W ((v i).val.comp (u j).val) : Matrix K J ℂ) =

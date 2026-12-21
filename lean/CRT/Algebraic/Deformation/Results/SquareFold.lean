@@ -3,6 +3,14 @@ module
 public import CRT.Algebraic.Deformation.Quivers.Intertwiner
 public import CRT.Algebraic.Deformation.Results.SquareTransfer
 
+/-!
+# Sharing a square and forgetting a difference
+
+At input two the intermediate lists are 4, 16 and 4, 4, 16 in execution order. Both answer
+16. Duplication compares their states, while the anti-diagonal perturbation tests which
+information the final readout loses. The Sharing lab also counts events on supplied traces.
+-/
+
 @[expose] public section
 
 namespace Incidence.ProductWitnessQuiver
@@ -10,12 +18,18 @@ namespace Incidence.ProductWitnessQuiver
 open Matrix MvPolynomial
 open MELMultivariateArithmetic MELMultivariateFiltration ProjectiveProductPrograms ProductWitnessTangent
 
+/-- Store one square and multiply register zero by itself. The two factors refer to a single
+computed value. -/
 noncomputable def sharedSquare : TupleProgram 1 2 Unit :=
   ⟨firstSquare.push (registerForm 0) (registerForm 0), fun _ => registerForm 0⟩
 
+/-- Keep the first square but read the original input again to form a second square. Register
+equality does not identify the two instructions. -/
 noncomputable def copiedSquarePrefix : Program 1 2 :=
   firstSquare.push (inputForm 1 0) (inputForm 1 0)
 
+/-- Multiply the two distinct stored copies. The product count is three even when the two
+operands have identical values. -/
 noncomputable def copiedSquare : TupleProgram 1 3 Unit :=
   ⟨copiedSquarePrefix.push (registerForm 0) (registerForm 1), fun _ => registerForm 0⟩
 
@@ -26,6 +40,8 @@ theorem copiedSquarePrefix_registers :
   · simp [copiedSquarePrefix, Program.registers, pow_two]
   · exact firstSquare_register
 
+/-- The shared implementation attains the fourth power as a polynomial identity, giving the upper
+bound that matches the degree obstruction. -/
 theorem sharedSquare_output :
     sharedSquare.output () = (X 0 : Polynomials 1) ^ 4 := by
   change (firstSquare.push (registerForm 0) (registerForm 0)).output (registerForm 0) = _
@@ -34,6 +50,8 @@ theorem sharedSquare_output :
   rw [eval_registerForm, firstSquare_register]
   ring
 
+/-- The extra product leaves the whole polynomial unchanged. Agreement at just one input would be
+weaker, since at one even the earlier square has the same value. -/
 theorem copiedSquare_output :
     copiedSquare.output () = (X 0 : Polynomials 1) ^ 4 := by
   change (copiedSquarePrefix.push (registerForm 0) (registerForm 1)).output (registerForm 0) = _
@@ -159,6 +177,9 @@ theorem square_state_decomposition (v : Fin 3 → Polynomials 1) :
   · change v 2 = v 2 + 0
     rw [add_zero]
 
+/-- Opposite perturbations of the two equal factors cancel in the first variation. The hidden
+difference is a direction in this marked state space. No equality of the two programs' state
+spaces follows. -/
 theorem squareDifference_output_blind (b : Polynomials 1) :
     propagation copiedSquare.program *ᵥ squareDifference b = 0 ∧
       readoutPropagation copiedSquare *ᵥ squareDifference b = 0 := by

@@ -2,7 +2,12 @@ module
 
 public import CRT.Representations.Morphisms.ParityKernel
 
-/-! # Exact functions contributing to parity row rank -/
+/-! # Exact functions contributing to parity row rank
+
+The ternary parity constraints leave two observed bits at each gate. Their squarefree tests
+consist of the constant, the two linear terms and a pair product. Leaf observations already
+supply the linear terms.
+-/
 
 @[expose] public section
 noncomputable section
@@ -14,6 +19,8 @@ variable {V I k : Type} [Field k] (p : I → Fin 3 → V)
 def leafBit (k : Type) [Field k] (v : V) (x : space p) : k :=
   if x.val v = 1 then 1 else 0
 
+/-- Multiply the bit functions at the first two ordered ports on the space of satisfying
+assignments. Repeated ports may turn this product back into a leaf function. -/
 def gateProduct (k : Type) [Field k] (i : I) :=
   leafBit p k (p i 0) * leafBit p k (p i 1)
 
@@ -58,6 +65,8 @@ theorem product_set :
   · exact ⟨⟨.inl v,{false}⟩,funext fun x => by simp [pair_test]⟩
   · exact ⟨⟨.inr i,Set.univ⟩,funext fun x => by simp [pair_test,gateProduct]⟩
 
+/-- For a finite vertex set, the constant, leaf bits and one product per gate span all the tests
+needed for row rank. Dependence is measured on the constrained space over the chosen field. -/
 theorem exact_rank [Finite V] :
     finrank k (LinearMap.range (rows (k := k) (layer p) target)) =
       finrank k (Submodule.span k

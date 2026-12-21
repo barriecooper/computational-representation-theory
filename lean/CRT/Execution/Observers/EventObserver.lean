@@ -31,8 +31,9 @@ abbrev noOp (EventType : Type) : EventObserver EventType where
   initial := ()
   observe state _ := state
 
-/-- A projection returning `none` skips the update entirely. This differs from
-sending a distinguished “empty” event, which could still change the state. -/
+/-- A blank event still counts when a counter receives `some ()`. For example, forgetting
+three payloads leaves three updates. Returning `none` for each occurrence skips all three.
+This comparison concerns observer state, independently of the work to form the packets. -/
 abbrev project {Rich Coarse : Type} (observer : EventObserver Coarse)
     (projection : Rich → Option Coarse) : EventObserver Rich where
   State := observer.State
@@ -62,7 +63,8 @@ theorem fold_product {EventType : Type} (left right : EventObserver EventType)
   | nil => rfl
   | cons event events ih => exact ih _
 
-/-- Move projection outside a fold to reason directly about the retained events.
+/-- Why a blank event still counts in Sharing. The fold first filters out omitted events
+and keeps every projected unit value, even when all payloads are indistinguishable.
 The incoming state need not be the initial state. -/
 theorem fold_project {Rich Coarse : Type} (observer : EventObserver Coarse)
     (projection : Rich → Option Coarse) (events : List Rich) (state : observer.State) :
@@ -74,6 +76,8 @@ theorem fold_project {Rich Coarse : Type} (observer : EventObserver Coarse)
     rw [List.foldl_cons, ih]
     cases h : projection event <;> simp [project, h]
 
+/-- Recording a suffix prepends its reversal to the stored history. The order is visible to an
+observer that remembers the first packet even though a counter cannot detect it. -/
 theorem fold_trace {EventType : Type} (events state : List EventType) :
     events.foldl (trace EventType).observe state = events.reverse ++ state := by
   induction events generalizing state with
@@ -147,6 +151,8 @@ def fromTrace {E : Type} (o : EventObserver E) : Hom (trace E) o :=
   ⟨fun events => events.reverse.foldl o.observe o.initial, rfl,
     fun events event => replay_update o o.initial events event⟩
 
+/-- A map preserving the empty trace and every update has no choice about replay. This recovers
+an observation of a supplied trace without reconstructing the computation that emitted it. -/
 theorem fromTrace_unique {E : Type} (o : EventObserver E) (f : Hom (trace E) o) :
     f = fromTrace o := by
   have h (events : List E) : f.map events = (fromTrace o).map events := by

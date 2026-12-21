@@ -2,7 +2,12 @@ module
 
 public import CRT.Representations.Summands.ProbeCoend
 
-/-! # Evaluation, transport and the canonical inverse -/
+/-! # Evaluation, transport and the canonical inverse
+
+Reconstruct vectors as well as arrows. Evaluation sends each probe vector along its attached
+map. The split resolution builds an inverse, while naturality explains why changing the
+resolution does not change the reconstructed transport.
+-/
 
 @[expose] public section
 noncomputable section
@@ -14,12 +19,16 @@ variable {k : Type} [Field k] {C : Type u} [Category.{0} C] [Preadditive C] [Lin
 
 variable [DecidableEq T] (P) (F : Realization k C)
 
+/-- Evaluate a formal probe pair in the target realization. Functoriality respects the sliding
+relations, so this map needs no splitting. -/
 def evalAt (X : C) := descend (evaluate P X F)
 
 theorem eval_pair (i : T) (f : P i ⟶ X) (v : F.V (P i)) :
     evalAt P F X ((generators P X F).pair i f v) = F.map f v :=
   descend_apply (evaluate P X F) i f v
 
+/-- Change the target by postcomposing the arrow in each pair. The vector stays at its original
+probe. -/
 def transport (g : X ⟶ Y) : Coend P X F →ₗ[k] Coend P Y F :=
   descend
     { pair := fun i => ((generators P Y F).pair i).comp ((post (P := P) g).app i)
@@ -55,6 +64,9 @@ theorem natural (g : X ⟶ Y) :
 
 variable {P} [Fintype J] (R : Resolution P X J)
 
+/-- A finite split identity at X makes evaluation a linear equivalence. The quotient identifies
+different probe descriptions of the same vector. There is no bound here on the work of
+finding the splitting. -/
 def reconstruction : Coend P X F ≃ₗ[k] F.V X :=
   LinearEquiv.ofLinearMap (evalAt P F X) (expand (generators P X F) R)
     (by
@@ -68,6 +80,8 @@ def reconstruction : Coend P X F ≃ₗ[k] F.V X :=
       rw [LinearMap.comp_apply,eval_pair,expand_apply]
       rfl)
 
+/-- Reconstruct before or after applying a morphism. With resolutions at both ends the two
+answers agree in the target coend, even if the chosen expansions differ. -/
 theorem inverse_natural {L : Type} [Fintype L] (S : Resolution P Y L) (g : X ⟶ Y)
     (x : F.V X) : transport P F g ((reconstruction F R).symm x) =
       (reconstruction F S).symm (F.map g x) := by

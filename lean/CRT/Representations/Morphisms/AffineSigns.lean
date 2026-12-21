@@ -2,7 +2,12 @@ module
 
 public import CRT.Representations.Morphisms.SignBasis
 
-/-! # Affine marginal tables in sign coordinates -/
+/-! # Affine marginal tables in sign coordinates
+
+Pull each local binary character back through the linear part of an affine observation. The
+translation only changes its sign. Over a coefficient field in which two is nonzero these
+characters separate tables and repeated frequencies account for the rank loss.
+-/
 
 @[expose] public section
 noncomputable section
@@ -20,8 +25,12 @@ abbrev Freq (Y : I → Type) [∀ i, AddCommGroup (Y i)] [∀ i, Module Bit (Y i
   Σ i, Dual Bit (Y i)
 
 def observe (i : I) (h : H) := b i + L i h
+/-- A local linear test becomes a global frequency by composition. Different observations may
+therefore measure the same character. -/
 def frequency (u : Freq Y) := u.2.comp (L u.1)
 
+/-- Undo the phase from the affine offset before comparing two local Walsh coefficients.
+Comparing raw coefficients would ignore a possible sign change. -/
 def adjusted (t : ∀ i, Y i →₀ k) (u : Freq Y) :=
   phase k (u.2 (b u.1)) * walsh k (t u.1) u.2
 
@@ -51,6 +60,9 @@ theorem adjusted_inj : Function.Injective (adjusted (k := k) b) := by
 variable [Finite H]
 
 include two in
+/-- Away from characteristic two, equality of adjusted coefficients at repeated frequencies is
+sufficient for a joint table. The proof fills unspecified frequencies and inverts the Walsh
+transform. -/
 theorem sign_image (t : ∀ i, Y i →₀ k) :
     t ∈ LinearMap.range (marginal (observe b L)) ↔
       ∀ u v, frequency L u = frequency L v → adjusted b t u = adjusted b t v := by
@@ -68,6 +80,9 @@ theorem sign_image (t : ∀ i, Y i →₀ k) :
   exact h _ _ e.choose_spec
 
 include two in
+/-- Count distinct pulled-back frequencies for finite binary observation spaces when two is
+nonzero in the coefficient field. In characteristic two the signs of zero and one coincide,
+so the sign transform loses information. Use squarefree tests instead. -/
 theorem sign_rank :
     finrank k (LinearMap.range (marginal (k := k) (observe b L))) =
       Nat.card (Set.range (frequency L)) := by

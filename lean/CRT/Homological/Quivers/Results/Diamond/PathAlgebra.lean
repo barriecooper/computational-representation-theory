@@ -2,6 +2,15 @@ module
 
 public import CRT.Homological.Quivers.Results.Diamond.Representation
 
+/-!
+# When paths cancel in a diamond
+
+Matrices take the target as row and the source as column. The two paths from 0 to 3
+contribute to the same entry. Their sum tests cancellation, while the separate entry from 2
+to 3 tests survival of the last arrow. The Diamond lab reads both before passing to a
+quotient.
+-/
+
 @[expose] public section
 
 namespace Incidence.DiamondRepresentation
@@ -110,6 +119,8 @@ def qPath : PathCoordinates := (0, 0, ![0, 1])
 
 def lastArrow : PathCoordinates := (0, ![0, 0, 0, 1], 0)
 
+/-- When the parameter is nonzero the terminal arrow remains detectable. Only the combination of
+long paths with coefficients `a` and `1` disappears, up to scaling. -/
 theorem actual_kernel_line {a : ℂ} (ha : a ≠ 0) (u : PathCoordinates) :
     action (actual a) u = 0 ↔ ∃ z : ℂ, u = z • (a • pPath + qPath) := by
   rw [actual_action_zero_iff]
@@ -134,6 +145,8 @@ theorem actual_kernel_line {a : ℂ} (ha : a ≠ 0) (u : PathCoordinates) :
       fin_cases i <;> simp [pPath, qPath]
     · simp [pPath, qPath, mul_comm]
 
+/-- At zero the last arrow and the path through it vanish independently. Substituting zero into
+the generic kernel generator would miss one of these directions. -/
 theorem actual_zero_kernel (u : PathCoordinates) :
     action (actual 0) u = 0 ↔ ∃ b q : ℂ, u = b • lastArrow + q • qPath := by
   rw [actual_action_zero_iff]
@@ -157,6 +170,8 @@ theorem actual_zero_kernel (u : PathCoordinates) :
       fin_cases i <;> simp [lastArrow, qPath]
     · simp [lastArrow, qPath]
 
+/-- Path cancellation is different from arrow loss. The two paths have weights 1 and −a, so their
+sum vanishes exactly at one. At zero the terminal arrow disappears but the path sum survives. -/
 theorem actual_sum_relation_iff (a : ℂ) : action (actual a) (pPath + qPath) = 0 ↔ a = 1 := by
   rw [actual_action_zero_iff]
   constructor

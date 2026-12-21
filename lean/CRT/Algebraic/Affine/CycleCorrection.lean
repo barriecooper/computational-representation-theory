@@ -5,6 +5,14 @@ public import CRT.Algebraic.Deformation.Lifting.HigherDescent
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Data.Fintype.BigOperators
 
+/-!
+# Recovering heights from directed rises
+
+Cut the cycle at its distinguished last edge. Summing along the remaining path fixes heights
+up to the starting value. The omitted edge is now a test of consistency. For rises 1, 2, c
+the path gives 0, 1, 3 and forces c = −3. The Cycle lab varies this last mark.
+-/
+
 @[expose] public section
 
 namespace Incidence.AffineGraph
@@ -39,6 +47,8 @@ abbrev Edges (n : ℕ) (R : Type*) := Edge n → R
 def graph (n : ℕ) : Graph (Fin (n + 1)) (Edge n) :=
   ⟨Sum.elim Fin.castSucc (fun _ => Fin.last n), Sum.elim Fin.succ (fun _ => 0)⟩
 
+/-- Sum all path rises and the closing rise with the prescribed orientation. Subtracting any
+potential difference leaves this observable unchanged. -/
 def total (n : ℕ) : Edges n R →ₗ[R] R where
   toFun e := (∑ i : Fin n, e (.inl i)) + e (.inr ())
   map_add' e f := by simp only [Pi.add_apply, Finset.sum_add_distrib]; abel
@@ -48,6 +58,8 @@ theorem total_constant (n : ℕ) (r : R) :
     total n (fun _ => r) = (n + 1 : ℕ) • r := by
   simp [total, add_mul]
 
+/-- A complete trip returns to the starting height. Each vertex contributes with both signs, so a
+nonzero cycle total obstructs every global assignment. -/
 theorem total_delta (n : ℕ) (x : Vertices n R) : total n ((graph n).deltaOver x) = 0 := by
   let v (i : ℕ) := x ⟨min i n, by omega⟩
   have hpath :
@@ -75,6 +87,8 @@ theorem potential_path (n : ℕ) (e : Edges n R) (i : Fin n) :
     (∑ j ∈ Finset.range i.val, edgeValue n e j) = _
   rw [Finset.sum_range_succ, edgeValue, dite_eq_left i.isLt, add_sub_cancel_left]
 
+/-- The closing rise of the integrated heights depends only on the path. Changing the closing
+mark leaves those heights unchanged. -/
 theorem potential_last (n : ℕ) (e : Edges n R) :
     potential n e (Fin.last n) = ∑ i : Fin n, e (.inl i) := by
   unfold potential
@@ -84,6 +98,8 @@ theorem potential_last (n : ℕ) (e : Edges n R) :
   intro i _
   rw [dite_eq_left i.isLt]
 
+/-- Zero total is sufficient as well as necessary. The path integral already fits each forward
+edge, and this hypothesis supplies the last equation. -/
 theorem potential_exact (n : ℕ) (e : Edges n R) (h : total n e = 0) :
     (graph n).deltaOver (potential n e) = e := by
   funext i
@@ -96,6 +112,8 @@ theorem potential_exact (n : ℕ) (e : Edges n R) (h : total n e = 0) :
     rw [h0, zero_sub]
     exact neg_eq_of_add_eq_zero_left (by rw [add_comm]; exact h)
 
+/-- The kernel of the total consists exactly of gradients. Two edge lists of the same total
+therefore differ by changing vertex heights. -/
 theorem range_delta (n : ℕ) : LinearMap.range ((graph n).deltaOver (R := R)) =
     LinearMap.ker (total n) := by
   ext e

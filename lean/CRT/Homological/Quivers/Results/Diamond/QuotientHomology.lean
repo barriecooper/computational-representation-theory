@@ -2,6 +2,14 @@ module
 
 public import CRT.Homological.Quivers.Results.Diamond.ColumnComplex
 
+/-!
+# Comparing columns at the exceptional parameter
+
+Specialize the family first or take the image after specialization. The comparison forgets
+one coordinate on the right branch. Track the resulting relation through the two
+differentials to distinguish the surviving sink column from the image of the relation.
+-/
+
 @[expose] public section
 
 namespace Incidence.DiamondRepresentation
@@ -136,6 +144,8 @@ theorem imageMiddle_unique
   obtain ⟨w, rfl⟩ := compareImageColumn_surjective 2 r
   exact (h (v, w)).trans (imageMiddle_comparison (v, w))
 
+/-- Two right columns collide precisely when their first coordinates agree. For example (0, 1)
+and (0, 0) are distinct before comparison and identical afterwards. -/
 theorem compareRight_eq_iff (v w : Fin 2 → ℂ) :
     compareImageColumn 2 (familyRight 0 v) = compareImageColumn 2 (familyRight 0 w) ↔
       v 0 = w 0 := by
@@ -190,6 +200,8 @@ theorem extendedRelation_unique
 
 theorem extended_degree_two : LinearMap.ker extendedRelation = ⊤ := LinearMap.ker_zero
 
+/-- After comparison the middle differential still has zero kernel and the relation maps to zero.
+Exactness here is compatible with a defect one degree higher. -/
 theorem extended_degree_one :
     LinearMap.range extendedRelation = LinearMap.ker imageMiddleDifferential := by
   change LinearMap.range (0 : ImageColumn 3 →ₗ[imageAlgebra (0 : ℂ)] _) = _

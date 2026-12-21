@@ -3,6 +3,14 @@ module
 public import CRT.Algebraic.Affine.CycleSubdivision
 public import CRT.Examples.Foundations.Presentations.RestrictedOverlap
 
+/-!
+# A budget for the residual on a cycle
+
+An edge of length two is allowed twice the absolute error of an edge of length one at the
+same uniform rate. The invariant total bounds that rate from below. Proportional allocation
+attains it. See `CycleHarmonic` for the quadratic price of the same allocation.
+-/
+
 @[expose] public section
 
 namespace Incidence.AffineGraph.Cycle
@@ -12,6 +20,8 @@ open scoped BigOperators
 
 variable {n : ℕ}
 
+/-- Concentrate an entire defect on the closing edge. Integrating the path and subtracting its
+gradient puts any cycle in this form. -/
 def spike {R : Type} [Zero R] (x : R) : Edges n R := Sum.elim (fun _ => 0) (fun _ => x)
 
 theorem total_spike {R : Type} [CommRing R] (x : R) : total n (spike x) = x := by
@@ -67,6 +77,8 @@ theorem total_length_pos (l : Edges n ℝ) (hl : ∀ i, 0 < l i) : 0 < total n l
 
 noncomputable def weightedMean (l e : Edges n ℝ) : ℝ := total n e / total n l
 
+/-- Remove the proportional share of the total on each edge before integrating. The remaining
+rises close up, so actual heights realize the proposed residual. -/
 theorem weighted_potential (l e : Edges n ℝ) (hl : ∀ i, 0 < l i) :
     ∃ u : Vertices n ℝ, e - (graph n).deltaOver u = weightedMean l e • l := by
   have hv : total n (weightedMean l e • l) = total n e := by
@@ -76,6 +88,8 @@ theorem weighted_potential (l e : Edges n ℝ) (hl : ∀ i, 0 < l i) :
   have hz : total n (e - weightedMean l e • l) = 0 := by rw [map_sub, hv, sub_self]
   exact ⟨potential n _, by rw [potential_exact n _ hz]; abel⟩
 
+/-- With strictly positive lengths the feasible error rates form a closed upper ray. Its endpoint
+is the norm of the mean rise per unit length. -/
 theorem weighted_repair_iff (l e : Edges n ℝ) (hl : ∀ i, 0 < l i) (ε : ℝ) :
     (∃ u : Vertices n ℝ, Weighted l (e - (graph n).deltaOver u) ε) ↔
       ‖weightedMean l e‖ ≤ ε := by
@@ -99,6 +113,8 @@ The equality below also gives attainment and an explicit class norm. -/
 noncomputable def repairInf (l e : Edges n ℝ) : ℝ :=
   sInf {ε | ∃ u : Vertices n ℝ, Weighted l (e - (graph n).deltaOver u) ε}
 
+/-- The smallest weighted maximum error equals the absolute cycle defect divided by total length.
+It scales linearly with the defect. Compare the square in `harmonic_energy`. -/
 theorem repairInf_eq (l e : Edges n ℝ) (hl : ∀ i, 0 < l i) :
     repairInf l e = ‖total n e‖ / total n l := by
   have he : {ε | ∃ u : Vertices n ℝ, Weighted l (e - (graph n).deltaOver u) ε} =
@@ -108,6 +124,8 @@ theorem repairInf_eq (l e : Edges n ℝ) (hl : ∀ i, 0 < l i) :
 noncomputable def classResidual (l : Edges n ℝ) (z : ((graph n).incidence (R := ℝ)).H1) : ℝ :=
   ‖classTotal n z‖ / total n l
 
+/-- Changing representatives by a gradient changes neither the total nor the best attainable
+uniform rate. This is a price on classes for a specified length assignment. -/
 theorem classResidual_rep (l e : Edges n ℝ) (hl : ∀ i, 0 < l i) :
     classResidual l ((LinearMap.range ((graph n).incidence (R := ℝ)).boundary).mkQ
       ⟨e, LinearMap.mem_ker.mpr rfl⟩) = repairInf l e := by

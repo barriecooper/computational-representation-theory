@@ -3,7 +3,12 @@ module
 public import CRT.Representations.Morphisms.PortProjector
 public import CRT.Representations.Summands.ActionProbes
 
-/-! # Recovery of port intertwiners versus recovery of substitutions -/
+/-! # Recovery of port intertwiners versus recovery of substitutions
+
+An intertwiner can be visible on probes yet have no lift to a substitution. Reachability from
+the outputs propagates the single-coordinate condition to the interior, where testing the
+constant signal removes the remaining zero-row possibility.
+-/
 
 @[expose] public section
 noncomputable section
@@ -55,6 +60,9 @@ theorem row_or_zero (b : (W → k) →ₗ[k] (V → k))
     rw [eq,r]
     simp [port,a]
 
+/-- If every source vertex is reachable, a boundary preserving port intertwiner lifts precisely
+when it preserves the constant one signal. Reachability is used to reduce each row to zero or
+evaluation. -/
 theorem reachable_lift (b : (W → k) →ₗ[k] (V → k))
     (comm : ∀ n x, b (port Q n x) = port P n (b x)) (out : Boundary P Q b)
     (all : ∀ v, P.Reachable v) :
@@ -103,6 +111,9 @@ namespace Twin
 
 def projectorArrow : action edges ⟶ action edges := ⟨keep,commutes⟩
 
+/-- The twin diagram supplies an idempotent respecting the boundary whose observed family comes
+from no substitution. Arrow reconstruction and recovery of syntax impose distinct
+requirements. -/
 theorem recovered_without_lift :
     projectorArrow ≫ projectorArrow = projectorArrow ∧
     Boundary edges edges projectorArrow.val ∧
