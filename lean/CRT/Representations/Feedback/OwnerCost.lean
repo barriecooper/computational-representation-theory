@@ -114,6 +114,10 @@ open scoped Classical
 noncomputable def starts : Finset X :=
   univ.filter fun x => d x = x ∨ o (d x) ≠ o x
 
+/-- A request has either a boundary address or different sender and receiver. -/
+theorem mem_starts (x : X) : x ∈ starts d o ↔ d x = x ∨ o (d x) ≠ o x := by
+  simp only [starts, mem_filter, mem_univ, true_and]
+
 /-- One setup per provisioned owner plus one word per incoming request. -/
 noncomputable def price [Fintype I] := Fintype.card I + (starts d o).card
 
