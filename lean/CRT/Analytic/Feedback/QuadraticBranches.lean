@@ -79,6 +79,7 @@ theorem double_cover_branch {a : ℂ} (ha : a ≠ 0) (t : ℂ) :
   apply (root_equation_iff ha).mp
   rw [rootOf_branchOf ha, discriminant_inputFrom ha]
 
+/-- Opposite nonzero roots yield distinct states over one input. -/
 theorem double_cover_opposite_states {a t : ℂ} (ha : a ≠ 0) (ht : t ≠ 0) :
     inputOf a (branchOf a t) = inputOf a (branchOf a (-t)) ∧
       branchOf a t ≠ branchOf a (-t) := by

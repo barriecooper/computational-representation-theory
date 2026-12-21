@@ -106,23 +106,36 @@ theorem factor (f : S → T) (hf : Function.Surjective f)
     obtain ⟨x,rfl⟩ := hf t
     exact (hk.2 x).trans (comm x).symm
 
+/-- Even when an implementation only promises the same external tests,
+its realised states map exactly onto the canonical machine. The original
+encoding itself need not intertwine transitions between redundant states. -/
+theorem external (hc : P.Cancels) (f : S → T) (hf : Function.Surjective f)
+    (h : ∀ x, P.Same Q x (f x)) :
+    ∃! g : T → Set.range P.view, Function.Surjective g ∧
+      (∀ x, g (f x) = P.code x) ∧ Q.Hom P.core g := by
+  obtain ⟨g,⟨sur,comm⟩,uniq⟩ := P.factor f hf (by
+    intro x y e
+    exact (h x).trans ((congrArg Q.view e).trans (h y).symm))
+  refine ⟨g,⟨sur,comm,?_,?_⟩,fun k hk => uniq k ⟨hk.1,hk.2.1⟩⟩
+  · intro t
+    obtain ⟨x,rfl⟩ := hf t
+    rw [comm,(P.core_hom hc).1]
+    exact (P.greatest Q hc (h x)).1
+  · intro t a
+    obtain ⟨x,rfl⟩ := hf t
+    rw [comm,(P.core_hom hc).2]
+    rcases (P.greatest Q hc (h x)).2 a with ⟨p,q⟩|⟨c,u,v,p,q,r⟩
+    · simp [p,q]
+    obtain ⟨y,rfl⟩ := hf v
+    have eq : P.code u = P.code y := Subtype.ext (r.trans (h y).symm)
+    simp [p,q,comm,eq]
+
 /-- For a deterministic step image the unique comparison also intertwines steps. -/
 theorem comparison (hc : P.Cancels) (f : S → T) (hf : Function.Surjective f)
     (h : P.Hom Q f) :
     ∃! g : T → Set.range P.view, Function.Surjective g ∧
-      (∀ x, g (f x) = P.code x) ∧ Q.Hom P.core g := by
-  obtain ⟨g,⟨onto,comm⟩,uniq⟩ := P.factor f hf (by
-    intro x y e
-    unfold Same
-    rw [h.view_eq,h.view_eq,e])
-  refine ⟨g,⟨onto,comm,?_,?_⟩,fun k hk => uniq k ⟨hk.1,hk.2.1⟩⟩
-  · intro t
-    obtain ⟨x,rfl⟩ := hf t
-    rw [comm,(P.core_hom hc).1,h.1]
-  · intro t a
-    obtain ⟨x,rfl⟩ := hf t
-    rw [comm,(P.core_hom hc).2,h.2]
-    cases P.step x a <;> simp [comm]
+      (∀ x, g (f x) = P.code x) ∧ Q.Hom P.core g :=
+  P.external Q hc f hf h.view_eq
 
 /-- An absorbing first payment followed by a recurring bit price. -/
 def masked : ChargedRunner (Bool × Bool) Unit Unit ℕ∞ where

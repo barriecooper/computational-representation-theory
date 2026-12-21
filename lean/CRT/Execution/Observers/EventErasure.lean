@@ -25,12 +25,13 @@ structure Mask where
   first : Bool
   second : Bool
 
+/-- Assign a retention mask to each event kind. -/
 abbrev Support (kinds : Nat) := Fin kinds → Mask
 
 namespace Support
 
 def empty : Support n := fun _ => ⟨false, false, false⟩
-/-- Emit both fields after every successful step. -/
+/-- Retain every occurrence and both fields. -/
 def full : Support n := fun _ => ⟨true, true, true⟩
 
 def union (a b : Support n) : Support n := fun k =>
@@ -125,6 +126,7 @@ structure Packet {n : Nat} (A B : Fin n → Type) where
 
 variable {n : Nat} {A B : Fin n → Type}
 
+/-- Drop excluded occurrences and clear unrequested fields of retained packets. -/
 def Packet.project (need : Support n) (p : Packet A B) : Option (Packet A B) :=
   let m := need p.kind
   if m.occurrence then
@@ -177,6 +179,7 @@ namespace Program
   ⟨k, if first then some (p.first k s t) else none,
       if second then some (p.second k s t) else none⟩
 
+/-- Emit both fields after every successful step. -/
 def full (p : Program S A B) : StagedStep S (Packet A B) :=
   ⟨p.next, fun s t => p.packet (p.kind s t) s t true true⟩
 

@@ -391,6 +391,59 @@ Even the full visible word array can hide implementation choices. In `tag_loss` 
 
 Search the [generated reference](https://barriecooper.github.io/computational-representation-theory/) for **finite stopping test** and open `LinearMessage.finite_test` to inspect the dimension hypothesis, kernel bound and source. Search `DiagonalShift.sameBudgets` for the earlier whole-word result.
 
+## Which data must survive a charged step?
+
+Suppose two implementations both return the current counter and a running sum. May a caller switch between them before choosing the next request? [Issue #369](https://github.com/barriecooper/computational-representation-theory/issues/369) tests [prediction 3](../../research/programme.md#predictions-to-test-next). Start with the actual [countdown](../../../lean/CRT/Examples/Execution/EventErasureExamples.lean). Each successful decrement emits a tag, the old counter and a snapshot of width $w$. The scalar mask keeps the first two. The incoming sum is part of the state.
+
+| Experiment from counter 1 and memory 0 | Full answer and charge | Scalar mask answer and charge |
+| --- | --- | --- |
+| Sum source counters, width 5 | (0, 1), 11 | (0, 1), 11 |
+| Sum source counters, width 8 | (0, 1), 14 | (0, 1), 11 |
+| Sum snapshot lengths, width 5 | (0, 5), 11 | (0, 0), 11 |
+
+The [checked wrappers](../../../lean/CRT/Representations/Feedback/ChargedControls.lean) run one actual step per request. The tariff counts a test, transition, update and packet, plus selection and producers. Full selection costs one, scalar selection six. Producer weights are one and $w$, with the dropped producer free. Thus full costs $6+w$ and scalar costs 11. At width five the scalar sum agrees **for every word**, starting counter and incoming memory. At zero both reject further decrements. This interface prices only successful steps. It exposes no cost for a failed probe. Changing observer in the last row changes the experiment. A cheaper replacement in the second row may be desirable under [one-sided pruning](#when-is-it-safe-to-discard-a-prefix), but fails exact equality.
+
+### How much can a caller detect?
+
+[ChargedRunner](../../../lean/CRT/Representations/Feedback/ChargedRunner.lean) reads a list head first. The empty list succeeds for zero with today's observation, which can pair result and observer. Store any history used by the observer in the state. Each word yields either rejection or a total and final observation. Every prefix is a separate possible request. No hidden witness enters this test.
+
+Write $B_x$ for the resulting function. If $B_x=B_y$, a single letter tests availability and, on success, its increment $c$. For a longer word starting with that letter, rejection agrees on the suffix. On success the suffix observations agree and
+
+```math
+c+b=c+d \quad\Longrightarrow\quad b=d.
+```
+
+It suffices for each issued left increment to act injectively. Neither commutativity nor right cancellation is used. Now the successors have equal functions too. Conversely any relation matching today's observation and each disabled or equally priced related step gives equal functions by induction. This direction needs no cancellation. In `masking`, two machines always succeed with constant readout. They pay infinity first, then respectively zero and one forever. All initial totals match in extended naturals, yet their successors disagree immediately. Cancellation is sufficient and can matter even with all words legal. A particular noncancellative machine can still have compatible fibres.
+
+[ChargedImage](../../../lean/CRT/Representations/Feedback/ChargedImage.lean) takes the range of $x\mapsto B_x$. Choose any representative to compute a step. The preceding theorem makes both its fee and successor class independent of the choice. `core_hom` and `Hom.view_eq` give both directions of legality and exact totals and observations. Starting from a specified representative one can follow each legal letter and repeat. This supplies no preferred section or reconstruction of erased tags.
+
+For any surjective encoding $f$ whose fibres answer all queries, the unique comparison sends $f(x)$ to $B_x$. It is onto. If the receiving machine gives those answers itself, `external` shows the comparison preserves steps, even when $f$ chooses different redundant copies. Restrict to realised packets first, and for machine operations require that part to be closed. For two runners use their disjoint union. The inclusions are exact and `common` identifies precisely equal pointed behaviours. This says nothing about isomorphism of unrelated unreachable components.
+
+For finite carriers $S,T$, depth zero keeps pairs agreeing today. Each next round matches one step into the preceding relation. A stable round gives all words by the relation argument. Each strict round deletes at least one pair, so depth $|S||T|$ suffices, including dead ends and immediate stability for an empty alphabet. This loose bound does not enumerate letters. A direct algorithm needs finite enumerable letters and states and decidable comparisons, or a separate decision procedure for the letter test.
+
+This is classical deterministic residual minimisation. Compare [Mathlib's Myhill–Nerode theorem](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/MyhillNerode.html) for language membership. Weighted automata can compare final weights after redistributing costs (see Mohri, “Weighted Automata Algorithms”, *Handbook of Weighted Automata*, 2009, on weight pushing). Here each successful prefix exposes its own total. The CRT question is which existing encodings and tariffs meet that stronger contract.
+
+### What does linearity cost?
+
+Use the [persistent invisible subspace](#how-much-must-a-receiver-remember) $N$ of total linear generators and ordinary readout. [ChargedLinear](../../../lean/CRT/Representations/Feedback/ChargedLinear.lean) packages each licence as an optional natural fee. The old quotient works exactly when each letter's option is constant on each coset. Disabled prices are irrelevant. Necessity follows from a single letter and sufficiency uses the old commuting square. With all letters enabled at fixed per-letter prices we recover precisely $N$ as the invisible differences. Disabling every step can hide even a difference previously visible after one update.
+
+For a linear packet without side information, let
+
+```math
+K=\{v\mid B_{x+cv}=B_x\text{ for all }x,c\},\qquad
+H=\bigcap_u (T_u)^{-1}K .
+```
+
+Translations compose at arbitrary bases and scalar multiples reindex $c$, so $K$ is a subspace. Any kernel direction must pass all these tests. Conversely two points in a packet fibre differ by such a direction, so any representative gives a decoder. For persistent **total linear** updates the kernel must also be stable, even on disabled inputs. Apply the previous observability theorem with quotient readout modulo $K$ to get the largest stable choice $H$. To preserve the old packet too, first intersect $K$ with $N$. The checked `retain` gives necessity and the same invariant construction gives sufficiency by the two inclusions. Legal-only updates need agreement on enabled fibres and no intertwining on disabled inputs.
+
+In finite dimension the optimal initial and persistent widths are respectively the codimensions of $K$ and $H$. The rank bounds and basis packets are checked in `bounds` and `attain`. Decoders for charged answers may be nonlinear. For identity updates with zero ordinary output, charge zero at zero and one elsewhere. On a nonzero space the Boolean zero test gives exactly two behavioural states and persists unchanged. Every nonzero direction fails at base zero. Both linear widths are the full dimension, attained by sending the state. Conversely the first projection on a plane survives identity steps with fixed fees. These are field coordinates, distinct from behavioural state counts, bit encodings and execution charges.
+
+### Can a square hide the branch?
+
+In the [quadratic coordinates](../../../lean/CRT/Analytic/Feedback/QuadraticBranches.lean) at coefficient one the input is $z-z^2$ and the signed root is $q=1-2z$. The readout $q^2$ depends only on input. Repeated reads therefore hide the sign. License free exchange to the equilibrium with root $-q$. Even this preserves equality for every word over the full complex carrier by `invisible_sign`. Now permit exchange only at $q=1$. At input zero the two roots $1,-1$ still read one, but one request succeeds for free on the first and is prohibited on the second. These are specified probes of static branches. No analytic evolution or finite carrier is assumed.
+
+Search the generated reference for **finite separating word bound** to inspect `ChargedRunner.finite_test`, then `LinearMessage.repair` for the extra stability hypothesis. An open transfer question is how to lift charged packets back to actual diagrams when eligibility depends on hidden witnesses.
+
 ## What must cross a time boundary
 
 The [temporal comparison](https://github.com/barriecooper/computational-representation-theory/issues/225#issuecomment-7614497782) splits whole assignments. A deterministic trace forgets occurrence tags, so reversing it needs witnesses. Can the time copies be assembled by a canonical syntax pushout with the same assignments and charges? The [independent replay construction](https://github.com/barriecooper/computational-representation-theory/issues/229#issuecomment-7614498315) still reads baseline registers and slots. Determine when supplied input variations alone suffice for the downstream variation, with an inverse comparison on the retained witness data. [Forgetting histories](semantic-descent.md#which-histories-can-be-forgotten) tests a specified projection. It does not construct this interface.
