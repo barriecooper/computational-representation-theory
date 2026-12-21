@@ -16,7 +16,7 @@ case "$mode" in
   full) cp "$out/library" "$out/modules"; targets=(CRT) ;;
   sharing|journey)
     pages=(Sharing)
-    if [[ $mode == journey ]]; then pages+=(Cycle Diamond); fi
+    if [[ $mode == journey ]]; then pages+=(Feedback Cycle Diamond); fi
     {
       printf '%s\n' CRT.Execution.Observers.Event{Observer,Execution,Staging,Erasure}
       [[ $mode == sharing ]] || printf '%s\n' CRT.Algebraic.Deformation.Lifting.{TruncatedMultiplication,RegularPencil}

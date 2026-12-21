@@ -58,7 +58,8 @@ with sync_playwright() as playwright:
     tab.wait_for_function('document.querySelector("#previous").disabled')
     for width in [390, 1280]:
         tab.set_viewport_size(dict(width=width, height=844))
-        for chapter, theorem, cell in [("Sharing", "output_degree_le", "27"),
+        for chapter, theorem, cell in [("Feedback", "equilibrium_iff_one_tick", "0 → 1"),
+                                       ("Sharing", "output_degree_le", "27"),
                                        ("Cycle", "harmonic_energy", "2/3"),
                                        ("Diamond", "terminal_preimage_size", "−a")]:
             tab.goto(url + chapter + ".html")
@@ -71,7 +72,9 @@ with sync_playwright() as playwright:
                 assert tab.inner_text("aside code") in href
             assert cell in str(tab.locator("table").all_inner_texts())
             assert tab.evaluate("document.documentElement.scrollWidth") == width
-            tab.get_by_role("link", name=theorem, exact=True).click()
+            target = tab.get_by_role("link", name=theorem, exact=True)
+            target.focus()
+            tab.keyboard.press("Enter")
             tab.wait_for_selector(":target")
             assert tab.evaluate("document.documentElement.scrollWidth") == width
             print(width, tab.url)

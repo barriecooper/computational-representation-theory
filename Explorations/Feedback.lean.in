@@ -1,0 +1,108 @@
+import CRT.Examples.Feedback.Controls
+import CRT.Analytic.Feedback.ScalarDynamics
+
+/- One wire returns to its own gate.
+
+       ┌── NOT ◀──┐
+       └──── x ───┘
+
+Can you label the wire so the output is also the input? Bool has just
+two values. In the Infoview put the cursor on each #eval after predicting
+its answer. The arrow → in a type reads "takes ... to ...".
+-/
+namespace FeedbackLab
+open Incidence.Delayed Incidence.FeedbackControls
+
+def fixed (gate : Bool → Bool) : List Bool :=
+  [false, true].filter fun x => gate x == x
+
+#eval fixed Bool.not
+#eval fixed id
+#eval fixed (fun _ => true)
+
+/- These exhaust the input set. Hold the diagram fixed and invent a gate
+with just false as a solution. Try the two-row truth table first.
+The library identifies both ports of an open gate. An assignment then
+has to agree on that very wire. Inspect these two checked controls. -/
+#check negation_has_no_closed_assignment
+#check identity_has_distinct_closed_assignments
+
+/- Now insert a one-tick memory. An old value enters, a new one leaves.
+Step takes an input (Unit has one value, ()), then a state. Return
+(next state, displayed output). The initial state is not an output.
+Does returning after two ticks make false an equilibrium? -/
+def delay (g : Bool → Bool) : Step Unit Bool Bool :=
+  fun _ x => (g x, g x)
+
+def picture (g : Bool → Bool) (start : Bool) (ticks : Nat) : String :=
+  let states := start :: (Step.run (delay g) (List.replicate ticks ()) start).2
+  String.intercalate " → " (states.map fun b => if b then "● 1" else "○ 0")
+
+#eval IO.println (picture Bool.not false 4)
+#eval Step.run toggle [(), ()] false
+
+/- Edit the first line above to use (fun x => x && false) and start
+at true. Every arrow comes from the run. 1 means true and 0 false.
+Compare a zero-tick run with one tick. In a ranked directed acyclic
+graph, each input to a gate is ready at a smaller rank. Given external
+inputs and total deterministic gates, evaluation in rank order therefore
+works. A loop alone tells us neither if it has a consistent label nor
+how to execute it. Delay changes the question by supplying a first state.
+
+Challenge: refute the two-tick conjecture. Hint 1: .1 selects the
+ending state. Hint 2: unfold Step.Equilibrium for just one tick.
+Then prove the constant gate has precisely one fixed point.
+Find the solutions below under returns. -/
+#check Step.equilibrium_iff_one_tick
+
+/- Can knowing the unique fixed point predict what iteration does?
+ℚ means exact fractions. Start away from zero and compare four steps. -/
+def scale (a : ℚ) : Step Unit ℚ ℚ := fun _ x => (a*x, a*x)
+#eval Step.run (scale (1/2)) (List.replicate 4 ()) 8
+#eval Step.run (scale 2) (List.replicate 4 ()) 8
+
+/- Try -1. Which experiments alternate? Which shrink? A finite list
+does not prove convergence. A contraction argument needs a bound on
+the absolute multiplier strictly below one. The proof below only
+classifies equilibria. What fails for a = 1? -/
+
+#check Incidence.QuadraticFeedback.scalar_converges
+
+-- Solutions
+theorem returns : (Step.run toggle [(), ()] false).1 = false ∧
+    ¬ Step.Equilibrium toggle () false := ⟨rfl, by intro h; cases h⟩
+
+theorem reset (x : Bool) : Step.Equilibrium (delay (fun _ => false)) () x ↔
+    x = false := by
+  change false = x ↔ x = false
+  exact eq_comm
+
+theorem uniqueZero (a x : ℚ) (ha : a ≠ 1) :
+    Step.Equilibrium (scale a) () x ↔ x = 0 := by
+  change a*x = x ↔ x = 0
+  constructor
+  · intro h
+    exact (mul_eq_zero.mp (show (a-1)*x = 0 by rw [sub_mul, one_mul, h, sub_self])).resolve_left
+      (sub_ne_zero.mpr ha)
+  · rintro rfl
+    exact mul_zero a
+end FeedbackLab
+
+-- BEGIN REUSE
+-- Use import CRT.Execution.Feedback.Delayed in a blank file.
+namespace Pulse
+open Incidence.Delayed
+def switch : Step Bool Bool Bool := fun press old =>
+  let next := if press then !old else old
+  (next, old)
+example : Step.run switch [true, false, true] false = (false, [false, true, true]) := rfl
+end Pulse
+-- END REUSE
+
+/- Design a different switch that reports the new state instead.
+How much of the input can you recover if only the last bit survives?
+Search for run_constant and inspect its equilibrium hypothesis.
+Research question: when internal witnesses differ but give the same
+trace, what is the smallest extra record that permits gluing across
+a time boundary? See docs/mathematics/incidence/feedback.md,
+"What must cross a time boundary". -/

@@ -20,13 +20,13 @@ if [[ $# == 0 ]]; then
   trap 'echo "Preparation failed. Check the first error, network and disk space, then run Tasks: Run Task → CRT: Prepare or retry." >&2' ERR
   echo "Preparing Lean and Mathlib. The first download can take several minutes."
   scripts/lean-dev setup
-  mapfile -t modules < <(awk '/^import CRT\./ {print $2}' Explorations/{Sharing,Cycle,Diamond}.lean.in | sort -u)
+  mapfile -t modules < <(awk '/^import CRT\./ {print $2}' Explorations/{Feedback,Sharing,Cycle,Diamond}.lean.in | sort -u)
   scripts/lean-dev exec lake build "${modules[@]}"
   mkdir -p "$dir"
 fi
 
 mismatch=0
-for chapter in Sharing Cycle Diamond; do
+for chapter in Feedback Sharing Cycle Diamond; do
   file="$dir/$chapter.lean"
   if [[ $# == 0 && ! -e $file && ! -L $file ]]; then
     tmp=$(mktemp "$dir/.new.XXXXXXXX")
@@ -44,4 +44,4 @@ if ((mismatch)); then
   if (($#)); then exit 1; fi
   exit 0
 fi
-echo "Ready at $sha. Open Explorations → Sharing.lean, Cycle.lean or Diamond.lean."
+echo "Ready at $sha. Open Explorations → Feedback.lean, Sharing.lean, Cycle.lean or Diamond.lean."

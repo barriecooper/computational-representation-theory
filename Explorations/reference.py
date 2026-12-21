@@ -78,6 +78,7 @@ Copyright (c) 2026 Lean FRO, LLC. All rights reserved.
 
 # Guide, representative module and optional calculation. Fail on route drift.
 routes = [
+    ("Can a loop be solved?", "incidence/feedback", "Delayed", "Feedback"),
     ("Which events still count?", "execution/event-observer-laws", "EventObserver", "Sharing"),
     ("How much does a cycle cost to repair?", "incidence/folding-and-sections", "CycleHarmonic", "Cycle"),
     ("Can two paths cancel?", "incidence/diamond-column-homology", "PathAlgebra", "Diamond"),
@@ -112,7 +113,7 @@ for question, guide, short, chapter in routes:
     related[filename] = reading
     paths.append(f'<li>{question}<br>{reading.format(root="")} · <a href="{filename}">{short}</a></li>')
 edit = f'<a href="{repo}Explorations/README.md#edit-one-calculation">Edit locally</a>'
-pages = ["Sharing"] if mode == "sharing" else ["Sharing", "Cycle", "Diamond"]
+pages = ["Sharing"] if mode == "sharing" else ["Feedback", "Sharing", "Cycle", "Diamond"]
 for chapter in pages:
     for path in re.findall(r"\(../lean/(CRT/[^)]+)\.lean\)", Path(f"Explorations/{chapter}.md").read_text()):
         related.setdefault(path + ".html", f'<a href="{{root}}{chapter}.html">{chapter}</a>')

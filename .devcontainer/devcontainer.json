@@ -9,6 +9,7 @@
   "customizations": {
     "codespaces": {
       "openFiles": [
+        "lean/Explorations/Feedback.lean",
         "lean/Explorations/Sharing.lean",
         "lean/Explorations/Cycle.lean",
         "lean/Explorations/Diamond.lean"
