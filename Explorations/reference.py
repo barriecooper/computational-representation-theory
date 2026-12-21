@@ -1,6 +1,7 @@
 """Check doc-gen4 output and link the authored journey to generated declarations."""
 from html import escape, unescape
 import json
+import posixpath
 from pathlib import Path
 import re
 import subprocess
@@ -47,28 +48,32 @@ style = site / "style.css"
 css = re.sub(r"^@import .*https:.*$", "", style.read_text(), flags=re.M)
 style.write_text(css + Path("Explorations/mobile.css").read_text())
 omissions = set()
+html_files = {p.relative_to(site).as_posix() for p in site.rglob("*.html")}
 
 
-def check_target(match):
+def check_target(match, directory):
     target = match[1]
     relative = target.split("#")[0]
     if not relative.endswith(".html") or ":" in relative:
         return match[0]
-    dest = (file.parent / relative).resolve()
-    if dest.is_file():
+    path = posixpath.normpath(posixpath.join(directory, relative))
+    if path in html_files:
         return match[0]
-    path = dest.relative_to(site).as_posix()
     omissions.add(path)
     return 'title="Outside this build" aria-disabled="true"'
 
 
-for file in site.rglob("*.html"):
+for filename in sorted(html_files):
+    file = site / filename
+    directory = posixpath.dirname(filename)
     text = re.sub(r'<script[^>]*src="https?://[^"]+"[^>]*></script>', '', file.read_text())
     root = "../" * len(file.relative_to(site).parent.parts)
     back = f'<a href="{root}index.html">CRT · {revision[:8]}</a>'
     text = text.replace("<span>Documentation</span>", back)
     text = text.replace('name="q"', 'aria-label="Search declarations" name="q"')
-    file.write_text(re.sub(r'href="([^"]+)"', check_target, text))
+    file.write_text(re.sub(r'href="([^"]+)"', lambda m: check_target(m, directory), text))
+if mode == "full" and any(p.startswith("CRT/") for p in omissions):
+    raise ValueError("Missing internal CRT pages in full build")
 inventory["omittedPageTargets"] = sorted(omissions)
 print(f"{len(omissions)} distinct unavailable page targets disabled")
 (site / "inventory.json").write_text(json.dumps(inventory, indent=2))
@@ -110,7 +115,7 @@ def resolve(match):
         item = candidates[0]
         return (f'<a href="{escape(item["docLink"])}">{label}</a> '
                 f'<small>(<a href="{escape(item["sourceLink"])}">source</a>)</small>')
-    fragment = path[len(path.split("#")[0]):]
+    fragment = path[len(path.partition("#")[0]):]
     return f'<a href="{repo}{dest}{fragment}">{label}</a>'
 
 
