@@ -3,6 +3,14 @@ module
 public import CRT.Foundations.Presentations.Syntax
 public import Mathlib.Basic.Finite.Sum
 
+/-!
+# Joining two incidence diagrams
+
+Identify both vertex and occurrence copies coming from the interface.
+Use `assignmentEquiv` to replace a witness on the quotient by two full
+witnesses agreeing there, even when the interface maps fold sites.
+-/
+
 @[expose] public section
 
 universe u h a b x

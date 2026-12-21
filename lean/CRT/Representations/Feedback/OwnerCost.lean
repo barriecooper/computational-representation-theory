@@ -149,4 +149,22 @@ theorem bounded [Fintype I] [Fintype J] (q : X → J) (p : J → I)
   rw [Nat.add_mul, Nat.mul_add, one_mul]
   omega
 
+/-- The open recurrence with free initial sites and one implementation
+bit per tick is exactly the incidence assignment space. In particular
+there is no hidden extra freedom in the word component of a gate. -/
+def recurrence (W : Type) :
+    Assignment (network d) (words W) ≃
+      ({v : X → W // ∀ x, v (d x) = v x} × (X → Bool)) where
+  toFun a := (⟨a.vertex (), copy d a⟩,fun x => (a.occurrence () x).2)
+  invFun p := realize d p.1.val p.1.property p.2
+  left_inv a := by
+    apply Hom.ext_components
+    · funext s
+      cases s
+      rfl
+    · funext r x
+      cases r
+      exact Prod.ext (a.port () (1 : Fin 2) x) rfl
+  right_inv _ := rfl
+
 end Incidence.OwnerCost

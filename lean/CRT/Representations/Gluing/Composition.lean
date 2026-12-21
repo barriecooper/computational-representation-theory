@@ -3,6 +3,14 @@ module
 public import CRT.Foundations.Presentations.Pushout
 public import CRT.Representations.Sections.Core
 
+/-!
+# Transport across a common incidence interface
+
+A map of spans induces a map of glued diagrams. Restriction reverses
+that direction. Use `Compatible` to check all shared choices before
+passing to sections with paired outputs.
+-/
+
 @[expose] public section
 
 namespace Incidence
@@ -20,6 +28,7 @@ namespace Assignment
 
 variable {S : Signature} {A B C : Presentation S} {M : Model S}
 
+/-- Read a model assignment through a syntax map. -/
 def pullback (f : Hom A.toDiagram B.toDiagram) : Assignment B M → Assignment A M :=
   fun k => k.restrict f
 
@@ -52,6 +61,7 @@ def SpanMap.induced (m : SpanMap f g f' g') :
     rw [Hom.comp_assoc, Hom.comp_assoc, m.left_comm, m.right_comm,
       ← Hom.comp_assoc, ← Hom.comp_assoc, commutes])
 
+/-- Require identical values and occurrence witnesses throughout the interface. -/
 abbrev Compatible (f : Hom H.toDiagram A.toDiagram) (g : Hom H.toDiagram B.toDiagram)
     (M : Model S) :=
   {pq : Assignment A M × Assignment B M // pq.1.restrict f = pq.2.restrict g}
@@ -93,6 +103,7 @@ def gluedSpan (i : Assignment A M → I) (o : Assignment A M → O)
   ⟨Assignment (presentation f g) M, fun k => i (k.restrict (Pushout.left f g)),
     fun k => (o (k.restrict (Pushout.left f g)), p (k.restrict (Pushout.right f g)))⟩
 
+/-- Decompose a section into component sections matching pointwise on the interface. -/
 def sectionEquiv (i : Assignment A M → I) (j : Assignment B M → I)
     (o : Assignment A M → O) (p : Assignment B M → P)
     (input_eq : ∀ q : Compatible f g M, i q.val.1 = j q.val.2) (d : U → I) :

@@ -64,6 +64,7 @@ namespace Slice
 
 variable {B}
 
+/-- Restrict a complete path to the two windows with the same seam bank. -/
 def split {m n : Nat} (p : Assignment (B.expand (m + n)) M) :
     B.SplitAssignments (M := M) m n :=
   ⟨(p.restrict (B.prefix (Nat.le_add_right m n)), p.restrict (B.suffix m n)), by
@@ -163,6 +164,7 @@ theorem glue_suffix {m n : Nat} (p : B.SplitAssignments (M := M) m n) :
     simp only [glueSchedule, Fin.addCases_right]
     rfl
 
+/-- Cutting then rejoining a path preserves occurrence witnesses as well as banks. -/
 theorem glue_split {m n : Nat} (p : Assignment (B.expand (m + n)) M) :
     glue (split p) = p := by
   apply (B.assignmentEquiv (m + n) M).injective

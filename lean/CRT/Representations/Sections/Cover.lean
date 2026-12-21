@@ -2,6 +2,14 @@ module
 
 public import CRT.Representations.Gluing.Budget
 
+/-!
+# Gluing actual sections over input domains
+
+The sets here consist of inputs. Use `coverEquiv` to recover internal
+states from compatible sections on the patches. The later pushout results
+combine this comparison with a separate interface between diagrams.
+-/
+
 @[expose] public section
 
 namespace Incidence.BoundarySpan
@@ -10,28 +18,35 @@ open Set
 
 variable {X Y ι : Type*} (B : BoundarySpan X Y)
 
+/-- Choose a full state for each input in the set. -/
 abbrev On (D : Set X) := B.Section (Subtype.val : D → X)
 
+/-- Keep the same state on a smaller patch. -/
 def restrictOn {U V : Set X} (h : V ⊆ U) (s : B.On U) : B.On V :=
   ⟨fun x => s.val ⟨x.val, h x.property⟩,
     funext fun x => congrFun s.property ⟨x.val, h x.property⟩⟩
 
+/-- Restricting to the whole patch leaves the section unchanged. -/
 @[simp] theorem restrictOn_id {U : Set X} (s : B.On U) :
     B.restrictOn Subset.rfl s = s := rfl
 
+/-- Nested domain restrictions compose without a new choice of states. -/
 theorem restrictOn_comp {U V W : Set X} (h : W ⊆ V) (g : V ⊆ U) (s : B.On U) :
     B.restrictOn (h.trans g) s = B.restrictOn h (B.restrictOn g s) := rfl
 
+/-- Patch sections must select identical states on all shared inputs. -/
 def CoverFamily (D : ι → Set X) :=
   {s : ∀ i, B.On (D i) // ∀ i j (x : X) (hi : x ∈ D i) (hj : x ∈ D j),
     (s i).val ⟨x, hi⟩ = (s j).val ⟨x, hj⟩}
 
+/-- Choose a containing patch at each input of the union and read its state. -/
 noncomputable def assemble (D : ι → Set X) (s : B.CoverFamily D) : B.On (⋃ i, D i) := by
   let index (x : ⋃ i, D i) : ι := Classical.choose (mem_iUnion.mp x.property)
   have hi (x : ⋃ i, D i) : x.val ∈ D (index x) := Classical.choose_spec (mem_iUnion.mp x.property)
   exact ⟨fun x => (s.val (index x)).val ⟨x.val, hi x⟩,
     funext fun x => congrFun (s.val (index x)).property ⟨x.val, hi x⟩⟩
 
+/-- Every patch recovers its original states by overlap agreement. -/
 theorem restrictOn_assemble (D : ι → Set X) (s : B.CoverFamily D) (i : ι) :
     B.restrictOn (subset_iUnion D i) (B.assemble D s) = s.val i := by
   apply Subtype.ext
@@ -48,12 +63,14 @@ theorem on_ext_cover (D : ι → Set X) (s t : B.On (⋃ i, D i))
   obtain ⟨i, hi⟩ := mem_iUnion.mp x.property
   exact congrFun (congrArg Subtype.val (h i)) ⟨x.val, hi⟩
 
+/-- Matching choices on the input cover encode exactly a section on its union. -/
 noncomputable def coverEquiv (D : ι → Set X) : B.On (⋃ i, D i) ≃ B.CoverFamily D where
   toFun s := ⟨fun i => B.restrictOn (subset_iUnion D i) s, fun _ _ _ _ _ => rfl⟩
   invFun := B.assemble D
   left_inv _s := B.on_ext_cover D _ _ (B.restrictOn_assemble D _)
   right_inv s := Subtype.ext (funext (B.restrictOn_assemble D s))
 
+/-- A common prescribed readout survives assembly of the selected states. -/
 theorem assemble_observe (D : ι → Set X) (s : B.CoverFamily D) (F : X → Y)
     (h : ∀ i (x : D i), (s.val i).observe x = F x.val) (x : ⋃ i, D i) :
     (B.assemble D s).observe x = F x.val := by
@@ -67,6 +84,7 @@ def refineFamily {κ : Type*} {D : ι → Set X} {E : κ → Set X}
   ⟨fun k => B.restrictOn (h k) (s.val (r k)),
     fun k l x hk hl => s.property (r k) (r l) x (h k hk) (h l hl)⟩
 
+/-- Reading through parent patches preserves the assembled states under refinement. -/
 theorem assemble_refine {κ : Type*} {D : ι → Set X} {E : κ → Set X}
     (r : κ → ι) (h : ∀ k, E k ⊆ D (r k)) (s : B.CoverFamily D) :
     B.restrictOn (iUnion_subset fun k => (h k).trans (subset_iUnion D (r k))) (B.assemble D s) =
@@ -79,6 +97,7 @@ theorem assemble_refine {κ : Type*} {D : ι → Set X} {E : κ → Set X}
   exact congrFun (congrArg Subtype.val (B.restrictOn_assemble D s (r k)))
     ⟨x.val, h k x.property⟩
 
+/-- No choices are needed over the empty union. -/
 theorem empty_cover_unique (D : Empty → Set X) : Nonempty (Unique (B.On (⋃ i, D i))) := by
   let s : B.CoverFamily D := ⟨fun i => i.elim, fun i => i.elim⟩
   exact ⟨{ default := B.assemble D s, uniq := fun u => B.on_ext_cover D u _ (fun i => i.elim) }⟩
@@ -126,6 +145,7 @@ theorem composed_intrinsic_of_cover (w : Weights S)
     intro _
     exact le_rfl
 
+/-- Infinite intrinsic cost detects the absence of compatible sections for this template. -/
 theorem composed_intrinsic_eq_top_iff (w : Weights S)
     (i : Assignment A M → I) (o : Assignment A M → O) (p : Assignment B M → P)
     (D : ι → Set I) (F : I → O × P) :
