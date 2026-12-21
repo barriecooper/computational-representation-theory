@@ -200,6 +200,17 @@ theorem persistent_packet :
   rw [factor,packet_ker]
   exact ⟨now T A,invariant T A⟩
 
+/-- Total linear updates on the actual optimal tuples. Surjectivity here
+justifies the domain without an arbitrary extension off the reachable image. -/
+theorem tuple_update (a : α) :
+    ∃ U : Module.End F (Fin (price (future T A)) → F),
+      ∀ x, U (packet (future T A) x) = packet (future T A) (T a x) := by
+  let E := packet (future T A)
+  obtain ⟨D,hD⟩ := (updates T E).mpr (persistent_packet T A).2 a
+  let lift := (LinearMap.id : Module.End F (Fin (price (future T A)) → F)).codRestrict
+    (range E) (fun z => (onto (future T A)) z)
+  exact ⟨(range E).subtype.comp (D.comp lift),fun x => congrArg Subtype.val (hD x)⟩
+
 /-- Extra scalar coordinates equal the loss of invisible dimensions. -/
 theorem extra : price (future T A) - price A =
     finrank F (ker A) - finrank F (blind T A (finrank F (ker A))) := by
