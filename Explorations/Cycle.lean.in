@@ -3,6 +3,11 @@ import CRT.Algebraic.Affine.CycleHarmonic
 /- Can three prescribed rises come from heights on a triangle?
 Cycle.graph 2 goes 0 → 1 → 2 → 0. The left summand indexes the two
 path edges. The right summand singles out the closing edge. -/
+/- Start here. A rise is the next height minus the current one.
+ℚ means rational numbers. In the Infoview each row gives the sum,
+heights starting at zero, and the closing rise those heights force.
+Change the last 0 to 1. Expect (4, [0, 1, 3], -3). Only -3 closes.
+Can adding a constant to all heights change this conclusion? -/
 open Incidence.AffineGraph.Cycle
 namespace CycleLab
 
@@ -39,6 +44,24 @@ noncomputable def lengths (b : ℝ) : Edges 2 ℝ :=
   let r := 1 / (2+b)
   let closing := b * r
   (closing, max r (closing / b), r*r + r*r + closing*closing / b)
+
+/- At b = 4 the closing share grows to 2/3 and both prices fall to
+1/6. Instead hold lengths at 1,1,2 and double the total defect.
+For signed defect s the three residuals are s/4, s/4, s/2.
+Predict the maximum rate and energy before inspecting the pairs. -/
+#eval ([1, 2] : List ℚ).map fun s => (|s| / 4, s^2 / 4)
+
+/- Expect (1/4,1/4), (1/2,1). These samples illustrate the real
+formulas. They cannot certify a minimum. A zero closing length would
+force zero closing error under any finite rate. Lean defines division
+by zero to return zero, so computing closing/b then loses that test.
+Hover over harmonic_energy and locate the strict positivity premise.
+
+Proof challenge. For a real b > 0 show that doubling the defect gives
+energy 4/(2+b). Write the example below the lengths definition, using
+the local positivity and sum arguments from prices. Try removing hb.
+Locate the closing-edge goal, then restore hb. Reveal the checked
+solution at the end by searching for doubledEnergy. -/
 
 -- Task: double b from 1 to 2. Why do both optima fall from 1/3 to 1/4
 -- even though the closing harmonic component grows from 1/3 to 1/2?
@@ -82,4 +105,18 @@ theorem refineEnergy (l : Edges 3 ℝ) (hl : ∀ i, 0 < l i)
 #print axioms prices
 #print axioms achieved
 #print axioms refineEnergy
+/- Investigation. Which defects make the two numerical prices equal?
+Would a negative defect change either price? Use the absolute value
+and square, then test against the general results above. -/
+
+-- Solution
+theorem doubledEnergy (b : ℝ) (hb : 0 < b) :
+    edgeEnergy (lengths b) (harmonic (lengths b) 2) = 4 / (2+b) := by
+  have pos : ∀ i, 0 < lengths b i := by
+    rintro (i | i) <;> simp [lengths, hb]
+  have size : total 2 (lengths b) = 2+b := by
+    norm_num [total, lengths, Fin.sum_univ_two]
+  rw [harmonic_energy _ pos, size]
+  norm_num
+
 end CycleLab

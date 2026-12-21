@@ -4,7 +4,7 @@
   "remoteUser": "vscode",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}/lean",
   "remoteEnv": { "PATH": "/home/vscode/.elan/bin:${containerEnv:PATH}" },
-  "postStartCommand": ["bash", "../Explorations/start.sh"],
+  "postStartCommand": "bash \"$(git rev-parse --show-toplevel)/Explorations/start.sh\"",
   "waitFor": "postStartCommand",
   "customizations": {
     "vscode": {
