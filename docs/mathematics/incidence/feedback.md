@@ -298,7 +298,7 @@ For nonnegative real fees the following is a paper argument. Fixed finite footpr
 
 ### Diagonal bands inside rectangles
 
-For the open shift, [ShiftBands.sameBudgets](../../../lean/CRT/Representations/Feedback/ShiftBands.lean) removes replicas at every finite size and fee. It keeps each box and its capacity. The improvement over full rectangular ownership comes from **irregular activity inside the boxes**.
+For the open shift, [DiagonalShift.sameBudgets](../../../lean/CRT/Representations/Feedback/ShiftBands.lean) removes replicas at every finite size and fee. It keeps each box and its capacity. The improvement over full rectangular ownership comes from **irregular activity inside the boxes**.
 
 On a square of side $n=k^2$, choose width $w$ and duration $L=k-w+1$. Group sites by the pair
 
@@ -322,6 +322,74 @@ Dividing by the lower bound leaves excess at most $7(\sqrt{k}+1)/k$, which tends
 For the existing [time expansion](../../../lean/CRT/Representations/Feedback/TimeExpansion.lean), use the prefix inclusion as the diagram map. When each earlier chart maps inside a later parent, `SiteCover.prefix_frame` recovers the same complete earlier frame. Naturality covers every retained bank as well, including the initial bank at zero ticks. This complements the [two-window seam](../../../lean/CRT/Representations/Feedback/TemporalSplit.lean).
 
 An infinite history needs choices compatible under **all** prefix restrictions. Nonempty finite fibres alone can fail, for example when an initial natural number must strictly decrease at each tick. A coherent family would define each finite position consistently. Uniform cost bounds and a causal rule choosing outputs without future inputs are further requirements. Which ownership and licensing rules let compatible prefix plans keep a uniform comparison as the horizon grows?
+
+## How much must a receiver remember?
+
+A receiver sees the first coordinate of a state $(u,v)$. Tomorrow the state shifts to $(v,v)$, plus a publicly known forcing vector. Can we send just one field element today?
+
+- If only today matters, send $u$.
+- If only tomorrow matters and the sender knows this, send $v$. The receiver adds the known first forcing coordinate.
+- If the receiver can choose either time **after** transmission, the message must determine both coordinates. States $(0,0)$ and $(0,1)$ have the same present packet and different next answers under any common forcing.
+
+[Issue #367](https://github.com/barriecooper/computational-representation-theory/issues/367) prices a linear encoder by the number of field coordinates delivered. It must work on every allowed variation. Each receiver knows its requested observation, the system and public data, with no other side information. A one-time fee presumes a receiver allowed to retain and update the message. Local arithmetic, codebooks, public forcing, storage, addresses and setup are excluded. A field element is neither a bit count nor a native time measurement.
+
+### A uniform message for several readers
+
+Let $V$ be finite dimensional over a field. Stack linear requests $A_i$ into one map $A$ with values in the product of the output spaces. Write
+
+```math
+K=\ker A=\bigcap_i\ker A_i.
+```
+
+Every reader can decode the same linear packet $Ex$ precisely when $\ker E \subseteq K$. Indeed two states with the same packet differ by a vector killed by each reader. Conversely the rule sending $Ex$ to $Ax$ is then a well-defined linear decoder on the image of $E$. Nothing constrains an unused message. The unique comparison sends $Ex$ to the class of $x$ in $V/K$. This map is onto. Equality of dimensions makes it an isomorphism.
+
+By the first isomorphism theorem the minimum width is the rank of $A$. The [static protocol](../../../lean/CRT/Representations/Feedback/LinearMessage.lean) uses a basis of the image to send exactly that many scalars. The comparison is canonical, the coordinates depend on the basis. Selecting a representative of a class cannot recover the supplied state unless the encoder is injective. There is no preferred direct summand or automatic implementation in the original diagram.
+
+Combining two demands intersects their kernels. In `free` the second demand costs nothing extra precisely when the first already supplies it. This includes a duplicate or zero reader. A silent family has price zero. Demanding the entire state requires its dimension.
+
+### What changes after an update?
+
+Fix total linear updates $T_a$ over a finite alphabet. Execute the first letter first. For a word $w$ write $T_w$ for the resulting map, with identity at the empty word. A step on reachable packets can send $Ex$ to $E(T_a x)$ exactly when $T_a$ preserves the encoder kernel. Today's invisible directions need not pass that test.
+
+The [persistent protocol](../../../lean/CRT/Representations/Feedback/PersistentMessage.lean) takes all the observations $A T_w$ together. Its kernel $N$ is the largest subspace of $K$ preserved by every letter. Prepending a letter proves invariance. Conversely, starting inside any such subspace keeps every later observation zero. Begin with today’s test and compute
+
+```math
+K_0=K,\qquad K_{t+1}=K\cap\bigcap_a T_a^{-1}(K_t).
+```
+
+The recursion tests words of length at most $t$ at stage $t$. Equality of adjacent terms certifies invariance and stops the process. Strict drops consume dimensions, so $K_d=N$ for $d=\dim K$. This gives a finite linear algebra test for a finite alphabet. The Lean proof supplies the bound and equations, without an executable basis algorithm.
+
+A persistent packet needs $\dim V-\dim N$ coordinates. The increase is $\dim K-\dim N$, zero exactly when $K$ itself is invariant. Every stable sufficient image maps onto this quotient by a map commuting with the updates. An intertwiner preserving readouts induces a forward quotient map by `transport` and `natural`. No inverse simulation is implied.
+
+For $n+1$ coordinates, shift left and repeat the last coordinate. The first reader sees coordinate $j$ after $j$ steps up to $n$. The last basis vector is invisible at every smaller depth. The [shift proofs](../../../lean/CRT/Representations/Feedback/MessagePrice.lean) certify sharp depth $n$ and width $n+1$, although each separately selected word costs one scalar. Identity updates leave the price at one. The two-coordinate collision above uses the actual matrix trajectory.
+
+This is classical linear observability and finite-dimensional realisation, as in Kalman’s *Mathematical Description of Linear Dynamical Systems* and the word representations in Berstel and Reutenauer’s *Noncommutative Rational Series with Applications*. Here the initial variation ranges over the whole specified domain. There is no separate reduction to a controllable subspace.
+
+### From a paid port to a trajectory
+
+For [forced states](../../../lean/CRT/Algebraic/Feedback/Affine.lean) use a single matrix $B$ and the same public forcing sequence for both histories. Starting from $x$ and a public reference $y$, the difference at tick $t$ is $B^t(x-y)$. Thus equality of all actual readouts is equivalent to the initial difference lying in the persistent kernel. Send the tuple for the difference once. Apply the homogeneous quotient update and add the publicly computable reference readout at the requested time.
+
+If initial states must satisfy $Lx=z$, first [test feasibility](../../../lean/CRT/Algebraic/Feedback/Singular.lean). An empty fibre gives no request. Otherwise name a public solution $y$ and apply the entire stack of future tests to displacements in $\ker L$. The resulting rank is necessary and sufficient by `fibre_width` and `fibre_send`. The tests concern initial conditions. Recursively updating on that smaller space requires a separate invariance check.
+
+At a [replica destination](../../../lean/CRT/Representations/Feedback/Replica.lean), take the delivered word as the initial state. The [delivery theorem](../../../lean/CRT/Representations/Feedback/ForcedMessage.lean) uses matching assignments to identify that sender word with the receiving gate’s word. Constant assignments exercise every possible vector at the port. If an encoder kills a variation, comparing it to zero forces identical answers at all times, even with an arbitrary decoder. Thus `delivery_width` is sharp. With separate retained receivers demanding the same future readout, multiply its rank by the number of paid entries. The lower bound `total_width` permits different encoders at those destinations.
+
+For two independent scalar demands on the same two-coordinate state, compare the licences in `Shift.tariffs`.
+
+| Licence | Optimal coordinates | Full state under the same delivery rule |
+| --- | ---: | ---: |
+| One shared receiver, both demands | 2 | 2 |
+| Two destinations, identical joint packet at each | 4 | 4 |
+| Two destinations, one specified reader each | 2 | 4 |
+
+With duplicate readers the shared price is one and either two-delivery price is two. Copying a joint packet cannot beat tailoring under per-destination charging.
+
+### Which comparisons survive?
+
+The old entry counts still describe a fixed schedule of whole-word reads. The scalar comparison applies when those same destinations receive independently decodable observations, without changing which entries are required. For example, a lower bound on entries multiplies by a common minimum width only under that licence. Keep setup and replica fees separately. If packets can be shared, substituted for later raw reads, or combined with private state, one needs a new comparison of legal schedules. No permission to reconstruct a missing raw word follows from sufficiency for a reader.
+
+Even the full visible word array can hide implementation choices. In `tag_loss` two genuine assignments have identical vertex values and opposite gate tags. Requiring the true tag admits only one of them. Charging that tag differently likewise defeats price recovery from the visible array. The [continuation prediction](../../research/programme.md#predictions-to-test-next) still requires equality of legal words, observers and cumulative charges. Which linear encoders preserve those extra data and admit charged lifts back to actual diagrams?
+
+Search the [generated reference](https://barriecooper.github.io/computational-representation-theory/) for **finite stopping test** and open `LinearMessage.finite_test` to inspect the dimension hypothesis, kernel bound and source. Search `DiagonalShift.sameBudgets` for the earlier whole-word result.
 
 ## What must cross a time boundary
 
