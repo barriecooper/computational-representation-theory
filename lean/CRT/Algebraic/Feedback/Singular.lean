@@ -4,6 +4,15 @@ public import CRT.Algebraic.Feedback.Affine
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.Quotient.Basic
 
+/-!
+# Feasibility and visible variation at singular feedback
+
+First test the forcing class. When it vanishes, choose a base solution
+and use `fibreEquivKernel` to parametrise all other solutions. Applying
+the readout to these displacements separates fixed observations from
+recoverable state. No canonical solution is assumed.
+-/
+
 @[expose] public section
 
 namespace Incidence.AffineFeedback
@@ -16,15 +25,19 @@ variable {R V W Y : Type*} [CommRing R]
   [AddCommGroup V] [Module R V] [AddCommGroup W] [Module R W]
   [AddCommGroup Y] [Module R Y]
 
+/-- States satisfying one prescribed linear equation, possibly none. -/
 def Fibre (L : V →ₗ[R] W) (b : W) := {z : V // L z = b}
 
+/-- A reference state exists exactly for forcing in the image. -/
 theorem fibre_nonempty_iff (L : V →ₗ[R] W) (b : W) :
     Nonempty (Fibre L b) ↔ b ∈ LinearMap.range L :=
   ⟨fun ⟨z⟩ => ⟨z.val, z.property⟩, fun ⟨z, hz⟩ => ⟨⟨z, hz⟩⟩⟩
 
+/-- The obstruction remaining after quotienting out feasible forcings. -/
 def forcingClass (L : V →ₗ[R] W) (b : W) : W ⧸ LinearMap.range L :=
   Submodule.Quotient.mk b
 
+/-- The obstruction vanishes precisely on nonempty fibres. -/
 theorem forcingClass_eq_zero_iff (L : V →ₗ[R] W) (b : W) :
     forcingClass L b = 0 ↔ Nonempty (Fibre L b) :=
   (Submodule.Quotient.mk_eq_zero (LinearMap.range L)).trans (fibre_nonempty_iff L b).symm
@@ -40,6 +53,7 @@ def fibreEquivKernel (L : V →ₗ[R] W) {b : W} (base : Fibre L b) :
   left_inv z := Subtype.ext (by dsimp; abel)
   right_inv k := Subtype.ext (by dsimp; abel)
 
+/-- Relative to any solution, reachable outputs vary by the image of kernel displacements. -/
 theorem attainable_iff (L : V →ₗ[R] W) (C : V →ₗ[R] Y) {b : W}
     (base : Fibre L b) (direct output : Y) :
     (∃ z : Fibre L b, C z.val + direct = output) ↔
@@ -57,6 +71,7 @@ theorem attainable_iff (L : V →ₗ[R] W) (C : V →ₗ[R] Y) {b : W}
     rw [map_add, hk]
     abel
 
+/-- On a nonempty fibre, the readout is fixed precisely when it kills every displacement. -/
 theorem constant_readout_iff (L : V →ₗ[R] W) (C : V →ₗ[R] Y) {b : W}
     (base : Fibre L b) :
     (∀ z : Fibre L b, C z.val = C base.val) ↔ LinearMap.ker L ≤ LinearMap.ker C := by
@@ -76,9 +91,11 @@ end Fibres
 
 variable {R ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι]
 
+/-- Stationary forcing is the difference between a state and its next homogeneous state. -/
 def residual (A : Matrix ι ι R) : (ι → R) →ₗ[R] (ι → R) :=
   (1 - A).mulVecLin
 
+/-- An equilibrium is exactly a solution of the residual equation. -/
 theorem equilibrium_iff_fibre (A : Matrix ι ι R) (z b : ι → R) :
     z = A *ᵥ z + b ↔ residual A z = b :=
   equilibrium_iff_residual A z b

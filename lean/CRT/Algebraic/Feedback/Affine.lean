@@ -52,6 +52,7 @@ def pathWeight (A : Matrix ι ι R) : Nat → ι → ι → R
   | 0 => fun i j => if i = j then 1 else 0
   | k + 1 => fun i j => ∑ u, A i u * pathWeight A k u j
 
+/-- Summing weighted length-k paths gives the corresponding matrix-power entry. -/
 theorem pathWeight_eq_pow (A : Matrix ι ι R) (k : Nat) (i j : ι) :
     pathWeight A k i j = (A ^ k) i j := by
   induction k generalizing i j with
@@ -88,6 +89,7 @@ theorem state_sub_equilibrium (A : Matrix ι ι R) (initial z b : ι → R)
       _ = A ^ (n + 1) *ᵥ (initial - z) := by
         rw [ih, Matrix.mulVec_mulVec, ← pow_succ']
 
+/-- An invertible residual gives a unique equilibrium for each forcing. -/
 theorem equilibrium_iff_unit (A : Matrix ι ι R) (z b : ι → R)
     (U : (Matrix ι ι R)ˣ) (hU : (U : Matrix ι ι R) = 1 - A) :
     z = A *ᵥ z + b ↔ z = (↑U⁻¹ : Matrix ι ι R) *ᵥ b := by

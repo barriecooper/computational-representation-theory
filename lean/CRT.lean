@@ -1,5 +1,9 @@
 module
 
+public import CRT.Representations.Feedback.MessagePrice
+public import CRT.Representations.Feedback.ForcedMessage
+public import CRT.Representations.Feedback.PersistentMessage
+public import CRT.Representations.Feedback.LinearMessage
 public import CRT.Representations.Feedback.SharpShift
 public import CRT.Representations.Feedback.OverlapShift
 public import CRT.Representations.Feedback.ShiftBands
