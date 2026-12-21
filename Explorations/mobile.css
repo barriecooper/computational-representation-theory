@@ -1,0 +1,7 @@
+@media screen and (max-width: 700px) {
+  body header .header_filename { display: none; }
+  header h1 { white-space: nowrap; }
+  header #search_form { min-width: 0; margin-left: .75rem; }
+  body main { overflow-wrap: anywhere; padding-inline: .6rem; }
+  body .decl > div, body main pre { overflow-x: auto; }
+}

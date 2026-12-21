@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# Optional doc-gen4 build. Keep its DB and all generated files outside Git.
+set -euo pipefail
+gen=$(realpath "${1:?pass the doc-gen4 executable}")
+mode=${2:-full}
+[[ -x $gen && -f lean/CRT.lean ]] || exit 2
+if [[ -n $(git status --porcelain -- lean/CRT lean/CRT.lean lean/lean-toolchain lean/lakefile.toml lean/lake-manifest.json Explorations) ]]; then
+  echo "Commit sources and chapters before building revision links" >&2
+  exit 1
+fi
+rev=$(git rev-parse HEAD)
+out=$(mktemp -d)
+echo "Building $mode at $rev in $out"
+git ls-files 'lean/CRT.lean' 'lean/CRT/*.lean' | sed 's|^lean/||;s|\.lean$||;s|/|.|g' > "$out/library"
+case "$mode" in
+  full) cp "$out/library" "$out/modules"; targets=(CRT) ;;
+  sharing|journey)
+    pages=(Sharing)
+    if [[ $mode == journey ]]; then pages+=(Cycle Diamond); fi
+    {
+      printf '%s\n' CRT.Execution.Observers.Event{Observer,Execution,Staging,Erasure}
+      [[ $mode == sharing ]] || printf '%s\n' CRT.Algebraic.Deformation.Lifting.{TruncatedMultiplication,RegularPencil}
+      for page in "${pages[@]}"; do
+        awk '/^import CRT\./ {print $2}' "Explorations/$page.lean.in"
+        grep -oE 'lean/CRT/[A-Za-z0-9_/]+\.lean' "Explorations/$page.md" |
+          sed 's|^lean/||;s|\.lean$||;s|/|.|g'
+      done
+    } | sort -u > "$out/modules"
+    mapfile -t targets < "$out/modules" ;;
+  *) echo "Expected full, journey or sharing" >&2; exit 2 ;;
+esac
+time scripts/lean-dev exec lake build "${targets[@]}"
+time scripts/lean-dev exec lake env bash -eu -s -- "$gen" "$out" "$rev" "$mode" <<'BUILD'
+gen=$1 out=$2 rev=$3
+repo="https://github.com/barriecooper/computational-representation-theory/blob/$rev/lean"
+if [[ $4 == full ]]; then
+  # This pinned command loads one root and analyzes all imports with that prefix.
+  # Unlike single, it has no source URL argument. Supply only this missing metadata.
+  time "$gen" genCore --build "$out" CRT api-docs.db
+  python3 - "$out" "$repo" <<'LINKS'
+from pathlib import Path
+import sqlite3
+import sys
+
+out, repo = Path(sys.argv[1]), sys.argv[2]
+expected = set((out / "modules").read_text().splitlines())
+with sqlite3.connect(out / "api-docs.db") as db:
+    actual = {row[0] for row in db.execute("SELECT name FROM modules")}
+    if actual != expected:
+        raise SystemExit(f"CRT import coverage mismatch: {expected ^ actual}")
+    db.executemany("UPDATE modules SET source_url=? WHERE name=?",
+                   [(repo + "/" + name.replace(".", "/") + ".lean", name)
+                    for name in expected])
+LINKS
+else
+  while read -r mod; do
+    "$gen" single --build "$out" "$mod" api-docs.db "$repo/${mod//.//}.lean"
+  done < "$out/modules"
+fi
+"$gen" fromDb --build "$out" "$out/api-docs.db"
+"$gen" headerData --build "$out"
+BUILD
+python3 Explorations/reference.py "$out" "$rev" "$mode"
+du -sh "$out/doc"
+du -sh "$out"
+echo "Serve $out/preview and open /computational-representation-theory/"

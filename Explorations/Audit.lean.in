@@ -1,0 +1,17 @@
+import Lean.Elab.Command
+import Lean.Util.CollectAxioms
+
+-- Lab imports are prepended by check.sh. Include private helpers as in Audit.lean.
+open Lean in
+run_cmd do
+  let env := (← getEnv).setExporting false
+  let mut count : Nat := 0
+  for (name, _) in env.constants.toList do
+    let some i := env.getModuleIdxFor? name | continue
+    if env.header.moduleNames[i]!.getRoot == `Explorations then
+      for a in ← collectAxioms name do
+        unless [`propext, `Classical.choice, `Quot.sound].contains a do
+          throwError "{name} depends on disallowed axiom {a}"
+      count := count + 1
+  if count == 0 then throwError "No lab declarations"
+  logInfo m!"Audited {count} lab declarations"

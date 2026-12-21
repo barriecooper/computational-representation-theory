@@ -3,6 +3,7 @@
 [Topic overview](README.md)
 
 An observer can count steps, record a trace or ignore events. The runner laws explain why the final computational state is independent of that choice and how to recover an observation by replaying the trace.
+Try [counting blank events](../../../Explorations/Sharing.md) to compare two implementations with the same answer.
 
 ## Imports and laws
 
