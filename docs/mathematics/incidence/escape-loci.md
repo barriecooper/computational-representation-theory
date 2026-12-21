@@ -131,3 +131,9 @@ on a fixed nonzero penalized direction diverge even as those projections
 converge. The filtration measures the penalty index. Computational
 cost and full min-max spectral convergence remain separate questions.
 [Checked statements](../../../lean/statements/incidence.md#hodge-elimination-and-penalty-relations)
+
+## Comparing families across budgets
+
+The [filtration problem](https://github.com/barriecooper/computational-representation-theory/issues/231#issuecomment-7617504196) asks for compatible ambient maps as dimensions vary. Padding diagonal arrays gives one intrinsic escape test. For general families, which embeddings preserve the observed limits and reflect attainable budgets with effective bounds in both directions? Can two filtrations agree on local profiles yet differ in how their tails fit together, including limits of cyclic executions? Specify a common observation and distinguish horizon, stored size and intrinsic minimum.
+
+A finite subcover at bounded local cost supplies no matching witnesses on overlaps. [Charged gluing](folding-and-sections.md#what-a-local-price-buys) starts with compatible families. A uniform selection or a priced repair theorem is still needed to pass from one to the other. The [fixed-domain closure result](#precision-and-marked-repair-escape) does not choose effective tightening schedules or compare changing domains.
