@@ -52,6 +52,7 @@ theorem Slice.suffix_state {m n : Nat} (p : Assignment (B.expand (m + n)) M)
     (B.toSchedule (p.restrict (B.suffix m n))).state s k w =
       (B.toSchedule p).state s (k.natAdd m) w := rfl
 
+/-- Read all state wires at one boundary, including the unique bank at zero ticks. -/
 abbrev Slice.atBank {n : Nat} (p : Assignment (B.expand n) M) (k : Fin (n + 1)) :
     B.Bank M := fun s w => p.vertex s (.inr (k, w))
 
@@ -239,6 +240,7 @@ def trajectoryFrames (read : B.Readouts M I O) :
   | [], _, _, _ => []
   | _ :: _, _, _, ⟨_, _, tick, tail⟩ => tick.val :: trajectoryFrames read tail
 
+/-- Joining complete histories preserves the order of every frame and its hidden occurrences. -/
 theorem trajectoryFrames_append (read : B.Readouts M I O)
     {xs ys : List I} {initial mid final : B.Bank M}
     (a : Delayed.Trajectory read.Witness xs initial mid)

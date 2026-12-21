@@ -298,6 +298,7 @@ public import CRT.Analytic.Feedback.ScalarDynamics
 public import CRT.Examples.Feedback.CompositionControls
 public import CRT.Examples.Feedback.SharedToggle
 public import CRT.Examples.Feedback.Switching
+public import CRT.Examples.Feedback.Continuation
 public import CRT.Algebraic.Deformation.Lifting.Ranked
 public import CRT.Algebraic.Deformation.Lifting.QuadraticComparison
 public import CRT.Algebraic.Geometry.Results.ActualChartDescent

@@ -142,4 +142,90 @@ theorem blocks (d m n : Nat) (i : Bool) :
     rw [cost] at hk
     cases k <;> cases i <;> simp at hk <;> omega
 
+/-- A suffix of d holds forces the full transfer price from a toggle
+default. Starting with copy costs zero excess on exactly that request. -/
+theorem sharp (d : Nat) :
+    Opt (edge d) (some true) (List.replicate d false) d ∧
+    Opt (edge d) (some false) (List.replicate d false) 0 := by
+  have cost (k : Bool) : loss k (List.replicate d false) = (if k = false then 0 else d) := by
+    simpa [loss] using uniform k false d []
+  constructor
+  · refine ⟨?_,?_⟩
+    · have h := stay d true (List.replicate d false)
+      rw [cost] at h
+      exact ⟨_,h⟩
+    · intro ks c h
+      rcases dichotomy h with g|⟨k,hk,hc⟩
+      · exact g
+      simp at hk
+      subst k
+      rw [hc,cost]
+      exact le_rfl
+  · have h := stay d false (List.replicate d false)
+    rw [cost] at h
+    exact ⟨⟨_,h⟩,fun _ _ _ => Nat.zero_le _⟩
+
+/-- After one toggle the cheaper prefix saves one instruction, yet loses
+on d holds whenever d exceeds one. Both words give the same visible bit. -/
+theorem wrongPrefix (d : Nat) (h : 1 < d) :
+    Path (edge d) none [true] [true] 0 ∧ Path (edge d) none [true] [false] 1 ∧
+    1 + 0 < 0 + d ∧ Opt (edge d) (some true) (List.replicate d false) d ∧
+    Opt (edge d) (some false) (List.replicate d false) 0 := by
+  have a := start d none true true []
+  have b := start d none false true []
+  simp [fee,loss,miss] at a b
+  exact ⟨a,b,by omega,sharp d⟩
+
+/-- Forbid a change outright. A runner must be installed before this
+interval, as in conditioning on a fixed default. -/
+def locked (i : Bool) (p : Option Bool) (k : Bool) (c : Nat) :=
+  p = some k ∧ c = miss k i
+
+/-- With no switching, precisely one word and one excess are possible. -/
+theorem persistent (k : Bool) (xs ks : List Bool) (c : Nat) :
+    Path locked (some k) xs ks c ↔ ks = List.replicate xs.length k ∧ c = loss k xs := by
+  induction xs generalizing ks c with
+  | nil =>
+    constructor
+    · intro h; cases h; exact ⟨rfl,rfl⟩
+    · rintro ⟨rfl,rfl⟩; exact .nil _
+  | cons i xs ih =>
+    rw [List.length_cons,List.replicate_succ,loss]
+    constructor
+    · intro h
+      cases h with
+      | cons e t =>
+        obtain ⟨he,rfl⟩ := e
+        cases he
+        obtain ⟨rfl,rfl⟩ := (ih _ _).mp t
+        exact ⟨rfl,rfl⟩
+    · rintro ⟨rfl,rfl⟩
+      exact .cons ⟨rfl,rfl⟩ ((ih _ _).mpr ⟨rfl,rfl⟩)
+
+/-- With free changes, follow the input word and never pay for a correction. -/
+theorem free (p : Option Bool) (xs : List Bool) : Opt (edge 0) p xs 0 := by
+  suffices Path (edge 0) p xs xs 0 from ⟨⟨xs,this⟩,fun _ _ _ => Nat.zero_le _⟩
+  induction xs generalizing p with
+  | nil => exact .nil _
+  | cons i xs ih =>
+    exact .cons (a := 0) (by simp [edge,fee,miss]) (ih (some i))
+
+/-- Replay the selected instruction streams and charge changes separately.
+Only aligned lists are used in the accounting theorem. -/
+def work (d : Nat) (p : Option Bool) : List Bool → List Bool → Nat
+  | i :: xs, k :: ks => (code k i).length + fee d p k + work d (some k) xs ks
+  | _, _ => 0
+
+/-- Reconcile the recurrence with the execution tariff for every legal word.
+Even an empty schedule records its initial bank. -/
+theorem accounting {d c : Nat} {p : Option Bool} {xs ks : List Bool}
+    (h : Path (edge d) p xs ks c) :
+    ks.length = xs.length ∧ totalPrice xs c = xs.length + 1 + work d p xs ks := by
+  induction h with
+  | nil => exact ⟨rfl,rfl⟩
+  | cons e _ ih =>
+    unfold edge at e
+    simp only [List.length_cons,totalPrice,work,issued] at *
+    constructor <;> omega
+
 end Incidence.FeedbackControls.Switching
