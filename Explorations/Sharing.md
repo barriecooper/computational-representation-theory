@@ -19,7 +19,11 @@ Why 5, 9, 13? With one input and k previous registers, [instructionGates](../lea
 
 Open [Sharing.lean.in](Sharing.lean.in) as an [editable copy](README.md). In the `#eval` line replace **both** occurrences of `true` with `false`. Will either program need fewer registers?
 
-The replay changes from `[2, 3]` to `[0, 0]`. Change only the first switch back to see `[2, 0]`. These are supplied packet lists for one forward pass. Replaying their observations neither reruns the multiplications nor measures native time. The proof `counts` separately reads the actual program types and their dense gate counts. The two polynomial identities [sharedSquare_output](../lean/CRT/Algebraic/Deformation/Results/SquareFold.lean) and [copiedSquare_output](../lean/CRT/Algebraic/Deformation/Results/SquareFold.lean) still give the fourth power for every complex input.
+The replay changes from `[2, 3]` to `[0, 0]`. Change only the first switch back to see `[2, 0]`. The same recipe selects operands for the symbolic program and for a numerical register bank. The lab proves agreement in every register and reverses the bank to obtain a chronological list. Replaying their observations neither reruns the multiplications nor measures native time. The proof `counts` separately reads the actual program types and their dense gate counts. The two polynomial identities [sharedSquare_output](../lean/CRT/Algebraic/Deformation/Results/SquareFold.lean) and [copiedSquare_output](../lean/CRT/Algebraic/Deformation/Results/SquareFold.lean) still give the fourth power for every complex input.
+
+## Build a sixth power
+
+Start by storing the square. Multiply it by the input and square that result. Alternatively square the square and multiply by the first stored value. Predict the middle packet at input two. The lists are 4, 8, 64 and 4, 16, 64. Both take three product layers. Two products could only reach degree four. Can you get the fifth power by changing just the last pair of operands?
 
 ## Can a cleverer witness use one product?
 

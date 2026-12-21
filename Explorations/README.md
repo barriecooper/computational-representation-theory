@@ -1,14 +1,14 @@
 # What can a computation forget while preserving its answer?
 
-[Sharing](Sharing.md) → [Cycle](Cycle.md) → [Diamond](Diamond.md)
+[Feedback](Feedback.md) · [Sharing](Sharing.md) → [Cycle](Cycle.md) → [Diamond](Diamond.md)
 
-Read the calculations and predictions in order, skipping the edits if you do not use Lean. In the [generated reference](../docs/contributing/reference.md), links on theorem names open generated signatures beside links to their sources. Here they open the source files directly.
+Start with any question, skipping the edits if you do not use Lean. In the [generated reference](../docs/contributing/reference.md), links on theorem names open generated signatures beside links to their sources. Here they open the source files directly.
 
 ## Edit one calculation
 
 The [published chapters](https://barriecooper.github.io/computational-representation-theory/) work without signing in. For editing after publication, select **Open in Codespaces** in a chapter. The [launch page](https://codespaces.new/barriecooper/computational-representation-theory/tree/main?quickstart=1) offers creation or resumption for main. Sign in, check your remaining allowance and confirm only if you want to use it. There is no prebuild. Initial toolchain, Mathlib and CRT preparation can take several minutes and multiple gigabytes. Look for **Ready** in the creation log.
 
-Choose the named tab or press Ctrl+P and enter `Sharing.lean`, `Cycle.lean` or `Diamond.lean` under **Explorations**. The web configuration requests all three on first open. Resume can restore a different tab. Compare the chapter SHA with the first line and [check the checkout](#match-a-revision) before editing. Use the Lean 4 extension’s Infoview with the cursor on an evaluation or inside a proof. Hover over a named result to see its premises. Save with Ctrl+S, then choose **Tasks: Run Task → CRT: Check saved labs** from the command palette. The task checks what is on disk.
+Choose the tab or use Explorer → Explorations → the named file. Ctrl+P may omit ignored files. Look for `Feedback.lean`, `Sharing.lean`, `Cycle.lean` or `Diamond.lean` under **Explorations**. The web configuration requests all four on first open. Keep one tab open while you work if memory is tight. Resume can restore a different tab. Compare the chapter SHA with the first line and [check the checkout](#match-a-revision) before editing. Use the Lean 4 extension’s Infoview with the cursor on an evaluation or inside a proof. Hover over a named result to see its premises. Save with Ctrl+S, then choose **Tasks: Run Task → CRT: Check saved labs** from the command palette. The task checks what is on disk.
 
 ### Reader acceptance
 
@@ -16,11 +16,25 @@ Predict each change before editing. In each file try the challenge before scroll
 
 | Lab | Edit and expected observation | Proof to try |
 |---|---|---|
+| Feedback | In `picture` replace `Bool.not false` with `(fun x => x && false) true`. Expect 1 → 0 → 0 → 0 → 0. | Change the switch to report the new bit and update its proof. |
 | Sharing | Change both true flags on the evaluation line to false. The pair of counts goes from [2, 3] to [0, 0]. Stored budgets remain two and three. | Change 16 to 15 in atTwo, see the false goal and restore 16. In tooSmall rename h to bound throughout and check why degree four exceeds two. |
-| Cycle | Replace the final 0 in the first list by 1. The defect becomes four and the forced closing rise stays −3. Change the second length from 2 to 4. Both unit prices become 1/6. Read the doubled-defect table at fixed lengths separately. | In doubledEnergy remove the positive b premise and its use in simp. Find the unsolved closing inequality, restore the premise and rename pos to positive throughout the proof. |
-| Diamond | Append 1/2 and 1/4 to the list. Expect (1/2, −1/2) and (3/4, −1/4). Compare the zero arrow at zero with path cancellation at one. | In quarter replace both occurrences of 1/4 by 1/8 and the claimed norm 4 by 8. Check the nonzero premise. The coordinate cost doubles with no implication for runtime. |
+| Cycle | Replace the final 0 in the closing-rise list by 1. The defect becomes four and the forced closing rise stays −3. Change 2 to 4 in the list immediately above `let r`. Both unit prices become 1/6. Read the doubled-defect table at fixed lengths separately. | In doubledEnergy remove the positive b premise and its use in simp. Find the unsolved closing inequality, restore the premise and rename pos to positive throughout the proof. |
+| Diamond | Append 1/8 to the inspectMark list. Expect rank 9, sum 7/8, relation 0 and last arrow −1/8. Compare the zero arrow at zero with path cancellation at one. | In quarter replace both occurrences of 1/4 by 1/8 and the claimed norm 4 by 8. Check the nonzero premise. The coordinate cost doubles with no implication for runtime. |
 
 Stop the workspace and resume the **same** one. Check the changed lines and rerun the saved task. If startup fails, check available disk and connectivity, then run **CRT: Prepare or retry** and reopen the file. If the editor cannot attach, inspect the creation log and use the recovery container to repair the checkout or retry the rebuild. Do not discard edits to fix a failed build.
+
+### Build your own
+
+In **lean/** open a new temporary file called Try.lean. Start with the import from the comment after `BEGIN REUSE`, then build your own version of the small construction between that marker and `END REUSE`. Keep this scratch file outside commits. The standalone blocks need no other lab code. Put the cursor at a proof step to see the goal, hover over a name for the assumptions and Ctrl-click to find the definition. Search the [reference](https://barriecooper.github.io/computational-representation-theory/) by the words in the final column and follow **source** to see the proof at the displayed revision.
+
+| Starting object | Try a different construction | Search |
+|---|---|---|
+| A delayed Step | Report the new bit instead of the previous bit | equilibrium_iff_one_tick |
+| A Program.push | Use the latest product twice instead of multiplying by x | output_degree_le |
+| A Graph with ordered endpoints | Reverse the fourth edge and repair the consistency proof | total_delta |
+| The path action | Move the variable factor from the last to the first lower arrow | actual_kernel_line |
+
+The full examples use imports at the top of each template. To read the evaluated pictures, inspect `picture` and `grid` at their printing commands. The bit labels duplicate the symbols. Each arrow matrix uses destination rows and source columns.
 
 ### Keep your work
 
@@ -36,12 +50,13 @@ From the repository root, maintainers should run the following checks. Edit the 
 scripts/lean-dev verify
 Explorations/check.sh
 Explorations/test-controls.sh
-Explorations/check.sh --saved lean/Explorations/{Sharing,Cycle,Diamond}.lean
+Explorations/check-reuse.sh
+Explorations/check.sh --saved lean/Explorations/{Feedback,Sharing,Cycle,Diamond}.lean
 ```
 
-The [devcontainer](../.devcontainer/devcontainer.json) uses the Lean project as the workspace. The [startup script](start.sh) calls the repository setup and builds only the direct template imports and their dependencies. The extension runs in the workspace. GitHub documents [launch and resume](https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/setting-up-your-repository/facilitating-quick-creation-and-resumption-of-codespaces) separately from [first-open files](https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/configuring-dev-containers/automatically-opening-files-in-the-codespaces-for-a-repository). The same configuration serves all three chapters. The normal route needs no terminal commands.
+The [devcontainer](../.devcontainer/devcontainer.json) uses the Lean project as the workspace. The [startup script](start.sh) calls the repository setup and builds only the direct template imports and their dependencies. The extension runs in the workspace. GitHub documents [launch and resume](https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/setting-up-your-repository/facilitating-quick-creation-and-resumption-of-codespaces) separately from [first-open files](https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/configuring-dev-containers/automatically-opening-files-in-the-codespaces-for-a-repository). The same configuration serves all four chapters. The normal route needs no terminal commands.
 
-The checker stages byte-identical copies in a fresh build directory. It rejects unexpected lab sources and limits resolved direct imports to Init and tracked CRT modules. The templates adapt the [#267 pilot](https://github.com/barriecooper/computational-representation-theory/tree/f7d8841ab28a05a9fb65b910398980dab4c67141/Explorations) to the accepted CRT sources at f4dde3073b16bfcaf9c2200670d3ddcd02c048b1 after v0.3.0. They import CRT in one direction. Production verification excludes these templates. The separate checker compiles with warnings as errors and audits transitive axioms of compiled lab constants, including private helpers, against the same three allowed axioms as [Audit](../lean/Audit.lean). Printed evaluations are observations, not proofs.
+The reuse check extracts the four marked variants with only their stated imports and submits those files to the same checker. The checker stages byte-identical copies in a fresh build directory. It rejects unexpected lab sources and limits resolved direct imports to Init and tracked CRT modules. The templates adapt the [#267 pilot](https://github.com/barriecooper/computational-representation-theory/tree/f7d8841ab28a05a9fb65b910398980dab4c67141/Explorations) to the accepted CRT sources at f4dde3073b16bfcaf9c2200670d3ddcd02c048b1 after v0.3.0. They import CRT in one direction. Production verification excludes these templates. The separate checker compiles with warnings as errors and audits transitive axioms of compiled lab constants, including private helpers, against the same three allowed axioms as [Audit](../lean/Audit.lean). Printed evaluations are observations, not proofs.
 
 ## Build the local reference
 
@@ -60,7 +75,7 @@ gen="$tool/.lake/build/bin/doc-gen4"
 scripts/crt-reference "$gen" full
 ```
 
-For a quick first pass use `sharing` instead of `full`. Use `journey` for all three chapters, their imports, modules linked from the text and the six pilot modules. Reuse the tool and Lake cache. Each invocation prints a fresh build directory. Substitute it below.
+For a quick first pass use `sharing` instead of `full`. Use `journey` for all four chapters, their imports, modules linked from the text and the six pilot modules. Reuse the tool and Lake cache. Each invocation prints a fresh build directory. Substitute it below.
 
 ```bash
 out=/tmp/REPLACE_WITH_BUILD_DIRECTORY
@@ -93,9 +108,9 @@ The [tooling discussion](https://github.com/barriecooper/computational-represent
 
 ## Match a revision
 
-Compare the full revision printed on the chapter with the first line in the lab. Run **Tasks: Run Task → CRT: Compare chapter revision** and paste that revision. A branch link can open a different checkout. The check compares HEAD and the three origin stamps. It does not check that your files are unedited.
+Compare the full revision printed on the chapter with the first line in the lab. Run **Tasks: Run Task → CRT: Compare chapter revision** and paste that revision. A branch link can open a different checkout. The check compares HEAD and the four origin stamps. It does not check that your files are unedited.
 
-Keep the original folder and edits. For a mismatch, run the following from the repository root, replacing the value with the chapter’s full commit. Inspect the revision before trusting its setup. A detached worktree has separate build files and needs additional disk space.
+Upgrading a three-lab folder adds Feedback but leaves the earlier files intact, even if their templates have changed. Keep the original folder and edits. For a mismatch, run the following from the repository root, replacing the value with the chapter’s full commit. Inspect the revision before trusting its setup. A detached worktree has separate build files and needs additional disk space.
 
 ```bash
 rev=PASTE_FULL_COMMIT_HERE

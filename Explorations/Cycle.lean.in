@@ -11,6 +11,49 @@ Can adding a constant to all heights change this conclusion? -/
 open Incidence.AffineGraph.Cycle
 namespace CycleLab
 
+/-          1
+       1 ↗   ↘ 2
+        0 ←── 2
+           c
+
+Build a difference matrix directly from the CRT graph. Its rows are
+edges and its columns vertices. Column j measures rises when only
+vertex j has height one. ![...] is a vector with indices from zero.
+Predict which entries will be negative before reading Infoview. -/
+def edgeAt : Fin 3 → Edge 2 := ![.inl 0, .inl 1, .inr ()]
+
+def incidence (i j : Fin 3) : ℚ :=
+  (graph 2).deltaOver (fun v => if v = j then 1 else 0) (edgeAt i)
+
+def rows (m : Fin 3 → Fin 3 → ℚ) := List.ofFn fun i => List.ofFn (m i)
+
+#eval rows incidence
+
+/- D takes a height vector to rises by target minus source. Adding
+the same k everywhere changes nothing. Can there be another freedom?
+Fix height 0 and follow the two path edges to see uniqueness. -/
+theorem shift (h : Fin 3 → ℚ) (k : ℚ) :
+    (graph 2).deltaOver (fun i => h i + k) = (graph 2).deltaOver h := by
+  funext i
+  change (h _ + k) - (h _ + k) = h _ - h _
+  abel
+
+/- A noisy measurement y may not equal D h. Take the ordinary dot
+product on vertices. On edges pair u,v by summing uᵢ vᵢ / lengthᵢ.
+Thus W has conductances (reciprocal lengths) on its diagonal.
+The squared error is the weighted pairing of y-D h with itself.
+Vary one height: the linear term vanishes exactly when that column
+of D pairs to zero with the residual. All three tests together give
+Dᵀ W D h = Dᵀ W y. Transpose swaps rows and columns. The left matrix
+is the vertex Laplacian. Which entries respond to a longer closing edge? -/
+def lap (b : ℚ) (j k : Fin 3) : ℚ :=
+  ∑ i : Fin 3, incidence i j * incidence i k / ![1, 1, b] i
+
+#eval rows (lap 2)
+-- Change 2 to 4. The off-diagonal entries (0,2) and (2,0)
+-- become -1/4. Why do the rows still sum to zero?
+
+
 def rises (c : ℚ) : Edges 2 ℚ := Sum.elim ![1, 2] (fun _ => c)
 
 -- Predict which closing rise works. The solver integrates only along
@@ -19,6 +62,9 @@ def rises (c : ℚ) : Edges 2 ℚ := Sum.elim ![1, 2] (fun _ => c)
   let h := potential 2 (rises c)
   (total 2 (rises c), List.ofFn h, (graph 2).deltaOver h (.inr ()))
 
+-- The display checks samples. The next proof works for every c.
+-- ∃ means there is a choice, ↔ asks for both directions, and h
+-- assigns a height to each vertex. Start with the easier direction.
 -- Task: prove impossibility for every other c. Apply total to both sides.
 theorem closes (c : ℚ) :
     (∃ h, (graph 2).deltaOver h = rises c) ↔ c = -3 := by
@@ -120,3 +166,46 @@ theorem doubledEnergy (b : ℝ) (hb : 0 < b) :
   norm_num
 
 end CycleLab
+
+-- BEGIN REUSE
+-- Use import CRT.Algebraic.Affine.CycleCorrection
+namespace Chord
+open Incidence.AffineGraph
+/- Add a direct edge 0→2 alongside 0→1→2→0. The marks are 1,2,c,d.
+The first circuit closes for c=-3. Is this enough? Compute both errors
+from the proposed heights and then try d=3. -/
+def network : Graph (Fin 3) (Fin 4) := ⟨![0,1,2,0], ![1,2,0,2]⟩
+def marks (c d : ℚ) : Fin 4 → ℚ := ![1,2,c,d]
+def errors (c d : ℚ) := List.ofFn fun i =>
+  marks c d i - network.deltaOver (![0,1,3] : Fin 3 → ℚ) i
+#eval (errors (-3) 4, errors (-2) 3)
+
+/- Challenge: prove the two conditions necessary and sufficient.
+Hint 1: name the three heights x,y,z. Hint 2: combine equations
+by addition, then give one explicit solution in the reverse direction. -/
+theorem compatible (c d : ℚ) :
+    (∃ h, network.deltaOver h = marks c d) ↔ c = -3 ∧ d = 3 := by
+  constructor
+  · rintro ⟨h, eq⟩
+    have a : h 1 - h 0 = 1 := congrFun eq 0
+    have b : h 2 - h 1 = 2 := congrFun eq 1
+    have e : h 0 - h 2 = c := congrFun eq 2
+    have f : h 2 - h 0 = d := congrFun eq 3
+    constructor <;> linarith
+  · rintro ⟨rfl,rfl⟩
+    refine ⟨![0,1,3], ?_⟩
+    funext i
+    fin_cases i <;> norm_num [Graph.deltaOver, network, marks]
+theorem oneTestFails : ¬ ∃ h, network.deltaOver h = marks (-3) 4 := by
+  rw [compatible]
+  norm_num
+end Chord
+-- END REUSE
+
+/- Reverse the new edge. How should d and the obstruction change?
+Search total_delta and unique_energy_minimum. With positive lengths
+the minimizing residual is unique even though heights can shift.
+Research question: for families with several shrinking edges, when
+do minimizing corrections descend to a contracted graph uniformly
+in the marks? No zero-length limit follows from our positive formulas.
+See docs/mathematics/incidence/folding-and-sections.md, cycle repair. -/

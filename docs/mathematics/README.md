@@ -2,7 +2,7 @@
 
 [Introduction](introduction.md) · [Mathematical overview](overview.md) · [Terminology](terminology.md) · [Lean statements](../../lean/statements/README.md)
 
-[Explore three calculations](../../Explorations/README.md) · [Find declarations and source lines](../contributing/reference.md)
+[Explore four calculations](../../Explorations/README.md) · [Find declarations and source lines](../contributing/reference.md)
 
 ## Sharing, compatibility and extension
 

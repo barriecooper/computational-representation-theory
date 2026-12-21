@@ -12,7 +12,7 @@
       "label": "CRT: Check saved labs",
       "type": "process",
       "command": "bash",
-      "args": ["Explorations/check.sh", "--saved", "lean/Explorations/Sharing.lean", "lean/Explorations/Cycle.lean", "lean/Explorations/Diamond.lean"],
+      "args": ["Explorations/check.sh", "--saved", "lean/Explorations/Feedback.lean", "lean/Explorations/Sharing.lean", "lean/Explorations/Cycle.lean", "lean/Explorations/Diamond.lean"],
       "options": { "cwd": "${workspaceFolder}/.." },
       "problemMatcher": []
     },
