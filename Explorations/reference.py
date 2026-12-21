@@ -82,12 +82,16 @@ routes = [
     ("How much does a cycle cost to repair?", "incidence/folding-and-sections", "CycleHarmonic", "Cycle"),
     ("Can two paths cancel?", "incidence/diamond-column-homology", "PathAlgebra", "Diamond"),
     ("What fixes the number of copies?", "incidence/summands", "Multiplicity", None),
+    ("When is restricted Yoneda faithful?", "incidence/probe-reconstruction", "Probes", None),
     ("What do probes reconstruct?", "incidence/probe-reconstruction", "Reconstruction", None),
     ("Which substitutions preserve order?", "incidence/port-rows", "PortAction", None),
     ("When does sign rank collapse?", "incidence/affine-tables", "AffineSigns", None),
     ("Which directions survive restriction?", "incidence/relative-hodge", "RelativeHodge", None),
-    ("Do ties fix the price?", "incidence/repair-budget", "GainBanks", None),
+    ("Do ties fix the price?", "incidence/repair-budget", "GainPremium", None),
     ("Does a limit give an exact program?", "incidence/escape-loci", "ProjectivePrograms", None),
+    ("Can the visible rows recover hidden bits?", "boolean-sat/affine-boundary-summaries", "Witness", None),
+    ("What does erasing an observer preserve?", "execution/native-post/README", "ChargedReduction", None),
+    ("How do we restore an auxiliary block?", "transformations/presentation-contraction-composition", "PresentationContraction", None),
 ]
 paths = []
 related = {}
@@ -108,6 +112,10 @@ for question, guide, short, chapter in routes:
     related[filename] = reading
     paths.append(f'<li>{question}<br>{reading.format(root="")} · <a href="{filename}">{short}</a></li>')
 edit = f'<a href="{repo}Explorations/README.md#edit-one-calculation">Edit locally</a>'
+pages = ["Sharing"] if mode == "sharing" else ["Sharing", "Cycle", "Diamond"]
+for chapter in pages:
+    for path in re.findall(r"\(../lean/(CRT/[^)]+)\.lean\)", Path(f"Explorations/{chapter}.md").read_text()):
+        related.setdefault(path + ".html", f'<a href="{{root}}{chapter}.html">{chapter}</a>')
 omissions = set()
 html_files = {p.relative_to(site).as_posix() for p in site.rglob("*.html")}
 
@@ -143,7 +151,6 @@ inventory["omittedPageTargets"] = sorted(omissions)
 print(f"{len(omissions)} distinct unavailable page targets disabled")
 (site / "inventory.json").write_text(json.dumps(inventory, indent=2))
 
-pages = ["Sharing"] if mode == "sharing" else ["Sharing", "Cycle", "Diamond"]
 nav = " · ".join(f'<a href="{p}.html">{p}</a>' for p in pages)
 
 

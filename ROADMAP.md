@@ -2,7 +2,7 @@
 
 ## Current priority
 
-[Proposed v0.3.0](docs/evidence/2026-12-17-release-preparation.md) takes #340 as the mathematical cutoff. The [approved sequence](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7822901759) puts source-generated reference work next, preserving the authored reading route, then reconnects decomposition and reconstruction to resource bounds and implementation. The research proposals below remain open.
+[v0.3.0](https://github.com/barriecooper/computational-representation-theory/releases/tag/v0.3.0) took #340 as the mathematical cutoff. The [approved sequence](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7822901759) puts source-generated reference work next, preserving the authored reading route, then reconnects decomposition and reconstruction to resource bounds and implementation. The research proposals below remain open.
 
 [Issue #339](https://github.com/barriecooper/computational-representation-theory/issues/339) explains [field dependence for affine observations](docs/mathematics/incidence/affine-tables.md). Restricted signs work away from characteristic two. Squarefree relations work in characteristic two, including on every ordered ternary parity row. Proposed next test for researcher review is whether cancellation among cubic observations yields new quadratic directions beyond the observed pair products. All leaf forms are available in the ternary parity case, which resolves the analogous lower-degree issue there. First syzygies, general residue data, graded theory and #326 second-order repair stay open.
 
@@ -89,7 +89,7 @@ Codex environment refresh is separate setup work. Keep setup and cache acquisiti
 
 ## Current decision map
 
-- **Explorations.** [Researcher clarification](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7823153098) and [#243](https://github.com/barriecooper/computational-representation-theory/issues/243#issuecomment-7823152696) place Explorations in this repository. A separate Lake project inside it is optional. [#267](https://github.com/barriecooper/computational-representation-theory/pull/267) is pilot evidence. Build layout and deployment remain undecided.
+- **Explorations.** [Researcher clarification](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7823153098) and [#243](https://github.com/barriecooper/computational-representation-theory/issues/243#issuecomment-7823152696) place Explorations in this repository. A separate Lake project inside it is optional. [#267](https://github.com/barriecooper/computational-representation-theory/pull/267) is pilot evidence. [#349](https://github.com/barriecooper/computational-representation-theory/pull/349) established a local generated reference and separately checked labs. [#350](https://github.com/barriecooper/computational-representation-theory/issues/350) adds source commentary and a [Pages workflow](docs/contributing/reference.md). Live publication requires researcher merge and verification.
 
 - **Shared record.** [Repository-only continuity](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7789238629) applies to all work, including planning and interruptions. Follow [context recovery](AGENTS.md#recover-context-before-work) and [reporting](AGENTS.md#reporting).
 

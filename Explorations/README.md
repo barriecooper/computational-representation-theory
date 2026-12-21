@@ -2,7 +2,7 @@
 
 [Sharing](Sharing.md) → [Cycle](Cycle.md) → [Diamond](Diamond.md)
 
-Read the calculations and predictions in order, skipping the edits if you do not use Lean. In the local reference, links on theorem names open generated signatures beside links to their sources. Here they open the source files directly.
+Read the calculations and predictions in order, skipping the edits if you do not use Lean. In the [generated reference](../docs/contributing/reference.md), links on theorem names open generated signatures beside links to their sources. Here they open the source files directly.
 
 ## Edit one calculation
 
@@ -55,9 +55,9 @@ tar -C "$out/preview" -chzf "$out/crt-reference.tar.gz" computational-representa
 
 [The builder](../scripts/crt-reference) uses the pinned generator's prefix command on the CRT root for one shared import environment. It checks the database module set against tracked Lean files and fills the per-module source URL column before rendering. Partial runs use the generator's single-module command instead. Recheck that schema and the [postprocessor](reference.py) on generator upgrades.
 
-The inventory links each count to a module name and lists omitted modules and unavailable page targets. The postprocessor checks module pages, declaration anchors, source paths and line positions against local files, and compares names with doc-gen4's search index. Counts describe generated entries. Private helpers and every constant counted by the axiom audit need not have public documentation. Lean and dependency reference pages are outside the build. Missing import links are disabled. Remote font and typesetting requests are removed. Lean notation stays textual and TeX in comments may remain raw. Search covers the chapters, generated names and docstrings. It does not infer equivalent theorem statements.
+The inventory links each count to a module name and lists omitted modules and unavailable page targets. The postprocessor checks module pages, declaration anchors, source paths and line positions against local files, and compares names with doc-gen4's search index. Counts describe generated entries. Private helpers and every constant counted by the axiom audit need not have public documentation. Lean and dependency reference pages are outside the build. Missing import links are disabled. Remote font and typesetting requests are removed. Lean notation stays textual and TeX in comments may remain raw. Search covers chapters, generated names, module names, signatures and docstrings. All words must occur somewhere in a result, in any order. Page through matches with Next and Previous. Back restores the selected result. It does not infer equivalent theorem statements.
 
-For the original measurements, controls and limitations see the [implementation report](https://github.com/barriecooper/computational-representation-theory/issues/348).
+For the new measurements and reader tasks see the [reference comparison](../docs/evidence/reference-comparison.md). For the original measurements, controls and limitations see the [implementation report](https://github.com/barriecooper/computational-representation-theory/issues/348).
 
 ## Why use the Lean editor for the changes?
 

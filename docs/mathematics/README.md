@@ -2,6 +2,8 @@
 
 [Introduction](introduction.md) · [Mathematical overview](overview.md) · [Terminology](terminology.md) · [Lean statements](../../lean/statements/README.md)
 
+[Explore three calculations](../../Explorations/README.md) · [Find declarations and source lines](../contributing/reference.md)
+
 ## Sharing, compatibility and extension
 
 [Assignments, fibres and sections](introduction.md#from-one-input-to-a-whole-domain) · [Shared squares and unfolding](incidence/README.md#sharing-and-gluing) · [Presentations and gluing](incidence/presentations-and-gluing.md) · [Sections and extension](incidence/folding-and-sections.md)
