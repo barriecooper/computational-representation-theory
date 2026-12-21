@@ -184,7 +184,7 @@ Refining the displayed paths into rectangles forces singleton nonempty pieces. T
 
 ### Can a different rectangular partition escape?
 
-Set $n=k^2$ with $k>0$ and allow at most $n$ owned sites per chart. The path label is space plus $n$ minus time. The boundary addresses have distinct labels. Each label holds at most one site per time and remains constant along every edge. The path plan therefore costs at most $4n$ including the external boundary.
+Set $n=k^2$ with $k \gt 0$ and allow at most $n$ owned sites per chart. The path label is space plus $n$ minus time. The boundary addresses have distinct labels. Each label holds at most one site per time and remains constant along every edge. The path plan therefore costs at most $4n$ including the external boundary.
 
 Consider **any** nonempty rectangular fibre with side counts $a,b$. Every site on its least occupied row and every site on its least occupied column needs an incoming word. Even with holes in the factors its predecessor cannot be internal there. Thus the request count $r$ is at least the larger side. If $a \le k$, then $ab \le kb \le kr$. Otherwise $ab \le k^2 \le ka \le kr$. Summing over disjoint owners counts each incoming site once. The result `rectangle_bound` gives
 
@@ -192,7 +192,7 @@ Consider **any** nonempty rectangular fibre with side counts $a,b$. Every site o
 n^2 \le k |R|.
 ```
 
-For every proposed natural factor $c$, take $k>4c$. Then every feasible rectangular plan costs more than $c$ times the displayed feasible path price, hence also more than $c$ times the unrestricted partition optimum. This is `gap`, with `points` ensuring rectangular feasibility. Search the [generated reference](https://barriecooper.github.io/computational-representation-theory/) for **rectangular partition overhead**, open `rectangle_bound`, inspect `Rectangles`, `Fits` and the side equation, then follow its source link.
+For every proposed natural factor $c$, take $k \gt 4c$. Then every feasible rectangular plan costs more than $c$ times the displayed feasible path price, hence also more than $c$ times the unrestricted partition optimum. This is `gap`, with `points` ensuring rectangular feasibility. Search the [generated reference](https://barriecooper.github.io/computational-representation-theory/) for **rectangular partition overhead**, open `rectangle_bound`, inspect `Rectangles`, `Fits` and the side equation, then follow its source link.
 
 The counting step is a graph cut argument for prescribed messages. Compare the edge-cut objective in Karypis and Kumar, *A Fast and High Quality Multilevel Scheme for Partitioning Irregular Graphs*. Here the number of parts can vary and each has a setup fee. The role of the count here is to price the same assignments and legal reconstructions under two ownership rules. It gives no lower bound on information content. With relaxed capacity, `whole` uses one rectangle with exactly the same incoming sites as the path plan. With one additional unit per site the singleton plan costs three times the area including all work, while every plan pays at least the area. Even without charging external inputs, subtracting the same $2n-1$ from each nonempty-square plan leaves an unbounded interface ratio by the displayed bound.
 

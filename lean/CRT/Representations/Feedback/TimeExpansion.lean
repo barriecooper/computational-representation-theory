@@ -78,6 +78,7 @@ structure Slice.Schedule (n : Nat) (M : Model.{u,w} S) where
   previous : ∀ k s w, (frame k).vertex s (.inr (false, w)) = state s k.castSucc w
   next : ∀ k s w, (frame k).vertex s (.inr (true, w)) = state s k.succ w
 
+/-- A schedule is determined by its state banks and complete frame assignments. -/
 @[ext] theorem Slice.Schedule.ext {n : Nat} {M : Model.{u,w} S}
     {p q : B.Schedule n M} (hs : p.state = q.state) (hf : p.frame = q.frame) : p = q := by
   cases p
