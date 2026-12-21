@@ -290,6 +290,7 @@ public import CRT.Algebraic.Feedback.Quadratic
 public import CRT.Algebraic.Feedback.Periodic
 public import CRT.Representations.Feedback.TemporalSplit
 public import CRT.Representations.Feedback.SharedRunner
+public import CRT.Representations.Feedback.Replacement
 public import CRT.Algebraic.Feedback.RamifiedLift
 public import CRT.Analytic.Feedback.QuadraticBranches
 public import CRT.Analytic.Feedback.ScalarDynamics
