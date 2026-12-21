@@ -2,6 +2,8 @@ module
 
 public import CRT.Representations.Feedback.SharpShift
 public import CRT.Representations.Feedback.OverlapShift
+public import CRT.Representations.Feedback.Branch
+public import CRT.Representations.Feedback.Fanout
 public import CRT.Representations.Feedback.Elimination
 public import CRT.Representations.Feedback.Replica
 public import CRT.Representations.Feedback.DiagonalShift
