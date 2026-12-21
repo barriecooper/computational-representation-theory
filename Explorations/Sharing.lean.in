@@ -42,8 +42,8 @@ noncomputable def readNewest {n : ℕ} (p : Recipe (n+1)) : TupleProgram 1 (n+1)
   ⟨p.program, fun _ => registerForm 0⟩
 
 -- Both compiled objects are the actual library programs, including readouts.
-example : readNewest shared = sharedSquare := rfl
-example : readNewest copied = copiedSquare := rfl
+theorem compilesShared : readNewest shared = sharedSquare := rfl
+theorem compilesCopied : readNewest copied = copiedSquare := rfl
 
 def pick {n : ℕ} (x : ℕ) (rs : Fin n → ℕ) : Option (Fin n) → ℕ
   | none => x
@@ -202,6 +202,8 @@ def viaCube := (square.mul (some 0) none).mul (some 0) (some 0)
 def viaFourth := shared.mul (some 0) (some 1)
 #eval (packets 2 viaCube, packets 2 viaFourth)
 
+theorem differentPackets : packets 2 viaCube ≠ packets 2 viaFourth := by decide +kernel
+
 -- Hint 1: unfold the readout. Hint 2: use the selector lemmas, then ring.
 theorem sixth :
     (readNewest viaCube).output () = X 0 ^ 6 ∧
@@ -211,6 +213,8 @@ theorem sixth :
       Recipe.program, selectForm, Program.output, Program.registers] <;> ring
 
 -- Affine readout cannot raise degree. Two products give at most four.
+-- Challenge: try the argument before reading it. First bound the
+-- degree by 2^n. Then exclude n = 0, 1, 2. Here ≤ means "at most".
 theorem optimal {n : ℕ} (p : TupleProgram 1 n Unit)
     (h : p.output () = X 0 ^ 6) : 3 ≤ n := by
   have bound := p.program.output_degree_le (p.readout ())
@@ -228,7 +232,7 @@ open Incidence.ProductWitnessQuiver Incidence.ProductWitnessTangent
 open Incidence.MELMultivariateArithmetic MvPolynomial
 noncomputable def cube : Program 1 2 :=
   firstSquare.push (registerForm 0) (inputForm 1 0)
-example : cube.output (registerForm 0) = X 0 ^ 3 := by
+theorem cubeAnswer : cube.output (registerForm 0) = X 0 ^ 3 := by
   rw [Program.output, eval_registerForm]
   change (registerForm 0).eval firstSquare.registers * (inputForm 1 0).eval firstSquare.registers = _
   rw [eval_registerForm, eval_inputForm, firstSquare_register]

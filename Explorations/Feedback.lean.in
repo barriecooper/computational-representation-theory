@@ -68,6 +68,8 @@ classifies equilibria. What fails for a = 1? -/
 
 #check Incidence.QuadraticFeedback.scalar_converges
 
+-- In a Lean proof ∧ asks for a pair, ¬ rules a statement out and
+-- ↔ asks for both directions. rfl checks equality by computation.
 -- Solutions
 theorem returns : (Step.run toggle [(), ()] false).1 = false ∧
     ¬ Step.Equilibrium toggle () false := ⟨rfl, by intro h; cases h⟩
@@ -95,7 +97,7 @@ open Incidence.Delayed
 def switch : Step Bool Bool Bool := fun press old =>
   let next := if press then !old else old
   (next, old)
-example : Step.run switch [true, false, true] false = (false, [false, true, true]) := rfl
+theorem pulseTrace : Step.run switch [true, false, true] false = (false, [false, true, true]) := rfl
 end Pulse
 -- END REUSE
 

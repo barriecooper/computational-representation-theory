@@ -41,12 +41,14 @@ def inspectMark (a : ℚ) :=
   let paths := fun x y => action (weights a) (0, 0, ![x,y]) 3 0
   (a, dimension a, paths 1 1, paths a 1, arrow a 3 3 2)
 
+-- Predict before running: should dimension fall when the sum vanishes?
 -- Columns: parameter, dimension, sum, proposed relation, last arrow.
 #eval ([1, 0, 1/2, 1/4] : List ℚ).map inspectMark
 /- The table uses exact rationals, with sum 1-a and last arrow -a.
 The same additions and products make sense in ℂ. The following
 proofs use the complex action itself. Membership in imageAlgebra
 means some input maps to the unit at row 3, column 2. -/
+
 -- Transfer the question to the actual complex family. At 1 the sum
 -- vanishes but the matrix unit from 2 to 3 is still available.
 #check actual_eq
@@ -160,7 +162,7 @@ open Incidence.DiamondRepresentation
 -- Move the variable factor to the first edge of the lower path.
 def alternate (a : ℚ) := ![1,-a,1,1]
 #eval action (alternate 0) (0, ![0,0,0,1], 0) 3 2
-example (a : ℚ) :
+theorem sameSum (a : ℚ) :
     action (alternate a) (0, 0, ![1,1]) 3 0 = 1-a := by
   simp [action, alternate, sub_eq_add_neg]
 end MoveTheLoss

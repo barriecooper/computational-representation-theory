@@ -35,6 +35,8 @@ with sync_playwright() as playwright:
         print(phrase, match)
         assert any(name.endswith("." + end) for name in match)
     assert hits.count() == 1
+    query.fill("negation")
+    assert "Feedback" in hits.all_text_contents()
     query.fill("‖a‖")
     assert hits.count()
     query.fill("nonexistentzx")

@@ -11,7 +11,15 @@ The combined entry in row 3, column 0 is 1 − a. Look separately at row 3, colu
 
 ## Test a smaller coefficient
 
-Predict the pair (sum, last arrow) before opening [Diamond.lean.in](Diamond.lean.in). The rational calculation for `[1, 0, 2]` gives `[(0, -1), (1, 0), (-1, -2)]`. Append `1/2` inside the list in your [saved copy](README.md). The new pair is (1/2, −1/2). Both entries survive. Could recovering a fixed unit entry nevertheless become expensive?
+Use [action](../lean/CRT/Homological/Quivers/Results/Diamond/PathAlgebra.lean) to display the four [arrow matrices](Diamond.lean.in). Add `1/8` to the parameter list in your [saved copy](README.md). Predict the next row. The relation column tests a times the upper path plus the lower path.
+
+| Parameter | Image dimension | Sum | Relation | Last arrow |
+|---|---:|---:|---:|---:|
+| 1 | 9 | 0 | 0 | −1 |
+| 0 | 8 | 1 | 0 | 0 |
+| 1/8 | 9 | 7/8 | 0 | −1/8 |
+
+At one eighth both the sum and the last arrow survive. Could recovering a fixed unit entry nevertheless become expensive?
 
 The samples use rational weights. The complex statements [actual_sum_relation_iff](../lean/CRT/Homological/Quivers/Results/Diamond/PathAlgebra.lean) and [terminal_unit_in_image](../lean/CRT/Homological/Quivers/Results/Diamond/MetricSpecialization.lean) characterize cancellation at one and availability of the terminal matrix unit away from zero. The marked unit has a single 1 at (3, 2).
 
