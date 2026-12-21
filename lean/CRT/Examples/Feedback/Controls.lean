@@ -5,10 +5,19 @@ public import CRT.Foundations.DAG.InterfacePaths
 public import CRT.Execution.Feedback.Delayed
 public import CRT.Representations.Feedback.TimeExpansion
 
+/-!
+# Small feedback presentations
+
+Use a binary relation with one wire sort to test feedback conventions.
+The toggle slice has no local wires and connects the two state positions
+by one occurrence, so its time expansion isolates bank sharing.
+-/
+
 @[expose] public section
 
 namespace Incidence.FeedbackControls
 
+/-- One vertex sort and one binary label for testing state transitions. -/
 abbrev sig : Signature := ⟨Unit, Unit, inferInstance, inferInstance, fun _ => 2, fun _ _ => ()⟩
 
 abbrev gate : Presentation sig where
@@ -96,6 +105,7 @@ theorem parallel_arrows_acyclic : Acyclic (joined upward upward) := by
   obtain ⟨rfl, rfl⟩ := h
   exact Or.inr ⟨rfl, by decide⟩
 
+/-- One binary occurrence reads the old bit and supplies its successor. -/
 abbrev toggleSlice : TimeExpansion.Slice sig where
   Local _ := Empty
   StateWire _ := Unit
