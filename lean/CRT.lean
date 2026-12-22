@@ -2,6 +2,7 @@ module
 
 public import CRT.Representations.Feedback.ChargedRunner
 public import CRT.Representations.Feedback.ChargedImage
+public import CRT.Representations.Feedback.LiftControls
 public import CRT.Representations.Feedback.Retained
 public import CRT.Representations.Feedback.ChargedLift
 public import CRT.Representations.Feedback.ChargedLinear
