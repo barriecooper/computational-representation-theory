@@ -40,7 +40,8 @@ theorem Wedges.append_bank (w : Wedges m W) (t : Trace true n U) :
     Trace true (n+m) (U ⊔ W) := by
   exact parallel_iff.mpr ((parallel_iff.mp t).join w)
 
-private theorem bank_low (w : Wedges m W) : W ≤ additive V := by
+/-- All polar tables in a parallel bank are additive in each argument. -/
+theorem bank_low (w : Wedges m W) : W ≤ additive V := by
   induction w with
   | nil => exact bot_le
   | cons _ l k ih =>
