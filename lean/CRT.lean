@@ -84,6 +84,8 @@ public import CRT.Algebraic.Deformation.Lifting.BudgetTransport
 public import CRT.Algebraic.Deformation.Lifting.WeakPrice
 public import CRT.Algebraic.Deformation.Lifting.WeakRows
 public import CRT.Examples.Representations.Unfolding.GainBudget
+public import CRT.Examples.Representations.Unfolding.GainCycle
+public import CRT.Examples.Representations.Unfolding.SecondCalibration
 public import CRT.Algebraic.Affine.BlockIncidence
 public import CRT.Algebraic.Affine.BlockPlane
 public import CRT.Algebraic.Affine.ContractedHodge
