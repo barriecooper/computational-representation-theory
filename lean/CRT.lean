@@ -112,6 +112,7 @@ public import CRT.Algebraic.Deformation.ShearSummands
 public import CRT.Algebraic.Deformation.SectionBlocks
 public import CRT.Algebraic.Deformation.SectionPrice
 public import CRT.Algebraic.Deformation.Correction
+public import CRT.Algebraic.Deformation.DiagonalCorrection
 public import CRT.Algebraic.Deformation.SharedCorrection
 public import CRT.Algebraic.Deformation.CorrectionAlgebra
 public import CRT.Algebraic.Deformation.CorrectionTransport
@@ -270,6 +271,7 @@ public import CRT.Boolean.Quadratic.QuadraticTests
 public import CRT.Boolean.Quadratic.RowGap
 public import CRT.Boolean.Quadratic.Separation
 public import CRT.Boolean.Quadratic.FiveGap
+public import CRT.Boolean.Quadratic.CorrectionGap
 public import CRT.SAT.Bounded.Core
 public import CRT.SAT.Bounded.Cost
 public import CRT.Controls.SAT.Bounded
