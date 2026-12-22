@@ -30,6 +30,7 @@ def additive (V : Type) [AddCommGroup V] : Space V where
     intro c B h a x y
     simp only [Pi.smul_apply, h a x y, smul_add]
 
+/-- On actual polar tables, additivity detects degree at most two. -/
 theorem mem_additive (f : V → F) : pol f ∈ additive V ↔ Quad f := (quad_iff f).symm
 
 def core (S : Space V) := S ⊓ additive V

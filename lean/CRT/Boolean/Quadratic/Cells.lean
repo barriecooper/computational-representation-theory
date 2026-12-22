@@ -20,6 +20,7 @@ translate of some plane, so equality forces a unique point per translate.
 
 namespace Incidence.BooleanQuadratic
 
+/-- Binary field for both truth values and the scalar action on inputs. -/
 abbrev F := ZMod 2
 
 /-- The binary truth value used by the existing circuit interpreter. -/
