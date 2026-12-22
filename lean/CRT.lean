@@ -346,6 +346,8 @@ public import CRT.Examples.Feedback.CompositionControls
 public import CRT.Examples.Feedback.SharedToggle
 public import CRT.Examples.Feedback.Switching
 public import CRT.Examples.Feedback.Continuation
+public import CRT.Examples.Feedback.Preview
+public import CRT.Examples.Feedback.PreviewStream
 public import CRT.Algebraic.Deformation.Lifting.Ranked
 public import CRT.Algebraic.Deformation.Lifting.QuadraticComparison
 public import CRT.Algebraic.Geometry.Results.ActualChartDescent
