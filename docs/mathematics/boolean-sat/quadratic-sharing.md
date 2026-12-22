@@ -30,6 +30,32 @@ Polarization $P(f)(x,y)=f(x+y)+f(x)+f(y)+f(0)$ is linear on **all** truth tables
 
 [Restriction](../../../lean/CRT/Boolean/Quadratic/Restriction.lean) keeps the level of the left operand through zero, losing at most one dimension per gate by rank-nullity. All registers become affine on the same subspace. On any translate this condition for a quadratic output is precisely vanishing of its form on the direction space. Consequently $s$ bounds the minimum common isotropic codimension and half the rank of every member of $A$. For a single output [scalar splitting](../../../lean/CRT/Boolean/Quadratic/Scalar.lean) attains half-rank. The upper bound removes a paired product and enlarges the radical by at least two dimensions. The lower bound maps an isotropic subspace into its annihilator. Zero rank costs zero, and adjoining an unused variable preserves rank. Pivot choices are existential. This is the classical Mirwald–Schnorr formula.
 
+### Linear tests from quadratic equations
+
+[QuadraticTests](../../../lean/CRT/Boolean/Quadratic/QuadraticTests.lean) starts from Mathlib’s [QuadraticMap](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/LinearAlgebra/QuadraticForm/Basic.lean). Think of its values as a column of equations. For example, the classical Grassmannian relations say that the four-index Pfaffians of a decomposable alternating form vanish. We need only this implication, which follows by expanding the minors of two rows. No external sufficiency or priority claim enters the proof.
+
+Suppose every allowed generator is a zero of $Q$. In a candidate space $E$ form
+
+```math
+B(x,y)=Q(x+y)+Q(x)+Q(y),\qquad
+J_E=\mathrm{span}\{B(x,y):x,y\in E\},\qquad
+\delta_E(x)=Q(x)+J_E.
+```
+
+The quotient removes exactly the failure of additivity. Since $k^2=k$ for binary scalars, `delta` is linear. Over larger characteristic-two fields the same argument gives scalar multiplication twisted by squaring. The polar map alone forgets squares. For instance $Q(x)=x^2$ on the binary line has zero polarisation but nonzero test.
+
+By `universal`, a fixed linear combination of equations restricts linearly precisely when its coefficients annihilate $J_E$. It then factors through the quotient by the unique lift of that ambient functional. Different lifts from different ambient functionals can agree on the image of the test. By `generated`, generation forces the test to vanish, including on the zero space. Vanishing alone supplies no generators. For example the zero equation permits a generator class containing only zero. By `transport`, compatible linear changes carry the discarded space to its image. Invertible changes of input and equation coordinates therefore preserve the test up to isomorphism. Dropping equations can lose information.
+
+**One new direction.** Let $E=T+\langle s\rangle$ with $s$ outside the target and $Q(s)=0$. Bilinearity and the zero diagonal give $J_E=J_T+B(s,T)$ by `extension_cross`. Instead retain the smaller quotient and compare two linear maps on $T$.
+
+```math
+D(t)=Q(t)+J_T,\qquad R(t)=Q(t)+B(s,t)+J_T=Q(s+t)+J_T.
+```
+
+Internal generators lie in the first kernel. The target parts of the remaining generators lie in the second. Their sum must fill $T$ for generation. Indeed adding the outside line cannot recover any missing target direction. For actual wedges this is [`Separation.reject_kernels`](../../../lean/CRT/Boolean/Quadratic/Separation.lean), which also allows the zero direction. It takes a proper kernel sum, extends a nonzero annihilator to the ambient tables and invokes `reject`.
+
+By `rows`, the annihilator of the kernel sum is exactly the intersection of the dual row spaces. A common nonzero row may use two different coefficient vectors. By `same`, insisting on the same coefficients recovers precisely the whole-extension test, since those coefficients must kill every mixed value. This compares linear tests for the supplied equations. Even a common kernel containing a point need not certify its decomposability. Only a generating bank gives a parallel upper bound, and a chronological witness separately needs legal earlier operands.
+
 ## Small budgets and examples (paper deductions)
 
 **Through three ANDs, arbitrary input dimension (independent illustration of a classical case).** The scalar and dimension-tight theorems leave only three gates and $d=2$ in this argument. Mirwald–Schnorr Theorem 4.6 already covers this case without an AND budget restriction. Discard redundant gates. If the third is the first nonquadratic register, the quadratic part of the store is exactly the first two classes. Otherwise suppose the second register $t$ is nonquadratic. Write the first product as $z=ab$ and the next as
