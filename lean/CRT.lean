@@ -74,6 +74,8 @@ public import CRT.Algebraic.Deformation.Lifting.BudgetEstimate
 public import CRT.Algebraic.Deformation.Lifting.BudgetInflation
 public import CRT.Algebraic.Deformation.Lifting.BudgetLaw
 public import CRT.Algebraic.Deformation.Lifting.SecondRepair
+public import CRT.Algebraic.Deformation.Lifting.SecondSpectrum
+public import CRT.Algebraic.Deformation.Lifting.OrderedEnergy
 public import CRT.Algebraic.Deformation.Lifting.BudgetLower
 public import CRT.Algebraic.Deformation.Lifting.BudgetRecovery
 public import CRT.Algebraic.Deformation.Lifting.BudgetSharing
