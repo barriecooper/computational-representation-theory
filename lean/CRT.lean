@@ -5,6 +5,7 @@ public import CRT.Representations.Feedback.ChargedImage
 public import CRT.Representations.Feedback.LinearLift
 public import CRT.Representations.Feedback.LiftControls
 public import CRT.Representations.Feedback.Retained
+public import CRT.Representations.Feedback.MultiRoot
 public import CRT.Representations.Feedback.ChargedLift
 public import CRT.Representations.Feedback.ChargedLinear
 public import CRT.Representations.Feedback.ChargedControls
