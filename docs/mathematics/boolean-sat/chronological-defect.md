@@ -162,7 +162,7 @@ Thus for a nonsimple quartic and a single operand pencil the reference product i
 
 ## Six chronological gates versus seven parallel
 
-[Issue #377](https://github.com/barriecooper/computational-representation-theory/issues/377) answers the whole-prefix question negatively. The **finite certificate** below even rules out replacing the prefix. The general comparison and rejection rule are checked in Lean. The specific truth tables and counts are Python evidence.
+[Issue #377](https://github.com/barriecooper/computational-representation-theory/issues/377) answers the whole-prefix question negatively. The [two tests below](#two-tests-for-every-extension) rule out replacing the entire prefix in Lean. The counts provide independent computational evidence.
 
 ### What the cover buys
 
@@ -203,7 +203,7 @@ P_2+P_0 \equiv xz+xa+ya+bx+c(x+a).
 
 The mixed terms give two independent directions beyond the prefix. The target $T$ has dimension five. Its only nonzero wedges are the first three. Thus five gates cannot suffice even chronologically by `tight_iff` in [Frontier](../../../lean/CRT/Boolean/Quadratic/Frontier.lean).
 
-**Why every six-gate parallel presentation fails.** A generating list must contain some wedge outside $T$. Its span must then equal the six-dimensional extension of $T$ by that wedge. This is `no_parallel_extension`, independent of the original prefix. Of the 648 outside wedges, 376 give extensions whose internal wedges generate just 16 elements and 272 give extensions whose internal wedges generate 32. Two outside wedges give the same extension exactly when their sum lies in $T$. Counting each extension once gives 267 and 124 respectively, or 391 distinct extensions. None generates all 64 elements. [Independent review](https://github.com/barriecooper/computational-representation-theory/pull/378#pullrequestreview-6461686404) reproduced the finite separation. Kernel certification of the specific example remains open. Conversely retain the prefix and add four parallel gates.
+**Why every six-gate parallel presentation fails.** A generating list must contain some wedge outside $T$. Its span must then equal the six-dimensional extension of $T$ by that wedge. This is `no_parallel_extension`, independent of the original prefix. Of the 648 outside wedges, 376 give extensions whose internal wedges generate just 16 elements and 272 give extensions whose internal wedges generate 32. Two outside wedges give the same extension exactly when their sum lies in $T$. Counting each extension once gives 267 and 124 respectively, or 391 distinct extensions. None generates all 64 elements. [Independent review](https://github.com/barriecooper/computational-representation-theory/pull/378#pullrequestreview-6461686404) reproduced the finite separation. Conversely retain the prefix and add four parallel gates.
 
 ```math
 (y+z)(x+a),\quad (x+y+b+c)(z+a+b),\quad (x+a+b)(x+c),\quad bc.
@@ -211,11 +211,42 @@ The mixed terms give two independent directions beyond the prefix. The target $T
 
 Their combined span contains $T$. The chronological minimum is six and the parallel minimum seven. In particular the three high gates cannot be replaced by three projected wedges. The prefix has no intervening low gate to complicate this failure.
 
+### Two tests for every extension
+
+[Issue #379](https://github.com/barriecooper/computational-representation-theory/issues/379) replaces the finite search in the proof with two equations. Start at [`Separation.six_vs_seven`](../../../lean/CRT/Boolean/Quadratic/Separation.lean). Its two least-element statements include attainment. The separate results `quadratic` and `high` check the degree claims. For example, the polar table of the anchor fails additivity on the first two unit vectors against the last.
+
+**Boolean reduction.** In each difference the common product cancels. The remaining cubic terms cancel after reducing squares. The exact linear remainders in the displayed order are $z+a$ and $x$. To read from the parallel bank, XOR $u,v$ with the first and fourth extra products. To this common value add the second product and $z+a+b$ for the first difference, or just the third product for the second. These corrections cost no ANDs.
+
+**Target coordinates.** Subscripts denote evaluation on coordinate unit vectors. Write $t$ for a target combination with coefficients $d,e$ on the two differences. Then $t_{yb}=d$ and $t_{xc}=e$. After removing these contributions, entries $xy,za,ya$ read the three prefix coefficients. This proves independence. Lean reduces each of the fifteen upper entries directly on the actual polar tables and extends by linearity. No reconstruction of arbitrary ambient tables from these entries is needed.
+
+**Necessary wedge equations.** For every pair of binary linear forms the two by two minors satisfy
+
+```math
+Q_{ij}(s)=s_{ij}s_{bc}+s_{ib}s_{jc}+s_{ic}s_{jb}=0.
+```
+
+This follows by expanding the wedge. It includes zero, repeated and dependent choices. Affine constants disappear on polarization. Within the target, the equations for $yz$ and $xa$ successively force $d=e=0$. Thus the internal wedges miss both directions.
+
+Now fix any outside wedge $s$. Every wedge of the extension lies in the target or has the form $s+t$. Set
+
+```math
+L=s_{yb}+s_{yc}+s_{zc}+s_{bc},
+\qquad M=1+s_{xb}+s_{yc}+s_{zb}+s_{ab}+s_{ac}.
+```
+
+Add the equations at $s+t$ and $s$. Use $Q_{yz}$ first, then the sum of $Q_{xy},Q_{xz},Q_{za}$. Substitution cancels all three prefix coefficients and gives
+
+```math
+d(1+L)=0,\qquad dM+eL=0.
+```
+
+If $L=0$, all wedge target parts have $d=0$. Otherwise they have $e+Md=0$. Each functional is nonzero on the target. The general binary linear algebra lemma `reject` puts every wedge in the sum of the target kernel and the outside line. This sum stays proper because the line meets the target only at zero. The argument never requires a replacement to retain even one prefix gate. It proves strict deficiency without certifying the histogram, deciding the cubic cases or establishing priority.
+
 ### Replay and limits
 
 Run `python3 docs/mathematics/boolean-sat/anchor-check.py` and `python3 docs/mathematics/boolean-sat/prefix-check.py`. The [second check](prefix-check.py) verifies the earlier cubic replacement and all four extra offset settings per product. It computes Boolean differences by summing over submasks on all 64 inputs. For each displayed pencil it tests all 256 ordered offsets on the four support coordinates with fixed remainders $b,c$. Each gives 16 legal choices. The common translates of the wedge set modulo the respective prefixes number 64 and zero **counting lifts within the prefix**. Losing a translate alone would not exclude an arbitrary cover.
 
-For the second pencil fix the displayed reference. All 15 pairs with it pass. The third triple in increasing truth-table combination order fails, ending the search. No symmetry pruning or minimality across pencils is assumed. Among the 516 projected wedges, 268 are alone in their coset modulo the two differences and 248 occur in pairs. Only zero lies in the difference plane. A covering three-space would need three independent wedges outside that plane in one coset. The separate unrestricted check above enumerates all 4096 ordered linear products before deduplication and tests extensions directly. Constants vanish on polarization. The next verification question is to certify the finite premises in Lean. The least possible output dimension and the extent of such gaps remain open here.
+For the second pencil fix the displayed reference. All 15 pairs with it pass. The third triple in increasing truth-table combination order fails, ending the search. No symmetry pruning or minimality across pencils is assumed. Among the 516 projected wedges, 268 are alone in their coset modulo the two differences and 248 occur in pairs. Only zero lies in the difference plane. A covering three-space would need three independent wedges outside that plane in one coset. The separate unrestricted check above enumerates all 4096 ordered linear products before deduplication and tests extensions directly. Constants vanish on polarization. The least possible output dimension and the extent of such gaps remain open here.
 
 ## Targeted controls
 
