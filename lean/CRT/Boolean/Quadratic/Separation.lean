@@ -1,6 +1,6 @@
 module
 
-public import CRT.Boolean.Quadratic.PrefixCover
+public import CRT.Boolean.Quadratic.QuadraticTests
 
 /-!
 # Six chronological ANDs versus seven parallel ANDs
@@ -78,7 +78,8 @@ theorem second (t : Input) : outputs 4 t =
   have := bitSq (a t)
   grind
 
-private def pt (i : Fin 6) : Input := Pi.single i 1
+/-- Unit input at a coordinate. -/
+def pt (i : Fin 6) : Input := Pi.single i 1
 
 /-- The first high register fails additivity of its polar table. -/
 theorem high : ¬ Quad anchor := by
@@ -87,10 +88,13 @@ theorem high : ¬ Quad anchor := by
     pol anchor (pt 0) (pt 5) + pol anchor (pt 1) (pt 5))
     ((quad_iff _).mp h _ _ _)
 
-private abbrev Table := Input → Input → F
-private def atPair (s : Table) (i j : Fin 6) := s (pt i) (pt j)
+/-- Ambient space including all polar tables. -/
+abbrev Table := Input → Input → F
+/-- Read one coordinate pair. -/
+def atPair (s : Table) (i j : Fin 6) := s (pt i) (pt j)
 
-private def pf (s : Table) (i j : Fin 6) :=
+/-- Minor equation on the indicated pair and the last two coordinates. -/
+def pf (s : Table) (i j : Fin 6) :=
   atPair s i j * atPair s 4 5 + atPair s i 4 * atPair s j 5 +
     atPair s i 5 * atPair s j 4
 
@@ -196,18 +200,6 @@ private theorem tests (s : Table) (g : Fin 5 → F) :
   have := bitSq (g 4)
   constructor <;> grind only
 
--- The yzbc and xabc equations successively eliminate both differences.
-private theorem internal (g : Fin 5 → F) (l m : Dual F Input)
-    (h : mix g = wedge l m) : g 3 = 0 ∧ g 4 = 0 := by
-  have e := plucker l m 1 2
-  have f := plucker l m 0 3
-  rw [← h] at e f
-  obtain ⟨_,_,h03,h04,h05,h12,_,h14,h15,_,h24,h25,h34,h35,h45⟩ := coords g
-  simp only [pf,h03,h04,h05,h12,h14,h15,h24,h25,h34,h35,h45] at e f
-  have := bitSq (g 3)
-  have := bitSq (g 4)
-  grind only
-
 private theorem binary (t : F) : t = 0 ∨ t = 1 := by decide +revert
 
 /-- A functional on the target suffices to reject a binary extension.
@@ -263,35 +255,165 @@ private theorem hit (s : Table) : ∃ t ∈ required outputs, detector s t ≠ 0
     change (1:F) + M s * 0 ≠ 0
     simp
 
-private theorem killed (s : Table) (g : Fin 5 → F) (h : g 3 = 0 ∧ g 4 = 0) :
-    detector s (mix g) = 0 := by
+open QuadraticTests
+
+/-- A proper sum of the two kernels rules out generation whenever the
+equations vanish on wedges. No decomposability converse is required. -/
+theorem reject_kernels {V W : Type} [AddCommGroup V] [Module F V]
+    [AddCommGroup W] [Module F W] (Q : QuadraticMap F (V → V → F) W)
+    (zeros : ∀ l m : Dual F V, Q (wedge l m) = 0)
+    (T : Space V) (s : V → V → F) (out : s = 0 ∨ s ∉ T) (hs : Q s = 0)
+    (small : (delta Q T).ker ⊔ (shift Q T s).ker < ⊤) :
+    ¬ Generated (T ⊔ span F {s}) := by
+  obtain ⟨d,hd,hk⟩ := Submodule.exists_le_ker_of_lt_top _ small
+  obtain ⟨φ,hφ⟩ := LinearMap.exists_extend d
+  have eq (t : T) : φ t = d t := LinearMap.congr_fun hφ t
+  apply reject T s out φ
+  · by_contra! h
+    apply hd
+    ext t
+    rw [← eq, h _ t.property]
+    rfl
+  · intro t ht l m e
+    rw [show φ t = d ⟨t,ht⟩ from eq ⟨t,ht⟩]
+    apply hk
+    apply parts Q T hs
+    rcases e with e | e
+    · exact .inl (e.symm ▸ zeros l m)
+    · right
+      change Q (t+s) = 0
+      rw [e, zeros]
+
+/-- Three simultaneous test values. -/
+abbrev Triple := F × F × F
+
+/-- Selected minor combinations in the order used by the row proof. -/
+def minors (t : Table) : Triple :=
+  (pf t 1 2, pf t 0 3 + pf t 1 3, pf t 0 1 + pf t 0 2 + pf t 2 3)
+
+/-- Three fixed combinations of Plücker equations. Their values on the
+target are the first cancellation coefficient, the second, and the first. -/
+def equations : QuadraticMap F (Input → Input → F) (F × F × F) :=
+  QuadraticMap.ofPolar minors (by
+    intro k t
+    rcases binary k with rfl | rfl
+    · simp [minors,pf,atPair]
+    · simp) (by
+    intro t j m
+    ext <;> simp only [QuadraticMap.polar, minors, pf, pair_add, Prod.fst_add,
+      Prod.snd_add, Prod.fst_sub, Prod.snd_sub] <;> grind only) (by
+    intro k t j
+    rcases binary k with rfl | rfl
+    · simp [QuadraticMap.polar,minors,pf,atPair]
+    · simp)
+
+private theorem zeros (l m : Dual F Input) : equations (wedge l m) = 0 := by
+  change minors _ = _
+  simp [minors,plucker]
+
+private theorem values (g : Fin 5 → F) :
+    equations (mix g) = (g 3,g 4,g 3) := by
+  change minors _ = _
+  obtain ⟨h01,h02,h03,h04,h05,h12,h13,h14,h15,h23,h24,h25,h34,h35,h45⟩ := coords g
+  simp only [minors, pf,h01,h02,h03,h04,h05,h12,h13,h14,h15,h23,h24,h25,h34,h35,h45]
+  have := bitSq (g 3)
+  have := bitSq (g 4)
+  ext <;> grind only
+
+private theorem on_target (t : Table) (ht : t ∈ required outputs) :
+    equations t = (atPair t 1 4,atPair t 0 5,atPair t 1 4) := by
+  obtain ⟨g,rfl⟩ := (mem_span_range_iff_exists_fun F).mp ht
   obtain ⟨_,_,_,_,h05,_,_,h14,_⟩ := coords g
-  simp [detector,h05,h14,h.1,h.2]
+  change equations (mix g) = (atPair (mix g) 1 4,atPair (mix g) 0 5,atPair (mix g) 1 4)
+  rw [values,h05,h14]
+
+/-- The three selected rows already restrict linearly to the target. -/
+theorem no_cross : cross equations (required outputs) = ⊥ := by
+  apply eq_bot_iff.mpr
+  apply span_le.mpr
+  rintro _ ⟨i,hi,j,hj,rfl⟩
+  change equations.polarBilin i j = 0
+  rw [QuadraticMap.polarBilin_apply_apply, QuadraticMap.polar,
+    on_target _ ((required outputs).add_mem hi hj), on_target _ hi, on_target _ hj,
+    pair_add, pair_add]
+  ext <;> simp
+
+private def insideRow (s : Table) : Dual F Triple where
+  toFun q := if L s = 0 then q.1 else q.2.1 + M s * q.1
+  map_add' t j := by split <;> simp; grind
+  map_smul' k t := by split <;> simp; grind
+
+private def outsideRow (s : Table) : Dual F Triple where
+  toFun q := if L s = 0 then q.1 else q.2.2
+  map_add' t j := by split <;> rfl
+  map_smul' k t := by split <;> rfl
+
+/-- The translated row depends on L. When L is one the internal row
+uses M to match the translated combination on every target vector. -/
+theorem proper (s : Input → Input → F) (hs : equations s = 0) :
+    (delta equations (required outputs)).ker ⊔ (shift equations (required outputs) s).ker < ⊤ := by
+  have h := common equations (required outputs) s hs (insideRow s) (outsideRow s)
+    (by rw [no_cross]; exact bot_le) (by rw [no_cross]; exact bot_le)
+    ((detector s).domRestrict (required outputs)) (by
+      intro t
+      rw [on_target _ t.property]
+      rfl) (by
+      rintro ⟨t,ht⟩
+      obtain ⟨g,rfl⟩ := (mem_span_range_iff_exists_fun F).mp ht
+      change outsideRow s (minors (mix g+s)) = detector s (mix g)
+      have h := tests s g
+      change minors s = 0 at hs
+      have h1 := congrArg Prod.fst hs
+      have h2 := congrArg (fun q : Triple => q.2.2) hs
+      obtain ⟨_,_,_,_,h05,_,_,h14,_⟩ := coords g
+      simp only [minors, Prod.fst_zero, Prod.snd_zero] at h1 h2
+      simp only [outsideRow, detector, LinearMap.coe_mk, AddHom.coe_mk, minors,h05,h14]
+      rcases binary (L s) with hL | hL <;> grind only)
+  obtain ⟨t,ht,hn⟩ := hit s
+  exact lt_of_le_of_ne le_top fun e => hn (h (e.symm ▸ (show (⟨t,ht⟩ : required outputs) ∈
+    (⊤ : Submodule F (required outputs)) from trivial)))
 
 /-- No internal wedge can carry either cancellation direction. -/
 theorem deficient : ¬ Generated (required outputs) := by
-  have h := reject (required outputs) 0 (.inl rfl) (detector 0) (hit 0) (by
-    intro t ht l m e
-    obtain ⟨g,rfl⟩ := (mem_span_range_iff_exists_fun F).mp ht
-    exact killed _ g (internal g l m (by simpa [mix] using e)))
-  simpa using h
+  simpa using reject_kernels equations zeros (required outputs) 0 (.inl rfl)
+    (map_zero equations) (proper 0 (map_zero equations))
 
 /-- Every outside wedge leaves a nonzero functional killing all
 available generators, regardless of the choice of parallel basis. -/
 theorem extension (l m : Dual F Input) (out : wedge l m ∉ required outputs) :
-    ¬ Generated (required outputs ⊔ span F {wedge l m}) := by
-  apply reject _ _ (.inr out) (detector (wedge l m)) (hit (wedge l m))
-  intro t ht i j e
-  obtain ⟨g,rfl⟩ := (mem_span_range_iff_exists_fun F).mp ht
-  rcases e with e | e
-  · exact killed (wedge l m) g (internal g i j e)
-  change mix g + wedge l m = _ at e
-  have h := tests (wedge l m) g
-  simp only [e, plucker, zero_add] at h
-  obtain ⟨_,_,_,_,h05,_,_,h14,_⟩ := coords g
-  change detector (wedge l m) (mix g) = 0
-  simp only [detector, LinearMap.coe_mk, AddHom.coe_mk, h05, h14]
-  rcases binary (L (wedge l m)) with hL | hL <;> grind
+    ¬ Generated (required outputs ⊔ span F {wedge l m}) :=
+  reject_kernels equations zeros _ _ (.inr out) (zeros l m) (proper _ (zeros l m))
+
+/-- The wedge bc is genuinely outside, yet the three selected equations
+give no whole-extension test. The separate kernels still reject it. -/
+theorem strictGap :
+    wedge b c ∉ required outputs ∧
+    delta equations (required outputs ⊔ span F {wedge b c}) = 0 ∧
+    ¬ Generated (required outputs ⊔ span F {wedge b c}) := by
+  have out : wedge b c ∉ required outputs := by
+    intro h
+    obtain ⟨g,hg⟩ := (mem_span_range_iff_exists_fun F).mp h
+    change mix g = _ at hg
+    obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,e⟩ := coords g
+    rw [hg] at e
+    exact one_ne_zero e
+  refine ⟨out,?_,extension _ _ out⟩
+  have full : cross equations (required outputs ⊔ span F {wedge b c}) = ⊤ := by
+    rw [extension_cross, no_cross, bot_sup_eq]
+    let S := (required outputs).map (equations.polarBilin (wedge b c))
+    have h (i : Fin 5) : equations.polarBilin (wedge b c) (pol (outputs i)) ∈ S :=
+      ⟨_,subset_span (Set.mem_range_self (f := fun j => pol (outputs j)) i),rfl⟩
+    have h2 : ((0,1,0) : Triple) ∈ S := h 2
+    have h3 : ((1,1,0) : Triple) ∈ S := h 3
+    have h4 : ((0,0,1) : Triple) ∈ S := h 4
+    apply top_unique
+    rintro ⟨i,j,k⟩ _
+    have t := S.add_mem (S.add_mem (S.smul_mem i h3) (S.smul_mem (j+i) h2)) (S.smul_mem k h4)
+    convert t using 1
+    ext <;> simp; grind
+  ext t
+  exact (Quotient.mk_eq_zero _).mpr (full.symm ▸ (show equations t ∈ (⊤ : Submodule F Triple)
+    from trivial))
 
 private theorem flat {mode : Bool} {n : ℕ} {S : Space Input}
     (h : Trace mode n S) (l m : Dual F Input) :
