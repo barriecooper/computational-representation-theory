@@ -142,6 +142,30 @@ Adding the first to each of the others recovers the two differences modulo the p
 
 Run `python3 docs/mathematics/boolean-sat/anchor-check.py`. This ordinary Python check uses all 64 rows, all ordered linear pairs including zero, and no symmetry pruning. It tests factor-freeness by fourth differences and computes the core and its internal wedges by finite spans. It concerns one store only.
 
+### All offsets of this ordered cubic pencil
+
+Keep the three prefix gates. Allow the extra $ry+sz$ independently at each occurrence, including the reference. [CubicOffsets.difference](../../../lean/CRT/Boolean/Quadratic/CubicOffsets.lean) gives the exact expansion against the zero-offset reference. Modulo the prefix and affine terms it is
+
+```math
+iI+jJ+x(ry+sz),\qquad I=xb+ya,\quad J=xc+za.
+```
+
+In particular, changing the last two bits preserves the common high residue. To compare any two products add their displayed values. For the original control the outside wedge $(x+y+z)a$ extends the target to a generated space by the displayed three gates. It is outside by its $xa$ entry. Thus every sound test vanishes there in the sense that neither kernel criterion rejects.
+
+**Paper assembly using checked banks.** Let $D$ span differences from one chosen product modulo the prefix. The entries $xb,xc,xy,xz$ read its four coordinates. Project onto the first two labels. Every kernel basis vector costs one product $x(ry+sz)$. Now lift a basis of the label image.
+
+* Rank zero needs nothing else.
+* Rank one needs at most two gates, $x(ib+jc+ry+sz)$ and $(iy+jz)a$ for the lifted vector. See `line`.
+* Rank two admits lifts of both standard labels. Use the common product $(x+y+z)a$ and the following two gates for their independently chosen offsets, as checked by `bank` and `plane`.
+
+```math
+(x+z)(a+b+ry+sz),\qquad (x+y)(a+c+uy+vz).
+```
+
+The corrections lie among $yz,yc,zb$ and affine wires. Disagreements at repeated labels or a fourth label contribute only kernel directions. By rank-nullity this costs at most $\dim D+1$ new gates, at most the number of listed products since one is the reference. A singleton needs none. Zero gates pad shorter banks. This proves simultaneous fixed-prefix replacement for the differences. With the hypotheses of `Block.parallel` it supports replay at the total budget, without promising intermediate availability at each old gate count. The argument does not classify arbitrary cubic pencils or assert minimality across all parallel bases.
+
+**Finite check.** Run `python3 docs/mathematics/boolean-sat/translated-check.py` with Python 3.10 or later. The [control](translated-check.py) extracts the common cubic and all quadratic differences by Boolean Möbius inversion on 64 assignments. It checks all 65,535 nonempty subsets of the 16 choices, grouping only by the resulting 67 difference spaces. Order and multiplicities leave that space unchanged. Every constructed bank spans the demand and every proper extension used passes both tests. These counts are independent of the Lean proofs.
+
 ## Quartic pencils
 
 Here is a **paper restriction** for any fixed two-dimensional operand symbol span with nonzero quartic $H∧K$. Align bases by binary recombination and discard operand constants as above. Relative to a fixed product $fg$ with symbols $H,K$, the product $(f+l)(g+m)$ has the same high residue exactly when
@@ -241,6 +265,12 @@ d(1+L)=0,\qquad dM+eL=0.
 ```
 
 If $L=0$, all wedge target parts have $d=0$. Otherwise they have $e+Md=0$. Each functional is nonzero on the target. The general binary linear algebra lemma `reject` puts every wedge in the sum of the target kernel and the outside line. This sum stays proper because the line meets the target only at zero. The argument never requires a replacement to retain even one prefix gate. It proves strict deficiency without certifying the histogram, deciding the cubic cases or establishing priority.
+
+**Why two origins matter.** Use the three equations $Q_{yz}$, $Q_{xa}+Q_{ya}$ and $Q_{xy}+Q_{xz}+Q_{za}$. On the target these evaluate to $(d,e,d)$, so $J_T=0$ by `no_cross`. For $L=0$ choose the first row at both origins. For $L=1$ choose the second plus $M$ times the first internally and the third externally. The theorem `proper` therefore supplies the common nonzero row required by the [kernel comparison](quadratic-sharing.md#linear-tests-from-quadratic-equations).
+
+Try $s=bc$. The mixed values against $w$ and the two differences are $(0,1,0),(1,1,0),(0,0,1)$. They span the equation space. The whole quotient sees nothing, yet the extension fails generation. This strict loss for the three selected equations is checked in `strictGap`.
+
+[Finite comparison](translated-check.py) groups 648 outside wedges into 391 extensions. Replacing the outside representative by another wedge in that coset shifts by a vector in the translated kernel, leaving the test unchanged. With the three equations, the whole test misses 96 extensions and the separate tests reject all. With all fifteen four-index equations, both reject all 391. For 32 of those extensions the full tests detect codimension one while the actual wedge span misses two dimensions. These are replay counts. The unconditional minima use only the three selected equations.
 
 ### Replay and limits
 

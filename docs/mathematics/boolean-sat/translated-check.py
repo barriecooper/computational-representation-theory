@@ -80,6 +80,10 @@ for Q in (selected, full):
     counts = Counter(compare(T, s, Q) for s in representatives.values())
     print(Q.__name__, counts, "bc", compare(T, wedge(b, c), Q))
     assert all(k[1] > 0 for k in counts)
+    missed = sum(n for (whole, _, _), n in counts.items() if not whole)
+    assert missed == (96 if Q is selected else 0)
+    if Q is full:
+        assert counts == {(2, 2, 2): 235, (1, 1, 1): 124, (1, 1, 2): 32}
 assert compare(T, wedge(b, c), selected)[0] == 0
 
 # Reconstruct the sixteen products on assignments independently of the formulas.
