@@ -3,6 +3,13 @@ module
 public import CRT.Algebraic.Deformation.Lifting.OverlapHodge
 import Mathlib.Analysis.InnerProductSpace.ProdL2
 
+/-!
+# Orthogonal reconstruction on the active space
+
+Project to the image and invert on the kernel complement. Start with
+`reconstruct_image` for the response and `positive_gap` for quantitative control.
+-/
+
 @[expose] public section
 
 namespace Incidence.Linearized
@@ -58,8 +65,10 @@ def rangeEquiv : D.kerᗮ ≃ₗ[𝕜] D.range := by
     have hz := (LinearMap.mem_ker.mp (D.ker.starProjection_apply_mem x))
     rw [Submodule.starProjection_orthogonal_val, map_sub, hz, sub_zero]
 
+/-- The active equivalence evaluates by the original map. -/
 theorem rangeEquiv_apply (u : D.kerᗮ) : (rangeEquiv D u).val = D u.val := rfl
 
+/-- Lift the orthogonal image projection using the kernel complement. -/
 def reconstruct (y : Y) : D.kerᗮ :=
   (rangeEquiv D).symm (D.range.orthogonalProjectionOnto y)
 
@@ -67,11 +76,14 @@ def reconstruct (y : Y) : D.kerᗮ :=
 def reconstructLinear : Y →ₗ[𝕜] D.kerᗮ :=
   (rangeEquiv D).symm.toLinearMap.comp D.range.orthogonalProjectionOnto.toLinearMap
 
+/-- The linear reconstruction agrees with the chosen pointwise lift. -/
 theorem reconstructLinear_apply (y : Y) : reconstructLinear D y = reconstruct D y := rfl
 
+/-- The reconstructed response is the nearest point in the image. -/
 theorem reconstruct_image (y : Y) : D (reconstruct D y).val = D.range.starProjection y :=
   congrArg Subtype.val ((rangeEquiv D).apply_symm_apply _)
 
+/-- Split squared error into irreducible and in-image parts. -/
 theorem reconstruction_pythagoras (y : Y) (x : X) :
     ‖y-D x‖^2 = ‖y-D (reconstruct D y).val‖^2 + ‖D (reconstruct D y).val-D x‖^2 := by
   rw [reconstruct_image]
@@ -82,6 +94,7 @@ theorem reconstruction_pythagoras (y : Y) (x : X) :
   rw [sub_add_sub_cancel'] at hp
   simpa only [pow_two, add_comm] using hp
 
+/-- Every other lift adds its squared kernel displacement. -/
 theorem reconstruction_minimum_norm (y : Y) (x : X)
     (h : D x = D (reconstruct D y).val) :
     ‖x‖^2 = ‖(reconstruct D y).val‖^2 + ‖x-(reconstruct D y).val‖^2 := by
@@ -174,6 +187,7 @@ theorem positive_gap :
   rw [← div_eq_inv_mul, div_le_iff₀ hc]
   nlinarith [norm_nonneg (D u.val)]
 
+/-- A lower bound on active gain gives a Lipschitz reconstruction bound. -/
 theorem reconstruction_stable (c : ℝ) (hc : 0 < c)
     (hg : ∀ u : D.kerᗮ, c * ‖u‖ ≤ ‖D u.val‖) (y z : Y) :
     ‖reconstruct D y - reconstruct D z‖ ≤ ‖y-z‖ / c := by
@@ -184,6 +198,7 @@ theorem reconstruction_stable (c : ℝ) (hc : 0 < c)
   rw [map_sub, reconstruct_image, reconstruct_image, ← map_sub]
   exact D.range.norm_starProjection_apply_le _
 
+/-- The projected lift tests feasibility at any squared residual threshold. -/
 theorem reconstruction_threshold (y : Y) (B : ℝ) :
     (∃ x : X, ‖y-D x‖^2 ≤ B) ↔ ‖y-D (reconstruct D y).val‖^2 ≤ B := by
   constructor

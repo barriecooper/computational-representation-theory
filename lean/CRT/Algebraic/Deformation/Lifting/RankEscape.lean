@@ -37,6 +37,7 @@ theorem persistence {ι : Type} {l : Filter ι} (V : Submodule K Y)
 def velocity (A B : X →ₗ[K] Y) : ker A →ₗ[K] Y :=
   (range A)ᗮ.starProjection.toLinearMap.comp (B.comp (ker A).subtype)
 
+/-- The rank of the normal derivative lower-bounds the punctured rank increase. -/
 theorem variation (A : K → X →ₗ[K] Y) (B : X →ₗ[K] Y)
     (der : ∀ x, HasDerivAt (fun t => A t x) (B x) 0) :
     ∀ᶠ t in 𝓝[≠] (0 : K), finrank K (range (A 0)) +

@@ -13,6 +13,7 @@ variable {X Y : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
   [FiniteDimensional ℝ X] [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
 variable (A B : X →ₗ[ℝ] Y) (y : Y) (R : ℝ)
 
+/-- Optimal residual in the projected problem on the old kernel. -/
 def curve := value (velocity A B) ((range A)ᗮ.starProjection y) R
 
 /-- A fixed-time lower estimate. L is the actual difference quotient. -/

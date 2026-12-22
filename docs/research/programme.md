@@ -67,11 +67,16 @@ research proposal. These tests follow the [researcher's priorities](https://gith
    follows the [original local argument](https://github.com/barriecooper/computational-representation-theory/pull/292#issuecomment-7682267655).
    Which embedded actions on a single primary block admit paired
    approximation? The [size-ten stable low-rank-locus obstruction](https://github.com/barriecooper/computational-representation-theory/pull/292#issuecomment-7682252976)
-   remains paper evidence for this question. For [feedback](../mathematics/incidence/feedback.md#whole-witnesses-across-the-temporal-seam),
-   fix the outer frames and a middle bank with fixed charge. Does the
-   minimum over admissible implementations equal the sum of the two
-   minima at that bank minus its charge? Test whether both optimizers
-   admit one shared runner. The checked split fixes the runner in advance.
+   remains paper evidence for this question.
+   For [feedback](../mathematics/incidence/feedback.md#when-can-local-optima-use-a-shared-runner),
+   [#358](https://github.com/barriecooper/computational-representation-theory/pull/358)
+   proves equality after subtracting the fixed middle-bank charge exactly
+   when local minimisers share a licensed runner, assuming attainment,
+   exact restriction and gluing, and additive accounting across the cut.
+   [#360](https://github.com/barriecooper/computational-representation-theory/pull/360)
+   allows [priced switching](../mathematics/incidence/feedback.md#when-does-switching-pay).
+   For two nonempty opposite constant blocks the least extra charge is
+   the minimum of the switch fee and the two lengths under that tariff.
 2. **Quantify repair.** For finite overlap complexes with cochain maps
    bounded by $K$ and positive singular values of the target vertex
    differential at least $\sigma$, predict that the transported exact

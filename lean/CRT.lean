@@ -73,6 +73,9 @@ public import CRT.Algebraic.Deformation.Lifting.BudgetBall
 public import CRT.Algebraic.Deformation.Lifting.BudgetEstimate
 public import CRT.Algebraic.Deformation.Lifting.BudgetInflation
 public import CRT.Algebraic.Deformation.Lifting.BudgetLaw
+public import CRT.Algebraic.Deformation.Lifting.SecondRepair
+public import CRT.Algebraic.Deformation.Lifting.SecondSpectrum
+public import CRT.Algebraic.Deformation.Lifting.OrderedEnergy
 public import CRT.Algebraic.Deformation.Lifting.BudgetLower
 public import CRT.Algebraic.Deformation.Lifting.BudgetRecovery
 public import CRT.Algebraic.Deformation.Lifting.BudgetSharing
@@ -81,6 +84,8 @@ public import CRT.Algebraic.Deformation.Lifting.BudgetTransport
 public import CRT.Algebraic.Deformation.Lifting.WeakPrice
 public import CRT.Algebraic.Deformation.Lifting.WeakRows
 public import CRT.Examples.Representations.Unfolding.GainBudget
+public import CRT.Examples.Representations.Unfolding.GainCycle
+public import CRT.Examples.Representations.Unfolding.SecondCalibration
 public import CRT.Algebraic.Affine.BlockIncidence
 public import CRT.Algebraic.Affine.BlockPlane
 public import CRT.Algebraic.Affine.ContractedHodge

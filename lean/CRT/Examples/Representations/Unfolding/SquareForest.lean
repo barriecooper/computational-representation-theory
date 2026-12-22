@@ -92,6 +92,7 @@ theorem shared (x k dx dk : R) (j : Fin m) :
   rw [← (dag m).forest_response]
   exact outputs x k dx (fun _ => dk) j
 
+/-- Read the eliminated response to independent root perturbations. -/
 def gains (m : ℕ) (x k : R) : (Fin m → R) →ₗ[R] (Fin m → R) :=
   (PortJet.read (dag m).fullLabels rules ((dag m).copies_wf _ _ _)
     (fun v => base x k v.1)).comp
@@ -100,10 +101,12 @@ def gains (m : ℕ) (x k : R) : (Fin m → R) →ₗ[R] (Fin m → R) :=
        map_smul' := by intros; funext v; simp [externalAt] } :
        (Fin m → R) →ₗ[R] External (Tree m) R)
 
+/-- Each root gain is multiplied by the square of the common input. -/
 theorem gains_apply (x k : R) (u : Fin m → R) (j : Fin m) :
     gains m x k u j = u j*x^2 := by
   exact (outputs x k 0 u j).trans (by ring)
 
+/-- Unit input identifies the independent gains with their readings. -/
 theorem independent (k : R) (u : Fin m → R) : gains m 1 k u = u := by
   funext j; simp [gains_apply]
 

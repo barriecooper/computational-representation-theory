@@ -268,6 +268,10 @@ The earlier EML repositories require separate access. The source notes below des
 - The [original EML project](https://github.com/barriecooper/eml-project) is a source of earlier work on witness fibres, congruence certificates, syzygies and bounded rewrite searches. Check the specific result and hypotheses before using it.
 - The [programme](../research/programme.md#complexity-bridges-and-literature) records broader literature leads outside the focused audit below. Its proposed constructions and questions record candidates for future proof, counterexample or reformulation. A project proof should identify its hypotheses and evidence, with unformalised arguments distinguished from formal verification.
 
+## Acknowledgements
+
+This work was supported in part by a grant of access to OpenAI models through the ChatGPT for Academic Researchers program.
+
 ## Methodology and template provenance
 
 The [AI-assisted formalisation study](https://github.com/barriecooper/ai-assisted-formalisation-study) is retained for methodology, including its [methodology notebook commission](https://github.com/barriecooper/ai-assisted-formalisation-study/issues/5), and for the migration history recorded in the [research notebook](../research/notebook/2026-12-01.md).

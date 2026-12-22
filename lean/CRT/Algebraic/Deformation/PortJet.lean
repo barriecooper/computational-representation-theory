@@ -145,6 +145,7 @@ theorem jacobian_pull (f : D.Map E) (z d : W → Bank R) :
     (fun w => (z w,d w)) v
   exact congrArg ((d (f.vertex v)).1 - ·) (congrFun h (z (f.vertex v),d (f.vertex v)))
 
+/-- Pull parameter values back along the slot labels, tying every repeated label. -/
 def copy (R A : Type) [CommRing R] [AddCommGroup A] [Module R A] (f : V → W) :
     (W → A) →ₗ[R] (V → A) where
   toFun x := x ∘ f

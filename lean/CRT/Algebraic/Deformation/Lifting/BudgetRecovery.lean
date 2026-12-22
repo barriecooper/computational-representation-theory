@@ -19,10 +19,12 @@ variable (L : ℝ → X →L[ℝ] Y)
 def path (t : ℝ) := A + t • (L t).toLinearMap
 
 omit [FiniteDimensional ℝ X] in
+/-- Evaluate a first-order path with the time scale moved onto the input. -/
 theorem path_apply (t : ℝ) (x : X) : path A L t x = A x + L t (t • x) := by
   rw [map_smul]
   rfl
 
+/-- Approximate a feasible kernel direction while reserving room for the active correction. -/
 theorem recover (hR : 0 < R)
     (hL : Tendsto L (𝓝[≠] 0) (𝓝 B.toContinuousLinearMap))
     (z : ker A) (hz : ‖z‖ ≤ R) :

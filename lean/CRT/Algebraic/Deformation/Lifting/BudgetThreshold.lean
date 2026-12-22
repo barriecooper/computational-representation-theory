@@ -15,6 +15,7 @@ variable {X Y : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
 variable (A B : X →ₗ[ℝ] Y) (y : Y) (R : ℝ)
 variable (L : ℝ → X →L[ℝ] Y)
 
+/-- Attained limits of scaled input norms along vanishing-error families. -/
 def costs : Set ℝ := {r | ∃ x : ℝ → X,
   Tendsto (fun t => |t| * ‖x t‖) (𝓝[≠] 0) (𝓝 r) ∧
   Tendsto (fun t => path A L t (x t) - y) (𝓝[≠] 0) (𝓝 0)}
@@ -35,6 +36,7 @@ theorem excluded (hR : 0 < R)
   exact (not_le.mpr lt) (least _ _ _ (x t)
     ((le_div_iff₀ (abs_pos.mpr ne)).mpr (by rw [mul_comm]; exact a)))
 
+/-- Missing the normal range forces the scaled norm to diverge. -/
 theorem escape
     (hL : Tendsto L (𝓝[≠] 0) (𝓝 B.toContinuousLinearMap))
     (bad : (range A)ᗮ.starProjection y ∉ range (velocity A B))
@@ -50,6 +52,7 @@ theorem escape
   filter_upwards [excluded A B y _ L pos hL e x hx] with t ht
   exact (le_max_right _ _).trans ht.le
 
+/-- Every larger scaled radius must have zero limiting error. -/
 theorem necessary (hR : 0 < R)
     (hL : Tendsto L (𝓝[≠] 0) (𝓝 B.toContinuousLinearMap))
     {r : ℝ} (hr : r ∈ costs A y L) (lt : r < R) :
@@ -62,6 +65,7 @@ theorem necessary (hR : 0 < R)
   filter_upwards [self_mem_nhdsWithin,hx.eventually (gt_mem_nhds lt)] with t (ne : t ≠ 0) h
   exact least _ _ _ (x t) ((le_div_iff₀ (abs_pos.mpr ne)).mpr (by rw [mul_comm]; exact le_of_lt h))
 
+/-- The shortest normal lift attains the least asymptotic cost. -/
 theorem minimum_cost
     (hL : Tendsto L (𝓝[≠] 0) (𝓝 B.toContinuousLinearMap))
     (hy : (range A)ᗮ.starProjection y ∈ range (velocity A B)) :
@@ -85,6 +89,7 @@ theorem minimum_cost
     exact (not_le.mpr b) ((threshold _ _ s hy (nn.trans a.le)).mp
       (necessary A B y s L (nn.trans_lt a) hL hr a))
 
+/-- Right continuity at zero for a fixed operator and target. -/
 theorem small_budget (D : X →ₗ[ℝ] Y) :
     Tendsto (value D y) (𝓝[>] 0) (𝓝 ‖y‖) := by
   have ht : Tendsto (fun t : ℝ => t) (𝓝[>] 0) (𝓝 0) :=

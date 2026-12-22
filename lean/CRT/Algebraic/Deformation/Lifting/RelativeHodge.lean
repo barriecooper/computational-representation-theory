@@ -38,6 +38,7 @@ theorem nested {U V : Submodule K Y} (h : U ≤ V) (y : Y) :
   rw [b,Submodule.starProjection_orthogonal_val,Submodule.starProjection_orthogonal_val]
   abel
 
+/-- Orthogonal old and newly lost components add in squared norm. -/
 theorem nested_cost {U V : Submodule K Y} (h : U ≤ V) (y : Y) :
     ‖Uᗮ.starProjection y‖^2 = ‖Vᗮ.starProjection y‖^2 + ‖(V ⊓ Uᗮ).starProjection y‖^2 := by
   rw [nested h]
@@ -46,12 +47,14 @@ theorem nested_cost {U V : Submodule K Y} (h : U ≤ V) (y : Y) :
   simpa only [pow_two] using norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero _ _
     (inner_eq_zero_symm.mp e)
 
+/-- Previously reachable directions orthogonal to the restricted image. -/
 abbrev extra := range d ⊓ (S.map d)ᗮ
 
 /-- Project a response to the part of the unrestricted range perpendicular to the restricted
 range. The result isolates the extra obstruction created by restriction. -/
 def signal : X →ₗ[K] extra d S := (extra d S).orthogonalProjectionOnto.toLinearMap.comp d
 
+/-- Evaluate the obstruction by projecting a realised response. -/
 theorem signal_apply (x : X) : (signal d S x).val = (S.map d)ᗮ.starProjection (d x) := by
   rw [nested (image_le d S),Submodule.starProjection_orthogonal_val,
     (range d).starProjection_eq_self_iff.mpr (mem_range_self d x),sub_self,zero_add]
@@ -65,6 +68,7 @@ theorem signal_ker : ker (signal d S) = S ⊔ ker d := by
   change _ - _ = (0 : Y) ↔ _
   rw [sub_eq_zero,eq_comm,Submodule.starProjection_eq_self_iff]
 
+/-- Every lost direction has a representative before restriction. -/
 theorem signal_onto : Function.Surjective (signal d S) := by
   intro y
   obtain ⟨x,e⟩ := y.property.1
@@ -78,6 +82,7 @@ def realize : (X ⧸ (S ⊔ ker d)) ≃ₗ[K] extra d S :=
   (Submodule.quotEquivOfEq _ _ (signal_ker d S).symm).trans
     ((signal d S).quotKerEquivOfSurjective (signal_onto d S))
 
+/-- The quotient comparison sends each class to its obstruction. -/
 theorem realize_apply (x : X) : realize d S ((S ⊔ ker d).mkQ x) = signal d S x := rfl
 
 /-- The increase in squared residual is the squared projection onto the lost response directions.

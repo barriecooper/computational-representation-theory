@@ -19,6 +19,7 @@ variable {U Z : Type} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
 
 variable [FiniteDimensional ℝ U] (C : U →ₗ[ℝ] Z) (y : Z) {R : ℝ}
 
+/-- On the free front kernel the back channel rescales the available radius. -/
 theorem free (hr : 0 ≤ R) :
     value (cut (C.comp back) (ker front)) y R =
       value C y (Real.sqrt (3 / 2) * R) := by
@@ -48,6 +49,7 @@ open Filter
 open scoped Topology
 
 omit [FiniteDimensional ℝ U] in
+/-- No weak improvement is possible when the weak map kills the strong kernel. -/
 theorem silent_limit {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
     [FiniteDimensional ℝ X] (D : X →ₗ[ℝ] U) (E : X →ₗ[ℝ] Z)
     (silent : ∀ x, D x = 0 → E x = 0) (hr : 0 < R) :
@@ -58,11 +60,13 @@ theorem silent_limit {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
   rw [stack_zero _ _ _ hr.le,e] at h
   simpa only [value,LinearMap.zero_apply,zero_sub,norm_neg] using h
 
+/-- Evaluate a budget after restricting to legal assignments with their inherited metric. -/
 def tiedPrice {X Y : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
     [FiniteDimensional ℝ X] [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
     (D : X →ₗ[ℝ] Y) (S : Submodule ℝ X) := value (cut D S)
 
 omit [FiniteDimensional ℝ U] in
+/-- A weak map silent on the restricted kernel leaves the whole weak target residual. -/
 theorem silent_cut {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
     [FiniteDimensional ℝ X] (D : X →ₗ[ℝ] U) (E : X →ₗ[ℝ] Z) (S : Submodule ℝ X)
     (silent : ∀ x : S, D x.val = 0 → E x.val = 0) (hr : 0 < R) :
