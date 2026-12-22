@@ -37,11 +37,13 @@ def core (S : Space V) := S ⊓ additive V
 /-- Image of the prefix under the quotient by quadratic classes. -/
 def high (S : Space V) := S.map (additive V).mkQ
 
+/-- The high part of a truth table modulo quadratic functions. -/
 def residue (f : V → F) := (additive V).mkQ (pol f)
 
 theorem residue_zero (f : V → F) : residue f = 0 ↔ Quad f :=
   (Submodule.Quotient.mk_eq_zero _).trans (mem_additive f)
 
+/-- High parts agree precisely when XOR cancels to a quadratic wire. -/
 theorem residue_eq (f g : V → F) : residue f = residue g ↔ Quad (f+g) := by
   rw [← residue_zero]
   simp only [residue, map_add]
