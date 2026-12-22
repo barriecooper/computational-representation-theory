@@ -1,7 +1,7 @@
 module
 
 public import CRT.Examples.Feedback.Preview
-public import CRT.Representations.Feedback.HistoryBudget
+public import CRT.Representations.Feedback.HistoryPolicy
 
 /-!
 # One preview decision for an unbounded stream
@@ -117,5 +117,65 @@ theorem incompatible (s : Bank) :
     intro h
     have e := congrArg (fun a => (a.val.occurrence () (0,())).2.2) h
     exact Bool.noConfusion (show true = false from e)
+
+/-- In the policy comparison charge at most one miss on every prefix
+of the two test streams. Other inputs still require a locked execution. -/
+def licence (s : Bank) (w : ℕ → Bool) (n : ℕ) (a : (request w s).Window n) :=
+  ∃ d, a = window (runFixed w s d) n ∧
+    ∀ b, w = stream 1 b → ∀ i ≤ n, spent (runFixed w s d) i ≤ 1 + 2*i + 1
+
+/-- The same default witnesses the licence after restriction. -/
+theorem licence_stable (s : Bank) (w : ℕ → Bool) : Stable (licence s w) := by
+  rintro m n h _ ⟨d,rfl,g⟩
+  exact ⟨d,Slice.Request.compatible _ _,fun b e i l => g b e i (l.trans h)⟩
+
+/-- Every stream separately has a single licensed history at all depths. -/
+theorem separately (s : Bank) (w : ℕ → Bool) :
+    ∃ x : (request w s).History, ∀ n, licence s w n (window x n) := by
+  refine ⟨runFixed w s (w 1),fun _ => ⟨_,rfl,?_⟩⟩
+  rintro b rfl i _
+  exact hindsight 1 b s i
+
+/-- The two branches already prevent a policy tree at depth three.
+Their first hidden tags would have to agree. -/
+theorem no_policy (s : Bank) :
+    ¬ Nonempty (Policy (read := taggedReadouts) (start := s)
+      (out := fun w => (request w s).output) (licence s) 3) := by
+  rintro ⟨p⟩
+  have g := p.share 1 (by decide) (stream 1 false) (stream 1 true)
+    (by intro i h; simp [stream,h])
+  obtain ⟨d,e,a⟩ := p.legal (stream 1 false)
+  obtain ⟨f,j,b⟩ := p.legal (stream 1 true)
+  rw [e,j] at g
+  have eq : d = f := congrArg (fun z => (z.occurrence () (0,())).2.2) g
+  subst f
+  have u := a false rfl 3 le_rfl
+  have v := b true rfl 3 le_rfl
+  rw [spent_eq] at u v
+  cases d
+  · exact (by decide : ¬ bill false (observed (stream 1 true) 3) ≤ 1+2*3+1) v
+  · exact (by decide : ¬ bill true (observed (stream 1 false) 3) ≤ 1+2*3+1) u
+
+/-- There are at most two licensed continuations, even at the root. -/
+theorem licence_branch (s : Bank) (w : ℕ → Bool) : Branches (licence s w) := by
+  intro n x _
+  apply Finite.of_injective (fun a => Classical.choose a.property)
+  intro y z h
+  apply Subtype.ext
+  apply Subtype.ext
+  exact (Classical.choose_spec y.property).1.trans
+    ((congrArg (fun d => window (runFixed w s d) (n+1)) h).trans
+      (Classical.choose_spec z.property).1.symm)
+
+/-- Pointwise solvability fails to give one causal implementation even
+when only two streams carry the budget obligation. -/
+theorem no_causal (s : Bank) :
+    ¬ ∃ x : ∀ w, (request w s).History,
+      (∀ w n, licence s w n (window (x w) n)) ∧
+      ∀ n u v, (∀ i < n, u i = v i) → (window (x u) n).val = (window (x v) n).val := by
+  intro h
+  exact no_policy s ((causal_iff (read := taggedReadouts) (start := s)
+    (out := fun w => (request w s).output) (licence s) (licence_stable s)
+    (licence_branch s)).mp h 3)
 
 end Incidence.FeedbackControls.Switching

@@ -139,4 +139,12 @@ theorem minimax (n k : ℕ) (h : k ≤ n) :
     obtain ⟨u,v,a,b,e⟩ := lower n k h choose
     exact e.trans (g u v a b)
 
+/-- The same sharp bound over actual charged witnesses, for every
+initial bank. Both bills are attainable by `price_iff` and `cheapest`. -/
+theorem paid_minimax (s : Bank) (n k : ℕ) (h : k ≤ n) :
+    IsLeast {r : ℕ | ∃ choose : List Bool → Bool, ∀ u v : List Bool,
+      u.length = k → v.length = n-k →
+      ∀ p, Paid s (choose u) (u ++ v) p → p - offline (u ++ v) ≤ r} (radius n k) := by
+  simpa only [price_iff, forall_eq, regret] using minimax n k h
+
 end Incidence.FeedbackControls.Switching

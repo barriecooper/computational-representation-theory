@@ -56,6 +56,7 @@ theorem Slice.suffix_state {m n : Nat} (p : Assignment (B.expand (m + n)) M)
 abbrev Slice.atBank {n : Nat} (p : Assignment (B.expand n) M) (k : Fin (n + 1)) :
     B.Bank M := fun s w => p.vertex s (.inr (k, w))
 
+/-- Earlier and later complete assignments with identical banks on the seam. -/
 abbrev Slice.SplitAssignments (m n : Nat) :=
   {p : Assignment (B.expand m) M × Assignment (B.expand n) M //
     B.atBank p.1 (Fin.last m) = B.atBank p.2 0}
