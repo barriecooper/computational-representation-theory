@@ -148,6 +148,7 @@ termination_by polarRank h
 decreasing_by omega
 
 omit [Module F V] [FiniteDimensional F V] in
+/-- Every parallel trace is licensed chronologically at the same gate count. -/
 theorem forget_parallel {n : ℕ} {S : Space V} (t : Trace true n S) : Trace false n S := by
   induction t with
   | nil => exact .nil
