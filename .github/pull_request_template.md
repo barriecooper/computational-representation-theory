@@ -22,3 +22,9 @@ For Lean changes, report module introductions, public declaration docstrings, ga
 
 ## Limitations and review
 State unresolved goals, unverified behavior, and decisions for the independent reviewer. Link evidence and follow-up issues where available.
+
+## Timing and handoff
+
+Under the [early handoff pilot](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7946266122), routine research implementers finish local verification, open the PR, report the exact head and pending checks, then stop without waiting or polling solely for hosted CI. Independent review must verify successful Lean and reference workflows on the current head before recommending merge. Resume implementation on failure and reverify corrections. Keep attended verification for hosted acceptance, deployment, workflows, packaging, environment changes and releases. Researcher retains acceptance and merge.
+
+Link timestamped Issue checkpoints and a compact PR [time breakdown](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7946184093). Give UTC start, pauses and resumptions, PR opening, local completion and handoff. Separate research and paper arguments, Lean implementation and debugging, documentation, setup/cache and local checks. Mark overlaps, link useful concurrent outputs and identify post-opening work, hosted-only checks, polling, idle time and interruptions. Report zero or unknown where appropriate. Never infer active work or credits from elapsed time or add work to fill waits.
