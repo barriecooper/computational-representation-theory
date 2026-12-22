@@ -2,7 +2,13 @@ module
 
 public import CRT.Representations.Morphisms.SignedJoin
 
-/-! # Signed gluing along a running-intersection order -/
+/-!
+# Signed gluing along a running-intersection order
+
+A bag records part of a global assignment. The attachment operation
+extends a compatible assignment by one bag. The signed criterion also
+requires partners for all choices, including those of zero weight.
+-/
 
 @[expose] public section
 noncomputable section
@@ -30,31 +36,42 @@ structure Cover (J V W : Type) where
 namespace Cover
 variable (D : Cover J V W) {S : Set J} {i j : J}
 
+/-- Assignments on the intersection of two bags. -/
 abbrev Key (i j : J) := ↥(D.bag i ∩ D.bag j) → W
 
+/-- Read the shared coordinates from the first bag. -/
 def first (i j : J) (x : D.L i) : D.Key i j := fun v => D.read i x v
+/-- Read the same coordinates from the second bag. -/
 def second (i j : J) (x : D.L j) : D.Key i j := fun v => D.read j x v
 
+/-- Each local choice has a matching partner in the other bag, in both directions. -/
 def Available (i j : J) :=
   (∀ x, ∃ y, D.first i j x = D.second i j y) ∧
   (∀ y, ∃ x, D.first i j x = D.second i j y)
 
+/-- The two signed tables induce identical weights on the shared coordinates. -/
 def Agree (m : ∀ j, D.L j →₀ k) (i j : J) :=
   send (D.first i j) (m i) = send (D.second i j) (m j)
 
+/-- The assignment agrees with one allowed choice throughout the bag. -/
 def OK (j : J) (x : V → W) := ∃ a, ∀ v ∈ D.bag j, x v = D.read j a v
 
+/-- A global assignment satisfying every bag included so far. -/
 abbrev Pack (S : Set J) := {x : V → W // ∀ j ∈ S, D.OK j x}
 
+/-- Recover the allowed local choice of a packed assignment. -/
 def get (h : i ∈ S) (x : D.Pack S) := (x.property i h).choose
 
+/-- Reading the recovered choice agrees with the assignment on the bag. -/
 theorem reads (h : i ∈ S) (x : D.Pack S) : ∀ v ∈ D.bag i, x.val v = D.read i (D.get h x) v :=
   (x.property i h).choose_spec
 
+/-- The bag identifies the choice uniquely. -/
 theorem get_eq (h : i ∈ S) (x : D.Pack S) (c : D.L i)
     (e : ∀ v ∈ D.bag i, x.val v = D.read i c v) : D.get h x = c :=
   D.ident i _ _ fun v hv => (D.reads h x v hv).symm.trans (e v hv)
 
+/-- A global signed table has consistent overlap weights on every pair. -/
 theorem necessary (u : D.Pack S →₀ k) (hi : i ∈ S) (hj : j ∈ S) :
     send (D.first i j) (send (D.get hi) u) = send (D.second i j) (send (D.get hj) u) := by
   rw [compose,compose]
@@ -66,14 +83,17 @@ section Attach
 variable (old : i ∈ S)
   (run : ∀ l ∈ S, ∀ v, v ∈ D.bag l → v ∈ D.bag j → v ∈ D.bag i)
 
+/-- An existing assignment paired with a new choice agreeing on the parent overlap. -/
 abbrev Link (old : i ∈ S) (j : J) :=
   Joint (D.first i j ∘ D.get old) (D.second i j)
 
 open scoped Classical in
+/-- Overwrite the new bag using the attached choice. -/
 def splice (z : D.Link old j) : V → W :=
   fun v => if v ∈ D.bag j then D.read j z.val.2 v else z.val.1.val v
 
 include run in
+/-- Running intersection protects the values in all earlier bags. -/
 theorem untouched (z : D.Link old j) (l : J) (hl : l ∈ S) (v : V) (hv : v ∈ D.bag l) :
     D.splice old z v = z.val.1.val v := by
   unfold splice
@@ -84,9 +104,11 @@ theorem untouched (z : D.Link old j) (l : J) (hl : l ∈ S) (v : V) (hv : v ∈ 
   · rfl
 
 open scoped Classical in
+/-- The new bag has exactly the proposed values. -/
 theorem updated (z : D.Link old j) (v : V) (h : v ∈ D.bag j) :
     D.splice old z v = D.read j z.val.2 v := by simp [splice,h]
 
+/-- Extend a packed assignment by a compatible choice on the fresh bag. -/
 def attach (z : D.Link old j) : D.Pack (insert j S) := by
   refine ⟨D.splice old z,?_⟩
   rintro l (rfl|hl)
@@ -94,20 +116,24 @@ def attach (z : D.Link old j) : D.Pack (insert j S) := by
   · exact ⟨_,fun v hv => (D.untouched old run z l hl v hv).trans (D.reads hl z.val.1 v hv)⟩
 
 include run in
+/-- Attachment preserves every previously selected local choice. -/
 theorem prior (z : D.Link old j) (l : J) (hl : l ∈ S) :
     D.get (Set.mem_insert_of_mem j hl) (D.attach old run z) = D.get hl z.val.1 :=
   D.get_eq _ _ _ fun v hv =>
     (D.untouched old run z l hl v hv).trans (D.reads hl z.val.1 v hv)
 
 include run in
+/-- The recovered choice at the new bag is the one supplied. -/
 theorem added (z : D.Link old j) :
     D.get (Set.mem_insert j S) (D.attach old run z) = z.val.2 :=
   D.get_eq _ _ _ (D.updated old z)
 
 end Attach
 
+/-- Each allowed choice occurs in some global assignment on this family. -/
 def coverAll (S : Set J) := ∀ i (h : i ∈ S), Function.Surjective (D.get h)
 
+/-- A global signed table projects to all specified local tables. -/
 def Realized (S : Set J) (m : ∀ j, D.L j →₀ k) :=
   ∃ u : D.Pack S →₀ k, ∀ i (h : i ∈ S), send (D.get h) u = m i
 
@@ -167,6 +193,7 @@ theorem induction_step {edge : J → J → Prop} (tree : Tree D.bag edge S)
           funext fun p => D.prior old run p l hl
         rw [eq,← compose,u,hμ]
 
+/-- With mutual support on a join tree, agreement on links characterises signed realisability. -/
 theorem criterion {edge : J → J → Prop} (tree : Tree D.bag edge Set.univ)
     (avail : ∀ i j, edge i j → D.Available i j) (m : ∀ j, D.L j →₀ k) :
     D.Realized Set.univ m ↔ ∀ i j, edge i j → D.Agree m i j := by
