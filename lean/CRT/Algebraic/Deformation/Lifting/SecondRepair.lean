@@ -241,4 +241,26 @@ theorem second_law (h : ker A ≤ (range A).comap B)
   · exact lo.mono fun _ b => sub_le_iff_le_add.mpr b
   · exact hu.mono fun t b => least _ _ _ (u t) b
 
+
+/-- Vanishing limiting error requires reachability of the projected target
+and precisely the minimum-norm reconstruction budget. If that norm is zero,
+every positive radius works and the positive radii have infimum zero. -/
+theorem second_threshold (h : ker A ≤ (range A).comap B)
+    (hL : Tendsto L (𝓝[≠] 0) (𝓝 C.toContinuousLinearMap)) (hR : 0 < R) :
+    let W := velocity A (corrected A B C)
+    let p := (range A)ᗮ.starProjection y
+    Tendsto (fun t => value (jet A B L t) y (R / t^2)) (𝓝[≠] 0) (𝓝 0) ↔
+      p ∈ range W ∧ ‖reconstruct W p‖ ≤ R := by
+  intro W p
+  have l := second_law A B C L y R h hL hR
+  constructor
+  · intro t
+    have e : value W p R = 0 := tendsto_nhds_unique l t
+    obtain ⟨u,_,hu⟩ := (vanishes W p R hR.le).mp e
+    exact ⟨⟨u,hu⟩,(threshold W p R ⟨u,hu⟩ hR.le).mp e⟩
+  · rintro ⟨hp,b⟩
+    have e : curve A (corrected A B C) y R = 0 := (threshold W p R hp hR.le).mpr b
+    rw [e] at l
+    exact l
+
 end Incidence.Budget

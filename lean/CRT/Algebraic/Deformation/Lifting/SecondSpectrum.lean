@@ -258,4 +258,51 @@ theorem second_energy (h : ker A ≤ (range A).comap B)
       (𝓝 (minmax Z (velocity A (corrected A B C))^2)) := by
   simpa only [div_pow,← pow_mul] using (second_minmax Z A B C L h hL i hi).pow 2
 
+omit [FiniteDimensional ℝ X] [FiniteDimensional ℝ Y] in
+private theorem opposite (D : X →ₗ[ℝ] Y) : minmax Z (-D) = minmax Z D := by
+  simp [minmax,trials]
+
+/-- First-order companion for arbitrary normal derivative. Apply quadratic
+contact to the two paths with parameters s² and −s² separately. -/
+theorem first_minmax (hL : Tendsto L (𝓝[≠] 0) (𝓝 B.toContinuousLinearMap))
+    (i : Z →ₗ[ℝ] ker A) (hi : Function.Injective i) :
+    Tendsto (fun t => minmax Z (path A L t) / |t|) (𝓝[≠] 0)
+      (𝓝 (minmax Z (velocity A B))) := by
+  have ht : Tendsto (fun t : ℝ => t) (𝓝[≠] 0) (𝓝 0) :=
+    tendsto_nhdsWithin_of_tendsto_nhds tendsto_id
+  have hs : Tendsto (fun t : ℝ => t^2) (𝓝[≠] 0) (𝓝[≠] 0) := by
+    refine tendsto_nhdsWithin_iff.mpr ⟨by simpa using ht.pow 2,?_⟩
+    filter_upwards [self_mem_nhdsWithin] with t (ne : t ≠ 0)
+    exact pow_ne_zero 2 ne
+  have hn : Tendsto (fun t : ℝ => -(t^2)) (𝓝[≠] 0) (𝓝[≠] 0) := by
+    refine tendsto_nhdsWithin_iff.mpr ⟨by simpa using (ht.pow 2).neg,?_⟩
+    filter_upwards [self_mem_nhdsWithin] with t (ne : t ≠ 0)
+    exact neg_ne_zero.mpr (pow_ne_zero 2 ne)
+  have hr : Tendsto (fun t : ℝ => Real.sqrt |t|) (𝓝[≠] 0) (𝓝[≠] 0) := by
+    refine tendsto_nhdsWithin_iff.mpr ⟨by simpa using ht.abs.sqrt,?_⟩
+    filter_upwards [self_mem_nhdsWithin] with t (ne : t ≠ 0)
+    exact Real.sqrt_ne_zero'.mpr (abs_pos.mpr ne)
+  have h : ker A ≤ (range A).comap (0 : X →ₗ[ℝ] Y) := by simp
+  have p := (second_minmax Z A 0 B (fun s => L (s^2)) h (hL.comp hs) i hi).comp hr
+  have q := (second_minmax Z A 0 (-B) (fun s => -L (-(s^2))) h
+    (hL.comp hn).neg i hi).comp hr
+  have neg : velocity A (-B) = -velocity A B := by
+    ext x
+    change (range A)ᗮ.starProjection (-B x.val) = -(range A)ᗮ.starProjection (B x.val)
+    rw [map_neg]
+  simp only [corrected,zero_comp,sub_zero,neg,opposite] at p q
+  intro s m
+  change ∀ᶠ t in 𝓝[≠] (0 : ℝ), minmax Z (path A L t) / |t| ∈ s
+  filter_upwards [p.eventually m,q.eventually m] with t a b
+  rcases le_total 0 t with d|d
+  · simpa [Function.comp_def,jet,path,Real.sq_sqrt (abs_nonneg t),abs_of_nonneg d,
+      Real.sq_sqrt d] using a
+  · have eq : jet A 0 (fun s => -L (-(s^2))) (Real.sqrt |t|) = path A L t := by
+      ext x
+      change A x + Real.sqrt |t| • (0 : Y) + Real.sqrt |t| ^ 2 •
+        -L (-(Real.sqrt |t| ^ 2)) x = A x + t • L t x
+      rw [Real.sq_sqrt (abs_nonneg t),abs_of_nonpos d,neg_neg,neg_smul,smul_neg,
+        neg_neg,smul_zero,add_zero]
+    simpa only [Function.comp_apply,eq,Real.sq_sqrt (abs_nonneg t)] using! b
+
 end Incidence.Budget

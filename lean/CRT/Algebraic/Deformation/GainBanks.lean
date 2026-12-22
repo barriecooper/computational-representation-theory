@@ -19,8 +19,10 @@ variable {U Z : Type} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
   [NormedAddCommGroup Z] [InnerProductSpace ℝ Z]
 
 
+/-- Three banks with the product Euclidean norm. -/
 abbrev Slots (V : Type) [NormedAddCommGroup V] := Pair V (Pair V V)
 
+/-- Pack three slot vectors in their fixed order. -/
 def triple (a b c : U) : Slots U := WithLp.toLp 2 (a,WithLp.toLp 2 (b,c))
 
 /-- The strong observation of a triple. Keeping it fixed forces the first two changes to cancel. -/
@@ -39,15 +41,18 @@ def back : Slots U →ₗ[ℝ] U where
 /-- Banks one and three use the same parameter vector. -/
 def labels : Fin 3 → Bool := fun i => decide (i = 1)
 
+/-- Copy the outer label into the first and last banks. -/
 def assign : (Bool → U) →ₗ[ℝ] Slots U where
   toFun u := let v := PortJet.copy ℝ U labels u
              triple (v 0) (v 1) (v 2)
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
+/-- Subspace of slot assignments respecting the outer tie. -/
 abbrev shared (U : Type) [NormedAddCommGroup U] [InnerProductSpace ℝ U] :=
   range (assign (U := U))
 
+/-- The outer tie imposes precisely equality of the outer vectors. -/
 theorem equality (x : Slots U) : x ∈ shared U ↔ x.fst = x.snd.snd := by
   constructor
   · rintro ⟨u,rfl⟩
@@ -83,10 +88,12 @@ theorem kernel_price (x : ker (front (U := U))) :
     real_inner_smul_left,norm_smul,Real.norm_ofNat]
   ring
 
+/-- Least-cost slot choice keeping the front fixed and realising the requested back reading. -/
 def optimal (y : U) : ker (front (U := U)) :=
   ⟨triple (-((1 / 3 : ℝ) • y)) ((1 / 3 : ℝ) • y) ((2 / 3 : ℝ) • y),
     mem_ker.mpr (neg_add_cancel _)⟩
 
+/-- The chosen kernel vector supplies the desired back response. -/
 theorem realizes (y : U) : back (optimal y).val = y := by
   change (1 / 3 : ℝ) • y + (2 / 3 : ℝ) • y = y
   rw [← add_smul]

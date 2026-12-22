@@ -15,6 +15,7 @@ variable {X Y : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
 variable (A B : X →ₗ[ℝ] Y) (y : Y) (R : ℝ)
 variable (L : ℝ → X →L[ℝ] Y)
 
+/-- For either sign of time and positive scaled radius, the limiting error is the normal trial value. -/
 theorem law (hR : 0 < R)
     (hL : Tendsto L (𝓝[≠] 0) (𝓝 B.toContinuousLinearMap)) :
     Tendsto (fun t => value (path A L t) y (R / |t|)) (𝓝[≠] 0) (𝓝 (curve A B y R)) := by
