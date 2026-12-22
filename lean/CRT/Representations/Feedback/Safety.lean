@@ -251,5 +251,28 @@ theorem smaller {s : S} {d : ℕ} {i : I} (h : G.Forced s d i)
   obtain ⟨m,j,e,g⟩ := G.rejected v
   exact ⟨m,j,e,lt_of_not_ge fun l => u (G.shorter l g.1)⟩
 
+/-- The executable answer is positive exactly when no counter is found. -/
+theorem accepted (s : S) : G.counter s = none ↔ s ∈ G.win := by
+  have v := G.verdict s G.states.card
+  unfold counter
+  cases e : G.reject s G.states.card with
+  | none => rw [e] at v; exact iff_of_true rfl v
+  | some p =>
+    rw [e] at v
+    obtain ⟨d,u,l,h⟩ := v
+    exact iff_of_false (by simp) (fun w => G.failure h (G.shorter (u ▸ l) w))
+
+/-- The certificate's depth is the first impossible tick count, even
+against causal implementations remembering the entire past. -/
+theorem sharp {s : S} {k : ℕ} {i : I} (e : G.counter s = some (k,i)) (n : ℕ) :
+    (∃ p, G.Serves p s n) ↔ n < k := by
+  have v := G.verdict s G.states.card
+  unfold counter at e
+  rw [e] at v
+  obtain ⟨d,rfl,_,h⟩ := v
+  rw [← G.survival]
+  exact ⟨fun a => lt_of_not_ge fun l => G.failure h (G.shorter l a),
+    fun l => G.shorter (Nat.le_of_lt_succ l) h.1⟩
+
 end Safety
 end Incidence

@@ -181,6 +181,31 @@ theorem stricter (b : Bank) :
       rcases t with rfl|rfl|rfl <;> rfl
     exact (by decide : ¬ loss false (observed u 3) ≤ 1) (g 3 le_rfl true a)
 
+/-- A fixed adversarial word cannot certify this rejection. With the
+second bit known in advance, every stream has a single default passing
+even the strengthened prefix tests at all horizons. -/
+theorem fixed_word (w : ℕ → Bool) (n : ℕ) : ∃ t, Trace w (w 1) n t := by
+  apply trace_iff.mpr
+  intro i _ b h
+  by_cases z : i ≤ 1
+  · have y : i = 0 ∨ i = 1 := by omega
+    rcases y with rfl | rfl
+    · simp [observed,loss]
+    · simp [observed,loss,miss]; split <;> omega
+  have a : w 1 = b := h 1 (by omega)
+  have e := observed_eq h
+  have u := hindsight 1 b (taggedBank false) i
+  rw [charge] at u
+  rw [a,e]; omega
+
+/-- The abstract selector uses the false switch on a reachable input
+prefix. No exposed bank or output is needed to enable the loop. -/
+theorem borrowed :
+    visible.pick visible.win .p0 true = some ((),.t) ∧
+    visible.pick visible.win .t true = some ((),.t) ∧
+    Safety.resolve full erase hide t01 true ((),.t) = none ∧
+    Safety.resolve full erase hide t11 true ((),.t) = some (true,t11) := by decide
+
 #eval (respond z00 true (taggedBank false)).map fun r =>
   (r.1,r.2.occurrence () (),taggedReadouts.output r.2)
 #eval (respond x10 true (taggedBank false)).map fun r =>

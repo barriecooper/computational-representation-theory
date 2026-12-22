@@ -49,6 +49,25 @@ theorem repair (h : Image G H q label) : Back G H q label ↔ Uniform G q label 
     exact u s t e.symm i x g
 
 variable [DecidableEq S] [DecidableEq T]
+/-- Winning-region reflection only needs realisations of the chosen
+winning responses at representatives of winning blocks. No constraint
+is placed on moves among losing states or their rejection depths. -/
+theorem reflect_selected
+    (h : ∀ s, q s ∈ H.win → ∀ i r, H.pick H.win (q s) i = some r →
+      ∃ a ∈ G.row s i, project q label a = r)
+    (s : S) (e : q s ∈ H.win) : s ∈ G.win := by
+  suffices ∀ n x, q x ∈ H.win → x ∈ G.live n from this _ s e
+  intro n
+  induction n with
+  | zero => exact fun x _ => G.covers x
+  | succ n ih =>
+    intro x u
+    apply (G.succ _ _).mpr
+    intro i
+    obtain ⟨r,_,a,b⟩ := H.selected u i
+    obtain ⟨y,g,rfl⟩ := h x u i r a
+    exact ⟨y,g,ih _ b⟩
+
 
 /-- Survival transports from a single representative through every round. -/
 theorem forward (h : Forward G H q label) (n : ℕ) (s : S) (e : s ∈ G.live n) :

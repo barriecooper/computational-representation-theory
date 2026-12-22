@@ -72,6 +72,14 @@ theorem same_tag (p : Plans s n) (a : p.plan w = window (runFixed w s d) n)
   rw [a,b] at u
   exact congrArg (fun z => (z.occurrence () (0,())).2.2) u
 
+/-- A compatible input prefix has exactly the designated finite word. -/
+theorem observed_eq {b : Bool} (h : Agrees w n b) :
+    observed w n = observed (stream 1 b) n := by
+  induction n with
+  | zero => rfl
+  | succ i ih =>
+    rw [observed,observed,ih (fun j g => h j (by omega)),h i (by omega)]
+
 /-- Prefix completion transfers a budget from the promised continuation
 without assuming that this particular stream never deviates. -/
 theorem compile (p : Plans s n) (a : p.plan w = window (runFixed w s d) n) :
@@ -83,12 +91,7 @@ theorem compile (p : Plans s n) (a : p.plan w = window (runFixed w s d) n) :
   obtain ⟨e,g,c⟩ := p.legal (stream 1 b)
   have u := same_tag p a g (by omega) (h 0 (by omega))
   subst e
-  have j : observed w i = observed (stream 1 b) i := by
-    clear l z
-    induction i with
-    | zero => rfl
-    | succ i ih =>
-      rw [observed,observed,ih (fun k f => h k (by omega)),h i (by omega)]
+  have j := observed_eq h
   have y := c b rfl i l
   rw [charge] at y
   rw [j]; omega
