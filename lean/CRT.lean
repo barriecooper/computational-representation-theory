@@ -131,6 +131,9 @@ public import CRT.Algebraic.Deformation.FinalProduct
 public import CRT.Algebraic.Deformation.FinalProductClosure
 public import CRT.Algebraic.Deformation.ForestResponse
 public import CRT.Algebraic.Deformation.FourthTangent
+public import CRT.Algebraic.Observation.Multiplicity
+public import CRT.Algebraic.Observation.CharacterBound
+public import CRT.Algebraic.Observation.Sharp
 public import CRT.Algebraic.Deformation.GainBound
 public import CRT.Algebraic.Deformation.Gluing
 public import CRT.Algebraic.Deformation.HigherResponse

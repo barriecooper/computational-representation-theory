@@ -51,3 +51,5 @@ Mathlib.Combinatorics.Nullstellensatz
 Mathlib.Analysis.Calculus.Deriv.Slope
 Mathlib.LinearAlgebra.Isomorphisms
 Mathlib.Order.KonigLemma
+Mathlib.RepresentationTheory.Character
+Mathlib.RepresentationTheory.Maschke
