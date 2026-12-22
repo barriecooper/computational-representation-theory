@@ -30,6 +30,7 @@ public import CRT.Representations.Feedback.SiteCover
 public import CRT.Representations.Feedback.History
 public import CRT.Representations.Feedback.HistoryBudget
 public import CRT.Representations.Feedback.HistoryPolicy
+public import CRT.Representations.Feedback.Safety
 public import CRT.Representations.Morphisms.AffineDegree
 public import CRT.Representations.Morphisms.AffineSigns
 public import CRT.Representations.Morphisms.ParityKernel
