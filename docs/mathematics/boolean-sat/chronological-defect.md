@@ -194,10 +194,11 @@ P(l,m)=(H+b+l)(K+c+m),\qquad
 Call them $P_0,P_1,P_2$. Output $u,v,w$ and the two differences below, displayed modulo affine terms. Repeated factors reduce by idempotence.
 
 ```math
-\begin{aligned}
-P_1+P_0 &\equiv yz+xa+b(x+y+z+a)+c(z+a),\\
-P_2+P_0 &\equiv xz+xa+ya+bx+c(x+a).
-\end{aligned}
+P_1+P_0 \equiv yz+xa+b(x+y+z+a)+c(z+a).
+```
+
+```math
+P_2+P_0 \equiv xz+xa+ya+bx+c(x+a).
 ```
 
 The mixed terms give two independent directions beyond the prefix. The target $T$ has dimension five. Its only nonzero wedges are the first three. Thus five gates cannot suffice even chronologically by `tight_iff` in [Frontier](../../../lean/CRT/Boolean/Quadratic/Frontier.lean).
