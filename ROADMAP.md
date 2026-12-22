@@ -14,6 +14,8 @@
 
 [Issue #322](https://github.com/barriecooper/computational-representation-theory/issues/322) compares [harmonic classes under restriction](docs/mathematics/incidence/relative-hodge.md). The kernel-to-cokernel derivative predicts a punctured rank gain. The fixed-metric variational limits now cover first order and tangential second order. The ordered comparison takes orthonormal Gram eigenframes as data. Uniform subdivision is separate.
 
+[#389](https://github.com/barriecooper/computational-representation-theory/issues/389) compares [infinite histories and causal policies](docs/mathematics/incidence/feedback.md#beyond-one-window). Finite branching extends safe windows. A single fixed default has a sharp preview penalty. Effective selection from viable successor data remains open.
+
 [#386](https://github.com/barriecooper/computational-representation-theory/issues/386) identifies the [shared correction class](docs/mathematics/incidence/common-sections.md#what-individual-tests-miss). Its tied coordinate is one. Only the diagonal image governs binary test agreement, leaving generation and global cost separate.
 
 [Issue #320](https://github.com/barriecooper/computational-representation-theory/issues/320) tests [common sections](docs/mathematics/incidence/common-sections.md). Reachable observations force splitting. Internal observations with tied gains separate individual from joint lifting even after restoring internal equations. Whether a computational model forces these ties remains open. The orbit construction deliberately chooses them and unrestricted gains split. The Boolean whole-prefix and primary size-ten tests remain deferred.

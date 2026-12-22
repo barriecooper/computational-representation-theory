@@ -179,6 +179,10 @@ The actual triple restrictions compose and their alternating sum kills patch dif
 
 Issue #225 uses the actual quotient and expanded presentations for the Boolean controls, the shared event observer for each delayed tick, and the existing ranked path weighting for comparison. The topical record gives the checked statements, hypotheses, and paper arguments. The second checkpoint adds an end-to-end expanded toggle, singular and periodic integer matrix controls, and a complex cancellation control. The third checkpoint checks a tagged varying-input expansion, the slit transition of actual quadratic branches, and the contrast between regularity and attraction. The checkpoint PRs carry the revision-specific verification commands and timings. [Feedback evidence](../mathematics/incidence/feedback.md) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/225)
 
+### Infinite temporal witnesses
+
+[#389](https://github.com/barriecooper/computational-representation-theory/issues/389) checks [complete prefix reconstruction, safe levels and causal policies](../mathematics/incidence/feedback.md#beyond-one-window) in Lean. The countdown loses finite branching at the first choice. Two tagged streams separate individual feasibility from one policy at depth three. The sharp fixed-default regret proof covers every horizon. Running `python3 docs/mathematics/incidence/preview-check.py` checks only the reduced game, exhaustively for 66 length pairs through ten ticks.
+
 ### Compositional witness continuation
 
 | Checked comparison | Semantic and hypothesis review | Controls and remaining scope |

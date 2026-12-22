@@ -27,6 +27,9 @@ public import CRT.Representations.Feedback.Replica
 public import CRT.Representations.Feedback.DiagonalShift
 public import CRT.Representations.Feedback.OwnerCost
 public import CRT.Representations.Feedback.SiteCover
+public import CRT.Representations.Feedback.History
+public import CRT.Representations.Feedback.HistoryBudget
+public import CRT.Representations.Feedback.HistoryPolicy
 public import CRT.Representations.Morphisms.AffineDegree
 public import CRT.Representations.Morphisms.AffineSigns
 public import CRT.Representations.Morphisms.ParityKernel
@@ -344,6 +347,8 @@ public import CRT.Examples.Feedback.CompositionControls
 public import CRT.Examples.Feedback.SharedToggle
 public import CRT.Examples.Feedback.Switching
 public import CRT.Examples.Feedback.Continuation
+public import CRT.Examples.Feedback.Preview
+public import CRT.Examples.Feedback.PreviewStream
 public import CRT.Algebraic.Deformation.Lifting.Ranked
 public import CRT.Algebraic.Deformation.Lifting.QuadraticComparison
 public import CRT.Algebraic.Geometry.Results.ActualChartDescent
