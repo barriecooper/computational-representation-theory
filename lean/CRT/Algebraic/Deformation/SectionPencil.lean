@@ -14,26 +14,33 @@ open LinearMap
 /-- Coordinates x, y, z, u, v, t in that order. -/
 abbrev Space := Fin 6 → ℂ
 
+/-- Read the quotient coordinate t. -/
 def π : Space →ₗ[ℂ] ℂ := proj 5
 
+/-- Write x and y+t into the two output coordinates. -/
 def P : Module.End ℂ Space where
   toFun x := ![0,0,0,x 0,x 1 + x 5,0]
   map_add' x y := by ext i; fin_cases i <;> simp; ring
   map_smul' c x := by ext i; fin_cases i <;> simp [mul_add]
 
+/-- Write y and z into the two output coordinates. -/
 def Q : Module.End ℂ Space where
   toFun x := ![0,0,0,x 1,x 2,0]
   map_add' x y := by ext i; fin_cases i <;> simp
   map_smul' c x := by ext i; fin_cases i <;> simp
 
+/-- Order the pencil generators with P first. -/
 def op : Bool → Module.End ℂ Space
   | false => P
   | true => Q
 
+/-- Couple each generator to the zero quotient endomorphism. -/
 def pair (i : Bool) : Pair ℂ Space ℂ := (op i,0)
 
+/-- Both generators land in the projection kernel. -/
 theorem kills (i : Bool) (x : Space) : π (op i x) = 0 := by cases i <;> rfl
 
+/-- Every product of two generators vanishes. -/
 theorem square_zero (i j : Bool) (x : Space) : op i (op j x) = 0 := by
   cases i <;> cases j <;> ext k <;> fin_cases k <;> simp [op,P,Q]
 
@@ -81,8 +88,10 @@ This includes a=b=0 and a=0 separately without dividing by a. -/
 def vector (a b : ℂ) : Space :=
   if b = 0 then ![0,-1,0,0,0,1] else ![0,0,-a/b,0,0,1]
 
+/-- The selected vector lifts the quotient unit. -/
 theorem unit (a b : ℂ) : π (vector a b) = 1 := by unfold vector; split <;> rfl
 
+/-- The selected lift solves its pencil equation. -/
 theorem annihilate (a b : ℂ) : a • P (vector a b) + b • Q (vector a b) = 0 := by
   by_cases h : b = 0
   · subst b
@@ -93,6 +102,7 @@ theorem annihilate (a b : ℂ) : a • P (vector a b) + b • Q (vector a b) = 0
     field_simp
     ring
 
+/-- Each generated expression has a section of its own. -/
 theorem separate : Separate π pair := by
   intro g h
   obtain ⟨c,a,b,u,v⟩ := normal g h
@@ -109,6 +119,7 @@ theorem certificate (x : Space) : P x 4 - Q x 3 = π x := by
   change x 1 + x 5 - x 1 = x 5
   abel
 
+/-- The row certificate excludes a common section. -/
 theorem nonsplit : ¬ Common π pair := by
   rintro ⟨s,r,c⟩
   have p : P (s 1) = 0 := (c false 1).trans (map_zero s)

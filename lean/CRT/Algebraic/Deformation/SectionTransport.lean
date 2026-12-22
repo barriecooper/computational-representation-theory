@@ -26,6 +26,7 @@ structure Bridge (π : E →ₗ[K] Q) (a : I → Pair K E Q)
 namespace Bridge
 variable (e : Bridge π a p b)
 
+/-- Reverse the equivalences and both intertwining squares. -/
 def symm : Bridge p b π a where
   mid := e.mid.symm
   base := e.base.symm
@@ -33,14 +34,17 @@ def symm : Bridge p b π a where
   top i x := by apply e.mid.injective; simp [← e.top]
   bottom i x := by apply e.base.injective; simp [← e.bottom]
 
+/-- Transport a candidate section by the middle and base equivalences. -/
 def push (s : Q →ₗ[K] E) : W →ₗ[K] V :=
   e.mid.toLinearMap.comp (s.comp e.base.symm.toLinearMap)
 
+/-- Transport preserves the right inverse equation. -/
 theorem section_push {s : Q →ₗ[K] E} (h : ∀ q, π (s q) = q) (w : W) :
     p (e.push s w) = w := by
   obtain ⟨q,rfl⟩ := e.base.surjective w
   simp [push,e.proj,h]
 
+/-- Transport preserves intertwining for corresponding pairs. -/
 theorem commutes_push {s : Q →ₗ[K] E} {x : Pair K E Q} {y : Pair K V W}
     (m : ∀ u, y.1 (e.mid u) = e.mid (x.1 u))
     (n : ∀ u, y.2 (e.base u) = e.base (x.2 u)) (c : Commutes x s) :
@@ -50,6 +54,7 @@ theorem commutes_push {s : Q →ₗ[K] E} {x : Pair K E Q} {y : Pair K V W}
   simp [push,n,m,c q]
 
 include e in
+/-- Transport one section for the entire family. -/
 theorem common (h : Common π a) : Common p b := by
   obtain ⟨s,r,c⟩ := h
   exact ⟨e.push s,e.section_push r,fun i => e.commutes_push (e.top i) (e.bottom i) (c i)⟩
@@ -78,6 +83,7 @@ theorem expression (y : Pair K V W) (h : y ∈ Algebra.adjoin K (Set.range b)) :
       fun u => (congrArg l.2 (s u)).trans (n _)⟩
 
 include e in
+/-- Transport individual sections for all generated expressions. -/
 theorem separate (h : Separate π a) : Separate p b := by
   intro y hy
   obtain ⟨x,hx,m,n⟩ := e.expression y hy
@@ -107,6 +113,7 @@ def staged (f : I → Filtered A D F) :
   left i n := ((f i).tail_map n).symm
   right i x := (f i).initial_map x
 
+/-- A finite group action on the complex state space kills the staged obstruction. -/
 theorem staged_group [Group I] [Fintype I] (f : I → Filtered A D F)
     (ρ : I →* Module.End ℂ X) (a : ∀ i, (f i).initial.state = ρ i) :
     (staged f).obstruction = 0 := by
