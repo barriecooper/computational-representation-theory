@@ -50,3 +50,4 @@ Mathlib.Tactic.NoncommRing
 Mathlib.Combinatorics.Nullstellensatz
 Mathlib.Analysis.Calculus.Deriv.Slope
 Mathlib.LinearAlgebra.Isomorphisms
+Mathlib.Order.KonigLemma
