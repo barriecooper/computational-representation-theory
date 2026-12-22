@@ -352,6 +352,9 @@ public import CRT.Examples.Feedback.Continuation
 public import CRT.Examples.Feedback.Preview
 public import CRT.Examples.Feedback.PreviewStream
 public import CRT.Examples.Feedback.ToggleSafety
+public import CRT.Examples.Feedback.ToggleMonitor
+public import CRT.Examples.Feedback.TogglePolicy
+public import CRT.Examples.Feedback.ToggleService
 public import CRT.Algebraic.Deformation.Lifting.Ranked
 public import CRT.Algebraic.Deformation.Lifting.QuadraticComparison
 public import CRT.Algebraic.Geometry.Results.ActualChartDescent
