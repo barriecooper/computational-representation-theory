@@ -260,6 +260,7 @@ public import CRT.Boolean.Quadratic.Polarization
 public import CRT.Boolean.Quadratic.Frontier
 public import CRT.Boolean.Quadratic.Anchor
 public import CRT.Boolean.Quadratic.PrefixCover
+public import CRT.Boolean.Quadratic.QuadraticTests
 public import CRT.Boolean.Quadratic.Separation
 public import CRT.SAT.Bounded.Core
 public import CRT.SAT.Bounded.Cost
