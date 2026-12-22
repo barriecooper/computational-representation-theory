@@ -153,5 +153,28 @@ theorem treePins (h : P.Hom Q f) (cover : Q.Covers r)
     · rintro i j link _ rfl
       exact ⟨_,rfl,e i j link⟩
 
+/-- With proposed domains D, exact feasibility is equivalent to retaining
+nonempty subdomains E with forward support. The original domains may
+contain dead choices. A solution itself supplies singleton subdomains. -/
+theorem pruning (h : P.Hom Q f) (cover : Q.Covers r)
+    (tree : Tables.Tree (fun i => Q.orbit (r i)) edge Set.univ)
+    (valid : ∀ i x, D i x → P.LocalPin f ok (r i) x) :
+    (∃ s, P.Section Q f ok s ∧ ∀ i, D i (s (r i))) ↔
+      ∃ E : I → S → Prop, (∀ i x, E i x → D i x) ∧ (∀ i, ∃ x, E i x) ∧
+        ∀ i j, edge i j → ∀ x, E i x → ∃ y, E j y ∧ P.CompatibleStarts f x y := by
+  constructor
+  · rintro ⟨s,g,p⟩
+    refine ⟨fun i x => s (r i) = x,?_,fun i => ⟨_,rfl⟩,?_⟩
+    · rintro i _ rfl
+      exact p i
+    · have a := (treePins h cover tree (s ∘ r) (fun i => valid i _ (p i))).mp
+        ⟨s,g,fun _ => rfl⟩
+      rintro i j e _ rfl
+      exact ⟨_,rfl,a i j e⟩
+  · rintro ⟨E,sub,live,support⟩
+    obtain ⟨s,g,b⟩ := supportedSection h cover tree
+      (fun i x m => valid i x (sub i x m)) live support
+    exact ⟨s,g,fun i => sub i _ (b i)⟩
+
 end ChargedRunner
 end Incidence

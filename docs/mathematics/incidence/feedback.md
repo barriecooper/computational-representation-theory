@@ -474,6 +474,50 @@ Keep an eligible subset that covers the base and is closed under every legal ste
 
 For a positive number of phases, rotate by one at unit price and always show the same observation. There is one residual. Closure under rotation forces every phase, so `phasePrice` requires exactly as many states as phases, with one phase the positive control. This is a fixed-implementation requirement. A bijective renaming preserves it. Choosing afresh after each step or adding a paid reset changes the permitted updates. A new observation or fee requires checking the residuals again. An unrestricted implementation could simply run the one-state quotient.
 
+### Can several roots share one implementation?
+
+Three callers start at different visible roots. Each can take one unit-price step to the same visible stop. Behind the interface the first caller can finish at concrete stop $a$ or $b$, the second at $b$ or $c$, the third at $a$ or $c$. A concrete start fixes its destination. Which states must stay?
+
+| Root | Allowed stops | One retained start | Its successor |
+| --- | --- | --- | --- |
+| 1 | a, b | (1, b) | b |
+| 2 | b, c | (2, b) | b |
+| 3 | a, c | (3, a) | a |
+
+Each separate orbit costs two states. The displayed choice costs **five** together. Four would require one stop acceptable to all three callers. No such stop exists. Yet any pair can agree, using a different colour for each pair. Replace the last row by $a,b$ and everyone can choose $b$. The minimum drops to four with the same row sizes and step charges.
+
+#### What exactly is minimised?
+
+Fix an exact projection $f$ from a concrete runner to a base runner. Let the forward regions of roots $r_i$ cover the required base. Write $R(x)$ for the concrete endpoints of all successful words, including the empty word. Before running, choose one concrete start $x_i$ above each root whose **whole** orbit is eligible. The [prediction](https://github.com/barriecooper/computational-representation-theory/issues/375#issuecomment-7945258980) is now the [MultiRoot](../../../lean/CRT/Representations/Feedback/MultiRoot.lean) theorem `multiMinimum`. The retained state count is
+
+```math
+\min_{(x_i)}\left|\bigcup_i R(x_i)\right|.
+```
+
+Every closed covering subset contains such a union. Pick the starts inside it and use closure for every successful path. Conversely the union is closed and eligible by state-local licensing. It covers the base because each path lifts from the chosen start with the **same charge**. Rejection is reflected too. This is a minimum union of representatives with an entire orbit as each candidate. Cycles, repeated roots and overlapping images cause no problem. With one root this is `rootMinimum`. An empty covering family forces an empty base and has optimum zero. A root with no wholly eligible lift makes the instance infeasible. The finite concrete carrier suffices for the proof even if the indexing family is infinite.
+
+A **section** asks more. Two paths reaching the same base state must end at the same concrete representative, even if they started at different roots or paid different totals. This is exactly injectivity of projection on the chosen union (`pinnedFamily`). Inverting there recovers every legal step, observation and fee. For a finite base, some section exists exactly when the minimum equals the base cardinality (`exactSize`). Ordinary deterministic residual minimisation identifies indistinguishable states but need not supply that inverse.
+
+The resulting finite constraint problem has one variable per root. Keep locally coherent lifts by checking all endpoints within a region. Equivalently use the earlier word test on that reachable subrunner, or one route per state with every edge checked. Then compare the forced representatives on intersections. These are diagonal and off-diagonal cases of `CompatibleStarts`. For a finite alphabet with decidable steps, equality and eligibility, finite exploration suffices. The Lean minimum and choice of paths are classical.
+
+#### Which overlap tests suffice?
+
+[RootTree](../../../lean/CRT/Representations/Feedback/RootTree.lean) builds actual tables on the base regions using [JoinTree](../../../lean/CRT/Representations/Morphisms/JoinTree.lean). A table row is identified by its root pin. Its key on an intersection lists the concrete representatives forced there. When adding a region to a join tree, its intersection with all preceding regions must lie inside its parent. Thus matching the parent protects every previous choice. For fixed locally coherent pins, `treePins` proves that checking the tree links suffices.
+
+For variable choices, a different witness for each edge can fail. Make root 1 the centre of a two-leaf star. Every bag contains the stop and each visible root occurs only once, so running intersection holds. Root 1 must choose $b$ to match root 2 and $a$ to match root 3. Neither parent choice has support towards both children.
+
+In the classical join-tree test for constraint satisfaction, discard unsupported rows. Here `pruning` proves that a section respecting proposed local domains exists exactly when they contain **nonempty subdomains** in which every surviving parent choice has a compatible surviving choice in each child. Mutual support suffices. Forward support in attachment order is enough to build one assignment. Conversely a solution gives singleton domains. For finite tables, processing children before parents and removing each parent row missing a child partner preserves every solution, since its selected rows support one another. This last algorithmic observation is a paper consequence. The signed table theorem has additional distribution hypotheses. The section proof uses its attachment operation and needs no weights. None of this makes the union objective additive.
+
+#### What does the colour construction measure?
+
+[ColourRunner](../../../lean/CRT/Representations/Feedback/ColourRunner.lean) implements any nonempty finite family of nonempty rows $S_i$ over a finite palette $A$. The observation names the visible root or the stop. Distinct observations differ on the empty word. The exact projection `exactMap` makes every future agree within a fibre, including rejection at the stop. Thus the fibres really are charged residual classes. Natural prices cancel, though this direction uses only the given exact map. An unused terminal colour is an unreachable concrete state with the same stop behaviour. It may be omitted. The visible stop is reached from any root.
+
+For $m$ rows there are $m+1$ base states, $m$ legal base edges and one letter. The concrete table has $\sum_i |S_i|$ legal edges, one per allowed root-colour incidence, and that many states plus $|A|$ terminal copies. With all states eligible, keeping at most $m+k$ states is equivalent to a hitting set of size at most $k$ (`within`). The forced terminal colours meet every row. Conversely choose an incident colour from the hitting set in each row and retain the union. So `optimum` adds the minimum hypergraph transversal size to $m$, and `common` tests whether a single colour lies in every row. [ColourControls](../../../lean/CRT/Representations/Feedback/ColourControls.lean) checks both examples above. An [independent subset enumeration](../../evidence/2026-12-22-multi-root.md) tests all 343 ordered triples on three colours.
+
+This prices states in one fixed implementation. Allowing transitions to be rewired could merge terminals. Observing the colour or charging distinct first steps can change the residual classes. A global constraint on combinations of retained states could invalidate closure under unions. No complexity classification, bit count or execution-time bound follows. Which restrictions on an implemented diagram make the union optimum easier to compute even when no section exists?
+
+Search the [generated reference](https://barriecooper.github.io/computational-representation-theory/) for **minimum union of eligible orbits**, then inspect `ChargedRunner.multiMinimum`, `ChargedRunner.pruning` and `ColourRunner.within`.
+
 ### When must the choice be linear?
 
 For total linear generators and fixed per-letter fees, the [linear comparison](../../../lean/CRT/Representations/Feedback/LinearLift.lean) uses the stable kernel $K$ of all future readouts. The exact sequence is

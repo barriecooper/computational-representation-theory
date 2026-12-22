@@ -95,7 +95,11 @@ research proposal. These tests follow the [researcher's priorities](https://gith
    prove the prediction with cancellation for issued increments. Erasure
    can preserve a sum while changing price. A branch permission can
    distinguish equal squares. Linear packets can require full dimension
-   for just two behaviours.
+   for just two behaviours. In a fixed implementation with state-local
+   eligibility, [several roots](../mathematics/incidence/feedback.md#can-several-roots-share-one-implementation)
+   minimise the union of eligible concrete orbits. Coherent reconstruction
+   additionally requires agreement on shared endpoints. A depth-one
+   family realises the minimum hitting-set price plus one state per root.
 4. **Price the pivot.** Predict linear many rational checks suffice by
    validating only against the first nonzero pivot, rejecting the all-zero
    case. Compare to the all-pairs validator on inconsistent readings too.
