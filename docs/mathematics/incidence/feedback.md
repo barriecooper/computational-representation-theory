@@ -321,7 +321,46 @@ Dividing by the lower bound leaves excess at most $7(\sqrt{k}+1)/k$, which tends
 
 For the existing [time expansion](../../../lean/CRT/Representations/Feedback/TimeExpansion.lean), use the prefix inclusion as the diagram map. When each earlier chart maps inside a later parent, `SiteCover.prefix_frame` recovers the same complete earlier frame. Naturality covers every retained bank as well, including the initial bank at zero ticks. This complements the [two-window seam](../../../lean/CRT/Representations/Feedback/TemporalSplit.lean).
 
-An infinite history needs choices compatible under **all** prefix restrictions. Nonempty finite fibres alone can fail, for example when an initial natural number must strictly decrease at each tick. A coherent family would define each finite position consistently. Uniform cost bounds and a causal rule choosing outputs without future inputs are further requirements. Which ownership and licensing rules let compatible prefix plans keep a uniform comparison as the horizon grows?
+Fix a slice, readouts, an initial bank and two streams of requested inputs and outputs. An $n$-tick [window](../../../lean/CRT/Representations/Feedback/History.lean) retains the entire expanded assignment. It has $n+1$ banks, all indexed ports and every occurrence tag. The terminal bank is free. Demanding a particular terminal bank at each horizon would require proving that earlier cuts satisfy those demands too.
+
+Restriction is the earlier component of splitting. Identity and composition include zero ticks. To recover a history, take bank $i$ at depth $i$ and frame $i$ at depth $i+1$. Agreement under cuts supplies both boundary equations. The two round trips recover assignments and histories, even when a visible trace admits many tags.
+
+For matching charts, join each level first. By naturality, pulling back from any admissible parents gives the same earlier data exactly when joined assignments agree under restriction. Injectivity of joining makes successive parent choices immaterial. Two charts which disagree on a shared occurrence cannot both restrict from a single assignment, even if every state and readout agrees.
+
+#### Budgets on every prefix
+
+Let $L_n$ license complete assignments and suppose licences survive restriction. Write $p|_m$ for the earlier assignment, $c_m$ for its bill and $b_m$ for the envelope. [HistoryBudget](../../../lean/CRT/Representations/Feedback/HistoryBudget.lean) uses the following safe levels.
+
+```math
+S_n=\{p\in L_n : \forall m\le n,\ c_m(p|_m)\le b_m\}.
+```
+
+There is a single licensed history within the envelope exactly when every safe level is inhabited, provided each safe assignment has only finitely many safe one-step extensions. The initial bank fixes the root. A sufficient branching test counts successor banks paired with **complete** next ticks at the current bank. The cut and that pair determine the extension. Dead ends are allowed. Mathlib’s König lemma supplies a coherent branch, and `chart_compact` transfers the test to matching charts.
+
+A fixed root alone does not suffice. In `Countdown` the first tick chooses an arbitrary natural number, then the counter decreases by one until exhausted. Starting at $n$ suffices for depth $n$, but the choice at depth one bounds the length of any coherent branch. Only the first extension fibre is infinite.
+
+An endpoint check suffices precisely when the endpoint-qualified levels are restriction-stable. For example a nondecreasing accumulated charge and constant cap suffice. For a constant cap $c$, let $r_n$ be the minimum over licensed assignments of the largest bill on any prefix through $n$. Under the branching hypothesis, $c$ works exactly when each minimum exists and $r_n\le c$ for all $n$. Thus empty levels and unbounded minima both preclude a finite threshold. When the minima exist and are bounded and branching holds at their supremum, that supremum is the least working cap. This last deduction uses the order on natural numbers. Zero ticks still incur the initial bank charge in the runner below.
+
+#### Paying for a preview
+
+In the [tagged toggle](../../../lean/CRT/Examples/Feedback/Preview.lean) install one default for free. The instruction stream applies that default and appends a negation on a miss. Both defaults compute the same update. Replaying $n$ inputs costs $2n+1$ plus misses, counting each issued instruction and each bank once. The empty word costs one. `price_iff` reconstructs a full assignment and uses the locked path to force the same price for every legal witness. Switching belongs to a different policy.
+
+Choose after seeing the first $k$ bits of an $n$-bit word, with $0\le k\le n$. The deterministic selector may know both lengths. Replay the preview too, with no charge for looking ahead or buffering. Subtract the best fixed bill for that word. Then `paid_minimax` gives
+
+```math
+\min_{\text{selectors}}\max_{|w|=n}\mathrm{regret}(w)
+=\max(0,n-2\lceil k/2\rceil).
+```
+
+The common charges cancel. A majority default hits at least $\lceil k/2\rceil$ times on the prefix. In the worst case every remaining bit opposes it. Conversely balance the prefix as closely as possible. Whichever default the selector installs has at most that many prefix hits, and the entire suffix can oppose it. Ties can go either way. At zero preview the price of ignorance is $n$, at one bit it is $\max(0,n-2)$ and at full preview it is zero. For example, at six ticks the values in order are 6, 4, 4, 2, 2, 0, 0. [Replay the reduced game](preview-check.py) with Python 3. It groups all words through length ten by observed prefix and checks 66 pairs. Lean establishes the connection to actual witnesses.
+
+#### One history or one policy?
+
+Take two [streams](../../../lean/CRT/Examples/Feedback/PreviewStream.lean) beginning with $k$ holds and continuing with opposite constant tails. Each separately admits one coherent tagged execution with at most $k$ misses at **every** horizon. A horizon-independent selector sees the same prefix. Fix the tail opposite its choice once. After $t$ more ticks the selector has at least $t$ misses while the comparator has at most $k$. Thus one fixed stream defeats every excess bound. The finite lower bound allows the adversarial word to change with the horizon.
+
+With one initial hold followed by toggles, the cheapest one-tick assignment records hold. Every cheapest three-tick assignment records toggle there. The cut fails the earlier optimum even though the visible state agrees. In the two-stream comparison a budget of one miss already forces contradictory first tags at depth three. The test licence imposes this budget only on those two streams, while requiring locked executions on all streams.
+
+For a finite inhabited input alphabet, [HistoryPolicy](../../../lean/CRT/Representations/Feedback/HistoryPolicy.lean) requires one legal assignment per branch with the **same complete restriction** on every shared input prefix. Stability and finite licensed branching make each stream’s licensed level finite. One representative continuation per finite word then identifies the whole policy tree. König applied to these trees gives a causal history rule exactly when such trees exist at every depth. Pointwise existence fails this stronger test in `no_policy`. A causal rule may see the current request. More than one bit of initial preview allows future information. Classical branch existence supplies neither a computable selector nor bounded memory. No buffer, randomised policy or arbitrary runner optimum is claimed.
 
 ## How much must a receiver remember?
 
