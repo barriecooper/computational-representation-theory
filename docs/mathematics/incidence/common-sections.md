@@ -2,6 +2,8 @@
 
 For the [successive defect sequence](interface-defect.md#which-decompositions-respect-the-action), even testing **every element** of the action algebra misses a joint obstruction. Where the observer looks is decisive. Ordered rooted substitutions force a split for reachable observations. Internal observations allow failure on the very same ports once gains are tied.
 
+For a computational application, [charged residuals](feedback.md#when-must-the-choice-be-linear) give an exact sequence whose common section selects one concrete state per residual, linearly in quotient coordinates.
+
 ## One correction for the family
 
 Write $0→N→E→Q→0$ for an exact sequence over a field, with inclusion $j$, projection $p$ and compatible generator actions $N_i,E_i,Q_i$. Choose a linear section $s$. Define

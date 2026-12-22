@@ -444,6 +444,48 @@ In the [quadratic coordinates](../../../lean/CRT/Analytic/Feedback/QuadraticBran
 
 Search the generated reference for **finite separating word bound** to inspect `ChargedRunner.finite_test`, then `LinearMessage.repair` for the extra stability hypothesis. An open transfer question is how to lift charged packets back to actual diagrams when eligibility depends on hidden witnesses.
 
+## Can one representative follow every path?
+
+A one-site copy gate stores a word and a Boolean occurrence tag. The word has just one possible value. Each tick costs one and flips the tag. You can run any requested word from either tag. Can you pick **one** assignment for the sole residual and keep using that choice after every tick?
+
+No. The empty word leaves the tag alone. One tick reaches the same residual with the opposite tag. Either initial choice fails. The [checked control](../../../lean/CRT/Representations/Feedback/LiftControls.lean) applies the update through [OwnerCost.recurrence](../../../lean/CRT/Representations/Feedback/OwnerCost.lean), retaining the vertex value and satisfying both port equations. Changing the update to keep the tag permits a section with the same observations and charges. Even then, choosing a constant representative cannot recover an arbitrary supplied tag.
+
+### A test at the root
+
+Let $f$ be an exact surjection from a concrete machine to its base. Every legal base word lifts from **each** state in the starting fibre. The concrete endpoint projects to the requested endpoint, with the same total and final observation, including observer memory exposed by the runner. Rejection agrees too. This is the deterministic word argument, with partial steps and charges accumulated in order. The issued-charge cancellation premise in [core_hom](../../../lean/CRT/Representations/Feedback/ChargedImage.lean) establishes exactness for the residual projection. Once given exactness, lifting needs no cancellation.
+
+A set section picks one representative in every fibre. A coherent section also lands in eligible states and carries each legal edge to the prescribed representative at its target. Missing edges and observations follow from exactness. Eligibility tests states. Include any relevant history in those states. Leaving eligibility invalidates the choice and cannot disable a base action.
+
+Fix a base root reaching every required state. Search **joint path consistency** in the reference for [ChargedRunner.criterion](../../../lean/CRT/Representations/Feedback/ChargedLift.lean). Choose one root lift $x$ **before** considering the words. Write $R(x)$ for all its successful endpoints. A section through that lift exists exactly when
+
+```math
+R(x)\subseteq E,\qquad f|_{R(x)}\text{ is injective},
+```
+
+where $E$ is the eligible set. Every reached base state then has precisely one representative in the orbit. Taking it defines the unique pinned section. Conversely every step of a section forces the chosen endpoint, even along words with different prices. This is ordinary equivariance under legal transports. Invertibility is unnecessary.
+
+For a finite base and alphabet choose one reaching word per state. Transport the candidate, check the root pin and eligibility, then check **every** legal edge against its chosen target, including the price. The theorem `certificate` gives the same answer for any such routes. A failed lift eliminates only that candidate. This is a mathematical test. Executing it needs enumerations and decidable checks. Without a global root, apply it to reachable regions and require agreement on their overlaps before combining choices.
+
+Checking cycles alone misses the [merging fork](../../../lean/CRT/Representations/Feedback/LiftControls.lean). Two letters cost one and two. Both lead from the visible start to a terminal state, writing their respective bits. The terminal rejects both letters. The empty observation distinguishes start and terminal, and no choice of initial bit makes the two written bits agree. The graph has no directed cycle.
+
+### How much state must stay?
+
+Keep an eligible subset that covers the base and is closed under every legal step. [Retained](../../../lean/CRT/Representations/Feedback/Retained.lean) counts its concrete states. On finite carriers a minimum exists exactly when such a subset exists. Its lower bound is the base size. Equality forces one state per fibre, hence a section. Conversely the image of a section attains the bound. In the rooted case every feasible subset contains the orbit of a root representative. Every wholly eligible such orbit covers the base and is closed. Thus `rootMinimum` minimises orbit size over eligible orbits, with no numerical answer in the infeasible case.
+
+For a positive number of phases, rotate by one at unit price and always show the same observation. There is one residual. Closure under rotation forces every phase, so `phasePrice` requires exactly as many states as phases, with one phase the positive control. This is a fixed-implementation requirement. A bijective renaming preserves it. Choosing afresh after each step or adding a paid reset changes the permitted updates. A new observation or fee requires checking the residuals again. An unrestricted implementation could simply run the one-state quotient.
+
+### When must the choice be linear?
+
+For total linear generators and fixed per-letter fees, the [linear comparison](../../../lean/CRT/Representations/Feedback/LinearLift.lean) uses the stable kernel $K$ of all future readouts. The exact sequence is
+
+```math
+0\longrightarrow K\longrightarrow V\longrightarrow V/K\longrightarrow 0.
+```
+
+The kernel carries restricted generators and the quotient carries `advance`. By `ordinary` the cosets are precisely the charged residual fibres. The bijection `residualEquiv` respects steps and observations. In these coordinates a linear coherent lift is a linear right inverse intertwining every generator. With unrestricted eligibility, `coreLinear` identifies its existence with vanishing of the [common-section defect](common-sections.md#one-correction-for-the-family). This imposes no vector space structure on optional answers. A nonzero class alone does not exclude nonlinear sections. Preimage choices and initial linear splittings here are classical.
+
+[Matching assignments](#which-data-have-to-agree) glue already compatible data. [Prefix replacement](#when-is-it-safe-to-discard-a-prefix) can choose a different completion per request. [Probe reconstruction](probe-reconstruction.md) tests compatible maps. Here one representative must satisfy all transition equations simultaneously. Hidden state count, vector-space dimension, transmitted bits and execution charges are distinct. Effective search with history-dependent licences beyond a specified state model remains open.
+
 ## What must cross a time boundary
 
 The [temporal comparison](https://github.com/barriecooper/computational-representation-theory/issues/225#issuecomment-7614497782) splits whole assignments. A deterministic trace forgets occurrence tags, so reversing it needs witnesses. Can the time copies be assembled by a canonical syntax pushout with the same assignments and charges? The [independent replay construction](https://github.com/barriecooper/computational-representation-theory/issues/229#issuecomment-7614498315) still reads baseline registers and slots. Determine when supplied input variations alone suffice for the downstream variation, with an inverse comparison on the retained witness data. [Forgetting histories](semantic-descent.md#which-histories-can-be-forgotten) tests a specified projection. It does not construct this interface.
