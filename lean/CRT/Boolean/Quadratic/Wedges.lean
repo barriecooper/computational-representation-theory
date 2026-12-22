@@ -16,6 +16,7 @@ namespace Incidence.BooleanQuadratic
 open Module Submodule
 variable {V : Type} [AddCommGroup V] [Module F V]
 
+/-- Doubling any vector over the binary field gives zero. -/
 theorem twice (x : V) : x+x = 0 := by
   simpa [add_smul] using congrArg (fun c : F => c • x) (CharTwo.add_self_eq_zero (1 : F))
 
