@@ -48,7 +48,8 @@ theorem cubic_clear (x y z c : Dual F V) (g d e : F) :
   rw [h, map_add, affine_of_linear, add_zero, map_add, pol_mul, map_smul]
 
 omit [Module F V] in
-private theorem drop_anchor {B : Space V} {t : V → F} (bad : ¬ Quad t)
+/-- A high direction cannot contribute to a quadratic readout over a low store. -/
+theorem drop_anchor {B : Space V} {t : V → F} (bad : ¬ Quad t)
     (low : B ≤ additive V) (u : V → F) (h : pol u ∈ push B t)
     (q : Quad u) : pol u ∈ B := by
   obtain ⟨v,m,c,rfl⟩ := (readout B t u).mp h

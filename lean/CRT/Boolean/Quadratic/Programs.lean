@@ -11,6 +11,7 @@ namespace Incidence.BooleanQuadratic
 open Module Submodule
 variable {V : Type} [AddCommGroup V]
 
+/-- Stores of polar tables, forgetting precisely the free affine corrections. -/
 abbrev Space (V : Type) := Submodule F (V → V → F)
 
 /-- One chronological AND extends the available observation space. -/

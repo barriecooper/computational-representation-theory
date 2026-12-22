@@ -138,7 +138,7 @@ since the high coefficient must be one. Intersecting these sets leaves 2380, 256
 $$
 (x+y+z)a,\quad (x+z)(a+b),\quad (x+y)(a+c).
 $$
-Adding the first to each of the others recovers the two differences modulo the prefix. The core has dimension five and internal wedge span dimension three, so five parallel gates cannot suffice by saturation. This proves failure of necessity of the operand-local condition on an actual trace, with matching cost six. A simulation using the whole prefix can exploit the separate summands of $K$. A general simulation remains open.
+Adding the first to each of the others recovers the two differences modulo the prefix. The core has dimension five and internal wedge span dimension three, so five parallel gates cannot suffice by saturation. This proves failure of necessity of the operand-local condition on an actual trace, with matching cost six. A simulation using the whole prefix can exploit the separate summands of $K$. Whether such a simulation always works for a single factor-free cubic direction remains open.
 
 Run `python3 docs/mathematics/boolean-sat/anchor-check.py`. This ordinary Python check uses all 64 rows, all ordered linear pairs including zero, and no symmetry pruning. It tests factor-freeness by fourth differences and computes the core and its internal wedges by finite spans. It concerns one store only.
 
@@ -158,7 +158,64 @@ for complementary forms $a,b,c$ and bits $h,k$. Hence the quartic is simple, $lm
 $$
 l(b+G)+m(c+F)+(1+h+k)lm.
 $$
-Thus for a nonsimple quartic and a single operand pencil the reference product is a common anchor for all high products. Quadratic products use the earlier quadratic lemma. This yields same-budget simulation under that pencil hypothesis. Different pencils and the independent-offset simple quartic case still need analysis. The quartic alone cannot fix the lower terms or guarantee availability of either operand.
+Thus for a nonsimple quartic and a single operand pencil the reference product is a common anchor for all high products. Quadratic products use the earlier quadratic lemma. This yields same-budget simulation under that pencil hypothesis. This left different pencils and the independent-offset simple quartic case for the next test. The quartic alone cannot fix the lower terms or guarantee availability of either operand.
+
+## Six chronological gates versus seven parallel
+
+[Issue #377](https://github.com/barriecooper/computational-representation-theory/issues/377) answers the whole-prefix question negatively. The **finite certificate** below even rules out replacing the prefix. The general comparison and rejection rule are checked in Lean. The specific truth tables and counts are Python evidence.
+
+### What the cover buys
+
+Use [Feedback](../../../lean/CRT/Boolean/Quadratic/Feedback.lean) first. For finite binary inputs, defect at most one suffices for `one_defect_normal` to eliminate high operands while retaining the store and cost. For quadratic targets within one gate of their dimension, `one_spare_iff` supplies that reduction by dimension counting. Higher defect is outside this argument. [Restricted closure](../../../lean/CRT/Boolean/Quadratic/RestrictedClosure.lean) tests reachability in a proposed store. The order of availability is additional information beyond final containment.
+
+Take the actual low prefix before first departure, flattened at its original cost $n$ by `Trace.flatten`. Write $U$ for its polar space and $h$ for the first high product. By `unique_residue` every later high product $p$ has its residue. Thus $p+h$ is quadratic by `residue_eq`. In [PrefixCover](../../../lean/CRT/Boolean/Quadratic/PrefixCover.lean), `Block` records the successive licensed operands and stores, counting $m$ high products including the first and $r$ other products. Start at the prefix, using the high constructor on the first departure. Each later step uses the high or low constructor according to its residue. `Block.trace` charges $n+m+r$.
+
+Let $D$ span the polar tables of the differences from $h$. All pairwise differences follow by XOR (`pair_recovery`). By `prefixCover_iff`, covering the image of $D$ modulo $U$ by one list of $m$ projected wedges is equivalent to recovering every difference from the prefix and one parallel bank of that length. Indeed the inverse image of the projected bank is its span plus $U$. Polarization forgets precisely affine corrections. Zero gates pad shorter lists, repeated or dependent demands require no new choices, and gates shared across readouts are charged once.
+
+Choose the bank once for the whole witness. Its inputs are free, so it can precede **every** subsequent use. `Block.parallel` maintains containment of the old store in the new store plus the formal direction $h$. A high step is already covered modulo that direction. A quadratic operand cannot use the direction by `drop_anchor`, so even a low step consuming earlier cancellations can be appended and flattened for one gate. This inductively preserves the quadratic core after each step. No high register has to be computed. The total cost is preserved, with no claim about matching each intermediate budget. The iff concerns recovering all differences from the bank alone. A particular final readout may need fewer, and an interleaved algorithm could use later low gates too.
+
+### Why a change of pencil matters
+
+For split symbols $xy,za$ on independent coordinates, write the reference operands as $xy+b,za+c$ with arbitrary linear remainders. The cubic test forces $l$ in the span of $z,a$ and $m$ in the span of $x,y$ since the two sets of possible triples are disjoint. Then $lza$ and $mxy$ are multiples of the prefix products by Boolean reduction. Modulo these products the difference is $(b+l)(c+m)+bc$. Thus one wedge per product including the reference works simultaneously for every such block over a prefix containing both symbols. Operand constants contribute only old wires. This paper argument covers arbitrary repetitions and interleaving under the stated prefix hypothesis.
+
+Now take six independent bits $x,y,z,a,b,c$. Store three ANDs and form two free XORs.
+
+```math
+u=x(y+z),\quad v=(x+a)z,\quad w=ay,\qquad H=u+v,\quad K=u+w.
+```
+
+Here all three nonzero pencil members have rank four. The quartic is still $xyza$. Store the following three products in order. Both operands are already free over the prefix.
+
+```math
+P(l,m)=(H+b+l)(K+c+m),\qquad
+(l,m)=(0,0),\ (z+a,x+y+z+a),\ (x+a,x).
+```
+
+Call them $P_0,P_1,P_2$. Output $u,v,w$ and the two differences below, displayed modulo affine terms. Repeated factors reduce by idempotence.
+
+```math
+P_1+P_0 \equiv yz+xa+b(x+y+z+a)+c(z+a).
+```
+
+```math
+P_2+P_0 \equiv xz+xa+ya+bx+c(x+a).
+```
+
+The mixed terms give two independent directions beyond the prefix. The target $T$ has dimension five. Its only nonzero wedges are the first three. Thus five gates cannot suffice even chronologically by `tight_iff` in [Frontier](../../../lean/CRT/Boolean/Quadratic/Frontier.lean).
+
+**Why every six-gate parallel presentation fails.** A generating list must contain some wedge outside $T$. Its span must then equal the six-dimensional extension of $T$ by that wedge. This is `no_parallel_extension`, independent of the original prefix. Of the 648 outside wedges, 376 give extensions whose internal wedges generate just 16 elements and 272 give extensions whose internal wedges generate 32. Two outside wedges give the same extension exactly when their sum lies in $T$. Counting each extension once gives 267 and 124 respectively, or 391 distinct extensions. None generates all 64 elements. [Independent review](https://github.com/barriecooper/computational-representation-theory/pull/378#pullrequestreview-6461686404) reproduced the finite separation. Kernel certification of the specific example remains open. Conversely retain the prefix and add four parallel gates.
+
+```math
+(y+z)(x+a),\quad (x+y+b+c)(z+a+b),\quad (x+a+b)(x+c),\quad bc.
+```
+
+Their combined span contains $T$. The chronological minimum is six and the parallel minimum seven. In particular the three high gates cannot be replaced by three projected wedges. The prefix has no intervening low gate to complicate this failure.
+
+### Replay and limits
+
+Run `python3 docs/mathematics/boolean-sat/anchor-check.py` and `python3 docs/mathematics/boolean-sat/prefix-check.py`. The [second check](prefix-check.py) verifies the earlier cubic replacement and all four extra offset settings per product. It computes Boolean differences by summing over submasks on all 64 inputs. For each displayed pencil it tests all 256 ordered offsets on the four support coordinates with fixed remainders $b,c$. Each gives 16 legal choices. The common translates of the wedge set modulo the respective prefixes number 64 and zero **counting lifts within the prefix**. Losing a translate alone would not exclude an arbitrary cover.
+
+For the second pencil fix the displayed reference. All 15 pairs with it pass. The third triple in increasing truth-table combination order fails, ending the search. No symmetry pruning or minimality across pencils is assumed. Among the 516 projected wedges, 268 are alone in their coset modulo the two differences and 248 occur in pairs. Only zero lies in the difference plane. A covering three-space would need three independent wedges outside that plane in one coset. The separate unrestricted check above enumerates all 4096 ordered linear products before deduplication and tests extensions directly. Constants vanish on polarization. The next verification question is to certify the finite premises in Lean. The least possible output dimension and the extent of such gaps remain open here.
 
 ## Targeted controls
 

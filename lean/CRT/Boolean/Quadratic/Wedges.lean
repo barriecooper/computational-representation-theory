@@ -45,6 +45,7 @@ theorem affine_parts {f : V → F} (h : pol f = 0) :
 /-- Exterior product in characteristic two, evaluated on two vectors. -/
 def wedge (l r : Dual F V) (x y : V) := l x * r y + l y * r x
 
+/-- Operand constants disappear under polarization of an affine product. -/
 theorem wedge_product (l r : Dual F V) (c d : F) :
     pol (fun x => (l x+c)*(r x+d)) = wedge l r := by
   funext x y
@@ -52,6 +53,7 @@ theorem wedge_product (l r : Dual F V) (c d : F) :
   exact (show ∀ a b u v c d : F,
     (a+b+c)*(u+v+d)+(a+c)*(u+d)+(b+c)*(v+d)+c*d = a*v+b*u by decide) _ _ _ _ _ _
 
+/-- A product of linear forms realizes its binary wedge. -/
 theorem pol_mul (l r : Dual F V) : pol (⇑l * ⇑r) = wedge l r := by
   simpa [Pi.mul_def] using wedge_product l r 0 0
 
@@ -67,6 +69,7 @@ inductive Wedges : ℕ → Space V → Prop
   | cons {n S} (prev : Wedges n S) (l r : Dual F V) :
       Wedges (n+1) (S ⊔ span F {wedge l r})
 
+/-- Exact parallel cost equals the length of a wedge presentation. -/
 theorem parallel_iff {n : ℕ} {S : Space V} : Trace true n S ↔ Wedges n S := by
   constructor
   · intro h
