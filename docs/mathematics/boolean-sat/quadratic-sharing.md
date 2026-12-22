@@ -81,6 +81,20 @@ Changing representatives adds a value with a simultaneous lift. Conversely any r
 
 The full system on at most four inputs has at most one four-subset. Thus the [five-coordinate plane](chronological-defect.md#full-system-disagreement-on-five-inputs) is minimal in input count and target dimension for disagreement of these tests. This paper deduction concerns tests of an extension, independent of circuit minimality.
 
+### Which discrepancies occur on the diagonal?
+
+For arbitrary fields use $A-C$ in the translated kernel. On common values put $d(w)=[x-y]$ whenever $Ax=w=Cy$. By the [two-row calculation](../incidence/common-sections.md#what-individual-tests-miss) this is linear, and it vanishes just when one input lifts both copies. The first arrow takes the class of $x$ to that of $Ax$.
+
+```math
+\frac{A^{-1}(\mathrm{im}\,C)}{\ker A+\ker(A-C)}
+\cong \frac{\mathrm{im}\,A\cap\mathrm{im}\,C}{A(\ker(A-C))}
+\cong \mathrm{im}\,d \subseteq X/(\ker A+\ker C).
+```
+
+Here $X$ is the common source. In the binary setting subtraction equals addition, so [binary_apply](../../../lean/CRT/Boolean/Quadratic/CorrectionGap.lean) computes the original `gapEquiv` followed by the diagonal embedding. Spanning of the two homogeneous kernels forces agreement without a dimension bound. The five-input full system therefore has a proper sum. Conversely two coordinate inclusions of the same binary line into the plane have zero kernels and only zero in the common image. Agreement can miss an entire discrepancy dimension.
+
+These comparisons concern the tests on a fixed presentation. Agreement alone certifies neither generation nor minimum cost over presentations. The [four-coordinate example and classification question](https://github.com/barriecooper/computational-representation-theory/issues/383#issuecomment-7957732408) about both tests vanishing despite failure of generation remain a parked **paper lead**.
+
 ## Small budgets and examples (paper deductions)
 
 **Through three ANDs, arbitrary input dimension (independent illustration of a classical case).** The scalar and dimension-tight theorems leave only three gates and $d=2$ in this argument. Mirwald–Schnorr Theorem 4.6 already covers this case without an AND budget restriction. Discard redundant gates. If the third is the first nonquadratic register, the quadratic part of the store is exactly the first two classes. Otherwise suppose the second register $t$ is nonquadratic. Write the first product as $z=ab$ and the next as

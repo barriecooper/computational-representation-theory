@@ -18,6 +18,33 @@ For the paired algebra generated inside $\mathrm{End}(E)×\mathrm{End}(Q)$, the 
 $d(ab)=N(a)d(b)+d(a)Q(b)$.
 It already respects every relation in that algebra. Under a commuting map of sequences $(n,m,r)$ the errors $nd$ and $d'r$ differ by the mixed boundary of the factor of $ms-s'r$ through $j'$. This includes changes of basis. Over the complex numbers with finite-dimensional kernel, separate splitting is equivalent to depth reflection for each generated element. Its section then works for all polynomials in that element.
 
+## What individual tests miss
+
+For rows $D_i:X→Y_i$, put $D'x=(D_i x)_i$ with codomain restricted to the product of the images. [Correction](../../../lean/CRT/Algebraic/Deformation/Correction.lean) identifies the following exact sequence at the first two nonzero terms.
+
+```math
+0\longrightarrow
+\frac{\prod_i\mathrm{im}\,D_i}{\mathrm{im}\,D'}
+\longrightarrow
+\frac{\prod_i Y_i}{\mathrm{im}\,D}
+\longrightarrow
+\prod_i (Y_i/\mathrm{im}\,D_i).
+```
+
+Inclusion forgets the range witnesses. If the tuple becomes a joint image, the same input works in every restricted range, proving injectivity. Conversely a tuple mapping to zero has exactly the range memberships needed to refine it. Its refined class vanishes precisely when one input produces the tuple. No finite index set, dimension bound or simultaneous choice of row sections is needed. Lean uses noncomputable quotient equivalences and classical choice where needed to recover witnesses. Empty and singleton systems have zero gap. Pairwise solutions need not glue for three rows, as shown by $x=0$, $y=0$, $x+y=1$.
+
+For two rows $A,C$ even with different targets, put $L=\ker A+\ker C$. Send $x$ to the class of $(Ax,0)$. Subtracting the joint image of $y$ reduces $(Ax,Cy)$ to this form with input $x-y$. The kernel consists exactly of sums of elements of the two kernels. Thus the inverse sends a feasible pair to $[x-y]$ in $X/L$. Changing either lift changes the difference by an element of $L$. Spanning solves **every** feasible pair. One prescribed pair only needs its difference in $L$. In finite dimension the gap has dimension $\dim X-\dim L$.
+
+For sections take $X=\mathrm{Hom}(Q,N)$ and solve $D_i x_i=d_i$. The corrected section is $s-jx_i$, explaining the sign. Conversely every intertwining lift factors this way by exactness. Under this generatorwise hypothesis, `Sequence.image` identifies the refined class with the original obstruction under inclusion. Injectivity transfers independence of the initial section and the common-section vanishing criterion.
+
+Testing every generated pair separately is stronger. On the projection $(x,t)↦t$ take $(x,0)$ and $(t-x,0)$ as generator outputs with zero quotient actions. Each generator is diagonalisable and admits a lift, respectively $(0,t)$ and $(t,t)$. Their sum sends every lift of one to $(1,0)$. In [CorrectionAlgebra](../../../lean/CRT/Algebraic/Deformation/CorrectionAlgebra.lean) induced kernel actions use projection compatibility throughout the algebra. Restriction to generators reflects vanishing for realised errors because one intertwiner extends to sums and products. Arbitrary cokernel data can disappear. A tuple supported at the identity with identity value survives there since every boundary at the identity is zero.
+
+### The tied scalar
+
+In the pencil below evaluate corrections at one. The first homogeneous row forces $x=y=0$, the second $y=z=0$. Their sum is exactly the hyperplane $y=0$ since the remaining coordinates can be allocated independently. The first error at a lift of one has second output $y+1$, while the second has first output $y$. Hence the discrepancy coordinate is **one**. This computes the full one-dimensional quotient and its marked element.
+
+A `Bridge` between exact sequences determines a kernel equivalence by including, transporting in the middle and factoring through the other kernel. Conjugating corrections with that equivalence and the inverse base map carries the homogeneous sum and the marked class together. [OrbitCorrection](../../../lean/CRT/Algebraic/Deformation/OrbitCorrection.lean) transports the scalar to tied gains and the class through elimination. Free gains give zero for their own datum. For a finite group acting by representations on the middle and base with compatible projection and order nonzero in the field, averaging gives zero as well. The square-zero pencil operators cannot represent group elements on this nonzero space.
+
 ### Comparison with extensions (paper argument)
 
 Fix a presentation $A=k⟨X_i⟩/J$ and endpoint modules. In coordinates $N⊕Q$ use triangular generator matrices with diagonal blocks $N_i,Q_i$ and upper right block $d_i$. Multiplication gives the product rule above, uniquely extending the assignment to words and then linearly. Such matrices define an extension over $A$ exactly when the upper right block vanishes on $J$, since the diagonal blocks already do. Checking relation generators suffices by the product rule. Every boundary passes this test by conjugation of the diagonal action.
