@@ -138,7 +138,7 @@ since the high coefficient must be one. Intersecting these sets leaves 2380, 256
 $$
 (x+y+z)a,\quad (x+z)(a+b),\quad (x+y)(a+c).
 $$
-Adding the first to each of the others recovers the two differences modulo the prefix. The core has dimension five and internal wedge span dimension three, so five parallel gates cannot suffice by saturation. This proves failure of necessity of the operand-local condition on an actual trace, with matching cost six. A simulation using the whole prefix can exploit the separate summands of $K$. A general simulation remains open.
+Adding the first to each of the others recovers the two differences modulo the prefix. The core has dimension five and internal wedge span dimension three, so five parallel gates cannot suffice by saturation. This proves failure of necessity of the operand-local condition on an actual trace, with matching cost six. A simulation using the whole prefix can exploit the separate summands of $K$. Whether such a simulation always works for a single factor-free cubic direction remains open.
 
 Run `python3 docs/mathematics/boolean-sat/anchor-check.py`. This ordinary Python check uses all 64 rows, all ordered linear pairs including zero, and no symmetry pruning. It tests factor-freeness by fourth differences and computes the core and its internal wedges by finite spans. It concerns one store only.
 
@@ -203,7 +203,7 @@ P_2+P_0 \equiv xz+xa+ya+bx+c(x+a).
 
 The mixed terms give two independent directions beyond the prefix. The target $T$ has dimension five. Its only nonzero wedges are the first three. Thus five gates cannot suffice even chronologically by `tight_iff` in [Frontier](../../../lean/CRT/Boolean/Quadratic/Frontier.lean).
 
-**Why every six-gate parallel presentation fails.** A generating list must contain some wedge outside $T$. Its span must then equal the six-dimensional extension of $T$ by that wedge. This is `no_parallel_extension`, independent of the original prefix. Of the 652 wedges including zero, 648 are outside. For 376 the internal wedges of the extension generate just 16 elements, and for 272 they generate 32. None generates all 64. Conversely retain the prefix and add four parallel gates.
+**Why every six-gate parallel presentation fails.** A generating list must contain some wedge outside $T$. Its span must then equal the six-dimensional extension of $T$ by that wedge. This is `no_parallel_extension`, independent of the original prefix. Of the 648 outside wedges, 376 give extensions whose internal wedges generate just 16 elements and 272 give extensions whose internal wedges generate 32. Two outside wedges give the same extension exactly when their sum lies in $T$. Counting each extension once gives 267 and 124 respectively, or 391 distinct extensions. None generates all 64 elements. [Independent review](https://github.com/barriecooper/computational-representation-theory/pull/378#pullrequestreview-6461686404) reproduced the finite separation. Kernel certification of the specific example remains open. Conversely retain the prefix and add four parallel gates.
 
 ```math
 (y+z)(x+a),\quad (x+y+b+c)(z+a+b),\quad (x+a+b)(x+c),\quad bc.
