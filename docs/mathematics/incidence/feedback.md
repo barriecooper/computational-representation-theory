@@ -362,6 +362,54 @@ With one initial hold followed by toggles, the cheapest one-tick assignment reco
 
 For a finite inhabited input alphabet, [HistoryPolicy](../../../lean/CRT/Representations/Feedback/HistoryPolicy.lean) requires one legal assignment per branch with the **same complete restriction** on every shared input prefix. Stability and finite licensed branching make each stream’s licensed level finite. One representative continuation per finite word then identifies the whole policy tree. König applied to these trees gives a causal history rule exactly when such trees exist at every depth. Pointwise existence fails this stronger test in `no_policy`. A causal rule may see the current request. More than one bit of initial preview allows future information. Classical branch existence supplies neither a computable selector nor bounded memory. No buffer, randomised policy or arbitrary runner optimum is claimed.
 
+### Computing a safe response
+
+Suppose a request arrives before we choose the next complete response. Which commitments must we remember to keep serving **every** possible next request? The [finite solver](../../../lean/CRT/Representations/Feedback/Safety.lean) uses the classical safety-game predecessor, dual to the reachability attractor. For background see Grädel, Thomas and Wilke (eds.), *Automata, Logics, and Infinite Games*, LNCS 2500. The transfer here concerns the labels, assignments and licences preserved by the computation.
+
+List all states and inputs. Each response row lists exactly the legal action and successor pairs. Unsafe moves are absent. Start with every state and retain a state when every input has a response returning to the preceding set.
+
+```math
+V_0=S,\qquad
+V_{n+1}=\{s : \forall i\;\exists (a,t)\in R(s,i),\ t\in V_n\}.
+```
+
+An empty row fails at the first tick. An empty input alphabet makes every test vacuous. A rule takes the past inputs and the current input. It commits before learning any later input. `survival` identifies membership at depth $n$ with service by such a rule through $n$ ticks. Monotonicity gives descent, so with $N=|S|$ there are at most $N$ strict decreases. The solver takes $V_N$ as the winning region. Comparing $V_{N+1}$ with $V_N$ verifies stability even in the last possible case.
+
+* A winning **state** admits indefinite service even against arbitrary requests. The first legal row entry returning to the region defines one positional **policy**. `selected` proves the property of that actual return. Store the region once and call `pick` with the current state and input to implement it. A successful lookup on just one input does not certify that the state wins.
+* A rejected state returns its first failure depth $d+1$ and a forcing input. It survives exactly the horizons through $d$. Every reply to this input has failure depth at most $d$. At depth one the forcing row is empty. After observing the reply the adversary may need to choose a different input on each branch.
+
+**Source-level cost.** For $M$ listed inputs and $E$ response entries across all state and listed-input pairs, one round scans at most $NM$ rows and $E$ entries. Short-circuiting may save work. Finite sets here support list-like membership scans of up to $N$ state comparisons per entry. Account separately for constructing rows, comparing states and building filtered sets. The winning computation makes $N$ rounds. One cached selector call searches one row. The diagnostic `counter` recomputes earlier regions as it tests increasing depths, up to $N(N-1)/2$ predecessor rounds plus at most $N$ single-state challenges. The example `respond` passes the winning expression directly and promises no cross-call caching. The summary constructor scans representatives to form each queried row. These are bounds on source operations, without a native timing or constant-time table assumption.
+
+### When a summary invents a win
+
+For a state projection $q$ and label comparison $l$, take the union over concrete representatives at the **same input**.
+
+```math
+\bar R(u,i)=\{(l(a),q(t)) : q(s)=u,\ (a,t)\in R(s,i)\}.
+```
+
+[SafetyMap](../../../lean/CRT/Representations/Feedback/SafetyMap.lean) proves that every surviving representative projects to a survivor. A chosen policy may still disagree across representatives. For reflection of viability it suffices to realise the selected winning responses at all representatives of winning blocks. To preserve every depth, one sufficient condition is that each representative realise every listed abstract response, including its projected successor. For the union construction this is equivalent to equality of projected response sets within each block. `resolve` searches the current concrete row. `refineRule` lifts a specified history-dependent rule while retaining the actual representative. It does not choose a global section as in the [deterministic charged lifting problem](#can-one-representative-follow-every-path).
+
+In the [toggle monitor](../../../lean/CRT/Examples/Feedback/ToggleSafety.lean) the first request installs one bit permanently. Test streams start with a hold and then repeat one bit. The phase P follows the first hold. Z and T denote continuing holds and toggles respectively. X means neither test stream remains possible. The last two digits record installation and active misses. In X only the counter resets. The visible bank can be updated independently from the initial bit and requests.
+
+| Representation | Survivor counts through first equality | Initial result |
+| --- | --- | --- |
+| All reachable monitor states | 8, 6, 5, 4, 4 | First failure at depth three |
+| Forget the installation and hide action tags | 6, 5, 5 | Wins |
+| Keep T01 and T11 separate, merge X00 and X10 | Same survival depths as their concrete representatives | First failure at depth three |
+
+After a hold the adversary can send another hold if the chosen default was toggle, or two toggles if it was hold. Every **fixed** word can instead be served with the second bit known ahead of time. The projected selector goes from the root through P0 to T on hold then toggle. It borrows the next toggle loop from T11. The actual representative T01 has already missed once and cannot switch. Both implementations would give the same visible output. With the tags hidden the two released states can simulate each other, although a concrete lifter still needs the installed bit to emit the correct tag. Keeping tags visible would separate these too. `coarsest` proves minimal splitting among refinements satisfying the full lifting condition. It gives no minimum-memory theorem for winning alone.
+
+### Compiling the two stream promises
+
+The original licence caps misses only on **entire** designated streams. The [monitor invariant](../../../lean/CRT/Examples/Feedback/ToggleMonitor.lean) enforces one miss on each prefix still compatible with either stream. This strengthens pointwise legality. For hold, toggle, toggle, hold, then holds forever, the original promise is inactive. A hold default would already fail the monitor on tick three.
+
+For [shared policies](../../../lean/CRT/Examples/Feedback/TogglePolicy.lean) the monitor is exact. Extend each compatible prefix to its designated stream. Equal complete restrictions give the same first installed occurrence whenever the prefix is nonempty. Locking keeps that tag, and the common input word fixes its instruction count. Transfer the bill back from the designated stream. The empty prefix has no tag and costs one bank. Conversely every monitored run meets the original promise. The input history determines all visible banks, and the installation supplies the remaining occurrence data.
+
+Search for **complete licensed policy feasibility** in the reference. [Monitor.exact_depth](../../../lean/CRT/Examples/Feedback/ToggleService.lean) identifies root survival with a single policy tree at every depth. One direction varies the next input while keeping the entire past, using deterministic successors at a fixed tag. The other takes the selected first response and extends it using the remaining-depth sets. After two holds with hold installed, Z00 wins. `positive` restores the actual selected frames for arbitrary continuations and checks the licensed bill. Executing a toggle from a false bank in Z00 and X10 returns output true in both cases, with opposite occurrence tags.
+
+Run `python3 docs/mathematics/incidence/safety-check.py` for the [independent reachable-state calculation](safety-check.py). The Lean examples evaluate both certificates and actual frames. The finite game requires explicit rows and a sufficient monitor. Arbitrary stream-dependent licences in `causal_iff` need not supply one.
+
 ## How much must a receiver remember?
 
 A receiver sees the first coordinate of a state $(u,v)$. Tomorrow the state shifts to $(v,v)$, plus a publicly known forcing vector. Can we send just one field element today?
