@@ -278,6 +278,47 @@ Run `python3 docs/mathematics/boolean-sat/anchor-check.py` and `python3 docs/mat
 
 For the second pencil fix the displayed reference. All 15 pairs with it pass. The third triple in increasing truth-table combination order fails, ending the search. No symmetry pruning or minimality across pencils is assumed. Among the 516 projected wedges, 268 are alone in their coset modulo the two differences and 248 occur in pairs. Only zero lies in the difference plane. A covering three-space would need three independent wedges outside that plane in one coset. The separate unrestricted check above enumerates all 4096 ordered linear products before deduplication and tests extensions directly. Constants vanish on polarization. The least possible output dimension and the extent of such gaps remain open here.
 
+## Full-system disagreement on five inputs
+
+The [simultaneous-lift criterion](quadratic-sharing.md#measuring-disagreement-by-simultaneous-lifts) clarifies the preceding six-input evidence. With all fifteen equations, the images meet only at zero in 235 extensions. In the other 156 their single common nonzero value has a simultaneous lift. This last property is target-specific finite evidence from [the replay](translated-check.py).
+
+For a contrasting example, write $ij$ for the wedge of input coordinates $i,j$. In [FiveGap](../../../lean/CRT/Boolean/Quadratic/FiveGap.lean) take
+
+```math
+u=04+13+23,\qquad v=02+04+34,\qquad T=\langle u,v\rangle,\qquad s=01.
+```
+
+The entries 13 and 02 separate the two coefficients, while 01 witnesses that $s$ is outside. Use every Pfaffian in order 0123, 0124, 0134, 0234, 1234. Theorems `complete` and `vanishes` justify coverage and necessity for arbitrary wedges. Write $a,b,c$ for the coordinate units at 0123, 0134, 0234. Direct evaluation gives the following table (`values`).
+
+| Target part | Internal value | Translated value |
+| --- | --- | --- |
+| $0$ | $0$ | $0$ |
+| $u$ | $b+c$ | $a+b+c$ |
+| $v$ | $c$ | $b+c$ |
+| $u+v$ | $a+c$ | $b+c$ |
+
+The target cross space is the line through $a+b+c$. Modulo this line, $A$ sends the two basis vectors to $a,a+b$ and $C$ sends them to $a,b$. The images agree, yet only $a$ among the nonzero values has a simultaneous lift. The whole kernel fills the plane while the separate kernel is the line through $u$. Before quotienting, the table leaves only zero and $s$ as possible wedges. Both occur. Thus `missing_lift` and `full_gap` certify codimensions **0, 1, 2** for the whole test, separate test and actual wedge span respectively.
+
+**A different gate changes the outcome.** The two Boolean outputs are the sums of square-free monomials indicated by $u,v$. Store three products in parallel.
+
+```math
+(x_0+x_3)x_4,\qquad (x_1+x_2+x_4)x_3,\qquad x_0x_2.
+```
+
+Adding the first to each of the others gives the two readouts exactly. Affine operations are free and each stored AND is charged once. The shared wedge $04+34$ lies outside the failed extension. Dimension excludes fewer than two gates and `tight_iff` excludes two even chronologically because the target contains no nonzero wedge. Hence `three_each` gives three in both modes. In contrast, the earlier six-versus-seven lower bound had to reject every outside choice.
+
+**Replay only.** Run `python3 docs/mathematics/boolean-sat/five-gap.py`. The [script](five-gap.py) polarises the readouts, checks all 1,024 ordered pairs of binary linear forms and groups 155 outside wedges into 127 extensions. It compares the kernel and span sets for every representative before counting.
+
+| Codimensions in the same order | Extensions |
+| --- | ---: |
+| (2, 2, 2) | 89 |
+| (1, 1, 1) | 24 |
+| (0, 1, 2) | 6 |
+| (1, 2, 2) | 6 |
+| (0, 0, 0) | 2 |
+
+The fourth row illustrates different row dimensions with the same rejection decision. No histogram is a hypothesis of the proof.
+
 ## Targeted controls
 
 Run `python3 docs/mathematics/boolean-sat/defect-check.py`. In the table $ij$ means $x_i x_j$. Each target has $d=3$ and $G=⟨12⟩$. The closure counts list dimensions two, three and four in order.

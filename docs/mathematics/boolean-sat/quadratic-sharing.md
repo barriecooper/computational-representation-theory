@@ -56,6 +56,31 @@ Internal generators lie in the first kernel. The target parts of the remaining g
 
 By `rows`, the annihilator of the kernel sum is exactly the intersection of the dual row spaces. A common nonzero row may use two different coefficient vectors. By `same`, insisting on the same coefficients recovers precisely the whole-extension test, since those coefficients must kill every mixed value. This compares linear tests for the supplied equations. Even a common kernel containing a point need not certify its decomposability. Only a generating bank gives a parallel upper bound, and a chronological witness separately needs legal earlier operands.
 
+### Measuring disagreement by simultaneous lifts
+
+[RowGap](../../../lean/CRT/Boolean/Quadratic/RowGap.lean) compares the two kernels inside the same target. Write $A=\delta_T$ and $C(t)=B(s,t)+J_T$ in the equation quotient, and put $R=A+C$. The target parts invisible to the whole test form $H$, and the separate kernels sum to $K$.
+
+```math
+H=A^{-1}(\mathrm{im}\,C),\qquad
+K=\ker A+\ker R=A^{-1}(A(\ker R)).
+```
+
+Indeed `whole_apply` uses the mixed values discarded in the larger quotient. For the second equality, two vectors with the same image under $A$ differ by an element of its kernel. On $\ker R$ the two maps coincide by binary addition. Consequently $K$ lies in $H$. As $Q(s)=0$, the whole test already vanishes on the extra line and the translated equation tests actual target parts. Replacing the outside zero by any other zero in its coset preserves $C$ by `representative`, since the change is a target cross term.
+
+**The missing lifts.** A common value may have one preimage under $A$ and a different one under $C$. It has a simultaneous lift precisely when it belongs to $A(\ker R)$. The isomorphism `gapEquiv` sends the class of $t$ to the class of $A(t)$.
+
+```math
+H/K\;\cong\;(\mathrm{im}\,A\cap\mathrm{im}\,C)/A(\ker R).
+```
+
+Changing representatives adds a value with a simultaneous lift. Conversely any representative mapping to such a value already lies in $K$. Every common value comes from some element of $H$, proving surjectivity. In finite dimensions the gap is the dimension of the intersection minus the dimension of the simultaneous values. By duality this is also the number of extra independent rows available with separate coefficients.
+
+* **Equal rows** occur exactly when all common values lift simultaneously (`agree`). In particular disjoint images suffice. If either map is zero the gap vanishes.
+* **Different decisions** require more. The whole test must be silent, so the image of $A$ lies in the image of $C$, and some internal value must lack a simultaneous lift (`silent_iff`). Both tests may reject despite unequal row dimensions.
+* **Binary lines** force agreement. In a target line the only nonzero input must serve both lifts. In a one-dimensional equation quotient take lifts of its unique nonzero value. If neither already works for both maps, each maps to zero under the other map, so their sum works (`line_source` and `line_target`).
+
+The full system on at most four inputs has at most one four-subset. Thus the [five-coordinate plane](chronological-defect.md#full-system-disagreement-on-five-inputs) is minimal in input count and target dimension for disagreement of these tests. This paper deduction concerns tests of an extension, independent of circuit minimality.
+
 ## Small budgets and examples (paper deductions)
 
 **Through three ANDs, arbitrary input dimension (independent illustration of a classical case).** The scalar and dimension-tight theorems leave only three gates and $d=2$ in this argument. Mirwald–Schnorr Theorem 4.6 already covers this case without an AND budget restriction. Discard redundant gates. If the third is the first nonquadratic register, the quadratic part of the store is exactly the first two classes. Otherwise suppose the second register $t$ is nonquadratic. Write the first product as $z=ab$ and the next as
