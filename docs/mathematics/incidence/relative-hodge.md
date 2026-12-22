@@ -87,7 +87,7 @@ The checked weighted projection gives the fitted output. Dividing the means by $
 
 For [common sections](common-sections.md), changing an extension may change both endpoints and boundary. Transfer requires a fixed comparison identifying the admissible lifts with a restriction. The orbit table allows sums. Equality-only simultaneous nonsplitting remains open.
 
-[Repair at a rank change](repair-budget.md) now tests the usable scale of the normal response and the effect of ties on actual gain banks. The spectral question below remains distinct.
+[Repair at a rank change](repair-budget.md) now tests the usable scale of the normal response and the effect of ties on actual gain banks. The spectral comparison below uses a separate variational argument.
 
 ## Source comparison and next test
 
@@ -97,4 +97,35 @@ These scope comparisons use the [original lead](https://github.com/barriecooper/
 * [Arnold, Falk and Winther](https://arxiv.org/abs/0906.4325) motivate bounded commuting projections onto subcomplexes. Fixing the entire observation space yields the explicit obstruction and approximate retraction above. Uniform estimates over discretizations would need uniform conditioning.
 * Compare Colin de Verdière’s [quadratic forms and spectra](https://smf.emath.fr/node/43207), [Lagrangian relations and minors](https://www-fourier.univ-grenoble-alpes.fr/~ycolver/All-Articles/98b.pdf) and the [invariant survey](https://homepages.cwi.nl/~lex/files/cdvsurvey_new2.pdf). Positive semidefinite incidence energies lack the single negative eigenvalue in the graph invariant. Arbitrary plane motion supplies neither the required off-diagonal sign pattern nor Strong Arnold transversality. The first derivative of $A(t)A(t)^*$ paired on old cokernel vectors vanishes by the product rule. The unsquared variation retains information.
 
-**Prediction for review.** In real time with orthonormal frames, test whether the positive singular values of $V$ give exactly the nonzero limiting ratios of emerging singular values to $|t|$. This would measure low eigenvalues after squaring. Arbitrary column rescaling can change singular values without changing a plane. The rank theorem alone gives no such asymptotic.
+## Which eigenvalues emerge?
+
+The [second-order budget law](repair-budget.md#what-if-the-first-normal-motion-vanishes) predicts a correction price from one normal operator. Can the same operator predict energy without choosing a target? Keep the input and output inner products fixed. Write $n=\dim X$, $r=\mathop{\mathrm{rank}} A$ and $K=\ker A$. Order the eigenvalues of the input Gram operator $F_t^*F_t$ **increasingly**, with repetitions, starting at one here. For $1\le k\le n-r$ the prediction at quadratic contact is
+
+```math
+\frac{\lambda_k(F_t^*F_t)}{t^4}\longrightarrow\lambda_k(W^*W),
+\qquad W=P(C-BGB)|_K.
+```
+
+Equivalently the singular values counted from the small end, divided by $t^2$, tend to those of $W$. In descending one-based order these are positions $r+1$ through $n$, paired with the descending list on $K$. Include forced zeros for a wide matrix. A zero coefficient can hide higher-order emergence. The remaining $r$ eigenvalues tend to the old positive cluster by continuity, a classical observation here. Use isometric frames when transferring this prediction to a moving plane. Rescaling columns changes the metric comparison even if the plane stays fixed.
+
+### What is checked?
+
+[SecondSpectrum](../../../lean/CRT/Algebraic/Deformation/Lifting/SecondSpectrum.lean) takes a trial space $Z$ of dimension $k$ admitting an injection into $K$. For each linear injection from $Z$ consider the bounds $b\ge0$ satisfying $\lVert Fx\rVert\le b\lVert x\rVert$ throughout its image. Take the infimum over those bounds and injections. This gives the kth smallest singular value. The same parametrisation works for both operators.
+
+* **Upper comparison.** Simultaneously lift each kernel vector $u$ to $u-tGBu-t^2GDu$ with $D=C-BGB$. Its image divided by $t^2$ tends to $Wu$. The lift tends to the inclusion, so strict slack in a trial bound survives on the whole unit sphere.
+* **Lower comparison.** Consider unit inputs with $F_tx=t^2y$ and bounded $y$. Any limiting pair satisfies $Ax=0$ and $Py=Wx$ by the projected identity. Compactness of the sphere times the closed output ball makes this uniform. Projection to $K$ therefore transports any sufficiently cheap trial space back with arbitrarily small slack. A strict norm bound forces the transported map to stay injective. The argument never subtracts an order-one error estimate from a tiny singular value.
+
+The limits `second_minmax` and `second_energy` need no spectral data. [OrderedEnergy](../../../lean/CRT/Algebraic/Deformation/Lifting/OrderedEnergy.lean) proves the identification in supplied ordered orthonormal eigenframes. The bottom $k$ vectors supply the upper bound. Every trial image meets the span from the kth vector upwards by dimension, giving the lower bound. `trailing` uses zero-based indices and requires no continuity of the chosen frames. Their existence is the classical finite-dimensional spectral theorem, external to this certificate. No simplicity assumption is needed.
+
+The [earlier prediction](https://github.com/barriecooper/computational-representation-theory/issues/322) also follows. For $A+sL_s$ with $L_s\to B$ the same singular levels divided by $|s|$ tend to those of $V=PB|_K$. The checked `first_minmax` applies the quadratic law separately to $s=t^2$ and $s=-t^2$. Opposite normal maps have identical trial bounds. This answers the fixed-family question and leaves uniform bounds over weighted subdivisions open.
+
+### Independent cycle check
+
+For the [marked gain cycle](repair-budget.md#a-forest-driving-a-gain-cycle) the predicted normal scalar is one half. With $s=\sqrt{1+t^2}$, `GainCycle.energy_check` proves directly
+
+```math
+(s+t)\left(\lVert F_tx\rVert^2-(s-1)^2\lVert x\rVert^2\right)
+=2\left((s+t)x_1-x_2\right)^2.
+```
+
+Thus the smallest energy on unit vectors is $(s-1)^2$, attained by normalising $(1,s+t)$ since $s+t$ is positive. Rationalising gives the ratio $1/(s+1)^2$ after division by $t^4$. This independent paper calculation agrees with the checked limit $1/4$ in `GainCycle.spectrum`. The squared operator is a quiver Laplacian because the rows actually compare transported sources with destinations. A general response map has no such interpretation without an incidence bridge.

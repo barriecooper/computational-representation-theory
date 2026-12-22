@@ -136,10 +136,56 @@ d_Q(y,R)^2=\|y_I\|^2+d_{Q_{I^c}}(y_{I^c},R)^2 .
 
 For observations $(s,ty)$ the moving-target theorem instead gives the answer at $(s,0)$, leaving only the strong residual in the limit. No rescaled next-order price follows. The [large-penalty comparison](folding-and-sections.md) imposes equalities by diverging weights and keeps track of normal reactions. Here equality arises from requiring a bounded strong response to an input of potentially diverging norm.
 
+## What if the first normal motion vanishes?
+
+Take the two rows $(1,t)$ and $(t,ct^2)$. Can a unit scaled budget repair the second coordinate? Today only the first coordinate responds. Starting with the hidden vector $(0,1)$ produces a first-coordinate error $t$. Subtract $t$ times the first input to cancel it. The second row now reads $(c-1)t^2$. Dropping the first reading before compensating would predict $c$ and reverse the answers at zero and one. [SecondCalibration](../../../lean/CRT/Examples/Representations/Unfolding/SecondCalibration.lean) proves the scalar and both limiting errors for target $(0,1)$ at radius $1/t^2$. They are zero for $c=0$ and one for $c=1$.
+
+Here is the rule tested in [#373](https://github.com/barriecooper/computational-representation-theory/issues/373). Keep both real inner product spaces finite dimensional and fixed. Take nonzero real times approaching zero from either side and write
+
+```math
+F_t=A+tB+t^2L_t,\qquad L_t\to C,\qquad B(K)\subseteq\mathop{\mathrm{im}} A.
+```
+
+Convergence is in operator norm. This absorbs any little-oh remainder of order two. The coefficient $C$ is half the ordinary second derivative when Taylor expansion applies. Let $G$ project onto the old image and invert there into the kernel complement. The same $K,P$ as above give
+
+```math
+D=C-BGB,\qquad W=PD|_K,\qquad
+\lim_{t\to0} d_{F_t}(y,R/t^2)=d_W(Py,R).
+```
+
+[SecondRepair](../../../lean/CRT/Algebraic/Deformation/Lifting/SecondRepair.lean) proves this for every fixed target and every $R\gt 0$ in `second_law`. Both minima are attained. Search the [reference](https://barriecooper.github.io/computational-representation-theory/) for **second-order budget law** to inspect the kernel inclusion and source.
+
+* **Recovery.** For a kernel vector $u$ of norm at most $R$, take $v=-GBu$ and $w=G(y-Du)$. Use $(u+tv+t^2w)/t^2$, multiplied by $R/\max(R,\lVert u+tv+t^2w\rVert)$. This factor tends to one even at saturation. The limiting residual is $Wu-Py$. Any other solution of $Av=-Bu$ differs by a kernel vector, so `compensation` gives the same projected coefficient.
+* **Lower bound.** For a minimiser $x$ put $z=t^2x$ and $f=F_tx$. Both stay bounded by feasibility and comparison with input zero. The exact identity `normal_identity` is
+
+```math
+Pf=P\bigl(Dz+(L_t-C)z+BG(tf-tL_tz)\bigr).
+```
+
+Indeed $PB=PBGA$ on all inputs by tangency. Also $Az$ tends to zero by the expansion. The old active gap bounds the distance from $z$ to its kernel projection, which is still feasible. Projection cannot increase the residual. These estimates compare directly in the original metrics. Treating near-identity elimination as isometric could change both budget and target.
+
+By `second_threshold` the limiting error vanishes precisely for $Py$ in the image of $W$ with shortest lift norm at most $R$. That norm is the least scaled cost, interpreted as an infimum over positive radii if zero. A missing direction has a positive residual floor since the image is closed. For zero kernel or $W=0$ the answer is $\lVert Py\rVert$, and for zero cokernel it is zero. The right limit as $R$ decreases to zero is $\lVert Py\rVert$ by `small_budget`. A literal zero input budget always costs $\lVert y\rVert$ in residual. Even zero limiting error need not give exact solutions. For instance the line spanned by $(1,t)$ approaches the first axis without containing its unit vector at nonzero times.
+
+The whole-kernel assumption matters. For scalar $F_t=t$ the base and direct quadratic term vanish. The naive quadratic rule predicts error one for target one, but input $1/t$ eventually fits and repairs exactly (`outside`). When only part of the normal map vanishes one must account for the already active first-order directions.
+
+### A forest driving a gain cycle
+
+[GainCycle](../../../lean/CRT/Examples/Representations/Unfolding/GainCycle.lean) has two independent unit-input square-forest roots. At common input one, `gains_apply` sends each external gain perturbation to itself, independently of the marked base parameter. Charge the Euclidean norm of these **two upstream slots**. The four edge ports receive repeated readings by `PortJet.copy` with endpoint labels from `AffineGraph.Graph`. Each vertex supplies one source and one destination. Copies cannot be perturbed independently. Fix the transports before choosing the perturbation. The two measured residuals are
+
+```math
+x_2-(1+t)x_1,\qquad x_1-(1-t)x_2 .
+```
+
+The bridge `ports` uses the eliminated program and `implemented` identifies its whole linear map with the jet. This is scalar gain incidence with unit edge metrics. Ordinary weighted incidence scales both endpoints together and kills constants at every time. The deletion test in [ContractedHodge](../../../lean/CRT/Algebraic/Affine/ContractedHodge.lean) relies on that distinction.
+
+Predict from the common unit mode $u=(1,1)/\sqrt{2}$. The old image is the difference line. A compensator for $(a,a)$ is $(-a,0)$, yielding $(a,0)$ at second order. Its projection is $(a,a)/2$. So both the graph and the marked computation should need scaled radius two for $u$. In fact `radius` gives limiting error $\max(0,1-R/2)$. The cycle product is $1-t^2$. Replacing the second transport by $1/(1+t)$ preserves both derivatives and makes the product one. Its additional second-order reading $(0,-a)$ cancels the projected motion. Now `inverse_radius` gives limiting error one at every positive scaled radius. The [independent energy check](relative-hodge.md#which-eigenvalues-emerge) tests the same coefficient without fitting a target.
+
+This is a statement about the prescribed program, ties and readout. Charging copied ports, choosing gains after seeing the requested correction or optimising over all presentations would change the problem.
+
 ## Relation to earlier work
 
-**Source limitation.** Both arXiv requests returned HTTP 403 on retry. The following comparison uses the [commission's description](https://github.com/barriecooper/computational-representation-theory/issues/326) and elementary matrix reasoning. The article text and its exact normalization still require direct checking. No priority claim or external theorem enters the Lean proofs.
+The [independent review of #329](https://github.com/barriecooper/computational-representation-theory/pull/329#issuecomment-7803163751) checked both sources after the [original retrieval failure](../../evidence/2026-12-17-repair-budget.md). Classical Schur elimination explains the indirect term. The proofs here test its effect on actual bounded inputs and observations. No priority claim or external perturbation theorem enters the Lean argument.
 
-For [Chen and Fang, Proposition 3.1(ii), equation (18)](https://arxiv.org/pdf/1812.02337), consider an $m$ by $n$ real matrix of rank $r$ with $p=\min(m,n)$. In orthonormal null coordinates the block representing $V$ is $(m-r)$ by $(n-r)$. With decreasing singular values, count $p-r$ entries including multiplicities and zeros. If the coefficients of $t^2$ for tails beyond $r+j$ are $\sum_{i>j}\sigma_i(V)^2$, subtracting the next tail gives $\sigma_{j+1}(V)^2$ for $0\le j<p-r$ with final empty tail zero. A second derivative convention introduces a factor of two. Full rank leaves no such differences. Even all these coefficients omit the position of a fixed target relative to the left singular vectors.
+For [Chen and Fang, Proposition 3.1(ii), equation (18)](https://arxiv.org/pdf/1812.02337), consider an $m$ by $n$ real matrix of rank $r$ with $p=\min(m,n)$. In orthonormal null coordinates the block representing $V$ is $(m-r)$ by $(n-r)$. With decreasing singular values, count $p-r$ entries including multiplicities and zeros. If the coefficients of $t^2$ for tails beyond $r+j$ are $\sum_{i>j}\sigma_i(V)^2$, subtracting the next tail gives $\sigma_{j+1}(V)^2$ for $0\le j<p-r$ with final empty tail zero. Their Definition 3.1(ii), equation (16), uses positive time and already divides by the squared step. Only conversion to an ordinary second derivative introduces a factor of two. Full rank leaves no such differences. Even all these coefficients omit the position of a fixed target relative to the left singular vectors.
 
-[Quiver Laplacians](https://arxiv.org/abs/2404.06993) supply a related compatibility question. For arrows with residuals $x_j-F_ax_i$, the sum of squared residuals has kernel exactly the compatible sections. An arbitrary velocity need not be incidence of this form. The graph transfer above uses an actual isometric intertwiner. Earlier CRT reconstruction minimizes residual or lift norm for fixed data. The [coefficient-height laws](../../../lean/statements/incidence.md#sharp-height-and-paired-border-directions) vary presentations and bound slots against coefficient error. Here the family is prescribed, and the moving budget constrains actual inputs.
+[Quiver Laplacians](https://arxiv.org/abs/2404.06993) supply a related compatibility question. Sumray, Harrington and Nanda use transported source minus destination in Definitions 4.1–4.2. Reversing this sign leaves both the kernel and squared operator unchanged. For arrows with residuals $x_j-F_ax_i$, the sum of squared residuals has kernel exactly the compatible sections. An arbitrary velocity need not be incidence of this form. The graph transfer above uses an actual isometric intertwiner. Earlier CRT reconstruction minimizes residual or lift norm for fixed data. The [coefficient-height laws](../../../lean/statements/incidence.md#sharp-height-and-paired-border-directions) vary presentations and bound slots against coefficient error. Here the family is prescribed, and the moving budget constrains actual inputs.
