@@ -111,6 +111,7 @@ public import CRT.Homological.Quivers.Results.Diamond.Summands
 public import CRT.Algebraic.Deformation.ShearSummands
 public import CRT.Algebraic.Deformation.SectionBlocks
 public import CRT.Algebraic.Deformation.SectionPrice
+public import CRT.Algebraic.Deformation.Correction
 public import CRT.Algebraic.Deformation.OrbitExtension
 public import CRT.Algebraic.Deformation.BoundaryLifts
 public import CRT.Algebraic.Deformation.DescentDefect
