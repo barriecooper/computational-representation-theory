@@ -158,3 +158,28 @@ assert len(spaces) == 67
 control = span(prefix + [I, J])
 assert compare(control, wedge(x ^ y ^ z, a), full) == (0, 0, 0)
 print("65535 nonempty subsets, 67 spaces, constructed bank sizes", Counter(spaces.values()))
+
+# Explain full-system agreement here by checking common values directly.
+def lift_counts(target, anchors):
+    def polar(i, j):
+        return full(i ^ j) ^ full(i) ^ full(j)
+
+    cross_terms = span(polar(i, j) for i, j in combinations(target, 2))
+
+    def reduce_value(value):
+        return min(value ^ z for z in cross_terms)
+
+    internal = {t: reduce_value(full(t)) for t in target}
+    counts = Counter()
+    for s in anchors:
+        mixed = {t: reduce_value(polar(s, t)) for t in target}
+        common = set(internal.values()) & set(mixed.values())
+        simultaneous = {internal[t] for t in target if internal[t] == mixed[t]}
+        assert simultaneous == common
+        counts[len(common)] += 1
+    return counts
+
+
+lifts = lift_counts(T, representatives.values())
+assert lifts == {1: 235, 2: 156}
+print("full common image sizes with simultaneous lifts", lifts)
