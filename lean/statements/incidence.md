@@ -468,6 +468,9 @@ The checked weighted chart equations and reciprocal dual-number identity give th
 | --- | --- |
 | [`Feedback.assignmentEquiv`](../CRT/Foundations/Presentations/Feedback.lean) | Agreement of both typed boundary restrictions, including occurrence witnesses. |
 | [`Interface.acyclic_iff`](../CRT/Foundations/DAG/InterfacePaths.lean) | Acyclic pieces joined along a common interface, with positive paths as interface arrows. |
+| [`Safety.indefinite`, `selected`, `sharp`](../CRT/Representations/Feedback/Safety.lean) | Finite safety game with current input first. Actual winning response and first failure rank against causal rules. |
+| [`Safety.repair`, `lift_service`](../CRT/Representations/Feedback/SafetyMap.lean) and [`Monitor.coarsest`](../CRT/Examples/Feedback/ToggleSafety.lean) | Labelled response lifting and the least splitting of the visible partition satisfying that condition. |
+| [`trace_iff`](../CRT/Examples/Feedback/ToggleMonitor.lean), [`plans_iff`](../CRT/Examples/Feedback/TogglePolicy.lean) and [`exact_depth`, `positive`](../CRT/Examples/Feedback/ToggleService.lean) | Prefix completion for shared tagged commitments and actual selected service from a winning continuation. |
 | [`Request.recover_cut`, `realization`](../CRT/Representations/Feedback/History.lean) | Complete expanded windows, free final bank, matching charts and parent-independent restriction. |
 | [`envelope`, `threshold`, `chart_compact`](../CRT/Representations/Feedback/HistoryBudget.lean) and [`causal_iff`](../CRT/Representations/Feedback/HistoryPolicy.lean) | Finite licensed branching for histories. Causal policy trees additionally share assignments across continuations over a finite inhabited alphabet. |
 | [`paid_minimax`](../CRT/Examples/Feedback/Preview.lean) and [`separation`, `no_causal`](../CRT/Examples/Feedback/PreviewStream.lean) | Free preview and replay with one installed default. A single adverse tail defeats a horizon-independent selector. |

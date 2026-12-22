@@ -30,6 +30,8 @@ public import CRT.Representations.Feedback.SiteCover
 public import CRT.Representations.Feedback.History
 public import CRT.Representations.Feedback.HistoryBudget
 public import CRT.Representations.Feedback.HistoryPolicy
+public import CRT.Representations.Feedback.Safety
+public import CRT.Representations.Feedback.SafetyMap
 public import CRT.Representations.Morphisms.AffineDegree
 public import CRT.Representations.Morphisms.AffineSigns
 public import CRT.Representations.Morphisms.ParityKernel
@@ -349,6 +351,10 @@ public import CRT.Examples.Feedback.Switching
 public import CRT.Examples.Feedback.Continuation
 public import CRT.Examples.Feedback.Preview
 public import CRT.Examples.Feedback.PreviewStream
+public import CRT.Examples.Feedback.ToggleSafety
+public import CRT.Examples.Feedback.ToggleMonitor
+public import CRT.Examples.Feedback.TogglePolicy
+public import CRT.Examples.Feedback.ToggleService
 public import CRT.Algebraic.Deformation.Lifting.Ranked
 public import CRT.Algebraic.Deformation.Lifting.QuadraticComparison
 public import CRT.Algebraic.Geometry.Results.ActualChartDescent
