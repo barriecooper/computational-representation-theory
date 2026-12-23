@@ -172,6 +172,54 @@ Entries give original / enlarged ranks. The supplied original predictions hold. 
 
 The core bounds, sharpness, tables, actions on slots and readings, kernel tests, attained ranks and selection rule are [Lean results](../../../lean/statements/incidence.md#probe-reconstruction). The pullback interpretation and collision converse here are paper deductions. [Integer minors](cubic-check.py) independently replay the examples. This is a design decision for one slice. The [network audit](https://github.com/barriecooper/computational-representation-theory/issues/387#issuecomment-7959536964) uses a 25-point grid for a different recovery question. Smaller proposed designs need their own restrictions checked. No network symmetry, global identifiability, conditioning or runtime conclusion follows.
 
+## When two free orbits see the same directions
+
+A six-point orbit can determine four coefficients out of six. A second disjoint orbit can add either two or **zero**. [Issue #395](https://github.com/barriecooper/computational-representation-theory/issues/395) asks how to choose before building the observation matrix.
+
+### Restrict the seeds first
+
+Let a finite group act on a finite-dimensional complex source $V$. A seed functional $L_i$ gives the readings $L_i(g^{-1}v)$ with left translation on the group index. For a simple $S$ of dimension $d$ use the small map
+
+```math
+B: \mathrm{Hom}_G(S,V) \longrightarrow \prod_i S^{\ast},\qquad
+f \longmapsto (L_i \circ f)_i .
+```
+
+At the identity these are precisely the restrictions of the sampled copy. Conversely every reading on that copy is obtained by applying the corresponding restriction to $g^{-1}s$. Thus the kernel of the induced block is exactly the kernel of $B$. [SeedStack](../../../lean/CRT/Algebraic/Observation/SeedStack.lean) proves this and sums the nullities weighted by simple dimensions when the source character counts exhaust the dimension. For $m$ copies alone, nullity is $d(m-\mathrm{rank}\,B)$ and rank is $d\,\mathrm{rank}\,B$ by rank-nullity. Choosing copy inclusions as a basis and a basis of the simple writes each seed as a block with $d$ rows and $m$ columns. Changing bases preserves rank.
+
+Any subgroup fixing the functional forces its rows into the fixed dual space. For equivariant point evaluations the point stabiliser is one such subgroup. The functional can have more symmetry, for example the zero functional is fixed by the entire group. [SeedGain](../../../lean/CRT/Algebraic/Observation/SeedGain.lean) proves the sum of these fixed dimensions must reach the multiplicity even for a single selected type. For unrestricted functionals on a direct sum of copies, one may prescribe each restriction separately and fill successive rows with distinct coordinate covectors on the multiplicity space. This paper construction reaches the smaller of $m$ and the total row capacity, also for prescribed invariance under each seed's subgroup by using bases of its fixed dual.
+
+For a restricted pool, take the sum of the allowed row spaces. Full recovery on that type is possible exactly when the sum fills the multiplicity dual, provided the selected seeds may be taken together. Indeed the annihilator is the intersection of their kernels. For an old stack $A$ and proposed stack $B$, the checked theorem `marginal` computes the gain as the rank of $B$ restricted to the kernel of $A$. Dually this is the dimension of the new rows modulo the old ones. Repeating an index can increase nominal capacity but contributes zero gain. These are linear algebra deductions and a selection test, without a claim that greedy selection minimises cost.
+
+### A marked six-dimensional differential
+
+Use the standard permutation plane $x+y+z=0$ and three independent coefficient vectors $a,b,c$ in that plane. Put $Q=x^2+y^2+z^2$ and subtract $Q/3$ from each squared coordinate to obtain $w$. The reading is
+
+```math
+a\cdot v+b\cdot w(v)+Q(v)c\cdot v .
+```
+
+The bilinear dot product has Gram matrix with diagonal 2 and off-diagonal 1 in the first two coordinates, hence determinant 3. There is no conjugation. The [marked program](../../../lean/CRT/Algebraic/Observation/PlaneFeatures.lean) stores the three squares, then $Qx,Qy$. Its final affine form varies only along the specified six directions. The common centring term cancels against the zero-sum coefficient. The linear and cubic terms use the dependent third coordinate. The formula follows from the [coefficient differential](witness-coefficient-tangents.md#the-coefficient-differential). Simultaneous permutation preserves the readings. Only the slice needs this action, and the successful design proves independence already before evaluation.
+
+The three inclusions give independent intertwiners and character pairing counts exactly three. [Design.loss](../../../lean/CRT/Algebraic/Observation/PlaneBudget.lean) specialises the stack theorem. Via the invertible Gram matrix the seed columns are $v,w,Qv$. [PlaneRows](../../../lean/CRT/Algebraic/Observation/PlaneRows.lean) also checks the kernel directly by four permutations. The first minor is $D/3$ in the alternating convention above. A free seed therefore supplies the rows $(1,0,Q)$ and $(0,1,0)$ up to row operations. Its invisible coefficients are $(-Qc,0,c)$. Another point kills this entire plane precisely when it is nonzero and has different quadratic value. The origin contributes nothing.
+
+For $(s,s,-2s)$ the centred square equals $-sv$. Each nonzero scale supplies the row $(1,-s,6s^2)$. Three distinct nonzero scales suffice by interpolation. Any two scales admit a nonzero quadratic vanishing at both, even if zero is also sampled. [PlaneDesign](../../../lean/CRT/Algebraic/Observation/PlaneDesign.lean) checks these arguments, including arbitrary extra labels.
+
+| Representatives | Distinct points | Standard copies in target | Stacked rank | Actual rank |
+| --- | ---: | ---: | ---: | ---: |
+| A = (1,2,−3) | 6 | 2 | 2 | 4 |
+| A and −A | 12 | 4 | 2 | 4 |
+| A and (0,1,−1) | 12 | 4 | 3 | 6 |
+| One triple at scale 1 | 3 | 1 | 1 | 2 |
+| A and that triple | 9 | 3 | 3 | 6 |
+| Triples at scales 1, 2, 3 | 9 | 3 | 3 | 6 |
+
+The two free pairs have identical target characters and identical individual ranks. Negation changes the unordered coordinate set but preserves 14 as the quadratic value. The replacement has value 2. The mixed design uses 14 and 6. The table combines the checked selection, rank and character results with rank-nullity and the following orbit count.
+
+**Distinct-point cost.** On paper, delete the origin and keep one representative per orbit. This preserves injectivity because translating a representative merely permutes its readings. Three distinct coordinates give six permutations. Otherwise a nonzero point has a unique repeated value and three possible exceptional positions. Hence distinct orbits are counted exactly once in the reduced budget of six per free representative and three per scale. The checked `budget` theorem requires at least nine points, or twelve with free seeds only. The mixed and free pairs attain these bounds. Three triples tie the mixed point minimum but use three batches instead of two. Sampling all group indices costs six readings per batch even for a triple. Arbitrary scalar linear probes need only six independent readings by dimension. None of these counts measures execution time, conditioning or global identifiability.
+
+[Exact replay](plane-check.py) enumerates permutations and expands each Eisenstein entry into its rational multiplication matrix, doubling rank. In particular the free point consisting of the three cube roots of unity has quadratic value zero. It still gives rank four, unchanged by adding the origin, and gives six with a nonzero triple. This complex control is independent computational evidence. The [statement index](../../../lean/statements/incidence.md#probe-reconstruction) separates the Lean results. A remaining question is how much joint recovery survives further restrictions on which seeds can be selected together.
+
 ## Sources and scope
 
 The [commission](https://github.com/barriecooper/computational-representation-theory/issues/331) credits the researcher's quantum $\mathfrak{sl}_2$ and $\mathfrak{sl}_3$ diagram work for the Yoneda approach. A Koszul comparison would additionally need a grading, a suitable degree-zero base, degree-one generators, quadratic relations and a proof of linear resolution exactness through the claimed degrees, including any terminal defect for almost-Koszulity. Splitting identities alone say nothing about that exactness.
