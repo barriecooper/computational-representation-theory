@@ -106,6 +106,9 @@ The first two modules use `Incidence.Tables`. The adapters use `Incidence.Rooted
 | [`standard`](../CRT/Algebraic/Observation/Three.lean), [`capacities`](../CRT/Algebraic/Observation/ThreeCharacters.lean), [`limits`, `blind`](../CRT/Algebraic/Observation/ThreeBound.lean) | Six-element actions, character counts and compulsory sign loss. |
 | [`reading`](../CRT/Algebraic/Observation/CubicProgram.lean), [`orbit`, `triples`](../CRT/Algebraic/Observation/OrbitProbe.lean) | Actual differential and equivariant evaluations. |
 | [`detects`, `selection`, `two`](../CRT/Algebraic/Observation/OrbitSelection.lean), [`ranks`, `batch_rank`, `six_rank`, `enlarged_limits`](../CRT/Algebraic/Observation/OrbitRanks.lean) | Seed criteria, sharp orbit count and six-slot rank comparison. |
+| [`invisible`, `sample_nullity`](../CRT/Algebraic/Observation/SeedStack.lean), [`capacity`, `marginal`](../CRT/Algebraic/Observation/SeedGain.lean) | Complete scalar orbit blocks, fixed covectors and marginal rank. |
+| [`formula`](../CRT/Algebraic/Observation/PlaneFeatures.lean), [`observed`, `rows`, `select`](../CRT/Algebraic/Observation/PlaneRows.lean) | Actual marked differential, orbit kernel and free-seed criterion. |
+| [`four`, `success`, `interpolate`, `two_scales`](../CRT/Algebraic/Observation/PlaneDesign.lean), [`loss`, `budget`, `mixed`, `triple_rank`](../CRT/Algebraic/Observation/PlaneBudget.lean) | Repeated standard copies, interpolation and reduced point budgets. |
 
 ## Summands and ordered repairs
 

@@ -141,6 +141,12 @@ public import CRT.Algebraic.Observation.CubicProgram
 public import CRT.Algebraic.Observation.OrbitProbe
 public import CRT.Algebraic.Observation.OrbitSelection
 public import CRT.Algebraic.Observation.OrbitRanks
+public import CRT.Algebraic.Observation.SeedStack
+public import CRT.Algebraic.Observation.SeedGain
+public import CRT.Algebraic.Observation.PlaneFeatures
+public import CRT.Algebraic.Observation.PlaneRows
+public import CRT.Algebraic.Observation.PlaneDesign
+public import CRT.Algebraic.Observation.PlaneBudget
 public import CRT.Algebraic.Deformation.GainBound
 public import CRT.Algebraic.Deformation.Gluing
 public import CRT.Algebraic.Deformation.HigherResponse

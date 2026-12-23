@@ -8,7 +8,7 @@
 
 [Issue #337](https://github.com/barriecooper/computational-representation-theory/issues/337) settles the [cyclic Boolean test](docs/mathematics/incidence/boolean-moments.md) proposed after [#336](docs/mathematics/incidence/port-rows.md). With semantic support, identified literals and repeated full pairs account for all signed obstructions for unary and binary constraints.
 
-[Issue #393](https://github.com/barriecooper/computational-representation-theory/issues/393) compares [equal-budget observations](docs/mathematics/incidence/probe-reconstruction.md#choosing-six-measurements-by-character). Characters bound rank before sampling. Seed values decide whether permitted probes reach that bound.
+[Issue #393](https://github.com/barriecooper/computational-representation-theory/issues/393) compares [equal-budget observations](docs/mathematics/incidence/probe-reconstruction.md#choosing-six-measurements-by-character). Characters bound rank before sampling. Seed values decide whether permitted probes reach that bound. [Repeated standard copies](docs/mathematics/incidence/probe-reconstruction.md#when-two-free-orbits-see-the-same-directions) (#395) show why two disjoint free orbits can supply exactly the same constraints.
 
 [Issue #333](https://github.com/barriecooper/computational-representation-theory/issues/333) connects [presentations and ordered diagram maps](docs/mathematics/incidence/probe-presentations.md). Probe lifts allow arrow recovery without a split identity. A recovered projector can fail even the test for a span of substitutions. On reachable diagrams preservation of one decides lifting among boundary-preserving intertwiners. The earlier join-tree comparison takes up the proposed span problem for diagrams with unreachable vertices.
 
