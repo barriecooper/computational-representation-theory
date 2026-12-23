@@ -2,6 +2,8 @@
 
 Use this page to check what a claim depends on, which revision was tested and which questions remain open. Start with the [formal statements](../../lean/statements/README.md) for hypotheses or the [verification procedure](../../lean/README.md#reproduce-the-verification) to rerun the checks.
 
+[Six-point observation comparison](../mathematics/incidence/probe-reconstruction.md#choosing-six-measurements-by-character) · Run `python docs/mathematics/incidence/cubic-check.py` for independent integer minors. [Issue #393](https://github.com/barriecooper/computational-representation-theory/issues/393) records the corrected prediction and verification checkpoints.
+
 [Relative Hodge comparison](2026-12-17-relative-hodge.md) records the restriction, deformation and transfer checkpoints for #322.
 
 [Proposed v0.3.0 preparation](2026-12-17-release-preparation.md) links the mathematical cutoff, comparison and checks still due on a frozen candidate.

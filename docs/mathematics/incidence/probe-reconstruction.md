@@ -108,6 +108,70 @@ The checked criterion works over commutative rings. For [ordered endpoint blocks
 
 More generally transport requires invertible changes on corrections and errors intertwining the differential and carrying the whole allowed subspace. A coend isomorphism on objects alone gives none of these policy data. Corrections can be arbitrary linear maps, beyond the intertwiner category. Equal images give equal residual-only infima in fixed error charts. Budgets require comparing images of balls with the actual norms. For $d(x,y)=x$ and $S$ the diagonal, Euclidean minimum lift cost increases from $|x|$ to $\sqrt{2}|x|$. See [#326's bounded comparison](repair-budget.md). The second-order question there remains open. No gate or all-witness bound follows.
 
+## Choosing six measurements by character
+
+Suppose six scalar readings cost the same however we place them. Can their symmetry rule out a design before we evaluate anything? For the [coefficient differential](witness-coefficient-tangents.md#what-can-a-finite-batch-detect), **yes**. Two triples must miss an alternating change. Six points in one free orbit have room for it, yet the seed still matters.
+
+### What the character predicts
+
+Let a finite group act linearly on finite-dimensional complex spaces $V,W$. Choose any finite family of pairwise inequivalent simple representations $S_i$. Write $d_i=\dim S_i$. Count copies by the dimension of the space of equivariant maps from the simple. For the source this is
+
+```math
+m_i=\dim\mathrm{Hom}_G(S_i,V)
+=\frac{1}{|G|}\sum_{g\in G}\chi_V(g)\chi_{S_i}(g^{-1}).
+```
+
+Use $n_i$ for the corresponding target count. An equivariant observation $T$ acts on each space of copies by postcomposition $B_i(f)=T\circ f$. Then
+
+```math
+\dim\ker T\ \geq\ \sum_i d_i\max(m_i-n_i,0).
+```
+
+One missing type suffices. If $\sum_i d_i m_i=\dim V$, the exact nullity is $\sum_i d_i\dim\ker B_i$, and some intertwiner attains the lower bound. No target exhaustion is required.
+
+Here is why. Evaluate a column of maps on a chosen basis of each simple and add the results. Maschke splitting and Schur's lemma make those columns independent. Indeed a nonzero simple embedding splits, and composing with a retraction kills other types and gives scalars on its own type. Testing a putative relation this way separates the basis coefficients. The kernel therefore contains independent columns built from the block kernels. Rank-nullity on each block gives the inequality. Exhaustion makes evaluation an isomorphism, so these columns give the whole kernel. We can then transport any prescribed blocks back to the source, choosing injections or surjections for maximum rank. The bases and the maximizing maps involve choices. The postcomposition maps and their ranks are intrinsic.
+
+This is classical complex representation theory, formalised in `Incidence.Spectrum`. In [the residue calculation](#what-multiplicities-remember) of #331, passage to the quotient could lose a radical arrow. Here the full blocks retain the map, while the character alone forgets its blocks. With trivial actions as in the [common-section comparison](common-sections.md), the deficit reduces to ordinary dimension counting. Neither a projector nor an abstract optimal intertwiner supplies permission to alter a marked program.
+
+### Where to put the probes
+
+Set $z=-x-y$ and let $S_3$ permute the three coordinates by inverse indexing. Use the sign and symmetric polynomials
+
+```math
+D=(x-y)(y-z)(z-x),\qquad P=xyz.
+```
+
+The [marked program](../../../lean/CRT/Algebraic/Observation/CubicProgram.lean) computes the first two factors of $D$ as one product, multiplies by the third, then computes $xy$ and multiplies by $z$. It reads $P$ at baseline. Hold every operand fixed and vary the final coefficients of registers 2 and 0 in newest-first order. Optionally vary the constant too. Applying the existing `J` and evaluating gives $a+bD+cP$, with $a=0$ for the original pair. The coefficient action changes $b$ by the sign and fixes the other entries. The polynomial image carries the corresponding pullback action by the cubic transformation laws. Independence follows from joint detection below, so no invisible quotient is needed. There is no assumed action on the ordered multiplication stages.
+
+| Character | Identity | Swap | Three-cycle |
+| --- | ---: | ---: | ---: |
+| Class size | 1 | 3 | 2 |
+| Trivial | 1 | 1 | 1 |
+| Sign | 1 | −1 | 1 |
+| Sum-zero plane | 2 | 0 | −1 |
+| Two natural triples | 6 | 2 | 0 |
+| Regular | 6 | 0 | 0 |
+| Original pair | 2 | 0 | 2 |
+| With constant | 3 | 1 | 3 |
+
+A permutation trace counts fixed positions. One triple gives 3, 1, 0. Removing its constant line gives the plane. In the regular action only the identity fixes anything. For example the sign count for two triples is $(6-3\cdot2+2\cdot0)/6=0$. For a free orbit it is $6/6=1$. Pairing with all three rows gives respectively $(2,0,2)$ and $(1,1,2)$ in trivial, sign, plane order. The sources give $(1,1,0)$ and $(2,1,0)$.
+
+At scale $s=1,2$ the permutations of $(s,s,-2s)$ give three distinct positions, indexed by the exceptional coordinate. Its stabiliser fixes that index. The values $P=-2s^3$ distinguish the triples and $D=0$ throughout. In fact **every** intertwiner from the original pair to this target kills the nonzero direction $(1,0)$ by the missing sign type.
+
+For seed $v$, a batch indexed by group elements reads $a+b \mathrm{sgn}(g)D(v)+cP(v)$. Relabelling acts by left translation on indices. Subtract the swap reading from the identity reading to get $2bD(v)$. Their mean gives $a+cP(v)$. Thus the sign direction survives exactly when the coordinates are distinct, which makes the orbit free. A collision fixes a transposition. On the original pair full detection requires both $D(v)$ and $P(v)$ nonzero.
+
+| Six readings | Seed values (D, P) | Raw rank ceiling | Character ceiling | Attained |
+| --- | --- | --- | --- | --- |
+| Two triples | (0, −2), (0, −16) | 2 / 3 | 1 / 2 | 1 / 2 |
+| Orbit of (1, 2, −3) | (20, −6) | 2 / 3 | 2 / 2 | 2 / 2 |
+| Orbit of (0, 1, −1) | (2, 0) | 2 / 3 | 2 / 2 | 1 / 2 |
+
+Entries give original / enlarged ranks. The supplied original predictions hold. Our [extra prediction](https://github.com/barriecooper/computational-representation-theory/issues/393#issuecomment-7973868084) underestimated the enlarged control. Although its symmetric cubic vanishes, its constant and alternating columns remain independent. The equal-character control isolates a seed failure.
+
+**Selection rule.** For complete group batches on the enlarged slice, require some nonzero alternating value and two distinct symmetric values. Otherwise the sign is lost or the constant cancels the single symmetric value. Conversely two distinct rows $(1,P(v))$ separate the trivial copies and one contrast recovers the sign. One orbit always fails. The two free examples together suffice. Repeating a location adds no information. This minimum counts orbits under the stated rule, with no claim of minimum scalar cost across mixed designs.
+
+The core bounds, sharpness, tables, actions on slots and readings, kernel tests, attained ranks and selection rule are [Lean results](../../../lean/statements/incidence.md#probe-reconstruction). The pullback interpretation and collision converse here are paper deductions. [Integer minors](cubic-check.py) independently replay the examples. This is a design decision for one slice. The [network audit](https://github.com/barriecooper/computational-representation-theory/issues/387#issuecomment-7959536964) uses a 25-point grid for a different recovery question. Smaller proposed designs need their own restrictions checked. No network symmetry, global identifiability, conditioning or runtime conclusion follows.
+
 ## Sources and scope
 
 The [commission](https://github.com/barriecooper/computational-representation-theory/issues/331) credits the researcher's quantum $\mathfrak{sl}_2$ and $\mathfrak{sl}_3$ diagram work for the Yoneda approach. A Koszul comparison would additionally need a grading, a suitable degree-zero base, degree-one generators, quadratic relations and a proof of linear resolution exactness through the claimed degrees, including any terminal defect for almost-Koszulity. Splitting identities alone say nothing about that exactness.
