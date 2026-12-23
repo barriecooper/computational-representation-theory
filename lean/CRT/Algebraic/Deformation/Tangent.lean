@@ -3,6 +3,13 @@ module
 public import CRT.Algebraic.Geometry.ProjectivePrograms
 public import Mathlib.Algebra.DualNumber
 
+/-!
+# Differentiating marked product programs
+
+The map `J` propagates coefficient changes through shared registers and
+the final readouts. `J_eq_dual` compares it with dual-number evaluation.
+-/
+
 @[expose] public section
 
 namespace Incidence.ProductWitnessTangent
@@ -15,6 +22,7 @@ open scoped BigOperators
 abbrev StageForms (r t : ℕ) (S : Type*) :=
   (j : Fin t) → (Fin (1 + (r + j.val)) → S) × (Fin (1 + (r + j.val)) → S)
 
+/-- A simultaneous variation of all stage operands and output readouts. -/
 abbrev Direction (r t : ℕ) (ι : Type) := StageForms r t ℂ × (ι → AffineForm r t)
 
 theorem direction_finite (r t : ℕ) (ι : Type) [Finite ι] :
@@ -102,6 +110,7 @@ noncomputable def dualOutput (p : TupleProgram r t ι) (d : Direction r t ι) (i
 noncomputable def tangentBasis (v : Fin t → Polynomials r) : Fin (1 + (r + t)) → Polynomials r :=
   Fin.addCases (fun _ => 0) (Fin.addCases (fun _ => 0) v)
 
+/-- Add the direct coefficient change and the propagated register change. -/
 noncomputable def formVariation (f df : AffineForm r t) (v dv : Fin t → Polynomials r) :
     Polynomials r :=
   df.eval v + ∑ i, f i • tangentBasis dv i
@@ -212,6 +221,7 @@ noncomputable def rightMul (g : Polynomials r) :
 def prefixMap : StageForms r (t + 1) ℂ →ₗ[ℂ] StageForms r t ℂ :=
   LinearMap.pi (fun j => LinearMap.proj j.castSucc)
 
+/-- Project to the left or right coefficient changes at the last product. -/
 def operandMap (right : Bool) :
     StageForms r (t + 1) ℂ →ₗ[ℂ] AffineForm r t :=
   match right with
@@ -264,6 +274,7 @@ noncomputable def J (p : TupleProgram r t ι) :
       (((LinearMap.proj i).comp (LinearMap.snd ℂ _ _)).prod
         ((registerDerivative p.program).comp (LinearMap.fst ℂ _ _))))
 
+/-- Compute one output derivative from its readout and register changes. -/
 @[simp] theorem J_apply (p : TupleProgram r t ι) (d : Direction r t ι) (i : ι) :
     J p d i = formVariation (p.readout i) (d.2 i) p.program.registers
       (registerDerivative p.program d.1) := by

@@ -2,6 +2,13 @@ module
 
 public import CRT.Algebraic.Deformation.Tangent
 
+/-!
+# Selecting input and product slots
+
+Use `inputForm` and `registerForm` to build factors and readouts without
+manual offsets. Register zero is the most recent product.
+-/
+
 @[expose] public section
 
 namespace Incidence.ProductWitnessTangent
@@ -10,19 +17,25 @@ open MvPolynomial TrivSqZeroExt
 open MELMultivariateArithmetic MELMultivariateFiltration ProjectiveProductPrograms
 open scoped BigOperators
 
+/-- Position of an input after the constant slot. -/
 def inputSlot (t : ℕ) (i : Fin r) : Fin (1 + (r + t)) :=
   Fin.natAdd 1 (Fin.castAdd t i)
 
+/-- Position of a register after the constant and input slots. -/
 def registerSlot (j : Fin t) : Fin (1 + (r + t)) :=
   Fin.natAdd 1 (Fin.natAdd r j)
 
+/-- Select one input variable. -/
 def inputForm (t : ℕ) (i : Fin r) : AffineForm r t := AffineForm.select (inputSlot t i)
+/-- Select one reusable product. -/
 def registerForm (j : Fin t) : AffineForm r t := AffineForm.select (registerSlot (r := r) j)
 
+/-- An input selector ignores all registers. -/
 @[simp] theorem eval_inputForm (i : Fin r) (v : Fin t → Polynomials r) :
     (inputForm t i).eval v = X i := by
   rw [inputForm, AffineForm.eval_select, inputSlot, basis, Fin.addCases_right, Fin.addCases_left]
 
+/-- A register selector returns the chosen polynomial. -/
 @[simp] theorem eval_registerForm (j : Fin t) (v : Fin t → Polynomials r) :
     (registerForm (r := r) j).eval v = v j := by
   rw [registerForm, AffineForm.eval_select, registerSlot, basis, Fin.addCases_right, Fin.addCases_right]
@@ -31,10 +44,12 @@ def registerForm (j : Fin t) : AffineForm r t := AffineForm.select (registerSlot
     (f + g).eval v = f.eval v + g.eval v := by
   simp only [AffineForm.eval, Pi.add_apply, add_smul, Finset.sum_add_distrib]
 
+/-- Subtracting forms subtracts the corresponding polynomial values. -/
 @[simp] theorem eval_sub_form (f g : AffineForm r t) (v : Fin t → Polynomials r) :
     (f - g).eval v = f.eval v - g.eval v := by
   simp only [AffineForm.eval, Pi.sub_apply, sub_smul, Finset.sum_sub_distrib]
 
+/-- A zero form evaluates to zero. -/
 @[simp] theorem eval_zero_form (v : Fin t → Polynomials r) : (0 : AffineForm r t).eval v = 0 := by
   simp [AffineForm.eval]
 

@@ -94,6 +94,19 @@ The first two modules use `Incidence.Tables`. The adapters use `Incidence.Rooted
 | [`localPoint, agree, descend_id, descend_comp, top_count, lost_shift`](../CRT/Representations/Summands/ActionResidue.lean) | Complex quotient and the forgotten shear shift. |
 | [`coverage, permitted, all_permitted`](../CRT/Representations/Summands/ProbePolicy.lean) | Joint subspace and ordered corrections. |
 
+### Character bounds and permitted measurements
+
+[Worked calculation](../../docs/mathematics/incidence/probe-reconstruction.md#choosing-six-measurements-by-character) · Search under `Incidence.Spectrum` and `Incidence.Three`.
+
+| Declarations | Scope |
+| --- | --- |
+| [`multiplicity`, `independent`](../CRT/Algebraic/Observation/Multiplicity.lean) | Complex character pairing and independent simple columns. |
+| [`bound`, `exact_nullity`](../CRT/Algebraic/Observation/CharacterBound.lean) | Partial-family deficit and exact block formula under source exhaustion. |
+| [`prescribed`, `sharp`](../CRT/Algebraic/Observation/Sharp.lean) | Realise arbitrary blocks and attain the bound for a full source. |
+| [`standard`](../CRT/Algebraic/Observation/Three.lean), [`capacities`](../CRT/Algebraic/Observation/ThreeCharacters.lean), [`limits`, `blind`](../CRT/Algebraic/Observation/ThreeBound.lean) | Six-element actions, character counts and compulsory sign loss. |
+| [`reading`](../CRT/Algebraic/Observation/CubicProgram.lean), [`orbit`, `triples`](../CRT/Algebraic/Observation/OrbitProbe.lean) | Actual differential and equivariant evaluations. |
+| [`detects`, `selection`, `two`](../CRT/Algebraic/Observation/OrbitSelection.lean), [`ranks`, `batch_rank`, `six_rank`, `enlarged_limits`](../CRT/Algebraic/Observation/OrbitRanks.lean) | Seed criteria, sharp orbit count and six-slot rank comparison. |
+
 ## Summands and ordered repairs
 
 [Mathematical account](../../docs/mathematics/incidence/summands.md) · [Evidence](../../docs/evidence/2026-12-17-summands.md)

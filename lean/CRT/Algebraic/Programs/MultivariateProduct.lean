@@ -24,9 +24,11 @@ open scoped BigOperators
 /-- Constant, then all coordinate variables, then earlier product registers. -/
 abbrev AffineForm (r n : ℕ) := Fin (1 + (r + n)) → ℂ
 
+/-- List the unit, input variables and reusable registers in slot order. -/
 noncomputable def basis (registers : Fin n → Polynomials r) : Fin (1 + (r + n)) → Polynomials r :=
   Fin.addCases (fun _ => 1) (Fin.addCases MvPolynomial.X registers)
 
+/-- Read a polynomial by applying the affine coefficients to the current basis. -/
 noncomputable def AffineForm.eval (form : AffineForm r n) (registers : Fin n → Polynomials r) :
     Polynomials r := ∑ i, form i • basis registers i
 
