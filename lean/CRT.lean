@@ -147,6 +147,13 @@ public import CRT.Algebraic.Observation.PlaneFeatures
 public import CRT.Algebraic.Observation.PlaneRows
 public import CRT.Algebraic.Observation.PlaneDesign
 public import CRT.Algebraic.Observation.PlaneBudget
+public import CRT.Algebraic.Observation.BatchRank
+public import CRT.Algebraic.Observation.BatchGreedy
+public import CRT.Algebraic.Observation.OrbitCertificate
+public import CRT.Algebraic.Observation.TripleOffers
+public import CRT.Algebraic.Observation.OrbitTariffs
+public import CRT.Algebraic.Observation.DensityCover
+public import CRT.Algebraic.Observation.PlaneDensity
 public import CRT.Algebraic.Deformation.GainBound
 public import CRT.Algebraic.Deformation.Gluing
 public import CRT.Algebraic.Deformation.HigherResponse
