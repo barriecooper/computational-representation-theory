@@ -136,6 +136,11 @@ public import CRT.Algebraic.Observation.CharacterBound
 public import CRT.Algebraic.Observation.Sharp
 public import CRT.Algebraic.Observation.Three
 public import CRT.Algebraic.Observation.ThreeCharacters
+public import CRT.Algebraic.Observation.ThreeBound
+public import CRT.Algebraic.Observation.CubicProgram
+public import CRT.Algebraic.Observation.OrbitProbe
+public import CRT.Algebraic.Observation.OrbitSelection
+public import CRT.Algebraic.Observation.OrbitRanks
 public import CRT.Algebraic.Deformation.GainBound
 public import CRT.Algebraic.Deformation.Gluing
 public import CRT.Algebraic.Deformation.HigherResponse
