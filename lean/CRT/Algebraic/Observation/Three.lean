@@ -1,6 +1,6 @@
 module
 
-public import CRT.Algebraic.Observation.Multiplicity
+public import CRT.Algebraic.Observation.SimpleColumns
 public import Mathlib.GroupTheory.Perm.Sign
 import Mathlib.Tactic.FinCases
 

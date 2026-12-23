@@ -100,7 +100,7 @@ The first two modules use `Incidence.Tables`. The adapters use `Incidence.Rooted
 
 | Declarations | Scope |
 | --- | --- |
-| [`multiplicity`, `independent`](../CRT/Algebraic/Observation/Multiplicity.lean) | Complex character pairing and independent simple columns. |
+| [`multiplicity`, `independent`](../CRT/Algebraic/Observation/SimpleColumns.lean) | Complex character pairing and independent simple columns. |
 | [`bound`, `exact_nullity`](../CRT/Algebraic/Observation/CharacterBound.lean) | Partial-family deficit and exact block formula under source exhaustion. |
 | [`prescribed`, `sharp`](../CRT/Algebraic/Observation/Sharp.lean) | Realise arbitrary blocks and attain the bound for a full source. |
 | [`standard`](../CRT/Algebraic/Observation/Three.lean), [`capacities`](../CRT/Algebraic/Observation/ThreeCharacters.lean), [`limits`, `blind`](../CRT/Algebraic/Observation/ThreeBound.lean) | Six-element actions, character counts and compulsory sign loss. |

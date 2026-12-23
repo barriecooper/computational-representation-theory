@@ -1,6 +1,6 @@
 module
 
-public import CRT.Algebraic.Observation.Multiplicity
+public import CRT.Algebraic.Observation.SimpleColumns
 
 /-!
 # Kernel bounds from selected character types
