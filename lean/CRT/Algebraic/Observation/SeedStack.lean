@@ -41,6 +41,10 @@ def samples : IntertwiningMap ρ (translates G I) where
     change L i (ρ j⁻¹ (ρ g v)) = L i (ρ (g⁻¹*j)⁻¹ v)
     simp
 
+/-- Individual sample before using equivariance. -/
+theorem samples_apply (v : V) (i : I) (g : G) :
+    (samples ρ L).toLinearMap v i g = L i (ρ g⁻¹ v) := rfl
+
 /-- Restrict each scalar seed to each candidate embedding. -/
 def stack : IntertwiningMap π ρ →ₗ[ℂ] I → Dual ℂ S where
   toFun f i := (L i).comp f.toLinearMap
