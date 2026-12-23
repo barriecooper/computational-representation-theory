@@ -89,4 +89,40 @@ theorem mixed : Function.Injective
   intro e
   simpa using congrFun e 0
 
+
+/-- The origin adds no information, even with repeated group labels. -/
+theorem origin (u : Coeff) : probe 0 u = 0 := by
+  simp [formula,dot,W,Q]
+
+/-- One nonzero repeated-coordinate orbit detects exactly two dimensions. -/
+theorem triple_rank (s : ℂ) (a : s ≠ 0) :
+    finrank ℂ (observe (fun _ : Unit => ![s,s])).range = 2 := by
+  let T := observe (fun _ : Unit => ![s,s])
+  let p : T.ker →ₗ[ℂ] Plane × Plane :=
+    (LinearMap.snd ℂ Plane (Plane × Plane)).comp T.ker.subtype
+  have bij : Function.Bijective p := by
+    constructor
+    · rw [injective_iff_map_eq_zero]
+      intro u z
+      change u.val.2 = 0 at z
+      have h := (triple s u.val).mp (((vanish _ _).mp u.property) ())
+      have e : u.val.1 = 0 := by
+        funext i
+        simpa [z] using (mul_eq_zero.mp (h i)).resolve_left a
+      exact Subtype.ext (Prod.ext e z)
+    rintro ⟨y,w⟩
+    let x : Plane := fun i => s*y i-6*s^2*w i
+    have e : T (x,y,w) = 0 := by
+      unfold T
+      rw [vanish]
+      intro j
+      apply (triple s _).mpr
+      intro i
+      dsimp [x]
+      ring
+    exact ⟨⟨_,e⟩,rfl⟩
+  have h := T.finrank_range_add_finrank_ker
+  rw [(LinearEquiv.ofBijective p bij).finrank_eq,finrank_prod,dims.1,dims.2] at h
+  change finrank ℂ T.range = 2
+  omega
 end Incidence.Three.Design
