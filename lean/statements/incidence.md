@@ -109,6 +109,9 @@ The first two modules use `Incidence.Tables`. The adapters use `Incidence.Rooted
 | [`invisible`, `sample_nullity`](../CRT/Algebraic/Observation/SeedStack.lean), [`capacity`, `marginal`](../CRT/Algebraic/Observation/SeedGain.lean) | Complete scalar orbit blocks, fixed covectors and marginal rank. |
 | [`formula`](../CRT/Algebraic/Observation/PlaneFeatures.lean), [`observed`, `rows`, `select`](../CRT/Algebraic/Observation/PlaneRows.lean) | Actual marked differential, orbit kernel and free-seed criterion. |
 | [`four`, `success`, `interpolate`, `two_scales`](../CRT/Algebraic/Observation/PlaneDesign.lean), [`loss`, `budget`, `mixed`, `triple_rank`](../CRT/Algebraic/Observation/PlaneBudget.lean) | Repeated standard copies, interpolation and reduced point budgets. |
+| [`insert_rank`, `submodular`, `weighted`](../CRT/Algebraic/Observation/BatchRank.lean), [`exchange`, `complete`, `cheapest`](../CRT/Algebraic/Observation/BatchGreedy.lean) | Labelled batch rank and unit-rank increasing-price certificates. |
+| [`triple_units`](../CRT/Algebraic/Observation/TripleOffers.lean), [`three_halves`](../CRT/Algebraic/Observation/DensityCover.lean), [`doubled`, `density_bound`](../CRT/Algebraic/Observation/PlaneDensity.lean) | Scalar transfer for triples and the two-row density guarantee. |
+| [`certificate`, `affordable`, `union_price`](../CRT/Algebraic/Observation/OrbitCertificate.lean), [`table`, `density`, `additive_optimum`, `shared_optimum`](../CRT/Algebraic/Observation/OrbitTariffs.lean) | Exact pair and triple selection, greedy failure and shared calibration prices. |
 
 ## Summands and ordered repairs
 

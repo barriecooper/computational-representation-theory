@@ -218,7 +218,68 @@ The two free pairs have identical target characters and identical individual ran
 
 **Distinct-point cost.** On paper, delete the origin and keep one representative per orbit. This preserves injectivity because translating a representative merely permutes its readings. Three distinct coordinates give six permutations. Otherwise a nonzero point has a unique repeated value and three possible exceptional positions. Hence distinct orbits are counted exactly once in the reduced budget of six per free representative and three per scale. The checked `budget` theorem requires at least nine points, or twelve with free seeds only. The mixed and free pairs attain these bounds. Three triples tie the mixed point minimum but use three batches instead of two. Sampling all group indices costs six readings per batch even for a triple. Arbitrary scalar linear probes need only six independent readings by dimension. None of these counts measures execution time, conditioning or global identifiability.
 
-[Exact replay](plane-check.py) enumerates permutations and expands each Eisenstein entry into its rational multiplication matrix, doubling rank. In particular the free point consisting of the three cube roots of unity has quadratic value zero. It still gives rank four, unchanged by adding the origin, and gives six with a nonzero triple. This complex control is independent computational evidence. The [statement index](../../../lean/statements/incidence.md#probe-reconstruction) separates the Lean results. A remaining question is how much joint recovery survives further restrictions on which seeds can be selected together.
+[Exact replay](plane-check.py) enumerates permutations and expands each Eisenstein entry into its rational multiplication matrix, doubling rank. In particular the free point consisting of the three cube roots of unity has quadratic value zero. It still gives rank four, unchanged by adding the origin, and gives six with a nonzero triple. This complex control is independent computational evidence. The [statement index](../../../lean/statements/incidence.md#probe-reconstruction) separates the Lean results. The next section tests restrictions on which seeds can be selected together.
+
+## Buying whole orbits
+
+[Issue #397](https://github.com/barriecooper/computational-representation-theory/issues/397) asks for the cheapest full recovery on the marked slice above. Maximising rank under a spending cap is a different objective. Here an offer is a labelled batch. Identical readings can have different labels, prices or permissions.
+
+### Why the price scan works for triples
+
+For a subset $S$ of the pool let $K_S$ be the simultaneous kernel and $r(S)$ the actual observed rank. [BatchRank](../../../lean/CRT/Algebraic/Observation/BatchRank.lean) gives zero at the empty set, monotonicity, submodularity and the exact increment
+
+```math
+r(S \cup \{i\})-r(S)=\mathrm{rank}(F_i|_{K_S}).
+```
+
+Here $F_i$ is the whole batch. As more offers are taken, the kernel shrinks, so gains decrease weakly. For complete scalar orbits, `weighted` computes this rank as the sum of the seed stack ranks multiplied by their respective simple dimensions under source exhaustion. Repeated labels and zero readings need no exception. These statements hold on the full subset lattice even if only some combinations are permitted.
+
+On one isotypic component divide by the simple dimension. If every singleton now has rank at most one, this is a linear matroid. A nonzero batch row space is a line, so choose one spanning row for it and use zero for a loop. The resulting vector family has exactly these subset ranks. [BatchGreedy](../../../lean/CRT/Algebraic/Observation/BatchGreedy.lean) checks exchange and the following certificate with natural prices.
+
+Scan the independently available offers by increasing price, accepting precisely positive gains. Each acceptance adds one. A skipped offer stays dependent on the final purchases no dearer than itself by diminishing returns. These two scan invariants give the cardinality and prefix hypotheses of `complete` and `cheapest`. Thus the purchases span the pool. At every price threshold a spanning competitor needs at least as many purchases above it, since its cheap rows lie in the span of the cheap accepted rows. Sum those counts over integer thresholds to compare costs. Ties may be scanned in any order. Full recovery requires that the pool itself span the source.
+
+[TripleOffers](../../../lean/CRT/Algebraic/Observation/TripleOffers.lean) checks that on repeated-coordinate offers the original differential has exactly twice the scalar row rank on **every** subset. This transfers the price rule to complete triples. A free batch can supply two multiplicity directions. The rank function is then a representable polymatroid on offers. Selling its rows separately would change the permitted purchases.
+
+### A strict greedy failure
+
+Take A and B at scales 1 and 2. Let C be the free seed $(-2,-11,13)/7$. Its entries sum to zero, are pairwise distinct and have squared sum $294/49=6$. This equals the value on A, while B has value 24. The character counts alone would allow AC to recover all three copies. The blind coefficients $(-6z,0,z)$ survive for every plane vector $z$.
+
+| Purchased labels | Multiplicity rank | Actual rank | Additive bill |
+| --- | ---: | ---: | ---: |
+| Empty | 0 | 0 | 0 |
+| A | 1 | 2 | 2 |
+| B | 1 | 2 | 4 |
+| C | 2 | 4 | 5 |
+| AB | 2 | 4 | 6 |
+| AC | 2 | 4 | 7 |
+| BC | 3 | 6 | 9 |
+| ABC | 3 | 6 | 11 |
+
+The initial gains per price are $1/2,1/4,2/5$. After A the remaining ratios are $1/4,1/5$. Thus density greedy strictly buys A then B and still needs C. [OrbitTariffs](../../../lean/CRT/Algebraic/Observation/OrbitTariffs.lean) checks the actual ranks, comparisons, blind direction and optimum. Under distinct-point prices 3, 3, 6 the first choice is a three-way tie. A forces B next, B first allows either A or C, and C first forces B. ABC and BAC cost 12 while BC and CB cost 9. This tie analysis is a paper calculation independently replayed below.
+
+### A guarantee despite overlap
+
+For independently available offers and positive additive prices, density greedy costs at most three halves of any spanning comparison list on this plane. [PlaneDensity](../../../lean/CRT/Algebraic/Observation/PlaneDensity.lean) uses the exact factor two and the dual plane dimension. [DensityCover](../../../lean/CRT/Algebraic/Observation/DensityCover.lean) proves the underlying two-row bound. The checked scan relation compares cross products and requires positive gain until the pool rank is reached. Such a move exists whenever that rank is still missing, since otherwise every remaining label stays redundant.
+
+Order a comparison cover once. After each greedy prefix charge each comparison item by its price multiplied by 0, 2 or 3 according as it adds zero, one or two units **after its predecessors** and the prefix. The charge drops telescope. If its residual contribution falls from $x$ to $y$, the weight falls by at least $2(x-y)/x$ for positive $x$. The greedy price per unit is at most this comparison item's price divided by $x$. Summing the drops in contribution gives exactly the new greedy gain because the comparison list spans. Thus the potential pays twice every greedy price and starts at most three times the comparison bill.
+
+This is the two-unit case of the classical harmonic bound for integer submodular cover. Compare [Wolsey, An analysis of the greedy algorithm for the submodular set covering problem](https://research.dial.uclouvain.be/entities/publication/a81e631b-bc8e-46b6-8630-dce8b3469c16). The linked record returned HTTP 403 here. No external theorem or novelty assertion enters the proof.
+
+### Exact selection with permissions
+
+Rotate each repeated-coordinate seed to put its exceptional coordinate last. This only permutes the group indices of a complete batch. Keep the original labels, prices and permissions, even for duplicates. The origin is allowed. [OrbitCertificate](../../../lean/CRT/Algebraic/Observation/OrbitCertificate.lean) proves the following test on this reduced interface.
+
+1. Enumerate unordered pairs containing a free point and a nonzero point with different quadratic value. Either order may witness the test.
+2. Enumerate triples of distinct nonzero repeated-coordinate scales.
+3. Keep permitted candidates and compare their actual prices. An empty list certifies infeasibility. Otherwise the least price is optimal, and all tied candidates can be retained.
+
+Indeed a successful set with a free seed contains a qualifying pair by `select`. Without one, the two-root obstruction forces three distinct nonzero scales. Each candidate works by the converse or interpolation. No proper subset works. These give exactly the inclusion-minimal successes. The checked `affordable` equivalence is at every inclusive budget. It requires permission to survive deletion and cost never to rise on deletion. Supersets may tie when extra labels are free. A prerequisite or a rebate for adding an item can invalidate this reduction.
+
+There are at most $\binom{n}{2}+\binom{n}{3}$ candidates on $n$ labels. This counts subsets only. Rotation, deduplication, arithmetic, equality, permission tests and pricing have separate costs. Lean gives a classical certificate over complex inputs. Enumeration is executable with decidable exact data as in the rational replay.
+
+**Shared resource test.** Add D at scale 3 with price 6. Suppose a protocol needs calibration permissions activated once per campaign. A uses keys 6 and 7, B uses 8 through 11, C uses 0 through 4 and D uses 0 through 5. The union tariff preserves all singleton prices. Under independent billing BC is optimal at 9 even in the larger pool. Under union billing CD costs 6 and BC still costs 9. Any successful set must contain two of B, C, D since AB, AC and AD all fail. This proves the lower bounds by monotonicity. Lean checks both optima and union monotonicity. As in [shared retained states](https://github.com/barriecooper/computational-representation-theory/issues/375), the counted object is a union. Here it consists of permissions. No reuse of arithmetic at different input points is assumed.
+
+[Exact replay](tariff-check.py) builds the actual rational point readings from permutations. It checks all 64 subsets after adding a rotated duplicate and the origin, all 4096 rank comparisons for submodularity, the tied point-price paths and the two optima. The [statement index](../../../lean/statements/incidence.md#probe-reconstruction) links the general results and transfers.
 
 ## Sources and scope
 

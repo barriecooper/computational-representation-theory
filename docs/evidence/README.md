@@ -2,6 +2,8 @@
 
 Use this page to check what a claim depends on, which revision was tested and which questions remain open. Start with the [formal statements](../../lean/statements/README.md) for hypotheses or the [verification procedure](../../lean/README.md#reproduce-the-verification) to rerun the checks.
 
+[Whole-orbit tariffs](../mathematics/incidence/probe-reconstruction.md#buying-whole-orbits) · Run `python3 docs/mathematics/incidence/tariff-check.py` for exact rank, duplicate, tie and shared-price controls.
+
 [Repeated standard copies](../mathematics/incidence/probe-reconstruction.md#when-two-free-orbits-see-the-same-directions) · Run `python3 docs/mathematics/incidence/plane-check.py` for exact rational ranks of thirteen designs including a complex isotropic seed.
 
 [Six-point observation comparison](../mathematics/incidence/probe-reconstruction.md#choosing-six-measurements-by-character) · Run `python docs/mathematics/incidence/cubic-check.py` for independent integer minors. [Issue #393](https://github.com/barriecooper/computational-representation-theory/issues/393) records the corrected prediction and verification checkpoints.
