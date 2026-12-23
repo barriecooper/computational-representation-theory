@@ -134,6 +134,8 @@ public import CRT.Algebraic.Deformation.FourthTangent
 public import CRT.Algebraic.Observation.Multiplicity
 public import CRT.Algebraic.Observation.CharacterBound
 public import CRT.Algebraic.Observation.Sharp
+public import CRT.Algebraic.Observation.Three
+public import CRT.Algebraic.Observation.ThreeCharacters
 public import CRT.Algebraic.Deformation.GainBound
 public import CRT.Algebraic.Deformation.Gluing
 public import CRT.Algebraic.Deformation.HigherResponse
