@@ -147,3 +147,71 @@ The inverse of the actual ranked residual is the existing finite register transf
 At a translated quadratic critical point the marked state slope is the transverse derivative of the power-two chart scaled in the target by $-a$. In the rational critical control with $a=1$ and $z=1/2$, a unit input increment has no lift at fixed parameter. Allowing parameter increment $-4$ cancels its forcing. This is an explicit comparison of linearized equations. The cubic ramified example still obstructs higher-order lifting. [Quadratic comparison](../../../lean/CRT/Algebraic/Deformation/Lifting/QuadraticComparison.lean) · [Ramified feedback](feedback.md#actual-ramified-lifts-and-the-state-obstruction)
 
 [Bounded-cost coefficient geometry](coefficient-geometry.md) gives the finite polynomial parameterization and a closed rank obstruction for the exact shared-product model.
+
+## How far should the network move?
+
+With eight scalar readings, a known zero baseline and total Euclidean noise 0.1, can we distinguish quadratic slopes zero and 0.2? **Yes with opposite parameter steps, no with a single positive step**, under the bounds below. This tests a chosen path. Even a mixed network can stay still.
+
+| Assumption | Experiment |
+|---|---|
+| Query | First output at $(0,y)$, real $0\le y\le2$, one charge per reading including repeats |
+| Path | Same two gates and same slot polynomials for all queries, complex coefficients, real steps $0\lt t\le T$ and negative steps only when accessible |
+| Signal | $q(t)y^2$ plus unknown affine terms in $y$, with $q(t)=ct+bt^2+et^3$ |
+| Bounds | $\lvert b\rvert\le B$, $\lvert e\rvert\le C$, unrestricted intercept and slope drift, known baseline. The worked comparison uses $T=B=1$, $C=0$ |
+| Error | One closed ball of radius $\delta$ for the concatenated raw complex readings, absolute error in $c$ |
+
+### Which paths are legal?
+
+In the [minimal construction](#exact-parameter-paths-at-the-minimal-witnesses), multiply $x+l(t)y$ by $x+h(t)y$, retain the other product $xy$, and subtract $(l+h)xy$ from the first product. Add readout slots $A(t)+L(t)y$. These are polynomials with $A,L,l$ zero at zero. Take $h=1$ and $l=q$ for the mixed witness. This realizes every polynomial $q$ vanishing at zero. For the square witness take $l=t$ and $h=bt$. Its quadratic response starts at second order, consistent with the [tangent obstruction](probe-reconstruction.md#a-network-diagnostic-without-symmetry). At step one the unit linear and unit quadratic paths agree, despite different derivatives. At a single positive step a slope change $s$ can be hidden by a curvature change $-s/t$ only when the allowed difference includes it.
+
+At fixed positive step any desired affine adjustment is achieved by linear slot drift divided by that step. Opposite adjustments at opposite steps use the same drift. This proves reachability for the lower bounds even with a common path. Fixed gate count imposes no uniform slot cap. For example the moving mixed gate coefficient is bounded by $|c|T+BT^2+CT^3$ on the interval, and the compensating register coefficient moves by the same amount. A slot cap could exclude the affine corrections or large slopes. No such cap is assumed.
+
+### Optimal spatial placement
+
+Let $D$ be the Euclidean distance from the sampled quadratic column to the complex span of the constant and sampled input columns. Orthogonally project off that span. The remaining column $v$ has norm $D$. If there are at most two distinct inputs an affine function interpolates the quadratic and no slope guarantee is possible. Three distinct points suffice by polynomial root counting.
+
+For three sorted locations with adjacent gaps $a,b$, the contrast $(b,-a-b,a)$ kills both nuisance columns and returns $ab(a+b)$. Unless all coincide this spans their orthogonal complement. Thus
+
+```math
+D^2=\frac{a^2 b^2(a+b)^2}{a^2+(a+b)^2+b^2}.
+```
+
+The secant lowered by $ab/3$ leaves errors $ab(1,-2,1)/3$, so $D^2\le2/3$ because $ab\le1$. Equality requires the endpoints and midpoint and is attained there. With equal spatial gaps $s$ this recovers $2s^2/\sqrt6$ for the distance.
+
+For $n$ readings the affine candidate $2y-1/2$ leaves $(y-1)^2-1/2$, bounded in modulus by one half. Hence $D\le\sqrt n/2$. Equality requires support on zero, one and two and residual orthogonality to both columns. The endpoint counts must agree and their sum must equal the midpoint count. Repeat the block $(0,1,1,2)$ for every multiple of four. Under individual absolute caps $\epsilon$, the aggregate bound grows as $\epsilon\sqrt n$. Repeats cannot defeat a coherent error of the same sign at each copy.
+
+This is the classical Chebyshev alternation mechanism for estimating a leading coefficient, related to [Elfving's optimal allocation](https://doi.org/10.1214/aoms/1177729449) and Kiefer and Wolfowitz, “The equivalence of two extremum problems” (1960), for the wider design framework. Here the budget is deterministic and counts actual observations.
+
+### Recovering the slope
+
+Project the raw vector off affine columns, take its Hermitian inner product with the unit residual in the first argument, and divide by $tD$. Put $A_0=\delta/D$. For a quadratic path the exact one-sided minimax error is
+
+```math
+R_+(t)=Bt+A_0/t.
+```
+
+Indeed the shift is $bt$ and the projected noise contributes at most $A_0/t$. For slopes $\pm R_+$ choose opposite curvature of magnitude $B$, remove the fitted affine parts and cancel the two remaining vectors by opposite noises of norm $\delta$. Both yield zero data. For positive noise and curvature choose $\min(T,\sqrt{A_0/B})$ by balancing the terms. With zero curvature choose the cap. With zero noise and positive curvature the infimum zero is unattained. If both vanish every step works.
+
+With readings at both signs take half the difference before the same recovery. Its noise norm is at most $\delta/\sqrt2$ by the joint ball, attained by opposite errors. The even term cancels. The exact error with cubic drift is
+
+```math
+R_{\pm}(t)=Ct^2+A_0/(\sqrt2\,t).
+```
+
+Here $D$ uses only the locations at one sign. The same lower construction uses cubic shifts $\mp Ct^2$ and zero even term. With both terms positive the optimum is the smaller of the cap and $(A_0/(2\sqrt2 C))^{1/3}$ by differentiation. Zero cases follow the same rules. At one sign a cubic adds $Ct^2$ to the quadratic bound. More generally each higher coefficient bounded by $M_j$ contributes at most $M_j t^{j-1}$ after division, with even powers absent in the centred rule. This is the deterministic truncation versus amplification trade-off of numerical differentiation. Exact adversaries require independently attainable coefficients. Unrelated paths at opposite signs need not cancel.
+
+For two slopes with independently adversarial nuisance the closed data sets are disjoint exactly when the separation exceeds twice the appropriate radius. At equality the midpoint is shared. Smaller separations follow by scaling the opposite adversaries and translating both slopes. If curvature must be identical across alternatives, its contribution cancels in pairwise distances. If even the affine terms are shared, replace $D$ by the raw quadratic norm for that conditional comparison. An unknown common offset across repeated experiments is different from allowing separate fits to a single observation.
+
+### Eight readings and the signed ceiling
+
+The [prediction](https://github.com/barriecooper/computational-representation-theory/issues/403#issuecomment-8098442071) compares a conventional forward difference using two balanced blocks against one block per sign. Run [the exact replay](finite-step.py) with Python and SymPy 1.14. It specializes the gate products and readout, fits both affine columns, and constructs opposite data cancelled by noise of exactly 0.1.
+
+| Protocol | Step magnitude | Worst coefficient error | Separation 0.2 |
+|---|---:|---:|---|
+| Best common positive step | 0.265915 | 0.531830 | ambiguous |
+| Opposite steps | 1 | 0.070711 | guaranteed |
+| Opposite steps with cubic cap one | 1 | 1.070711 | ambiguous |
+
+In fact no fixed signed schedule with $n$ scalar queries beats $2\delta/(T\sqrt n)$ on the quadratic family. Choose linear-in-step affine drift to leave only $t_i((y_i-1)^2-1/2)$ per unit slope. Its total norm is at most $T\sqrt n/2$. Opposite slopes at that radius can therefore be hidden even with zero curvature. Balanced opposite blocks attain this lower bound for multiples of eight. This comparison charges each sign and uses no baseline queries. An unknown baseline needs cancellation or an explicit extra budget.
+
+[Lean declarations](../../../lean/statements/incidence.md#finite-network-design) check path specialization and reachability, the unit collision, distances, projected risk, capped one-sided inequality, centred reduction, ball intersection and signed energy ceiling. Identifying the path parameters with the abstract shifts, equality counts, binary interpretation, signed optimality argument and higher-degree calculus above are paper steps. The table is independently replayed. No statistical, training or runtime conclusion follows.

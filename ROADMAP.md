@@ -1,5 +1,7 @@
 # Research roadmap
 
+[Issue 403](https://github.com/barriecooper/computational-representation-theory/issues/403) tests [finite network measurements](docs/mathematics/incidence/witness-coefficient-tangents.md#how-far-should-the-network-move). Next examine how explicit slot limits constrain the worst-case affine corrections.
+
 ## Current priority
 
 [Issue 401](https://github.com/barriecooper/computational-representation-theory/issues/401) compares full-rank designs by [absolute recovery error](docs/mathematics/incidence/probe-reconstruction.md#which-full-rank-measurement-survives-noise). The proposed next application is a finite-step network test with explicit remainder and instrument noise.
