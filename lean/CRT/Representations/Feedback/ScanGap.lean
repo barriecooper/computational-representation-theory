@@ -22,6 +22,28 @@ theorem free (J : Set (Label n)) (j i : Label n) :
   have := endpoints j _ v
   simp [ne] at this
 
+/-- Every spanning schedule reaches the same primary target. -/
+theorem tied (e : Label n → Label n → Bool)
+    (s : Schedule _ Set.univ (fun i j => e i j = true)) :
+    Weight.score (base (n+1)) some e = Weight.target (base (n+1)) (I := Label n) some := by
+  apply (Weight.tight _ _ s).mpr
+  apply (exact_iff _ _ _ s).mpr
+  generalize ht : Set.univ = J at s ⊢
+  clear ht
+  generalize hf : (fun i j => e i j = true) = f at s ⊢
+  clear hf
+  induction s with
+  | root i => exact .root i
+  | @attach J f i j _ m z ih =>
+    have widen {U : Set (Label n)} {g g' : Label n → Label n → Prop}
+        (a : Tables.Tree (fun x => (base (n+1)).orbit (some x)) g U)
+        (b : ∀ x y, g x y → g' x y) : Tables.Tree (fun x => (base (n+1)).orbit (some x)) g' U := by
+      induction a with
+      | root => exact .root _
+      | attach _ u v l p k => exact .attach k u v (b _ _ l) p
+    exact .attach (widen ih (fun _ _ l => .inl l)) m z (.inr ⟨rfl,rfl⟩)
+      (fun l u => free n J j i l u (by rintro rfl;contradiction))
+
 /-- The implemented ascending deletion gives the path bill, and the hub
 schedule is a certified competitor with the linear bill. -/
 theorem rivals :

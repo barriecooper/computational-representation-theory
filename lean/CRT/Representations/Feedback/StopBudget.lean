@@ -92,6 +92,16 @@ theorem rows (i : Label n) :
   simp [compatible_iff,sale]
   exact pass n d i i c c (fun _ => rfl)
 
+/-- The large lists consist of genuinely different representatives. -/
+theorem distinctRows (i : Label n) :
+    (((erase n d).table (sale n d)).rows i).Nodup := by
+  rw [rows]
+  cases i with
+  | none => simp [sale]
+  | some j =>
+    simp only [sale,reduceCtorEq,↓reduceIte]
+    exact (List.nodup_finRange _).map (fun _ _ e => (Prod.mk.inj e).2)
+
 /-- Exactly the desired counts. -/
 theorem counts (i : Label n) :
     (((erase n d).table (sale n d)).rows i).length = if i = none then 1 else d+2 := by
