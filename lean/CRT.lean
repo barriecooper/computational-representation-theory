@@ -163,6 +163,7 @@ public import CRT.Algebraic.Observation.PlaneRates
 public import CRT.Algebraic.Observation.PlaneVelocity
 public import CRT.Algebraic.Observation.NetworkStencil
 public import CRT.Algebraic.Observation.Placement
+public import CRT.Algebraic.Observation.TripleGap
 public import CRT.Algebraic.Observation.StepRisk
 public import CRT.Algebraic.Observation.FinitePath
 public import CRT.Algebraic.Deformation.GainBound
