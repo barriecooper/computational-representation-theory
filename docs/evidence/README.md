@@ -1,5 +1,7 @@
 # Evidence index
 
+[Join solver](../mathematics/incidence/feedback.md#how-do-we-buy-one-coherent-section) · After building JoinControls and Separator run `python docs/mathematics/incidence/join-check.py` to compare both Lean traversals with enumeration.
+
 [Eight-reading decision](../mathematics/incidence/witness-coefficient-tangents.md#how-far-should-the-network-move) · Run `python docs/mathematics/incidence/finite-step.py` with SymPy 1.14.
 
 [Conditioning and noise](../mathematics/incidence/probe-reconstruction.md#which-full-rank-measurement-survives-noise) · Run `python docs/mathematics/incidence/conditioning-check.py` to replay all twelve rows and both stencil distances.

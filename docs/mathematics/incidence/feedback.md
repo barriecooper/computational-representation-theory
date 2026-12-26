@@ -593,7 +593,7 @@ The resulting finite constraint problem has one variable per root. Keep locally 
 
 For variable choices, a different witness for each edge can fail. Make root 1 the centre of a two-leaf star. Every bag contains the stop and each visible root occurs only once, so running intersection holds. Root 1 must choose $b$ to match root 2 and $a$ to match root 3. Neither parent choice has support towards both children.
 
-In the classical join-tree test for constraint satisfaction, discard unsupported rows. Here `pruning` proves that a section respecting proposed local domains exists exactly when they contain **nonempty subdomains** in which every surviving parent choice has a compatible surviving choice in each child. Mutual support suffices. Forward support in attachment order is enough to build one assignment. Conversely a solution gives singleton domains. For finite tables, processing children before parents and removing each parent row missing a child partner preserves every solution, since its selected rows support one another. This last algorithmic observation is a paper consequence. The signed table theorem has additional distribution hypotheses. The section proof uses its attachment operation and needs no weights. None of this makes the union objective additive.
+In the classical join-tree test for constraint satisfaction, discard unsupported rows. Here `pruning` proves that a section respecting proposed local domains exists exactly when they contain **nonempty subdomains** in which every surviving parent choice has a compatible surviving choice in each child. Mutual support suffices. Forward support in attachment order is enough to build one assignment. Conversely a solution gives singleton domains. For finite tables, processing children before parents and removing each parent row missing a child partner preserves every solution, since its selected rows support one another. The [executable solver](#how-do-we-buy-one-coherent-section) now checks this preservation. The signed table theorem has additional distribution hypotheses. The section proof uses its attachment operation and needs no weights. None of this makes the union objective additive.
 
 #### What does the colour construction measure?
 
@@ -604,6 +604,49 @@ For $m$ rows there are $m+1$ base states, $m$ legal base edges and one letter. T
 This prices states in one fixed implementation. Allowing transitions to be rewired could merge terminals. Observing the colour or charging distinct first steps can change the residual classes. A global constraint on combinations of retained states could invalidate closure under unions. No complexity classification, bit count or execution-time bound follows. Which restrictions on an implemented diagram make the union optimum easier to compute even when no section exists?
 
 Search the [generated reference](https://barriecooper.github.io/computational-representation-theory/) for **minimum union of eligible orbits**, then inspect `ChargedRunner.multiMinimum`, `ChargedRunner.pruning` and `ColourRunner.within`.
+
+#### How do we buy one coherent section?
+
+[Run the comparison](join-check.py) after building the [solver modules](../../../lean/statements/incidence.md#minimum-storage-sections). Suppose two roots each step to a shared stop. The implementation remembers a Boolean colour, including at the stop. A section must choose the same colour at both roots. Which colour should we store?
+
+| Colour | Each root | Stop | Once per state | Sum of bag bills |
+|---|---:|---:|---:|---:|
+| false | 0 | 3 | 3 | 6 |
+| true | 2 | 0 | 4 | 4 |
+
+Counting the stop twice reverses the answer. The executable product runner charges one on each accepted transition and rejects at the stop. Neither fact sets the storage price. Every section has exactly three representatives here. Minimising their weight is different from minimising their count. The hitting-set construction above permits several representatives of the stop in a retained union. A section forbids that relaxation, so this algorithm does not solve unrestricted union minimisation.
+
+**Inputs and guarantees.** Supply a finite carrier and alphabet with executable enumeration, decidable state equality, deterministic partial step tables, candidate lists, Boolean eligibility and natural storage prices. Supply an exact projection, a full concrete lookup list, an owner root reaching each base state and a certified tree. The solver computes pins, support, prices and representatives. It does not discover the projection or certify arbitrary raw input structures. Validity proofs are erased.
+
+A tip names a bag. Joining two disjoint trees draws a directed link from the left root to the right root and keeps the left root. Attaching each child subtree in turn expresses any rooted tree. Labels occur once, although regions and row values can repeat. The earlier propositional tree only asks that each attachment uses an allowed link. It tolerates unused links. A certificate for a larger relation alone therefore says too little about a chosen scan. Require the earlier running-intersection proof for the actual link relation and all labels. Ordinary separator keys compare every value on the overlap, with one empty key on disjoint bags. The generic solver also accepts arbitrary directed tests without claiming that arbitrary tests imply global agreement.
+
+**Construction.** For each candidate start repeatedly add all successful one-letter successors. Each changing round increases the finite set size, so a carrier-size number of rounds suffices even on cycles. The proof identifies the result with all successful word endpoints. Keep exactly starts over the right root with eligible orbits and no two distinct endpoints projecting to one state. For each link compare both complete orbits on common projections. This detects disagreements even when observations match. Exact projection lifts every legal continuation and reflects rejection. The returned function looks up the first orbit member over the requested state at its owner. Existence follows from coverage and lifting. Uniqueness follows from consistency. In particular this lookup agrees on the region with the earlier choice-based read. Tree propagation supplies a section with those pins and the forced-endpoint law proves equality with the computed function. This preserves all charges and steps, including edges outside any exploration tree.
+
+Charge each row only for states it owns. For a compatible trace $x$ with decoded section $g$, interchange the two finite sums. Each base state contributes exactly once, giving
+
+```math
+\sum_i c_i(x_i)=\sum_t w(g(t))=\sum_{u\in g(T)} w(u).
+```
+
+The second equality uses the injection supplied by the section law. Changing a valid owner changes local prices but preserves every feasible bill.
+
+**Messages and reconstruction.** Each tip starts with one trace per listed row. A join scans the completed right table once per surviving left trace. Reject that trace if the scan is empty. Otherwise retain its first cheapest compatible right trace and add its bill. Equivalently the conditional value at row $a$ of bag $i$ is
+
+```math
+c_i(a)+\sum_{j\text{ child of }i}\min_{b\text{ compatible with }a} V_j(b).
+```
+
+An empty minimum means infeasibility. The two induction directions are useful separately. Every returned trace satisfies all internal tests and has its stated bill. Every feasible subtree assignment has a retained trace with the same root row and no larger bill, because substituting the cheaper child cannot affect the parent test. This preserves extendible root choices, not every tied completion. Trace functions route a query down the selected branches by membership in right subtrees. Applying the winner to each label recovers a single assignment without rerunning optimisation.
+
+With zero prices this is upward support pruning. A child row can survive below yet have no compatible parent. Root failure means every initial choice failed. To inspect a deletion, replay that join's filtered child list. In the two-leaf star the centre can match either leaf separately but the two leaves force opposite colours. The first join eliminates one centre choice and the second eliminates the other. A singleton takes the first cheapest row. Empty candidate lists propagate failure. The datatype represents nonempty trees. By convention an empty family has one empty assignment costing zero and covers a runner only when its base is empty.
+
+**What is counted?** For surviving input lengths $p,q$ the join adds $pq$ Boolean calls to the two subtree counters. Each recursive result is bound once and filtering never increases the left length. Thus the checked counter is bounded by $\sum_{i\to j} n_i n_j$ for initial lengths $n_i$. Final selection adds a linear bill scan. No list of complete assignments is generated. For a fan with $m$ leaves and two unconstrained choices at every bag the checked injection gives $2^{m+1}$ different assignments versus at most $4m$ tests.
+
+With a verified factorization through the parent key the indexed variant scans the child once per distinct surviving key. It returns the identical ordered traces. Four binary bags give twelve tests versus six with a constant key. The index uses list deduplication and linear lookup. At most quadratic parent-key comparisons per join can erase the saving. Materialised keys of width $k$ can require $k$ entry comparisons. This is a reduction in child tests alone.
+
+Keep the other costs visible. For $s$ concrete states and $a$ letters a saturation uses $s$ rounds, each considering $s$ targets and up to $sa$ predecessor-letter pairs per target, apart from finite-set operations. Local checks include eligibility and up to $s^2$ endpoint comparisons. The simple runner adapter recomputes reachability inside comparisons and lookups. A compatibility call can evaluate the second orbit once per first endpoint. Pricing scans the base per row, with a saturation and list scan per owned state. Decoding repeats the lookup per requested state. Trace queries also pay for membership and any reconstruction of subtree node sets along the branch. These source-level considerations are separate from the verified pair counter. No runtime, bit or constant-time lookup claim follows.
+
+The algorithm combines classical [acyclic joins](https://www.vldb.org/conf/1981/P082.PDF), tree constraint propagation and min-sum messages. The application proves that complete charged pins and exact storage prices survive construction. [The replay](join-check.py) compares the actual Lean runs with exhaustive enumeration on 256 small domain, test and tariff combinations. Enumeration occurs only in the independent oracle.
 
 ### When must the choice be linear?
 

@@ -999,3 +999,20 @@ Import `CRT`. Try `#check Incidence.Design.centred` in Infoview.
 - [Incidence.Design.triple, midpoint, ceiling and balanced](../CRT/Algebraic/Observation/Placement.lean) bound the distance. [gaps](../CRT/Algebraic/Observation/TripleGap.lean) gives the exact unequal-gap formula.
 - [residual, minimax, one_sided, optimal, invisible, centred, ambiguous and signed_cap](../CRT/Algebraic/Observation/StepRisk.lean) use raw Euclidean noise. The variable shift in Safe is measured in slope units.
 - [Incidence.ProductWitnessTangent.Experiment.realize, mixed, square, collision, positive_realization and odd_realization](../CRT/Algebraic/Observation/FinitePath.lean) specialize the two-gate paths and realize the lower-bound observations.
+
+## Minimum storage sections
+
+[Construction and work model](../../docs/mathematics/incidence/feedback.md#how-do-we-buy-one-coherent-section) · [Executable oracle](../../docs/mathematics/incidence/join-check.py)
+
+- [Join.sound, complete, optimum, failure and work](../CRT/Representations/Feedback/TreeSolve.lean) certify conditional minima and scan counts. [Join.saving](../CRT/Representations/Feedback/Separator.lean) refines the ordered traces.
+- [ChargedRunner.reach_iff, compatible_iff and lookup_eq](../CRT/Representations/Feedback/FiniteOrbit.lean) feed [bridge, faithful, accounting, image_bill, purchased and refused](../CRT/Representations/Feedback/SectionSolve.lean).
+- [Colour, star and fan controls](../CRT/Representations/Feedback/JoinControls.lean) can be run in Lean.
+
+```lean
+import CRT.Representations.Feedback.JoinControls
+open Incidence.Join Incidence.Join.Controls
+#eval outcome
+#eval wrong
+#eval (run binary (fan 3)).2
+#check Incidence.ChargedRunner.purchased
+```

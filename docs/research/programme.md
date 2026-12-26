@@ -1,5 +1,7 @@
 # Mathematical research programme
 
+The [constructive section test](../mathematics/incidence/feedback.md#how-do-we-buy-one-coherent-section) separates storage prices from compatibility scans. When does caching complete endpoint keys repay the preprocessing cost?
+
 [Finite-step recovery](../mathematics/incidence/witness-coefficient-tangents.md#how-far-should-the-network-move) separates common signed access from repeated forward queries. Does a physical cap on each moving slot preserve the extremal paths?
 
 [Research overview](README.md)
