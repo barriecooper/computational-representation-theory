@@ -1,5 +1,7 @@
 # What do probes recover?
 
+For actual perturbed outputs see [finite-step network design](witness-coefficient-tangents.md#how-far-should-the-network-move).
+
 A two-dimensional shear already distinguishes three questions. Can we see a map by testing it on lines? Can we reconstruct vectors from a larger test object? Can we still do so after retaining only maps between multiplicity spaces? The answers here are **no, yes, no**.
 
 [Statements](../../../lean/statements/incidence.md#probe-reconstruction) · [Evidence](../../evidence/2026-12-17-probes.md) · [Starting point](summands.md)
@@ -357,7 +359,7 @@ Run [the SymPy replay](conditioning-check.py) with Python and SymPy 1.14. It con
 | 0.99 | 6 | 0.000955801 | 32.35 |
 | 1 | 4 | 0 | unbounded on the original source |
 | 1.01 | 6 | 0.000963483 | 32.22 |
-| 2 | 6 | 3.267090491 | 0.5533 |
+| 2 | 6 | 3.267090491 | 0.5532 |
 
 The [checked statements](../../../lean/statements/incidence.md#conditioning-and-recovery) cover Schur reduction, labelled stack energy, orthogonal synthesis, shifted multiplicities, minimax recovery, real ordering, the complex squeeze and projection, and the network responses with coefficient bounds. Dual norm interpretation, polarization, weight changes, eigenvalue expansion, realification, affine slot sufficiency and binary tube interpretation are paper arguments. The raw comparison is experimental. The unitary identities and minimax principle are classical. The transfer to these marked measurements and the resulting decisions are the application.
 

@@ -1,5 +1,7 @@
 # Evidence index
 
+[Eight-reading decision](../mathematics/incidence/witness-coefficient-tangents.md#how-far-should-the-network-move) · Run `python docs/mathematics/incidence/finite-step.py` with SymPy 1.14.
+
 [Conditioning and noise](../mathematics/incidence/probe-reconstruction.md#which-full-rank-measurement-survives-noise) · Run `python docs/mathematics/incidence/conditioning-check.py` to replay all twelve rows and both stencil distances.
 
 Use this page to check what a claim depends on, which revision was tested and which questions remain open. Start with the [formal statements](../../lean/statements/README.md) for hypotheses or the [verification procedure](../../lean/README.md#reproduce-the-verification) to rerun the checks.

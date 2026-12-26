@@ -989,3 +989,13 @@ Import `CRT` and use `#check Incidence.Spectrum.stackEnergy` or search by declar
 - [Recovery.sharp, upper, lower, singleton](../CRT/Algebraic/Observation/SharpRecovery.lean) treat absolute Euclidean risk. [Budget.level_zero, level_minmax, first_level, second_level](../CRT/Algebraic/Observation/SingularOrder.lean) use real singular values indexed from the source null end.
 - [Three.Design.ray_energy](../CRT/Algebraic/Observation/PlaneEnergy.lean) feeds [reduction, squeeze, rate, decision](../CRT/Algebraic/Observation/PlaneRates.lean). [coincident, separated, gap, secant_continuous, projected, normal_energy](../CRT/Algebraic/Observation/PlaneVelocity.lean) check the rank and first variation.
 - [ProductWitnessTangent.square_response, mixed_response, diagnostic, residual, estimation, unavoidable](../CRT/Algebraic/Observation/NetworkStencil.lean) concern the first output and affine nuisance.
+
+## Finite network design
+
+[Worked decision](../../docs/mathematics/incidence/witness-coefficient-tangents.md#how-far-should-the-network-move) · [Replay](../../docs/mathematics/incidence/finite-step.py)
+
+Import `CRT`. Try `#check Incidence.Design.centred` in Infoview.
+
+- [Incidence.Design.triple, midpoint, ceiling and balanced](../CRT/Algebraic/Observation/Placement.lean) bound the distance. [gaps](../CRT/Algebraic/Observation/TripleGap.lean) gives the exact unequal-gap formula.
+- [residual, minimax, one_sided, optimal, invisible, centred, ambiguous and signed_cap](../CRT/Algebraic/Observation/StepRisk.lean) use raw Euclidean noise. The variable shift in Safe is measured in slope units.
+- [Incidence.ProductWitnessTangent.Experiment.realize, mixed, square, collision, positive_realization and odd_realization](../CRT/Algebraic/Observation/FinitePath.lean) specialize the two-gate paths and realize the lower-bound observations.

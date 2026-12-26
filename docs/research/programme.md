@@ -1,5 +1,7 @@
 # Mathematical research programme
 
+[Finite-step recovery](../mathematics/incidence/witness-coefficient-tangents.md#how-far-should-the-network-move) separates common signed access from repeated forward queries. Does a physical cap on each moving slot preserve the extremal paths?
+
 [Research overview](README.md)
 
 This is the canonical account of the research questions and mathematical design. The [roadmap](../../ROADMAP.md) records current formalisation priorities. The researcher’s decisions were recorded on 1 December 2026 and migrated from [study issue #6](https://github.com/barriecooper/ai-assisted-formalisation-study/issues/6) to [project issue #1](https://github.com/barriecooper/computational-representation-theory/issues/1), which preserves the decision history. The proposed constructions, examples and conjectural directions below are research material. The [claim and evidence index](../evidence/README.md#claim-dependencies) records established statements, reviewed revisions and external results.
