@@ -1,6 +1,8 @@
 # Research roadmap
 
-[Issue 411](https://github.com/barriecooper/computational-representation-theory/issues/411) gives [automatic width-one support discovery](docs/mathematics/incidence/feedback.md#can-the-base-runner-find-its-own-tree). Next compare direct root purchases using cached concrete pins with fresh exploration.
+[Issue 413](https://github.com/barriecooper/computational-representation-theory/issues/413) selects [minimum-budget sufficient trees](docs/mathematics/incidence/feedback.md#which-sufficient-tree-has-the-cheapest-pair-budget). A next question is how to reduce planning overhead while retaining the same deterministic certificate.
+
+[Issue 411](https://github.com/barriecooper/computational-representation-theory/issues/411) gives [automatic width-one support discovery](docs/mathematics/incidence/feedback.md#can-the-base-runner-find-its-own-tree).
 
 [Issue 409](https://github.com/barriecooper/computational-representation-theory/issues/409) characterises [universally sufficient overlap tests](docs/mathematics/incidence/feedback.md#which-overlap-tests-can-we-drop). A next question is how to find low-width supports when the owner construction is expensive.
 
