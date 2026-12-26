@@ -1,5 +1,7 @@
 # Evidence index
 
+[Conditioning and noise](../mathematics/incidence/probe-reconstruction.md#which-full-rank-measurement-survives-noise) · Run `python docs/mathematics/incidence/conditioning-check.py` to replay all twelve rows and both stencil distances.
+
 Use this page to check what a claim depends on, which revision was tested and which questions remain open. Start with the [formal statements](../../lean/statements/README.md) for hypotheses or the [verification procedure](../../lean/README.md#reproduce-the-verification) to rerun the checks.
 
 [Whole-orbit tariffs](../mathematics/incidence/probe-reconstruction.md#buying-whole-orbits) · Run `python3 docs/mathematics/incidence/tariff-check.py` for exact rank, duplicate, tie and shared-price controls.
