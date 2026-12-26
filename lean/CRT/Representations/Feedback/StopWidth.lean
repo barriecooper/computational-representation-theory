@@ -173,4 +173,61 @@ theorem equivalent {B : Type} [DecidableEq B] {e : Root n → Root n → Bool}
       (buy (lift n) (market n) (ids n) star (layout n)).map Prod.snd :=
   a.sparse.samePrice v (market n).owner star (sparse n) (narrow (instanceFor n star) rfl)
 
+private theorem distinctIds (n : ℕ) : (ids n).Nodup := by
+  apply List.nodup_cons.mpr
+  exact ⟨by simp,(List.nodup_finRange _).map (Option.some_injective _)⟩
+
+private theorem filtered (xs : List (Root n)) (t : Option (Root n)) :
+    fibre (xs.map fun j => (j,(base n).reach (some j))) t =
+      xs.filter (fun j => decide (t ∈ (base n).reach (some j))) := by
+  induction xs with
+  | nil => rfl
+  | cons i xs ih =>
+    unfold fibre at *
+    simp only [List.map_cons,List.filter_cons]
+    split <;> simp_all
+
+/-- Building spokes from the actual base table produces exactly the
+width-one interaction predicate, independently of state order. -/
+theorem built (ts : List (Option (Root n))) (full : ∀ t, t ∈ ts) (i j : Root n) :
+    (probe (i,j) ((base n).construct some (market n).owner (ids n) ts).1).1 = star i j := by
+  let : BEq (Root n) := instBEqOfDecidableEq
+  apply Bool.eq_iff_iff.mpr
+  rw [(probe_spec _ _).1,construct,counted_eq,List.mem_flatMap]
+  constructor
+  · rintro ⟨t,_,h⟩
+    rw [spokes,List.mem_map] at h
+    obtain ⟨a,m,k⟩ := h
+    cases k
+    rw [filtered] at m
+    obtain ⟨ne,u⟩ := ((distinctIds n).filter _).mem_erase_iff.mp m
+    have p := (List.mem_filter.mp u).2
+    rw [decide_eq_true_eq,reach_iff] at p
+    rcases endpoints j t p with rfl|rfl
+    · cases j
+      · exact (ne rfl).elim
+      rfl
+    exact (ne rfl).elim
+  · intro h
+    cases i <;> cases j <;> simp [star] at h
+    rename_i b
+    refine ⟨none,full _,List.mem_map.mpr ⟨some b,?_,rfl⟩⟩
+    rw [List.mem_erase_of_ne (by simp [market])]
+    exact ((base n).fibre_mem some (ids n) (safe n).listed none _).mpr ⟨[()],1,rfl⟩
+
+/-- Cache preparation is the same on dense and sparse graphs. -/
+theorem prep (n : ℕ) :
+    (measuredBank (lift n) (market n) (ids n)).2 = 2*(n+2) := by
+  rw [bank_calls]
+  have h (xs : List (Root n)) : (xs.flatMap (market n).candidates).length = 2*xs.length := by
+    induction xs with
+    | nil => rfl
+    | cons i xs ih =>
+      rw [List.flatMap_cons,List.length_append,ih,List.length_cons]
+      change 2 + _ = _
+      omega
+  change starts (market n) (ids n) = _
+  rw [starts,h]
+  simp [ids]
+
 end Incidence.Stop

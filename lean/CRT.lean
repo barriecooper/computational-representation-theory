@@ -17,6 +17,14 @@ public import CRT.Representations.Feedback.PinCache
 public import CRT.Representations.Feedback.CyclicSection
 public import CRT.Representations.Feedback.BagWork
 public import CRT.Representations.Feedback.RingFan
+public import CRT.Representations.Feedback.FibreSupport
+public import CRT.Representations.Feedback.SparseCache
+public import CRT.Representations.Feedback.SplitLift
+public import CRT.Representations.Feedback.OwnerStars
+public import CRT.Representations.Feedback.LinkWork
+public import CRT.Representations.Feedback.ExactTree
+public import CRT.Representations.Feedback.CliqueBag
+public import CRT.Representations.Feedback.StopWidth
 public import CRT.Representations.Feedback.RingMarket
 public import CRT.Representations.Feedback.RingParity
 public import CRT.Representations.Feedback.JoinControls
