@@ -1025,6 +1025,15 @@ open Incidence.Join Incidence.Join.Controls
 #check Incidence.ChargedRunner.purchased
 ```
 
+## Automatic tree discovery
+
+[Method, ledger and replay](../../docs/mathematics/incidence/feedback.md#can-the-base-runner-find-its-own-tree)
+
+- [Ears.exchange](../CRT/Representations/Feedback/EarExchange.lean) and [decision, obstruction](../CRT/Representations/Feedback/EarDecision.lean) justify any ear choice and stuck trace. [widthOne](../CRT/Representations/Feedback/TreeLayout.lean) relates success to valid layouts on nonempty labels.
+- [ChargedRunner.discovery, recognises](../CRT/Representations/Feedback/Discover.lean) and [incidenceBudget, purchaseScans](../CRT/Representations/Feedback/DiscoveryWork.lean) cover the computed traversal. [automatic, noTree, noSection, cheapest and compareAutomatic](../CRT/Representations/Feedback/AutoSection.lean) expose the outcomes.
+- [Weight.deficit, tight and maximum](../CRT/Representations/Feedback/TreeWeight.lean) certify the intersection-weight test.
+- [SharedPath.forecast, returned and win](../CRT/Representations/Feedback/PathPurchase.lean) contrast with [RingFan.feasibleRejection](../CRT/Representations/Feedback/RingRefusal.lean).
+
 ## Sparse overlap supports
 
 [Proof and cost guide](../../docs/mathematics/incidence/feedback.md#which-overlap-tests-can-we-drop) · [Replay](../../docs/mathematics/incidence/support-check.py)

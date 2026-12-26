@@ -1,5 +1,7 @@
 # Mathematical research programme
 
+[Automatic tree discovery](../mathematics/incidence/feedback.md#can-the-base-runner-find-its-own-tree) separates base recognition from concrete purchase. Can the cached candidate pass preserve the direct root solver’s pair bound and eliminate repeated saturations?
+
 The [sparse support criterion](../mathematics/incidence/feedback.md#which-overlap-tests-can-we-drop) separates required agreement from graph density. Can low-width supports be recognised without first enumerating all candidate graphs?
 
 [Cyclic section purchases](../mathematics/incidence/feedback.md#what-if-the-roots-overlap-in-a-cycle) reuse orbit lists. Can a connected spanning tree per shared state replace the overlap clique while preserving every forced equality?

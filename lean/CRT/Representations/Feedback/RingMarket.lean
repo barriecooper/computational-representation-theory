@@ -54,7 +54,8 @@ theorem projection (n : ℕ) (tw : ℕ → Bool) :
   rintro ⟨⟨i,b⟩,z⟩ l
   cases b <;> rfl
 
-private theorem region (i : V n) (t : Base n) (h : t ∈ (base n).orbit (i,false)) :
+/-- No root can reach beyond its two adjacent terminals. -/
+theorem region (i : V n) (t : Base n) (h : t ∈ (base n).orbit (i,false)) :
     t = (i,false) ∨ t = (i,true) ∨ t = (nextV i,true) := by
   obtain ⟨w,c,e⟩ := h
   cases w with
@@ -64,7 +65,8 @@ private theorem region (i : V n) (t : Base n) (h : t ∈ (base n).orbit (i,false
     | nil => cases l <;> simp [follow,base] at e <;> simp [← e.2]
     | cons => simp [follow,base] at e
 
-private theorem successor_inj {i j : V n} (e : nextV i = nextV j) : i = j := by
+/-- Distinct roots have distinct right terminals. -/
+theorem successor_inj {i j : V n} (e : nextV i = nextV j) : i = j := by
   unfold nextV at e
   split at e <;> split at e <;> simp only [Fin.ext_iff,Fin.val_zero] at e <;>
     apply Fin.ext <;> omega

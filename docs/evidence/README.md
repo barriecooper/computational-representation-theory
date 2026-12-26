@@ -1,5 +1,7 @@
 # Evidence index
 
+[Ear recognition and purchases](../mathematics/incidence/feedback.md#can-the-base-runner-find-its-own-tree) · Build PathPurchase and RingRefusal then run `python3 docs/mathematics/incidence/ear-check.py` with Python 3.10+ for exhaustive four-label tree comparisons and concrete price checks.
+
 [Fibre cuts and shared-stop width](../mathematics/incidence/feedback.md#which-overlap-tests-can-we-drop) · After building StopWidth run `python docs/mathematics/incidence/support-check.py` to check the graph prediction and 256 purchases.
 
 [Ring purchases](../mathematics/incidence/feedback.md#what-if-the-roots-overlap-in-a-cycle) · Build RingParity then run `python3 docs/mathematics/incidence/ring-check.py` with Python 3.10+ for 992 comparisons and local loop checks.

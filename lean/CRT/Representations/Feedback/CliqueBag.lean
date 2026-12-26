@@ -1,6 +1,6 @@
 module
 
-public import CRT.Representations.Feedback.RingFan
+public import CRT.Representations.Feedback.BagWork
 
 /-!
 # Pair coverage forces one common bag

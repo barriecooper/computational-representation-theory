@@ -754,6 +754,64 @@ Raw tuples precede filtering. Only two constant colour assignments survive in th
 
 [Run the independent replay](support-check.py) after building StopWidth. Of eight three-root graphs, four support the common stop and three still work with the second fibre. The path above fails. The script also checks both owner choices, ties and empty domains in 256 comparisons of actual purchases with exhaustive enumeration. See [declarations and executable examples](../../../lean/statements/incidence.md#sparse-overlap-supports).
 
+#### Can the base runner find its own tree?
+
+Yes, for a complete enumeration of distinct root **labels**. The roots themselves may repeat. Give [discover](../../../lean/CRT/Representations/Feedback/Discover.lean) the base, roots, ordered labels and all base states. It needs no concrete lift. It caches one forward orbit per label, then applies classical ear reduction to those regions. This is the join-tree problem for acyclic hypergraphs (Graham and Yu–Özsoyoglu reduction, see [Beeri, Fagin, Maier and Yannakakis](https://doi.org/10.1145/2402.322389)). The transfer here makes the returned tree directly usable for charged purchases.
+
+**Try a leaf and parent.** On the remaining labels J, j can attach to a different i if i contains every state of j that occurs anywhere else in J. [Probe](../../../lean/CRT/Representations/Feedback/EarProbe.lean) tries j first in list order, then i in list order. Skip the diagonal. A failed proposal has a blocker, another remaining label and a state it shares with j that i misses. Log the first success, delete j, preserve order and restart. Equal or contained regions and isolated labels pose no problem. An empty fibre imposes no condition. Empty intersections can connect different components.
+
+**Why is the first success safe?** [Exchange](../../../lean/CRT/Representations/Feedback/EarExchange.lean) inducts on an arbitrary witnessing attachment order. Write x for its last leaf and p for its parent.
+
+- If x is j, delete it. If x is neither j nor i, remove j recursively from the earlier tree. Restore x at p unless p was j, in which case i carries every required intersection.
+- If x is i and p differs from j, p can stand in for i as the proposed parent of j in the earlier tree. Remove j there and restore i at p.
+- If x is i and p is j, then i and j have identical intersections with every other remaining label. Rename j to i in the earlier tree. Private states can differ.
+
+This argument needs no preferred root. Conversely the last attachment in any nonsingleton witness is removable. Hence a stuck residual of size at least two rules out every original witness. The [trace](../../../lean/CRT/Representations/Feedback/EarTrace.lean) records choices even on failure. Check each deletion against current regions and at the end check a blocker for every ordered distinct pair. [Decision](../../../lean/CRT/Representations/Feedback/EarDecision.lean) proves this certificate sufficient without assuming a unique residual. A singleton succeeds. The empty enumeration has no rooted tree and returns outer failure by convention.
+
+**What is actually scanned?** Reverse the trace, replacing the parent tip by a join of itself and the new tip. [Grafting](../../../lean/CRT/Representations/Feedback/EarGraft.lean) preserves subtree roots even on a deep branch. Each insertion adds exactly one directed link. The schedule tracks precisely those links while Tables.Tree alone permits unused extra links. By exact_iff and recognises, success is equivalent to some exact schedule supporting all fibres. Edge tests express symmetric agreement, so changing a tree's root and orienting away from it preserves support. On failure, for **each** proposed tree the [split construction](../../../lean/CRT/Representations/Feedback/SplitLift.lean) gives a defeating finite lift, possibly a different one for each tree.
+
+For nonempty labels [widthOne](../../../lean/CRT/Representations/Feedback/TreeLayout.lean) also characterises existence of a sufficient graph admitting the actual width-at-most-one bag interface. The root gets a singleton and each child a bag with its parent. In reverse, [extendLayout](../../../lean/CRT/Representations/Feedback/ForestExtension.lean) visits bags of size at most two in running-intersection order. Two old positions together were already together at the parent. Attach fresh positions as leaves, connecting otherwise separate components arbitrarily. This extends the undirected forest to a tree and preserves every test. Empty and redundant bags are harmless. Unit choices in the existence statement merely encode graph data. Both constructions apply to arbitrary domains.
+
+**An independent score certificate.** Classical maximum-weight join trees use intersection size as edge weight (Bernstein and Goodman, *Power of natural semijoins*, 1981). Let F(t) contain the labels reaching state t, and c(t) count components induced by the tree in that fibre. With regions R and a directed schedule E, [deficit](../../../lean/CRT/Representations/Feedback/TreeWeight.lean) gives
+
+```math
+\sum_t \max(|F(t)|-1,0)
+-\sum_{(i,j)\in E}|R_i\cap R_j|
+=\sum_t \max(c(t)-1,0).
+```
+
+Each new fibre vertex adds a component exactly when its parent is absent from the fibre, including the initial root. Thus vertices minus internal links counts components, including zero for an empty fibre. [The forest theorem](../../../lean/CRT/Representations/Feedback/FibreWeight.lean) proves the cut criterion equivalent to at most one. Summing and exchanging finite sums proves the identity. Any supplied maximum-weight tree therefore decides existence by equality. The semantic sums stay outside the executable route.
+
+**Purchase.** [automatic](../../../lean/CRT/Representations/Feedback/AutoSection.lean) additionally takes a lift and market. Supply an exact charged projection, complete concrete enumeration and reaching payer for each state. The constant relation in Ready is a vacuous proof field. No graph is computed from it. Outer `none` ends recognition. On success the original root solver checks eligibility and forced endpoints, charges each state through its assigned root and decodes the actual function. `some none` means no permitted section. `some (some (g,m))` gives an allowed charged section and its minimum storage bill. compareAutomatic proves equality of optional prices with any valid sparse bag solve for the same allowed class, including different valid payers and tied optima.
+
+**Work ledger.** Let r count labels, t listed targets, B base states, S concrete states, L letters, N entries in the concrete list, d the largest candidate list. Count cells, basic comparisons, supplied callbacks and arithmetic at unit cost with finite enumerations available. The following expands the [verified counts](../../../lean/CRT/Representations/Feedback/DiscoveryWork.lean) into conservative paper bounds.
+
+- Preparation makes r measured saturations. For a carrier of size X, allow A(X) = O((X+1)^4 (L+1)) for X rounds, X targets, up to XL predecessor-letter checks and linear finite-set operations. The bank costs O(r(1+A(B))).
+- At m remaining labels allocate m² proposals and try at most m². Each actual nondiagonal probe constructs a list of mt possible blockers even if its first entry suffices. Checking one uses at most three incidence reads. Each read filters the cached bank of **r** entries, with finite-set membership up to B, maps labels and scans for membership. Deletion filters m labels. The measured count P is at most r³ including the last failed round. The verified rectangle allowance is at most 3r⁴t reads. Thus after preparation allow O(r³ + P(1+rt(1+r(B+1)))) work. Small P alone does not eliminate list construction.
+- The trace has at most r deletions. Reconstruction walks the current binary shape once per graft, O(r²) total, using structural recursion without membership searches. Optional linksOf scans at most the shape per query. The solver uses the shape directly.
+- At most rd initial root rows are filtered. At most (r−1)d² actual pair tests are proved for nonempty input. This direct route avoids products but uses SectionSolve's uncached **concrete** orbits. Allow O((S+1)A(S)+(S+1)²) per compatibility call (the second orbit can recur per first endpoint), including a local self-check per candidate. Price up to rd surviving rows by scanning B states, allowing O(A(S)+N(S+1)+1) per owned lookup including a membership scan per concrete entry. Selecting child minima costs linear work per scanned list and final selection at most d entries. As in the cyclic solver, allow O((r+1)^4) per trace access for repeated subtree-set construction. A conservative aggregate for purchase is O((1+rd+rd²)((S+1)A(S)+(S+1)²+(r+1)^4) + (rd+1)B(A(S)+N(S+1)+1+(r+1)^4)), including reading the function at all B states. These are source estimates, with no bit or runtime claim. Input proofs and optional independent certificate checks are separate.
+
+**A forced path.** [SharedPath](../../../lean/CRT/Representations/Feedback/SharedPath.lean) has r=n+3 roots, r common terminals and one terminal per consecutive pair. A letter names a terminal. Incident roots transmit their bit there for fee one, all other steps reject. Both colours survive. Each true representative costs one. Assigning a different payer to each common terminal makes the union of owner stars complete. [Every valid layout for these tests](../../../lean/CRT/Representations/Feedback/ForcedPath.lean) generates a full 2^r product. This is a bad valid payer choice. Assigning all common terminals to one root would already avoid that clique.
+
+With common terminals alone every tree works. The pair terminals force all path links. Any further tree edge would have a separating cut respected by the whole path, an impossibility. The [ordered run](../../../lean/CRT/Representations/Feedback/PathPurchase.lean) tries the diagonal then deletes the least remaining label into its successor. Exactly 2(r−1)+1 probes include the final singleton. There are at most 4(r−1) solver tests. The free all-false function wins uniquely. On the [untwisted ring](../../../lean/CRT/Representations/Feedback/RingRefusal.lean) the closing pair forces an extra edge, so recognition fails even though a section exists.
+
+**Replay from the repository root.** The four masks below encode the three sides of a triangle and a private state of the isolated fourth label.
+
+```sh
+scripts/lean-dev exec lake build CRT.Representations.Feedback.PathPurchase CRT.Representations.Feedback.RingRefusal
+cat >/tmp/reader411.lean <<'LEAN'
+import CRT.Representations.Feedback.PathPurchase
+open Incidence Incidence.Ears Incidence.ChargedRunner Incidence.SharedPath
+#eval ((base 0).discover (market 0).roots (ids 0) (states 0)).2
+#eval (automatic (lift 0) (base 0) (market 0) (ids 0) (states 0)).map (Option.map Prod.snd)
+#eval residual (recognise (fun (i t : Nat) => t.testBit i) [3,6,5,8] [0,1,2,3]).1
+LEAN
+scripts/lean-dev exec lake env lean /tmp/reader411.lean
+python3 docs/mathematics/incidence/ear-check.py
+```
+
+Expect `(3, 5)`, `some (some 0)` and `[0, 1, 2]`. The [independent oracle](ear-check.py) compares actual links with all sixteen four-label trees, checks residual blockers, and enumerates binary root assignments to verify purchases including ties and empty domains.
+
 ### When must the choice be linear?
 
 For total linear generators and fixed per-letter fees, the [linear comparison](../../../lean/CRT/Representations/Feedback/LinearLift.lean) uses the stable kernel $K$ of all future readouts. The exact sequence is

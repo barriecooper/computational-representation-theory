@@ -23,7 +23,8 @@ inductive Schedule (I : Type) : Set I → (I → I → Prop) → Prop where
       (old : i ∈ J) (fresh : j ∉ J) :
       Schedule I (insert j J) (fun u v => e u v ∨ u = i ∧ v = j)
 
-private theorem internal {J : Set I} {e : I → I → Prop} (s : Schedule I J e)
+/-- All endpoints of exact attachments lie among the scheduled labels. -/
+theorem Schedule.internal {J : Set I} {e : I → I → Prop} (s : Schedule I J e)
     (i j : I) (h : e i j) : i ∈ J ∧ j ∈ J := by
   induction s with
   | root => contradiction
@@ -49,7 +50,7 @@ private theorem rebuild {J : Set I} {e f : I → I → Prop} (s : Schedule I J e
       have k := cuts t (fun x => decide (x = j)) (by
         intro a b h _ _
         rcases h with h|⟨rfl,rfl⟩
-        · have p := internal prev a b h
+        · have p := Schedule.internal prev a b h
           simp [show a ≠ j by rintro rfl; exact fresh p.1,
             show b ≠ j by rintro rfl; exact fresh p.2]
         · contradiction) l (.inr m) j (.inl rfl) u v
@@ -62,7 +63,7 @@ private theorem rebuild {J : Set I} {e f : I → I → Prop} (s : Schedule I J e
       apply cuts t d _ a (.inr ma) b (.inr mb) u v
       intro x y link p q
       rcases link with link|⟨rfl,rfl⟩
-      · obtain ⟨z,w⟩ := internal prev x y link
+      · obtain ⟨z,w⟩ := Schedule.internal prev x y link
         rw [same x z,same y w]
         exact h x y link p q
       · rw [same _ old]
