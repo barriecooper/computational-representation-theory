@@ -111,4 +111,30 @@ theorem tariffAgreement {s u : Shape I} (h : chosen P Q M ids = some s)
       have eq : m = n := Nat.le_antisymm ((k x p).trans q.ge) ((t g a₁).trans b.ge)
       rw [eq]; rfl
 
+/-- Compare all three outcomes with the original ear purchase. -/
+theorem priceAutomatic :
+    (planned P Q M ids).map (fun z => z.1.map Prod.snd) =
+      (automatic P Q M ids ts).map (Option.map Prod.snd) := by
+  unfold automatic
+  cases e : Q.traversal M.roots ids ts with
+  | none => rw [(unsupported a).mpr e];rfl
+  | some s =>
+    cases h : chosen P Q M ids with
+    | none =>
+      have z : planned P Q M ids = none := by rw [simulation a,h];rfl
+      rw [(unsupported a).mp z] at e
+      contradiction
+    | some u => exact tariffAgreement a h M.owner (readyTree a e)
+
+/-- The bag solver can use different payers, links and layout. -/
+theorem priceBags [Inhabited S] {B : Type} [DecidableEq B]
+    {other : List I} {links : I → I → Bool} {l : Bags.Layout I B} {w : ℕ}
+    (payer : T → I) (d : Sparse P Q { M with owner := payer } other links)
+    (v : Bags.Valid (problem P { M with owner := payer } other links) l w)
+    (h : planned P Q M ids ≠ none) :
+    (planned P Q M ids).map (fun z => z.1.map Prod.snd) =
+      some ((buy P { M with owner := payer } other links l).map Prod.snd) := by
+  rw [priceAutomatic a]
+  exact compareAutomatic a payer d v (fun e => h ((unsupported a).mpr e))
+
 end Incidence.ChargedRunner

@@ -35,13 +35,7 @@ theorem tied (e : Label n → Label n → Bool)
   induction s with
   | root i => exact .root i
   | @attach J f i j _ m z ih =>
-    have widen {U : Set (Label n)} {g g' : Label n → Label n → Prop}
-        (a : Tables.Tree (fun x => (base (n+1)).orbit (some x)) g U)
-        (b : ∀ x y, g x y → g' x y) : Tables.Tree (fun x => (base (n+1)).orbit (some x)) g' U := by
-      induction a with
-      | root => exact .root _
-      | attach _ u v l p k => exact .attach k u v (b _ _ l) p
-    exact .attach (widen ih (fun _ _ l => .inl l)) m z (.inr ⟨rfl,rfl⟩)
+    exact .attach (widenTree ih (fun _ _ l => .inl l)) m z (.inr ⟨rfl,rfl⟩)
       (fun l u => free n J j i l u (by rintro rfl;contradiction))
 
 /-- The implemented ascending deletion gives the path bill, and the hub

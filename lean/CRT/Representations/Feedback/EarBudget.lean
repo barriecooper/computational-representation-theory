@@ -13,11 +13,6 @@ namespace Incidence.Ears
 open Join
 variable {I A T : Type} [DecidableEq I] (d : Input I A)
 
-private theorem boundaryGraft (s : Shape I) (i j : I) : root (graft i j s) = root s := by
-  induction s with
-  | tip => simp [graft];split <;> rfl
-  | join _ _ a _ => exact a
-
 /-- A single insertion adds exactly the parent-child product. -/
 theorem graftCost (s : Shape I) (i j : I) (h : distinct s) :
     budget d (graft i j s) = budget d s +
@@ -29,7 +24,7 @@ theorem graftCost (s : Shape I) (i j : I) (h : distinct s) :
     simp [graft,nodes,e,Ne.symm e]
   | join l r a b =>
     have z : i ∈ nodes l → i ∉ nodes r := fun a => Finset.disjoint_left.mp h.2.2 a
-    simp only [graft,budget,boundaryGraft,a h.1,b h.2.1,nodes,Finset.mem_union]
+    simp only [graft,budget,graftRoot,a h.1,b h.2.1,nodes,Finset.mem_union]
     split_ifs <;> first | omega | tauto
 
 /-- A lower bound from a minimum product on distinct labels. -/

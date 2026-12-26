@@ -21,7 +21,8 @@ def graft (i j : I) : Shape I → Shape I
   | .tip x => if x = i then .join (.tip x) (.tip j) else .tip x
   | .join l r => .join (graft i j l) (graft i j r)
 
-private theorem boundary (s : Shape I) : root (graft i j s) = root s := by
+/-- Grafting below any tip preserves the exposed root. -/
+theorem graftRoot (s : Shape I) : root (graft i j s) = root s := by
   induction s with
   | tip => simp [graft]; split <;> rfl
   | join l r a _ => exact a
@@ -37,7 +38,7 @@ theorem connections (s : Shape I) (x y : I) :
     edge (graft i j s) x y ↔ edge s x y ∨ i ∈ nodes s ∧ x = i ∧ y = j := by
   induction s with
   | tip => simp [graft]; split <;> simp [nodes,edge,root] <;> grind
-  | join l r a b => simp only [graft,nodes,edge,boundary,Finset.mem_union,a,b]; grind
+  | join l r a b => simp only [graft,nodes,edge,graftRoot,Finset.mem_union,a,b]; grind
 
 private theorem once (s : Shape I) (h : distinct s) (n : j ∉ nodes s) :
     distinct (graft i j s) := by
@@ -52,7 +53,8 @@ private theorem once (s : Shape I) (h : distinct s) (n : j ∉ nodes s) :
     grind
 
 omit [DecidableEq I] in
-private theorem widen {e f : I → I → Prop} (h : Tables.Tree R e J)
+/-- More available links preserve a running-intersection construction. -/
+theorem widenTree {e f : I → I → Prop} (h : Tables.Tree R e J)
     (a : ∀ x y, e x y → f x y) : Tables.Tree R f J := by
   induction h with
   | root => exact .root _
@@ -84,6 +86,6 @@ theorem restore {s : Shape I} (c : Certified R J s) (m : i ∈ J) (n : j ∉ J)
   · intro x; simp [labels,c.covers,m,or_comm]
   · rw [eq]; exact .attach c.exactLinks m n
   · rw [eq]
-    exact .attach (widen c.running (fun _ _ h => .inl h)) m n (.inr ⟨rfl,rfl⟩) a
+    exact .attach (widenTree c.running (fun _ _ h => .inl h)) m n (.inr ⟨rfl,rfl⟩) a
 
 end Incidence.Ears
