@@ -37,7 +37,7 @@ def trial (n mask mode : Nat) :=
   | some (g,c) => scans :: c :: ((ids n).flatMap fun i =>
       [false,true].map fun t => let x := g (i,t)
                                 4*x.1.1.val + 2*x.1.2.toNat + x.2.toNat)
-#eval (List.range 5).flatMap fun n =>
+#eval IO.println <| toString <| (List.range 5).flatMap fun n =>
   (List.range (2^(n+3))).flatMap fun mask =>
     (List.range 4).map fun mode => trial n mask mode
 """
