@@ -1,5 +1,7 @@
 # Evidence index
 
+[Fibre cuts and shared-stop width](../mathematics/incidence/feedback.md#which-overlap-tests-can-we-drop) · After building StopWidth run `python docs/mathematics/incidence/support-check.py` to check the graph prediction and 256 purchases.
+
 [Ring purchases](../mathematics/incidence/feedback.md#what-if-the-roots-overlap-in-a-cycle) · Build RingParity then run `python3 docs/mathematics/incidence/ring-check.py` with Python 3.10+ for 992 comparisons and local loop checks.
 
 [Join solver](../mathematics/incidence/feedback.md#how-do-we-buy-one-coherent-section) · After building JoinControls and Separator run `python docs/mathematics/incidence/join-check.py` to compare both Lean traversals with enumeration.
