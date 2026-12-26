@@ -2,6 +2,12 @@ module
 
 public import CRT.Algebraic.Deformation.Lifting.JointAlgebra
 
+/-!
+# Decoding the action in paired coordinates
+
+A fixed linear decoder tests independence and recovers multiplication matrices.
+-/
+
 @[expose] public section
 
 namespace Incidence.BilinearTensor
@@ -11,9 +17,11 @@ noncomputable section
 
 variable {n k t d : ℕ}
 
+/-- Apply a fixed linear decoder to each member of the ordered list. -/
 def columns (R : Sq n →ₗ[ℂ] (Fin d → ℂ)) (v : Fin d → Sq n) : Sq d :=
   Matrix.of fun i j => R (v j) i
 
+/-- The decoded matrix varies continuously with the list. -/
 theorem continuous_columns (R : Sq n →ₗ[ℂ] (Fin d → ℂ)) : Continuous (columns R) := by
   apply continuous_matrix
   intro i j

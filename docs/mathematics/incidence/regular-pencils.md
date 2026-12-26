@@ -2,7 +2,7 @@
 
 Can two outputs share the smallest possible number of products? The first part of this note tests the matrices of coefficients mixing the two input groups. The [approximation problem](#sharp-full-coefficient-error) later in the note measures every coefficient, including unwanted terms. See the [resource model](observable-geometry-and-resources.md) for the program rules.
 [Checked statements](../../../lean/statements/incidence.md#regular-pencils-and-sharp-approximation)
-give the hypotheses and source locations.
+give the hypotheses and source locations. For one primary block start with the [graded test](#a-graded-test-for-one-primary-block).
 
 ## When the rank bound is attained
 
@@ -267,8 +267,88 @@ Mathlib cites the classical commutative lifting result in the
 [Stacks Project, Tag 00J9](https://stacks.math.columbia.edu/tag/00J9)
 in its treatment of [lifting modulo a nil kernel](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/RingTheory/Idempotents.lean).
 Here the approximating algebras vary and small norm defect need not be
-nilpotent. The separate [local radical obstruction](https://github.com/barriecooper/computational-representation-theory/pull/292#issuecomment-7682252976)
-remains paper evidence.
+nilpotent. The next test uses homogeneous polynomials on coefficient space.
+
+### A graded test for one primary block
+
+**In every even size from ten, two faithful actions of the same local algebra have different answers at the minimum.** They agree on the trace and characteristic polynomial of every element. The distinction comes from how the radical acts on the input space. [Issue #399](https://github.com/barriecooper/computational-representation-theory/issues/399) supplies the graded test, the original negative example and a positive deformation. The [uniform comparison](#a-separation-in-every-size-from-ten) extends that prediction.
+
+Here is how to use the obstruction.
+
+1. In input size $2t$, find an invertible output combination. This makes $t$ the rank lower bound. Select $t$ independent matrices, either the actual slices or a basis of the normalized generated algebra when its dimension is $t$.
+2. Form the variable matrix $M(u)=\sum_i u_i T_i$. Pick a degree $m\ge 3$. Multiply its ordered three-row, three-column minors by all monomials of degree $m-3$.
+3. Subtract the dimension of their span from the dimension of the forms of degree $m$. Call the result $H_m$. **If $H_m\lt t$, the minimum is impossible.** A subset of the columns gives an upper bound on $H_m$, so one can stop as soon as the inequality is decisive.
+
+In Lean, `Graded.H T k` uses $m=3+k$. The space is the power of the coordinate span inside complex-valued functions. Its products are exactly homogeneous polynomial functions by expansion. Over the infinite field of complex numbers the coefficient and function models agree. This last identification is the usual polynomial identity principle. No choice of a monomial order enters the test.
+
+**Why the bound survives collisions.** For actual mixed programs each product contributes the sum of two outer products with a shared output weight. The exact rank-two basis theorem gives $t$ independent low-rank generators in the slice span when the slice count, span dimension and budget are all $t$. In coefficient space they give a basis of points. The dual linear forms raised to power $m$ evaluate to the identity matrix there. All the minor multiples evaluate to zero. Rank-nullity gives $H_m\ge t$. This direct argument needs neither a regular direction nor input size $2t$.
+
+At a limit, freeze independent minor multiples at the target. Decode them by a fixed linear left inverse. Keep the same minor indices and multipliers as all matrix entries vary. Expanding the determinants before decoding makes every decoded coordinate polynomial in the entries. The decoded columns stay independent nearby, as do the original slices by a separate open minor. An actual approximant in both open sets therefore has at least as many independent columns. Its lower bound on codimension passes to the target. This uses ordinary finite-dimensional complex closure of `tensorOfOutput`. It permits unbounded changes of eigenbasis. Counting distinct low-rank points only at the limit would miss collisions.
+
+**Which lists can be tested?** The ordered basis criterion above uses [reconstruction](#reconstruction-from-embedded-bases), even for fewer original outputs. There is a stronger forward implication. At the regular minimum **every finite list** in the normalized generated algebra inherits border budget $t$. Express each member by a fixed algebra expression and evaluate it on nearby paired charts. All expressions use the same paired factors, so the whole list compiles together. This step needs no saturation. The graded test still needs $t$ independent resulting slices.
+
+On a generated idempotent image of size $2s$, [restriction](#restriction-and-recombination-at-minimum-cost) preserves the regular combination. Take any $s$ generated elements there and apply common fixed left and right matrices. Independence and a failed graded test on the result exclude the global minimum. Generation and idempotence justify restriction. For recombination the projectors must also sum to the identity and commute with the normalized tuple.
+
+On paper, an invertible coefficient substitution transports homogeneous forms and their minor subspace bijectively. Fixed invertible input factors also preserve the subspace by Cauchy–Binet in both directions. The checked transport of budgets even allows rectangular factors. These statements concern embedded matrices. An isomorphism between abstract algebras alone gives no input factors.
+
+### Eight minors instead of a large matrix
+
+In the [original example](https://github.com/barriecooper/computational-representation-theory/pull/292#issuecomment-7682252976), take $dI$ plus a matrix supported in the upper right block
+
+```math
+\begin{pmatrix}
+a&0&x&0&0\\ 0&a&0&y&0\\ 0&0&0&-z&y\\ 0&0&z&0&-x\\ z&0&-y&x&0
+\end{pmatrix}.
+```
+
+The five coordinates are independent. The scalar direction is the identity and any two radical parts multiply to zero. The table uses one-based indices in the full matrix. Column order matters.
+
+| Rows | Columns | Minor |
+| --- | --- | --- |
+| 1,2,3 | 1,2,3 | $d^3$ |
+| 1,4,5 | 8,9,10 | $x^3$ |
+| 2,3,5 | 8,9,10 | $-y^3$ |
+| 3,4,5 | 6,8,9 | $z^3$ |
+| 1,2,3 | 6,7,3 | $a^2d$ |
+| 1,2,4 | 6,7,10 | $-a^2x$ |
+| 1,2,3 | 6,7,10 | $a^2y$ |
+| 1,2,3 | 6,7,9 | $-a^2z$ |
+
+In $t$ variables suppose these two patterns hold for every variable other than $a$. A monomial avoiding all the listed divisors either is pure in $a$ or has degree at most $1+2(t-1)$. Hence from degree $2t$ onwards at most one dimension survives. The exceptional axis has rank at most two here, so evaluation there gives exactly one. Thus **five products fail even in closure and at least six are needed**. No matching upper bound is claimed.
+
+The independent lower-degree prediction also held. In degree nine the eight divisors leave $a^9$ and $ad^2x^2y^2z^2$. Rows 1,2,3 and columns 1,7,3 give $ad^2$, eliminating the second. Lean verifies the extra determinant. The degree-nine deduction is on paper with [exact replay](graded-check.py). The general proof from degree ten uses no enumeration.
+
+### A positive family with the same character
+
+Take the local algebra with unit and a square-zero radical of dimension $t-1$. In scalar and radical coordinates its law is
+
+```math
+(d,v)(e,w)=(de,dw+ev).
+```
+
+On the regular module the radical basis elements act by $E_{i0}$ for $i\ne0$. Double this module. In both embeddings at size ten the scalar is the only character value, the trace is $10d$ and the characteristic polynomial is $(X-d)^{10}$. To see the difference, look at the sum of the radical images. In the displayed example it fills the first five coordinates. In the doubled regular module it has dimension eight, four per copy. These image dimensions are paper calculations from the columns. They distinguish the modules without claiming a general decision rule.
+
+Perturb the undoubled generators to $E_{i0}+zE_{ii}$. For nonzero $z$ the radical basis vectors remain eigenvectors and the remaining common eigenvector is
+
+```math
+e_0-z^{-1}\sum_{i\ne0}e_i.
+```
+
+Every perturbed generator kills it. On the other vectors it has eigenvalue $z$ in its own position and zero elsewhere. The inverse shear changes the sign of the correction. Doubling gives paired weights for every fixed list of combinations. The represented matrices converge linearly in $z$ although the shear may diverge. The argument includes $t=1$ with no radical. With a regular combination the lower bound matches. Fixed input factors and admissible invariant sums are covered by `RegularShear.minimum` and `blocks`.
+
+### A separation in every size from ten
+
+For each $t\ge5$, a second construction produces a negative action in size $2t$. It uses the same algebra law as the positive family. This construction is distinct from the specified size-ten table. Use zero-based indices and coordinates $d,a,x_2,\ldots,x_{t-1}$. Again add a single upper right block to $dI$. Put $a$ at its first two diagonal positions, zero elsewhere in those two rows. Set $L_j=x_j$ for $j\ge2$ and choose $L_0,L_1$ so that
+
+```math
+\sum_j L_j=0,\qquad \sum_j jL_j=0.
+```
+
+In row $r\ge2$, column $j$, put $j^{r-2}L_j$, starting with the zeroth power one. The first three such rows on distinct columns give a nonzero Vandermonde factor times the product of the three forms. Why do distinct products suffice? For $i\ne j$, multiply the relation $\sum_l(l-j)L_l=0$ by $L_iL_j$. The term at $j$ vanishes and the term at $i$ isolates $L_i^2L_j$ modulo distinct products. Multiplying the sum relation by $L_i^2$ then isolates the cube. The two pivot rows and the zeroth moment row give $a^2x_j$. The scalar minors are immediate from the diagonal block. The same degree bound and exceptional axis apply.
+
+[Checked statements](../../../lean/statements/incidence.md#graded-primary-tests) include the uniform separation, the original lower bound, the perturbation and the transport results. The earlier chart contraction proof, pair, flag, adjugate and flattening controls for the original example remain outside this certificate. The test gives a necessary condition. Classification, sharp negative costs, coefficient height and full-output approximation remain open here.
+
+The method uses classical determinantal equations and graded Hilbert functions. Compare the use of fixed Hilbert data in Buczyńska and Buczyński, *Apolarity, border rank, and multigraded Hilbert scheme*, and the [embedded algebra comparisons](../comparisons.md#pencils-and-embedded-algebras). This proof works directly with mixed generators and finite-dimensional rank. It makes no literature priority claim.
 
 ### A commuting tuple with four independent outputs
 

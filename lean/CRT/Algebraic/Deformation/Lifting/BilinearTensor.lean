@@ -2,6 +2,13 @@ module
 
 public import CRT.Algebraic.Deformation.Lifting.ExactImage
 
+/-!
+# Mixed coefficients of tuple programs
+
+Use `tensorOfOutput` for the mixed part of a marked program. A tensor
+decomposition counts separate rank-one terms, a different resource.
+-/
+
 @[expose] public section
 
 namespace Incidence.BilinearTensor
@@ -9,6 +16,7 @@ namespace Incidence.BilinearTensor
 open MvPolynomial MELMultivariateArithmetic MELMultivariateFiltration
 open ProductWitnessTangent ProjectiveProductPrograms
 
+/-- One rectangular coefficient array per output. -/
 abbrev Tensor (m n k : ℕ) := Fin k → Fin m → Fin n → ℂ
 
 /-- A shared summand consists of one form on each input block and a vector
@@ -21,6 +29,7 @@ structure Decomposition (m n k t : ℕ) where
 def Decomposition.tensor (d : Decomposition m n k t) : Tensor m n k :=
   fun a i j => ∑ s, d.weight a s * d.left s i * d.right s j
 
+/-- Read a square output array as a matrix. -/
 def slice (T : Tensor n n k) (i : Fin k) : Matrix (Fin n) (Fin n) ℂ := T i
 
 /-- Strassen's square slice equation for n shared separated terms.
@@ -234,6 +243,7 @@ theorem crossExponent_injective :
     by_contra hn
     simp [crossExponent, hd, hn] at e
 
+/-- Extract only coefficients with one variable from each input block. -/
 noncomputable def tensorOfOutput (p : TupleProgram (m+n) t (Fin k)) : Tensor m n k :=
   fun a i j => (p.output a).coeff (crossExponent i j)
 

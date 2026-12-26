@@ -2,6 +2,12 @@ module
 
 public import CRT.Algebraic.Deformation.Lifting.BorderAction
 
+/-!
+# Ordered bases and reconstruction
+
+At saturation use `border_iff_frame_limit` to test a chosen basis of the embedded algebra.
+-/
+
 @[expose] public section
 
 namespace Incidence.BilinearTensor
@@ -15,6 +21,7 @@ variable {n k t d : ℕ}
 def pairedFrames (t : ℕ) : Set (Fin t → Sq (t+t)) :=
   {v | Nonempty (PairedChart v t) ∧ LinearIndependent ℂ v}
 
+/-- Independent decoded columns certify independent input matrices. -/
 theorem decoder_independent (R : Sq n →ₗ[ℂ] (Fin d → ℂ)) (v : Fin d → Sq n)
     (h : IsUnit (columns R v).det) : LinearIndependent ℂ v := by
   rw [Fintype.linearIndependent_iff]

@@ -24,6 +24,7 @@ theorem budget.border {limit : Bool} {T : Tensor n n k} (h : T ∈ budget limit 
   · exact subset_closure h
   · exact h
 
+/-- Fixed left and right factors transport actual programs and their limits. -/
 theorem transport_budget {T : Tensor n n k} (L : Matrix (Fin m) (Fin n) ℂ)
     (R : Matrix (Fin n) (Fin m) ℂ) {limit : Bool} (h : T ∈ budget limit n k t) :
     (fun i => L * slice T i * R) ∈ budget limit m k t := by
@@ -128,6 +129,7 @@ theorem Block.j_right (B : Block e m) : e * B.J = B.J := by
     _ = (B.J * B.K) * B.J := congrArg (· * B.J) B.jk.symm
     _ = _ := by rw [Matrix.mul_assoc,B.kj,Matrix.mul_one]
 
+/-- Compress every slice using the same inclusion and projection. -/
 def Block.restrict (B : Block e m) (X : Fin k → Sq n) : Fin k → Sq m :=
   fun i => B.K * X i * B.J
 
