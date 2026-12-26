@@ -2,7 +2,7 @@ module
 
 public import CRT.Algebraic.Deformation.Results.MinimalPath
 public import CRT.Algebraic.Deformation.Lifting.CoefficientGeometry
-public import CRT.Algebraic.Observation.Placement
+public import CRT.Algebraic.Observation.StepRisk
 
 /-!
 # Finite vertical observations
@@ -113,5 +113,51 @@ theorem collision :
   constructor
   · simpa using (hasDerivAt_id' (0 : ℂ)).mul_const (y^2)
   · simpa using ((hasDerivAt_id' (0 : ℂ)).pow 2).mul_const (y^2)
+
+open Incidence.Design
+variable {I : Type}
+
+/-- Raw spatial vector with one charge per label. -/
+noncomputable def readings (y : I → ℝ) (f : PolynomialFamily 2 2 (Fin 2)) (t : ℝ) :
+    EuclideanSpace ℂ I := WithLp.toLp 2 fun i => read f t (y i)
+
+/-- All odd signals of the centred lower-bound model occur on a single path.
+The even term here is exactly zero. -/
+theorem odd_realization (y : I → ℝ) (t : ℝ) (ht : 0 < t) (c b : ℂ)
+    (n : EuclideanSpace ℂ I) (hn : n ∈ (affine y).range) :
+    ∃ f : PolynomialFamily 2 2 (Fin 2), f.BasedAt (binaryWitness true) ∧
+      (∀ s z, read f s z - read f s 0 - z*(read f s 1 - read f s 0) =
+        (c*s + b/(t : ℂ)^2*s^3)*(z^2-z)) ∧
+      readings y f t = (c+b) • ((t : ℂ) • quad y) + n ∧
+      readings y f (-t) = -readings y f t := by
+  obtain ⟨⟨a,d⟩,rfl⟩ := hn
+  obtain ⟨f,h,e⟩ := mixed (a/t) (d/t) c 0 (b/(t : ℂ)^2)
+  have p : (t : ℂ) ≠ 0 := by exact_mod_cast ht.ne'
+  refine ⟨f,h,fun s z => ?_,?_,?_⟩
+  · simp only [e]; ring
+  · ext i
+    simp [readings,quad,affine,e]
+    field_simp
+    ring
+  · ext i
+    simp [readings,e]
+    ring
+
+/-- The whole one-sided model is attainable without a cubic term. -/
+theorem positive_realization (y : I → ℝ) (t : ℝ) (ht : 0 < t) (c b : ℂ)
+    (n : EuclideanSpace ℂ I) (hn : n ∈ (affine y).range) :
+    ∃ f : PolynomialFamily 2 2 (Fin 2), f.BasedAt (binaryWitness true) ∧
+      (∀ s z, read f s z - read f s 0 - z*(read f s 1 - read f s 0) =
+        (c*s + b/t*s^2)*(z^2-z)) ∧
+      readings y f t = (c+b) • ((t : ℂ) • quad y) + n := by
+  obtain ⟨⟨a,d⟩,rfl⟩ := hn
+  obtain ⟨f,h,e⟩ := mixed (a/t) (d/t) c (b/t) 0
+  have p : (t : ℂ) ≠ 0 := by exact_mod_cast ht.ne'
+  refine ⟨f,h,fun s z => ?_,?_⟩
+  · simp only [e]; ring
+  · ext i
+    simp [readings,quad,affine,e]
+    field_simp
+    ring
 
 end Incidence.ProductWitnessTangent.Experiment
