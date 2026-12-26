@@ -1,5 +1,7 @@
 # What does a restriction cost?
 
+See [conditioning and recovery](probe-reconstruction.md#which-full-rank-measurement-survives-noise) for the projected variation and the binary network diagnostic.
+
 [Statements](../../../lean/statements/incidence.md#relative-hodge-comparison) · [Evidence](../../evidence/2026-12-17-relative-hodge.md)
 
 Can discarded corrections be replaced by allowed ones with the same response? This predicts both new harmonic classes and the part of an observation that pays for them.

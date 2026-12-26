@@ -281,6 +281,86 @@ There are at most $\binom{n}{2}+\binom{n}{3}$ candidates on $n$ labels. This cou
 
 [Exact replay](tariff-check.py) builds the actual rational point readings from permutations. It checks all 64 subsets after adding a rotated duplicate and the origin, all 4096 rank comparisons for submodularity, the tied point-price paths and the two optima. The [statement index](../../../lean/statements/incidence.md#probe-reconstruction) links the general results and transfers.
 
+## Which full-rank measurement survives noise?
+
+Two batches can cost the same, recover all six coefficients exactly, and differ by a factor of 58 in worst-case error. In the [marked differential](#a-marked-six-dimensional-differential), take all permutations of $(0,1,-1)$ and its multiple by $r$, with $0\lt r\le2$. Retain both labels even at coincidence. Use the sum of squared moduli of twelve readings and the sum of three **ambient** plane norms squared. For example $(1,1,-2)$ costs six squared units.
+
+If data error has norm at most one and coefficient error must be at most one, choose $r=2$ over $r=1.01$. Both have rank six and cost two free batches. Only the first guarantees the tolerance, even allowing nonlinear reconstruction.
+
+### How to measure a copy
+
+Let $T:V\to W$ intertwine finite-dimensional unitary complex representations of a finite group. Taking adjoints and replacing the group element by its inverse makes $T^*$ equivariant. For copies $f,g:S\to V$ of a simple of dimension $d$, Schur's lemma gives
+
+```math
+f^*g=[f,g]I_S,\qquad
+[f,g]=\frac{1}{d}\sum_j\langle f e_j,g e_j\rangle
+     =\langle f u,g u\rangle
+```
+
+for an orthonormal basis and any unit vector $u$. Thus unit copies are precisely isometric embeddings. The block $Bf=T^*Tf$ is positive since $[f,Bg]=[Tf,Tg]$. Use the conjugate Gram matrix of postcomposition in orthonormal copy coordinates. A nonorthogonal chart needs both metric matrices.
+
+Evaluate one copy per basis direction and sum. Cross terms vanish between inequivalent types by Schur and between different directions of one type by the scalar identity. Source and output energies are sums of $[f,f]$ and $[f,Bf]$ respectively. This gives an isometry onto the represented subspace. Equality of counted and actual source dimensions makes it onto. Then the extreme squared gains are the extreme block eigenvalues over nonempty types. Each level contributes its block multiplicity times $d$, by counting kernels after shifting by that level. Zero recovers the earlier nullity formula. A partial list still gives trial directions and upper bounds for least gain. A global floor needs control of omitted types.
+
+For scalar seeds $L_i$ put $\ell_i=L_i f$. Summing sample pairings over labels gives an invariant form by reindexing. Its diagonal on unit vectors is constant. Sum over the simple basis to compute that constant. Every group translate of the basis remains orthonormal, so Parseval gives
+
+```math
+d\sum_{i,g}|\ell_i(g^{-1}u)|^2=|G|\sum_i\|\ell_i^*1\|^2.
+```
+
+The Riesz vector has the ordinary dual norm by Cauchy–Schwarz with equality in its direction for a nonzero functional. Polarization gives the stack Gram times $|G|/d$. Averaging over the group divides by $|G|$. Counting distinct points once divides each seed term by its stabiliser size. For weighted readings sum weights on repeated points first. Arbitrary weights can break invariance and couple types.
+
+### From gain to error
+
+Write $E=(\ker T)^\perp$. On nonzero $E$ compactness gives a unit minimizer of gain $\sigma\gt 0$. For every $x\in E$ and every $y$ within $\delta\ge0$ of $Tx$, project $y$ onto the range and invert there. Contraction gives error at most $\delta/\sigma$. At zero data both opposite minimizers scaled by that radius are possible. The triangle inequality forces at least that error on one for every rule. This proves exact absolute minimax error. A relative condition number also involves the largest gain.
+
+If $E$ is zero, output zero with zero loss. On the original source a nonzero kernel gives least gain zero and unbounded error even without noise, by scaling invisible inputs. At coincidence the least positive gain is two although the full least gain is zero.
+
+### Why the rate is quadratic
+
+The centered square $(-2,1,1)/3$ is perpendicular to the unit-scale seed and has squared norm $2/3$. Linear and cubic covectors are parallel with ratio two. Scaling gives powers one, two and three. The factor $6/2$ predicts the square channel $2(1+r^4)$ and the following block, each repeated twice.
+
+```math
+B_{11}=6(1+r^2),\quad B_{12}=B_{21}=12(1+r^4),\quad B_{22}=24(1+r^6).
+```
+
+An independent Lean expansion through the five-product witness, its allowed slice and labelled observations gives
+
+```math
+6\|a+2c\|^2+6r^2\|a+2r^2c\|^2+2(1+r^4)\|b\|^2.
+```
+
+The block determinant is $144r^2(r^2-1)^2$. At one the large level is 60, the blind plane is $(-2z,0,z)$ and rank falls from six to four. Dividing by the large level gives **48/5 per disappearing level**, correcting the proposed 96/5, which counts both. With $h=r-1$ the determinant has relative linear term $3h$ after removing the quadratic zero and the large level has relative term $156h/60$. The relative correction $0.4h$ predicts slightly better recovery above coincidence than just below.
+
+For the checked squeeze put $D=2r(r^2-1)$ and $C=\max(1+r^2+4(1+r^6),3D^2)$. The first term is the unscaled trace and the second protects the square channel. A sum of squares for the adjugate bound and trial plane $(-2rz,0,z)$ give
+
+```math
+\frac{6D^2}{C}\le \sigma_{\min}^2
+\le\frac{24(r-1)^2(1+r^4)}{1+4r^2}.
+```
+
+Both sides divided by the squared gap tend to $48/5$. Write $p$ for the six linear readings of $z$. On the blind plane the derivative is $(0,4p)$. Its diagonal half lies in the old range and the remainder $(-2p,2p)$ is orthogonal to every old reading. This gives squared norm $48\lVert z\rVert^2$ for source cost $5\lVert z\rVert^2$. Observation splits at first order and energy at second order. The nonzero projection rules out tangential second repair.
+
+The [real ordered comparison](relative-hodge.md) obtains frames from Mathlib. For source dimension $n$, ascending zero-based index $i$ reads decreasing singular index $n-1-i$, retaining source zeros for wide maps. The complex calculation proves the squeeze and projection directly. There is no checked field conversion here. On paper a complex orthonormal eigenbasis gives two real directions per vector by adjoining its imaginary multiple, so each complex double level counts four times over the reals.
+
+### A network diagnostic without symmetry
+
+For the [binary witnesses](witness-coefficient-tangents.md), restrict first-output tangents to $(0,y)$. The square gate derivative contains a factor of the first coordinate, both baseline registers vanish, and only an affine readout survives. Constant and input readout slots supply any intercept and slope. The mixed witness has an actual lift of $y^2$. Measure at $0,h,2h$ with $0\lt h\le1$. The contrast $(1,-2,1)$ annihilates affine nuisance and returns $2h^2$ per unit quadratic coefficient.
+
+The nearest residual for the quadratic is $h^2(1,-2,1)/3$. Its norm is $d_h=2h^2/\sqrt{6}$. Divide the contrast by $2h^2$ for coefficient error at most $\delta/d_h$. Opposite coefficients with the best affine corrections attain the lower bound. For binary discrimination of zero versus one with arbitrary nuisance, the closed noise tubes are disjoint exactly for $2\delta\lt d_h$. At equality the midpoint is ambiguous. At $h=1$ and $h=0.1$ the distances differ by a factor of 100. With radius 0.01 on $[0,2]$ only the separated stencil guarantees discrimination. The earlier one-quarter threshold used componentwise errors at unit spacing. These are measured first variations. Finite parameter steps need independent control of higher terms and noise after differencing.
+
+### Evidence and scope
+
+Run [the SymPy replay](conditioning-check.py) with Python and SymPy 1.14. It constructs rows in an orthonormal ambient basis, checks the full Gram matrix exactly, then fits the stencil by least squares. The [preregistered comparison](https://github.com/barriecooper/computational-representation-theory/issues/401#issuecomment-8092505210) survives.
+
+| Scale | Rank | Least squared gain | Worst error for unit noise |
+|---|---:|---:|---:|
+| 0.99 | 6 | 0.000955801 | 32.35 |
+| 1 | 4 | 0 | unbounded on the original source |
+| 1.01 | 6 | 0.000963483 | 32.22 |
+| 2 | 6 | 3.267090491 | 0.5533 |
+
+The [checked statements](../../../lean/statements/incidence.md#conditioning-and-recovery) cover Schur reduction, labelled stack energy, orthogonal synthesis, shifted multiplicities, minimax recovery, real ordering, the complex squeeze and projection, and the network responses with coefficient bounds. Dual norm interpretation, polarization, weight changes, eigenvalue expansion, realification, affine slot sufficiency and binary tube interpretation are paper arguments. The raw comparison is experimental. The unitary identities and minimax principle are classical. The transfer to these marked measurements and the resulting decisions are the application.
+
 ## Sources and scope
 
 The [commission](https://github.com/barriecooper/computational-representation-theory/issues/331) credits the researcher's quantum $\mathfrak{sl}_2$ and $\mathfrak{sl}_3$ diagram work for the Yoneda approach. A Koszul comparison would additionally need a grading, a suitable degree-zero base, degree-one generators, quadratic relations and a proof of linear resolution exactness through the claimed degrees, including any terminal defect for almost-Koszulity. Splitting identities alone say nothing about that exactness.

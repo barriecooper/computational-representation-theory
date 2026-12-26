@@ -56,6 +56,8 @@ The [Boolean geometry decision](https://github.com/barriecooper/computational-re
 
 ## Predictions to test next
 
+The [conditioning test](../mathematics/incidence/probe-reconstruction.md#which-full-rank-measurement-survives-noise) separates rank and price from noise amplification. Next ask whether the vertical stencil decision persists for actual finite perturbations under a fixed data-error budget. Compare certified remainders before optimizing the spacing.
+
 [Two-product jets](../mathematics/incidence/two-product-jets.md) show that a closed output locus can have a nonclosed joint jet locus. [Forest repair](../mathematics/incidence/forest-repair.md) tests which marked response gaps persist when readout slots become free.
 
 [Semantic descent](../mathematics/incidence/semantic-descent.md) gives a test for folded polynomial systems. Check whether averaging fine responses preserves the coarse image, then separately test whether a chosen deletion policy simulates across the fold. A difference row and a charged replay give distinct failure mechanisms.

@@ -978,3 +978,14 @@ uses namespace `PaddedFork`.
 * [`shared`](../CRT/Examples/Complexity/FinitePivots.lean#L123), [`charged`](../CRT/Examples/Complexity/FinitePivots.lean#L125), [`budget`](../CRT/Examples/Complexity/FinitePivots.lean#L127), [`stored`](../CRT/Examples/Complexity/FinitePivots.lean#L138)
 * [`local_solves`](../CRT/Examples/Complexity/PivotCover.lean#L20), [`covers_iff`](../CRT/Examples/Complexity/PivotCover.lean#L33), [`least_cover`](../CRT/Examples/Complexity/PivotCover.lean#L55), [`no_single`](../CRT/Examples/Complexity/PivotCover.lean#L60), [`forced_misses`](../CRT/Examples/Complexity/PivotCover.lean#L126)
 * [`same_output`](../CRT/Examples/Complexity/PivotCover.lean#L82), [`attained`](../CRT/Examples/Complexity/PivotCover.lean#L138), [`global_upper`](../CRT/Examples/Complexity/PivotCover.lean#L171), [`success_cost`](../CRT/Examples/Complexity/PivotCover.lean#L175), [`controls`](../CRT/Examples/Complexity/PivotCover.lean#L115)
+
+## Conditioning and recovery
+
+[Proof guide and decisions](../../docs/mathematics/incidence/probe-reconstruction.md#which-full-rank-measurement-survives-noise) · [Independent replay](../../docs/mathematics/incidence/conditioning-check.py)
+
+Import `CRT` and use `#check Incidence.Spectrum.stackEnergy` or search by declaration in the generated reference. The following names are relative to `Incidence`.
+
+- [Spectrum.dagger, scalarEnergy, gramPair, stackEnergy](../CRT/Algebraic/Observation/GramBlocks.lean) give the invariant adjoint, pairing and seed factor. [Spectrum.synth_energy, synth_onto, gain_interval, gram_multiplicity](../CRT/Algebraic/Observation/MetricColumns.lean) distinguish partial from complete families.
+- [Recovery.sharp, upper, lower, singleton](../CRT/Algebraic/Observation/SharpRecovery.lean) treat absolute Euclidean risk. [Budget.level_zero, level_minmax, first_level, second_level](../CRT/Algebraic/Observation/SingularOrder.lean) use real singular values indexed from the source null end.
+- [Three.Design.ray_energy](../CRT/Algebraic/Observation/PlaneEnergy.lean) feeds [reduction, squeeze, rate, decision](../CRT/Algebraic/Observation/PlaneRates.lean). [coincident, separated, gap, secant_continuous, projected, normal_energy](../CRT/Algebraic/Observation/PlaneVelocity.lean) check the rank and first variation.
+- [ProductWitnessTangent.square_response, mixed_response, diagnostic, residual, estimation, unavoidable](../CRT/Algebraic/Observation/NetworkStencil.lean) concern the first output and affine nuisance.
