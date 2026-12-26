@@ -139,4 +139,26 @@ theorem declined : buy P M ids links l = none ↔ ¬ ∃ g, Allowed P Q M g := b
     obtain ⟨y,r,_⟩ := encode a g h
     exact ⟨_,r⟩⟩
 
+/-- Changing the state payer and the entire valid bag layout preserves
+the optional optimum, even if different tied representatives are selected. -/
+theorem samePrice {B' : Type} [DecidableEq B'] (payer : T → I)
+    (a' : Safe P Q { M with owner := payer } ids links)
+    {l' : Layout I B'} {w' : ℕ}
+    (v' : Bags.Valid (problem P { M with owner := payer } ids links) l' w') :
+    (buy P M ids links l).map Prod.snd =
+      (buy P { M with owner := payer } ids links l').map Prod.snd := by
+  cases e : buy P M ids links l with
+  | none =>
+    have f := (declined a' v').mpr ((declined a v).mp e)
+    rw [f]
+  | some z =>
+    obtain ⟨g,m⟩ := z
+    obtain ⟨h,c,d⟩ := bought a v e
+    cases f : buy P { M with owner := payer } ids links l' with
+    | none => exact ((declined a' v').mp f ⟨g,h⟩).elim
+    | some y =>
+      obtain ⟨u,n⟩ := y
+      obtain ⟨k,b,r⟩ := bought a' v' f
+      exact congrArg some (Nat.le_antisymm ((d u k).trans b.ge) ((r g h).trans c.ge))
+
 end Incidence.ChargedRunner.Cache
