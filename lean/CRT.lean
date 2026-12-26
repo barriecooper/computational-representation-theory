@@ -154,6 +154,14 @@ public import CRT.Algebraic.Observation.TripleOffers
 public import CRT.Algebraic.Observation.OrbitTariffs
 public import CRT.Algebraic.Observation.DensityCover
 public import CRT.Algebraic.Observation.PlaneDensity
+public import CRT.Algebraic.Observation.SingularOrder
+public import CRT.Algebraic.Observation.SharpRecovery
+public import CRT.Algebraic.Observation.GramBlocks
+public import CRT.Algebraic.Observation.MetricColumns
+public import CRT.Algebraic.Observation.PlaneEnergy
+public import CRT.Algebraic.Observation.PlaneRates
+public import CRT.Algebraic.Observation.PlaneVelocity
+public import CRT.Algebraic.Observation.NetworkStencil
 public import CRT.Algebraic.Deformation.GainBound
 public import CRT.Algebraic.Deformation.Gluing
 public import CRT.Algebraic.Deformation.HigherResponse
