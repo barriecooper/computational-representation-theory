@@ -53,3 +53,4 @@ Mathlib.LinearAlgebra.Isomorphisms
 Mathlib.Order.KonigLemma
 Mathlib.RepresentationTheory.Character
 Mathlib.RepresentationTheory.Maschke
+Mathlib.Analysis.InnerProductSpace.SingularValues
