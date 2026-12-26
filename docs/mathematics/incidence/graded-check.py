@@ -1,7 +1,7 @@
 """Exact independent replay of the ordered determinants and monomial coverage."""
 from itertools import combinations_with_replacement
 
-from sympy import Matrix, eye, symbols, zeros
+from sympy import Matrix, diag, eye, symbols, zeros
 
 
 d, a, x, y, z = symbols("d a x y z")
@@ -34,7 +34,60 @@ for k in (8, 9, 10):
             continue
         survivors.append("".join(word))
     print(k, survivors)
+    if k == 8:
+        assert len(survivors) == 6
     if k == 9:
         assert survivors == ["a"*9, "addxxyyzz"]
     if k == 10:
         assert survivors == ["a"*10]
+
+
+def replay(t):
+    """Exact shear on each basis member, including t=1."""
+    unit = eye(t)
+    S = zeros(t)
+    for i in range(1, t):
+        S[i, 0] = 1
+    for eps in (2, -3):
+        U, V = unit - S / eps, unit + S / eps
+        assert U * V == V * U == unit
+        for i in range(t):
+            target = unit.copy() if i == 0 else zeros(t)
+            if i:
+                target[i, 0] = 1
+                target[i, i] = eps
+            assert U * diag(*target.diagonal()) * V == target
+
+
+def parity(t):
+    """Rebuild the check columns by solving two equations on the data."""
+    from itertools import combinations
+    from sympy import Poly
+
+    data = symbols(f"v2:{t}")
+    labels = Matrix([range(t)])
+    checks = Matrix.ones(1, t).col_join(labels)
+    v = Matrix(data)
+    code = (-(checks[:, :2].inv() * checks[:, 2:] * v)).col_join(v)
+    assert checks * code == zeros(2, 1)
+    block = zeros(t)
+    block[0, 0] = block[1, 1] = a
+    for i in range(2, t):
+        for j in range(t):
+            block[i, j] = j**(i-2) * code[j]
+    for j in range(2, t):
+        assert block.extract([0, 1, 2], [0, 1, j]).det() == a*a*data[j-2]
+    rows = []
+    for cols in combinations(range(t), 3):
+        p = Poly(block.extract([2, 3, 4], cols).det(), *data)
+        rows.append([p.coeff_monomial(i*j*l)
+                     for i, j, l in combinations_with_replacement(data, 3)])
+    m = Matrix(rows)
+    assert m.rows == m.cols == m.rank()
+    print("t, independent data cubics", t, m.rows)
+
+
+for size in (1, 2, 5, 6, 7):
+    replay(size)
+    if size >= 5:
+        parity(size)

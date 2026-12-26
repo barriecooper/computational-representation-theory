@@ -837,7 +837,7 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 
 ### Mixed coefficient cost
 
-* [`regular_budget_lower`](../CRT/Algebraic/Deformation/Lifting/ExactPencil.lean#L102), [`exact_regular_iff`](../CRT/Algebraic/Deformation/Lifting/ExactPencil.lean#L56)
+* [`regular_budget_lower`](../CRT/Algebraic/Deformation/Lifting/ExactPencil.lean#L110), [`exact_regular_iff`](../CRT/Algebraic/Deformation/Lifting/ExactPencil.lean#L63)
 * [`complete_direction`](../CRT/Algebraic/Deformation/Lifting/PencilTransport.lean#L16), [`regular_exact_pencil`](../CRT/Algebraic/Deformation/Lifting/PencilTransport.lean#L61), [`regular_border_pencil_iff`](../CRT/Algebraic/Deformation/Lifting/PencilTransport.lean#L87)
 * [`border_regular_pencil`](../CRT/Algebraic/Deformation/Lifting/BorderPencil.lean#L52)
 * [`adjugate_criterion`](../CRT/Algebraic/Deformation/Lifting/RegularPencil.lean#L49)
@@ -910,12 +910,12 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 
 ### Normalized tuples and the regular action
 
-* [`chart`](../CRT/Algebraic/Deformation/Lifting/JointAlgebra.lean#L15), [`joint`](../CRT/Algebraic/Deformation/Lifting/JointAlgebra.lean#L18), [`joint_words`](../CRT/Algebraic/Deformation/Lifting/JointAlgebra.lean#L20), [`joint_section`](../CRT/Algebraic/Deformation/Lifting/JointAlgebra.lean#L43), [`border_chart`](../CRT/Algebraic/Deformation/Lifting/JointAlgebra.lean#L111)
-* [`PairedChart.factor`](../CRT/Algebraic/Deformation/Lifting/PairedAction.lean#L24), [`PairedChart.dimension`](../CRT/Algebraic/Deformation/Lifting/PairedAction.lean#L44), [`Doubled`](../CRT/Algebraic/Deformation/Lifting/PairedAction.lean#L54), [`PairedChart.doubled`](../CRT/Algebraic/Deformation/Lifting/PairedAction.lean#L57)
+* [`chart`](../CRT/Algebraic/Deformation/Lifting/JointAlgebra.lean#L22), [`joint`](../CRT/Algebraic/Deformation/Lifting/JointAlgebra.lean#L26), [`joint_words`](../CRT/Algebraic/Deformation/Lifting/JointAlgebra.lean#L28), [`joint_section`](../CRT/Algebraic/Deformation/Lifting/JointAlgebra.lean#L51), [`border_chart`](../CRT/Algebraic/Deformation/Lifting/JointAlgebra.lean#L123)
+* [`PairedChart.factor`](../CRT/Algebraic/Deformation/Lifting/PairedAction.lean#L32), [`PairedChart.dimension`](../CRT/Algebraic/Deformation/Lifting/PairedAction.lean#L52), [`Doubled`](../CRT/Algebraic/Deformation/Lifting/PairedAction.lean#L62), [`PairedChart.doubled`](../CRT/Algebraic/Deformation/Lifting/PairedAction.lean#L65)
 * [`doubled_closed`](../CRT/Algebraic/Deformation/Lifting/BorderAction.lean#L14), [`frame_nearby`](../CRT/Algebraic/Deformation/Lifting/BorderAction.lean#L33), [`frame_doubled`](../CRT/Algebraic/Deformation/Lifting/BorderAction.lean#L55), [`border_joint_bound`](../CRT/Algebraic/Deformation/Lifting/BorderAction.lean#L93), [`border_regular_action`](../CRT/Algebraic/Deformation/Lifting/BorderAction.lean#L102)
-* [`joint_directions`](../CRT/Algebraic/Deformation/Lifting/WordCoordinates.lean#L15), [`word_basis`](../CRT/Algebraic/Deformation/Lifting/WordCoordinates.lean#L53), [`coordinate_minor`](../CRT/Algebraic/Deformation/Lifting/WordCoordinates.lean#L73), [`word_minor`](../CRT/Algebraic/Deformation/Lifting/WordCoordinates.lean#L94)
-* [`actionMatrix_continuous`](../CRT/Algebraic/Deformation/Lifting/WordCoordinates.lean#L107), [`actionMatrix_column`](../CRT/Algebraic/Deformation/Lifting/WordCoordinates.lean#L119), [`paired_words_span`](../CRT/Algebraic/Deformation/Lifting/WordCoordinates.lean#L140), [`stable_word_action`](../CRT/Algebraic/Deformation/Lifting/WordCoordinates.lean#L157)
-* [`pairedFrames_span`](../CRT/Algebraic/Deformation/Lifting/PairedFrames.lean#L30), [`paired_basis_limit`](../CRT/Algebraic/Deformation/Lifting/PairedFrames.lean#L40), [`reconstruct_exact`](../CRT/Algebraic/Deformation/Lifting/PairedFrames.lean#L57), [`reconstruct_border`](../CRT/Algebraic/Deformation/Lifting/PairedFrames.lean#L70), [`border_iff_frame_limit`](../CRT/Algebraic/Deformation/Lifting/PairedFrames.lean#L84)
+* [`joint_directions`](../CRT/Algebraic/Deformation/Lifting/WordCoordinates.lean#L21), [`word_basis`](../CRT/Algebraic/Deformation/Lifting/WordCoordinates.lean#L59), [`coordinate_minor`](../CRT/Algebraic/Deformation/Lifting/WordCoordinates.lean#L81), [`word_minor`](../CRT/Algebraic/Deformation/Lifting/WordCoordinates.lean#L102)
+* [`actionMatrix_continuous`](../CRT/Algebraic/Deformation/Lifting/WordCoordinates.lean#L115), [`actionMatrix_column`](../CRT/Algebraic/Deformation/Lifting/WordCoordinates.lean#L127), [`paired_words_span`](../CRT/Algebraic/Deformation/Lifting/WordCoordinates.lean#L148), [`stable_word_action`](../CRT/Algebraic/Deformation/Lifting/WordCoordinates.lean#L165)
+* [`pairedFrames_span`](../CRT/Algebraic/Deformation/Lifting/PairedFrames.lean#L37), [`paired_basis_limit`](../CRT/Algebraic/Deformation/Lifting/PairedFrames.lean#L47), [`reconstruct_exact`](../CRT/Algebraic/Deformation/Lifting/PairedFrames.lean#L64), [`reconstruct_border`](../CRT/Algebraic/Deformation/Lifting/PairedFrames.lean#L77), [`border_iff_frame_limit`](../CRT/Algebraic/Deformation/Lifting/PairedFrames.lean#L91)
 * [`projection_rank`](../CRT/Algebraic/Deformation/Lifting/JointIdempotents.lean#L28), [`chart_commutes`](../CRT/Algebraic/Deformation/Lifting/JointIdempotents.lean#L35), [`invariant_image`](../CRT/Algebraic/Deformation/Lifting/JointIdempotents.lean#L50), [`border_idempotent`](../CRT/Algebraic/Deformation/Lifting/JointIdempotents.lean#L59)
 
 ### Local budgets
@@ -927,12 +927,34 @@ uses namespace `PaddedFork`.
 
 * [`cubic_step`](../CRT/Algebraic/Deformation/Lifting/LocalCorrection.lean#L22), [`cubic_defect`](../CRT/Algebraic/Deformation/Lifting/LocalCorrection.lean#L27), [`correct_near`](../CRT/Algebraic/Deformation/Lifting/LocalCorrection.lean#L38), [`nearby_projection_rank`](../CRT/Algebraic/Deformation/Lifting/LocalCorrection.lean#L99), [`lift_projection`](../CRT/Algebraic/Deformation/Lifting/LocalCorrection.lean#L117)
 * [`compile_pairs`](../CRT/Algebraic/Deformation/Lifting/LocalPairs.lean#L21), [`PairedChart.projector`](../CRT/Algebraic/Deformation/Lifting/LocalPairs.lean#L47), [`local_pairs`](../CRT/Algebraic/Deformation/Lifting/LocalPairs.lean#L93)
-* [`budget`](../CRT/Algebraic/Deformation/Lifting/BlockPrograms.lean#L18), [`transport_budget`](../CRT/Algebraic/Deformation/Lifting/BlockPrograms.lean#L27), [`sum_budget`](../CRT/Algebraic/Deformation/Lifting/BlockPrograms.lean#L67), [`Block`](../CRT/Algebraic/Deformation/Lifting/BlockPrograms.lean#L83), [`block_exists`](../CRT/Algebraic/Deformation/Lifting/BlockPrograms.lean#L91), [`Block.restrict`](../CRT/Algebraic/Deformation/Lifting/BlockPrograms.lean#L131)
-* [`Block.unit`](../CRT/Algebraic/Deformation/Lifting/LocalBudget.lean#L29), [`LocalBudget`](../CRT/Algebraic/Deformation/Lifting/LocalBudget.lean#L38), [`local_of_one_block`](../CRT/Algebraic/Deformation/Lifting/LocalBudget.lean#L43), [`local_minimum`](../CRT/Algebraic/Deformation/Lifting/LocalBudget.lean#L54), [`restrict_budget`](../CRT/Algebraic/Deformation/Lifting/LocalBudget.lean#L77), [`budget_iff_blocks`](../CRT/Algebraic/Deformation/Lifting/LocalBudget.lean#L109), [`budget_iff_invariant_blocks`](../CRT/Algebraic/Deformation/Lifting/LocalBudget.lean#L140)
+* [`budget`](../CRT/Algebraic/Deformation/Lifting/BlockPrograms.lean#L18), [`transport_budget`](../CRT/Algebraic/Deformation/Lifting/BlockPrograms.lean#L28), [`sum_budget`](../CRT/Algebraic/Deformation/Lifting/BlockPrograms.lean#L68), [`Block`](../CRT/Algebraic/Deformation/Lifting/BlockPrograms.lean#L84), [`block_exists`](../CRT/Algebraic/Deformation/Lifting/BlockPrograms.lean#L92), [`Block.restrict`](../CRT/Algebraic/Deformation/Lifting/BlockPrograms.lean#L133)
+* [`Block.unit`](../CRT/Algebraic/Deformation/Lifting/LocalBudget.lean#L32), [`LocalBudget`](../CRT/Algebraic/Deformation/Lifting/LocalBudget.lean#L41), [`local_of_one_block`](../CRT/Algebraic/Deformation/Lifting/LocalBudget.lean#L46), [`local_minimum`](../CRT/Algebraic/Deformation/Lifting/LocalBudget.lean#L58), [`restrict_budget`](../CRT/Algebraic/Deformation/Lifting/LocalBudget.lean#L81), [`budget_iff_blocks`](../CRT/Algebraic/Deformation/Lifting/LocalBudget.lean#L113), [`budget_iff_invariant_blocks`](../CRT/Algebraic/Deformation/Lifting/LocalBudget.lean#L144)
 * [`Block.generated`](../CRT/Algebraic/Deformation/Lifting/JointCorner.lean#L24), [`cornerEquiv`](../CRT/Algebraic/Deformation/Lifting/JointCorner.lean#L62), [`border_corner_bound`](../CRT/Algebraic/Deformation/Lifting/JointCorner.lean#L107)
 * [`exact_iff_primary`](../CRT/Algebraic/Deformation/Lifting/PrimaryBudget.lean#L51)
 * [`collision_gap`](../CRT/Algebraic/Deformation/Lifting/BlockCollision.lean#L58)
 * [`slices`](../CRT/Algebraic/Deformation/Lifting/PaddedFork.lean#L48), [`normalized`](../CRT/Algebraic/Deformation/Lifting/PaddedFork.lean#L64), [`independent`](../CRT/Algebraic/Deformation/Lifting/PaddedFork.lean#L165), [`dimension`](../CRT/Algebraic/Deformation/Lifting/PaddedFork.lean#L161), [`first_rank`](../CRT/Algebraic/Deformation/Lifting/PaddedFork.lean#L175), [`corner_dimension`](../CRT/Algebraic/Deformation/Lifting/PaddedFork.lean#L184), [`not_border_five`](../CRT/Algebraic/Deformation/Lifting/PaddedFork.lean#L215), [`one_direction_gap`](../CRT/Algebraic/Deformation/Lifting/PaddedFork.lean#L226)
+
+### Graded primary tests
+
+[Guide](../../docs/mathematics/incidence/regular-pencils.md#a-graded-test-for-one-primary-block) · [Evidence](../../docs/evidence/README.md#primary-actions-and-graded-minors). Search under `Incidence.BilinearTensor`. All budgets here measure mixed output coefficients.
+
+| Source | Scope |
+| --- | --- |
+| [`Graded.minor, relations, H`](../CRT/Algebraic/Deformation/Lifting/MinorForms.lean) | Degree index counts the multiplier. Add three for total degree. |
+| [`points, actual`](../CRT/Algebraic/Deformation/Lifting/MinorEvaluation.lean) | Interpolation and actual mixed generators. |
+| [`nearby, border`](../CRT/Algebraic/Deformation/Lifting/MinorLimit.lean) | Persistence of decoded columns and arbitrary mixed closure. |
+| [`saturated, corner`](../CRT/Algebraic/Deformation/Lifting/MinorTransfer.lean) | Any ordered algebra basis at saturation, also on a generated image. |
+| [`divides, axis`](../CRT/Algebraic/Deformation/Lifting/MinorCover.lean) | One-axis monomial certificate from twice the variable count. |
+| [`product, coordinates, compare, character, unique`](../CRT/Algebraic/Deformation/Lifting/RadicalAction.lean) | Square-zero law, faithful coordinates and common character values. |
+| [`Ten.bad, faithful, thin`](../CRT/Algebraic/Deformation/Lifting/TenAction.lean) | Original size-ten action and exceptional direction. |
+| [`Ten.hilbert, excluded, lower`](../CRT/Algebraic/Deformation/Lifting/TenMinors.lean) | Ordered signs and border lower bound six. |
+| [`regular, residual, diagonalize`](../CRT/Algebraic/Deformation/Lifting/RegularShear.lean) | Unit column and explicit inverse shear. |
+| [`paired, approximate`](../CRT/Algebraic/Deformation/Lifting/DoubleShear.lean) | Compile every fixed list including zero radical. |
+| [`joint_budget, corner_test, RegularShear.blocks, Ten.contrast`](../CRT/Algebraic/Deformation/Lifting/PrimaryTest.lean) | Transport generated lists and compare attainable budgets. |
+| [`Parity.cubes`](../CRT/Algebraic/Deformation/Lifting/ParityCubics.lean) | Two moment equations eliminate repeated factors. |
+| [`Checks.action, faithful`](../CRT/Algebraic/Deformation/Lifting/ParityAction.lean) | Encoded columns in an upper right block. |
+| [`Checks.triple, cube, mixed`](../CRT/Algebraic/Deformation/Lifting/ParityMinors.lean) | Vandermonde and pivot determinants. |
+| [`Checks.hilbert, Parity.separation`](../CRT/Algebraic/Deformation/Lifting/PrimarySeparation.lean) | Faithful matched actions with different minimum tests for every even input size from ten. |
 
 ### Eight-dimensional commuting example
 

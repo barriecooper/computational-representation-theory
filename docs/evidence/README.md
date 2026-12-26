@@ -698,6 +698,19 @@ uses a specified cyclic splitting. Fourier rigidity assumes limiting moments.
 The [statement index](../../lean/statements/incidence.md#regular-pencils-and-sharp-approximation)
 separates these implications from the unconditional cost results.
 
+### Primary actions and graded minors
+
+[Issue #399](https://github.com/barriecooper/computational-representation-theory/issues/399) records predictions, intermediate revisions and verification for the [primary test](../mathematics/incidence/regular-pencils.md#a-graded-test-for-one-primary-block). The [proof index](../../lean/statements/incidence.md#graded-primary-tests) covers arbitrary mixed limits, restriction through #296 and the uniform separation. Run `python docs/mathematics/incidence/graded-check.py` with SymPy for the independent [integer and polynomial replay](../mathematics/incidence/graded-check.py).
+
+| Control | Expected result |
+| --- | --- |
+| Original ordered rows and columns | Eight signed minors and the additional positive mixed minor |
+| Selected monomial divisors in degrees 8, 9, 10 | 6, 2, 1 survivors |
+| Shear at 2 and −3, lengths 1, 2, 5, 6, 7 | Mutual inverses and the proposed perturbation on every basis vector |
+| Distinct moment triples at lengths 5, 6, 7 | Coefficient ranks 10, 20, 35 |
+
+The script works over exact coefficients. The all-size result and perturbation stability come from Lean. The new negative family and the original five-slice example have separate proofs.
+
 ### Intrinsic jets and optimal programs
 
 [Issue #289](https://github.com/barriecooper/computational-representation-theory/issues/289)

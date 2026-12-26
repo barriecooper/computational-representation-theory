@@ -4,6 +4,13 @@ public import CRT.Algebraic.Deformation.Lifting.QuadraticRank
 public import CRT.Algebraic.Deformation.Lifting.BilinearTensor
 public import CRT.Complexity.QuantitativeEscape
 
+/-!
+# Shared quadratic and mixed resources
+
+For mixed outputs start with `actual_mixed_iff_rank_two_basis` when the
+slice dimension equals the budget. Other coefficients are unrestricted.
+-/
+
 @[expose] public section
 
 namespace Incidence.ProductWitnessTangent

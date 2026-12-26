@@ -15,11 +15,13 @@ namespace Incidence.BilinearTensor
 open ProductWitnessTangent ProjectiveProductPrograms MvPolynomial Matrix
 noncomputable section
 
+/-- Two copies of the product index set. -/
 abbrev Double (t : ℕ) := Fin t ⊕ Fin t
 
 def compressed (P : Matrix (Double t) (Fin m) ℂ) (Q : Matrix (Fin n) (Double t) ℂ)
     (T : Tensor m n k) (a : Fin k → ℂ) := P * mixedContraction T a * Q
 
+/-- Repeat each product weight on its two rank-one contributions. -/
 def repeated (z : Fin t → ℂ) : Double t → ℂ := Sum.elim z z
 
 theorem paired_compression (P : Matrix (Double t) (Fin m) ℂ) (Q : Matrix (Fin n) (Double t) ℂ)

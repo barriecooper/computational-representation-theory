@@ -3,6 +3,12 @@ module
 public import CRT.Algebraic.Deformation.Lifting.JointQuadraticResources
 import Mathlib.Topology.Maps.Proper.Basic
 
+/-!
+# Limits of mixed contractions
+
+Each product contributes at most two to the rank of every output combination.
+-/
+
 @[expose] public section
 
 namespace Incidence.BilinearTensor

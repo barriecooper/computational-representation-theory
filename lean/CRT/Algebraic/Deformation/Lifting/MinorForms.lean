@@ -30,6 +30,7 @@ def L (t : ℕ) := span ℂ (Set.range (@X t))
 /-- Each coordinate belongs to the linear system. -/
 theorem coord (i : Fin t) : X i ∈ L t := subset_span (Set.mem_range_self i)
 
+/-- There are finitely many coordinate words in each degree. -/
 instance finite_piece (t k : ℕ) : FiniteDimensional ℂ ↥(L t ^ k) := by
   unfold L
   rw [span_pow]
@@ -98,6 +99,7 @@ theorem contained (T : Fin t → Sq n) (k : ℕ) : relations T k ≤ L t ^ (3+k)
   simp only [minor,det_fin_three,of_apply]
   repeat' first | apply sub_mem | apply add_mem | apply cubic | apply entry_mem
 
+/-- All minor products lie in one finite homogeneous piece. -/
 instance finite_relations (T : Fin t → Sq n) (k : ℕ) :
     FiniteDimensional ℂ (relations T k) := Submodule.finiteDimensional_of_le (contained T k)
 

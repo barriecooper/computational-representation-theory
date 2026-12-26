@@ -2,6 +2,12 @@ module
 
 public import CRT.Algebraic.Deformation.Lifting.SharedFactors
 
+/-!
+# Mixed programs and regular pencils
+
+Use `paired_slices` for actual programs and `regular_budget_lower` for limits.
+-/
+
 @[expose] public section
 
 namespace Incidence.BilinearTensor
@@ -18,6 +24,7 @@ private theorem pair_entry (L : Matrix (Fin n) (Double t) ℂ)
   rw [Matrix.mul_apply]
   simp only [mul_diagonal]
 
+/-- Compile a common pair of rectangular factors with repeated diagonal weights. -/
 theorem paired_slices (T : Tensor n n k) :
     T ∈ Set.range (@tensorOfOutput n n t k) ↔
       ∃ (L : Matrix (Fin n) (Double t) ℂ) (R : Matrix (Double t) (Fin n) ℂ)
@@ -99,6 +106,7 @@ theorem exact_regular_iff (T : Tensor (t+t) (t+t) k) (b : Fin k → ℂ)
     have he := congrArg (fun M => A * M) (h i)
     simpa only [A,← Matrix.mul_assoc,mul_nonsing_inv _ hb,one_mul] using he
 
+/-- An invertible combination in size twice t forces at least t products even in closure. -/
 theorem regular_budget_lower (T : Tensor (t+t) (t+t) k) (b : Fin k → ℂ)
     (hb : IsUnit (mixedContraction T b).det)
     (ht : T ∈ closure (Set.range (@tensorOfOutput (t+t) (t+t) n k))) : t ≤ n := by

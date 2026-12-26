@@ -14,11 +14,13 @@ noncomputable section
 
 variable {n m k t s : ℕ} {ι : Type} [Fintype ι] {limit : Bool}
 
+/-- Write the contraction as a weighted sum in matrix space. -/
 theorem mix_as_sum (X : Fin k → Sq n) (b : Fin k → ℂ) :
     mixedContraction X b = ∑ i, b i • X i := by
   ext x y
   simp [mixedContraction,Matrix.sum_apply]
 
+/-- The same regular combination becomes the identity after normalization. -/
 theorem chart_unit (T : Tensor n n k) (b : Fin k → ℂ)
     (hb : IsUnit (mixedContraction T b).det) : mixedContraction (chart b T) b = 1 := by
   rw [mix_as_sum]
@@ -26,6 +28,7 @@ theorem chart_unit (T : Tensor n n k) (b : Fin k → ℂ)
   rw [← mix_as_sum (fun i => slice T i) b]
   exact nonsing_inv_mul _ hb
 
+/-- Compression preserves an identity combination. -/
 theorem Block.unit {e : Sq n} (B : Block e m) (X : Fin k → Sq n) (b : Fin k → ℂ)
     (hx : mixedContraction X b = 1) : mixedContraction (B.restrict X) b = 1 := by
   rw [mix_as_sum] at hx ⊢
@@ -51,6 +54,7 @@ theorem local_of_one_block {X : Fin k → Sq n} {e : Sq n} (B : Block e (s+s))
   simp only [eq] at hh
   exact hh
 
+/-- On an image with an identity combination the local budget is minimal. -/
 theorem local_minimum {X : Fin k → Sq n} {e : Sq n} (h : LocalBudget limit X e)
     (B : Block e (s+s)) (b : Fin k → ℂ) (hb : mixedContraction X b = 1) :
     IsLeast {r | B.restrict X ∈ budget limit (s+s) k r} s := by

@@ -2,6 +2,12 @@ module
 
 public import CRT.Algebraic.Deformation.Lifting.JointIdempotents
 
+/-!
+# Stable coordinates from words in the slices
+
+Choose a nonsingular coordinate minor before taking a limit.
+-/
+
 @[expose] public section
 
 namespace Incidence.BilinearTensor
@@ -65,11 +71,13 @@ theorem word_basis (X : Fin k → Sq n) (h : finrank ℂ (joint X) = d) :
   change Submodule.span ℂ (Set.range ((f ∘ g) ∘ e)) = _
   rw [e.surjective.range_comp,he]
 
+/-- Read a fixed list of row and column positions. -/
 def entries (r : Fin d → Fin n × Fin n) : Sq n →ₗ[ℂ] (Fin d → ℂ) where
   toFun A i := A (r i).1 (r i).2
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
+/-- An independent matrix list admits a square nonsingular coordinate minor. -/
 theorem coordinate_minor (v : Fin d → Sq n) (h : LinearIndependent ℂ v) :
     ∃ r : Fin d → Fin n × Fin n, IsUnit (columns (entries r) v).det := by
   let M : Matrix (Fin n × Fin n) (Fin d) ℂ := Matrix.of fun p i => v i p.1 p.2

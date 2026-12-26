@@ -2,6 +2,10 @@ module
 
 public import CRT.Algebraic.Deformation.Lifting.SharedFactors
 
+/-!
+# Rank constraints on collisions of two matrix directions
+-/
+
 @[expose] public section
 
 namespace Incidence.BilinearTensor
@@ -11,6 +15,7 @@ noncomputable section
 
 variable {n : ℕ}
 
+/-- Square complex matrices in the fixed input coordinates. -/
 abbrev Sq (n : ℕ) := Matrix (Fin n) (Fin n) ℂ
 
 theorem plane_collision_rank (P Q N : Sq n) (hp : P.rank ≤ 2) (hq : Q.rank ≤ 2)
