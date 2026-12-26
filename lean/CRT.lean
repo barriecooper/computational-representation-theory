@@ -11,6 +11,14 @@ public import CRT.Representations.Feedback.RootTree
 public import CRT.Representations.Feedback.TreeSolve
 public import CRT.Representations.Feedback.FiniteOrbit
 public import CRT.Representations.Feedback.SectionSolve
+public import CRT.Representations.Feedback.BagProduct
+public import CRT.Representations.Feedback.BagSolve
+public import CRT.Representations.Feedback.PinCache
+public import CRT.Representations.Feedback.CyclicSection
+public import CRT.Representations.Feedback.BagWork
+public import CRT.Representations.Feedback.RingFan
+public import CRT.Representations.Feedback.RingMarket
+public import CRT.Representations.Feedback.RingParity
 public import CRT.Representations.Feedback.JoinControls
 public import CRT.Representations.Feedback.Separator
 public import CRT.Representations.Feedback.ColourControls

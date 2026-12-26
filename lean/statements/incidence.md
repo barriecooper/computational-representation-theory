@@ -1000,6 +1000,14 @@ Import `CRT`. Try `#check Incidence.Design.centred` in Infoview.
 - [residual, minimax, one_sided, optimal, invisible, centred, ambiguous and signed_cap](../CRT/Algebraic/Observation/StepRisk.lean) use raw Euclidean noise. The variable shift in Safe is measured in slope units.
 - [Incidence.ProductWitnessTangent.Experiment.realize, mixed, square, collision, positive_realization and odd_realization](../CRT/Algebraic/Observation/FinitePath.lean) specialize the two-gate paths and realize the lower-bound observations.
 
+## Cyclic storage sections
+
+[Construction, work and replay](../../docs/mathematics/incidence/feedback.md#what-if-the-roots-overlap-in-a-cycle)
+
+- [Bags.optimal and impossible](../CRT/Representations/Feedback/BagSolve.lean) transfer TreeSolve through certified local products. [BagWork](../CRT/Representations/Feedback/BagWork.lean) bounds preparations, generated rows and pair scans.
+- [ChargedRunner.Cache.bought, declined and samePrice](../CRT/Representations/Feedback/CyclicSection.lean) transfer the original permitted bill and refusal.
+- [RingFan.linear](../CRT/Representations/Feedback/RingMarket.lean) and [classification, odd and untwisted](../CRT/Representations/Feedback/RingParity.lean) apply to every ring size from three.
+
 ## Minimum storage sections
 
 [Construction and work model](../../docs/mathematics/incidence/feedback.md#how-do-we-buy-one-coherent-section) · [Executable oracle](../../docs/mathematics/incidence/join-check.py)

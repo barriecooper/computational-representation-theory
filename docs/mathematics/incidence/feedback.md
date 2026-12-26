@@ -648,6 +648,63 @@ Keep the other costs visible. For $s$ concrete states and $a$ letters a saturati
 
 The algorithm combines classical [acyclic joins](https://www.vldb.org/conf/1981/P082.PDF), tree constraint propagation and min-sum messages. The application proves that complete charged pins and exact storage prices survive construction. [The replay](join-check.py) compares the actual Lean runs with exhaustive enumeration on 256 small domain, test and tariff combinations. Enumeration occurs only in the independent oracle.
 
+#### What if the roots overlap in a cycle?
+
+A cycle of **interactions** asks whether different pins agree. A loop of **transitions** can already invalidate one pin by returning a different representative of the same state. We handle these at different stages. The algorithm is classical bounded-width constraint solving (Freuder, *Complexity of K-Tree Structured Constraint Satisfaction Problems*, 1990) followed by the min-sum traversal above. The transfer here concerns the actual charged function recovered from its tables.
+
+**Supply a layout.** Give each finite variable a list of choices from one decidable carrier, a natural tariff and ordered Boolean obligations (including any self-tests). Supply a nonempty traversal with distinct labels covering the bag index type, duplicate-free bags of at most w+1 variables, one containing owner per variable, a common bag per obligation and connected occurrences of each variable on the actual traversal links. These are proof inputs. No search for a layout or runtime certification is included.
+
+[Bags.input](../../../lean/CRT/Representations/Feedback/BagProduct.lean) generates each local product and checks every active pair there, even when checked elsewhere. A default inhabits unused positions of a row function. It cannot supply a missing choice. An isolated variable still occurs and pays. One empty bag represents zero variables with one zero-cost assignment. A vacant domain kills every containing table. Distinct labels may carry identical bags. An empty separator imposes no test of values.
+
+Restriction preserves every test. Conversely a surviving plan agrees across **every** shared position of linked bags. Connectedness propagates agreement to the paying occurrence, so [glue](../../../lean/CRT/Representations/Feedback/BagSolve.lean) reads a value valid everywhere it occurs. Each covered obligation follows in its witness bag. Summing just the owned positions gives exactly the original bill. These two maps transfer optimality and refusal, including ties, without enumerating global assignments.
+
+**Compile the runner.** Supply a charged projection preserving readouts, rejection, steps and fees, a complete concrete enumeration, all root indices, and an owner reaching each base state. Include both orientations of every distinct pair whose base regions intersect. Extra edges are safe. This last condition concerns regions, independently of connected bag occurrences. A direct tree of root interactions admits parent-child bags and singleton component roots. When only edge agreement along a running-intersection tree of regions is known, the preceding section's solver can avoid even forming all overlap edges. Conversely a shared terminal induces a clique here. Pairwise intersecting occurrence subtrees have a common bag (take the deepest subtree top, which lies on the path from each other top to their common occurrence with that subtree). Width can therefore reach the entire instance minus one.
+
+[PinCache](../../../lean/CRT/Representations/Feedback/PinCache.lean) saturates once per listed candidate occurrence and filters the concrete enumeration in order. The resulting list gives the old lookup even on misses. Check starting projection, eligibility throughout and equality over equal projections within the list. This last check catches inconsistent revisits. Across rows use the same comparison on the two stored lists. Coincident projections belong to an overlap by preservation of runs, hence the covered tests imply full pinned compatibility. The pinned-family theorem forces all owned endpoints and gives an actual section with the required rejection and charges. Conversely every allowed section forces its own cached rows. [Cache.bought and declined](../../../lean/CRT/Representations/Feedback/CyclicSection.lean) thus quantify over the original permitted sections. For a fixed section every valid root owner reads the same representative. Its charge is counted once through that root and once through the root's paying bag. Lean’s `samePrice` proves that changing either valid ownership leaves the bill and optimum invariant, though a tied witness can change.
+
+**Work ledger.** Write M for bags, k=w+1, H for listed indices including repetitions, d for maximum candidate list length (zero if absent), D=max(1,d), R=D^k. Let S,L,T count concrete states, letters and base states, N the length of the concrete enumeration. [BagWork](../../../lean/CRT/Representations/Feedback/BagWork.lean) bounds preparation occurrences by Hd, complete products by R per bag and MR overall, and actual join tests by the sum of adjacent filtered length products, hence at most (M−1)R². These counters exclude the following paper estimates.
+
+Count list cells, primitive comparisons, arithmetic, callbacks on supplied data and closure construction at unit cost, with finite enumerations available for traversal. A conservative combined source bound, including querying all T outputs, is
+
+```math
+\begin{aligned}
+O\big(&H+Hd(S^4(L+1)+NS+N^2+1)\\
+ &+Mk(H+D+R)\\
+ &+MR(k^2(k+1+N^2)+k(T+1)(k+N+1))\\
+ &+(M-1)R^2(M^4+k(k+N)+1)\\
+ &+T(M^4+k+N+1)\big).
+\end{aligned}
+```
+
+- Saturation takes S rounds of S targets and up to SL predecessor-letter trials, allowing a further linear factor for finite-set operations. Filter N entries by membership, check eligibility and compare up to N² pairs. Duplicate indices repeat preparation. The bank is bound once per solve.
+- Each position folds over H entries. The suffix product is bound once, with at most D choices and R mapped or copied outputs at each depth, even if a later outer domain is empty.
+- A complete tuple checks up to k² ordered pairs. Reading an updated row costs up to k steps. Agreement scans two lists. Pricing builds a bag set in quadratic work and scans T states per paying variable with up to N entries per lookup.
+- Each pair test scans up to k positions, with linear bag membership, row access and up to N entries for equality of cached rows. Filtering and selecting the cheapest child cost linear work in the scanned list per parent. Allow also a linear pass per left table and final minimum (absorbed by MR). A trace query can descend M levels and recompute subtree node sets at each, conservatively M unions of quadratic cost per level. The returned function pays this routing, row access and lookup again per requested state.
+
+This gives polynomial work for fixed width under the stated model. Large lists can dominate. For the same ring traversal below, replacing cached agreement by preparing both pins afresh at each active test would already take at least 16(r−2) saturations on r roots, since every raw triple encounters an edge. The bank uses 2r, including the pins used for prices and readback. This comparison holds the decomposition fixed. It predicts neither wall time nor bit complexity.
+
+**Close the ring.** In [RingMarket](../../../lean/CRT/Representations/Feedback/RingMarket.lean), r=n+3. Root i has a left step to terminal i and a right step to terminal i+1 modulo r. Both cost one. Terminals reject. Projection forgets colour, the left step copies it and the right XORs it with twist i. Each pin has support on either side. These runners have no transition cycles. The left step fixes each terminal from its root. Successive right steps force the first bit XOR the prefix parity. Closure therefore gives two sections for even parity and none for odd. [RingParity](../../../lean/CRT/Representations/Feedback/RingParity.lean) proves the classification and executable refusal. With no twists, charging one per true root selects the unique all-false zero bill.
+
+[Fan bags](../../../lean/CRT/Representations/Feedback/RingFan.lean) contain 0,i,i+1 for i from 1 through r−2. The hub occurs throughout, other occurrences are consecutive and every edge appears. Lean bounds generated rows by 8(r−2) against 2^r global choices and tests by 64(r−3). My stronger prediction of four tests per link failed at r=5. For r≥4 both end bags have two rows each. Each interior bag has four because the hub is isolated there. Inducting from the right, each surviving suffix fixes the shared nonhub bit from the hub, leaving two possibilities after joining each interior bag. Thus the final join scans four regardless of closure, giving 4+8(r−4) in total. A triangle needs no join. This sharper count is a paper deduction checked on small inputs.
+
+From the repository root run `scripts/lean-dev exec lake build CRT.Representations.Feedback.RingParity`, then run the following shell block.
+
+```sh
+cat >/tmp/ring.lean <<'LEAN'
+import CRT.Representations.Feedback.RingParity
+open Incidence Incidence.RingFan Incidence.ChargedRunner.Cache
+#eval (purchase 1 (fun _ => false)).map Prod.snd
+#eval (purchase 1 (fun i => i == 0)).map Prod.snd
+#eval [0,1,2,3].map fun n =>
+  let p := problem (lift n (fun _ => false)) (market n) (ids n) adjacent
+  (Join.run (Bags.input p (fan n)) (path n n)).2
+LEAN
+scripts/lean-dev exec lake env lean /tmp/ring.lean
+python3 docs/mathematics/incidence/ring-check.py
+```
+
+Expect `some 0`, `none` and `[0, 4, 12, 20]`. The [independent replay](ring-check.py) checks Lean's actual representatives and bills against enumeration for every twist on three through seven roots with unit, tied and varying prices and a missing domain. It also checks the local filter on a one-state projection with a colour toggle, an ineligible loop and a consistent loop.
+
 ### When must the choice be linear?
 
 For total linear generators and fixed per-letter fees, the [linear comparison](../../../lean/CRT/Representations/Feedback/LinearLift.lean) uses the stable kernel $K$ of all future readouts. The exact sequence is

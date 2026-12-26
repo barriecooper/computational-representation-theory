@@ -1,5 +1,7 @@
 # Research roadmap
 
+[Issue 407](https://github.com/barriecooper/computational-representation-theory/issues/407) extends [cached section purchases](docs/mathematics/incidence/feedback.md#what-if-the-roots-overlap-in-a-cycle) to bounded interaction width. Next seek certified sparse interactions for shared terminals.
+
 [Issue 405](https://github.com/barriecooper/computational-representation-theory/issues/405) constructs [minimum storage sections](docs/mathematics/incidence/feedback.md#how-do-we-buy-one-coherent-section). Next test reuse of precomputed orbit keys.
 
 [Issue 403](https://github.com/barriecooper/computational-representation-theory/issues/403) tests [finite network measurements](docs/mathematics/incidence/witness-coefficient-tangents.md#how-far-should-the-network-move). Next examine how explicit slot limits constrain the worst-case affine corrections.
