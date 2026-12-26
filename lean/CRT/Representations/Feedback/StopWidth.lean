@@ -1,6 +1,7 @@
 module
 
 public import CRT.Representations.Feedback.CliqueBag
+public import CRT.Representations.Feedback.RingFan
 public import CRT.Representations.Feedback.OwnerStars
 public import Mathlib.Data.Fintype.Option
 
