@@ -8,6 +8,11 @@ public import CRT.Representations.Feedback.Retained
 public import CRT.Representations.Feedback.MultiRoot
 public import CRT.Representations.Feedback.ColourRunner
 public import CRT.Representations.Feedback.RootTree
+public import CRT.Representations.Feedback.TreeSolve
+public import CRT.Representations.Feedback.FiniteOrbit
+public import CRT.Representations.Feedback.SectionSolve
+public import CRT.Representations.Feedback.JoinControls
+public import CRT.Representations.Feedback.Separator
 public import CRT.Representations.Feedback.ColourControls
 public import CRT.Representations.Feedback.ChargedLift
 public import CRT.Representations.Feedback.ChargedLinear
