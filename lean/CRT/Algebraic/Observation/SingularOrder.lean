@@ -43,6 +43,18 @@ theorem level_zero (D : X →ₗ[ℝ] Y) (i : Fin (finrank ℝ X)) :
   have := D.finrank_range_add_finrank_ker
   omega
 
+-- Rectangular regression. A scalar output leaves the first two levels zero.
+example (D : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] ℝ)
+    (i : Fin (finrank ℝ (EuclideanSpace ℝ (Fin 3)))) (h : i.val < 2) : level D i = 0 := by
+  rw [level_zero]
+  have a := D.finrank_range_add_finrank_ker
+  have b := D.range.finrank_le
+  simp at a b
+  omega
+
+example (i : Fin (finrank ℝ X)) : level (0 : X →ₗ[ℝ] Y) i = 0 := by
+  simp [level]
+
 variable (A B C : X →ₗ[ℝ] Y) (L : ℝ → X →L[ℝ] Y)
 
 /-- First variation of every small squared gain. The trial dimension

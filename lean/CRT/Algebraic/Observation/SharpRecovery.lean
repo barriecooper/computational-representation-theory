@@ -123,4 +123,10 @@ theorem sharp (D : X →ₗ[K] Y) [Nontrivial ↥D.kerᗮ] (hd : 0 ≤ δ) :
   obtain ⟨σ,h⟩ := exists_least _ (visible_injective D)
   exact ⟨σ,h,⟨_,upper h δ⟩,fun _ ⟨_,hr⟩ => lower h hd hr⟩
 
+omit [FiniteDimensional K X] in
+/-- No unit direction is needed for a singleton parameter set. -/
+theorem singleton [Subsingleton X] (δ : ℝ) : Risk D δ 0 (fun _ => 0) := by
+  intro x _ _
+  simp [Subsingleton.elim x 0]
+
 end Incidence.Recovery
