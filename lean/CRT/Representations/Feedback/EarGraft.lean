@@ -32,7 +32,8 @@ private theorem labels (s : Shape I) (x : I) :
   | tip => simp [graft]; split <;> simp [nodes] <;> grind
   | join l r a b => simp only [graft,nodes,Finset.mem_union,a,b]; grind
 
-private theorem connections (s : Shape I) (x y : I) :
+/-- Directed links after one graft, including the absent parent case. -/
+theorem connections (s : Shape I) (x y : I) :
     edge (graft i j s) x y ↔ edge s x y ∨ i ∈ nodes s ∧ x = i ∧ y = j := by
   induction s with
   | tip => simp [graft]; split <;> simp [nodes,edge,root] <;> grind
