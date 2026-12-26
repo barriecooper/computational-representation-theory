@@ -1,5 +1,7 @@
 # Mathematical research programme
 
+The [sparse support criterion](../mathematics/incidence/feedback.md#which-overlap-tests-can-we-drop) separates required agreement from graph density. Can low-width supports be recognised without first enumerating all candidate graphs?
+
 [Cyclic section purchases](../mathematics/incidence/feedback.md#what-if-the-roots-overlap-in-a-cycle) reuse orbit lists. Can a connected spanning tree per shared state replace the overlap clique while preserving every forced equality?
 
 The [constructive section test](../mathematics/incidence/feedback.md#how-do-we-buy-one-coherent-section) separates storage prices from compatibility scans. When does caching complete endpoint keys repay the preprocessing cost?

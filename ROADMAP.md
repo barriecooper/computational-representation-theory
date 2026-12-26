@@ -1,5 +1,7 @@
 # Research roadmap
 
+[Issue 409](https://github.com/barriecooper/computational-representation-theory/issues/409) characterises [universally sufficient overlap tests](docs/mathematics/incidence/feedback.md#which-overlap-tests-can-we-drop). A next question is how to find low-width supports when the owner construction is expensive.
+
 [Issue 407](https://github.com/barriecooper/computational-representation-theory/issues/407) extends [cached section purchases](docs/mathematics/incidence/feedback.md#what-if-the-roots-overlap-in-a-cycle) to bounded interaction width. Next seek certified sparse interactions for shared terminals.
 
 [Issue 405](https://github.com/barriecooper/computational-representation-theory/issues/405) constructs [minimum storage sections](docs/mathematics/incidence/feedback.md#how-do-we-buy-one-coherent-section). Next test reuse of precomputed orbit keys.

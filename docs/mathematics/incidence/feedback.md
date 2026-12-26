@@ -658,7 +658,7 @@ A cycle of **interactions** asks whether different pins agree. A loop of **trans
 
 Restriction preserves every test. Conversely a surviving plan agrees across **every** shared position of linked bags. Connectedness propagates agreement to the paying occurrence, so [glue](../../../lean/CRT/Representations/Feedback/BagSolve.lean) reads a value valid everywhere it occurs. Each covered obligation follows in its witness bag. Summing just the owned positions gives exactly the original bill. These two maps transfer optimality and refusal, including ties, without enumerating global assignments.
 
-**Compile the runner.** Supply a charged projection preserving readouts, rejection, steps and fees, a complete concrete enumeration, all root indices, and an owner reaching each base state. Include both orientations of every distinct pair whose base regions intersect. Extra edges are safe. This last condition concerns regions, independently of connected bag occurrences. A direct tree of root interactions admits parent-child bags and singleton component roots. When only edge agreement along a running-intersection tree of regions is known, the preceding section's solver can avoid even forming all overlap edges. Conversely a shared terminal induces a clique here. Pairwise intersecting occurrence subtrees have a common bag (take the deepest subtree top, which lies on the path from each other top to their common occurrence with that subtree). Width can therefore reach the entire instance minus one.
+**Compile the runner.** Supply a charged projection preserving readouts, rejection, steps and fees, a complete concrete enumeration, all root indices, and an owner reaching each base state. For the dense certificate include both orientations of every distinct pair whose base regions intersect. The [support criterion](#which-overlap-tests-can-we-drop) weakens this requirement. Extra edges are safe. This last condition concerns regions, independently of connected bag occurrences. A direct tree of root interactions admits parent-child bags and singleton component roots. When only edge agreement along a running-intersection tree of regions is known, the preceding section's solver can avoid even forming all overlap edges. Conversely a shared terminal induces a clique here. Pairwise intersecting occurrence subtrees have a common bag (take the deepest subtree top, which lies on the path from each other top to their common occurrence with that subtree). Width can therefore reach the entire instance minus one.
 
 [PinCache](../../../lean/CRT/Representations/Feedback/PinCache.lean) saturates once per listed candidate occurrence and filters the concrete enumeration in order. The resulting list gives the old lookup even on misses. Check starting projection, eligibility throughout and equality over equal projections within the list. This last check catches inconsistent revisits. Across rows use the same comparison on the two stored lists. Coincident projections belong to an overlap by preservation of runs, hence the covered tests imply full pinned compatibility. The pinned-family theorem forces all owned endpoints and gives an actual section with the required rejection and charges. Conversely every allowed section forces its own cached rows. [Cache.bought and declined](../../../lean/CRT/Representations/Feedback/CyclicSection.lean) thus quantify over the original permitted sections. For a fixed section every valid root owner reads the same representative. Its charge is counted once through that root and once through the root's paying bag. Lean’s `samePrice` proves that changing either valid ownership leaves the bill and optimum invariant, though a tied witness can change.
 
@@ -704,6 +704,55 @@ python3 docs/mathematics/incidence/ring-check.py
 ```
 
 Expect `some 0`, `none` and `[0, 4, 12, 20]`. The [independent replay](ring-check.py) checks Lean's actual representatives and bills against enumeration for every twist on three through seven roots with unit, tied and varying prices and a missing domain. It also checks the local filter on a one-state projection with a colour toggle, an ineligible loop and a consistent loop.
+
+#### Which overlap tests can we drop?
+
+Take three roots that reach one stop. Testing the pairs 0–1 and 1–2 is enough to force a single representative there. Now add a second stop reachable only from 0 and 2. The same connected path can miss a disagreement at the second stop. Root 1 has no representative there to pass along.
+
+**Test each state separately.** For a fixed base runner and indexed roots let $R(t)$ be the indices whose forward region contains $t$. Keep a directed list of tests, treating agreement as symmetric. The criterion for a uniform guarantee over finite lifts of a finite base is
+
+```math
+\text{for every } t,\quad R(t) \text{ has no nontrivial cut without a retained crossing.}
+```
+
+Equivalently, within each nonempty fibre any two indices can be joined by retained links staying inside it. A path forces equal Boolean colours on its ends. Conversely colour the indices reachable from one side by such paths. If a target is missed this colouring exhibits a cut. Empty and singleton fibres pass automatically. Repeated roots are separate indices. Self-tests do not connect components. Extra links preserve sufficiency.
+
+This is the hypergraph support condition applied to the family of root sets, with the roles of states and variables made explicit. The test graph has **roots** as vertices. The decomposition tree instead has **bags of roots** as vertices and must connect the occurrences of each variable. These are separate obligations. This is the same connected-occurrence principle used in the earlier join-tree construction.
+
+**Why it works.** Fix a concrete endpoint over $t$ and colour each root by whether its orbit contains that endpoint. Every root in the fibre reaches some lift of $t$ by exact projection. Tested agreement and within-pin uniqueness force colours to agree along each retained link in the fibre. Constancy gives the same endpoint at every other root reaching $t$. This argument needs neither coverage nor finite enumeration. To reconstruct a whole section we additionally need coverage and eligible starts.
+
+**Why it is sharp.** Fix the base, roots and graph before choosing a lift. Given a split at $t$, duplicate precisely the states from which $t$ is reachable. Retain one bit between predecessors and erase it on exit. A successful transition back into the region would already make its source a predecessor. Copy observations, rejected letters and charges. Each fixed bit gives a genuine section. Start each root on the section selected by its cut colour. Any shared endpoint still carrying a bit implies that both roots reach $t$, so every tested pair agrees. Opposite colours force different representatives of $t$. With owners, singleton candidate lists therefore yield locally accepted starts but no permitted section. This argument never invokes a solver guarantee on the unsafe graph. The proof uses classical predecessor membership to exhibit the lift. The finite solver has its own executable reachability test. A particular market with only one possible colour may still work on an unsafe graph.
+
+**One tree.** On a tree built solely by attaching fresh leaves the cut criterion is equivalent to running intersection of the base regions. Remove the last leaf. Any colouring on the prior tree extends by copying its parent. If the leaf shares a state with the old tree but its parent lacks that state, isolating the leaf gives a forbidden cut. This proves the converse by induction. The older propositional tree allows unused links, so this argument requires the exact schedule. With that certificate the earlier tree solver applies directly.
+
+**From certificates to prices.** The [sparse cache transfer](../../../lean/CRT/Representations/Feedback/SparseCache.lean) proves equality of the entire feasible predicate with complete testing before choosing a layout. It reuses the cached solver, including its owner readback. Every returned function is a permitted charged section at minimum storage price and refusal excludes all permitted sections. Changing the support, the state payer and the bag layout together preserves the optional price under their respective certificates. Ties can change the returned function. Dense coverage is a special case.
+
+**Constructing and checking.** Enumerate roots and states once each. Cache the base orbit of each root, filter the labels reaching each state and emit links from its reaching owner to all other members. The raw length is
+
+```math
+E=\sum_t (|R(t)|-1).
+```
+
+Ownership implies nonempty fibres. Without full coverage one can skip empty fibres when checking support alone. Duplicate enumerations count occurrences instead of distinct labels. Different fibres can emit the same ordered pair. Deduplication cannot increase length. A Boolean adjacency lookup activates a pair once per queried position, independent of how many times it was emitted. For alternative graphs the executable cut checker is exact but enumerates all Boolean colourings. The star union is a sufficient construction with no width minimality claim.
+
+**Work beyond the bag counter.** The counted map in [OwnerStars](../../../lean/CRT/Representations/Feedback/OwnerStars.lean) invokes base saturation once per listed root. Each call has the earlier finite saturation cost with base carrier size. Filtering for every state makes one membership query per state and listed root, plus linear list work per fibre. The separate counted cache pass returns the original bank with one concrete preparation per candidate occurrence. This strengthens the earlier mapped-length identity. Counts refer to the instrumented recursions, not compiler evaluation traces.
+
+If adjacency scans the raw list, each lookup costs at most $E$ pair comparisons. [LinkWork](../../../lean/CRT/Representations/Feedback/LinkWork.lean) refines the short-circuit bag test and bounds these comparisons by $Gk^2 E$ for $G$ generated tuples and bag size at most $k$. This can dominate the message scans. Endpoint agreement, saturation internals, indexing, allocations, arithmetic and trace reconstruction retain the separate paper accounting above. There is no complete machine execution theorem.
+
+**An unbounded width gap.** For $r=n+2$ roots, both colours give permitted sections of the shared-stop runner. The cache keeps exactly two rows per root. Dense testing covers a clique. In any valid decomposition every pair therefore occurs together. One bag must contain all roots. To see this, remove a final bag missing some root. Every variable in the removed bag co-occurred with that missing root in an earlier bag, so running intersection puts it in the parent. Pair coverage survives removal. The checked induction works for any selected clique.
+
+The constructor with the hub as stop owner emits a star. Arrange its edge bags along a path. The hub occurs throughout and each leaf only once. The two layouts have the same permitted optimum even though the checked work bounds differ.
+
+| Quantity | Dense requirement | Sparse construction |
+|---|---|---|
+| Width | at least $r-1$ | one |
+| Raw tuples | $2^r$ in one bag | at most $4(r-1)$ overall |
+| Adjacent row scans | no exponential lower bound claimed | at most $16(r-2)$ |
+| Concrete preparations | $2r$ | $2r$ |
+
+Raw tuples precede filtering. Only two constant colour assignments survive in this family. The result separates required product width for this implementation, without asserting a lower bound for every algorithm.
+
+[Run the independent replay](support-check.py) after building StopWidth. Of eight three-root graphs, four support the common stop and three still work with the second fibre. The path above fails. The script also checks both owner choices, ties and empty domains in 256 comparisons of actual purchases with exhaustive enumeration. See [declarations and executable examples](../../../lean/statements/incidence.md#sparse-overlap-supports).
 
 ### When must the choice be linear?
 

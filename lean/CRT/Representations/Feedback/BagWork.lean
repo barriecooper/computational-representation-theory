@@ -82,7 +82,8 @@ def starts (M : Market I S T) (ids : List I) :=
   (ids.flatMap M.candidates).length
 
 omit [DecidableEq I] [DecidableEq T] [Fintype T] [AddMonoid C] in
-/-- One reach call per mapped occurrence, including duplicate pins. -/
+/-- Mapped lengths count candidate occurrences, including duplicate pins.
+See bank_calls in OwnerStars for a counted refinement of the cache pass. -/
 theorem preparations (P : ChargedRunner S L O C) (M : Market I S T) (ids : List I) :
     (ids.flatMap fun i => (M.candidates i).map (prepare P M)).length = starts M ids := by
   unfold starts

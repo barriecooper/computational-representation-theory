@@ -1024,3 +1024,19 @@ open Incidence.Join Incidence.Join.Controls
 #eval (run binary (fan 3)).2
 #check Incidence.ChargedRunner.purchased
 ```
+
+## Sparse overlap supports
+
+[Proof and cost guide](../../docs/mathematics/incidence/feedback.md#which-overlap-tests-can-we-drop) · [Replay](../../docs/mathematics/incidence/support-check.py)
+
+- [Support and propagatePins](../CRT/Representations/Feedback/FibreSupport.lean) give the criterion. [universal and obstruction](../CRT/Representations/Feedback/SplitLift.lean) prove sharpness. [exact_iff](../CRT/Representations/Feedback/ExactTree.lean) treats a fixed tree without extra links.
+- [Sparse.feasible, bought, declined and samePrice](../CRT/Representations/Feedback/SparseCache.lean) transfer the existing solver. [construct, constructed, occurrences, check_iff and bank_calls](../CRT/Representations/Feedback/OwnerStars.lean) handle graph and cache preparation. [filter_bound](../CRT/Representations/Feedback/LinkWork.lean) counts list adjacency comparisons.
+- [helly and dense](../CRT/Representations/Feedback/CliqueBag.lean) force a common bag. [Stop.mandatory, separation, equivalent and built](../CRT/Representations/Feedback/StopWidth.lean) compare actual products on the charged family.
+
+```lean
+import CRT.Representations.Feedback.StopWidth
+open Incidence Incidence.ChargedRunner.Cache
+#eval (Stop.base 1).checkCuts some Stop.star
+#eval (buy (Stop.lift 1) (Stop.market 1) (Stop.ids 1) Stop.star (Stop.layout 1)).map Prod.snd
+#check Incidence.Stop.mandatory
+```
