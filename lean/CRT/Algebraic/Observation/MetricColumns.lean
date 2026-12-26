@@ -93,4 +93,31 @@ theorem gain_interval (d : Full σ ρ) (q : MetricAction τ) (T : IntertwiningMa
   · exact Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ =>
       (bounds i (x i j) (b i j)).2
 
+omit a in
+/-- Shift the Gram intertwiner before counting invisible copies. Every
+eigenlevel (including zero) has the simple-dimension repetition factor. -/
+theorem gram_multiplicity [Fintype G] (d : Full σ ρ) (q : MetricAction τ)
+    (T : IntertwiningMap ρ τ) (c : ℂ) :
+    finrank ℂ (Module.End.eigenspace (T.toLinearMap.adjoint.comp T.toLinearMap) c) =
+      ∑ i, finrank ℂ (U i) *
+        finrank ℂ (Module.End.eigenspace (block σ ρ ρ ((dagger p q T).comp T) i) c) := by
+  let R := (dagger p q T).comp T
+  let L := R - c • (1 : IntertwiningMap ρ ρ)
+  have e (i) : (block σ ρ ρ L i).ker = Module.End.eigenspace (block σ ρ ρ R i) c := by
+    ext f
+    rw [LinearMap.mem_ker,Module.End.mem_eigenspace_iff]
+    have eq : block σ ρ ρ L i f = block σ ρ ρ R i f - c • f := by ext; rfl
+    rw [eq,sub_eq_zero]
+  have k : L.toLinearMap.ker =
+      Module.End.eigenspace (T.toLinearMap.adjoint.comp T.toLinearMap) c := by
+    ext v
+    rw [LinearMap.mem_ker,Module.End.mem_eigenspace_iff]
+    change T.toLinearMap.adjoint (T.toLinearMap v) - c • v = 0 ↔ _
+    rw [sub_eq_zero]
+    rfl
+  rw [← k,exact_nullity σ ρ ρ L h d]
+  apply Finset.sum_congr rfl
+  intro i _
+  exact congrArg (fun H : Submodule ℂ (Copies σ ρ i) => finrank ℂ (U i) * finrank ℂ H) (e i)
+
 end Incidence.Spectrum
