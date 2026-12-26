@@ -35,6 +35,7 @@ public import CRT.Representations.Feedback.EarDecision
 public import CRT.Representations.Feedback.Discover
 public import CRT.Representations.Feedback.AutoSection
 public import CRT.Representations.Feedback.DiscoveryWork
+public import CRT.Representations.Feedback.ScanGap
 public import CRT.Representations.Feedback.EssentialLink
 public import CRT.Representations.Feedback.ForestExtension
 public import CRT.Representations.Feedback.TreeLayout
