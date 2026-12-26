@@ -1,5 +1,7 @@
 # Evidence index
 
+[Ring purchases](../mathematics/incidence/feedback.md#what-if-the-roots-overlap-in-a-cycle) · Build RingParity then run `python3 docs/mathematics/incidence/ring-check.py` with Python 3.10+ for 992 comparisons and local loop checks.
+
 [Join solver](../mathematics/incidence/feedback.md#how-do-we-buy-one-coherent-section) · After building JoinControls and Separator run `python docs/mathematics/incidence/join-check.py` to compare both Lean traversals with enumeration.
 
 [Eight-reading decision](../mathematics/incidence/witness-coefficient-tangents.md#how-far-should-the-network-move) · Run `python docs/mathematics/incidence/finite-step.py` with SymPy 1.14.
