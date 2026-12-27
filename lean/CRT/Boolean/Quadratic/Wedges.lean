@@ -21,6 +21,7 @@ theorem twice (x : V) : x+x = 0 := by
   simpa [add_smul] using congrArg (fun c : F => c • x) (CharTwo.add_self_eq_zero (1 : F))
 
 omit [Module F V] in
+/-- Exchanging the two increments preserves the polar table. -/
 theorem symm_pol (f : V → F) (x y : V) : pol f x y = pol f y x := by
   change f (x+y) + f x + f y + f 0 = f (y+x) + f y + f x + f 0
   rw [add_comm x y]
@@ -36,6 +37,7 @@ theorem affine_of_linear (l : Dual F V) : pol (⇑l) = 0 := by
   change l (x+y) + l x + l y + l 0 = 0
   rw [map_add, map_zero, add_zero, add_assoc, twice]
 
+/-- A zero polar table leaves a linear form and the value at zero. -/
 theorem affine_parts {f : V → F} (h : pol f = 0) :
     ∃ l : Dual F V, ∀ x, f x = l x + f 0 := by
   obtain ⟨l,e⟩ := linear_part (⊤ : Submodule F V) f (by simp [h])
@@ -59,6 +61,7 @@ theorem wedge_product (l r : Dual F V) (c d : F) :
 theorem pol_mul (l r : Dual F V) : pol (⇑l * ⇑r) = wedge l r := by
   simpa [Pi.mul_def] using wedge_product l r 0 0
 
+/-- A product of two linear forms has degree at most two. -/
 theorem quad_mul (l r : Dual F V) : Quad (⇑l * ⇑r) := by
   rw [quad_iff, pol_mul]
   intros
