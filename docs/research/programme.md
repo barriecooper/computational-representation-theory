@@ -1,5 +1,7 @@
 # Mathematical research programme
 
+[Noisy truncated multiplication](../mathematics/incidence/regular-pencils.md#which-fourier-radius-survives-noise) tests fixed-target recovery with nuisance coefficients. Character phases give matching box and aggregate thresholds. A stationary point can beat the crossing. The two-node proof suggests testing whether the inverse Vandermonde rows force regular spacing for three nodes under positive box noise. This is a proposal pending review.
+
 [Robust observation prices](../mathematics/incidence/probe-reconstruction.md#what-does-robust-recovery-cost) connect repeated simple types to a lower bound for arbitrary bounded real readings. The same least directions force radial counts without forcing particular angles. The [approved shift](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-8112110347) pauses feedback optimisation, including the indexed-access question below.
 
 [Tariff reuse](../mathematics/incidence/feedback.md#when-does-tree-selection-pay-for-itself) preserves scans on a fixed tree. Which indexed representations reduce preparation and lookup costs without changing the selected tree, first ties or decoded function?

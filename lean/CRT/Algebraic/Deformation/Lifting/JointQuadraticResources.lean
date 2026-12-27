@@ -994,6 +994,7 @@ slot, at fixed product count. -/
 def slotHeight [Fintype ι] (p : TupleProgram r t ι) : ℕ :=
   Finset.univ.sup (fun k => Nat.ceil ‖slotValue p k‖)
 
+/-- An integer height cap is equivalent to the individual raw slot bounds. -/
 theorem slotHeight_le_iff [Fintype ι] (p : TupleProgram r t ι) (n : ℕ) :
     slotHeight p ≤ n ↔ ∀ k, ‖slotValue p k‖ ≤ (n : ℝ) := by
   simp [slotHeight, Finset.sup_le_iff, Nat.ceil_le]

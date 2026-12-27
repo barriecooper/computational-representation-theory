@@ -571,6 +571,15 @@ public import CRT.Algebraic.Deformation.Lifting.SharpWHeight
 public import CRT.Algebraic.Deformation.Lifting.ProgramRankArc
 public import CRT.Algebraic.Deformation.Lifting.SingularSchur
 public import CRT.Algebraic.Deformation.Lifting.StagedSchur
+public import CRT.Algebraic.Deformation.Lifting.ProductExperiment
+public import CRT.Algebraic.Deformation.Lifting.NoisyGrid
+public import CRT.Algebraic.Deformation.Lifting.GridSlots
+public import CRT.Algebraic.Deformation.Lifting.GridRisk
+public import CRT.Algebraic.Deformation.Lifting.RadiusSlope
+public import CRT.Algebraic.Deformation.Lifting.RadiusChoice
+public import CRT.Algebraic.Deformation.Lifting.RadiusBudget
+public import CRT.Algebraic.Deformation.Lifting.GridNoise
+public import CRT.Algebraic.Deformation.Lifting.TwoNodes
 public import CRT.Algebraic.Deformation.PoweredChartDerivative
 public import CRT.Algebraic.Deformation.PoweredChartMetric
 public import CRT.Algebraic.Deformation.PoweredChartMetricTransport

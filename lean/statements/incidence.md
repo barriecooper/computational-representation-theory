@@ -990,6 +990,41 @@ Import `CRT` and use `#check Incidence.Spectrum.stackEnergy` or search by declar
 - [Three.Design.ray_energy](../CRT/Algebraic/Observation/PlaneEnergy.lean) feeds [reduction, squeeze, rate, decision](../CRT/Algebraic/Observation/PlaneRates.lean). [coincident, separated, gap, secant_continuous, projected, normal_energy](../CRT/Algebraic/Observation/PlaneVelocity.lean) check the rank and first variation.
 - [ProductWitnessTangent.square_response, mixed_response, diagnostic, residual, estimation, unavoidable](../CRT/Algebraic/Observation/NetworkStencil.lean) concern the first output and affine nuisance.
 
+## Noisy Fourier design
+
+[Experiment and design rule](../../docs/mathematics/incidence/regular-pencils.md#which-fourier-radius-survives-noise) · [Controls](../../docs/evidence/README.md#noisy-fourier-design)
+
+In `Incidence.BilinearTensor.Noisy`, the estimator sees only the labelled complex vector.
+
+- [Allowed, factors, Risk, hidden](../CRT/Algebraic/Deformation/Lifting/ProductExperiment.lean) encode the tail cap, exact factor class, low target and arbitrary estimators.
+- [residual](../CRT/Algebraic/Deformation/Lifting/NoisyGrid.lean) and [registers, compensate, slots](../CRT/Algebraic/Deformation/Lifting/GridSlots.lean) connect the inverse rows to actual product registers.
+- [upper, minimax](../CRT/Algebraic/Deformation/Lifting/GridRisk.lean) give the decoder and exact information threshold. [aggregate and scaledBox](../CRT/Algebraic/Deformation/Lifting/GridNoise.lean) change the noise budget.
+- [turning](../CRT/Algebraic/Deformation/Lifting/RadiusSlope.lean), [crossing and strictChoice](../CRT/Algebraic/Deformation/Lifting/RadiusChoice.lean) give the positive-data rule. [design, binds, exactStrict and unitStrict](../CRT/Algebraic/Deformation/Lifting/RadiusBudget.lean) give the inclusive test, floor transition and strict endpoint comparisons.
+- [lineUpper, pairMinimax, exactPairTie, noisyPairTie and gridPair](../CRT/Algebraic/Deformation/Lifting/TwoNodes.lean) give the exact distinct-pair threshold on a common circle, both equality regimes and the grid specialisation. For repeated nodes see coincident. The earlier chordLoss omits the quadratic slope term and remains a lower bound.
+
+From the repository root in Bash, verify the simple audit radius 1/10000 by clearing the height denominator and evaluating both error branches. Expect true and 10001/1000000000000. The Python command also brackets the optimum.
+
+```sh
+scripts/lean-dev exec lake build CRT.Algebraic.Deformation.Lifting.{RadiusBudget,GridNoise,TwoNodes}
+cat >/tmp/reader419.lean <<'LEAN'
+import CRT.Algebraic.Deformation.Lifting.RadiusBudget
+import CRT.Algebraic.Deformation.Lifting.GridNoise
+import CRT.Algebraic.Deformation.Lifting.TwoNodes
+open Incidence.BilinearTensor.Noisy
+#eval (2*1000^3 >= 10000 : Bool)
+#eval max ((1:Rat)/10000^2 + 1/10^12) (10000/10^12)
+#check minimax
+#check design
+#check aggregate
+#check angular
+#check pairMinimax
+#check exactPairTie
+#check gridPair
+LEAN
+scripts/lean-dev exec lake env lean /tmp/reader419.lean
+python3 docs/mathematics/incidence/radius-check.py
+```
+
 ## Robust observation prices
 
 [Worked example, costs and assumptions](../../docs/mathematics/incidence/probe-reconstruction.md#what-does-robust-recovery-cost) · [Raw replay](../../docs/mathematics/incidence/robust-check.py)

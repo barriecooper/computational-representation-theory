@@ -2,7 +2,7 @@
 
 ## Current priority
 
-The [approved reassessment](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-8112110347) after #416 moves the focus to [the price of robust observation](docs/mathematics/incidence/probe-reconstruction.md#what-does-robust-recovery-cost) in [Issue 417](https://github.com/barriecooper/computational-representation-theory/issues/417). Keep the feedback planner paused. Indexed access to edge values and endpoints remains deferred. The [other proposals](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-8112008159) await separate decisions.
+After [acceptance of #418](https://github.com/barriecooper/computational-representation-theory/issues/417#issuecomment-8117060970), [Issue 419](https://github.com/barriecooper/computational-representation-theory/issues/419) applies [robust observation](docs/mathematics/incidence/probe-reconstruction.md#what-does-robust-recovery-cost) to [noisy Fourier radius choice](docs/mathematics/incidence/regular-pencils.md#which-fourier-radius-survives-noise). Review the exact sample model, slot constraint and two-node equality case before widening placement claims. Keep the feedback planner paused. Indexed access to edge values and endpoints remains deferred. The [other proposals](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-8112008159) await separate decisions.
 
 ## Recent results
 

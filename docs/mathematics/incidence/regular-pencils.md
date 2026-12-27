@@ -418,6 +418,191 @@ For nodes and weights in the closed unit disk, zero weighted moments
 through degree $n-2$ and last moment $n$ force a rotated regular polygon,
 unit weights with $a_j z_j^{n-1}=1$, and the Fourier inverse.
 
+## Which Fourier radius survives noise?
+
+Suppose we can afford $n$ products and slots of height $M$ as above.
+At $n=2$, $M=1000$, with tail bound one and absolute sample error
+$10^{-12}$, can we guarantee every low coefficient to $2\cdot10^{-8}$?
+**Yes.** Even the simple radius $10^{-4}$ gives at most $1.0001\cdot10^{-8}$.
+The smallest permitted radius costs $0.002$ in worst error, even with
+an unrestricted decoder. Here is how to choose the best radius.
+
+### What is observed?
+
+Let $n\ge2$ and let $p=fg$ over the complex numbers with both degrees
+below $n$. Write $c_j$ for its coefficients. Bound only the tail
+$|c_j|\le H$ for $n\le j\le 2n-2$. Take $H,\delta\ge0$.
+An estimator receives just the labelled values $y_j=p(r\omega_j)+e_j$
+for the full set of nth roots of unity, $0\lt r\le1$, $|e_j|\le\delta$.
+All other arithmetic is exact. Its loss is the largest absolute error
+among the first $n$ coefficients. Factors, previous registers and noise
+are unavailable. This is a [fixed target](probe-reconstruction.md#what-does-robust-recovery-cost)
+with nuisance terms. A Euclidean inverse bound for a fully observed
+signal would miss both the nuisance and the choice of error norm.
+
+This polynomial model is exact. Split the linear factors of any nonzero
+polynomial of degree at most $2n-2$ into two groups of size at most
+$n-1$, assigning the scalar to either group. Constants and zero allow
+a unit factor. Both signs are therefore legal. Imposing bounds on the
+input factors could invalidate this step.
+
+Use the same separated program as above with radius $r$. The registers
+are $M^2 p(r\omega_j)$ and the weights are
+$\omega_j^{-k}/(n M^2 r^k)$. Every operand slot has magnitude at most
+the integer $M\ge1$. The last inverse row has largest magnitude, so
+the exact height test is $n M^3 r^{n-1}\ge1$. Write
+$s=(n M^3)^{-1/(n-1)}$ for the floor. Count one product per pair of
+linear forms. Dense evaluation and readout also take quadratic scalar
+work. Slot height counts neither bits nor the sizes of intermediate values.
+The comparison charges the standard program for feasibility. An arbitrary
+decoder in the lower bound need not have any such implementation.
+
+### Why are two coordinates enough?
+
+Read $y$ with the unscaled inverse weights. Cyclic character orthogonality
+kills every exponent outside the chosen residue class. The only possible
+second representative is $k+n$. Thus the error at label $k$ is
+
+```math
+r^n c_{k+n}+\frac{1}{n r^k}\sum_j\omega_j^{-k} e_j,
+\qquad c_{2n-1}=0.
+```
+
+This is the classical discrete Cauchy coefficient calculation. Compare
+[Bornemann on radius and conditioning](https://arxiv.org/abs/0910.1841)
+for analytic differentiation and Mathlib's inverse DFT on ZMod for
+the reversal and normalisation. Here the finite tail makes aliasing
+exact. The earlier moment rigidity for limiting formal coefficients
+does not determine a noisy radius.
+
+The noise bound $\delta/r^k$ is attained by choosing errors proportional
+to the kth character. Since $r\le1$, the last wrapped and the final
+coordinate give the upper bound
+
+```math
+R(r)=\max\{W(r),D(r)\},\qquad
+W(r)=H r^n+\delta/r^{n-2},\quad D(r)=\delta/r^{n-1}.
+```
+
+For the converse use either $p=W(r)X^{n-2}-HX^{2n-2}$ or
+$p=D(r)X^{n-1}$. On the grid each leaves exactly a character times
+$\delta$. Erase it with the opposite noise and reverse both signs.
+The estimator gives the same answer at zero data. The triangle inequality
+forces at least the target magnitude on one sign. This proves **exact
+minimax loss**, including nonlinear rules. It gives no obstruction to
+other sampling maps or to circuits with access to the inputs.
+
+Without noise the loss on one product is $r^n\max_{j\ge n}|c_j|$.
+The formal coefficient error of this program is $r^n$ because each
+wrapped mixed monomial has that weight individually. Equality on a
+product requires tail maximum one. A single top monomial realises it.
+For $n=3$, multiplying $X+X^2$ by $X-X^2$ cancels the cubic,
+whereas squaring $X+X^2$ adds two cubic contributions. With a zero
+tail the entire wrap disappears. Worst product loss at $H=1$ agrees
+with the formal value for this construction only.
+
+### Three scalar tests
+
+For positive $H,\delta$ use the nonnegative roots
+
+```math
+H b^{2n-1}=\delta(1-b),\qquad n H a^{2n-2}=(n-2)\delta.
+```
+
+Return $y=\max(s,\min(1,\max(a,b)))$. Accept an inclusive
+accuracy budget $L$ exactly when $R(y)\le L$.
+The first left side minus its right side increases strictly from
+negative to positive on the unit interval. It equals
+$r^{n-1}(W-D)$ there for positive radii. Hence $D$ decreases strictly
+until the unique crossing $b$. The second difference equals
+$r^{n-1}W'(r)$, strictly increasing through zero at $a$.
+After crossing, $W$ decreases until $a$ if that point still lies ahead,
+then increases. This proves uniqueness even if clipping lands exactly
+on a threshold. At $n=2$ one has $a=0$ and the cubic alone suffices
+before clipping. At $n=3,H=M=1,\delta=2$, $a^4=2/3$ implies
+$a\gt 3/4$, hence $a^5=2a/3\gt 2(1-a)$ and $3a^2\gt 1$.
+Balancing alone loses strictly. If $a\ge1$ choose one.
+
+For exact samples with positive tail bound choose only $s$ by strict
+increase of $H r^n$. For zero tail and positive noise choose only one
+by strict decrease of $D$. If both vanish all feasible radii tie.
+
+The floor wins precisely when both signed differences at $s$ are
+nonnegative. In particular the crossing test gives
+$\delta\le Hs^{2n-1}/(1-s)$, with the additional stationary test
+$\delta\le nHs^{2n-2}/(n-2)$ for $n\gt 2$.
+For fixed $n,H\gt 0$ as noise tends to zero,
+$b\sim(\delta/H)^{1/(2n-1)}$ by the crossing equation and $a/b\to0$.
+Fixed height therefore eventually gives the floor and limiting loss
+$Hs^n$. If height grows enough that $s\le b$, the loss instead satisfies
+$R(b)\sim H^{(n-1)/(2n-1)}\delta^{n/(2n-1)}$.
+Growth alone does not specify a regime.
+
+### Changing the uncertainty or placement
+
+* Add absolute noise of size $\eta$ to each **scaled** register and divide
+  by $M^2$. This invertible change gives $\delta=\eta/M^2$ exactly.
+  Increasing $M$ now improves both the floor and the effective noise.
+  With fixed unscaled noise only the floor changes. Neither models relative
+  roundoff.
+* For one Euclidean ball of radius $\Delta$, use $\delta=\Delta/\sqrt n$.
+  The ball contains this box and Cauchy–Schwarz bounds the sum of moduli
+  by $n\delta$. Those are the only two properties used, and the erasing
+  characters lie on the sphere. Matching the box's maximum total squared
+  energy gives identical risk. Keeping the same numerical radius as a
+  per-reading bound gives a smaller effective error.
+* For distinct nodes $u,v$ of modulus $r$, write $d=|u-v|$ and $s=u+v$.
+  From readings $y_u,y_v$ use the line with constant
+  $(u y_v-v y_u)/(u-v)$ and slope $(y_u-y_v)/(u-v)$.
+  In the absence of noise, subtract $C(X-u)(X-v)$ from
+  $p=A+BX+CX^2$ to get the interpolant
+  $(A-Cuv)+(B+Cs)X$. Thus the hidden quadratic affects **both**
+  coefficients. The noise row sums are $2r/d$ and $2/d$.
+  The exact minimax loss is
+
+```math
+\max\{Hr^2+2r\delta/d,\ H|s|+2\delta/d\}.
+```
+
+To see sharpness, start with $H(X-u)(X-v)$. For the constant row add
+$\delta(2uv-sX)/(rd)$. For the slope row instead add
+$\lambda\delta(2X-s)/d$, where $\lambda=-s/|s|$ if $s\ne0$ and
+$\lambda=1$ otherwise. The slope perturbation points along $-Hs$
+when that is nonzero. Each construction has sample moduli $\delta$.
+Both signs factor into permitted inputs and admit erasure to identical
+data. Separate witnesses suffice for maximum-coordinate loss.
+Coincident nodes hide arbitrary multiples of $X-u$.
+
+Since $d^2+|s|^2=4r^2$, positive noise forces antipodes for equality
+with the grid. At zero noise the loss is $H\max(r^2,|s|)$.
+For positive $H$ a distinct pair ties exactly when $|s|\le r^2$.
+For zero $H$ and zero noise every distinct pair ties.
+For example at $r=H=1$ the nodes $1,i$ hide a slope of magnitude
+$\sqrt{2}$ even without noise. A bound using only linear slope
+perturbations misses this loss.
+
+This compares information at fixed common radius. With positive noise
+and the same radius floor, strictness also excludes any non-antipodal
+winner across feasible radii. No height classification of alternative
+readouts, unequal radii or higher-dimensional placement follows.
+
+### Reproduce the decision
+
+Run [radius-check.py](radius-check.py) with Python 3.10+ from the
+[reader route](../../../lean/statements/incidence.md#noisy-fourier-design).
+The three increasing differences can be bisected with rational arithmetic
+after clipping. Given a positive bracket $[l,u]$ for the returned radius,
+use $l$ for the growing term and $u$ for denominators to bound risk
+below, then reverse roles for the upper bound. The upper endpoint is
+feasible. Increase precision if the interval straddles the requested
+budget. Exact equality may remain unresolved by bisection.
+
+The [evidence log](../../evidence/README.md#noisy-fourier-design) separates
+exact comparisons, sampled products and machine arithmetic. Lean proves
+the fixed-radius, optimisation and transfer results, including exact two-node risk.
+The small-noise asymptotics and scalar work count
+are paper deductions.
+
 ## Limits of optimal programs
 
 Consider any sequence of unrestricted programs in this model with

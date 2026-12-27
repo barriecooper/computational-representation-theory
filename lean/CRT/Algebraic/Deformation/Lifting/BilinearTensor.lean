@@ -75,12 +75,15 @@ def leftOperand (u : Fin m → ℂ) (s : ℕ) : AffineForm (m + n) s :=
 def rightOperand (v : Fin n → ℂ) (s : ℕ) : AffineForm (m + n) s :=
   Fin.addCases (fun _ => 0) (Fin.addCases (Fin.addCases (fun _ => 0) v) (fun _ => 0))
 
+/-- Read a weighted sum of registers with all other slots zero. -/
 def linearReadout (w : Fin t → ℂ) : AffineForm r t :=
   Fin.addCases (fun _ => 0) (Fin.addCases (fun _ => 0) w)
 
+/-- A linear form on the first input block. -/
 noncomputable def leftPolynomial (u : Fin m → ℂ) : Polynomials (m + n) :=
   ∑ i, C (u i) * X (Fin.castAdd n i)
 
+/-- A linear form on the second input block. -/
 noncomputable def rightPolynomial (v : Fin n → ℂ) : Polynomials (m + n) :=
   ∑ j, C (v j) * X (Fin.natAdd m j)
 
@@ -106,6 +109,7 @@ def separatedProgram : {t : ℕ} → (Fin t → Fin m → ℂ) → (Fin t → Fi
     (separatedProgram (u ∘ Fin.succ) (v ∘ Fin.succ)).push
       (leftOperand (u 0) t) (rightOperand (v 0) t)
 
+/-- Each register realizes exactly its pair of input forms. -/
 theorem separatedProgram_register {t : ℕ} (u : Fin t → Fin m → ℂ) (v : Fin t → Fin n → ℂ)
     (j : Fin t) : (separatedProgram u v).registers j = leftPolynomial (u j) * rightPolynomial (v j) := by
   induction t with
@@ -115,6 +119,7 @@ theorem separatedProgram_register {t : ℕ} (u : Fin t → Fin m → ℂ) (v : F
     · simp [separatedProgram, Program.registers, leftOperand_eval, rightOperand_eval]
     · exact ih (u ∘ Fin.succ) (v ∘ Fin.succ) k
 
+/-- Compile the separated rows and their shared linear readouts. -/
 def Decomposition.program (d : Decomposition m n k t) : TupleProgram (m + n) t (Fin k) :=
   ⟨separatedProgram d.left d.right, fun a => linearReadout (d.weight a)⟩
 
