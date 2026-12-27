@@ -596,6 +596,7 @@ public import CRT.Algebraic.Deformation.Lifting.RegularReadout
 public import CRT.Algebraic.Deformation.Lifting.SparseCircle
 public import CRT.Algebraic.Deformation.Lifting.SaturatedRow
 public import CRT.Algebraic.Deformation.Lifting.CircleEquality
+public import CRT.Algebraic.Deformation.Lifting.PlacementDecision
 public import CRT.Algebraic.Deformation.PoweredChartDerivative
 public import CRT.Algebraic.Deformation.PoweredChartMetric
 public import CRT.Algebraic.Deformation.PoweredChartMetricTransport
