@@ -4,7 +4,7 @@ from fractions import Fraction
 from itertools import combinations, product
 from math import comb
 
-from sympy import I, diag, eye, zeros
+from sympy import I, S, diag, eye, zeros
 
 
 def cubics(t, edges):
@@ -133,3 +133,73 @@ if __name__ == "__main__":
     square = [(0, 1), (2, 1), (2, 3), (0, 3)]
     check("square", square, True)
     check("hexagon", square[:3]+[(4, 3), (4, 5), (0, 5)], True)
+
+
+def matched(r):
+    """Dot's path control and the coupled chart. Column order is vertex order."""
+    t = 2*r+2
+    i, j = t-2, t-1
+    path = [(n+n%2, n+1-n%2) for n in range(t-1)]
+    target = path[:-2]+[(0, i-1), (i, j)]
+    extra = path+[(0, j)]
+    if r == 3:
+        for graph in (path, target):
+            forms = cubics(t, graph)
+            counts = [hilbert(t, forms, q) for q in (3, 4, 5)]
+            assert counts == [19, 25, 31]
+            components = [set(c) for c in recover(t, forms) if len(c) > 1]
+            if graph == target:
+                components.append({7})
+            degrees = sorted(sum(bool(x & y) for y in components if x != y)
+                             for x in components)
+            assert degrees == ([1, 1]+[2]*4 if graph == path else [0]+[2]*6)
+            print("H3–5", counts, "intersection degrees", degrees)
+    for graph in (path, target):
+        incidence = zeros(t-1, t)
+        for n, (a, b) in enumerate(graph):
+            incidence[n, a], incidence[n, b] = 1, -1
+        assert incidence.rank() == t-1-(graph == target)
+        units = [integrate(t, graph, x) is not None for x in eye(t-1).tolist()]
+        assert units == ([True]*(t-1) if graph == path else [False]*(t-2)+[True])
+    shear = eye(t)
+    shear[i, 0] = -1
+    b = arrows(t, extra, [1]*t)
+    for z in (1, -2, I):
+        scale = eye(t)
+        scale[i, i], scale[j, j] = z, S.One/z
+        right = shear*scale
+        # Second route. Start with the repaired cycle plus isolated i.
+        # Give j an independent diagonal, then extract its offset at ji.
+        edge = arrows(t, [(i, j)], [1])
+        for d, *x in eye(t).tolist():
+            a = d*eye(t)+arrows(t, target, x)
+            offset = zeros(t)
+            offset[j, j] = z*x[-1]
+            before = a-x[-1]*edge+offset
+            after = (eye(t)-edge/z)*before*(eye(t)+edge/z)
+            assert (after-a-offset).expand() == zeros(t)
+        for w in (1, I):
+            frame = right.inv()*(eye(t)+b/w)
+            inv = (eye(t)-b/w)*right
+            assert (frame*inv).expand() == eye(t)
+            for d, *x in eye(t).tolist():
+                n = arrows(t, target, x)
+                # Delete 05 and buy back its two identical copies as one pair.
+                residual = target[:-2]+target[-1:]
+                loads = x[:-2]+x[-1:]
+                assert integrate(t, residual, loads) is not None
+                assert arrows(t, residual, loads)+arrows(t, [target[-2]], [x[-2]]) == n
+                p = integrate(t, path, x[:-2]+[-x[-2], 0])
+                base = arrows(t, extra, [p[a, a]-p[c, c] for a, c in extra])*shear
+                p[j, j] -= x[-1]/z**2
+                # Finite chart minus its inner shear error equals the outer curve.
+                out = frame*(d*eye(t)+w*p)*inv-w*right.inv()*p*right
+                expect = d*eye(t)+n+z*arrows(t, [path[-2], (0, j)],
+                                              [-x[-2], base[j, 0]])
+                assert (out-expect).expand() == zeros(t)
+    print("Coupled chart, deletion and potentials passed at", t, "vertices")
+
+
+if __name__ == "__main__":
+    matched(3)
+    matched(4)

@@ -66,6 +66,7 @@ theorem sum_programs (T : ι → Fin k → Sq n) (s : ι → ℕ)
   simp only [mul_diagonal,Fintype.sum_sum_type,repeated,Sum.elim_inl,Sum.elim_inr,
     Finset.sum_add_distrib]
 
+/-- Concatenate finitely many shared lists also in the closed border model. -/
 theorem sum_budget (T : ι → Fin k → Sq n) (s : ι → ℕ) {limit : Bool}
     (h : ∀ i, T i ∈ budget limit n k (s i)) :
     (fun j => ∑ i, T i j) ∈ budget limit n k (∑ i, s i) := by

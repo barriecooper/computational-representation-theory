@@ -418,6 +418,68 @@ For each nonzero parameter the doubled tuple is a fixed transport of a forest bo
 
 The marked tests thus select a direct construction, and even its failure can suggest a repair. Neither the counts nor the general graded inequalities have been proved sufficient for arbitrary primary actions.
 
+### Can the separate edge survive?
+
+**Yes. Both full doubled lists have minimum complex mixed border cost eight.** The component incidence changes the available construction. It does not change this optimum. The [matched control](https://github.com/barriecooper/computational-representation-theory/pull/428#issuecomment-8124068236) was suggested by Dot via the researcher. [Lean proof map](../../../lean/statements/incidence.md#from-lines-to-limits) · [Exact replay](branch-check.py)
+
+Use vertices 0 through 7, writing 21 for the unit from 2 to 1. Keep identity and all seven arrows independently on two identical diagonal blocks. The two inputs have size sixteen. No bound is imposed on the frames.
+
+| List | Arrows | Potential rank | Border minimum |
+| --- | --- | ---: | ---: |
+| Path | 01, 21, 23, 43, 45, 65, 67 | 7 | 8 |
+| Hexagon and edge | 01, 21, 23, 43, 45, 05, 67 | 6 | 8 |
+
+All vertices are active. In any source fold the sinks are fixed and every target source is in the image of the idempotent, hence fixed too. The fold is the identity. The hexagon has no cut separating just 01. Thus a same-size forest fold is impossible, including after reversing either component. This is a marked obstruction only. The [checked minima](../../../lean/CRT/Algebraic/Deformation/Lifting/BranchMatched.lean) use the closed regular rank lower bound from identity against **all** witnesses. The path upper bound uses its seven cuts.
+
+#### A coupled chart
+
+Start with the path and temporarily add 07. Let $E_{ba}$ take $a$ to $b$. For one output, integrate along the path with its first five prescribed loads, the **negative** of the desired 05 load on 65, and zero on 67. Call this potential $p$. Write $w$ for the desired 67 load and $d$ for the scalar. For nonzero $z$ replace $p_7$ by $p_7-w/z^2$. This adds the same pulse to 67 and 07. On the auxiliary graph take all eight differences, including the forced 07. Each such list costs at most eight in closure by the compatible shear construction.
+
+Conjugate with right factor $R=(I-E_{60})D$ and left factor its inverse. The diagonal $D$ has entries $z$ at 6, $1/z$ at 7 and one elsewhere. The inverse shear on the left adds a multiple of row zero, which vanishes on the radical. The right shear subtracts column 6 from column 0. In particular
+
+```math
+R^{-1}(E_{76}+E_{70})R=z^2 E_{76},\qquad
+R^{-1}E_{56}R=z E_{56}-E_{50}.
+```
+
+The pulse gives exactly $wE_{76}$. The unpulsed 07 term shrinks by $z$. The scalar stays fixed. If $x$ denotes the requested 05 load, the entire error on one copy is
+
+```math
+z\bigl(-xE_{56}+(p_0-p_7)E_{70}\bigr).
+```
+
+Duplicate the same calculation on both copies. For each fixed outer parameter take the inner shear limit first. Both parameters and both frames are shared across the list. [Port.coupled](../../../lean/CRT/Algebraic/Deformation/Lifting/BranchCoupling.lean) proves the pulse identity and polynomial extension for arbitrary auxiliary diagrams satisfying its hypotheses. The general lemma `moving` uses closedness only on the resulting lists. A single diagonal sequence can equally be chosen by making the inner error after transport smaller than the outer parameter in absolute value.
+
+The isolated point in the projective rank locus therefore poses no contradiction. The sink potential alone supplies its direction after the moving transport. The remaining directions need not form a basis at the limit of the normalized generators. Neither a component projector in the generated algebra nor a sum of independent lower bounds was used.
+
+In fact the isolated point is reduced on the projective chart where the 67 coordinate is one. The two copies of 67 bordered by any cycle arrow give its coordinate as a cubic minor there. Bordering by a diagonal position on the cycle gives the scalar. These seven equations have independent derivatives. Thus nearby lists have at most one rank-at-most-two direction in a sufficiently small neighbourhood of that point by the implicit function theorem. For regular minimum charts normalized at identity the independent slices span the paired projector space, so this really bounds nearby generator directions. It does not require one there. In our construction there is exactly one. The 67 output alone has only the sink potential nonzero. At fixed outer parameter its inner approximation is a multiple of a single paired projector and converges to the doubled 67 unit. This is a paper check of compatibility with the local scheme, independent of the lower bound.
+
+#### A separate tree can provide the missing vertex
+
+[BranchLeaf](../../../lean/CRT/Algebraic/Deformation/Lifting/BranchLeaf.lean) gives a second construction. Let row $i$ of each matrix $A$ be $d$ times the corresponding identity row. Add a vacant axis $j$ by rectangular embedding and give it diagonal $d+zw$ using one extra product for the double. For this enlarged matrix $M$ and $E=E_{ji}$, we have $EM=dE$, $ME=(d+zw)E$ and $E^2=0$. Thus
+
+```math
+(I-E/z)M(I+E/z)=M+wE.
+```
+
+This recovers the leaf as the diagonal offset vanishes. The left eigenvector condition refers to the represented list. Approximating matrices need not have that eigenvector. The Lean theorem `grow` uses a coordinate row, which suffices after a fixed basis change. Transposing both factors gives the source-leaf counterpart on paper.
+
+For every $r\ge3$, split one source of the alternating cycle on $2r$ vertices onto an extra isolate to obtain a path. Fold back, then use that freed isolate as $i$ and attach a fresh sink. [sproutMinimum](../../../lean/CRT/Algebraic/Deformation/Lifting/BranchLeaf.lean) proves minimum for the full list given any such forest and fold, ordering the new arrow before the old list. Consequently the cycle plus an edge and the alternating path on $t=2r+2$ vertices both cost $t$. This graph instantiation is a paper argument for general $r$. The explicit eight-vertex proof above uses the original label order.
+
+More generally, on paper, peel every active tree component down to a single vertex, then restore its leaves in reverse order. Reindexing and transposition preserve cost by transporting or transposing the actual products and taking limits. The full identity remains regular. This covers a single connected cyclic component together with any number of trees when the total arrow count is $t-1$. The resulting isolates suffice by the earlier spanning tree argument.
+
+#### Deletion and the remaining boundary
+
+For $m=t-1$ arrows, $c$ active components and $a$ isolates, a spanning forest has $t-a-c$ arrows. Deleting all excess therefore costs at most $t+a+c-1$ after restoration. Instead split $a$ of the excess source incidences onto the isolates, fold those back and buy the remaining $c-1$ arrows individually. The resulting bound is $t+c-1$. [forestDeletion and restore](../../../lean/CRT/Algebraic/Deformation/Lifting/BranchDeletion.lean) keep every output position. Each restored unit uses its own two outer products with the same output weights across copies, costing one mixed product. Finite concatenation commutes with passage to closure. For the matched example deleting 05 alone gives nine by `Matched.nine`.
+
+After peeling tree components as above, only the number of cyclic components matters in this estimate. If there are $b\ge 1$ of them, the reduced graph still has one fewer arrow than vertices. Restore its deleted arrows then its leaves for total cost at most $t+b-1$. With no cycles the forest theorem applies directly. This counting argument does not decide general interactions between several cyclic components.
+
+#### What the matched tests see
+
+Both lists have the same scalar character and six degree-two vertices and two leaves. The graded formula above gives $H_q=(2r+1)+2r(q-1)=2rq+1$ for $q\ge3$. The lower side uses `starBound` with the star-supported monomials, and the reverse inclusion of all excluded monomials uses the paper cubic argument. The maximal radical spaces are $2r$ planes meeting in a chain versus a cycle of planes and one isolated line. The intersection pattern survives changes of radical coordinates. Naming the arrows and choosing the split require a presentation.
+
+The path difference map has rank $2r+1$. The cycle and edge have rank $2r$, with one alternating relation supported on the cycle. Only the separate unit integrates among the individual edge loads there. This potential defect measures the direct construction, not a border cost increase. Run `python3 docs/mathematics/incidence/branch-check.py` for the exact checks. At eight vertices both counts start 19, 25, 31. The replay also tests the coupled frames and leaf identity at eight and ten vertices. Finite parameter samples do not prove convergence.
+
 ### A separation in every size from ten
 
 For each $t\ge5$, a second construction produces a negative action in size $2t$. It uses the same algebra law as the positive family. This construction is distinct from the specified size-ten table. Use zero-based indices and coordinates $d,a,x_2,\ldots,x_{t-1}$. Again add a single upper right block to $dI$. Put $a$ at its first two diagonal positions, zero elsewhere in those two rows. Set $L_j=x_j$ for $j\ge2$ and choose $L_0,L_1$ so that

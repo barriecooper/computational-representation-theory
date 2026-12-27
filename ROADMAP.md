@@ -2,9 +2,11 @@
 
 ## Current priority
 
-After acceptance of #426, [Issue #427](https://github.com/barriecooper/computational-representation-theory/issues/427) connects [marked incidence to minimum border cost](docs/mathematics/incidence/regular-pencils.md#from-marked-minors-to-minimum-cost). Review the table criterion and source identifications. Prefer selective consolidation next unless an intrinsic construction beyond folded forests emerges. Keep pair searches and feedback optimisation paused.
+After acceptance of #428, [Issue #429](https://github.com/barriecooper/computational-representation-theory/issues/429) gives [minimum eight for the matched lists](docs/mathematics/incidence/regular-pencils.md#can-the-separate-edge-survive). Review the coupled transport and leaf extension. Recommend selective consolidation before pursuing several cyclic components. Keep pair searches and feedback optimisation paused.
 
 ## Recent results
+
+After acceptance of #426, [Issue #427](https://github.com/barriecooper/computational-representation-theory/issues/427) connects [marked incidence to minimum border cost](docs/mathematics/incidence/regular-pencils.md#from-marked-minors-to-minimum-cost).
 
 [Issue #425](https://github.com/barriecooper/computational-representation-theory/issues/425) studies [quadratic pairs](docs/mathematics/boolean-sat/quadratic-sharing.md#when-can-a-pair-save-a-product), including scalar saturation and three-path bounds.
 
