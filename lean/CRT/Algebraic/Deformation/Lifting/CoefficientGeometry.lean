@@ -2,6 +2,12 @@ module
 
 public import CRT.Algebraic.Deformation.ParameterFamilies
 
+/-!
+# Coordinates of a tuple program
+Start with Slot and slotValue for the raw coefficients bounded by slotHeight.
+The dependent index records how many earlier registers are available.
+-/
+
 @[expose] public section
 
 namespace Incidence.ProductWitnessTangent
@@ -14,6 +20,7 @@ abbrev Slot (r t : Nat) (ι : Type) :=
 
 theorem slot_finite (r t : Nat) (ι : Type) [Finite ι] : Finite (Slot r t ι) := inferInstance
 
+/-- Read a raw operand or readout coefficient, before evaluating the inputs. -/
 def slotValue (p : TupleProgram r t ι) : Slot r t ι → ℂ
   | .inl ⟨j, false, k⟩ => (operands p.program j).1 k
   | .inl ⟨j, true, k⟩ => (operands p.program j).2 k

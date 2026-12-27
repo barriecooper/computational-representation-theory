@@ -1,5 +1,7 @@
 # Evidence index
 
+[Noisy Fourier design](#noisy-fourier-design) compares the slot floor, stationary point and crossing.
+
 [Robust observation prices](../mathematics/incidence/probe-reconstruction.md#what-does-robust-recovery-cost) · [Lean checks and executable example](../../lean/statements/incidence.md#robust-observation-prices) · Run `python3 docs/mathematics/incidence/robust-check.py` with Python 3.10+ for exact marked spectra, price and noise controls.
 
 [Planning payoff](../mathematics/incidence/feedback.md#when-does-tree-selection-pay-for-itself) · Run `python3 docs/mathematics/incidence/payoff-check.py docs/mathematics/incidence/payoff.csv` for the retained native measurements. The guide includes quick and full reproduction commands.
@@ -55,6 +57,23 @@ Use this page to check what a claim depends on, which revision was tested and wh
 - **Local solutions** — [analytic cost](#connected-intrinsic-circuit-gap), [overlap](#higher-overlap-descent-and-cycle-repair), [penalties](#hodge-elimination-and-penalty-relations), [feedback](#feedback-and-finite-dynamics) and [dispatch](#computational-atlases-and-charged-dispatch).
 - **Execution** — [Boolean interfaces](#bounded-interface-sat-and-semantic-summaries), [observer erasure](#observer-directed-erasure) and [machine foundations](#machine-foundation-assessment).
 - **Scope and history** — [claim dependencies](#claim-dependencies), [conditional results](#conditional-and-exploratory-material), [source provenance](../contributing/source-provenance.md) and [moved pages](#documentation-path-migration).
+
+## Noisy Fourier design
+
+[Mathematical argument](../mathematics/incidence/regular-pencils.md#which-fourier-radius-survives-noise) · [Lean statements and reproduction](../../lean/statements/incidence.md#noisy-fourier-design)
+
+Run `python3 docs/mathematics/incidence/radius-check.py` from the root without optimisation. With tail bound one, 200 rational bisections per polynomial put each optimal loss in an interval of width less than 4e-60. Values below are rounded.
+
+| n | Height | Unscaled error | Radius | Loss | Deciding test |
+|---|---|---|---|---|---|
+| 2 | 1000 | 1e-12 | 0.00009999666667 | 1.0000333344e-8 | crossing |
+| 2 | 1000 | 1e-18 | 0.00000099999967 | 1.0000003333e-12 | crossing after register compensation |
+| 3 | 1 | 2 | 0.9036020036 | 2.951151786 | stationary point |
+| 2 | 1 | 0.01 | 0.5 | 0.26 | height |
+
+In the first row the floor 5e-10 gives 0.002. The second row misses a 1e-12 target despite the gain from scaling. The third row has a certified gap below the crossing loss. The fourth fails a 0.25 target.
+
+Independent 85-digit decimal Horner products and dense inverse sums agree within 1e-70 on the two scaled injections into the square of 1+X at the first radius and on an erased three-node product. These are sampled checks. The separate binary64 subtraction for the slope of that square gave absolute errors about 1.65e-7 at the floor and 7.75e-13 at 0.0001 on this host. Cancellation depends on the arithmetic and evaluation order. Neither value certifies a register noise budget.
 
 ## Earlier multiplication and specialization checks
 
