@@ -564,6 +564,17 @@ public import CRT.Algebraic.Deformation.Lifting.ParityCubics
 public import CRT.Algebraic.Deformation.Lifting.ParityAction
 public import CRT.Algebraic.Deformation.Lifting.ParityMinors
 public import CRT.Algebraic.Deformation.Lifting.PrimarySeparation
+public import CRT.Algebraic.Deformation.Lifting.BranchAction
+public import CRT.Algebraic.Deformation.Lifting.BranchCommute
+public import CRT.Algebraic.Deformation.Lifting.BranchCuts
+public import CRT.Algebraic.Deformation.Lifting.BranchMinors
+public import CRT.Algebraic.Deformation.Lifting.BranchHilbert
+public import CRT.Algebraic.Deformation.Lifting.BranchLine
+public import CRT.Algebraic.Deformation.Lifting.BranchPotential
+public import CRT.Algebraic.Deformation.Lifting.BranchShear
+public import CRT.Algebraic.Deformation.Lifting.BranchBudget
+public import CRT.Algebraic.Deformation.Lifting.BranchTable
+public import CRT.Algebraic.Deformation.Lifting.BranchFold
 public import CRT.Algebraic.Deformation.Lifting.ModuleReflection
 public import CRT.Algebraic.Deformation.Lifting.FourierLimit
 public import CRT.Algebraic.Deformation.Lifting.OptimalFourier
