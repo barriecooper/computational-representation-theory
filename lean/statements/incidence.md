@@ -605,9 +605,9 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 
 | Lean declarations | Source |
 | --- | --- |
-| `actual_mark_values`, `edgeCoordinates`, `expand_cocycle`, `connecting_mark`, `restricted_glues` | [Restricted graph cover](../CRT/Examples/Foundations/Presentations/RestrictedOverlap.lean) |
+| `actual_mark_values`, `edgeCoordinates`, `expand_cocycle`, `connecting_mark`, `restricted_glues` | [Patches](../CRT/Algebraic/Affine/GraphPatch.lean) · [Restricted matching](../CRT/Algebraic/Affine/RestrictedMatching.lean) |
 | `many_homotopy₀`, `many_homotopy₁`, `many_h1`, `collapseMany_sup`, `collapseMany_unit` | [Repeated subdivision](../CRT/Algebraic/Affine/RepeatedSubdivision.lean) |
-| `classTotal`, `repairInf_eq`, `classResidual_rep`, `normalized_transport`, `normalized_homotopy_bound` | [Weighted quotient](../CRT/Algebraic/Affine/WeightedCycle.lean) · [Balanced maps](../CRT/Algebraic/Affine/BalancedSubdivision.lean) |
+| `classTotal`, `repairInf_eq`, `classResidual_rep`, `normalized_transport`, `normalized_homotopy_bound` | [Weighted repair](../CRT/Algebraic/Affine/WeightedRepair.lean) · [Class comparison](../CRT/Algebraic/Affine/CycleMatching.lean) · [Balanced maps](../CRT/Algebraic/Affine/BalancedSubdivision.lean) |
 | `Control.comp`, `Control.residual`, `residual_with_defect`, `projection_h1` | [Controlled maps](../CRT/Algebraic/Deformation/Lifting/ControlledOverlap.lean) · [Laurent map](../CRT/Algebraic/Geometry/Results/LaurentOverlapMap.lean) |
 | `restricted_triangle_nonzero`, `collapse_escape`, `normalized_class_and_bounds`, `solveRational_residual` | [Cycle controls](../CRT/Examples/Foundations/Presentations/CycleComparison.lean) |
 
@@ -631,7 +631,7 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 | `rangeEquiv`, `reconstruction_pythagoras`, `reconstruction_minimum_norm`, `positive_gap`, `reconstruction_stable`, `marked_threshold_mono` | [Orthogonal reconstruction](../CRT/Algebraic/Deformation/Lifting/OrthogonalReconstruction.lean) |
 | `split_adjoint`, `split_isometry`, `split_homotopy₀`, `split_homotopy₁`, `split_harmonic`, `split_moves_closing_support` | [Weighted binary refinement](../CRT/Algebraic/Affine/SplitRefinement.lean) |
 | `attains_iff`, `complete_square`, `minimum_energy`, `nonnegative_attains_unique`, `path_attained_force`, `threeEdgePath_minimum`, `pathExtension_attains` | [Schur energy](../CRT/Algebraic/Deformation/Lifting/SchurEnergy.lean) · [Path boundary forces](../CRT/Algebraic/Affine/PathBoundary.lean) · [Series elimination](../CRT/Algebraic/Affine/SeriesElimination.lean) · [Weighted paths](../CRT/Algebraic/Affine/WeightedPath.lean) |
-| `graph_lagrangian`, `reaction_attains`, `graph_starProjection`, `penalty_operator_bound`, `penalty_escape_locus`, `penalty_force_diverges` | [Operator relations](../CRT/Algebraic/Deformation/Lifting/OperatorRelation.lean) · [Penalty projections](../CRT/Algebraic/Deformation/Lifting/PenaltyRelation.lean) |
+| `correction_projection_bound`, `correction_operator_bound`, `graph_lagrangian`, `reaction_attains`, `graph_starProjection`, `penalty_operator_bound`, `penalty_escape_locus`, `penalty_force_diverges` | [Operator relations](../CRT/Algebraic/Deformation/Lifting/OperatorRelation.lean) · [Penalty projections](../CRT/Algebraic/Deformation/Lifting/PenaltyRelation.lean) |
 | `equalEndpoint_iff_pullback`, `graph_constrained_compression`, `deletion_operator_limit`, `graph_rayleigh_penalty_minimum`, `slow_converges`, `slowMode_converges`, `fast_diverges` | [Endpoint penalty](../CRT/Algebraic/Affine/PenaltyOperator.lean) · [Graph relation and limits](../CRT/Algebraic/Affine/GraphPenaltyRelation.lean) · [Path spectrum](../CRT/Algebraic/Affine/PathSpectrum.lean) |
 
 ## Hermitian deformation and boundary relations
@@ -1134,6 +1134,19 @@ Import `CRT`. Try `#check Incidence.Design.centred` in Infoview.
 - [residual, minimax, one_sided, optimal, invisible, centred, ambiguous and signed_cap](../CRT/Algebraic/Observation/StepRisk.lean) use raw Euclidean noise. The variable shift in Safe is measured in slope units.
 - [Incidence.ProductWitnessTangent.Experiment.realize, mixed, square, collision, positive_realization and odd_realization](../CRT/Algebraic/Observation/FinitePath.lean) specialize the two-gate paths and realize the lower-bound observations.
 
+## Importing weighted repair
+
+[WeightedRepair](../CRT/Algebraic/Affine/WeightedRepair.lean) suffices for the attaining potential. Add [CycleMatching](../CRT/Algebraic/Affine/CycleMatching.lean) for `graph_connecting_total`. The former [WeightedCycle](../CRT/Algebraic/Affine/WeightedCycle.lean) route also brings in the worked examples.
+
+```lean
+import CRT.Algebraic.Affine.WeightedRepair
+open Incidence.AffineGraph.Cycle
+example {n : ℕ} (l e : Edges n ℝ) (hl : ∀ i, 0 < l i) :
+    ∃ u : Vertices n ℝ, e - (graph n).deltaOver u = weightedMean l e • l :=
+  weighted_potential l e hl
+#check repairInf_eq
+```
+
 ## Cyclic storage sections
 
 [Construction, work and replay](../../docs/mathematics/incidence/feedback.md#what-if-the-roots-overlap-in-a-cycle)
@@ -1141,6 +1154,8 @@ Import `CRT`. Try `#check Incidence.Design.centred` in Infoview.
 - [Bags.optimal and impossible](../CRT/Representations/Feedback/BagSolve.lean) transfer TreeSolve through certified local products. [BagWork](../CRT/Representations/Feedback/BagWork.lean) bounds preparations, generated rows and pair scans.
 - [ChargedRunner.Cache.bought, declined and samePrice](../CRT/Representations/Feedback/CyclicSection.lean) transfer the original permitted bill and refusal.
 - [RingFan.linear](../CRT/Representations/Feedback/RingMarket.lean) and [classification, odd and untwisted](../CRT/Representations/Feedback/RingParity.lean) apply to every ring size from three.
+
+[Choose a solver](../../docs/mathematics/incidence/feedback.md#which-section-solver-fits) · [Automatic recognition](../CRT/Representations/Feedback/AutoSection.lean) · [Selected purchase](../CRT/Representations/Feedback/PlannedPurchase.lean) · [Tariff crossover](../CRT/Representations/Feedback/StopPayoff.lean)
 
 ## Minimum storage sections
 

@@ -2,6 +2,8 @@
 
 Connecting a Boolean negation gate to itself gives a puzzle. A simultaneous solution would have to equal its own negation. Insert a one-step delay and either starting value gives an alternating sequence. The difference is whether we require agreement now or carry the state into the next step.
 
+[Choosing a solver for several roots](#which-section-solver-fits) starts with a fixed runner and changing storage prices.
+
 ## What is checked
 
 | Question | Lean result and hypotheses |
@@ -604,6 +606,23 @@ For $m$ rows there are $m+1$ base states, $m$ legal base edges and one letter. T
 This prices states in one fixed implementation. Allowing transitions to be rewired could merge terminals. Observing the colour or charging distinct first steps can change the residual classes. A global constraint on combinations of retained states could invalidate closure under unions. No complexity classification, bit count or execution-time bound follows. Which restrictions on an implemented diagram make the union optimum easier to compute even when no section exists?
 
 Search the [generated reference](https://barriecooper.github.io/computational-representation-theory/) for **minimum union of eligible orbits**, then inspect `ChargedRunner.multiMinimum`, `ChargedRunner.pruning` and `ColourRunner.within`.
+
+#### Which section solver fits?
+
+**Worked decision.** Price the same shared stop under 30 tariffs. In the [executable example](#when-does-tree-selection-pay-for-itself) with both size parameters zero, the cached first tree scans six pairs per query and the selected tree scans four. Counting one matrix read or one pair scan as one unit and ignoring other work, pay 54 extra reads once to save 60 scans. At 27 queries the bills tie. Select from 28 onwards by [crossover](../../../lean/CRT/Representations/Feedback/StopPayoff.lean). At one query keep the cached tree. This comparison assumes preparation common to both and says nothing about elapsed time.
+
+First decide what must be identical at a shared state. The three callers above can keep two different stops in a [union of orbits](#can-several-roots-share-one-implementation). A section must assign one representative to the stop. The three colour sets have empty intersection, so **no section exists** even though each pair agrees somewhere. A cheaper union cannot repair that contradiction.
+
+| What you have | What to use | What can go wrong |
+| --- | --- | --- |
+| Fixed coherent pins and a join tree of root regions | [treePins](#which-overlap-tests-suffice) checks link agreement. For domains use pruning for existence, or [purchase](#how-do-we-buy-one-coherent-section) for minimum storage. | Independent edge witnesses can choose conflicting parent rows. Charge each state to one reaching owner. |
+| Explicit candidate lists but too many pair obligations | Keep a [sparse support](#which-overlap-tests-can-we-drop) connecting the reaching roots **inside each state fibre**. | Global connectivity alone can route through a root that cannot see the state. Failure of the uniform test need not refute a particular market. |
+| Only runners, enumerations and a market, with overlaps implicit in reachability | Use [automatic](#can-the-base-runner-find-its-own-tree) for the first sufficient tree. Use [planned](#which-sufficient-tree-has-the-cheapest-pair-budget) when the guaranteed scan budget matters. | Outer failure means no uniform tree under the stated completeness hypotheses. An inner refusal means no permitted section. Distinct complete labels and exact projection matter. |
+| No such tree, but a verified bounded-width layout for sufficient obligations | Use the [bag solver](#what-if-the-roots-overlap-in-a-cycle) with cached forced endpoints. | Supply the layout and its coverage proofs. A cycle of transitions may already invalidate a candidate locally. |
+
+These Lean routes require finite executable inputs for purchase. An implicit transition rule still needs the enumerations for saturation. A compact description alone gives no polynomial bound in description length. For explicit tables a join scans the product of its two surviving lengths. For width $w$ and at most $d\ge1$ choices per variable, allow up to $d^{w+1}$ rows per bag before filtering. The [paper work ledger](#can-the-base-runner-find-its-own-tree) also charges saturation, candidate construction and lookup. Selection first enforces running intersection, then minimises the sum of initial domain products over links. Pruning can reverse that ranking for actual calls.
+
+**Repeated use.** Freeze the runner, projection, order, owners, domains and eligibility. Cache the endpoint rows and traversal, then reprice and decode for each new tariff. Keep the first minimum in traversal order. A different tree can return another tied optimum. With visible parent boundaries the same ordered traversal preserves the scan count under repricing even when the winner changes. Compare cumulative savings against *all* additional setup work, including any profiling. The [native observations](#when-does-tree-selection-pay-for-itself) show a refusal with one cached scan versus eleven selected. They measure specific inputs and implementations. They do not certify a speedup for a new market.
 
 #### How do we buy one coherent section?
 

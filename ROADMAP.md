@@ -2,9 +2,11 @@
 
 ## Current priority
 
-After acceptance of #428, [Issue #429](https://github.com/barriecooper/computational-representation-theory/issues/429) gives [minimum eight for the matched lists](docs/mathematics/incidence/regular-pencils.md#can-the-separate-edge-survive). Review the coupled transport and leaf extension. Recommend selective consolidation before pursuing several cyclic components. Keep pair searches and feedback optimisation paused.
+[Selective consolidation](https://github.com/barriecooper/computational-representation-theory/issues/431) follows acceptance of #430. Check the [narrow imports](docs/evidence/README.md#interface-checks-after-the-audits) and [solver decision](docs/mathematics/incidence/feedback.md#which-section-solver-fits). The [programme](docs/research/programme.md#what-remains-open) separates residual questions from active work. A new investigation awaits researcher selection.
 
 ## Recent results
+
+[Issue #429](https://github.com/barriecooper/computational-representation-theory/issues/429) gives [minimum eight for both matched lists](docs/mathematics/incidence/regular-pencils.md#can-the-separate-edge-survive) by coupling or reattaching a leaf.
 
 After acceptance of #426, [Issue #427](https://github.com/barriecooper/computational-representation-theory/issues/427) connects [marked incidence to minimum border cost](docs/mathematics/incidence/regular-pencils.md#from-marked-minors-to-minimum-cost).
 

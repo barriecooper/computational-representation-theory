@@ -182,6 +182,38 @@ The domain is fixed before the comparison. A global witness is total there with 
 
 The affine patch potentials and outgoing offsets evaluate to the earlier marked sections. The actual oriented overlaps recover the restricted connecting class as a graph cohomology class. Parallel edges retain separate marks, and the unfilled triangle still obstructs. Weighted repair has an attained real infimum, repeated unweighted collapse attains its growing bound, and normalized balanced transport has uniform bounds. The Laurent projection has a separate checked action on its first cohomology. [Statements](../../lean/statements/incidence.md#restricted-overlap-and-weighted-subdivision) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/258)
 
+## Interface checks after the audits
+
+[Issue #431](https://github.com/barriecooper/computational-representation-theory/issues/431) records the dependency and reader checks against the accepted [#430 baseline](https://github.com/barriecooper/computational-representation-theory/commit/c17bc970f645c5f8fa844b94a89c9b3385b44cb7). The audits were proposals made at earlier revisions. The following distinguishes intervening work from this consolidation.
+
+| Earlier question | Evidence and remaining limit |
+| --- | --- |
+| [#385](https://github.com/barriecooper/computational-representation-theory/issues/385) on common lifts and time | [#388](https://github.com/barriecooper/computational-representation-theory/pull/388) compares common corrections and binary diagonal lifts. [#390](https://github.com/barriecooper/computational-representation-theory/pull/390) uses [finite branching](../../lean/CRT/Representations/Feedback/HistoryBudget.lean) for histories. [#392](https://github.com/barriecooper/computational-representation-theory/pull/392) shows why erased commitments can change safety. These address specific hypotheses, leaving a general equivariant splitting comparison separate. |
+| [#387](https://github.com/barriecooper/computational-representation-theory/issues/387) on Mathlib and experimental design | [SingularOrder](../../lean/CRT/Algebraic/Observation/SingularOrder.lean) supplies frame-free levels. [SimpleColumns](../../lean/CRT/Algebraic/Observation/SimpleColumns.lean) uses Maschke for simple columns. The [probe guide](../mathematics/incidence/probe-reconstruction.md) covers rank, whole orbits, Gram levels and robust prices. [Network design](../mathematics/incidence/witness-coefficient-tangents.md#how-far-should-the-network-move) goes beyond tangent rank to finite steps. No general snake lemma replacement follows. |
+| Earlier proposals for a search or transfer | The [solver route](../mathematics/incidence/feedback.md#which-section-solver-fits) supersedes the question of whether state-wise trees suffice. The [XOR–AND comparison](../mathematics/boolean-sat/quadratic-sharing.md#do-quadratic-outputs-always-admit-an-optimal-one-layer-circuit) already transfers the separation internally. A CSlib bridge still needs cost preservation and reflection with a demonstrated consumer. No new dependency or priority claim. |
+| Repeated proofs and import paths in #385 | This change separates [repair](../../lean/statements/incidence.md#importing-weighted-repair) and [binary tests](../../lean/statements/boolean-sat.md) and shares [correction estimates](../../lean/CRT/Algebraic/Deformation/Lifting/PenaltyRelation.lean). The MEL rank-prefix proofs remain candidates if their different coefficient targets can share an induction. Fork padding, OrbitSignals and the large resource split still lack a measured benefit here. |
+
+**Import experiment.** Count distinct transitive CRT source modules excluding the entry, following public and meta imports. Numbers in parentheses are direct CRT import lines. Ignore Mathlib in this table. For a new entry compare the earlier route to the same theorem.
+
+| Reader or client | Before | After |
+| --- | ---: | ---: |
+| OverlapGraph to GraphPatch | 26 (2) | 26 (2) |
+| RestrictedOverlap to RestrictedMatching | 28 (2) | 28 (2) |
+| WeightedCycle to WeightedRepair | 30 (2) | 13 (1) |
+| GraphEnergy / BalancedSubdivision | 31 (1) / 32 (2) | 14 (1) / 15 (2) |
+| CycleHarmonic / ParallelHodge | 34 (2) / 34 (2) | 35 (3) / 34 (3) |
+| CycleComparison example | 77 (2) | 79 (3) |
+| QuadraticTests to QuadraticCore | 19 (1) | 2 (1) |
+| RowGap / Separation | 20 (1) / 20 (1) | 3 (1) / 21 (1) |
+| FiveGap / CircuitGap | 22 (2) / 24 (2) | 23 (2) / 25 (2) |
+| PairBlocks / XAG | 25 (1) / 7 (1) | 25 (1) / 7 (1) |
+| PenaltyRelation / KernelPenalty | 50 (3) / 55 (2) | 50 (3) / 55 (2) |
+| TM0 control | 8 (10) | 8 (8) |
+
+CycleMatching needs both theories. GraphPatch retains CycleCorrection because it defines the gradient. QuadraticCore imports Cells and the pinned Mathlib quadratic form basics. The penalty proofs reuse Mathlib projection contraction and the CRT estimate `projection_error`. The harmonic and parallel clients avoid worked examples even where counts increase. The original WeightedCycle and QuadraticTests umbrellas still expose the examples and PrefixCover respectively, at 34 (2) and 20 (2). Import them explicitly if previously relying on incidental exports through the narrower clients. The binary identity `twice` now lives in Cells. The shared projection argument assumes a correction into a symmetric graph, with continuity and linearity needed for the uniform estimate. It preserves the factor three and the original reciprocal scale in [both applications](../../lean/CRT/Algebraic/Deformation/Lifting/KernelPenalty.lean).
+
+**Independent checks.** In single warm runs of `lean` inside the pinned Lake environment, elaborating GraphEnergy then RowGap with dependencies built took 2.977 and 2.043 seconds before, 1.666 and 1.780 seconds after. These are noisy individual observations, with no clean-build speed claim. The [solver example](../mathematics/incidence/feedback.md#which-section-solver-fits) returns six and four scans under each tariff. For the [one-parameter path](../mathematics/incidence/regular-pencils.md#a-coupled-chart), a separate SymPy calculation formed the eight-by-eight factors on all eight symbolic loads, checked their product against identity and cancelled the entrywise target error before substituting zero. All entries vanished. This supplements the paper calculation. Lean proves the successive-limit result.
+
 ## Quadratic overlap energy and relation limits
 
 The cycle minimum and weighted repair infimum have a common attained

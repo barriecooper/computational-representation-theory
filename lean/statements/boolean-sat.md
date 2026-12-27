@@ -2,6 +2,18 @@
 
 [Statement index and pinned verification](../README.md) · [Topic exposition](../../docs/mathematics/boolean-sat/README.md)
 
+[QuadraticCore](../CRT/Boolean/Quadratic/QuadraticCore.lean) needs no chronological search. Use [QuadraticTests](../CRT/Boolean/Quadratic/QuadraticTests.lean) to include prefix covers. Here is the sufficient direction of the linear readout test.
+
+```lean
+import CRT.Boolean.Quadratic.QuadraticCore
+open Incidence.BooleanQuadratic Module
+example {V W : Type} [AddCommGroup V] [Module F V] [AddCommGroup W] [Module F W]
+    (Q : QuadraticMap F V W) (T : Submodule F V) (f : Dual F W)
+    (h : QuadraticTests.cross Q T ≤ LinearMap.ker f) :
+    ∃ d : Dual F T, ∀ t : T, d t = f (Q t) :=
+  (QuadraticTests.universal Q T f).mpr h
+```
+
 [Pair comparison](../../docs/mathematics/boolean-sat/quadratic-sharing.md#when-can-a-pair-save-a-product) · [adapted_complement](../CRT/Boolean/Quadratic/PairGeometry.lean) · [budget](../CRT/Boolean/Quadratic/PairCost.lean) · [rigid](../CRT/Boolean/Quadratic/Rigidity.lean) · [local_bound](../CRT/Boolean/Quadratic/PairRestriction.lean) · [circuit_comparison](../CRT/Boolean/Quadratic/PairFrontier.lean) · [Blocks.bounds](../CRT/Boolean/Quadratic/PairBlocks.lean)
 
 [Conventional optimum](../../docs/mathematics/boolean-sat/quadratic-sharing.md#do-quadratic-outputs-always-admit-an-optimal-one-layer-circuit) · [XAG.exact_iff](../CRT/Boolean/Quadratic/XAG.lean) · [XAG.coordinates](../CRT/Boolean/Quadratic/Transport.lean) · [XAG.circuit_gap and family](../CRT/Boolean/Quadratic/CircuitGap.lean)

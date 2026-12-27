@@ -1,6 +1,6 @@
 # Mathematical research programme
 
-[Branching primary actions](../mathematics/incidence/regular-pencils.md#from-marked-minors-to-minimum-cost) turn ordered minor tests into a minimum mixed border construction through forest integration. Identifying sources also repairs cyclic controls. Equal graded dimensions can hide different component intersections. [Coupling a separate edge](../mathematics/incidence/regular-pencils.md#can-the-separate-edge-survive) attains the same minimum without a same-size forest fold. A leaf can supply a vertex for repair before it is reattached. The next unresolved interaction is between several cyclic components. Prefer selective consolidation now. Keep pair searches and feedback optimisation paused.
+[Branching primary actions](../mathematics/incidence/regular-pencils.md#from-marked-minors-to-minimum-cost) turn ordered minor tests into a minimum mixed border construction through forest integration. Identifying sources also repairs cyclic controls. Equal graded dimensions can hide different component intersections. [Coupling a separate edge](../mathematics/incidence/regular-pencils.md#can-the-separate-edge-survive) attains the same minimum without a same-size forest fold. A leaf can supply a vertex for repair before it is reattached. Neither construction decides arbitrary interactions between cyclic components.
 
 [Noisy truncated multiplication](../mathematics/incidence/regular-pencils.md#which-fourier-radius-survives-noise) tests fixed-target recovery with nuisance coefficients. Character phases give matching box and aggregate thresholds. A stationary point can beat the crossing. [Arbitrary nodes](../mathematics/incidence/regular-pencils.md#can-other-nodes-beat-the-fourier-grid) admit an exact inverse row test. Shifting the vanishing polynomial proves optimality on every common circle. Equality from dimension three forces regular angles if either cap is positive. Deterministic policies cannot improve on their zero path, but unequal radii can beat the circle budget. General unequal-radius optimisation remains open.
 
@@ -10,23 +10,22 @@
 
 [Robust observation prices](../mathematics/incidence/probe-reconstruction.md#what-does-robust-recovery-cost) connect repeated simple types to a lower bound for arbitrary bounded real readings. The same least directions force radial counts without forcing particular angles. The [approved shift](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-8112110347) pauses feedback optimisation, including the indexed-access question below.
 
-[Tariff reuse](../mathematics/incidence/feedback.md#when-does-tree-selection-pay-for-itself) preserves scans on a fixed tree. Which indexed representations reduce preparation and lookup costs without changing the selected tree, first ties or decoded function?
+[Choosing a section solver](../mathematics/incidence/feedback.md#which-section-solver-fits) now covers tree purchase, cyclic bags, sparse support, automatic recognition, selection and reuse. A tree in each state fibre suffices for agreement. A common uniform tree can be recognised without enumerating all graphs. For fixed visible boundaries, tariff changes preserve actual scans. The crossover depends on the setup premium and cumulative savings.
 
-[Cached tree optimisation](../mathematics/incidence/feedback.md#which-sufficient-tree-has-the-cheapest-pair-budget) preserves every fixed traversal scan and minimises the sufficient pair budget. A shared stop gives an unbounded actual scan ratio.
-
-[Automatic tree discovery](../mathematics/incidence/feedback.md#can-the-base-runner-find-its-own-tree) separates base recognition from concrete purchase.
-
-The [sparse support criterion](../mathematics/incidence/feedback.md#which-overlap-tests-can-we-drop) separates required agreement from graph density. Can low-width supports be recognised without first enumerating all candidate graphs?
-
-[Cyclic section purchases](../mathematics/incidence/feedback.md#what-if-the-roots-overlap-in-a-cycle) reuse orbit lists. Can a connected spanning tree per shared state replace the overlap clique while preserving every forced equality?
-
-The [constructive section test](../mathematics/incidence/feedback.md#how-do-we-buy-one-coherent-section) separates storage prices from compatibility scans. When does caching complete endpoint keys repay the preprocessing cost?
-
-[Finite-step recovery](../mathematics/incidence/witness-coefficient-tangents.md#how-far-should-the-network-move) separates common signed access from repeated forward queries. Does a physical cap on each moving slot preserve the extremal paths?
+[Finite-step recovery](../mathematics/incidence/witness-coefficient-tangents.md#how-far-should-the-network-move) separates common signed access from repeated forward queries.
 
 [Research overview](README.md)
 
 This is the canonical account of the research questions and mathematical design. The [roadmap](../../ROADMAP.md) records current formalisation priorities. The researcher’s decisions were recorded on 1 December 2026 and migrated from [study issue #6](https://github.com/barriecooper/ai-assisted-formalisation-study/issues/6) to [project issue #1](https://github.com/barriecooper/computational-representation-theory/issues/1), which preserves the decision history. The proposed constructions, examples and conjectural directions below are research material. The [claim and evidence index](../evidence/README.md#claim-dependencies) records established statements, reviewed revisions and external results.
+
+## What remains open
+
+These questions are inactive. A further commission needs researcher selection.
+
+* **Observation.** Prioritise testing whether the finite-step extremisers survive physical caps on each moving slot. The current [signed and forward comparisons](../mathematics/incidence/witness-coefficient-tangents.md#how-far-should-the-network-move) constrain the access rule. Attainability under joint slot constraints would change which designs can actually be purchased.
+* **Primary actions.** Several cyclic components may compete for the same spare vertices. A useful test must distinguish failure of one chart from failure of the unrestricted border budget.
+* **Boolean pairs.** Collective control of nonlocal gates is missing. In the three-column example the local bound alone cannot exclude an unrestricted eight-gate implementation.
+* **Feedback.** Recognition beyond trees and indexed endpoint access remain open. An improvement must charge construction and lookup and specify whether it preserves first ties and decoded functions. Further optimisation stays paused.
 
 ## Research strategy
 

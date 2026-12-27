@@ -85,6 +85,8 @@ The reviewer searched combinations of “quadratic circuits”, “multiplicativ
 
 **The unrestricted question remains unresolved here.** For a pair with three equal scalar prices $k$, every chronological solution using at most $k+1$ gates can be flattened. A strict saving would need at least $k+2$ gates and a still more expensive parallel optimum. The [five-output gap](#do-quadratic-outputs-always-admit-an-optimal-one-layer-circuit) uses no assertion about pairs.
 
+**Choose the comparison class first.** The [five-output separation](#do-quadratic-outputs-always-admit-an-optimal-one-layer-circuit) is an exact count for ordered XOR–AND circuits with free affine operations. For the four-bit columns below the matching lower bound at three columns needs a local replacement condition. Eight versus nine remains open for unrestricted sequential gates. A [mixed border witness](../incidence/regular-pencils.md#can-the-separate-edge-survive) instead permits limits over the complex numbers. In that setting even matching character and Hilbert data leave a construction to find. Neither notion of cost supplies a lower bound for the other here.
+
 ### Buy three scalar parts
 
 Write $w(q)$ for half the polar rank of a quadratic function, including zero for an affine function. This is also the minimum length of a wedge sum for its polar table. Symplectic splitting constructs a cover, and a scalar readout selects a subset of its wedges. Conversely a sum is a cover. The [scalar rank bound](../../../lean/CRT/Boolean/Quadratic/Scalar.lean) applies even to chronological circuits. The [pair formula](../../../lean/CRT/Boolean/Quadratic/PairCost.lean) is
@@ -176,7 +178,7 @@ Polarization $P(f)(x,y)=f(x+y)+f(x)+f(y)+f(0)$ is linear on **all** truth tables
 
 ### Linear tests from quadratic equations
 
-[QuadraticTests](../../../lean/CRT/Boolean/Quadratic/QuadraticTests.lean) starts from Mathlib’s [QuadraticMap](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/LinearAlgebra/QuadraticForm/Basic.lean). Think of its values as a column of equations. For example, the classical Grassmannian relations say that the four-index Pfaffians of a decomposable alternating form vanish. We need only this implication, which follows by expanding the minors of two rows. No external sufficiency or priority claim enters the proof.
+[QuadraticTests](../../../lean/CRT/Boolean/Quadratic/QuadraticCore.lean) starts from Mathlib’s [QuadraticMap](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/LinearAlgebra/QuadraticForm/Basic.lean). Think of its values as a column of equations. For example, the classical Grassmannian relations say that the four-index Pfaffians of a decomposable alternating form vanish. We need only this implication, which follows by expanding the minors of two rows. No external sufficiency or priority claim enters the proof.
 
 Suppose every allowed generator is a zero of $Q$. In a candidate space $E$ form
 
