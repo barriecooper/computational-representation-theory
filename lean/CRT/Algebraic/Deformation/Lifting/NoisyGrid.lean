@@ -31,7 +31,8 @@ theorem wraps (r : ℝ) (j : Fin n) : grid r j ^ n = (r : ℂ)^n := by
   rw [grid,mul_pow,← pow_mul,mul_comm j.val,pow_mul,
     (root_pow_eq_one n n (by have := j.isLt;omega)).mpr dvd_rfl,one_pow,mul_one]
 
-private theorem character (hr : 0 < r) (k l : Fin n) :
+/-- Labelled inverse rows reproduce low monomials by cyclic orthogonality. -/
+theorem character (hr : 0 < r) (k l : Fin n) :
     ∑ j : Fin n, (evaluationDecomposition n n r).weight k j * grid r j ^ l.val =
       if l = k then 1 else 0 := by
   have hn : n ≠ 0 := by have := k.isLt;omega
