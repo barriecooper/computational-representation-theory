@@ -52,6 +52,7 @@ theorem Quad.add {f g : V → F} (hf : Quad f) (hg : Quad g) : Quad (f+g) := by
   have e : diff (f+g) a = diff f a + diff g a := by ext; simp [diff]; abel
   rw [e, map_add, hf, hg, add_zero]
 
+/-- Constant outputs require no products. -/
 theorem const_pol (c : F) : pol (fun _ : V => c) = 0 := by
   ext x y
   change c + c + c + c = 0
