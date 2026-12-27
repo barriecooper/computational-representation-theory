@@ -71,8 +71,7 @@ theorem factor (M : X →ₗ[ℂ] Y) (g : X →ₗ[ℂ] ℂ)
   refine ⟨w, fun x => ?_⟩
   have a := LinearMap.congr_fun hw (M.rangeRestrict x)
   change w (M x) = t (M.quotKerEquivRange.symm ⟨M x, ⟨x,rfl⟩⟩) at a
-  rw [M.quotKerEquivRange_symm_apply_image] at a
-  exact a
+  exact a.trans (congrArg t (M.quotKerEquivRange_symm_apply_image x ⟨x,rfl⟩))
 
 /-- A norm-preserving extension of the hidden target is the error
 functional of a linear decoder. -/

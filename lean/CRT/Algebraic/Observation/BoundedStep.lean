@@ -102,7 +102,7 @@ theorem signed (S B M : ℝ) {R : ℝ} (hr : 0 ≤ R) :
     nlinarith [sq_nonneg (‖u‖-‖v‖)]
   change ‖(raw plus c b + u - (raw minus c b + v))/8 - c‖ ≤ R
   rw [show (raw plus c b + u - (raw minus c b + v))/8 - c = (u-v)/8 by
-    norm_num [raw,plus,minus,pulse] <;> ring, norm_div,show ‖(8:ℂ)‖ = 8 by simp]
+    norm_num [raw,plus,minus,pulse]; ring, norm_div,show ‖(8:ℂ)‖ = 8 by simp]
   exact (div_le_iff₀ (by norm_num : (0:ℝ) < 8)).mpr (by linarith [norm_sub_le u v])
 
 /-- Exact minimum across locations, signs and all two-reading decoders.
@@ -120,7 +120,7 @@ theorem optimum {S B M R : ℝ} (hs : 0 ≤ S) (hb : 0 ≤ B) (hm : 0 ≤ M) (hr
       have hn := hc.2.2 (-1) (by norm_num)
       have a := norm_sub_le (pulse c b 1) (pulse c b (-1))
       rw [show pulse c b 1 - pulse c b (-1) = 2*c by
-        norm_num [pulse] <;> ring,
+        norm_num [pulse]; ring,
         norm_mul,show ‖(2:ℂ)‖ = 2 by simp] at a
       exact le_min hc.1 (by linarith)
     · rw [min_eq_right h]
