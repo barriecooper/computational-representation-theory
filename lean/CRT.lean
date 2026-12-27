@@ -220,6 +220,9 @@ public import CRT.Algebraic.Observation.FinitePath
 public import CRT.Algebraic.Observation.BallRecovery
 public import CRT.Algebraic.Observation.SlotSchedule
 public import CRT.Algebraic.Observation.BoundedStep
+public import CRT.Algebraic.Observation.IntegerRisk
+public import CRT.Algebraic.Observation.SixQueries
+public import CRT.Algebraic.Observation.SixOptimum
 public import CRT.Algebraic.Deformation.GainBound
 public import CRT.Algebraic.Deformation.Gluing
 public import CRT.Algebraic.Deformation.HigherResponse

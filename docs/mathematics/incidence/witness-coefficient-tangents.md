@@ -296,3 +296,125 @@ With cubic contamination and no displacement constraint, still with no affine dr
 **Eight-reading controls.** Return to $T=B=S=1$, $C=0$, $\delta=0.1$, with common displacement ceiling one. Here $r=\sqrt2/40$. The former signed extremizer uses $(a,\ell,c)=(r,-4r,2r)$ and zero curvature, feasible for $A=L=1$. Fixing both affine slots excludes it and certifies error $r/4$. For $A=r,L=8r/9$, use $u=1/2$, $a=-7r/9$, $\ell=-8r/9$, $c=8r/9$. The two-site design has four readings at each location, two per sign. It attains $8r/9$ while the old balanced design has slack in the noise of this adversary at zero and one. Increasing only $c$ slightly keeps the caps and hides a larger slope there. For a positive-intercept example take $u=9/10$, $s=200r/121$, $A=41r/121$ and $L=4r$. Use counts 18 and 40 at the two sites for a 58-reading experiment with $r$ recomputed for that budget.
 
 All radii compare worst-case estimation over the indicated centred set. A pair farther apart than twice an upper bound separates. To translate an opposite collision to another pair, check the caps and the full displacement on both translated paths. In particular the forward cancellation need not remain feasible after translation. None of these results changes the earlier free-drift table.
+
+### When should the sample locations move?
+
+Suppose you have **six** raw readings. In the last intercept example set $T=r=B=1$, $A=41/121$, $L=M=4$, $S=2$ and $C=0$. A fractional experiment would spend $54/29$ readings at 2 and the rest at $9/10$. Even the best rule on those two sites loses to this shopping list of pairs $(t,y)$.
+
+```text
+(+1, 2)     (-1, 2)
+(+1, 0.91)  (-1, 0.91)
+(+1, 0.91)  (-1, 0.91)
+```
+
+Subtract the known baseline, subtract the negative reading from the positive in each pair and divide by two. Call the first result $D_2$ and average the other two to get $D_v$. Return
+
+```math
+\widehat c=\frac{vD_2-2D_v}{2v(2-v)},\qquad v=91/100.
+```
+
+The worst error is below $1.65447$. On the old sites **every** fixed list and decoder costs at least $1.6545$. Moving slightly less, to $v$ near $0.909619$, achieves the global fixed optimum between $1.6544613$ and $1.6544614$. At that optimum two opposite paths separated in slope by twice the risk can both read zero. See the [Lean results](../../../lean/statements/incidence.md#finite-network-design) and [exact controls](integer-step.js). These statements concern the marked implementation. The list is chosen before seeing data.
+
+**Check the transfer.** Keep the same $a,\ell,c,b$ throughout. With $q=tc+t^2b$ the mixed product $(x+qy)(x+y)$ contributes an unwanted $(1+q)xy$. Its readout coefficient on the other product is $-1-q$. Thus displacements are $q,-q,ta,t\ell$ and the baseline is $x^2$. The ceiling is redundant if $M\ge\max(TA,TL,TS+T^2B)$, as here. In general intersect $A,L,S$ with $M/T$ first, writing the resulting slope cap as $S_0$. The slope bound follows by differencing the displacements at opposite endpoints. These marginal caps suffice for our upper rows because they cancel curvature. Every lower construction below has $b=0$, so the marginal caps suffice there too. The full coupled constraint still matters for a general row.
+
+#### Price one list first
+
+Assume $T\gt0$, $n\gt0$ and $e=0$. The earlier fixed-schedule formula applies to independent discs by `Schedule.optimum` and `BallRecovery.minimax`, with the support calculation above. Conjugating a row preserves its price since all columns are real and the bodies are conjugation invariant. Averaging the two rows cannot increase the convex price, so real rows suffice. Repeated identical observations enter the noiseless part only through the sum of their weights. For total weight $w$ on $m$ copies, Cauchy–Schwarz gives squared norm at least $|w|^2/m$, attained by equal weights. This argument also applies to the joint physical support.
+
+Fixing $b=0$ gives a lower bound on the original minimax risk. In this relaxation a query at $t$ can be simulated by scaling a maximal reading by $t/T$, a contraction of the joint noise ball. After correcting signs all locations therefore have the same available magnitude. A maximal paired schedule implements any compressed relaxed row at its original norm by equal splitting after sign correction. It cancels $b$ exactly. Replacing smaller steps this way for unknown $b$ without pairing has no such justification.
+
+Take $k$ readings at 2 and $m=n-k$ at $0\lt v\lt2$, with both counts positive. Use maximal steps in the relaxation or even counts split equally by sign in the full problem. Put $H=\delta/T$, $r=H/\sqrt n$ and define
+
+```math
+D=2v(2-v),\quad h=\sqrt{v^2/k+4/m},\quad
+F_k(v)=\frac{(2-v)A+Hh}{D}.
+```
+
+The shopping-list row has intercept gain $-(2-v)/D$, linear gain zero and slope gain one. Its raw noise price is $Hh/D$. This gives an upper bound. For a match at positive noise set
+
+```math
+s=F_k(v),\quad X=\frac{Hv}{kh},\quad Z=\frac{2H}{mh},\quad
+a=A,\quad \ell=\frac{X-A-4s}{2},\quad c=s.
+```
+
+Then $P(y)=A+\ell y+sy^2$ has $P(2)=X$, $P(v)=-Z$, $2kX=mvZ$ and $kX^2+mZ^2=H^2$. The middle equality is the normal equation for least squares in $\ell$. The exact tests for this tuple are $|\ell|\le L$ and $s\le S_0$. Cancel $tP(y)$ at every raw coordinate and use opposite tuples. Even nonlinear rules must pay at least $s$. More generally scale the tuple by the smaller of one and $S_0/s$. If the scaled linear coefficient fits, the exact risk is $\min(s,S_0)$, using the zero rule when clipped. Equality of prices permits either rule.
+
+If the linear test fails, use the following fallback. For trial $0\le c\le S_0$ minimize
+
+```math
+k(a+2\ell+4c)^2+m(a+v\ell+v^2c)^2
+\quad\text{over}\quad |a|\le A,\quad |\ell|\le L .
+```
+
+Compare the minimum with $H^2$. Rotate any hidden tuple to make $c$ real positive and take real parts, which only decreases energy and slot magnitudes. Conversely real feasible values hide with zero curvature. The kernel formula and pairing prove that the largest passing $c$ is exact. Solve the two normal equations and test the four edges with their one-variable minimizers clamped to the edge. Flat edges permit either end. Feasibility is monotone by scaling. For an attaining row one can minimize the earlier convex row price on the two corrected averages with $b=0$, then expand evenly. This fallback makes no assumption about annihilating linear drift.
+
+For a single occupied site $y\gt0$ the answer is $\min(S_0,(r+A+yL)/y^2)$ by direct cancellation and the average divided by $y^2$ or zero. Merge coincident sites first. At zero alone the answer is $S_0$. A site at zero together with 2 uses the box test directly. With zero noise enforce the equations exactly. At two distinct positive sites they give $a=2vc$, $\ell=-(2+v)c$, so take the largest slope fitting both and the slope cap. Three distinct paired locations recover exactly by interpolation. Empty data give the effective slope cap. Single-site and interpolation claims use the same relaxation or pairing convention.
+
+#### Optimize the location and certify the count
+
+For positive noise minimize the contrast price at each split. Write $N=(2-v)A+Hh$. The derivative has sign $N'D-ND'$. This expression increases strictly because $N''D-ND''\gt0$ and changes sign between the endpoints. The price diverges at both ends. There is a unique stationary vertex. To see why it is a vertex, differentiate $Ds=(2-v)A+Hh$. At stationarity $D's=-A+X$, hence $\ell=-2sv$. This alone optimizes a row. To prove that no other row or location wins we need a lower certificate.
+
+Here is a sufficient test for a whole family. Take the interior fractional branch with $0\lt A\lt r$, $u\lt1$, $s_f=(A+r)/u^2=2r/(2-u)^2$, $2s_fu\le L$. Initially ignore slope clipping. Put $p_f=u/(2+u)$. Choose a count stride of one for all lists or two for lists made of opposite pairs at common locations. Bracket $np_f$ by adjacent interior stride counts $k_-,k_+$. For each compute the stationary $(v,s,X,Z)$ above. Require $2sv\le L$, $A\le Z$, and $X\ge Z$ on the smaller count, $X\le Z$ on the larger. Find **one** threshold $\tau$ satisfying, for both branches,
+
+```math
+v\le\tau\le2,\qquad -X\le s(\tau-v)^2-Z\le Z .
+```
+
+Equivalently intersect the intervals from $v+\sqrt{\max(0,Z-X)/s}$ to $\min(2,v+\sqrt{2Z/s})$. The smaller stationary risk is then a lower bound for the entire class before clipping.
+
+Indeed $P(y)=s(y-v)^2-Z$ has modulus at most $Z$ on $[0,\tau]$ by its vertex and endpoints, and at most $X$ on $[\tau,2]$ by monotonicity there. Count the actual readings with $y\ge\tau$, say $j$. For $j\le k_-$ use the smaller-count polynomial, otherwise $j\ge k_+$ and use the other. In either case
+
+```math
+\sum_i |t_iP(y_i)|^2\le T^2(jX^2+(n-j)Z^2)
+\le T^2(kX^2+(n-k)Z^2)=\delta^2.
+```
+
+This counts unsplit observations even on a many-site list. Scale each adversary down for slope clipping. If the winning split is implementable, its contrast or the zero rule attains the lower bound. A tie lets us select either winner. With stride one and even winning counts the optimum is thus **global over arbitrary fixed signed schedules**. With an odd count it is exact for $B=0$. For unknown curvature retain the lower bound and use a paired design for an upper bound, unless clipping already closes the gap. Stride two certifies only the paired class. A failed envelope test leaves the fixed-list results and fractional lower bound intact.
+
+For the six readings, $\tau=17/10$ works at counts one and two. Lean uses an even simpler certificate below two. Take $a=A$, $\ell=-14/5$, $c=331/200$. The two modulus bounds below and above the threshold are $17/20$ and $34/25$. At two or more use the stationary polynomial for $k=2$ with $X=vZ$. This proves optimality without assuming a particular support.
+
+For comparison on the **old** sites set $c=3309/2000$ and $a=A$. The least-squares choice is
+
+```math
+\ell=-\frac{2k(A+4c)+(6-k)u(A+u^2c)}{4k+(6-k)u^2}.
+```
+
+All seven choices fit. The largest squared residual is $10198448637001/1700050000000$ at $k=2$, strictly below six. Lean instead uses just two rational linear coefficients across the seven counts. At $v=91/100$ direct squaring gives $F_2(v)\lt165447/100000$. The matching tuple fits as well. Thus even without computing the optimal root the shopping list strictly improves on every old list.
+
+#### How much can rounding cost?
+
+If $S_0\le s_f$, zero already attains the fractional floor after clipping. Otherwise a realizable fractional split attains $s_f$ exactly. For instance with 58 readings take 18 and 40, split equally by sign. Conversely the fractional hidden polynomial has modulus $r$ only at $u,2$. Any smaller step or different location leaves noise slack, allowing a small increase of $c$ alone. Even on those sites a wrong count leaves room. For a wrong positive split the derivative in $\ell$ at the fractional tuple is nonzero. If the linear cap is slack, moving slightly downhill frees energy, again allowing an increase of $c$. The same argument covers an empty site. Thus for $2s_fu\lt L$ and nonintegral $np_f$ the loss is strict even for unpaired lists. This is a uniform gap since the closed list space allowing zero steps is compact and strict noise slack for each increased slope persists locally. In the paired class use nondivisibility by two instead. No necessity of pairing for arbitrary signed designs is asserted.
+
+To bound the excess use the nearest positive implementable split $p=k/n$ at the old vertex. The identity
+
+```math
+\frac{u^2}{p}+\frac4{1-p}=(2+u)^2+
+\frac{(2+u)^2(p-p_f)^2}{p(1-p)}
+```
+
+and $\sqrt{1+x}\le1+x/2$ give excess at most $r(2+u)(p-p_f)^2/(4u(2-u)p(1-p))$. With even $n$, both adjacent even counts interior and $p,1-p,u$ bounded below, this is $O(r/n^2)$ because $|p-p_f|\le1/n$. Reoptimizing cannot cost more. At a wrong split the old location need not even be stationary.
+
+**Nearest can fail.** At $r=1$, $L=4$, $S_0=2$, take $u=83/100$ and $A=2u^2/(2-u)^2-1$. For ten readings the target count is $830/283\lt3$. Among paired designs four wins over two, with errors near $1.49161$ and $1.49410$ at their stationary sites. The lower envelope for at most two high readings certifies the latter bound for all such lists. For $B=0$, eight readings and $u=897/1000$ with the same prescription for $A$, three beats the nearer integer two. Both tests use $\tau=17/10$. Moving the second site up to or beyond the threshold would put all readings in the high class. Since $X\lt Z$ on the winning branch in each example, that leaves strict noise slack and permits a slope increase. Thus the nearer split cannot tie by moving its second site.
+
+#### Reproduce the decision
+
+Run from this directory with Node. The first command runs the controls including slope clipping, rejection of a binding linear cap, a drift-free endpoint check and zero-noise interpolation. The second prints rational brackets for the six-reading purchase. The third restricts competitors to pairs.
+
+```sh
+node integer-step.js
+node integer-step.js 6 9 10 1
+node integer-step.js 10 83 100 2
+```
+
+The [script](integer-step.js) takes even $n$, numerator and denominator of $u$, and stride. It uses $T=r=1$, the preceding prescription for $A$, $L=4$, $S_0=2$. The exported `design` also accepts rational caps, bisection depth and threshold. For each reported contrast use the returned count at 2, the rest at the unique root in the vertex bracket, and the shopping-list formula with the corresponding averages. For an odd winner in the relaxation use maximal positive steps with known zero curvature. For a finite-precision purchase choose a rational interior point in the bracket and recompute $F_k$ there for a guaranteed upper price. The exact optimum refers to the root.
+
+The rational root test puts $q=mv/(2k)$ and $d=qv^2+4v-4$. Solve $X=qZ$ to get
+
+```math
+s=\frac{A(1+q)}d,\qquad Z=\frac{A(2-v)^2}d,\qquad
+(kq^2+m)Z^2=n.
+```
+
+Discard $d\le0$. On the remaining interval $d$ and $d/v$ increase strictly. Thus $s,Z,qZ$ decrease and energy falls from infinity to zero. Bisection encloses the unique root and interval endpoints bound the envelope tests. An unresolved comparison, including a possible tie, stops the script. Refine precision or check equality algebraically before claiming a decision. Outside this sufficient family use the box test for a proposed list and keep separate global bounds.
+
+Each of $b$ bisections costs constant arithmetic work per split. Testing all splits would cost $O(nb)$ operations, the adjacent certificate $O(b)$. Dyadic vertices after $b$ steps have width $2^{1-b}$ and evaluating these fixed degree rational expressions needs integers of bit length $O(b+\log n+H_0)$ for input bit length $H_0$. Multiplication, division and gcd are not unit cost in bits. No uniform precision for deciding near ties is claimed. Buying and combining readings takes $n$ physical queries and linear arithmetic work. These design calculations are external to the two-product witness.
