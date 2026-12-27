@@ -22,7 +22,7 @@ This is the canonical account of the research questions and mathematical design.
 
 These questions are inactive. A further commission needs researcher selection.
 
-* **Observation.** Prioritise testing whether the finite-step extremisers survive physical caps on each moving slot. The current [signed and forward comparisons](../mathematics/incidence/witness-coefficient-tangents.md#how-far-should-the-network-move) constrain the access rule. Attainability under joint slot constraints would change which designs can actually be purchased.
+* **Observation.** [Bounded slots](../mathematics/incidence/witness-coefficient-tangents.md#what-if-the-moving-slots-are-bounded) change the optimal spatial allocation in the marked family. The distinction between fractional mass and integer counts matters when the intercept binds. Can unequal locations improve on rounding at a fixed reading budget?
 * **Primary actions.** Several cyclic components may compete for the same spare vertices. A useful test must distinguish failure of one chart from failure of the unrestricted border budget.
 * **Boolean pairs.** Collective control of nonlocal gates is missing. In the three-column example the local bound alone cannot exclude an unrestricted eight-gate implementation.
 * **Feedback.** Recognition beyond trees and indexed endpoint access remain open. An improvement must charge construction and lookup and specify whether it preserves first ties and decoded functions. Further optimisation stays paused.

@@ -1126,6 +1126,19 @@ Expect `(111, 666, true, true)`. The arithmetic checks the two dual totals. The 
 
 ## Finite network design
 
+[Bounded slot design](../../docs/mathematics/incidence/witness-coefficient-tangents.md#what-if-the-moving-slots-are-bounded) · [Exact replay](../../docs/mathematics/incidence/bounded-step.js)
+
+[BallRecovery](../CRT/Algebraic/Observation/BallRecovery.lean) treats a linear target on a complex unit ball with noise included in the domain. [SlotSchedule](../CRT/Algebraic/Observation/SlotSchedule.lean) applies the result to all five independently scaled coefficients. Use `unit_iff` for the joint noise convention and `common` for realization by one path. [BoundedStep](../CRT/Algebraic/Observation/BoundedStep.lean) specializes the mixed gate response and compares all pairs of legal queries on the quadratic path without affine drift. The two-reading theorem uses horizon one and squared noise budget 32 times the square of R. The general spatial design and multistep comparisons are paper proofs.
+
+```lean
+import CRT.Algebraic.Observation.BallRecovery
+import CRT.Algebraic.Observation.BoundedStep
+import CRT.Algebraic.Observation.SlotSchedule
+#check Incidence.ProductWitnessTangent.Experiment.Schedule.optimum
+#check Incidence.BallRecovery.minimax
+#check Incidence.ProductWitnessTangent.Experiment.Capped.optimum
+```
+
 [Worked decision](../../docs/mathematics/incidence/witness-coefficient-tangents.md#how-far-should-the-network-move) · [Replay](../../docs/mathematics/incidence/finite-step.py)
 
 Import `CRT`. Try `#check Incidence.Design.centred` in Infoview.
