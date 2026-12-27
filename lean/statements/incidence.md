@@ -934,6 +934,34 @@ uses namespace `PaddedFork`.
 * [`collision_gap`](../CRT/Algebraic/Deformation/Lifting/BlockCollision.lean#L58)
 * [`slices`](../CRT/Algebraic/Deformation/Lifting/PaddedFork.lean#L48), [`normalized`](../CRT/Algebraic/Deformation/Lifting/PaddedFork.lean#L64), [`independent`](../CRT/Algebraic/Deformation/Lifting/PaddedFork.lean#L165), [`dimension`](../CRT/Algebraic/Deformation/Lifting/PaddedFork.lean#L161), [`first_rank`](../CRT/Algebraic/Deformation/Lifting/PaddedFork.lean#L175), [`corner_dimension`](../CRT/Algebraic/Deformation/Lifting/PaddedFork.lean#L184), [`not_border_five`](../CRT/Algebraic/Deformation/Lifting/PaddedFork.lean#L215), [`one_direction_gap`](../CRT/Algebraic/Deformation/Lifting/PaddedFork.lean#L226)
 
+### From lines to limits
+
+[Guide](../../docs/mathematics/incidence/regular-pencils.md#from-marked-minors-to-minimum-cost) · [Replay](../../docs/mathematics/incidence/branch-check.py). Search under `Incidence.BilinearTensor.Branch`. All files below are in `Lifting`.
+
+* [BranchAction](../CRT/Algebraic/Deformation/Lifting/BranchAction.lean) gives `Diagram`, `rep`, `twice` and `dimension`. Apply [RadicalAction](../CRT/Algebraic/Deformation/Lifting/RadicalAction.lean) for products and characters. [BranchCommute](../CRT/Algebraic/Deformation/Lifting/BranchCommute.lean) proves `indecomposable` for the connected single action via commuting idempotents.
+* [BranchCuts](../CRT/Algebraic/Deformation/Lifting/BranchCuts.lean) supplies the star and forest tests. [BranchMinors](../CRT/Algebraic/Deformation/Lifting/BranchMinors.lean) gives `pickValue`, `locus`, `flatIff` and `lineIff`. Only the unrestricted support conclusion needs square exclusion. [BranchHilbert](../CRT/Algebraic/Deformation/Lifting/BranchHilbert.lean) gives `starBound` for any injection of supported words of degree three plus k. [BranchLine](../CRT/Algebraic/Deformation/Lifting/BranchLine.lean) specializes to `lineBound`.
+* [BranchPotential](../CRT/Algebraic/Deformation/Lifting/BranchPotential.lean) proves `balancedIff`, `primitive` and `allIff`. [BranchShear](../CRT/Algebraic/Deformation/Lifting/BranchShear.lean) supplies `diagonalForm`. [BranchBudget](../CRT/Algebraic/Deformation/Lifting/BranchBudget.lean) compiles `frames` and proves `minimum` and `forestMinimum`. [BranchTable](../CRT/Algebraic/Deformation/Lifting/BranchTable.lean) connects `Peel` to `tableMinimum`. [BranchFold](../CRT/Algebraic/Deformation/Lifting/BranchFold.lean) gives `Fold.minimumOfFold` with a supplied forest and vertex retraction.
+* The image and kernel description, graph reconstruction without labels, converse peeling argument, exact counts, cycle presentation of the linear relations and spanning tree recipe for folds are paper arguments. The reader check below returns `[2, 3, 5, 7, 11]` for the branching example.
+
+```lean
+import CRT.Algebraic.Deformation.Lifting.BranchTable
+import CRT.Algebraic.Deformation.Lifting.BranchFold
+import CRT.Algebraic.Deformation.Lifting.BranchLine
+open Incidence.BilinearTensor.Branch
+
+#check lineIff
+#check tableMinimum
+#check forestMinimum
+#check Fold.minimumOfFold
+#check starBound
+
+-- Read the five differences back from the displayed primitive.
+#eval let x : Int := 2
+      let p := ![0, -x, -3, -5, 7-x, 11-x]
+      [(0,1),(0,2),(0,3),(4,1),(5,1)].map
+        (fun e : Fin 6 × Fin 6 => p e.1 - p e.2)
+```
+
 ### Graded primary tests
 
 [Guide](../../docs/mathematics/incidence/regular-pencils.md#a-graded-test-for-one-primary-block) · [Evidence](../../docs/evidence/README.md#primary-actions-and-graded-minors). Search under `Incidence.BilinearTensor`. All budgets here measure mixed output coefficients.

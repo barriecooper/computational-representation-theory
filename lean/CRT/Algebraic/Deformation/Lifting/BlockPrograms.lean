@@ -18,6 +18,7 @@ variable {n m k t s : ℕ} {ι : Type} [Fintype ι]
 def budget (limit : Bool) (n k t : ℕ) :=
   if limit then closure (programs n k t) else programs n k t
 
+/-- Both exact and limit budgets give membership in the closed program set. -/
 theorem budget.border {limit : Bool} {T : Tensor n n k} (h : T ∈ budget limit n k t) :
     T ∈ closure (programs n k t) := by
   cases limit

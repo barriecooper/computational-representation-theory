@@ -17,7 +17,8 @@ namespace Incidence.BilinearTensor.Parity
 open Matrix Module Graded RegularShear
 variable {t : ℕ}
 
-private theorem two_rows {n : ℕ} (M : Sq n) (i j : Fin n) (e : i ≠ j)
+/-- Support on two distinct rows gives a factorisation of width two. -/
+theorem two_rows {n : ℕ} (M : Sq n) (i j : Fin n) (e : i ≠ j)
     (h : ∀ r c, r ≠ i → r ≠ j → M r c = 0) : M.rank ≤ 2 := by
   let U : Matrix (Fin n) (Fin 2) ℂ := Matrix.of fun r l => if r = ![i,j] l then 1 else 0
   let V : Matrix (Fin 2) (Fin n) ℂ := Matrix.of fun l c => M (![i,j] l) c

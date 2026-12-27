@@ -2,9 +2,11 @@
 
 ## Current priority
 
-After acceptance of #424, [Issue 425](https://github.com/barriecooper/computational-representation-theory/issues/425) studies [quadratic pairs](docs/mathematics/boolean-sat/quadratic-sharing.md#when-can-a-pair-save-a-product). Review the scalar saturation and three-path bounds. Return to the proposed primary-action investigation unless a method controlling nonlocal products emerges. Keep feedback optimisation paused.
+After acceptance of #426, [Issue #427](https://github.com/barriecooper/computational-representation-theory/issues/427) connects [marked incidence to minimum border cost](docs/mathematics/incidence/regular-pencils.md#from-marked-minors-to-minimum-cost). Review the table criterion and source identifications. Prefer selective consolidation next unless an intrinsic construction beyond folded forests emerges. Keep pair searches and feedback optimisation paused.
 
 ## Recent results
+
+[Issue #425](https://github.com/barriecooper/computational-representation-theory/issues/425) studies [quadratic pairs](docs/mathematics/boolean-sat/quadratic-sharing.md#when-can-a-pair-save-a-product), including scalar saturation and three-path bounds.
 
 After acceptance of #422, [Issue 423](https://github.com/barriecooper/computational-representation-theory/issues/423) transfers [six versus seven](docs/mathematics/boolean-sat/quadratic-sharing.md#do-quadratic-outputs-always-admit-an-optimal-one-layer-circuit) to shared XOR–AND circuits.
 
