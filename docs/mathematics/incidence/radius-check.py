@@ -99,6 +99,51 @@ def samples(r, roots, f, g, errors, scale, truth, expected):
     print("observed maximum", format(max(losses), ".16g"))
 
 
+def pair_controls():
+    """Binary64 product and interpolation checks, with unit radius and tail cap."""
+    from cmath import sqrt
+
+    def close(x, y):
+        assert abs(x-y) < 1e-13, (x, y)
+
+    u = 1
+    for v, delta in [(1j, 0), (1j, .25), (-.8+.6j, 0), (-1, .25)]:
+        s, d = u+v, abs(u-v)
+        phase = -s/abs(s) if s else 1
+        losses = []
+        for k, t in enumerate([delta/d, phase*delta/d]):
+            # Add a constant- or slope-aligned line to the monic node polynomial.
+            a, b = ((u*v*(1+2*t), -s*(1+t)) if k == 0 else
+                    (u*v-t*s, -s+2*t))
+            q = sqrt(b*b-4*a)
+            roots = ((-b+q)/2, (-b-q)/2)
+            close(roots[0]*roots[1], a)
+            close(-sum(roots), b)
+            for sign in [1, -1]:
+                y, w = [sign*(x-roots[0])*(x-roots[1]) for x in (u, v)]
+                close(abs(y), delta)
+                close(abs(w), delta)
+                intercept, slope = (u*w-v*y)/(u-v), (y-w)/(u-v)
+                close(intercept, sign*(a-u*v))
+                close(slope, sign*(b+s))
+                # Erase with the analytic perturbation, independently of root evaluation.
+                def noise(x):
+                    return -sign*t*((2*u*v-s*x) if k == 0 else (2*x-s))
+
+                close(y+noise(u), 0)
+                close(w+noise(v), 0)
+                close((intercept, slope)[k], sign*(2*t*u*v if k == 0 else 2*t))
+            losses.append(abs((a, b)[k]))
+        close(losses[0], 1+2*delta/d)
+        close(losses[1], abs(s)+2*delta/d)
+        if v == 1j:
+            assert losses[1] > losses[0]
+            close(losses[1], 2**.5*(1+delta))
+        else:
+            close(max(losses), 1+delta)
+        print("pair", v, delta, "constant and slope", *losses)
+
+
 def controls():
     r = decisions()
     pair = [(1, 0), (-1, 0)]
@@ -112,8 +157,7 @@ def controls():
     d = r*(1-r**3)
     samples(r, triple, [0, -1, 1], [-1, -1, -1],
             [mul((-d, 0), w) for w in triple], 1, [0, 1, 0], D(1))
-    # Opposite slope data at 1 and i. The interpolant has slope 1+i.
-    assert (1+1j)*1-1j == 1 and (1+1j)*1j-1j == -1 and abs(1+1j) > 1
+    pair_controls()
     for x in [5e-10, 1e-4]:
         print("binary64 slope error", x, abs(((1+x)**2-(1-x)**2)/(2*x)-2))
 
