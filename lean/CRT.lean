@@ -361,6 +361,7 @@ public import CRT.Boolean.Quadratic.CubicOffsets
 public import CRT.Boolean.Quadratic.QuadraticTests
 public import CRT.Boolean.Quadratic.RowGap
 public import CRT.Boolean.Quadratic.Separation
+public import CRT.Boolean.Quadratic.CircuitGap
 public import CRT.Boolean.Quadratic.FiveGap
 public import CRT.Boolean.Quadratic.CorrectionGap
 public import CRT.SAT.Bounded.Core

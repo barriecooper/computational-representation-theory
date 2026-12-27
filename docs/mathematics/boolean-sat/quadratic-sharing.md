@@ -4,9 +4,82 @@
 
 Work over the binary field. Let $A$ be the span of the polarizations of a tuple of quadratic truth tables, $d$ its dimension, $s$ the minimum chronological AND count and $p$ the minimum with affine operands. Free affine readout is shared across the tuple. Write $ij$ for the product of coordinates $i,j$ or its polar wedge when discussing classes.
 
-**A strict saving requires $d < s < p$, a register of degree at least three and $p ≥ d+2$. If $A$ contains no nonzero rational wedge it requires $s ≥ d+2$ and $p ≥ d+3$.** The classical scalar and pair results also exclude all $d≤2$ (see [Attribution and limits](#attribution-and-limits)). Together with the five-input computation below, the remaining general search frontier requires at least six inputs and three independent quadratic classes. The threshold deductions are checked in CRT; no priority claim is intended.
+**A strict saving requires $d < s < p$, a register of degree at least three and $p ≥ d+2$. If $A$ contains no nonzero rational wedge it requires $s ≥ d+2$ and $p ≥ d+3$.** The [pair claim](#attribution-and-limits) would exclude all $d≤2$ together with the scalar result. The resulting three-class frontier is conditional pending review of a reported proof gap. The five-input computation below separately points to at least six inputs. The threshold deductions are checked in CRT; no priority claim is intended.
 
 [Chronological defect and cancellation](chronological-defect.md) sharpens these thresholds and gives an exact one-defect search.
+
+## Do quadratic outputs always admit an optimal one-layer circuit?
+
+**No for binary AND cost with free XOR, one and sharing.** Five quadratic outputs cost six ANDs. Every circuit with at most one AND on each path to an output needs at least seven, and seven suffice. This refutes the universal assertion even if it asks only for *some* optimal circuit of that kind.
+
+**Direct overlap.** Yuki Obuchi’s [Six AND Gates Beat Seven](https://github.com/ObuchiYuki/quadratic-mc-gap) reports all four bounds in Lean/Mathlib for the same dimensions and costs. The [reviewer’s source record](https://github.com/barriecooper/computational-representation-theory/issues/423#issuecomment-8121026317) gives the author’s first-publication date of 25 November 2026 and [reported DOI](https://doi.org/10.5281/zenodo.24525440). The archive date and external non-peer-reviewed development have not been independently verified here. We claim neither first solution nor first formalisation. Matching costs imply neither identity nor independent discovery.
+
+### Replay the example
+
+Read bits in order $x,y,z,a,b,c$ with $x$ most significant. Addition means XOR and multiplication means AND. In output order zero through four the target is
+
+```math
+\begin{aligned}
+u &= x(y+z), & v &= (x+a)z, & w &= ay, \\
+q_3 &= yz+xa+b(x+y+z+a)+c(z+a)+z+a, \\
+q_4 &= xz+xa+ya+bx+c(x+a)+x.
+\end{aligned}
+```
+
+Store $u,v,w$ once in each circuit. Return them directly and append the two readouts below. Parentheses group free XOR trees. Each product on a new line names one shared wire.
+
+```text
+Chronological                      Parallel
+A = u+v+b                          S = (y+z)(x+a)
+B = u+w+c                          L = (x+y+b+c)(z+a+b)
+H = A B                            R = (x+a+b)(x+c)
+P = (A+z+a)(B+x+y+z+a)             D = b c
+T = (A+x+a)(B+x)                   C = u+v+S+D
+return P+H, T+H                    return C+L+z+a+b, C+R
+```
+
+Run `python3 docs/mathematics/boolean-sat/circuit-check.py` at the root. The [binary evaluator](circuit-check.py) checks all 64 rows against the expanded formulas, gate depths 111222 and 1111111, individual output depths, constants and a dead product fed by a cancelling XOR. It checks these listings only.
+
+**Why six works.** The nonquadratic part of $AB$ occurs three times. Adding the anchor to each shifted product cancels that part separately. The two surviving corrections exploit the same prefix. **Why fewer fail.** The polar target has dimension five. At equality every stored class belongs to it and quadratic registers flatten. Its own decomposable wedges fail to span it. Even a six-product parallel cover would have to span a one-dimensional extension by an outside wedge. Two combinations of Plücker equations rule out generation in every such extension. See the [proof and certificates](chronological-defect.md#six-chronological-gates-versus-seven-parallel). In [#384](https://github.com/barriecooper/computational-representation-theory/pull/384) a particular extension fails but a different outside wedge gives three gates in both models.
+
+### Why the counts transfer
+
+[Ordered syntax](../../../lean/CRT/Boolean/Quadratic/XAG.lean) uses a finite list of named binary products. At a new gate, `none` names its result and `some` keeps an old name. Read any name repeatedly. For a finite DAG, take any topological order and inline XOR nodes recursively until reaching inputs, one or stored products. This may duplicate free work. It preserves each AND node once, including unused ones, and all AND path lengths because an XOR takes the maximum of its branches. Conversely expand the trees into binary gates and connect equal names to one producer. This graph argument is informal. The ordered syntax onwards is checked in Lean.
+
+* `compile` maintains membership of the polar table of each eligible wire in the prefix span. By `readout` peel off a scalar multiple of the newest product repeatedly. The residue is affine by `modulo_affine`. In restricted mode a deep product cannot reach a permitted output, even through an XOR with itself. Spend its slot on zero times zero. Depth-zero expressions have zero polar table.
+* `synthesize` builds affine forms from coordinate coefficients, one and binary XOR (zero is one XOR one). In restricted mode it rebuilds both operands from inputs even if their original descriptions used cancellations. The prefix is common to all readouts. Thus even bounding every stored gate gives the same attainable counts as bounding output paths. The proof allows arbitrary input and output labels with finite inputs. Take finite output labels for finite graphs.
+* `exact_iff` holds at every count and `budget_iff` pads with unused zero products. `least_iff` transfers a witness and a universal lower bound together, without postulating a minimum. [CircuitGap](../../../lean/CRT/Boolean/Quadratic/CircuitGap.lean) specializes it to `circuit_gap` using `Separation.six_vs_seven`. Its `constants` and `cancellation` check the boundary cases.
+* [Transport](../../../lean/CRT/Boolean/Quadratic/Transport.lean) substitutes an affine input map into every register. `matrix` allows output mixing plus affine functions of the new input. One reduction transfers feasibility in one direction. `coordinates` uses inverse maps and translations, and `padded` projects then inserts zeros. Hence `family n m` has the same minima on $6+n$ inputs and $5+m$ outputs. This adds no independent difficulty. It proves neither increasing savings nor additivity across copies.
+
+### Source verdict on 27 December 2026
+
+The [reviewer](https://github.com/barriecooper/computational-representation-theory/issues/423#issuecomment-8121026317) checked [Boyar–Find v3, 22 February 2018](https://arxiv.org/pdf/1407.6169), printed p. 4 and §4 p. 19, and the [SDU manuscript](https://findresearcher.sdu.dk/ws/portalfiles/portal/141816342/Multiplicative_Complexity_of_Vector_Valued_Boolean_Functions.pdf). On those reported definitions **the universal optimality question has a negative answer**. The separate question about transferring specific nonlinearity bounds requires its own argument. This table combines that source report with local deductions.
+
+Unbounded XOR over a finite set expands into a binary tree, including a direct wire for a singleton and one XOR one for the empty sum. Conversely collect each free tree into one XOR, cancelling repeats. At depth one the bottom layer forms affine operands, the middle takes their products and the top mixes them with bypassed inputs and one. This uses the usual free affine bypass convention. A strictly adjacent-layer graph forbidding bypass requires additional justification. The reported equivalence with degree at most two concerns availability at a given cost. For instance an AND of a product with itself still computes that product but has two ANDs on a path.
+
+| Reported convention or possible reading | Match and verdict |
+| --- | --- |
+| Arbitrary vector of degree at most two over the binary field | One counterexample suffices. Each coordinate has degree two. If homogeneous ANFs are required, remove the displayed linear tails for free in both directions. |
+| Binary AND counted once, free XOR and one | `Gates.count` and `Expr`. Repeated references permit copies and fanout. Even without one these two listings work and the stronger lower bounds survive. |
+| Simultaneous outputs, shared intermediates | `Realizes` uses one prefix and pointwise equality at every label. Separate bills per coordinate would lose the comparison. |
+| XOR / AND / XOR (reported §4) | `Expr.depth` counts ANDs only. An XOR–AND–XOR presentation with arbitrary XOR width gives the same bound by regrouping. Ordinary binary graph depth or unbounded AND fan-in needs a different translation. |
+| Every intermediate has degree at most two | Same minimum seven. The span of quadratic registers stays quadratic, so `Trace.flatten` applies. Conversely a single layer has only quadratic or affine wires. |
+| Only final degrees bounded | Six in both classes for this target. Such a condition alone is automatic for any circuit computing the given vector. |
+
+### Comparing the two examples
+
+Run the same [replay](circuit-check.py) for the five one-based supports transcribed in the reviewer record. On 100000 CRT returns 00001 and the transcription returns 00000. Form all 31 nonempty sums in each case and evaluate their polar tables on basis pairs. Each list contains 31 distinct nonzero tables. The spans share just one nonzero table in these coordinates. Count rank by taking the binary logarithm of the size of the row span.
+
+| Source | Rank 2 | Rank 4 | Rank 6 |
+| --- | ---: | ---: | ---: |
+| CRT | 3 | 20 | 8 |
+| Obuchi transcription | 3 | 16 | 12 |
+
+**No invertible affine coordinate equivalence exists for these data.** An invertible output change permutes the nonzero combinations. Affine corrections disappear and translating a quadratic input adds at most an affine correction. The linear input change acts by congruence on each polar matrix, preserving rank. Thus the sufficient transport in `coordinates` cannot identify these witnesses. The obstruction uses finite replay and a paper argument, independent of the Lean proof of CRT’s minima.
+
+The reviewer also reports [extensions](https://github.com/ObuchiYuki/small-open-problems/tree/main/problems/quadratic-maps-and-count-below-one-level) with eight inputs, costs seven and eight and no rank-two element, and two disjoint copies with unrestricted cost at most twelve and one-level cost fourteen. Those are external claims beyond padding. The [pairs note](https://github.com/ObuchiYuki/small-open-problems/tree/main/problems/mirwald-schnorr-pairs-theorems) reportedly challenges Theorem 4.5 and identifies a proof gap in Theorem 4.6. A proof objection does not disprove pair equality. We leave that objection for separate review.
+
+The reviewer searched combinations of “quadratic circuits”, “multiplicative complexity”, counterexample, optimal, Boyar, Find, separation, Mirwald and Morse and inspected PDFs and GitHub READMEs. Zenodo was unavailable. [Earlier review](https://github.com/barriecooper/computational-representation-theory/issues/387#issuecomment-7960966377) also reports the concluding question. Direct retrieval here failed. Published-version collation, remaining citation trails, external builds and priority stay with the reviewer. The [earlier attribution](#attribution-and-limits) records the tensor characterization of the parallel optimum and the separate infinite-field comparison.
 
 ## Why an independent quadratic gate flattens
 
@@ -97,7 +170,7 @@ These comparisons concern the tests on a fixed presentation. Agreement alone cer
 
 ## Small budgets and examples (paper deductions)
 
-**Through three ANDs, arbitrary input dimension (independent illustration of a classical case).** The scalar and dimension-tight theorems leave only three gates and $d=2$ in this argument. Mirwald–Schnorr Theorem 4.6 already covers this case without an AND budget restriction. Discard redundant gates. If the third is the first nonquadratic register, the quadratic part of the store is exactly the first two classes. Otherwise suppose the second register $t$ is nonquadratic. Write the first product as $z=ab$ and the next as
+**Through three ANDs, arbitrary input dimension (independent illustration of a classical case).** The scalar and dimension-tight theorems leave only three gates and $d=2$ in this argument. Mirwald–Schnorr Theorem 4.6 claims to cover this case without an AND budget restriction. Discard redundant gates. If the third is the first nonquadratic register, the quadratic part of the store is exactly the first two classes. Otherwise suppose the second register $t$ is nonquadratic. Write the first product as $z=ab$ and the next as
 $t=(c+αz)(e+βz)$, with affine $a,b,c,e$ and at least one of $α,β$ nonzero. The last product is
 $(u+γz+δt)(v+ηz+θt)$ with affine $u,v$. The quadratic classes in the store are exactly $A$, containing $z$ and a combination of the last product with earlier registers.
 
@@ -107,7 +180,7 @@ If the six affine linear parts are independent, use the affine functions themsel
 
 * For $12,13$ the hyperplane $x_1=0$ gives isotropic codimension one, but two outputs require two ANDs. The sequential product $(12)x_3$ illustrates a genuine cubic intermediate. Multiplying $12$ by $x_1$ instead gives a redundant register.
 * For $12+34,12+13+24$ all three nonzero classes have rank four. The parallel products $12,34,(x_1+x_4)(x_2+x_3)$ suffice. Two are impossible by the tight criterion. This saves one over separate scalar minima. The plane spanned by the first and fourth coordinate vectors is common isotropic, so dimension, isotropic codimension and maximum half-rank all give only two.
-* For $13+24,15+26$ again every nonzero class has rank four and $x_1=x_2=0$ is common isotropic. **Four ANDs are necessary even sequentially.** If three wedges covered this plane they would be independent, all outside it, with all three pairwise sums its nonzero elements. For a rank-four sum of two wedges the image of the polar map is the span of their four factors. The three images here are spanned by $1,2$ and respectively the pairs $(3,4),(5,6),(3+5,4+6)$ of coordinate covectors. Any two images intersect in just $⟨1,2⟩$. Each generator must therefore be the same wedge $12$, impossible. The wedge-free theorem independently excludes a sequential saving, as does the classical pair theorem. Four edge products suffice. This pencil illustrates the gap between the elementary lower bounds and actual cost, not an unresolved sequential-versus-parallel case.
+* For $13+24,15+26$ again every nonzero class has rank four and $x_1=x_2=0$ is common isotropic. **Four ANDs are necessary even sequentially.** If three wedges covered this plane they would be independent, all outside it, with all three pairwise sums its nonzero elements. For a rank-four sum of two wedges the image of the polar map is the span of their four factors. The three images here are spanned by $1,2$ and respectively the pairs $(3,4),(5,6),(3+5,4+6)$ of coordinate covectors. Any two images intersect in just $⟨1,2⟩$. Each generator must therefore be the same wedge $12$, impossible. The wedge-free theorem independently excludes a sequential saving. Four edge products suffice. This pencil illustrates the gap between the elementary lower bounds and actual cost, not an unresolved sequential-versus-parallel case.
 
 ### Reproduction
 
@@ -124,7 +197,7 @@ Run `python3 docs/mathematics/boolean-sat/five-inputs.py` with Python 3.10 or ne
 5. A five-gate saving would need a nonquadratic register. The final space must be $A$ plus that one class. Its quadratic part is exactly $A$, so the quadratic prefix flattens inside $G$. The first nonquadratic gate must therefore be a product available from inputs and $G$. Enumerate every such product modulo $A$ to get 196 possible final spaces. **Do not grant the reduced product as a register.** For each candidate restart with just $G$, then close under all products lying in that candidate, taking spans after each round. This contains every chronological prefix by induction. A full closure would also give a program by selecting independent products round by round.
 6. The closure uses 32-bit truth tables. All representatives vanish at zero. Operand constants can be removed because the difference in the product is an available affine combination of the two operands and a constant. Reducing modulo input linear functions is therefore exact. Equal operands give only a previous class, and operand order does not matter. The final closure dimension is two in 28 cases and three in 168 cases. None reaches five.
 
-The search concerns exact binary feasibility with all affine operations free. The classical pair theorem and affine-readout equivalence exclude output dimensions at most two. The results above exclude input dimensions at most five. A subsequent [six-input example with five independent quadratic outputs](chronological-defect.md#six-chronological-gates-versus-seven-parallel) separates the two costs. Six chronological ANDs suffice and seven parallel ANDs are necessary. The finite calculation was independently reproduced. [`Separation.six_vs_seven`](../../../lean/CRT/Boolean/Quadratic/Separation.lean) proves both exact minima. [Two translated wedge tests](chronological-defect.md#two-tests-for-every-extension) exclude every change of parallel basis. The five-input exclusion above remains computational evidence.
+The search concerns exact binary feasibility with all affine operations free. Assuming the disputed pair proof can be justified, affine-readout equivalence and the scalar and pair results exclude output dimensions at most two. The results above exclude input dimensions at most five. A subsequent [six-input example with five independent quadratic outputs](chronological-defect.md#six-chronological-gates-versus-seven-parallel) separates the two costs. Six chronological ANDs suffice and seven parallel ANDs are necessary. The finite calculation was independently reproduced. [`Separation.six_vs_seven`](../../../lean/CRT/Boolean/Quadratic/Separation.lean) proves both exact minima. [Two translated wedge tests](chronological-defect.md#two-tests-for-every-extension) exclude every change of parallel basis. The five-input exclusion above remains computational evidence.
 
 ## Marked incidence
 
@@ -138,9 +211,9 @@ For a graph with separate edge forms, an independent vertex set gives an isotrop
 
 The original investigation was blocked from retrieving the literature. The [independent PR review](https://github.com/barriecooper/computational-representation-theory/pull/304#issuecomment-7765983975) subsequently accessed the following sources.
 
-* R. Mirwald and C. P. Schnorr, [The multiplicative complexity of quadratic boolean forms](https://doi.org/10.1016/0304-3975(92)90235-8), Theoretical Computer Science 102 (1992), 307–328 ([publisher full text](https://www.sciencedirect.com/science/article/pii/0304397592902358)). Theorems 3.4–3.6 give the scalar theory, including optimal one-level circuits and the half-rank formula. Theorem 4.4 characterizes when two forms admit sharing and provides an algorithm to find a useful shared product; we withdraw the earlier review's numerical summary of Theorem 4.5: the claimed floor of $3n/4$ is contradicted by the [six-input lower bound](chronological-defect.md#literature-and-limits), which requires at least five ANDs. The exact source wording and rounding remain to be verified; no replacement numerical formula is asserted. **Theorem 4.6 proves equality of unrestricted and one-level AND minima for every pair of quadratic forms, for any number of inputs.** In our model any required space of dimension at most two reduces to such a pair (or a scalar or affine output) by free affine readouts. Thus two-dimensional pencils cannot witness a separation. The examples above remain useful independent CRT deductions about sharpness of lower bounds.
+* R. Mirwald and C. P. Schnorr, [The multiplicative complexity of quadratic boolean forms](https://doi.org/10.1016/0304-3975(92)90235-8), Theoretical Computer Science 102 (1992), 307–328 ([publisher full text](https://www.sciencedirect.com/science/article/pii/0304397592902358)). Theorems 3.4–3.6 give the scalar theory, including optimal one-level circuits and the half-rank formula. Theorem 4.4 characterizes when two forms admit sharing and provides an algorithm to find a useful shared product; we withdraw the earlier review's numerical summary of Theorem 4.5: the claimed floor of $3n/4$ is contradicted by the [six-input lower bound](chronological-defect.md#literature-and-limits), which requires at least five ANDs. The exact source wording and rounding remain to be verified; no replacement numerical formula is asserted. **Theorem 4.6 claims equality of unrestricted and one-level AND minima for every pair of quadratic forms, for any number of inputs.** In our model any required space of dimension at most two reduces to such a pair (or a scalar or affine output) by free affine readouts. Excluding all pencils on this basis is conditional on resolving the [proof objection](#comparing-the-two-examples). The examples above remain useful independent CRT deductions about sharpness of lower bounds.
 * Section 5 of Mirwald–Schnorr poses the arbitrary-output comparison and notes the one-level reduction for computations without higher-degree intermediates. Theorem 5.2 identifies the one-level minimum with minimum tensor rank modulo symmetric slice additions. Indeed, a product of linear forms has rank-one coefficient tensor in each output slice, and polarization removes symmetric additions; the induced generators are the rational decomposable wedges of our cover criterion. This is a direct antecedent of the quotient/lifting geometry studied in CRT, not a separate new complexity model. Our checked four-cell argument, trace transport and threshold consequences provide an independent formulation and proofs; we do not claim priority for the general quadratic-only normalization principle.
-* J. Boyar and M. G. Find, [Multiplicative complexity of vector valued Boolean functions](https://findresearcher.sdu.dk/ws/portalfiles/portal/141816342/Multiplicative_Complexity_of_Vector_Valued_Boolean_Functions.pdf), Theoretical Computer Science (2018), §4, reiterate the scalar/pair result and the arbitrary-output finite-field question, contrasting the infinite-field quadratic-circuit theorem of Strassen. Their coding-theoretic bounds for quadratic circuits offer another potential comparison with rational wedge covers.
+* J. Boyar and M. G. Find, [Multiplicative complexity of vector valued Boolean functions](https://findresearcher.sdu.dk/ws/portalfiles/portal/141816342/Multiplicative_Complexity_of_Vector_Valued_Boolean_Functions.pdf), Theoretical Computer Science (2018), §4, reiterate the scalar/pair claims and the arbitrary-output finite-field question, contrasting the infinite-field quadratic-circuit theorem of Strassen. Their coding-theoretic bounds for quadratic circuits offer another potential comparison with rational wedge covers.
 
 Further leads for later comparison, not independently audited or dependencies of this work:
 

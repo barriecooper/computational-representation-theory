@@ -16,6 +16,7 @@ namespace Incidence.BooleanQuadratic
 open Module
 variable {V W : Type} [AddCommGroup V] [Module F V] [AddCommGroup W] [Module F W]
 
+/-- Equal polar tables characterize functions differing by a free affine correction. -/
 theorem modulo_affine (f g : V → F) : pol f = pol g ↔
     ∃ l : Dual F V, ∃ c : F, ∀ x, f x - g x = l x + c := by
   rw [← sub_eq_zero, ← map_sub]
