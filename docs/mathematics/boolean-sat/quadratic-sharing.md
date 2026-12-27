@@ -4,7 +4,7 @@
 
 Work over the binary field. Let $A$ be the span of the polarizations of a tuple of quadratic truth tables, $d$ its dimension, $s$ the minimum chronological AND count and $p$ the minimum with affine operands. Free affine readout is shared across the tuple. Write $ij$ for the product of coordinates $i,j$ or its polar wedge when discussing classes.
 
-**A strict saving requires $d < s < p$, a register of degree at least three and $p ≥ d+2$. If $A$ contains no nonzero rational wedge it requires $s ≥ d+2$ and $p ≥ d+3$.** The [pair claim](#attribution-and-limits) would exclude all $d≤2$ together with the scalar result. The resulting three-class frontier is conditional pending review of a reported proof gap. The five-input computation below separately points to at least six inputs. The threshold deductions are checked in CRT; no priority claim is intended.
+**A strict saving requires $d < s < p$, a register of degree at least three and $p ≥ d+2$. If $A$ contains no nonzero rational wedge it requires $s ≥ d+2$ and $p ≥ d+3$.** The [pair bounds](#when-can-a-pair-save-a-product) give additional necessary conditions. The [pair claim](#attribution-and-limits) would exclude all $d≤2$ together with the scalar result. The resulting three-class frontier is conditional pending review of a reported proof gap. The five-input computation below separately points to at least six inputs. The threshold deductions are checked in CRT; no priority claim is intended.
 
 [Chronological defect and cancellation](chronological-defect.md) sharpens these thresholds and gives an exact one-defect search.
 
@@ -77,9 +77,80 @@ Run the same [replay](circuit-check.py) for the five one-based supports transcri
 
 **No invertible affine coordinate equivalence exists for these data.** An invertible output change permutes the nonzero combinations. Affine corrections disappear and translating a quadratic input adds at most an affine correction. The linear input change acts by congruence on each polar matrix, preserving rank. Thus the sufficient transport in `coordinates` cannot identify these witnesses. The obstruction uses finite replay and a paper argument, independent of the Lean proof of CRT’s minima.
 
-The reviewer also reports [extensions](https://github.com/ObuchiYuki/small-open-problems/tree/main/problems/quadratic-maps-and-count-below-one-level) with eight inputs, costs seven and eight and no rank-two element, and two disjoint copies with unrestricted cost at most twelve and one-level cost fourteen. Those are external claims beyond padding. The [pairs note](https://github.com/ObuchiYuki/small-open-problems/tree/main/problems/mirwald-schnorr-pairs-theorems) reportedly challenges Theorem 4.5 and identifies a proof gap in Theorem 4.6. A proof objection does not disprove pair equality. We leave that objection for separate review.
+The reviewer also reports [extensions](https://github.com/ObuchiYuki/small-open-problems/tree/main/problems/quadratic-maps-and-count-below-one-level) with eight inputs, costs seven and eight and no rank-two element, and two disjoint copies with unrestricted cost at most twelve and one-level cost fourteen. Those are external claims beyond padding. The [pairs note](https://github.com/ObuchiYuki/small-open-problems/tree/main/problems/mirwald-schnorr-pairs-theorems) reportedly challenges Theorem 4.5 and identifies a proof gap in Theorem 4.6. A proof objection does not disprove pair equality. The [image test](#which-substitutions-protect-a-readout) below examines the proposed argument under explicit hypotheses.
 
 The reviewer searched combinations of “quadratic circuits”, “multiplicative complexity”, counterexample, optimal, Boyar, Find, separation, Mirwald and Morse and inspected PDFs and GitHub READMEs. Zenodo was unavailable. [Earlier review](https://github.com/barriecooper/computational-representation-theory/issues/387#issuecomment-7960966377) also reports the concluding question. Direct retrieval here failed. Published-version collation, remaining citation trails, external builds and priority stay with the reviewer. The [earlier attribution](#attribution-and-limits) records the tensor characterization of the parallel optimum and the separate infinite-field comparison.
+
+## When can a pair save a product?
+
+**The unrestricted question remains unresolved here.** For a pair with three equal scalar prices $k$, every chronological solution using at most $k+1$ gates can be flattened. A strict saving would need at least $k+2$ gates and a still more expensive parallel optimum. The [five-output gap](#do-quadratic-outputs-always-admit-an-optimal-one-layer-circuit) uses no assertion about pairs.
+
+### Buy three scalar parts
+
+Write $w(q)$ for half the polar rank of a quadratic function, including zero for an affine function. This is also the minimum length of a wedge sum for its polar table. Symplectic splitting constructs a cover, and a scalar readout selects a subset of its wedges. Conversely a sum is a cover. The [scalar rank bound](../../../lean/CRT/Boolean/Quadratic/Scalar.lean) applies even to chronological circuits. The [pair formula](../../../lean/CRT/Boolean/Quadratic/PairCost.lean) is
+
+```math
+p(f,h)=\min_{g}\bigl(w(g)+w(f+g)+w(h+g)\bigr).
+```
+
+Take all quadratic $g$. This ranges over every alternating common table by [realize](../../../lean/CRT/Boolean/Quadratic/Polarization.lean). Group the products in a parallel presentation by their two readout coefficients. Discard 00, put 11 into the common part, and leave 10 and 01 private. In the Lean induction a shared product changes the candidate common part and cancels in both private sums. Conversely join the three banks, using the common bank twice and adding affine corrections for free. Idle products fill spare slots. `Pairs.minimum` proves attainment and [circuit_budget](../../../lean/CRT/Boolean/Quadratic/PairFrontier.lean) states the equivalence at every conventional budget via `XAG.budget_iff`. A dependent pair modulo affine terms has at most one nonzero class. Compute it once and read both outputs, using zero products if both are affine.
+
+Each useful product appears in exactly two of the three readouts $f,h,f+h$. Put $L=w(f)+w(h)+w(f+h)$. Then $L\le 2p$. A candidate with price equal to the rounded-up half of $L$ certifies optimality. For even $L$ this means simultaneous equality in all three scalar triangle inequalities. The bound alone can miss the cost. For $13+24,15+26$ all three prices are two, yet all 32,768 choices of the common alternating table give cost at least four. See the [paper argument](#small-budgets-and-examples-paper-deductions) and the replay below.
+
+### Why a tight chronological store flattens
+
+[Rigidity](../../../lean/CRT/Boolean/Quadratic/Rigidity.lean) uses the [Walsh identity](chronological-defect.md#walsh-elimination-and-the-rank-flag) with an external phase. At each step the maximum absolute correlation over available shifts can at most double. Start with an affine bound and double the bound at every gate. If a positive final bound is attained, the extremal shift is unique modulo affine terms and the whole store admits a parallel realization.
+
+Indeed, at zero gates all shifts are affine. An extremizer after a gate must use the new product since the old bound is half as large. Write it as $u+ab$. Equality in the four-term estimate forces every old branch to be extremal. By induction $u,u+a,u+b$ have the same polar table. Both operands are affine. Any second extremizer also uses this product and has an old extremal residue, proving uniqueness at the new step. This argument makes no independence or intermediate degree assumption.
+
+For a store of length $s$ containing a quadratic $q$ of price $s$, take the phase to be $q$. Every affine shift has absolute correlation at most the input count divided by $2^s$ by `bias_rank_lt`. The shift $q$ itself attains full correlation. Hence `rigid` flattens the entire store. In particular any parallel upper bound within one gate of any scalar price settles equality for the tuple. This covers pairs with an output of price at most one in any output basis, in arbitrary dimension.
+
+There is a second test. One of the three combinations predates the last gate, since at least one coefficient of that gate is zero among the three. If all prices are at least $s-1$, the prefix is tight and flattens. A nonquadratic last product cannot contribute to a quadratic readout over that prefix. Otherwise the entire store is quadratic and `Trace.flatten` applies. Thus [last_gate and gap](../../../lean/CRT/Boolean/Quadratic/PairFrontier.lean) require any strict saving at count $s$ to satisfy
+
+```math
+\max(w(f),w(h),w(f+h))<s,\qquad
+\min(w(f),w(h),w(f+h))+2\le s<p(f,h).
+```
+
+The converse feasibility implication always follows by forgetting the restriction. `circuit_comparison` proves both directions for every budget when the parallel upper bound is within two of the smallest price. These are existence statements. They do not change the syntactic depths of an original graph.
+
+### Three restrictions and the four-bit family
+
+[LocalTrace](../../../lean/CRT/Boolean/Quadratic/PairRestriction.lean) permits any gate whose product agrees with a prefix readout on the kernel of some linear functional. If one operand is affine, take its level through zero and multiply the other operand by that constant. The other operand can have arbitrary degree. Even two nonlinear operands can qualify, for instance when they are identical.
+
+For each available function measure the minimum codimension of a subspace through zero on which it becomes affine. Work backwards, replacing the newest product by the same prefix correction in both readouts. Among the three combinations either zero or two change. For each changed combination intersect its own witnessing subspace with the kernel, paying at most one dimension. The three subspaces need not agree. This proves a sum bound of twice the gate count. At the end apply the isotropic rank bound to the requested quadratics. Thus `local_bound` gives $L\le 2s$ even for this larger class.
+
+In each column of four bits $a,b,c,d$ buy $ac,bd,(a+b)(c+d)$. Add the first to the second and to the third to obtain $ac+bd,ad+bc+bd$. Sum corresponding outputs over $j$ disjoint columns. Probing the four coordinate directions of one column forces every radical vector to vanish there for each nonzero combination. [Blocks.prices and bounds](../../../lean/CRT/Boolean/Quadratic/PairBlocks.lean) prove full rank $4j$, price $2j$ for each combination and
+
+```math
+\min(3j,2j+2)\le s_{\rm unrestricted}\le
+s_{\rm local}=p=3j.
+```
+
+The upper bound uses an actual shared bank. The unrestricted lower bound combines the last-gate test with the perimeter. The costs coincide through two columns, including the empty family. Three columns leave eight versus nine undecided by these arguments.
+
+**Where the extension fails.** Raw grouping of chronological products keeps their earlier dependencies. It supplies neither separate scalar programs nor a quadratic common part. Replacing every product locally also fails. After buying the four disjoint monomials, the product $(12+34)(56+78)$ retains degree four on every linear hyperplane in eight bits. Every old readout restricts to degree at most two. This defeats the gate lemma even allowing arbitrary prefix corrections. It gives no example requiring that gate for a quadratic pair. A general proof still needs a common quadratic within budget or another way to establish the same inequality. Even an unrestricted perimeter bound alone would leave the six-input example above to explain.
+
+### Which substitutions protect a readout?
+
+Let $D(q)$ be the image of the polar map. [PairGeometry](../../../lean/CRT/Boolean/Quadratic/PairGeometry.lean) proves that a displacement $v$ annihilates these rows exactly when $q(x+v)+q(x)=q(v)+q(0)$ for all $x$. Exact invariance additionally requires the right side to vanish. A linear substitution whose displacements annihilate the rows preserves the polar table by `protect`, hence the function up to a free affine correction. This sufficient condition is stronger than preserving the table by an arbitrary isometry.
+
+Put $D=D(f)$, $B=D(h+g)$ and $U=D(f+g)\cap B$. For a complement $W$ of $U$ inside $B$, arbitrary reassignment of the coordinates in $W$ while fixing $D$ requires $W\cap D=0$. This is sufficient on paper by extending bases in the dual. A particular reassignment need only respect the relations on the overlap. Fixing $U$ too requires testing against $D+U$.
+
+* `every_complement` says every such complement avoids $D$ exactly when $D\cap B\subseteq U$. A vector witnessing noncontainment can be extended to a complement.
+* `adapted_complement` says some complement avoids $D$ exactly when $\dim(D\cap B)\le \dim U$. Extend a maximal subspace avoiding both. If it does not complement $U$, its sums with $U$ and with $D\cap B$ are both proper in $B$. Two proper subspaces cannot cover $B$.
+
+The [reviewer record](https://github.com/barriecooper/computational-representation-theory/issues/425) describes [Obuchi’s objection](https://github.com/ObuchiYuki/small-open-problems/tree/main/problems/mirwald-schnorr-pairs-theorems) concerning pp. 323–324 of Mirwald–Schnorr. Here is an independent test of the stated image assertion. Adding $g$ preserves the joint span with $D(g)$ by `joint_image`. If $D(g)\cap B=0$, the projection modulo $D(g)$ is injective on $B$, but neither inclusion between the two intersections follows. If also $D(f)=D(f+g)\oplus D(g)$, then $U\subseteq D\cap B$. The reverse inclusion still needs justification.
+
+Take $f=12+34$, $g=12$ and $h=12+(1+3)(2+4)$, where numbers denote coordinate forms. The residual planes are spanned by 3 and 4, and by $1+3,2+4$ respectively. Both miss the shared plane. Both sums with it are direct and fill the dual. Yet $U=0$ and $D\cap B=B$. Swapping $f$ with $f+g$ reverses the failed inclusion under disjointness alone. This tests the displayed hypotheses only.
+
+More generally if all three polar maps are nondegenerate and a nonzero shared table splits both images directly, the residual images have equal dimension strictly below the full dimension. They cannot agree because their sum contains $D(f+h)$. Thus $U$ is proper in $B$ while $D$ is full. Even the adapted criterion fails. Changing binary output basis only permutes the three full images. A simultaneous substitution fixing both full row spaces is the identity. This rules out arbitrary coordinate reassignment under those conditions. It neither excludes more tailored substitutions nor refutes equality. Indeed the four-bit example has equal minima.
+
+### Evidence and boundary
+
+Run `python3 docs/mathematics/boolean-sat/pair-check.py`. The [independent replay](pair-check.py) evaluates zero through three columns, affine offsets, dependent pairs and all six ordered bases for one column. It checks the image example, minimizes over six-bit alternating tables for the indicated pencil and extracts the ANF on each of 255 hyperplanes by binary Möbius inversion. These are finite controls. The linked Lean theorems establish the dimension-independent bounds.
+
+The reviewer also reports [Obuchi’s one-sided inequality and block test](https://github.com/ObuchiYuki/small-open-problems/tree/main/problems/one-sided-circuits-quadratic-pairs), a failed unrestricted proof step and a reference to an ANIMA six-variable one-layer result. The arguments here use no external build. The numerical maximum attributed to Theorem 4.5 is separate from the pair equality attributed to Theorem 4.6. Journal wording, the original decomposition assumptions, external proofs, priority and present openness remain for source review.
 
 ## Why an independent quadratic gate flattens
 

@@ -2,9 +2,11 @@
 
 ## Current priority
 
-After acceptance of #422, [Issue 423](https://github.com/barriecooper/computational-representation-theory/issues/423) transfers [six versus seven](docs/mathematics/boolean-sat/quadratic-sharing.md#do-quadratic-outputs-always-admit-an-optimal-one-layer-circuit) to shared XOR–AND circuits. Review the conventional bridge and conditional attribution. Seek primary sources before any historical claim. Prefer the next [strategic decision](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-8112008159) over more small searches. Keep the planner paused.
+After acceptance of #424, [Issue 425](https://github.com/barriecooper/computational-representation-theory/issues/425) studies [quadratic pairs](docs/mathematics/boolean-sat/quadratic-sharing.md#when-can-a-pair-save-a-product). Review the scalar saturation and three-path bounds. Return to the proposed primary-action investigation unless a method controlling nonlocal products emerges. Keep feedback optimisation paused.
 
 ## Recent results
+
+After acceptance of #422, [Issue 423](https://github.com/barriecooper/computational-representation-theory/issues/423) transfers [six versus seven](docs/mathematics/boolean-sat/quadratic-sharing.md#do-quadratic-outputs-always-admit-an-optimal-one-layer-circuit) to shared XOR–AND circuits.
 
 Following [acceptance of #420](https://github.com/barriecooper/computational-representation-theory/issues/419#issuecomment-8119917647), [Issue 421](https://github.com/barriecooper/computational-representation-theory/issues/421) extends [radius choice](docs/mathematics/incidence/regular-pencils.md#which-fourier-radius-survives-noise) to [arbitrary lists and adaptive readings](docs/mathematics/incidence/regular-pencils.md#can-other-nodes-beat-the-fourier-grid).
 

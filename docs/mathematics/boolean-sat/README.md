@@ -1,5 +1,7 @@
 # Boolean circuits and bounded-interface SAT
 
+[Quadratic pairs](quadratic-sharing.md#when-can-a-pair-save-a-product) compares scalar prices, protected substitutions and locally replaceable products.
+
 [Six versus seven](quadratic-sharing.md#do-quadratic-outputs-always-admit-an-optimal-one-layer-circuit) gives the conventional circuits and source assessment.
 
 [Quadratic Boolean sharing](quadratic-sharing.md) studies the AND-only cost with free affine readout, including normalization of unrestricted chronological programs.

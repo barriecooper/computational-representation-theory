@@ -2,6 +2,8 @@
 
 [Statement index and pinned verification](../README.md) · [Topic exposition](../../docs/mathematics/boolean-sat/README.md)
 
+[Pair comparison](../../docs/mathematics/boolean-sat/quadratic-sharing.md#when-can-a-pair-save-a-product) · [adapted_complement](../CRT/Boolean/Quadratic/PairGeometry.lean) · [budget](../CRT/Boolean/Quadratic/PairCost.lean) · [rigid](../CRT/Boolean/Quadratic/Rigidity.lean) · [local_bound](../CRT/Boolean/Quadratic/PairRestriction.lean) · [circuit_comparison](../CRT/Boolean/Quadratic/PairFrontier.lean) · [Blocks.bounds](../CRT/Boolean/Quadratic/PairBlocks.lean)
+
 [Conventional optimum](../../docs/mathematics/boolean-sat/quadratic-sharing.md#do-quadratic-outputs-always-admit-an-optimal-one-layer-circuit) · [XAG.exact_iff](../CRT/Boolean/Quadratic/XAG.lean) · [XAG.coordinates](../CRT/Boolean/Quadratic/Transport.lean) · [XAG.circuit_gap and family](../CRT/Boolean/Quadratic/CircuitGap.lean)
 
 [Quadratic AND complexity and shared wedge covers](../../docs/mathematics/boolean-sat/quadratic-sharing.md) · [Proof modules](../CRT/Boolean/Quadratic)
