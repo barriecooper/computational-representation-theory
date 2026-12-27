@@ -51,6 +51,8 @@ private def observe415 {I S T L O C : Type} [DecidableEq I] [Fintype I] [Fintype
         a * (D+1) + if M.project x == t then colour x else D) (c+1)
   let factory ← IO.mkRef (prepareStage P Q M ids ts)
   let ds := direct M (measuredBank P M ids).1
+  let planRef ← IO.mkRef (fun route : Route => if route == .selected then
+    Prim.select Q M.roots ids ds else Q.traversal M.roots ids ts)
   let ledger := (Prim.audit Q M.roots ids ds).2
   let probes := (Q.discover M.roots ids ts).2.2
   let routes := if includeA then [Route.fresh,.cached,.selected] else [.cached,.selected]
@@ -79,8 +81,13 @@ private def observe415 {I S T L O C : Type} [DecidableEq I] [Fintype I] [Fintype
       let (t,m) := sample415 z price pack 2
       unless k == l && k == m do throw (IO.userError "scan invariant")
       let budget := (z.map fun s => Join.budget ds s.shape).getD 0
-      let fields := s!"{tag},{ids.length},{D},{name route},{rep},{probes},{ledger.entries},{ledger.comparisons},{ledger.cutCells},{ledger.tallyCells},{budget},{k},{x},{y},{t},{b-a},{w},{c-b},{check}"
-      let horizons := if route == .fresh then [1,3] else if full then [1,4,32,256,1024] else [1,4]
+      let pu ← IO.monoNanosNow
+      let f ← planRef.get
+      let links := ((f route).map Bags.links).getD 0
+      unless links+1 == ids.length do throw (IO.userError "missing tree")
+      let pv ← IO.monoNanosNow
+      let fields := s!"{tag},{ids.length},{D},{name route},{rep},{probes},{ledger.entries},{ledger.comparisons},{ledger.cutCells},{ledger.tallyCells},{budget},{k},{x},{y},{t},{pv-pu},{b-a},{w},{c-b},{check}"
+      let horizons := if route == .fresh then [1,4] else if full then [1,4,32,256,1024] else [1,4]
       for q in horizons do
         let u ← IO.monoNanosNow
         let cold ← start415 factory route
@@ -103,7 +110,7 @@ private def path415 (n : Nat) (reject full withA : Bool) : IO Unit := do
 /-- Quick smoke run or full local experiment. -/
 def main (args : List String) : IO Unit := do
   let full := args == ["full"]
-  IO.println "family,r,D,route,rep,ear,entries,comparisons,cut,tally,budget,scans,up,down,tie,setup_ns,w,warm_ns,warm_sum,q,batch_ns,batch_sum"
+  IO.println "family,r,D,route,rep,ear,entries,comparisons,cut,tally,budget,scans,up,down,tie,plan_ns,setup_ns,w,warm_ns,warm_sum,q,batch_ns,batch_sum"
   for n in (if full then [0,2,5] else [0]) do
     for d in (if full then [0,2,6] else [0]) do
       for second in [false,true] do
