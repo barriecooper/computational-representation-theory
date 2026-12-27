@@ -75,6 +75,10 @@ In the first row the floor 5e-10 gives 0.002. The second row misses a 1e-12 targ
 
 Independent 85-digit decimal Horner products and dense inverse sums agree within 1e-70 on the two scaled injections into the square of 1+X at the first radius and on an erased three-node product. These are sampled checks. The separate binary64 subtraction for the slope of that square gave absolute errors about 1.65e-7 at the floor and 7.75e-13 at 0.0001 on this host. Cancellation depends on the arithmetic and evaluation order. Neither value certifies a register noise budget.
 
+The initial two-node prediction omitted the hidden slope and incorrectly tied all distinct pairs at zero noise. [Review counterexample](https://github.com/barriecooper/computational-representation-theory/pull/420#issuecomment-8117520247) · [Corrected argument](../mathematics/incidence/regular-pencils.md#changing-the-uncertainty-or-placement)
+
+With unit radius and tail cap the script factors each witness numerically, evaluates both signed products, interpolates and checks analytic erasure within 1e-13 in binary64. For nodes 1 and i the slope costs 1.414214 without noise and 1.767767 at noise 0.25, exceeding the old predictions 1 and 1.353553. With second node −0.8+0.6i the noiseless slope costs 0.632456 and the constant 1, a non-antipodal tie. At −1 with noise 0.25 the losses are 1.25 and 0.25. These rounded checks supplement the exact Lean proof.
+
 ## Earlier multiplication and specialization checks
 
 Issue #275 checks actual complex truncated multiplication in Lean. The full

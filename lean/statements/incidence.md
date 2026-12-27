@@ -1000,7 +1000,7 @@ In `Incidence.BilinearTensor.Noisy`, the estimator sees only the labelled comple
 - [residual](../CRT/Algebraic/Deformation/Lifting/NoisyGrid.lean) and [registers, compensate, slots](../CRT/Algebraic/Deformation/Lifting/GridSlots.lean) connect the inverse rows to actual product registers.
 - [upper, minimax](../CRT/Algebraic/Deformation/Lifting/GridRisk.lean) give the decoder and exact information threshold. [aggregate and scaledBox](../CRT/Algebraic/Deformation/Lifting/GridNoise.lean) change the noise budget.
 - [turning](../CRT/Algebraic/Deformation/Lifting/RadiusSlope.lean), [crossing and strictChoice](../CRT/Algebraic/Deformation/Lifting/RadiusChoice.lean) give the positive-data rule. [design, binds, exactStrict and unitStrict](../CRT/Algebraic/Deformation/Lifting/RadiusBudget.lean) give the inclusive test, floor transition and strict endpoint comparisons.
-- [coincident, chordLoss and angular](../CRT/Algebraic/Deformation/Lifting/TwoNodes.lean) restrict equality for two nodes on a common circle with positive box noise.
+- [lineUpper, pairMinimax, exactPairTie, noisyPairTie and gridPair](../CRT/Algebraic/Deformation/Lifting/TwoNodes.lean) give the exact distinct-pair threshold on a common circle, both equality regimes and the grid specialisation. For repeated nodes see coincident. The earlier chordLoss omits the quadratic slope term and remains a lower bound.
 
 From the repository root in Bash, verify the simple audit radius 1/10000 by clearing the height denominator and evaluating both error branches. Expect true and 10001/1000000000000. The Python command also brackets the optimum.
 
@@ -1017,6 +1017,9 @@ open Incidence.BilinearTensor.Noisy
 #check design
 #check aggregate
 #check angular
+#check pairMinimax
+#check exactPairTie
+#check gridPair
 LEAN
 scripts/lean-dev exec lake env lean /tmp/reader419.lean
 python3 docs/mathematics/incidence/radius-check.py

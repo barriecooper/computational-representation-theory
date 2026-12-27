@@ -551,23 +551,38 @@ Growth alone does not specify a regime.
   characters lie on the sphere. Matching the box's maximum total squared
   energy gives identical risk. Keeping the same numerical radius as a
   per-reading bound gives a smaller effective error.
-* For two distinct nodes $u,v$ of modulus $r$, write $d=|u-v|$.
-  Linear interpolation has noise row sums $2r/d$ and $2/d$.
-  Subtracting the interpolant from a quadratic leaves its leading
-  coefficient times $(X-u)(X-v)$. Thus the exact risk is
+* For distinct nodes $u,v$ of modulus $r$, write $d=|u-v|$ and $s=u+v$.
+  From readings $y_u,y_v$ use the line with constant
+  $(u y_v-v y_u)/(u-v)$ and slope $(y_u-y_v)/(u-v)$.
+  In the absence of noise, subtract $C(X-u)(X-v)$ from
+  $p=A+BX+CX^2$ to get the interpolant
+  $(A-Cuv)+(B+Cs)X$. Thus the hidden quadratic affects **both**
+  coefficients. The noise row sums are $2r/d$ and $2/d$.
+  The exact minimax loss is
 
 ```math
-\max\{Hr^2+2r\delta/d,\ 2\delta/d\}.
+\max\{Hr^2+2r\delta/d,\ H|s|+2\delta/d\}.
 ```
 
-Indeed, for the constant obstruction add
-$\delta(2uv-(u+v)X)/(rd)$ to $H(X-u)(X-v)$.
-For the slope use $\delta(2X-u-v)/d$. Both have sample moduli
-$\delta$ and factor as required. Coincident nodes hide arbitrary
-multiples of $X-u$. Since $d^2+|u+v|^2=4r^2$, positive noise forces
-antipodes for equality with the grid. At zero noise every distinct
-pair ties. This compares information at fixed common radius. Under the
-same radius floor the strict inequality also excludes any non-antipodal
+To see sharpness, start with $H(X-u)(X-v)$. For the constant row add
+$\delta(2uv-sX)/(rd)$. For the slope row instead add
+$\lambda\delta(2X-s)/d$, where $\lambda=-s/|s|$ if $s\ne0$ and
+$\lambda=1$ otherwise. The slope perturbation points along $-Hs$
+when that is nonzero. Each construction has sample moduli $\delta$.
+Both signs factor into permitted inputs and admit erasure to identical
+data. Separate witnesses suffice for maximum-coordinate loss.
+Coincident nodes hide arbitrary multiples of $X-u$.
+
+Since $d^2+|s|^2=4r^2$, positive noise forces antipodes for equality
+with the grid. At zero noise the loss is $H\max(r^2,|s|)$.
+For positive $H$ a distinct pair ties exactly when $|s|\le r^2$.
+For zero $H$ and zero noise every distinct pair ties.
+For example at $r=H=1$ the nodes $1,i$ hide a slope of magnitude
+$\sqrt{2}$ even without noise. A bound using only linear slope
+perturbations misses this loss.
+
+This compares information at fixed common radius. With positive noise
+and the same radius floor, strictness also excludes any non-antipodal
 winner across feasible radii. No height classification of alternative
 readouts, unequal radii or higher-dimensional placement follows.
 
@@ -584,8 +599,8 @@ budget. Exact equality may remain unresolved by bisection.
 
 The [evidence log](../../evidence/README.md#noisy-fourier-design) separates
 exact comparisons, sampled products and machine arithmetic. Lean proves
-the fixed-radius, optimisation and transfer inequalities. The small-noise
-asymptotics, two-node interpolation upper bound and scalar work count
+the fixed-radius, optimisation and transfer results, including exact two-node risk.
+The small-noise asymptotics and scalar work count
 are paper deductions.
 
 ## Limits of optimal programs
