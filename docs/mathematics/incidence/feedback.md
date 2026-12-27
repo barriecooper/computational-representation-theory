@@ -867,6 +867,105 @@ python3 docs/mathematics/incidence/plan-check.py
 
 Expect `some (some 0, 8)`. The [oracle](plan-check.py) compares actual Lean choices with every small spanning tree in seven cases and checks five purchases against full assignments. With only labels 0 and 2 sharing a state and sizes 3,1,3 the unconstrained minimum is 6 while the sufficient minimum is 12. A triangle has deficit one. A refusal uses one of three budgeted tests. The three colour runs compare 6 against 4, 12 against 6 and 20 against 8.
 
+#### When does tree selection pay for itself?
+
+For a single purchase on the measured inputs, **prepare the concrete endpoints first**. Keep the ear tree unless there is evidence for changing it. For repeated tariffs, retain both the prepared rows and the chosen shape. Selection helped most on imbalanced, unpruned workloads at longer horizons. A smaller guaranteed budget alone cannot predict a faster purchase.
+
+**Hold everything except price fixed.** [prepareStage](../../../lean/CRT/Representations/Feedback/TariffStage.lean) closes over the runners, projection, base and concrete enumerations, root order, candidate lists, eligibility and owners. Its continuation accepts only a new storage tariff. Transition fees never change. Use the same state order and consume the whole returned function in every comparison.
+
+| Route | Retained at setup | Per query |
+| --- | --- | --- |
+| A · fresh | Ear traversal | Fresh concrete exploration, evaluation and decoding |
+| B · cached | Same ear traversal and measured concrete bank | Evaluate and decode from bank |
+| C · selected | Minimum-budget traversal and same kind of bank | Evaluate and decode from bank |
+
+A versus B isolates preparation. B versus C changes planning and the resulting tree. Rebuild after any other input change. Unchanged list lengths may justify retaining a shape but do not validate old representatives. The first-tie order of A and B agrees even with duplicate candidates. C may choose a different minimiser. [stagedPrice and stagedWinner](../../../lean/CRT/Representations/Feedback/TariffResult.lean) preserve outer structural failure, inner market refusal and the original charged optimum, with a legal function on success. No default solver changed.
+
+**Why can prices change the output but leave the work count alone?** At a join, filter the surviving right boundary list for each surviving left row. An empty list deletes the left occurrence. Any nonempty list gives a cheapest child. If the left root is absent from the right subtree, routing still exposes the same left row. Induction therefore preserves the entire ordered boundary, including multiplicities, and the products of surviving lengths actually scanned. [Join.stable](../../../lean/CRT/Representations/Feedback/TariffScan.lean) needs equal ordered lists at used labels and equal tests only on scanned links. This applies at every subtree. Visibility at every join suffices, even without complete disjointness. Distinctness remains a separate optimisation premise.
+
+[HiddenRoot.differs](../../../lean/CRT/Representations/Feedback/HiddenRoot.lean) repeats a root inside its child. Then the chosen child's bit becomes visible, giving two false versus two true entries and eventually eight versus six tests. On valid [forced paths](../../../lean/CRT/Representations/Feedback/TariffChange.lean) reversing a colour preference changes **every** representative under each of the three strategies while preserving the test count. Neither child minima nor total execution costs are invariant.
+
+**A decision rule.** Choose common units first. Write B and C for setup charges, b and c for pair counts, u for the charge per pair, and f and g for all other costs per query. For tariffs indexed by j, selection wins strictly when
+
+```math
+C-B < \sum_{j=1}^q \left(u(b-c)+f_j-g_j\right).
+```
+
+[amortise and cumulative](../../../lean/CRT/Representations/Feedback/TariffWork.lean) use the actual staged counts. Signed differences handle cheaper setup and negative savings. With constant total saving s and nonnegative premium Δ, a positive s first wins at floor(Δ/s)+1. Equality ties. A nonpositive saving never overcomes that premium. With cheaper setup, zero savings preserve its lead and negative savings lose it at or after equality. For a finite horizon use the strict inequality at that horizon. For uncertain costs compare an upper bound on the premium with a lower bound on cumulative savings, or vice versa to exclude a win. Overlapping intervals leave the choice open. Charge any profiling, alternative planning or counter collection needed to choose. An observed scan count from a previous tariff transfers directly. A rival's actual count is generally unknown without analysis or a trial.
+
+**What is counted?** Keep the [source ledger](#which-sufficient-tree-has-the-cheapest-pair-budget) and [ear costs](#can-the-base-runner-find-its-own-tree) separate. A and B pay ear recognition once, including base preparation, blocker queries and grafts. B and C have identical concrete preparation work, the same domain lists, local price inputs and target enumeration. Each prepares one concrete orbit per candidate occurrence. A repeats concrete searches for local checks, compatibility, pricing and every decoded target. Bank lookups and list filtering remain real work.
+
+[MatrixReads](../../../lean/CRT/Representations/Feedback/MatrixReads.lean) refines the strict folds. With r distinct labels, the planner constructs r² entries once, including diagonal padding. On a cut of size k against r−k remaining labels, the ordered maximum starts with one candidate and compares the other k(r−k)−1. Each comparison reads **two entire lists** of length r². Tally adds one list per link. For K comparisons, the measured cut and tally cells total
+
+```math
+r^2(2K+r-1).
+```
+
+This closed form uses the spanning cut sizes on paper. Lean proves the counted choice and decision, two full folds per comparison, the comparison bound and the tally recurrence. The matrix is local to setup. It is never queried by a staged tariff evaluation. The earlier square filters, visited-set membership, value construction and grafts are additional work.
+
+At evaluation, each row price scans base states and each owned lookup folds the cached list. Support filtering scans exactly the counted pairs. Each nonempty child choice list of length h takes h−1 bill comparisons, and the last root minimum has the same rule. Those lengths are fixed on repricing for protected roots, but chosen traces, endpoint list lengths and arithmetic costs can differ. Routing a requested label can visit a branch of depth r and reconstruct subtree sets. [consumed](../../../lean/CRT/Representations/Feedback/TariffWork.lean) proves the exact representative list and sum of chosen owner-list lengths for readback, excluding routing. The timings include that routing. No wall-time or bit-cost consequence follows from these source counts.
+
+**A deliberately simple prediction.** In [StopPayoff](../../../lean/CRT/Representations/Feedback/StopPayoff.lean) charge one unit per matrix cell read and one per actual pair test. All other operations have weight zero in this diagnostic. The last-position shared stop saves (r−2)D(D−1) tests per query. The proved crossover uses the measured cut plus tally cells as premium. For r=3 and D=2 this predicts query 28 (54 cells, two saved tests). Moving the singleton from last to second replaces one more expensive ear edge by a cheap one, saving exactly D(D−1) on this path. At three roots this captures all the pair savings. At larger sizes routing can erase the advantage of fewer tests.
+
+**Reader check.** Run from the repository root.
+
+```sh
+scripts/lean-dev exec lake build CRT.Representations.Feedback.StopPayoff
+cat >/tmp/reader415.lean <<'LEAN'
+import CRT.Representations.Feedback.StopPayoff
+open Incidence Incidence.ChargedRunner Incidence.Stop.Budget
+#eval [Route.cached, .selected].map fun route =>
+  let z := staged 0 0 route
+  [false,true].map fun reverse =>
+    (answer z (fun x => if reverse then 1-x.2.val else x.2.val)).map fun a =>
+      (a.1.map (fun p => ((p.1 (some (some 0))).2.val,p.2)),a.2)
+#eval (premium 0 0, delta 0 0)
+LEAN
+scripts/lean-dev exec lake env lean /tmp/reader415.lean
+```
+
+The first leaf and bill change from (0,0) to (1,2). The two ear queries both scan six pairs and the two selected queries both scan four. The last line reports (54,2).
+
+**Native observations.** [Observer](Payoff415.lean.in) · [launcher](payoff.sh) · [raw CSV](payoff.csv) · [oracle and summaries](payoff-check.py). The measured [revision](https://github.com/barriecooper/computational-representation-theory/tree/372c1e79be3fafd75cc63439b02eb03debfcc861) predates the additional result and example proofs and this report. No observer or measured implementation changed afterwards.
+
+```sh
+bash docs/mathematics/incidence/payoff.sh quick >/tmp/quick.csv
+python3 docs/mathematics/incidence/payoff-check.py /tmp/quick.csv
+bash docs/mathematics/incidence/payoff.sh full >/tmp/full.csv
+python3 docs/mathematics/incidence/payoff-check.py /tmp/full.csv
+python3 docs/mathematics/incidence/payoff-check.py docs/mathematics/incidence/payoff.csv
+```
+
+The launcher builds a temporary executable target using the pinned project and existing Lake artifacts. The first native build may take several minutes. The retained full run followed the quick build using `lean/.lake/build/bin/payoff full`. Linux 6.18.64 x86-64, AMD EPYC 9V74, two-CPU quota, Lean 4.36.0, Lake native defaults, single sequential observer. The full process took 141.54 seconds. No censoring or timeouts. No builds or startup are in the monotonic nanosecond intervals. This was a shared cloud machine without CPU affinity or isolation.
+
+Quick uses two repetitions and horizons 1 and 4. Full uses six repetitions, rotating the first route, with a three-query warm-up per route. Each repetition times a fresh setup, a retained-stage loop (64 queries, three for A), then separate planner diagnostics and independent setup-plus-evaluation batches at 1, 4, 32, 256 and 1024 queries. A stops at four and runs only on small instances because of repeated saturation. The direct public calls automatic and planned cross-check the reversed tariff outside timing wherever A runs. The setup factory is read through an IO reference behind a non-inlined boundary for every cold batch. Cold means an unretained stage in a warm process. Fixed input data and the executable remain resident. Horizons run in increasing order, so drift remains possible.
+
+Queries cycle through colour cost, reversed colour cost and zero cost. Every success folds all targets into an integer encoding bill and colours, reserving a digit for projection errors. Structural failure and refusal have different codes. The checksum adds each code and scan count. The Python oracle enumerates assignments up to 4096 independent choices, enforces each terminal write, checks prices and projection digits and uses separability for larger shared stops. It checks sums against the individually observed tariff cycle. The checksum is a consumption guard, not an injective encoding of the sequence. The additional output arithmetic is included equally by design. The shared-stop representatives are written in terminal then root order. Forced paths list roots, common terminals, then gap terminals. The refusal variant fixes the first two roots to opposite colours.
+
+Each CSV row is one cold batch. Fields through warm_sum repeat across horizons of a repetition and are counted **once** there. The ear probes and selected ledger on every row are untimed diagnostics for both possible setups, not costs of every route. plan_ns isolates traversal or selection with the concrete bank already available, including a link count check. It is a separate sample, not a summand to add to setup_ns. The table gives medians ± median absolute deviation in microseconds, rounded. Warm is per query. Batch columns include setup and complete readback.
+
+| Case | Route | Scans | Setup | Warm | One query | 1024 queries |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Last 3,2 | A | 6 | 36 ± 2 | 9126 ± 249 | 8794 ± 644 | — |
+| Last 3,2 | B | 6 | 190 ± 23 | 10.6 ± 1.5 | 192 ± 18 | 10957 ± 577 |
+| Last 3,2 | C | 4 | 203 ± 4 | 10.0 ± 1.1 | 194 ± 6 | 10262 ± 387 |
+| Last 5,4 | B | 52 | 3839 ± 193 | 53.8 ± 2.4 | 3899 ± 333 | 59729 ± 1244 |
+| Last 5,4 | C | 16 | 3976 ± 164 | 39.0 ± 2.5 | 4527 ± 143 | 42286 ± 621 |
+| Last 8,8 | B | 392 | 95225 ± 2315 | 413 ± 25 | 97172 ± 5904 | 506273 ± 13363 |
+| Last 8,8 | C | 56 | 99488 ± 3361 | 146 ± 4 | 97192 ± 2939 | 263573 ± 10080 |
+| Path 5 | B | 16 | 29522 ± 828 | 84.9 ± 5.2 | 31547 ± 2126 | 115298 ± 5397 |
+| Path 5 | C | 16 | 30894 ± 1155 | 83.3 ± 5.1 | 31337 ± 2142 | 115745 ± 4213 |
+| Refusal 5 | B | 1 | 23781 ± 583 | 26.2 ± 0.9 | 23826 ± 338 | 53732 ± 1615 |
+| Refusal 5 | C | 11 | 24847 ± 1488 | 46.5 ± 2.8 | 25068 ± 1662 | 78858 ± 6211 |
+
+**How predictive was the counter rule?** For the nine last-position cells crossing r=3,5,8 with D=2,4,8, C had the lower batch median in 3, 4, 4, 9 and 9 cells respectively across increasing horizons. The model predicted 1, 1, 6, 8 and 9. It matched 35 of 45 strict signs. At 8,2 it predicts query 859, yet C already has the lower median at 256. At 8,8 it predicts 31, yet C is slower at 32. Order matters near parity. At 8,8 the one-shot medians in B-first repetitions were 95.1 versus 99.5 ms for B and C. In C-first repetitions they were 107.2 versus 95.9 ms. Treat small differences as unresolved. Moving the cheap label second at 8,8 cuts B from 392 to 336 tests, but the warm median rises from 413 to 467 µs. The observed difference does not establish a unique cause.
+
+**Decision.** In the 3,2 last case the one-shot median falls about 46-fold from A to B. C adds no clear one-shot improvement over B. On 8,8 at 1024 queries C roughly halves B's batch time. Use B for one-offs or forced paths, and consider C for many repricings with severe imbalance and little pruning. On five-root refusal both budgets are eleven, yet opposite traversal directions encounter the contradiction at different times. A lower budget guarantee cannot replace an estimate of pruning.
+
+As an optimistic sensitivity calculation, subtract C's entire isolated planner median from its cold median, keeping B unchanged. This changes the one-query win count from three to eight of nine. It gives no additional wins at 256 or 1024. It is a what-if estimate, not a timing bound. At 8,2 planning costs about 1.83 ms of C's 3.42 ms setup, while at 8,8 it costs 1.63 ms of 99.49 ms. Even eliminating all planning leaves the latter setup expensive. Prioritise indexed data access for the full-list matrix reads and endpoint preparation before maintaining incremental cut maxima. Preserve deterministic ties and measure again on the intended workload. No general timing crossover follows.
+
+This separates access-path selection in the sense of Selinger et al. (1979) from reuse of prepared data and fixed-support min-sum evaluation on an acyclic join. The charged witness, deterministic traversal and concrete cost observations here concern these implementations.
+
 ### When must the choice be linear?
 
 For total linear generators and fixed per-letter fees, the [linear comparison](../../../lean/CRT/Representations/Feedback/LinearLift.lean) uses the stable kernel $K$ of all future readouts. The exact sequence is

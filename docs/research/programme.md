@@ -1,6 +1,8 @@
 # Mathematical research programme
 
-[Cached tree optimisation](../mathematics/incidence/feedback.md#which-sufficient-tree-has-the-cheapest-pair-budget) preserves every fixed traversal scan and minimises the sufficient pair budget. A shared stop gives an unbounded actual scan ratio. Can incremental cut maxima avoid rescanning the entire matrix while preserving deterministic ties?
+[Tariff reuse](../mathematics/incidence/feedback.md#when-does-tree-selection-pay-for-itself) preserves scans on a fixed tree. Which indexed representations reduce preparation and lookup costs without changing the selected tree, first ties or decoded function?
+
+[Cached tree optimisation](../mathematics/incidence/feedback.md#which-sufficient-tree-has-the-cheapest-pair-budget) preserves every fixed traversal scan and minimises the sufficient pair budget. A shared stop gives an unbounded actual scan ratio.
 
 [Automatic tree discovery](../mathematics/incidence/feedback.md#can-the-base-runner-find-its-own-tree) separates base recognition from concrete purchase.
 

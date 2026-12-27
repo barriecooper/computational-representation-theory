@@ -1025,6 +1025,14 @@ open Incidence.Join Incidence.Join.Controls
 #check Incidence.ChargedRunner.purchased
 ```
 
+## Repeated tariff queries
+
+[Decision rule and native observations](../../docs/mathematics/incidence/feedback.md#when-does-tree-selection-pay-for-itself)
+
+- [Join.stable](../CRT/Representations/Feedback/TariffScan.lean) preserves visible boundaries and actual tests. [HiddenRoot.differs](../CRT/Representations/Feedback/HiddenRoot.lean) shows why visibility matters.
+- [ChargedRunner.prepareStage and sameScans](../CRT/Representations/Feedback/TariffStage.lean) feed [stagedPrice and stagedWinner](../CRT/Representations/Feedback/TariffResult.lean). [SharedPath.switchColour](../CRT/Representations/Feedback/TariffChange.lean) changes every output.
+- [Prim.audit_eq](../CRT/Representations/Feedback/MatrixReads.lean) counts planning comparisons. [consumed, amortise and cumulative](../CRT/Representations/Feedback/TariffWork.lean) separate readback and repeated costs. [Stop.Budget.crossover](../CRT/Representations/Feedback/StopPayoff.lean) gives a two-counter threshold.
+
 ## Optimal sufficient trees
 
 [Reader example, hypotheses and work ledger](../../docs/mathematics/incidence/feedback.md#which-sufficient-tree-has-the-cheapest-pair-budget)
