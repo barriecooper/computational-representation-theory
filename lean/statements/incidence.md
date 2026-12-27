@@ -941,11 +941,13 @@ uses namespace `PaddedFork`.
 * [BranchAction](../CRT/Algebraic/Deformation/Lifting/BranchAction.lean) gives `Diagram`, `rep`, `twice` and `dimension`. Apply [RadicalAction](../CRT/Algebraic/Deformation/Lifting/RadicalAction.lean) for products and characters. [BranchCommute](../CRT/Algebraic/Deformation/Lifting/BranchCommute.lean) proves `indecomposable` for the connected single action via commuting idempotents.
 * [BranchCuts](../CRT/Algebraic/Deformation/Lifting/BranchCuts.lean) supplies the star and forest tests. [BranchMinors](../CRT/Algebraic/Deformation/Lifting/BranchMinors.lean) gives `pickValue`, `locus`, `flatIff` and `lineIff`. Only the unrestricted support conclusion needs square exclusion. [BranchHilbert](../CRT/Algebraic/Deformation/Lifting/BranchHilbert.lean) gives `starBound` for any injection of supported words of degree three plus k. [BranchLine](../CRT/Algebraic/Deformation/Lifting/BranchLine.lean) specializes to `lineBound`.
 * [BranchPotential](../CRT/Algebraic/Deformation/Lifting/BranchPotential.lean) proves `balancedIff`, `primitive` and `allIff`. [BranchShear](../CRT/Algebraic/Deformation/Lifting/BranchShear.lean) supplies `diagonalForm`. [BranchBudget](../CRT/Algebraic/Deformation/Lifting/BranchBudget.lean) compiles `frames` and proves `minimum` and `forestMinimum`. [BranchTable](../CRT/Algebraic/Deformation/Lifting/BranchTable.lean) connects `Peel` to `tableMinimum`. [BranchFold](../CRT/Algebraic/Deformation/Lifting/BranchFold.lean) gives `Fold.minimumOfFold` with a supplied forest and vertex retraction.
+* [The matched control](../../docs/mathematics/incidence/regular-pencils.md#can-the-separate-edge-survive) is decided by [Matched.pathMinimum and Matched.cycleMinimum](../CRT/Algebraic/Deformation/Lifting/BranchMatched.lean). Both full lists cost eight. The same file proves `noFold` and `nine`. [Port.coupled and moving](../CRT/Algebraic/Deformation/Lifting/BranchCoupling.lean) track the auxiliary pulse and outer limit. [forestDeletion, restore and Fold.active](../CRT/Algebraic/Deformation/Lifting/BranchDeletion.lean) give the fallback and its marked limitation. [grow and sproutMinimum](../CRT/Algebraic/Deformation/Lifting/BranchLeaf.lean) attach a leaf to a doubled list and specialize to full folded presentations. The peeling and component counts are paper deductions.
 * The image and kernel description, graph reconstruction without labels, converse peeling argument, exact counts, cycle presentation of the linear relations and spanning tree recipe for folds are paper arguments. The reader check below returns `[2, 3, 5, 7, 11]` for the branching example.
 
 ```lean
 import CRT.Algebraic.Deformation.Lifting.BranchTable
-import CRT.Algebraic.Deformation.Lifting.BranchFold
+import CRT.Algebraic.Deformation.Lifting.BranchMatched
+import CRT.Algebraic.Deformation.Lifting.BranchLeaf
 import CRT.Algebraic.Deformation.Lifting.BranchLine
 open Incidence.BilinearTensor.Branch
 
@@ -953,6 +955,8 @@ open Incidence.BilinearTensor.Branch
 #check tableMinimum
 #check forestMinimum
 #check Fold.minimumOfFold
+#check Matched.cycleMinimum
+#check sproutMinimum
 #check starBound
 
 -- Read the five differences back from the displayed primitive.

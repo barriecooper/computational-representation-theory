@@ -757,6 +757,8 @@ separates these implications from the unconditional cost results.
 
 ### Primary actions and graded minors
 
+[Issue #429](https://github.com/barriecooper/computational-representation-theory/issues/429) adds the [matched path and disconnected cycle](../mathematics/incidence/regular-pencils.md#can-the-separate-edge-survive) suggested by Dot via the researcher. The same replay below gives 19, 25, 31 in degrees 3–5 for both full lists. Intersection degrees are 1,1,2,2,2,2 versus 0,2,2,2,2,2,2. It checks potential ranks and individual loads, deletion, leaf shear and simultaneous frame identities at eight and ten vertices. Outer samples are 1, −2 and the imaginary unit, inner samples 1 and the imaginary unit. Lean proves the limits and both minima at eight vertices.
+
 [Issue #427](https://github.com/barriecooper/computational-representation-theory/issues/427) extends this to [branching actions](../mathematics/incidence/regular-pencils.md#from-marked-minors-to-minimum-cost). See the [Lean and paper split](../../lean/statements/incidence.md#from-lines-to-limits). Run `python docs/mathematics/incidence/branch-check.py` with SymPy 1.14 and assertions enabled. The [script](../mathematics/incidence/branch-check.py) collects signed terms of all doubled minors and eliminates their degree-three and degree-four multiples over the rationals. Repeated indices give zero and reordering changes only sign. It compares the recovered endpoint sets including leaves and isolates, integrates ones and basis data, and checks doubled diagonal conjugation and source identification at 1, −2 and the imaginary unit.
 
 | Graph | Vertices | Full H3 | Full H4 |
