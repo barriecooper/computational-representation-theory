@@ -575,6 +575,8 @@ public import CRT.Algebraic.Deformation.Lifting.BranchShear
 public import CRT.Algebraic.Deformation.Lifting.BranchBudget
 public import CRT.Algebraic.Deformation.Lifting.BranchTable
 public import CRT.Algebraic.Deformation.Lifting.BranchFold
+public import CRT.Algebraic.Deformation.Lifting.BranchMatched
+public import CRT.Algebraic.Deformation.Lifting.BranchLeaf
 public import CRT.Algebraic.Deformation.Lifting.ModuleReflection
 public import CRT.Algebraic.Deformation.Lifting.FourierLimit
 public import CRT.Algebraic.Deformation.Lifting.OptimalFourier

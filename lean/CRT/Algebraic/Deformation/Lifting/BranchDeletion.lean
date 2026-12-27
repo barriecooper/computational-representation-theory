@@ -81,4 +81,27 @@ theorem deletion (G : Diagram t m) (F : Diagram t n) (forest : Forest F)
     y l 0 • (1 : Sq t) + arrows F (edges (y l)) + _
   rw [scalar,split,add_assoc]
 
+/-- Keep the left summand of an arbitrary partition of the edge labels.
+No vertex is removed, even if it becomes isolated. -/
+def retain (G : Diagram t m) (e : (Fin n ⊕ Fin r) ≃ Fin m) : Diagram t n where
+  src i := G.src (e (.inl i))
+  dst i := G.dst (e (.inl i))
+  apart _ _ := G.apart _ _
+  simple _ _ a d := Sum.inl.inj (e.injective (G.simple _ _ a d))
+
+/-- Delete the right summand and integrate the remaining forest. No output
+restriction or hand-supplied matrix decomposition is required. -/
+theorem forestDeletion (G : Diagram t m) (e : (Fin n ⊕ Fin r) ≃ Fin m)
+    (h : Forest (retain G e)) (x : Fin k → Fin (m+1) → ℂ) :
+    (fun l => (twice G).act (x l)) ∈ budget true (t+t) k (t+r) := by
+  let y : Fin k → Fin (n+1) → ℂ := fun l =>
+    Fin.cons (α := fun _ => ℂ) (x l 0) (fun i => edges (x l) (e (.inl i)))
+  apply deletion G (retain G e) h x y (fun i => G.src (e (.inr i)))
+    (fun i => G.dst (e (.inr i))) (fun l i => edges (x l) (e (.inr i))) (fun _ => rfl)
+  intro l
+  let f := fun i => single (G.dst i) (G.src i) (edges (x l) i)
+  change (∑ i, f i) = _
+  rw [← Equiv.sum_comp e f,Fintype.sum_sum_type]
+  simp [f,arrows,retain,edges,y]
+
 end Incidence.BilinearTensor.Branch

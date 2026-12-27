@@ -168,6 +168,16 @@ def matched(r):
         scale = eye(t)
         scale[i, i], scale[j, j] = z, S.One/z
         right = shear*scale
+        # Second route. Start with the repaired cycle plus isolated i.
+        # Give j an independent diagonal, then extract its offset at ji.
+        edge = arrows(t, [(i, j)], [1])
+        for d, *x in eye(t).tolist():
+            a = d*eye(t)+arrows(t, target, x)
+            offset = zeros(t)
+            offset[j, j] = z*x[-1]
+            before = a-x[-1]*edge+offset
+            after = (eye(t)-edge/z)*before*(eye(t)+edge/z)
+            assert (after-a-offset).expand() == zeros(t)
         for w in (1, I):
             frame = right.inv()*(eye(t)+b/w)
             inv = (eye(t)-b/w)*right
