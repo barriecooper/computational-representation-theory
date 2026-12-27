@@ -80,21 +80,25 @@ function trial(name, sites, caps, path, signed = true) {
   check(le(bias,c) && eq(sq(sub(c,bias)),variance), 'decoder support');
   console.log(name, n, Q(c).join('/') + ' r');
 }
-const old = [[0,2,div(1,2)],[1,4,-1],[2,2,div(1,2)]];
-const endpoint = [[2,8,div(1,4)]];
-// 28 r < 1 for delta=1/10. The unused slope and curvature bounds
-// may be enlarged to one since the corresponding residual gains vanish.
-trial('former',old,[28,28,28,28,28],[1,-4,2,0]);
-trial('fixed',endpoint,[0,0,28,28,28],[0,0,div(1,4),0]);
-trial('transition',old,[1,4,28,28,28],[1,-4,2,0]);
-trial('linear',[[div(1,2),4,div(-4,15)],[2,4,div(4,15)]],
-  [1,div(8,9),28,28,28],[div(-7,9),div(-8,9),div(8,9),0]);
-trial('intercept',[[div(9,10),40,div(-100,99)],[2,18,div(5,11)]],
-  [div(41,121),4,28,28,28],[div(41,121),div(-360,121),div(200,121),0]);
-trial('signed ceiling',endpoint,[0,0,1,1,div(1,2)],[0,0,div(1,4),0]);
-trial('forward ceiling',[[2,8,div(1,8)]],[0,0,1,1,div(1,2)],
-  [0,0,div(3,8),div(-1,8)],false);
-// A larger slope than the two-site optimum still hides on the old design.
-const bad = [div(-7,9),div(-8,9),div(9,10),0];
-check(le(add(...old.map(([y,m]) => mul(m,sq(gates(0,y,1,bad))))),8),'old slack');
-check(!le(abs(-4),div(8,9)), 'former slope drift excluded');
+module.exports = {check,Q,add,mul,div,sub,abs,sq,eq,le,gates};
+
+if (require.main === module) {
+  const old = [[0,2,div(1,2)],[1,4,-1],[2,2,div(1,2)]];
+  const endpoint = [[2,8,div(1,4)]];
+  // 28 r < 1 for delta=1/10. The unused slope and curvature bounds
+  // may be enlarged to one since the corresponding residual gains vanish.
+  trial('former',old,[28,28,28,28,28],[1,-4,2,0]);
+  trial('fixed',endpoint,[0,0,28,28,28],[0,0,div(1,4),0]);
+  trial('transition',old,[1,4,28,28,28],[1,-4,2,0]);
+  trial('linear',[[div(1,2),4,div(-4,15)],[2,4,div(4,15)]],
+    [1,div(8,9),28,28,28],[div(-7,9),div(-8,9),div(8,9),0]);
+  trial('intercept',[[div(9,10),40,div(-100,99)],[2,18,div(5,11)]],
+    [div(41,121),4,28,28,28],[div(41,121),div(-360,121),div(200,121),0]);
+  trial('signed ceiling',endpoint,[0,0,1,1,div(1,2)],[0,0,div(1,4),0]);
+  trial('forward ceiling',[[2,8,div(1,8)]],[0,0,1,1,div(1,2)],
+    [0,0,div(3,8),div(-1,8)],false);
+  // A larger slope than the two-site optimum still hides on the old design.
+  const bad = [div(-7,9),div(-8,9),div(9,10),0];
+  check(le(add(...old.map(([y,m]) => mul(m,sq(gates(0,y,1,bad))))),8),'old slack');
+  check(!le(abs(-4),div(8,9)), 'former slope drift excluded');
+}
