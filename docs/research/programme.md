@@ -1,6 +1,8 @@
 # Mathematical research programme
 
-[Automatic tree discovery](../mathematics/incidence/feedback.md#can-the-base-runner-find-its-own-tree) separates base recognition from concrete purchase. Can the cached candidate pass preserve the direct root solver’s pair bound and eliminate repeated saturations?
+[Cached tree optimisation](../mathematics/incidence/feedback.md#which-sufficient-tree-has-the-cheapest-pair-budget) preserves every fixed traversal scan and minimises the sufficient pair budget. A shared stop gives an unbounded actual scan ratio. Can incremental cut maxima avoid rescanning the entire matrix while preserving deterministic ties?
+
+[Automatic tree discovery](../mathematics/incidence/feedback.md#can-the-base-runner-find-its-own-tree) separates base recognition from concrete purchase.
 
 The [sparse support criterion](../mathematics/incidence/feedback.md#which-overlap-tests-can-we-drop) separates required agreement from graph density. Can low-width supports be recognised without first enumerating all candidate graphs?
 

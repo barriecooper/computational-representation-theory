@@ -1025,6 +1025,15 @@ open Incidence.Join Incidence.Join.Controls
 #check Incidence.ChargedRunner.purchased
 ```
 
+## Optimal sufficient trees
+
+[Reader example, hypotheses and work ledger](../../docs/mathematics/incidence/feedback.md#which-sufficient-tree-has-the-cheapest-pair-budget)
+
+- [Prim.exchange](../CRT/Representations/Feedback/CutExchange.lean) and [optimal](../CRT/Representations/Feedback/Prim.lean) compare every spanning schedule. [comparePlan and selected](../CRT/Representations/Feedback/SelectTree.lean) minimise deficit and, on success, the [pair budget](../CRT/Representations/Feedback/PairBudget.lean).
+- [Cache.evaluated](../CRT/Representations/Feedback/RowRun.lean) preserves exact traces and counts through row preparation. [planned, unsupported, refusal, winnerPlanned and priceBags](../CRT/Representations/Feedback/PlannedPurchase.lean) transfer to the original charged market.
+- [passes and attained](../CRT/Representations/Feedback/PlanWork.lean) bound planning rounds and certify unpruned runs. [stable and reuse](../CRT/Representations/Feedback/Replan.lean) give conditions for keeping a plan.
+- [Stop.Budget.rivals, saving and unbounded](../CRT/Representations/Feedback/ScanGap.lean) compare the implemented ear path to optimal actual scans on the common-stop family.
+
 ## Automatic tree discovery
 
 [Method, ledger and replay](../../docs/mathematics/incidence/feedback.md#can-the-base-runner-find-its-own-tree)

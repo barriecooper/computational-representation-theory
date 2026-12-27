@@ -1,5 +1,7 @@
 # Evidence index
 
+[Optimal tree budgets](../mathematics/incidence/feedback.md#which-sufficient-tree-has-the-cheapest-pair-budget) · Build ScanGap and Replan, then run `python3 docs/mathematics/incidence/plan-check.py` from the repository root with Python 3.10+ for exhaustive tree and purchase comparisons.
+
 [Ear recognition and purchases](../mathematics/incidence/feedback.md#can-the-base-runner-find-its-own-tree) · Build PathPurchase and RingRefusal then run `python3 docs/mathematics/incidence/ear-check.py` with Python 3.10+ for exhaustive four-label tree comparisons and concrete price checks.
 
 [Fibre cuts and shared-stop width](../mathematics/incidence/feedback.md#which-overlap-tests-can-we-drop) · After building StopWidth run `python docs/mathematics/incidence/support-check.py` to check the graph prediction and 256 purchases.

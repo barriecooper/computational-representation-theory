@@ -788,7 +788,7 @@ Each new fibre vertex adds a component exactly when its parent is absent from th
 
 - Preparation makes r measured saturations. For a carrier of size X, allow A(X) = O((X+1)^4 (L+1)) for X rounds, X targets, up to XL predecessor-letter checks and linear finite-set operations. The bank costs O(r(1+A(B))).
 - At m remaining labels allocate m² proposals and try at most m². Each actual nondiagonal probe constructs a list of mt possible blockers even if its first entry suffices. Checking one uses at most three incidence reads. Each read filters the cached bank of **r** entries, with finite-set membership up to B, maps labels and scans for membership. Deletion filters m labels. The measured count P is at most r³ including the last failed round. The verified rectangle allowance is at most 3r⁴t reads. Thus after preparation allow O(r³ + P(1+rt(1+r(B+1)))) work. Small P alone does not eliminate list construction.
-- The trace has at most r deletions. Reconstruction walks the current binary shape once per graft, O(r²) total, using structural recursion without membership searches. Optional linksOf scans at most the shape per query. The solver uses the shape directly.
+- The trace has at most r deletions. Reconstruction walks the current binary shape once per graft, O(r²) total, using structural recursion without membership searches. Optional linksOf can recompute subtree roots along a spine. Allow quadratic work per query without caching. The solver uses the shape directly.
 - At most rd initial root rows are filtered. At most (r−1)d² actual pair tests are proved for nonempty input. This direct route avoids products but uses SectionSolve's uncached **concrete** orbits. Allow O((S+1)A(S)+(S+1)²) per compatibility call (the second orbit can recur per first endpoint), including a local self-check per candidate. Price up to rd surviving rows by scanning B states, allowing O(A(S)+N(S+1)+1) per owned lookup including a membership scan per concrete entry. Selecting child minima costs linear work per scanned list and final selection at most d entries. As in the cyclic solver, allow O((r+1)^4) per trace access for repeated subtree-set construction. A conservative aggregate for purchase is O((1+rd+rd²)((S+1)A(S)+(S+1)²+(r+1)^4) + (rd+1)B(A(S)+N(S+1)+1+(r+1)^4)), including reading the function at all B states. These are source estimates, with no bit or runtime claim. Input proofs and optional independent certificate checks are separate.
 
 **A forced path.** [SharedPath](../../../lean/CRT/Representations/Feedback/SharedPath.lean) has r=n+3 roots, r common terminals and one terminal per consecutive pair. A letter names a terminal. Incident roots transmit their bit there for fee one, all other steps reject. Both colours survive. Each true representative costs one. Assigning a different payer to each common terminal makes the union of owner stars complete. [Every valid layout for these tests](../../../lean/CRT/Representations/Feedback/ForcedPath.lean) generates a full 2^r product. This is a bad valid payer choice. Assigning all common terminals to one root would already avoid that clique.
@@ -811,6 +811,61 @@ python3 docs/mathematics/incidence/ear-check.py
 ```
 
 Expect `(3, 5)`, `some (some 0)` and `[0, 1, 2]`. The [independent oracle](ear-check.py) compares actual links with all sixteen four-label trees, checks residual blockers, and enumerates binary root assignments to verify purchases including ties and empty domains.
+
+#### Which sufficient tree has the cheapest pair budget?
+
+Suppose three roots reach one stop. The first two roots each offer ten distinct choices and the last offers one. Testing the first two against each other already costs 100 comparisons if all survive. Connecting both to the last root costs just 20 in total. The following optimisation works even when a cheap edge cannot safely replace an expensive one.
+
+**Choose a tree.** At label $i$ let $R_i$ be the base orbit and $n_i$ the number of surviving occurrences after checking projection, eligibility and agreement within a row. [Select](../../../lean/CRT/Representations/Feedback/SelectTree.lean) lexicographically maximises
+
+```math
+\left(\sum_{ij\in E}|R_i\cap R_j|,\quad -\sum_{ij\in E}n_i n_j\right).
+```
+
+Lean reverses the second order directly. Both stored numbers are natural. A zero domain makes every incident product zero. The input order breaks ties, with the first label as root. Empty input returns structural failure, a singleton needs no tests, equal regions keep their separate labels and zero intersections allow disconnected groups to be joined. Finite sums count each base state once even if the list used for ear replay repeats states.
+
+This applies [Prim's cut rule](https://doi.org/10.1002/j.1538-7305.1957.tb01515.x) to the maximum-weight join-tree criterion above. In database terms the local rows behave like relations joined on shared endpoints. Yannakakis (*Algorithms for Acyclic Database Schemes*, 1981) studies acyclic join evaluation. Here the objective belongs specifically to the nested scans of the priced one-way message solver. It charges initial domain products even when pruning intervenes.
+
+**Why every competitor is covered.** [Prim.optimal](../../../lean/CRT/Representations/Feedback/Prim.lean) works for any symmetric pair of weights. Ground the visited vertices at false. The remaining competitor edges must force all Boolean colours false by equality along edges. For a new vertex pick an inclusion-minimal subset forcing it false. This subset crosses the cut, since otherwise the outside could be coloured true. Delete one such crossing. Minimality supplies a colouring satisfying the remaining subset with the new vertex true, hence violating the deleted equality. If grounding the new vertex still allowed a violation, XOR the two colourings. This restores the equality while keeping the new vertex true, a contradiction. Thus [exchange](../../../lean/CRT/Representations/Feedback/CutExchange.lean) consumes one competitor edge per graft. Its orientation is immaterial. Each chosen edge is at least as good, and the competitor has exactly enough edges. The minimal subset is used only in the proof.
+
+The [boundary sum](../../../lean/CRT/Representations/Feedback/PairBudget.lean) computes both totals on the actual shape. Distinct labels keep the two child edge sets disjoint and the new edge fresh. The primary deficit from the fibre target is the minimum possible sum of excess component counts. Zero is equivalent to uniform sufficiency by the earlier forest identity. A positive deficit leaves some fibre disconnected, so the chosen tree alone gives no universal guarantee. A particular market might still have a section. To recover the earlier local obstruction call `discover` separately, paying its full ledger again, including base preparation.
+
+**Buy from the same rows.** [planned](../../../lean/CRT/Representations/Feedback/PlannedPurchase.lean) takes the runners, market and label list. Use a finite label enumeration (obtainable as `Fintype.ofList ids a.base.listed` under Ready). Ready also requires distinct complete labels, a charge-preserving projection, full concrete and base enumerations and reaching owners. Its base-state list is needed for comparison with discovery. No layout or bag product enters the computation.
+
+[RowRun](../../../lean/CRT/Representations/Feedback/RowRun.lean) embeds every surviving start into its prepared endpoint list. It commutes with filtering, first minimum, trace merging, owner pricing and final lookup. The whole ordered run is preserved, including duplicates, ties and actual test count for a fixed shape. Outer none agrees with ear failure. Inside success, none excludes every allowed section. A returned function obeys the charged laws, eligibility and listed-start restrictions and minimises the original storage sum. Different traversals and valid owners can select different minimisers with the same optional bill. The selected budget is minimal over **all** sufficient spanning schedules, including the ear result. Actual tests can fall below budget. There is no optimality claim for pruned scans, storage across different markets, reconstruction time or other algorithms.
+
+**Source ledger.** Use the unit costs and saturation bound above. Write $K$ for listed starts, $H$ for surviving occurrences, $P$ for the selected budget and $p$ for actual tests. [PlanWork](../../../lean/CRT/Representations/Feedback/PlanWork.lean) verifies cut-filter and graft bounds and the unpruned equality. The following expansions are paper upper bounds for strict evaluation with shared let-bound data.
+
+- The counted banks make $r$ base and $K$ concrete preparations even if recognition fails. Allow $O(r(1+A(B))+K(1+A(S)+N(S+1)+N^2))$ for saturations, filtering the concrete enumeration, eligibility and self-tests. Equality and projection are unit operations. Stored endpoint lists contain at most $HN$ entries after filtering.
+- The counted matrix stores $r^2$ ordered entries including diagonal padding. Each reads two domains by linear bank scans and counts lengths. For each of B states, reading a fibre filters r cached regions with linear finite-set membership, maps labels and scans the list. Allow $O((r+1)^2(1+r+d+B(r+1)(B+1)))$ including the target, which repeats fibre reads for each state and label.
+- At most $r-1$ nonempty-input rounds each allocate and filter the full square, with two linear visited-set tests per entry. First argmax folds once over retained pairs, making at most one comparison and two value reads per entry. Each read folds over the entire matrix, comparing both labels. Allow $O((r+1)^5)$ for this simple representation. Each graft visits the current shape once. The final tally visits each join once with up to linear root walks and one matrix read. Together these add $O((r+1)^3)$. The optional relation query linksOf is absent.
+- On success fetch r domains in quadratic time. Price H rows over B states with at most N entries per owned lookup. Allow $O((H+1)(B+1)(N+1))$. Pair tests scan at most two nested endpoint lists, after routing both traces. Allow $O((H+p+1)((N+1)^2+(r+1)^4))$ including repeated subtree sets, boundary walks, list lengths, child minima, merges and final selection. Each surviving boundary list is bounded by its initial domain and each right input is nonempty or causes immediate pruning. A conservative allowance for repeated left lists even with empty children is an additional $O(r(d+1))$. Reading all B outputs adds $O(B((r+1)^4+N+1))$. These bounds exclude proof checking and arithmetic bit costs.
+
+**Strict savings.** In [StopBudget](../../../lean/CRT/Representations/Feedback/StopBudget.lean) there are $r=n+3$ roots. A unit-charge step erases colour and reaches the same terminal, where further steps reject. The projection forgets colour, every state is eligible, each root owns itself, the last owns the terminal and tariffs are zero. The first roots each offer $D=d+2$ different colours and the last offers only zero. All trees attain the primary target. Every pair between distinct roots agrees. [EarBudget](../../../lean/CRT/Representations/Feedback/EarBudget.lean) follows actual first-ear deletion and reverse grafting. [ScanGap](../../../lean/CRT/Representations/Feedback/ScanGap.lean) proves the resulting counts and purchased optimum.
+
+```math
+P_{\rm ear}=p_{\rm ear}=(r-2)D^2+D,\qquad
+P_{\rm best}=p_{\rm best}=(r-1)D.
+```
+
+The path has one cheap link. A star at the last label attains the lower bound D per link. For any factor k, choosing $D=k(r-1)+2$ beats that factor even for fixed r. Planning overhead may outweigh these savings. [Replan](../../../lean/CRT/Representations/Feedback/Replan.lean) proves stability under preservation of all strict pair comparisons, including ties. With the base fixed, unchanged domain lengths suffice. For repeated tariffs, retain the bank and shape and call evaluate again with the new weights. Refresh any changed domains and recheck semantic premises before reuse.
+
+**Replay.** Run from the repository root.
+
+```sh
+scripts/lean-dev exec lake build CRT.Representations.Feedback.ScanGap CRT.Representations.Feedback.Replan
+cat >/tmp/reader413.lean <<'LEAN'
+import CRT.Representations.Feedback.ScanGap
+open Incidence Incidence.ChargedRunner Incidence.Stop Incidence.Stop.Budget
+#eval (planned (erase 0 2) (base 1) (sale 0 2) (order 0)).map fun z => (z.1.map Prod.snd,z.2)
+#check Incidence.Prim.selected
+#check Incidence.Stop.Budget.saving
+LEAN
+scripts/lean-dev exec lake env lean /tmp/reader413.lean
+python3 docs/mathematics/incidence/plan-check.py
+```
+
+Expect `some (some 0, 8)`. The [oracle](plan-check.py) compares actual Lean choices with every small spanning tree in seven cases and checks five purchases against full assignments. With only labels 0 and 2 sharing a state and sizes 3,1,3 the unconstrained minimum is 6 while the sufficient minimum is 12. A triangle has deficit one. A refusal uses one of three budgeted tests. The three colour runs compare 6 against 4, 12 against 6 and 20 against 8.
 
 ### When must the choice be linear?
 
