@@ -107,4 +107,32 @@ theorem invisible (h : Quad f) (v : V) :
   rintro k _ ⟨x,rfl⟩
   exact (eq x).mpr (k x)
 
+/-- A linear change moving each input only in invisible directions preserves
+the polar table. The values themselves can change by an affine correction. -/
+theorem protect (a : Quad f) (L : V →ₗ[F] V)
+    (e : ∀ x, L x + x ∈ (form a).range.dualCoannihilator) :
+    pol (fun x => f (L x)) = pol f := by
+  have fix (x y : V) : pol f x (L y) = pol f x y := by
+    have h := (mem_dualCoannihilator _).mp (e y) (form a x) ⟨x,rfl⟩
+    rw [map_add] at h
+    exact (show ∀ u v : F, u+v = 0 → u = v by decide) _ _ h
+  funext x y
+  have t := pullback a 0 L x y
+  simp only [add_zero] at t
+  rw [t,fix,symm_pol f (L x),fix,symm_pol]
+
+/-- Adding a proposed common part preserves the image after adjoining
+its rows. Intersections before taking this quotient can change. -/
+theorem joint_image {g : V → F} (a : Quad f) (b : Quad g) :
+    (form (a.add b)).range ⊔ (form b).range = (form a).range ⊔ (form b).range := by
+  have row (x : V) : form (a.add b) x = form a x + form b x := by
+    ext y
+    change pol (f+g) x y = pol f x y + pol g x y
+    rw [map_add]; rfl
+  apply le_antisymm <;> apply sup_le _ le_sup_right
+  · rintro _ ⟨x,rfl⟩
+    exact mem_sup.mpr ⟨_,⟨x,rfl⟩,_,⟨x,rfl⟩,(row x).symm⟩
+  rintro _ ⟨x,rfl⟩
+  exact mem_sup.mpr ⟨_,⟨x,rfl⟩,_,⟨x,rfl⟩,by rw [row,add_assoc,twice,add_zero]⟩
+
 end Incidence.BooleanQuadratic.Pairs

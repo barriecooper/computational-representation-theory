@@ -21,6 +21,7 @@ theorem twice (x : V) : x+x = 0 := by
   simpa [add_smul] using congrArg (fun c : F => c • x) (CharTwo.add_self_eq_zero (1 : F))
 
 omit [Module F V] in
+/-- Exchanging the two increments preserves the polar table. -/
 theorem symm_pol (f : V → F) (x y : V) : pol f x y = pol f y x := by
   change f (x+y) + f x + f y + f 0 = f (y+x) + f y + f x + f 0
   rw [add_comm x y]

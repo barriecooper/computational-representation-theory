@@ -100,4 +100,26 @@ theorem gap {I : Type} [Fintype I] {u v : (I → F) → F} (a : Quad u) (b : Qua
   by_contra! e
   exact no (last_gate a b (by omega) (by omega) (by omega) ⟨A,q,m⟩)
 
+/-- In conventional XOR–AND syntax a parallel budget is exactly a common
+part with three affordable scalar prices. -/
+theorem circuit_budget {I : Type} [Fintype I] {u v : (I → F) → F} (a : Quad u) (b : Quad v) :
+    (∃ n ≤ s, XAG.Realizes true (pair u v) n) ↔
+      ∃ g, Quad g ∧ cost g + cost (u+g) + cost (v+g) ≤ s :=
+  XAG.budget_iff.trans (budget a b s)
+
+/-- A parallel construction costing at most two beyond the smallest
+scalar price is enough to settle equality at every budget. -/
+theorem circuit_comparison {I : Type} [Fintype I] {u v : (I → F) → F} (a : Quad u) (b : Quad v)
+    (upper : Computes true (pair u v) (min (min (cost u) (cost v)) (cost (u+v)) + 2)) :
+    (∃ n ≤ s, XAG.Realizes false (pair u v) n) ↔
+      ∃ n ≤ s, XAG.Realizes true (pair u v) n := by
+  constructor
+  · rintro ⟨n,le,p⟩
+    by_contra no
+    have k := (gap a b p (fun ⟨m,l,r⟩ => no ⟨m,l.trans le,r⟩)).2.2.2
+    exact no (XAG.budget_iff.mpr (pad upper (k.trans le)))
+  rw [XAG.budget_iff,XAG.budget_iff]
+  rintro ⟨A,t,m⟩
+  exact ⟨A,forget_parallel t,m⟩
+
 end Incidence.BooleanQuadratic.Pairs
