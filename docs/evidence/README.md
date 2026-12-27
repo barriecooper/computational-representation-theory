@@ -1,5 +1,7 @@
 # Evidence index
 
+[Planning payoff](../mathematics/incidence/feedback.md#when-does-tree-selection-pay-for-itself) · Run `python3 docs/mathematics/incidence/payoff-check.py docs/mathematics/incidence/payoff.csv` for the retained native measurements. The guide includes quick and full reproduction commands.
+
 [Optimal tree budgets](../mathematics/incidence/feedback.md#which-sufficient-tree-has-the-cheapest-pair-budget) · Build ScanGap and Replan, then run `python3 docs/mathematics/incidence/plan-check.py` from the repository root with Python 3.10+ for exhaustive tree and purchase comparisons.
 
 [Ear recognition and purchases](../mathematics/incidence/feedback.md#can-the-base-runner-find-its-own-tree) · Build PathPurchase and RingRefusal then run `python3 docs/mathematics/incidence/ear-check.py` with Python 3.10+ for exhaustive four-label tree comparisons and concrete price checks.

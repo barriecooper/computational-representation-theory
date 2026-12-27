@@ -1,6 +1,8 @@
 # Research roadmap
 
-[Issue 413](https://github.com/barriecooper/computational-representation-theory/issues/413) selects [minimum-budget sufficient trees](docs/mathematics/incidence/feedback.md#which-sufficient-tree-has-the-cheapest-pair-budget). A next question is how to reduce planning overhead while retaining the same deterministic certificate.
+[Issue 415](https://github.com/barriecooper/computational-representation-theory/issues/415) separates [caching from selection](docs/mathematics/incidence/feedback.md#when-does-tree-selection-pay-for-itself). Next investigate indexed access to edge values and endpoint data before further cut optimisation.
+
+[Issue 413](https://github.com/barriecooper/computational-representation-theory/issues/413) selects [minimum-budget sufficient trees](docs/mathematics/incidence/feedback.md#which-sufficient-tree-has-the-cheapest-pair-budget).
 
 [Issue 411](https://github.com/barriecooper/computational-representation-theory/issues/411) gives [automatic width-one support discovery](docs/mathematics/incidence/feedback.md#can-the-base-runner-find-its-own-tree).
 

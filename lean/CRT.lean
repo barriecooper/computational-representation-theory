@@ -37,6 +37,14 @@ public import CRT.Representations.Feedback.AutoSection
 public import CRT.Representations.Feedback.DiscoveryWork
 public import CRT.Representations.Feedback.ScanGap
 public import CRT.Representations.Feedback.Replan
+public import CRT.Representations.Feedback.TariffScan
+public import CRT.Representations.Feedback.TariffStage
+public import CRT.Representations.Feedback.MatrixReads
+public import CRT.Representations.Feedback.TariffWork
+public import CRT.Representations.Feedback.StopPayoff
+public import CRT.Representations.Feedback.TariffResult
+public import CRT.Representations.Feedback.TariffChange
+public import CRT.Representations.Feedback.HiddenRoot
 public import CRT.Representations.Feedback.EssentialLink
 public import CRT.Representations.Feedback.ForestExtension
 public import CRT.Representations.Feedback.TreeLayout
