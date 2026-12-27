@@ -2,7 +2,7 @@
 
 ## Current priority
 
-After [acceptance of #418](https://github.com/barriecooper/computational-representation-theory/issues/417#issuecomment-8117060970), [Issue 419](https://github.com/barriecooper/computational-representation-theory/issues/419) applies [robust observation](docs/mathematics/incidence/probe-reconstruction.md#what-does-robust-recovery-cost) to [noisy Fourier radius choice](docs/mathematics/incidence/regular-pencils.md#which-fourier-radius-survives-noise). Review the exact sample model, slot constraint and two-node equality case before widening placement claims. Keep the feedback planner paused. Indexed access to edge values and endpoints remains deferred. The [other proposals](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-8112008159) await separate decisions.
+Following [acceptance of #420](https://github.com/barriecooper/computational-representation-theory/issues/419#issuecomment-8119917647), [Issue 421](https://github.com/barriecooper/computational-representation-theory/issues/421) extends [radius choice](docs/mathematics/incidence/regular-pencils.md#which-fourier-radius-survives-noise) to [arbitrary lists and adaptive readings](docs/mathematics/incidence/regular-pencils.md#can-other-nodes-beat-the-fourier-grid). Review the placement classification and unequal-radius counterexample. The next decision is whether to commission the pending Boolean model and literature assessment. Keep the feedback planner paused. Indexed access to edge values and endpoints remains deferred. The [other proposals](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-8112008159) await separate decisions.
 
 ## Recent results
 

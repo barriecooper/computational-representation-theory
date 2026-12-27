@@ -2,6 +2,12 @@ module
 
 public import CRT.Algebraic.Deformation.Lifting.FourierBound
 
+/-!
+# Fourier moment rigidity
+Use nodeMatrix for low monomial observations. The explicit inverseNodes
+requires Fourier orthogonality, established here from pointwise saturation.
+-/
+
 @[expose] public section
 
 namespace Incidence.BilinearTensor
@@ -12,9 +18,11 @@ noncomputable section
 
 variable {n : ℕ}
 
+/-- Vandermonde matrix with samples as rows and increasing powers as columns. -/
 def nodeMatrix (z : Fin n → ℂ) : Matrix (Fin n) (Fin n) ℂ :=
   fun j k => z j ^ k.val
 
+/-- Candidate inverse on a unit circle with uniform weights. -/
 def inverseNodes (z : Fin n → ℂ) : Matrix (Fin n) (Fin n) ℂ :=
   fun k j => (z j)⁻¹ ^ k.val / n
 
