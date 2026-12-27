@@ -472,7 +472,7 @@ More generally, on paper, peel every active tree component down to a single vert
 
 For $m=t-1$ arrows, $c$ active components and $a$ isolates, a spanning forest has $t-a-c$ arrows. Deleting all excess therefore costs at most $t+a+c-1$ after restoration. Instead split $a$ of the excess source incidences onto the isolates, fold those back and buy the remaining $c-1$ arrows individually. The resulting bound is $t+c-1$. [forestDeletion and restore](../../../lean/CRT/Algebraic/Deformation/Lifting/BranchDeletion.lean) keep every output position. Each restored unit uses its own two outer products with the same output weights across copies, costing one mixed product. Finite concatenation commutes with passage to closure. For the matched example deleting 05 alone gives nine by `Matched.nine`.
 
-After peeling tree components as above, only the number of cyclic components matters in this estimate. If there are $b>0$ of them, the reduced graph still has one fewer arrow than vertices. Restore its deleted arrows then its leaves for total cost at most $t+b-1$. With no cycles the forest theorem applies directly. This counting argument does not decide general interactions between several cyclic components.
+After peeling tree components as above, only the number of cyclic components matters in this estimate. If there are $b\ge 1$ of them, the reduced graph still has one fewer arrow than vertices. Restore its deleted arrows then its leaves for total cost at most $t+b-1$. With no cycles the forest theorem applies directly. This counting argument does not decide general interactions between several cyclic components.
 
 #### What the matched tests see
 
