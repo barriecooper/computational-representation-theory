@@ -208,6 +208,9 @@ public import CRT.Algebraic.Observation.GramBlocks
 public import CRT.Algebraic.Observation.MetricColumns
 public import CRT.Algebraic.Observation.PlaneEnergy
 public import CRT.Algebraic.Observation.PlaneRates
+public import CRT.Algebraic.Observation.PurchaseBlocks
+public import CRT.Algebraic.Observation.RepeatNoise
+public import CRT.Algebraic.Observation.ScalarEquality
 public import CRT.Algebraic.Observation.PlaneVelocity
 public import CRT.Algebraic.Observation.NetworkStencil
 public import CRT.Algebraic.Observation.Placement

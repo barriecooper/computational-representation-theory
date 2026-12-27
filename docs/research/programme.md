@@ -1,5 +1,7 @@
 # Mathematical research programme
 
+[Robust observation prices](../mathematics/incidence/probe-reconstruction.md#what-does-robust-recovery-cost) connect repeated simple types to a lower bound for arbitrary bounded real readings. The same least directions force radial counts without forcing particular angles. The [approved shift](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-8112110347) pauses feedback optimisation, including the indexed-access question below.
+
 [Tariff reuse](../mathematics/incidence/feedback.md#when-does-tree-selection-pay-for-itself) preserves scans on a fixed tree. Which indexed representations reduce preparation and lookup costs without changing the selected tree, first ties or decoded function?
 
 [Cached tree optimisation](../mathematics/incidence/feedback.md#which-sufficient-tree-has-the-cheapest-pair-budget) preserves every fixed traversal scan and minimises the sufficient pair budget. A shared stop gives an unbounded actual scan ratio.

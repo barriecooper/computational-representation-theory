@@ -1,6 +1,12 @@
 # Research roadmap
 
-[Issue 415](https://github.com/barriecooper/computational-representation-theory/issues/415) separates [caching from selection](docs/mathematics/incidence/feedback.md#when-does-tree-selection-pay-for-itself). Next investigate indexed access to edge values and endpoint data before further cut optimisation.
+## Current priority
+
+The [approved reassessment](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-8112110347) after #416 moves the focus to [the price of robust observation](docs/mathematics/incidence/probe-reconstruction.md#what-does-robust-recovery-cost) in [Issue 417](https://github.com/barriecooper/computational-representation-theory/issues/417). Keep the feedback planner paused. Indexed access to edge values and endpoints remains deferred. The [other proposals](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-8112008159) await separate decisions.
+
+## Recent results
+
+[Issue 415](https://github.com/barriecooper/computational-representation-theory/issues/415) separates [caching from selection](docs/mathematics/incidence/feedback.md#when-does-tree-selection-pay-for-itself).
 
 [Issue 413](https://github.com/barriecooper/computational-representation-theory/issues/413) selects [minimum-budget sufficient trees](docs/mathematics/incidence/feedback.md#which-sufficient-tree-has-the-cheapest-pair-budget).
 
@@ -8,15 +14,13 @@
 
 [Issue 409](https://github.com/barriecooper/computational-representation-theory/issues/409) characterises [universally sufficient overlap tests](docs/mathematics/incidence/feedback.md#which-overlap-tests-can-we-drop). A next question is how to find low-width supports when the owner construction is expensive.
 
-[Issue 407](https://github.com/barriecooper/computational-representation-theory/issues/407) extends [cached section purchases](docs/mathematics/incidence/feedback.md#what-if-the-roots-overlap-in-a-cycle) to bounded interaction width. Next seek certified sparse interactions for shared terminals.
+[Issue 407](https://github.com/barriecooper/computational-representation-theory/issues/407) extends [cached section purchases](docs/mathematics/incidence/feedback.md#what-if-the-roots-overlap-in-a-cycle) to bounded interaction width.
 
-[Issue 405](https://github.com/barriecooper/computational-representation-theory/issues/405) constructs [minimum storage sections](docs/mathematics/incidence/feedback.md#how-do-we-buy-one-coherent-section). Next test reuse of precomputed orbit keys.
+[Issue 405](https://github.com/barriecooper/computational-representation-theory/issues/405) constructs [minimum storage sections](docs/mathematics/incidence/feedback.md#how-do-we-buy-one-coherent-section).
 
-[Issue 403](https://github.com/barriecooper/computational-representation-theory/issues/403) tests [finite network measurements](docs/mathematics/incidence/witness-coefficient-tangents.md#how-far-should-the-network-move). Next examine how explicit slot limits constrain the worst-case affine corrections.
+[Issue 403](https://github.com/barriecooper/computational-representation-theory/issues/403) tests [finite network measurements](docs/mathematics/incidence/witness-coefficient-tangents.md#how-far-should-the-network-move).
 
-## Current priority
-
-[Issue 401](https://github.com/barriecooper/computational-representation-theory/issues/401) compares full-rank designs by [absolute recovery error](docs/mathematics/incidence/probe-reconstruction.md#which-full-rank-measurement-survives-noise). The proposed next application is a finite-step network test with explicit remainder and instrument noise.
+[Issue 401](https://github.com/barriecooper/computational-representation-theory/issues/401) compares full-rank designs by [absolute recovery error](docs/mathematics/incidence/probe-reconstruction.md#which-full-rank-measurement-survives-noise).
 
 [v0.3.0](https://github.com/barriecooper/computational-representation-theory/releases/tag/v0.3.0) took #340 as the mathematical cutoff. The [approved sequence](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7822901759) led to the [verified generated reference](https://github.com/barriecooper/computational-representation-theory/issues/350#issuecomment-7917010474) alongside the authored route. Following #372, the [approved priorities](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7942990935) start with [#373](https://github.com/barriecooper/computational-representation-theory/issues/373) on [second-order repair](docs/mathematics/incidence/repair-budget.md#what-if-the-first-normal-motion-vanishes) and the [emerging spectrum](docs/mathematics/incidence/relative-hodge.md#which-eigenvalues-emerge). After #374, [#375](https://github.com/barriecooper/computational-representation-theory/issues/375) tests [sharing across several roots](docs/mathematics/incidence/feedback.md#can-several-roots-share-one-implementation) by orbit unions, hitting sets and supported join-tree choices.
 

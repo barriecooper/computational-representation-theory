@@ -363,6 +363,79 @@ Run [the SymPy replay](conditioning-check.py) with Python and SymPy 1.14. It con
 
 The [checked statements](../../../lean/statements/incidence.md#conditioning-and-recovery) cover Schur reduction, labelled stack energy, orthogonal synthesis, shifted multiplicities, minimax recovery, real ordering, the complex squeeze and projection, and the network responses with coefficient bounds. Dual norm interpretation, polarization, weight changes, eigenvalue expansion, realification, affine slot sufficiency and binary tube interpretation are paper arguments. The raw comparison is experimental. The unitary identities and minimax principle are classical. The transfer to these marked measurements and the resulting decisions are the application.
 
+## What does robust recovery cost?
+
+Two complete batches can determine all six coefficients exactly. With total Euclidean noise of radius $12\sqrt{2}$ and required coefficient error at most one, even **110 batches fail**. Buying 98 at scale one and 13 at scale two works. If a seller instead offers individual bounded real readings, the same design still wins at **666 readings**, even against buyers who can choose every angle separately.
+
+[Lean statement guide](../../../lean/statements/incidence.md#robust-observation-prices) · [Exact replay](robust-check.py)
+
+### Fix the signal before shopping
+
+Let $X$ be the whole finite-dimensional signal space with a fixed inner product. A subspace can serve as X if signals are restricted to it in advance. No unknown nuisance component outside X is allowed in this model. An offer is a labelled linear map $D_i$ with a fixed data metric and a price. A purchase is a permitted finite set of labels. Distinct labels can buy identical maps, each charged once. The stacked observation has squared norm equal to the sum of squared output norms.
+
+For every signal x and all data y with $\lVert y-Dx\rVert\le\delta$, require $\lVert F(y)-x\rVert\le\varepsilon$. The estimator F may be arbitrary. With positive radii the [exact test](../../../lean/CRT/Algebraic/Observation/FixedRisk.lean) is
+
+```math
+\sum_{i\in S}\lVert D_i x\rVert^2\ge\tau\lVert x\rVert^2
+\quad\text{for every }x,\qquad \tau=(\delta/\varepsilon)^2.
+```
+
+The [earlier minimax calculation](#from-gain-to-error) applies after proving injectivity on X. A nonzero kernel would allow arbitrarily large opposite signals producing the same data. For an injective stack the least singular direction gives opposite signals whose noisy observations both equal zero. Projection onto the range followed by inversion attains the matching bound. Using each stack's own kernel complement instead would let an empty purchase change the question.
+
+The zero space needs only the constant zero estimator. With zero noise, injectivity is necessary and sufficient for any finite nonnegative tolerance. With positive noise and zero tolerance only the zero space works. We exclude negative radii. [RobustMarket](../../../lean/CRT/Algebraic/Observation/RobustMarket.lean) gives an inclusive budget test and a least feasible price or infeasibility for a finite pool. Permission can depend on the entire set. Ordinary tariffs are nonnegative, although the finite minimum argument even allows signed costs. There are at most $2^N$ subsets of N labels. This is a mathematical decision criterion over real forms, with no claim of an executable real comparison oracle.
+
+### What makes a purchase impossible?
+
+For complete equivariant offers use fixed unitary actions and a separated list of simple types. For each simple choose one unit vector e. Vary f over **all** maps intertwining that simple with the source, including arbitrary combinations of repeated copies. [unitBlocks](../../../lean/CRT/Algebraic/Observation/PurchaseBlocks.lean) replaces x by f(e) in the test above. The inequality is necessary on each listed type. It is sufficient when the simple dimensions times their multiplicities sum to the source dimension. Schur's lemma makes evaluation at one unit vector sufficient, and orthogonal synthesis sums the result over a basis of each simple. Thus the purchased Gram forms add on each multiplicity space. A simple of dimension d repeats its levels d times. Keeping only the separate diagonal copy tests could miss cancellation. All group labels, including stabilizer repetitions, enter a complete batch. An arbitrary subset of scalar readings need not be equivariant.
+
+A failure certificate needs much less. Pick test signals $z_j$ and nonnegative weights $w_j$ satisfying $\sum_j w_j\lVert z_j\rVert^2=1$. Score offer i by $q_i=\sum_j w_j\lVert D_i z_j\rVert^2$. Every successful purchase has total score at least the floor, even if the test directions span only a small part of X. Thus a strict upper bound on all affordable permitted scores excludes every estimator. With nonnegative allowances and rate, a [price certificate](../../../lean/CRT/Algebraic/Observation/FramePrice.lean) follows without subset enumeration.
+
+```math
+q_i\le a_i+\lambda p_i
+\quad\Longrightarrow\quad
+\tau\le\sum_i a_i+\lambda B
+\quad\text{for any successful budget }B.
+```
+
+One can charge the entire score of each free label to its allowance. Positive rate and equality at a feasible permitted design certify its least price. For m tests the additive certificate uses m evaluations per offer, plus the primal gain check. This argument uses neither deletion of redundant rank witnesses nor diminishing returns of the weakest level.
+
+### Why these two radii?
+
+Use the [marked differential](#a-marked-six-dimensional-differential). The complex signal consists of three zero-sum triples a, b, c. [PlaneRisk](../../../lean/CRT/Algebraic/Observation/PlaneRisk.lean) embeds all six coordinates into nine ambient coordinates once and for all. Each plane uses the metric of the triple, whose chart matrix has diagonal entries 2 and off-diagonal entries 1. At a real scale between zero and two, a unit-price batch reads all six permutations of the seed $(0,s,-s)$. The [energy identity](../../../lean/CRT/Algebraic/Observation/PlaneEnergy.lean) gives
+
+```math
+6s^2\lVert a+2s^2 c\rVert^2+2s^4\lVert b\rVert^2.
+```
+
+Test $(-6u,0,u)$ for unit u. With $x=s^2$, the squared response per unit signal energy is $24x(x-3)^2/37$. Since $4-x(x-3)^2=(4-x)(x-1)^2$, every scale contributes at most $96/37$, with equality only at one or two. [RayDual](../../../lean/CRT/Algebraic/Observation/RayDual.lean) therefore requires at least $111k$ batches for squared floor $288k$, for every positive integer k.
+
+At $98k$ and $13k$ copies respectively, the linear and cubic block divided by k has rows (900, 3672) and (3672, 22320). The quadratic level is 612. Subtracting the required floor times the source energy leaves exactly
+
+```math
+k\left(612\lVert a+6c\rVert^2+324\lVert b\rVert^2\right).
+```
+
+This [completion](../../../lean/CRT/Algebraic/Observation/RayPrimal.lean) proves attainability for complex signals. Equality in the dual bound forces every batch to be a contact. Perturb the first component to $(-6+h)u$. The excess is a nonnegative quadratic in h vanishing at zero, so its linear coefficient vanishes. With m small and l large batches the resulting equation is $-96m+192l+6912k=0$ using a plane vector of squared length two. Together with the total it [forces the allocation](../../../lean/CRT/Algebraic/Observation/RayEquality.lean). [batchPrice](../../../lean/CRT/Algebraic/Observation/RayPrice.lean) applies to a labelled pool containing a permitted copy of this design even when other scales are available. No integer interpolation between these budgets is assumed.
+
+### Why can individual angles do no better?
+
+Now charge one per scalar reading. Allow **any fixed finite list** of real plane points v with squared ambient length $q\le8$. The marked formula uses a bilinear dot product. Only on real points can we identify its quadratic with the Hermitian squared length in this argument. Test the same weak combination along the two perpendicular triples (0,1,−1) and (2,−1,−1), normalizing the signals by their respective lengths and giving each half the weight. [RealProbe](../../../lean/CRT/Algebraic/Observation/RealProbe.lean) computes the score directly from the five-product readout.
+
+```math
+\frac{q(q-6)^2}{74}\le\frac{16}{37},
+\qquad 32-q(q-6)^2=(8-q)(q-2)^2.
+```
+
+The two directions remove the angle from the score. No symmetry of the competitor was used. [scalarPrice](../../../lean/CRT/Algebraic/Observation/ScalarPrice.lean) proves that exactly the budgets at least $666k$ work at the stated floor. Moreover [radialCounts](../../../lean/CRT/Algebraic/Observation/ScalarEquality.lean) forces $588k$ readings at squared radius two and $78k$ at eight. This uses the same perturbation after taking the angular trace. The proof does not determine individual angles or address complex probe placement or adaptive designs.
+
+### What changes when errors can repeat?
+
+Double the complete 111-batch design. Under one radius-24 ball and tolerance one, the floor rises from 288 to 576 and the verdict changes from failure to success. Under independent absolute bounds of 24 per reading, the adversary can erase both signs of the same weak signal on both copies. In general [repeatBox](../../../lean/CRT/Algebraic/Observation/RepeatNoise.lean) proves equivalence for any nonempty collection of identical repeats. Ignore the extras in one direction and repeat the same corrupted data in the other. These deterministic conventions have different uncertainty sets.
+
+**Independent replay.** [robust-check.py](robust-check.py) evaluates each chronological register, perturbs the final readout and builds the source form by polarization. It checks the degree-six generalized characteristic polynomial at seven exact values and verifies the six eigenvectors. The levels are 288, 612 and 22932, each twice. The designs with counts (1,1) and (97,13) both have rank six yet fail the floor 288. The reduced shifted two-by-two determinant in the latter case is −58752. Rational off-ray tests and the repeated-error example check the normalization. These finite controls supplement the continuum proofs.
+
+**Context.** The lower frame inequality, E-optimal design criterion, least-eigenspace test and invariant averaging are established methods. Compare Kiefer, *Optimum Experimental Designs* (1959) and *General Equivalence Theory for Optimum Designs (Approximate Theory)* (1974), and Pukelsheim and Studden, *E-optimal designs for polynomial regression* (1993). The transfer here starts with the allowed differential of a fixed program, fixes the inherited source metric, and certifies exact integer purchases against the specified competitors. Changing coordinates without transporting the metric can change the answer.
+
 ## Sources and scope
 
 The [commission](https://github.com/barriecooper/computational-representation-theory/issues/331) credits the researcher's quantum $\mathfrak{sl}_2$ and $\mathfrak{sl}_3$ diagram work for the Yoneda approach. A Koszul comparison would additionally need a grading, a suitable degree-zero base, degree-one generators, quadratic relations and a proof of linear resolution exactness through the claimed degrees, including any terminal defect for almost-Koszulity. Splitting identities alone say nothing about that exactness.
