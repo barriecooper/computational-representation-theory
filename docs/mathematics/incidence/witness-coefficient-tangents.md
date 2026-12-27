@@ -215,3 +215,84 @@ The [prediction](https://github.com/barriecooper/computational-representation-th
 In fact no fixed signed schedule with $n$ scalar queries beats $2\delta/(T\sqrt n)$ on the quadratic family. Choose linear-in-step affine drift to leave only $t_i((y_i-1)^2-1/2)$ per unit slope. Its total norm is at most $T\sqrt n/2$. Opposite slopes at that radius can therefore be hidden even with zero curvature. Balanced opposite blocks attain this lower bound for multiples of eight. This comparison charges each sign and uses no baseline queries. An unknown baseline needs cancellation or an explicit extra budget.
 
 [Lean declarations](../../../lean/statements/incidence.md#finite-network-design) check path specialization and reachability, the unit collision, distances, projected risk, capped one-sided inequality, centred reduction, ball intersection and signed energy ceiling. Identifying the path parameters with the abstract shifts, equality counts, binary interpretation, signed optimality argument and higher-degree calculus above are paper steps. The table is independently replayed. No statistical, training or runtime conclusion follows.
+
+### What if the moving slots are bounded?
+
+**With eight readings, a slope cap of one, unit horizon and total noise 0.1, take all readings at the top of the interval if both affine slots are fixed.** Split them equally across the two signs. The worst error is about 0.00884, one eighth of the unrestricted-drift optimum. When the linear drift cap alone binds, move half the readings to a second location determined by the cap. The old three-location allocation returns when both affine caps are sufficiently large. The following results are paper deductions for a marked implementation. The [exact controls](bounded-step.js) use integer arithmetic.
+
+#### Which parameters move?
+
+Take the two products $(x+q(t)y)(x+y)$ and $xy$. Give the second register coefficient $-(1+q(t))$, and add $ta+t\ell y$. The result is $x^2+ta+t\ell y+q(t)y^2$, with $q(t)=ct+bt^2+et^3$. Thus the four displacements from baseline are $q,-q,ta,t\ell$. The compensator starts at minus one. A bound on its absolute value is different from a displacement bound. The known baseline vanishes at $x=0$. One complex tuple is used on every row of a hypothesis.
+
+Impose nonnegative finite caps $A,L,S,B,C$ on the moduli of $a,\ell,c,b,e$, respectively. Optionally impose **also** a common displacement ceiling $M$ on each moving slot throughout the real interval $[-T,T]$, even for a forward experiment. Here $T\gt0$. Replace $A,L$ by their minima with $M/T$. For $C=0$ the remaining exact test is
+
+```math
+T^2|c|^2+T^4|b|^2+2T^3|\Re(c\overline b)|\le M^2.
+```
+
+Indeed, at a given magnitude take the larger squared modulus over both signs. Every term is nondecreasing in the magnitude. In particular $|c|\le M/T$, attained when $b=0$ and the slope cap permits. For cubics check both endpoints and all interior real zeros of the derivative of $|q(t)|^2$, treating a constant polynomial separately. The uniform estimate $TS+T^2B+T^3C$ is sharp over the entire box by alignment. For one path it may overestimate severely. With $T=1$, $q=t-t^3$ vanishes at both ends but peaks at $2/(3\sqrt3)$ in modulus. Speed would constrain $q'=c+2bt+3et^2$ and the two affine coefficients instead.
+
+A schedule consists of $n\ge1$ fixed scalar queries $(t_i,y_i)$, $0\le y_i\le2$, $0\lt |t_i|\le T$. Forward means positive steps only. Signed access permits either sign. Every duplicate and each sign costs one. Add one arbitrary complex vector of Euclidean norm at most $\delta$ to the raw readings. No fresh drift or noise budget is granted at a new point. These formulas do not cover arbitrary realizations, higher-order affine motion or an unknown baseline.
+
+#### A certificate for any fixed schedule
+
+Write $v_a,v_\ell,v_c,v_b,v_e$ for the sampled columns $t,ty,ty^2,t^2y^2,t^3y^2$. For the independent discs the exact minimax error over **all** estimators is
+
+```math
+\min_w\left(S|1-w(v_c)|+A|w(v_a)|+L|w(v_\ell)|
++B|w(v_b)|+C|w(v_e)|+\delta\|w\|_2\right)
+=\max_{\text{feasible zero readings}}|c|.
+```
+
+Here $w$ is a complex-linear row. Zero is allowed. To prove equality take the max norm on five complex coordinates and one Euclidean noise vector. Scale each block by its radius **inside** the measurement map $H$ and the target $f$. The unit ball maps onto precisely the allowed inputs, also when radii vanish. The right side is the norm of $f$ restricted to $\ker H$, attained by compactness. Opposite hidden inputs have the same readings and targets distance twice their modulus apart. This lower bound uses no linearity of the estimator.
+
+Extend the restriction to a complex functional $E$ on the full product with unchanged norm by Hahn–Banach. Then $f-E$ vanishes on the kernel, hence equals $wH$ for some linear row on the image, extended arbitrarily to the observation space. Its worst error is exactly the restriction norm. For each row the independent complex discs can align every contribution in phase and the Euclidean block can use the conjugate row direction. Zero terms need no phase. This gives the displayed sum and proves the minimum is attained even with dependent columns. This uses the same opposite-data principle as [noisy interpolation](regular-pencils.md#a-row-test-for-arbitrary-measurements), now allowing bias on the target itself.
+
+For a simultaneous displacement cap, use the span of the feasible tuples with the gauge of that body as norm, including the noise block. The body is compact, convex and complex balanced and absorbs its span. Thus the same proof applies. The error is the support of the **intersection** evaluated at the residual row, not the sum of separate prices for each constraint. In particular the zero rule always achieves the effective slope cap.
+
+#### Choosing spatial locations under both affine caps
+
+Take $C=0$. Use $r=\delta/(T\sqrt n)$ and $S_0=\min(S,M/T)$, dropping the second term without a physical ceiling. The following scalar test gives a universal lower bound for all fixed signed schedules and the **exact approximate-design optimum**. Here approximate design means fractions of a total mass $n$, with each row multiplied by the square root of its mass and one joint noise ball. It is also the exact integer optimum whenever the indicated counts exist.
+
+For $r\gt0$ find the largest $s\gt0$ passing this test:
+
+```math
+u=\min\left(1,\frac L{2s},\sqrt{\frac{A+r}{s}}\right),\qquad
+a_*=\max(-A,su^2-r),\qquad
+a_*+4s(1-u)\le r .
+```
+
+The result is $\min(S_0,s)$. The test ignores the slope cap until the last step. One can bisect on $[r/4,2r]$. At zero noise use the three locations 0, 1, 2 with both signs to recover exactly when enough queries are available.
+
+**Why the test works.** Seek a real quadratic $p(y)=a-my+sy^2$ of norm at most $r$ on $[0,2]$ with the two affine caps. Negative $m$ can be replaced by zero, reducing the maximum while keeping the minimum at zero's value. For $m\gt2s$, reduce it to $2s$. This raises the minimum and leaves the maximum at zero's value. For $m=2su$ with $0\le u\le1$ the minimum is $a-su^2$ at $u$, the maximum $a+4s(1-u)$ at 2. The test takes the smallest legal intercept for this minimum and the largest possible $u$. If this choice fails no smaller permitted vertex works because both $-A+4s(1-u)$ and $s(2-u)^2-r$ decrease with $u$. Feasibility is closed and preserved on scaling down. The constant affine choice zero permits $r/4$ and the spread is at least $s$, forcing $s\le2r$. At the optimum the last test is tight by continuity.
+
+Take $c=s$, $\ell=-2su$, $a=a_*$ and $b=0$. Each raw entry has modulus at most $Tr$, so a single admissible noise vector hides this tuple. Scale the **entire** tuple down if $S_0$ binds. This also verifies every physical displacement. The two signs of the tuple give the universal lower bound. Conversely, use the zero rule if clipped. Otherwise the following rows attain the bound. Write $D_y$ for the average of the readings divided individually by their signed steps at location $y$, using equal counts at $T$ and $-T$. It contains $a+\ell y+cy^2$ plus noise. Curvature cancels. For a combination of these averages, allocate fractions proportional to the absolute row coefficients. Cauchy–Schwarz gives noise price $r$ times their sum of absolute values. Indeed fractions $f_y$ give price $r\sqrt{\sum_y |w_y|^2/f_y}$ before optimization. Omit unused rows.
+
+| Active condition at the optimum | Decoder | Worst error before slope clipping |
+| --- | --- | --- |
+| $a_*=-A$ and $2su=L$ | $D_2/4$ | $(r+A+2L)/4$ |
+| $a_*=su^2-r$ and $2su=L$ | $(D_2-D_u)/(4-u^2)$ | $(2r+L(2-u))/(4-u^2)$ |
+| $a_*=su^2-r=A$ and $0\lt u\lt1$ | $(uD_2-2D_u)/(4u-2u^2)$ | $((2+u)r+(2-u)A)/(4u-2u^2)$ |
+| $u=1$ | $(D_0-2D_1+D_2)/2$ | $2r$ |
+
+In each row the displayed expression equals $s$ by the tight endpoint and the indicated active constraint. The second row cancels intercept, the third cancels linear drift. The branches exhaust the minimum defining $u$. If $u=1$, tightness requires $a_*=r$ and $s=2r$. Otherwise either the slope of the affine term binds or $su^2=A+r$. Zero affine caps give the first row. Integer counts must realize the proportions **and** split each used location evenly by sign. Thus the first two rows work for multiples of two and four respectively, the fourth for multiples of eight. The third needs proportions $u:2$ at $2,u$ and may require fractional weights. Rounding yields an upper bound using the unoptimized noise formula. The fixed-schedule dual remains exact.
+
+For the unclipped old value $2r$ one needs and suffices to have $S_0\ge2r$, $L\ge4r$ and $A\ge r$ in the fractional problem. Indeed the spread forces $u=1$ and then $a_*=r$. These conditions suffice for multiples of eight. Necessity of the full threshold for arbitrary integer budgets does not follow from approximate design. With no affine drift the old balanced placement loses strictly if the slope cap is slack. Even with curvature fixed at zero its signal has squared spatial norm 36 across eight readings, versus 128 at the endpoint. Opposite slopes of size $\delta/(6T)$ are hidden on that old list whenever permitted.
+
+#### How much is a second sign worth?
+
+For a common magnitude $h\in(0,T]$, put $d=\delta/(4h\sqrt n)$. First take no affine drift, no cubic and even $n$. At one positive step the exact optimum over locations is $\min(S,d+Bh)$ without a displacement cap. The endpoint average divided by $4h$ gives the upper bound. For a matching hidden input take $c=d+Bh$, $b=-B$ and scale down together as necessary. With opposite signs the optimum is $\min(S,d)$ by cancellation and the hidden input $c=d,b=0$ before clipping. Both lower bounds work for any locations at that magnitude. At positive noise and $B\gt0$ the best common forward step without displacement clipping is the smaller of $T$ and $\sqrt{\delta/(4B\sqrt n)}$. Signed quadratic access prefers $T$. This does not optimize over unequal forward steps.
+
+With the full symmetric-interval displacement bound put $K=M/T$. Signed error becomes $\min(S,K,d)$. Forward error becomes
+
+```math
+\min\left(S,K,d+Bh,\frac{Td+hK}{T+h}\right).
+```
+
+Indeed $c$ is the convex combination of $c+hb$ and $c-Tb$ with weights $T/(T+h)$ and $h/(T+h)$. Apply the first weight to the endpoint estimate of $c+hb$ and drop the second term, bounded by $K$. For the lower bound let $c$ be the displayed minimum and $b=-\max(0,c-d)/h$. Then $c+T|b|\le K$ and $|b|\le B$. This one path fits the whole physical interval. For instance with $T=1$, $K=2d$, $h=1$, $B\ge d$ and $S\ge2d$, the forward error is $3d/2$ versus $d$ signed.
+
+With cubic contamination and no displacement constraint, still with no affine drift, equal opposite steps give $\min(S,d+Ch^2)$, while common forward steps give $\min(S,d+Bh+Ch^2)$. The same adversaries use $e=-C$ and increase the unclipped slope by $Ch^2$ before scaling. For $C,\delta\gt0$ the signed minimizer is $\min(T,(\delta/(8C\sqrt n))^{1/3})$. At zero noise the infimum as $h$ decreases to zero need not be attained. With zero contamination larger steps weakly improve the noise term. A binding cubic displacement envelope or a variable-magnitude schedule requires a fresh optimization.
+
+**Eight-reading controls.** Return to $T=B=S=1$, $C=0$, $\delta=0.1$, with common displacement ceiling one. Here $r=\sqrt2/40$. The former signed extremizer uses $(a,\ell,c)=(r,-4r,2r)$ and zero curvature, feasible for $A=L=1$. Fixing both affine slots excludes it and certifies error $r/4$. For $A=r,L=8r/9$, use $u=1/2$, $a=-7r/9$, $\ell=-8r/9$, $c=8r/9$. The two-site design has four readings at each location, two per sign. It attains $8r/9$ while the old balanced design has slack in the noise of this adversary at zero and one. Increasing only $c$ slightly keeps the caps and hides a larger slope there. For a positive-intercept example take $u=9/10$, $s=200r/121$, $A=41r/121$ and $L=4r$. Use counts 18 and 40 at the two sites for a 58-reading experiment with $r$ recomputed for that budget.
+
+All radii compare worst-case estimation over the indicated centred set. A pair farther apart than twice an upper bound separates. To translate an opposite collision to another pair, check the caps and the full displacement on both translated paths. In particular the forward cancellation need not remain feasible after translation. None of these results changes the earlier free-drift table.
