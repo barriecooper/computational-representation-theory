@@ -70,4 +70,38 @@ theorem noTail (hn : 2 ≤ n) (hd : 0 ≤ δ) (hx : 0 < x) (xu : x ≤ 1) :
   exact div_le_div_of_nonneg_left hd (by positivity)
     (pow_le_pow_of_le_one hx.le xu (by omega))
 
+/-- For a floor below one, two polynomial signs decide exactly when it wins. -/
+theorem binds (hn : 2 ≤ n) (hp : 0 < H) (hd : 0 < δ)
+    {a b : ℝ} (ha : 0 ≤ a) (ea : turn n H δ a = 0) (hb : 0 < b)
+    (eb : balance n H δ b = 0) (hc : 0 < c) (cu : c < 1) :
+    choice a b c = c ↔ 0 ≤ turn n H δ c ∧ 0 ≤ balance n H δ c := by
+  have t : a ≤ c ↔ 0 ≤ turn n H δ c := by
+    constructor
+    · intro l
+      rcases l.eq_or_lt with e|e
+      · rw [← e,ea]
+      exact ea.ge.trans (turn_lt hn hp δ ha e).le
+    exact fun s => le_of_not_gt fun l => (turn_lt hn hp δ hc.le l).not_ge (ea.le.trans s)
+  have u : b ≤ c ↔ 0 ≤ balance n H δ c := by
+    constructor
+    · intro l
+      rcases l.eq_or_lt with e|e
+      · rw [← e,eb]
+      exact eb.ge.trans (balance_lt n hp.le hd hb.le e).le
+    exact fun s => le_of_not_gt fun l =>
+      (balance_lt n hp.le hd hc.le l).not_ge (eb.le.trans s)
+  rw [← t,← u,← max_le_iff,choice,max_eq_left_iff,min_le_iff,or_iff_right cu.not_ge]
+
+/-- The exact-data optimum at the floor is strict for a positive tail cap. -/
+theorem exactStrict (hn : 2 ≤ n) (hp : 0 < H) (hc : 0 < c) (l : c < x) :
+    envelope n H 0 c < envelope n H 0 x := by
+  rw [exactLoss n hp.le hc,exactLoss n hp.le (hc.trans l)]
+  exact mul_lt_mul_of_pos_left (pow_lt_pow_left₀ l hc.le (by omega)) hp
+
+/-- Positive noise and no tail force the unit radius. -/
+theorem unitStrict (hn : 2 ≤ n) (hd : 0 < δ) (hx : 0 < x) (l : x < 1) :
+    envelope n 0 δ 1 < envelope n 0 δ x := by
+  rw [noTail hn hd.le one_pos le_rfl,noTail hn hd.le hx l.le]
+  exact last_lt hn hd hx l
+
 end Incidence.BilinearTensor.Noisy
