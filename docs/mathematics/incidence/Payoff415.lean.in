@@ -1,0 +1,113 @@
+import CRT.Representations.Feedback.StopPayoff
+import CRT.Representations.Feedback.SharedPath
+
+/-!
+Local native observer. Every timed query decodes every target and packs
+the projected colours and bill into a lossless natural number. Build
+with payoff.sh. The Python oracle checks the printed summaries.
+-/
+open Incidence Incidence.ChargedRunner Incidence.ChargedRunner.Cache
+open Incidence.Stop.Budget
+
+private def name : Route → String
+  | .fresh => "A"
+  | .cached => "B"
+  | .selected => "C"
+
+private abbrev Result (S T : Type) := Option ((T → S) × Nat)
+private abbrev Task415 (I S T : Type) := Option (Stage I S T)
+
+-- The mutable factory and non-inlined IO boundary prevent sharing a cold setup.
+@[noinline] private def start415 {I S T : Type}
+    (factory : IO.Ref (Route → Task415 I S T)) (r : Route) : IO (Task415 I S T) := do
+  let f ← factory.get
+  return f r
+
+@[noinline] private def sample415 {I S T : Type} (z : Task415 I S T)
+    (price : Nat → S → Nat) (pack : Result S T → Nat) (j : Nat) : Nat × Nat :=
+  match answer z (price (j % 3)) with
+  | none => (0,0)
+  | some (o,k) => (pack o,k)
+
+@[noinline] private def series415 {I S T : Type} (z : Task415 I S T)
+    (price : Nat → S → Nat) (pack : Result S T → Nat) (q : Nat) : IO Nat := do
+  let mut total := 0
+  for j in [:q] do
+    let (v,k) := sample415 z price pack j
+    total := total + v + k
+  return total
+
+private def observe415 {I S T L O C : Type} [DecidableEq I] [Fintype I] [Fintype S]
+    [DecidableEq S] [Fintype T] [DecidableEq T] [Fintype L] [AddMonoid C]
+    (P : ChargedRunner S L O C) (Q : ChargedRunner T L O C) (M : Market I S T)
+    (ids : List I) (ts : List T) (colour : S → Nat) (D : Nat) (tag : String)
+    (full includeA : Bool) : IO Unit := do
+  let price := fun (j : Nat) (x : S) =>
+    if j == 2 then 0 else if j == 0 then colour x else D-1-colour x
+  let pack := fun o : Result S T => match o with
+    | none => 1
+    | some (g,c) => ts.foldl (fun a t =>
+        let x := g t
+        a * (D+1) + if M.project x == t then colour x else D) (c+1)
+  let factory ← IO.mkRef (prepareStage P Q M ids ts)
+  let ds := direct M (measuredBank P M ids).1
+  let ledger := (Prim.audit Q M.roots ids ds).2
+  let probes := (Q.discover M.roots ids ts).2.2
+  let routes := if includeA then [Route.fresh,.cached,.selected] else [.cached,.selected]
+  let reps := if full then 6 else 2
+  let warm := if full then 64 else 4
+  for route in routes do
+    let z ← start415 factory route
+    if includeA then
+      let m := {M with weight := price 1}
+      let pub := if route == .selected then (planned P Q m ids).map Prod.fst
+        else automatic P Q m ids ts
+      unless ((pub.map pack).getD 0) == (sample415 z price pack 1).1 do
+        throw (IO.userError "public purchase mismatch")
+    let _ ← series415 z price pack 3
+  for rep in [:reps] do
+    let offset := rep % routes.length
+    for route in routes.drop offset ++ routes.take offset do
+      let a ← IO.monoNanosNow
+      let z ← start415 factory route
+      let b ← IO.monoNanosNow
+      let w := if route == .fresh then 3 else warm
+      let check ← series415 z price pack w
+      let c ← IO.monoNanosNow
+      let (x,k) := sample415 z price pack 0
+      let (y,l) := sample415 z price pack 1
+      let (t,m) := sample415 z price pack 2
+      unless k == l && k == m do throw (IO.userError "scan invariant")
+      let budget := (z.map fun s => Join.budget ds s.shape).getD 0
+      let fields := s!"{tag},{ids.length},{D},{name route},{rep},{probes},{ledger.entries},{ledger.comparisons},{ledger.cutCells},{ledger.tallyCells},{budget},{k},{x},{y},{t},{b-a},{w},{c-b},{check}"
+      let horizons := if route == .fresh then [1,3] else if full then [1,4,32,256,1024] else [1,4]
+      for q in horizons do
+        let u ← IO.monoNanosNow
+        let cold ← start415 factory route
+        let total ← series415 cold price pack q
+        let v ← IO.monoNanosNow
+        IO.println s!"{fields},{q},{v-u},{total}"
+
+private def stop415 (n d : Nat) (second full withA : Bool) : IO Unit := do
+  let xs := if second then (leaves n).take 1 ++ [none] ++ (leaves n).drop 1 else order n
+  observe415 (erase n d) (Stop.base (n+1)) (sale n d) xs (sites n)
+    (fun x => x.2.val) (d+2) (if second then "second" else "last") full withA
+
+private def path415 (n : Nat) (reject full withA : Bool) : IO Unit := do
+  let m := SharedPath.market n
+  let p := {m with candidates := fun i =>
+    if reject && (i.val == 0 || i.val == 1) then [(.inl i,i.val == 1)] else m.candidates i}
+  observe415 (SharedPath.lift n) (SharedPath.base n) p (SharedPath.ids n) (SharedPath.states n)
+    (fun x => x.2.toNat) 2 (if reject then "reject" else "path") full withA
+
+/-- Quick smoke run or full local experiment. -/
+def main (args : List String) : IO Unit := do
+  let full := args == ["full"]
+  IO.println "family,r,D,route,rep,ear,entries,comparisons,cut,tally,budget,scans,up,down,tie,setup_ns,w,warm_ns,warm_sum,q,batch_ns,batch_sum"
+  for n in (if full then [0,2,5] else [0]) do
+    for d in (if full then [0,2,6] else [0]) do
+      for second in [false,true] do
+        stop415 n d second full ((n == 0 && d ≤ 2) || (n == 2 && d == 0))
+  for reject in [false,true] do
+    path415 0 reject full full
+    if full then path415 2 reject full false
