@@ -36,6 +36,7 @@ theorem affine_of_linear (l : Dual F V) : pol (⇑l) = 0 := by
   change l (x+y) + l x + l y + l 0 = 0
   rw [map_add, map_zero, add_zero, add_assoc, twice]
 
+/-- A zero polar table leaves a linear form and the value at zero. -/
 theorem affine_parts {f : V → F} (h : pol f = 0) :
     ∃ l : Dual F V, ∀ x, f x = l x + f 0 := by
   obtain ⟨l,e⟩ := linear_part (⊤ : Submodule F V) f (by simp [h])

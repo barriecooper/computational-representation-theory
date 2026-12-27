@@ -23,6 +23,7 @@ def sign (u : F) : ℤ := if u = 0 then 1 else -1
 def walsh (f : V → F) := ∑ x, sign (f x)
 
 omit [AddCommGroup V] in
+/-- Four signed correlations eliminate one product in an arbitrary phase. -/
 theorem walsh_gate (z f g : V → F) :
     2 * walsh (z + f*g) = walsh z + walsh (z+f) + walsh (z+g) - walsh (z+(f+g)) := by
   unfold walsh
