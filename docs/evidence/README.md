@@ -1,5 +1,7 @@
 # Evidence index
 
+[Robust observation prices](../mathematics/incidence/probe-reconstruction.md#what-does-robust-recovery-cost) · [Lean checks and executable example](../../lean/statements/incidence.md#robust-observation-prices) · Run `python3 docs/mathematics/incidence/robust-check.py` with Python 3.10+ for exact marked spectra, price and noise controls.
+
 [Planning payoff](../mathematics/incidence/feedback.md#when-does-tree-selection-pay-for-itself) · Run `python3 docs/mathematics/incidence/payoff-check.py docs/mathematics/incidence/payoff.csv` for the retained native measurements. The guide includes quick and full reproduction commands.
 
 [Optimal tree budgets](../mathematics/incidence/feedback.md#which-sufficient-tree-has-the-cheapest-pair-budget) · Build ScanGap and Replan, then run `python3 docs/mathematics/incidence/plan-check.py` from the repository root with Python 3.10+ for exhaustive tree and purchase comparisons.

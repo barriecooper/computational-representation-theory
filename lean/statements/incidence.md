@@ -990,6 +990,37 @@ Import `CRT` and use `#check Incidence.Spectrum.stackEnergy` or search by declar
 - [Three.Design.ray_energy](../CRT/Algebraic/Observation/PlaneEnergy.lean) feeds [reduction, squeeze, rate, decision](../CRT/Algebraic/Observation/PlaneRates.lean). [coincident, separated, gap, secant_continuous, projected, normal_energy](../CRT/Algebraic/Observation/PlaneVelocity.lean) check the rank and first variation.
 - [ProductWitnessTangent.square_response, mixed_response, diagnostic, residual, estimation, unavoidable](../CRT/Algebraic/Observation/NetworkStencil.lean) concern the first output and affine nuisance.
 
+## Robust observation prices
+
+[Worked example, costs and assumptions](../../docs/mathematics/incidence/probe-reconstruction.md#what-does-robust-recovery-cost) · [Raw replay](../../docs/mathematics/incidence/robust-check.py)
+
+Names below are relative to Incidence.
+
+- [Recovery.feasible, noiseless, perfect](../CRT/Algebraic/Observation/FixedRisk.lean) and [decision, leastPrice](../CRT/Algebraic/Observation/RobustMarket.lean) fix the entire signal space under one total noise ball. [repeatBox](../CRT/Algebraic/Observation/RepeatNoise.lean) contrasts coordinatewise bounds.
+- [Spectrum.necessaryBlock, blockDecision, unitBlocks](../CRT/Algebraic/Observation/PurchaseBlocks.lean) identify the multiplicity inequalities. [Recovery.dual, exclude, efficient, certify](../CRT/Algebraic/Observation/FramePrice.lean) turn tests into price certificates.
+- [Three.Design.robust and batches_clear](../CRT/Algebraic/Observation/PlaneRisk.lean) connect the signal metric to [primal](../CRT/Algebraic/Observation/RayPrimal.lean), [necessary_batches](../CRT/Algebraic/Observation/RayDual.lean), [allocation](../CRT/Algebraic/Observation/RayEquality.lean) and [batchPrice](../CRT/Algebraic/Observation/RayPrice.lean).
+- [radial](../CRT/Algebraic/Observation/RealProbe.lean), [scalarPrice](../CRT/Algebraic/Observation/ScalarPrice.lean) and [radialCounts](../CRT/Algebraic/Observation/ScalarEquality.lean) allow arbitrary fixed bounded real probes.
+
+From the repository root, compare the integer certificate totals and inspect the theorem quantifiers.
+
+```sh
+scripts/lean-dev exec lake build CRT.Algebraic.Observation.{ScalarEquality,PurchaseBlocks,RepeatNoise}
+cat >/tmp/reader417.lean <<'LEAN'
+import CRT.Algebraic.Observation.ScalarEquality
+import CRT.Algebraic.Observation.PurchaseBlocks
+open Incidence Incidence.Three.Design
+#eval (98+13, 6*(98+13), 111*96 == 288*37, 666*16 == 288*37)
+#check Spectrum.unitBlocks
+#check batchPrice
+#check scalarPrice
+#check radialCounts
+LEAN
+scripts/lean-dev exec lake env lean /tmp/reader417.lean
+python3 docs/mathematics/incidence/robust-check.py
+```
+
+Expect `(111, 666, true, true)`. The arithmetic checks the two dual totals. The imported proofs supply the bounds and attainability.
+
 ## Finite network design
 
 [Worked decision](../../docs/mathematics/incidence/witness-coefficient-tangents.md#how-far-should-the-network-move) · [Replay](../../docs/mathematics/incidence/finite-step.py)
