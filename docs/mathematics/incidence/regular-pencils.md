@@ -336,6 +336,88 @@ e_0-z^{-1}\sum_{i\ne0}e_i.
 
 Every perturbed generator kills it. On the other vectors it has eigenvalue $z$ in its own position and zero elsewhere. The inverse shear changes the sign of the correction. Doubling gives paired weights for every fixed list of combinations. The represented matrices converge linearly in $z$ although the shear may diverge. The argument includes $t=1$ with no radical. With a regular combination the lower bound matches. Fixed input factors and admissible invariant sums are covered by `RegularShear.minimum` and `blocks`.
 
+### From marked minors to minimum cost
+
+For a doubled tree one can **read a construction from the cubic tests**. Keep the edge axes marked, record which pairs pass the whole-line test below, then repeatedly remove a label whose remaining neighbours form a clique. Success certifies that arbitrary output lists admit the half-size mixed border budget. A regular combination makes it minimum. The test needs a promise that we have a simple oriented bipartite matrix-unit presentation. Recovering that promise for an arbitrary input pencil is a separate problem.
+
+[Lean proof map and reader example](../../../lean/statements/incidence.md#from-lines-to-limits) · [Exact replay](branch-check.py) · [Evidence](../../evidence/README.md#primary-actions-and-graded-minors)
+
+#### What is embedded?
+
+Take $t\ge 1$ vertices and $m$ distinct arrows from sources to sinks. Isolates are allowed. Put
+
+```math
+N_e=E_{b_e,a_e},\qquad N(x)=\sum_e x_e N_e,\qquad A(d,x)=dI+N(x)
+```
+
+with source $a_e$ and sink $b_e$. The full list consists of the identity and each arrow, repeated on two diagonal blocks with identical coefficients. Products of arrows vanish since no source is a sink. Thus the product law is $(d,x)(c,y)=(dc,dy+cx)$, the diagonal and marked entries read the coordinates, and the generated algebra has dimension $1+m$. The radical is exactly the scalar-zero hyperplane since every element outside it is a unit. Triangular order gives trace $td$ and characteristic polynomial $(X-d)^t$ on one copy, both multiplicities doubled on two. The sum of radical images is the span of active sinks, and the common kernel is that span plus the isolated axes. Each single arrow reads its own source and hits its own sink. Take two copies of each space for the double.
+
+For a connected graph with an edge, commuting with each unit forces column $b_e$ and row $a_e$ to vanish off the diagonal and their diagonal values to agree. Along every path these values propagate. The remaining source-to-sink rectangle is arbitrary since it annihilates the radical on both sides. An idempotent $\lambda I+B$ therefore has $\lambda^2=\lambda$ and $(2\lambda-1)B=0$, giving only zero and identity. This rules out every invariant direct sum of the single module. The singleton has only scalars and the same conclusion. The double always splits by copies. Disconnected graphs also split by components. These projections need not belong to the local algebra.
+
+#### Reading the table
+
+On the radical the doubled rank is twice the single rank. For labels $e,f,g$ take ordered rows $b_e,b_f$ against columns $a_e,a_f$ in copy one and row $b_g$ against column $a_g$ in copy two. The actual graded minor evaluates to
+
+```math
+(x_e x_f-N(x)_{b_e,a_f}N(x)_{b_f,a_e})x_g .
+```
+
+A support sharing a vertex has single rank at most one, so every cubic minor vanishes. For disjoint nonzero edges the cross product is zero in a graph without four-cycles. Taking $g=e$ detects the pair. Pairwise touching forces a common endpoint since an edge meeting two distinct members of a star away from their centre would join two vertices on the same side. This proves the full radical locus assertion in the square-free case. Even **with** squares, setting all other coordinates to zero kills both cross entries for disjoint edges. Hence all ordered minors vanish identically on a marked coordinate subspace exactly for subsets of stars. Enter a yes for each such two-label subspace, including the diagonal. These are projective lines for distinct labels.
+
+The maximal cliques of the table are precisely maximal stars. Make one vertex for each, attach each label at the vertices containing it and add a fresh leaf for every missing endpoint. A singleton maximal clique needs one additional vertex, with no preferred orientation. Restore isolated vertices using $t$. Colour each component in two ways and choose the side of the sources to match the input. Vertex names, this choice and the actual input transports are extra data. For a nonempty subset of forest edges, an endpoint of a longest path is a leaf, so its edge can be peeled. Conversely the edges of a simple cycle alone have no such row. Equivalently test every nonempty principal subtable. In Lean the latter property directly gives potentials by induction. A peelable edge has an unused endpoint among the remaining labels, since neighbours at opposite ends cannot touch. Change only that endpoint after integrating the rest.
+
+Even without labels, for square-free graphs the maximal linear spaces of the radical locus are its irreducible components. Indeed an irreducible set in a finite union of closed subspaces lies in one of them. Their vector dimensions give degrees for internal vertices. Two distinct components meet in a line precisely for adjacent internal vertices, with that line their common arrow. Subtract these internal incidences from each degree to restore leaves. A lone one-dimensional component represents an isolated edge. This recovers the abstract graph with known size, leaving the same colouring choices from the locus alone. Individual pendant axes inside a star need not be distinguished. This reasoning survives invertible radical coordinate changes and input equivalence preserving the radical identification. In the full regular presentation the singular hyperplane singles it out.
+
+#### Counting the full quotient
+
+Write $H_q$ for the full graded quotient in degree $q=3+k$ (Lean argument $k$). If $t\ge3$ and there is no square, with active degrees $r_v$,
+
+```math
+H_q=m+\sum_{v:r_v>0}\left(\binom{q+r_v-1}{q}-r_v\right).
+```
+
+**Lower bound in Lean.** Restrict to the union of radical stars. The entire degree piece of the minor ideal dies there, so independent restrictions give independent quotient classes. To isolate any star-supported coefficient, zero all variables outside that star and use polynomial identity over the infinite field. This works for any simple graph. Count pure powers once and mixed terms at their unique centre. Two incident edges alone give $q+1$ terms plus $m-2$ other powers, hence $q+t-2$ on a tree.
+
+**Reverse bound on paper.** Two principal positions in one copy and one in the other give $d^3$, or $d^2x_e$ using the arrow instead of the last position. For $dx_ex_f$, border arrow $e$ by a diagonal position away from its endpoints and take arrow $f$ in copy two. The cross term would require a two-step path. The displayed ordered minor gives every $x_ex_fx_g$ with $e,f$ disjoint, even at nonzero scalar since sink and source indices differ. Every excluded monomial of degree at least three is divisible by one of these cubics. This proves equality in these degrees. The vanishing ideal already contains $d$ and disjoint quadratic products, so should not be identified with the cubic ideal. On the isolated singleton there are no nonzero cubics and $H_q=1$. On the two-vertex tree the cofactors of the double are entries of $d^3I-d^2(N\oplus N)$ by inversion and polynomial continuation. Hence $H_q=2$ although restriction to the radical gives just one.
+
+At five vertices the star has one four-dimensional component and the path three planes. Their degree-three counts are 20 and 10 despite identical characters. More subtly, six-vertex trees with three arms of lengths $(1,1,3)$ and $(1,2,2)$ have the same degrees and thus the same counts. In the first the degree-three centre meets one other internal vertex and in the second it meets two. No coordinate change or transposition removes this distinction. Neither single action splits.
+
+#### Integrating and compiling
+
+Use the difference map $p\mapsto(p(a_e)-p(b_e))_e$. A cut after deleting $e$ means a side containing its source and excluding its sink, constant across every other edge. Such a cut exists exactly when deletion separates the endpoints, by taking the source reachable set. Each cut indicator integrates the corresponding unit vector. Sum them with coefficients $x_e$ for a simultaneous linear section. Conversely a primitive of a unit gives a cut by taking the level set of its source. Thus all data integrate exactly on forests. On any graph the image is cut out by all linear forms killing the differences, by linear separation. Concretely, alternating sums around cycles must vanish by telescoping. Integrate along a spanning tree per component, setting a root to zero and subtracting along arrows or adding against them. Each extra edge closes a fundamental cycle, so these conditions suffice and the choice is linear.
+
+For example, take the five labels in order $01,02,03,41,51$ with the first digit the source. The off-diagonal yes pairs are those inside the triples $123$ and $145$ in **one-based label order**. The two triples intersect at the central edge. Add four leaves, orient as given, and set
+
+```math
+p=(0,-x_1,-x_2,-x_3,x_4-x_1,x_5-x_1).
+```
+
+Both centres branch. Add arbitrarily many leaves at either centre for an unbounded family. A star is the same construction with leaves on one side only, giving the doubled regular star or its transpose.
+
+Put $B=\sum_e N_e$, $D=\mathrm{diag}(p)$ and $U=I+z^{-1}B$ for $z\ne0$. Then $U^{-1}=I-z^{-1}B$, $BDB=0$ and $BD-DB=N(x)$. Consequently
+
+```math
+U(dI+zD)U^{-1}=A(d,x)+zD.
+```
+
+Duplicate both factors. At vertex $j$ use columns $j$ of the two embedded copies of $U$ and rows $j$ of their inverse copies. The sum of the two outer products is the mixed slice contribution of one product, weighted in output $i$ by $d_i+zp_i(j)$. This is the paired-slice compiler. All outputs share the frames. For the example this gives six products on input size twelve. The tuples converge entrywise while the frames can diverge. Root integration costs linear time in vertices and edges per output given adjacency lists. Naive table reconstruction by grouping neighbours of each label according to mutual incidence takes at most cubic time in labels given the table. These preprocessing costs are separate from mixed product count.
+
+Fixed left and right factors transport the upper bound. A nonsingular combination **after** transport forces at least $t$ products by the closed rank bound. The complete list has the identity. For [restriction and recombination](#restriction-and-recombination-at-minimum-cost) normalize at a regular combination. Use commuting algebra idempotents summing to one as there, with inclusion and projection realizing each image. A nonzero image of size $2s$ modelled by such a transported double inherits regularity from the normalized identity combination and costs $s$, so these local witnesses recombine. Necessity for algebra idempotents does not apply to arbitrary commuting projections such as a copy projection. This construction proves a border statement.
+
+#### What fails on cycles?
+
+Take the complete two-by-two rectangle plus one isolate, or a chordless hexagon plus one isolate. Respectively $t=5,7$, input sizes 10,14, independent radical dimensions 4,6 and a regular identity in each. On the square all ones give rank one before doubling, although the support is not a star. The marked table remains correct. The radical determinant relation is a binomial. In fact every radical cubic minor is zero or a multiple by a variable of this determinant by block separation, and every such multiple occurs. With the scalar cubics above this leaves $\binom{q+3}{3}-\binom{q+1}{3}=(q+1)^2$ dimensions. On the hexagon the full star description survives. On both cycles a single edge unit fails the alternating sum while the ones vector passes.
+
+**Repair.** Split one cycle edge off its source onto the isolate. The new graph $F$ is a tree. More generally take a forest and identify sources by an idempotent vertex map $\phi$ leaving every sink with its original singleton fibre, retaining distinct edges in $G$. Write $P$ for pullback of vertex coordinates. Then $P^2=P$, $PN_F=N_F$ and $N_FP=N_G$. For $R(z)=P+z(I-P)$ we have
+
+```math
+R(z^{-1})A_F(d,x)R(z)=dI+N_G(x)+z(N_F(x)-N_G(x)).
+```
+
+For each nonzero parameter the doubled tuple is a fixed transport of a forest border witness. Take a second limit using closedness. This proves minimum cost even for the full cyclic controls. There is no need to bound the conjugators uniformly. More generally a connected active graph with $m=t-1$ has exactly enough isolates to move the source of each non-tree edge to its own new leaf, by the spanning tree edge count. This supplies the retraction on paper. Lean takes the forest and retraction as input. With several active components the isolate count may fall short. The argument gives no obstruction there.
+
+The marked tests thus select a direct construction, and even its failure can suggest a repair. Neither the counts nor the general graded inequalities have been proved sufficient for arbitrary primary actions.
+
 ### A separation in every size from ten
 
 For each $t\ge5$, a second construction produces a negative action in size $2t$. It uses the same algebra law as the positive family. This construction is distinct from the specified size-ten table. Use zero-based indices and coordinates $d,a,x_2,\ldots,x_{t-1}$. Again add a single upper right block to $dI$. Put $a$ at its first two diagonal positions, zero elsewhere in those two rows. Set $L_j=x_j$ for $j\ge2$ and choose $L_0,L_1$ so that

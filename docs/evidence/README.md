@@ -757,6 +757,20 @@ separates these implications from the unconditional cost results.
 
 ### Primary actions and graded minors
 
+[Issue #427](https://github.com/barriecooper/computational-representation-theory/issues/427) extends this to [branching actions](../mathematics/incidence/regular-pencils.md#from-marked-minors-to-minimum-cost). See the [Lean and paper split](../../lean/statements/incidence.md#from-lines-to-limits). Run `python docs/mathematics/incidence/branch-check.py` with SymPy 1.14 and assertions enabled. The [script](../mathematics/incidence/branch-check.py) collects signed terms of all doubled minors and eliminates their degree-three and degree-four multiples over the rationals. Repeated indices give zero and reordering changes only sign. It compares the recovered endpoint sets including leaves and isolates, integrates ones and basis data, and checks doubled diagonal conjugation and source identification at 1, −2 and the imaginary unit.
+
+| Graph | Vertices | Full H3 | Full H4 |
+| --- | --- | --- | --- |
+| Singleton | 1 | 1 | 1 |
+| Edge | 2 | 2 | 2 |
+| Star | 5 | 20 | 35 |
+| Path | 5 | 10 | 13 |
+| Two branching centres | 6 | 19 | 29 |
+| Square plus isolate | 5 | 16 | 25 |
+| Hexagon plus isolate | 7 | 18 | 24 |
+
+These controls can expose sign, scalar, cancellation and indexing errors. The cyclic unit data must fail integration before splitting and succeed afterwards. Finite checks do not prove convergence, arbitrary degree counts or optimality.
+
 [Issue #399](https://github.com/barriecooper/computational-representation-theory/issues/399) records predictions, intermediate revisions and verification for the [primary test](../mathematics/incidence/regular-pencils.md#a-graded-test-for-one-primary-block). The [proof index](../../lean/statements/incidence.md#graded-primary-tests) covers arbitrary mixed limits, restriction through #296 and the uniform separation. Run `python docs/mathematics/incidence/graded-check.py` with SymPy for the independent [integer and polynomial replay](../mathematics/incidence/graded-check.py).
 
 | Control | Expected result |
