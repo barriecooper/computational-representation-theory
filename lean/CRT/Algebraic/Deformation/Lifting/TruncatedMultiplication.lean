@@ -4,6 +4,12 @@ public import CRT.Algebraic.Deformation.Lifting.FullWResources
 public import CRT.Algebraic.Deformation.Lifting.PairedBorderDirections
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 
+/-!
+# Truncated multiplication
+The evaluation decomposition compiles cyclic interpolation to separated
+products. Use truncated_fourier_parallel for the formal coefficient bound.
+-/
+
 @[expose] public section
 
 namespace Incidence.BilinearTensor
@@ -23,10 +29,12 @@ def wrappedTensor (n N : ℕ) (ρ : ℂ) : Tensor n n n :=
   fun i j k => if j.val+k.val = i.val then 1
     else if j.val+k.val = i.val+N then ρ^N else 0
 
-private noncomputable def root (N : ℕ) : ℂ :=
+/-- Primitive phase used in the actual evaluation rows. -/
+noncomputable def root (N : ℕ) : ℂ :=
   Complex.exp (2 * (Real.pi : ℂ) * Complex.I / N)
 
-private theorem root_pow_eq_one (N d : ℕ) (hN : N ≠ 0) :
+/-- The phase has exactly the prescribed order. -/
+theorem root_pow_eq_one (N d : ℕ) (hN : N ≠ 0) :
     root N ^ d = 1 ↔ N ∣ d := by
   have hNc : (N : ℂ) ≠ 0 := by exact_mod_cast hN
   have hpi : (2 * (Real.pi : ℂ) * Complex.I) ≠ 0 :=
@@ -48,7 +56,8 @@ private theorem root_pow_eq_one (N d : ℕ) (hN : N ≠ 0) :
     push_cast
     field_simp
 
-private theorem root_sum (N d : ℕ) (hN : N ≠ 0) :
+/-- Orthogonality on the labelled cyclic grid. -/
+theorem root_sum (N d : ℕ) (hN : N ≠ 0) :
     (∑ s : Fin N, (root N ^ d) ^ s.val) = if N ∣ d then (N : ℂ) else 0 := by
   classical
   by_cases hd : N ∣ d
@@ -59,7 +68,8 @@ private theorem root_sum (N d : ℕ) (hN : N ≠ 0) :
     exact (mul_eq_zero.mp (by rw [mul_neg_geom_sum,hp,sub_self])).resolve_left
       (sub_ne_zero.mpr (Ne.symm (fun he => hd ((root_pow_eq_one N d hN).1 he))))
 
-private noncomputable def evaluationDecomposition (n N : ℕ) (ρ : ℂ) :
+/-- Evaluation and inverse rows at radius ρ. -/
+noncomputable def evaluationDecomposition (n N : ℕ) (ρ : ℂ) :
     Decomposition n n n N :=
   ⟨fun s j => ρ^j.val * root N ^ (s.val*j.val),
     fun s k => ρ^k.val * root N ^ (s.val*k.val),
@@ -669,6 +679,7 @@ private theorem separated_operand_bound (u : Fin t → Fin m → ℂ) (v : Fin t
     · simp only [separatedProgram,operands,Fin.lastCases_castSucc]
       exact ih (u ∘ Fin.succ) (v ∘ Fin.succ) (fun j => hu j.succ) (fun j => hv j.succ) j k
 
+/-- Bounding both input rows and the readout controls every compiler slot. -/
 theorem Decomposition.slotHeight_le (D : Decomposition m n k t) (M : ℕ)
     (hu : ∀ j i, ‖D.left j i‖ ≤ (M : ℝ))
     (hv : ∀ j i, ‖D.right j i‖ ≤ (M : ℝ))
@@ -684,14 +695,16 @@ theorem Decomposition.slotHeight_le (D : Decomposition m n k t) (M : ℕ)
     · simp [linearReadout]
     · simpa [linearReadout] using hw i j
 
-private theorem root_norm (N : ℕ) : ‖root N‖ = 1 := by
+/-- The cyclic phase has unit modulus. -/
+theorem root_norm (N : ℕ) : ‖root N‖ = 1 := by
   unfold root
   rw [show 2 * (Real.pi : ℂ) * Complex.I / N =
       ((2 * Real.pi / (N : ℝ) : ℝ) : ℂ) * Complex.I by push_cast; ring]
   rw [Complex.norm_exp]
   simp [Complex.mul_re]
 
-private noncomputable def scaledDecomposition (D : Decomposition m n k t) (σ : ℂ) :
+/-- Scale both operands and compensate in the output rows. -/
+noncomputable def scaledDecomposition (D : Decomposition m n k t) (σ : ℂ) :
     Decomposition m n k t :=
   ⟨fun j i => σ*D.left j i,fun j i => σ*D.right j i,fun i j => D.weight i j/σ^2⟩
 
