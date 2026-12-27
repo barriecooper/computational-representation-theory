@@ -358,6 +358,7 @@ public import CRT.Boolean.Quadratic.Frontier
 public import CRT.Boolean.Quadratic.Anchor
 public import CRT.Boolean.Quadratic.PrefixCover
 public import CRT.Boolean.Quadratic.CubicOffsets
+public import CRT.Boolean.Quadratic.QuadraticCore
 public import CRT.Boolean.Quadratic.QuadraticTests
 public import CRT.Boolean.Quadratic.RowGap
 public import CRT.Boolean.Quadratic.Separation
@@ -487,6 +488,10 @@ public import CRT.Representations.Sections.OverlapCochains
 public import CRT.Algebraic.Affine.CycleCorrection
 public import CRT.Algebraic.Affine.CycleSubdivision
 public import CRT.Algebraic.Affine.RepeatedSubdivision
+public import CRT.Algebraic.Affine.GraphPatch
+public import CRT.Algebraic.Affine.RestrictedMatching
+public import CRT.Algebraic.Affine.WeightedRepair
+public import CRT.Algebraic.Affine.CycleMatching
 public import CRT.Algebraic.Affine.WeightedCycle
 public import CRT.Algebraic.Affine.BalancedSubdivision
 public import CRT.Algebraic.Affine.RefinementEnergy

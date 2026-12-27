@@ -1,7 +1,12 @@
 module
 
-public import CRT.Algebraic.Affine.WeightedCycle
+public import CRT.Algebraic.Affine.WeightedRepair
 public import CRT.Algebraic.Affine.RepeatedSubdivision
+
+/-!
+# Sharing the defect of a single edge
+The balanced subdivision preserves totals and divides the uniform bound.
+-/
 
 @[expose] public section
 

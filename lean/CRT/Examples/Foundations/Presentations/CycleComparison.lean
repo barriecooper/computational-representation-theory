@@ -1,6 +1,7 @@
 module
 
 public import CRT.Algebraic.Affine.BalancedSubdivision
+public import CRT.Algebraic.Affine.CycleMatching
 public import CRT.Examples.Foundations.Presentations.OverlapControls
 
 @[expose] public section

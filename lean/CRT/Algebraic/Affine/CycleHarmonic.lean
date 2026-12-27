@@ -1,5 +1,7 @@
 module
 
+public import CRT.Algebraic.Affine.CycleMatching
+
 public import CRT.Algebraic.Affine.GraphEnergy
 public import CRT.Algebraic.Affine.BalancedSubdivision
 

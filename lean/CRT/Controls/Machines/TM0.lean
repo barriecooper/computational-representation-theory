@@ -4,8 +4,6 @@ public import CRT.Machines.TM0.Cost
 meta import CRT.Machines.TM0.Trace
 meta import CRT.Machines.TM0.Core
 meta import CRT.Machines.TM0.Cost
-meta import CRT.Machines.TM0.Trace
-meta import CRT.Machines.TM0.Core
 meta import CRT.Execution.Observers.EventObserver
 meta import CRT.Execution.Observers.EventExecution
 meta import CRT.Execution.Observers.EventErasure

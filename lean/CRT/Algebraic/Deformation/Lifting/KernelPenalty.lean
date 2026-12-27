@@ -3,6 +3,11 @@ module
 public import CRT.Algebraic.Deformation.Lifting.PenaltyRelation
 public import CRT.Algebraic.Deformation.Lifting.OrthogonalReconstruction
 
+/-!
+# Projection penalties with a prescribed kernel
+Reconstruction supplies the lift used by both correction estimates.
+-/
+
 @[expose] public section
 
 namespace Incidence.Linearized.OperatorRelation
@@ -14,19 +19,23 @@ noncomputable section
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
+/-- Add a scalar multiple of the constraint operator to the background. -/
 def kernelPenalty (B T : V →ₗ[ℝ] V) (t : ℝ) : V →ₗ[ℝ] V := B + t • T
 
+/-- Reconstruct the displacement from the reaction using the inverse on the range. -/
 def inverseError (B T : V →ₗ[ℝ] V) (p : Phase V) : Phase V :=
   let r := (reconstruct T (p.snd-B p.fst)).val
   WithLp.toLp 2 (r,B r)
 
 omit [FiniteDimensional ℝ V] in
+/-- The sum of the symmetric background and scaled symmetric penalty is symmetric. -/
 theorem kernelPenalty_symmetric (B T : V →ₗ[ℝ] V) (hB : B.IsSymmetric) (hT : T.IsSymmetric)
     (t : ℝ) : (kernelPenalty B T t).IsSymmetric := by
   intro x y
   change ⟪B x+t • T x,y⟫ = ⟪x,B y+t • T y⟫
   rw [inner_add_left,inner_add_right,hB x y,real_inner_smul_left,real_inner_smul_right,hT x y]
 
+/-- Inverse reconstruction corrects any admissible pair for nonzero scale. -/
 theorem inverseApproximation_mem (B T : V →ₗ[ℝ] V) (hT : T.IsSymmetric)
     {p : Phase V} (hp : p ∈ constrainedGraph T.ker B) {t : ℝ} (ht : t ≠ 0) :
     p+t⁻¹ • inverseError B T p ∈ graphSubmodule (kernelPenalty B T t) := by
@@ -55,20 +64,12 @@ theorem kernelPenalty_projection_bound (B T : V →ₗ[ℝ] V)
   let q := z-p
   let a := inverseError B T p
   let b := rotate (inverseError B T (unrotate q))
-  have hp : p ∈ R := R.starProjection_apply_mem z
-  have hq : q ∈ Rᗮ := R.sub_starProjection_mem_orthogonal z
-  have hq' : unrotate q ∈ R :=
-    unrotate_constrained_orthogonal T.ker B (fun x y => (hB x y).symm) hq
-  refine ⟨‖a+b‖+‖a‖,add_nonneg (norm_nonneg _) (norm_nonneg _),fun t ht => ?_⟩
-  let U := graphSubmodule (kernelPenalty B T t)
-  have hu : p+t⁻¹ • a ∈ U := inverseApproximation_mem B T hT hp ht
-  have hv₀ : unrotate q+t⁻¹ • inverseError B T (unrotate q) ∈ U :=
-    inverseApproximation_mem B T hT hq' ht
-  have hv₁ := rotate_graph_orthogonal _
-    (fun x y => (kernelPenalty_symmetric B T hB hT t x y).symm) hv₀
-  rw [rotate_add_smul,rotate_unrotate] at hv₁
-  exact projection_error U z p a b t⁻¹ hu hv₁
+  refine ⟨‖a+b‖+‖a‖, add_nonneg (norm_nonneg _) (norm_nonneg _), fun t ht => ?_⟩
+  exact correction_projection_bound T.ker B _ (fun x y => (hB x y).symm)
+    (fun x y => (kernelPenalty_symmetric B T hB hT t x y).symm)
+    (inverseError B T) t⁻¹ (fun _ hp => inverseApproximation_mem B T hT hp ht) z
 
+/-- Pointwise graph projection limit for a symmetric kernel constraint. -/
 theorem kernelPenalty_projection_limit (B T : V →ₗ[ℝ] V)
     (hB : B.IsSymmetric) (hT : T.IsSymmetric) (z : Phase V) :
     Tendsto (fun t : ℝ => (graphSubmodule (kernelPenalty B T t)).starProjection z) atTop
@@ -80,57 +81,25 @@ theorem kernelPenalty_projection_limit (B T : V →ₗ[ℝ] V)
     exact hC t ht.ne'
   · simpa using (tendsto_inv_atTop_zero (𝕜 := ℝ)).norm.const_mul C
 
+/-- Linear correction using reconstruction on the range. -/
 def inverseErrorMap (B T : V →ₗ[ℝ] V) : Phase V →ₗ[ℝ] Phase V :=
   let P := WithLp.linearEquiv 2 ℝ (V × V)
   let D := ((LinearMap.snd ℝ V V) - B.comp (LinearMap.fst ℝ V V)).comp P.toLinearMap
   let R := T.kerᗮ.subtype.comp ((reconstructLinear T).comp D)
   P.symm.toLinearMap.comp (R.prod (B.comp R))
 
+/-- Uniform reciprocal bound with the inverse correction norm. -/
 theorem kernelPenalty_operator_bound (B T : V →ₗ[ℝ] V)
     (hB : B.IsSymmetric) (hT : T.IsSymmetric) (t : ℝ) (ht : t ≠ 0) :
     ‖(graphSubmodule (kernelPenalty B T t)).starProjection -
       (constrainedGraph T.ker B).starProjection‖ ≤
       (3 * ‖(inverseErrorMap B T).toContinuousLinearMap‖) * ‖t⁻¹‖ := by
-  let L := (inverseErrorMap B T).toContinuousLinearMap
-  let R := constrainedGraph T.ker B
-  let U := graphSubmodule (kernelPenalty B T t)
-  change ‖U.starProjection-R.starProjection‖ ≤ (3*‖L‖)*‖t⁻¹‖
-  have hn : 0 ≤ (3*‖L‖)*‖t⁻¹‖ := by positivity
-  refine ContinuousLinearMap.opNorm_le_bound (U.starProjection-R.starProjection) hn (fun z => ?_)
-  let p := R.starProjection z
-  let q := z-p
-  let a := L p
-  let b := rotate (L (unrotate q))
-  have hp : p ∈ R := R.starProjection_apply_mem z
-  have hq : q ∈ Rᗮ := R.sub_starProjection_mem_orthogonal z
-  have hq' : unrotate q ∈ R :=
-    unrotate_constrained_orthogonal T.ker B (fun x y => (hB x y).symm) hq
-  have hu : p+t⁻¹ • a ∈ U := inverseApproximation_mem B T hT hp ht
-  have hv₀ : unrotate q+t⁻¹ • inverseError B T (unrotate q) ∈ U :=
-    inverseApproximation_mem B T hT hq' ht
-  have hv₁ := rotate_graph_orthogonal _
-    (fun x y => (kernelPenalty_symmetric B T hB hT t x y).symm) hv₀
-  rw [rotate_add_smul,rotate_unrotate] at hv₁
-  have ha : ‖a‖ ≤ ‖L‖*‖z‖ := (L.le_opNorm p).trans
-    (mul_le_mul_of_nonneg_left (R.norm_starProjection_apply_le z) (norm_nonneg _))
-  have hqnorm : ‖q‖ ≤ ‖z‖ := by
-    change ‖z-R.starProjection z‖ ≤ _
-    rw [← Submodule.starProjection_orthogonal_val]
-    exact Rᗮ.norm_starProjection_apply_le z
-  have hb : ‖b‖ ≤ ‖L‖*‖z‖ := by
-    dsimp only [b]
-    rw [norm_rotate]
-    refine (L.le_opNorm _).trans (mul_le_mul_of_nonneg_left ?_ (norm_nonneg _))
-    rw [norm_unrotate]
-    exact hqnorm
-  change ‖U.starProjection z-p‖ ≤ _
-  refine (projection_error U z p a b t⁻¹ hu hv₁).trans ?_
-  calc
-    _ ≤ (3*(‖L‖*‖z‖))*‖t⁻¹‖ := by
-      apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
-      linarith only [norm_add_le a b,ha,hb]
-    _ = _ := by ring
+  exact correction_operator_bound T.ker B _ (fun x y => (hB x y).symm)
+    (fun x y => (kernelPenalty_symmetric B T hB hT t x y).symm)
+    (inverseErrorMap B T).toContinuousLinearMap t⁻¹
+    (fun _ hp => inverseApproximation_mem B T hT hp ht)
 
+/-- Graph projections converge in operator norm to the kernel constraint. -/
 theorem kernelPenalty_operator_limit (B T : V →ₗ[ℝ] V)
     (hB : B.IsSymmetric) (hT : T.IsSymmetric) :
     Tendsto (fun t : ℝ => (graphSubmodule (kernelPenalty B T t)).starProjection) atTop

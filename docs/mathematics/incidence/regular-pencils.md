@@ -452,6 +452,14 @@ Duplicate the same calculation on both copies. For each fixed outer parameter ta
 
 The isolated point in the projective rank locus therefore poses no contradiction. The sink potential alone supplies its direction after the moving transport. The remaining directions need not form a basis at the limit of the normalized generators. Neither a component projector in the generated algebra nor a sum of independent lower bounds was used.
 
+**One parameter for these eight vertices (paper calculation).** In the [review of the coupled chart](https://github.com/barriecooper/computational-representation-theory/pull/430#issuecomment-8129694529) the inner parameter is chosen as $z^3$. Let $B$ sum the eight auxiliary arrows and let $P$ be diagonal with the pulsed potential. Use $U=R^{-1}(I+B/z^3)$ on both copies. The extra error from conjugating $dI+z^3P$ is
+
+```math
+z^3R^{-1}PR=z^3P+z^2(p_0-p_6)E_{60}.
+```
+
+Indeed the shear on the two sides of the diagonal contributes the difference of entries zero and six, and the diagonal rescaling divides this entry by $z$. The only pole in $P$ is the pulse at seven, of order at most two. Both terms vanish along with the preceding outer error. This gives a single shared path for arbitrary loads on this list. The Lean proof uses successive closures. The [symbolic check](../../evidence/README.md#interface-checks-after-the-audits) concerns the displayed specialization.
+
 In fact the isolated point is reduced on the projective chart where the 67 coordinate is one. The two copies of 67 bordered by any cycle arrow give its coordinate as a cubic minor there. Bordering by a diagonal position on the cycle gives the scalar. These seven equations have independent derivatives. Thus nearby lists have at most one rank-at-most-two direction in a sufficiently small neighbourhood of that point by the implicit function theorem. For regular minimum charts normalized at identity the independent slices span the paired projector space, so this really bounds nearby generator directions. It does not require one there. In our construction there is exactly one. The 67 output alone has only the sink potential nonzero. At fixed outer parameter its inner approximation is a multiple of a single paired projector and converges to the doubled 67 unit. This is a paper check of compatibility with the local scheme, independent of the lower bound.
 
 #### A separate tree can provide the missing vertex
@@ -570,6 +578,8 @@ $10^{-12}$, can we guarantee every low coefficient to $2\cdot10^{-8}$?
 **Yes.** Even the simple radius $10^{-4}$ gives at most $1.0001\cdot10^{-8}$.
 The smallest permitted radius costs $0.002$ in worst error, even with
 an unrestricted decoder. Here is how to choose the best radius.
+
+**Which uncertainty set?** As in [repeated observation](probe-reconstruction.md#what-changes-when-errors-can-repeat), a joint Euclidean budget and a box give different adversaries. Here the tail and measurement error vary independently within the specified sets. At two arbitrary nodes the hidden quadratic term affects **both** interpolation rows. Reducing the square modulo the node polynomial gives slope equal to the node sum and constant equal to minus the node product. Only opposite nodes cancel the slope contribution. Keep this term even with noiseless readings. See the [arbitrary row test](#a-row-test-for-arbitrary-measurements) before transferring a Fourier optimum.
 
 ### What is observed?
 

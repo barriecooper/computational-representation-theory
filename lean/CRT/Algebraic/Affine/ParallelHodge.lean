@@ -1,7 +1,14 @@
 module
 
+public import CRT.Algebraic.Affine.RestrictedMatching
+
 public import CRT.Algebraic.Affine.WeightedEuclidean
 public import CRT.Algebraic.Deformation.Lifting.OverlapHodge
+
+/-!
+# Two parallel edges in unit metric
+Compare harmonic projection with the shared restricted matching class.
+-/
 
 @[expose] public section
 
@@ -12,21 +19,26 @@ open Linearized
 noncomputable section
 
 /-- Two distinct overlap occurrences with the same oriented endpoints. -/
-def parallelGraph : Graph Bool Bool := ⟨fun _ => false, fun _ => true⟩
+def parallelGraph : Graph Bool Bool := Incidence.AffineGraph.parallelGraph
 
+/-- Euclidean coordinates indexed by the two edges. -/
 abbrev Coordinates := EuclideanSpace ℝ Bool
 
+/-- Identify unit weighted coordinates with Euclidean coordinates. -/
 def unitCoordinates : (Bool → ℝ) ≃ₗ[ℝ] Coordinates :=
   weightedCoordinates (fun _ => 1) (fun _ => zero_lt_one)
 
+/-- Evaluate the unit coordinate change. -/
 theorem unitCoordinates_apply (e : Bool → ℝ) (i : Bool) : unitCoordinates e i = e i := by
   change Real.sqrt 1 * e i = e i
   simp
 
+/-- Incidence complex in the unit metric. -/
 def metricComplex : OverlapComplex ℝ Coordinates Coordinates Coordinates :=
   ⟨parallelGraph.euclideanDelta (fun _ => 1) (fun _ => zero_lt_one)
     (fun _ => 1) (fun _ => zero_lt_one), 0, LinearMap.zero_comp _⟩
 
+/-- Transport the incidence complex to metric coordinates. -/
 def coordinatesHom : OverlapComplex.Hom (parallelGraph.incidence (R := ℝ)) metricComplex where
   f₀ := unitCoordinates.toLinearMap
   f₁ := unitCoordinates.toLinearMap
@@ -43,12 +55,15 @@ def coordinatesHom : OverlapComplex.Hom (parallelGraph.incidence (R := ℝ)) met
     change (0 : Coordinates) = unitCoordinates 0
     exact (map_zero _).symm
 
+/-- The antisymmetric component of two marks. -/
 def anti (e : Bool → ℝ) : Bool → ℝ :=
   fun b => if b then (e true-e false)/2 else (e false-e true)/2
 
+/-- Regard a mark vector as a cocycle. -/
 def cocycle (e : Bool → ℝ) : metricComplex.Z1 :=
   ⟨unitCoordinates e, LinearMap.mem_ker.mpr rfl⟩
 
+/-- The antisymmetric part is harmonic. -/
 theorem anti_harmonic (e : Bool → ℝ) : cocycle (anti e) ∈ metricComplex.Harmonic := by
   rw [OverlapComplex.mem_harmonic]
   change LinearMap.adjoint
@@ -60,8 +75,9 @@ theorem anti_harmonic (e : Bool → ℝ) : cocycle (anti e) ∈ metricComplex.Ha
       (fun _ => 1) (fun _ => zero_lt_one) (anti e), LinearEquiv.map_eq_zero_iff]
   funext b
   cases b <;>
-    simp [Graph.incidenceAdjoint, parallelGraph, anti] <;> ring
+    simp [Graph.incidenceAdjoint, parallelGraph, Incidence.AffineGraph.parallelGraph, anti] <;> ring
 
+/-- Read the parallel connecting class by harmonic projection. -/
 theorem parallel_hodge_class (e : Bool → ℝ) :
     (metricComplex.harmonicEquiv ((LinearMap.range metricComplex.boundary).mkQ (cocycle e))).val =
       cocycle (anti e) := by
@@ -80,7 +96,7 @@ theorem parallel_hodge_class (e : Bool → ℝ) :
   rw [LinearEquiv.symm_apply_apply, ← map_sub]
   apply congrArg unitCoordinates
   funext b
-  cases b <;> simp [parallelGraph, p, Graph.deltaOver, anti] <;> ring
+  cases b <;> simp [parallelGraph, Incidence.AffineGraph.parallelGraph, p, Graph.deltaOver, anti] <;> ring
 
 /-- The same antisymmetric cochain represents the actual marked connecting class. -/
 theorem connecting_parallel_harmonic (e : Bool → ℝ) (u : Bool → ℝ) :
@@ -103,6 +119,7 @@ def copyMark : OverlapComplex.Hom (parallelGraph.incidence (R := ℝ)) (parallel
     rfl
   map₁ := by simp [Graph.incidence]
 
+/-- Copying one mark to both edges annihilates the class. -/
 theorem copyMark_kills_class (z : (parallelGraph.incidence (R := ℝ)).H1) :
     copyMark.h1 z = 0 := by
   induction z using Submodule.Quotient.induction_on with
@@ -115,6 +132,7 @@ theorem copyMark_kills_class (z : (parallelGraph.incidence (R := ℝ)).H1) :
     funext b
     exact sub_zero _
 
+/-- Unequal marks produce a nonzero obstruction. -/
 theorem distinct_marks_nonzero (e : Bool → ℝ) (he : e false ≠ e true) :
     coordinatesHom.h1 ((LinearMap.range (parallelGraph.incidence (R := ℝ)).boundary).mkQ
       ⟨e,LinearMap.mem_ker.mpr rfl⟩) ≠ 0 := by
