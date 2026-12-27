@@ -603,6 +603,241 @@ the fixed-radius, optimisation and transfer results, including exact two-node ri
 The small-noise asymptotics and scalar work count
 are paper deductions.
 
+## Can other nodes beat the Fourier grid?
+
+**On a common circle, no. With unequal radii, yes.** A deterministic choice
+of each successive node from earlier readings cannot improve on the best
+fixed list under the same list constraints.
+
+Here is a decision at two products and slot height one. Take tail cap one
+and absolute error $1/100$ per unscaled sample. For a tolerance of $1/4$,
+reject every feasible common circle, even allowing feedback. Accept the
+nodes $3/5,-2/5$. Their inverse has rows $(2/5,3/5)$ and $(1,-1)$.
+The constant and slope risks are $6/25+1/100=1/4$ and
+$1/5+2/100=11/50$. Every entry fits the height test below.
+A circle requires $r\ge1/2$, so even its constant row costs at least
+$1/4+1/100=13/50$. Moving the centre preserved separation while reducing
+the hidden constant. This gives a strict comparison without solving the
+unrestricted placement problem.
+
+[Lean statements and reader commands](../../../lean/statements/incidence.md#arbitrary-node-recovery) · [Independent controls](../../evidence/README.md#arbitrary-node-recovery)
+
+### A row test for arbitrary measurements
+
+Let $y=Vc+Wh+e$ over the complex numbers. The low signal $c$ is
+unbounded. The nuisance $h$ and noise $e$ vary independently in
+centrally symmetric sets. The target is the entire signal, with maximum
+absolute coordinate loss. A rule sees only the labelled readings and
+knows the design. If the square block $V$ is singular, scale a nonzero
+kernel vector and reverse its sign. When both uncertainty sets contain
+zero there is no finite guarantee.
+
+Otherwise put $A=V^{-1}$ and $B=AW$. For caps $|h_l|\le H_l$ and
+$|e_j|\le\delta_j$ accept a tolerance $L$ exactly when
+
+```math
+\sum_l |B_{kl}| H_l + \sum_j |A_{kj}| \delta_j \le L
+\qquad\text{for every } k.
+```
+
+Indeed $Ay-c=Bh+Ae$. For the reverse direction, fix one row.
+For a nonzero entry $a$ choose the corresponding input equal to its
+cap times $\overline a/|a|$. Use zero at zero entries or zero caps.
+This makes all terms nonnegative real. Take $c=-Bh-Ae$.
+The observations are zero even after reversing the signs of all
+three vectors. The same answer to both signals must lose at least
+$|c_k|$ on one. **Add the two contributions before taking the maximum.**
+Different rows may have different witnesses. The argument covers
+nonlinear estimators.
+
+For a total noise ball of radius $\Delta$ replace the second sum by
+$\Delta\sqrt{\sum_j |A_{kj}|^2}$. Cauchy–Schwarz gives the bound and
+the conjugate row scaled to length $\Delta$ attains it, with zero for
+a zero row. Either block can use either construction. More generally
+each set must supply a row bound and a witness at its positive real
+endpoint for this proof. Central symmetry alone need not align the
+two supporting directions. The zero-observation reduction itself
+requires no such phase alignment.
+
+### From entries to products and slots
+
+Use $n\ge2$ labelled nodes and the [same product experiment](#what-is-observed).
+Set $V_{jk}=z_j^k$ for $0\le k\lt n$ and $W_{jl}=z_j^{n+l}$ for
+$0\le l\lt n-1$. Distinctness is equivalent to invertibility by
+polynomial root count. Repetition loses a direction even if two noisy
+measurements at that point could be compared. Split a product at degree
+$n$ to get the two blocks. In reverse, assemble the polynomial from the
+two independent vectors and split its linear factors over the complex
+numbers into groups of size at most $n-1$. Zero and constants also fit.
+This makes both invisible signs actual products with unbounded low
+coefficients. It does not give a model of bounded input factors.
+Formal monomial error still differs from evaluated error as above.
+
+For $|z_j|\le1$, scale both operand forms by the integer $M\ge1$.
+The actual registers equal $M^2 p(z_j)$, the inverse slots are
+$A_{kj}/M^2$, and every operand entry has modulus at most $M$.
+Thus the marked separated program fits exactly when
+$\max_{k,j}|A_{kj}|\le M^3$. Noise of modulus $\eta$ on each register
+has effective cap $\eta/M^2$. Keep this location fixed in comparisons.
+There are $n$ products of linear forms, quadratic dense application cost
+and, for example, cubic scalar work to precompute a generic inverse.
+These counts exclude bit costs, conditioning and policy execution.
+The information lower bound allows arbitrary readouts. The slot price
+belongs to this implementation alone.
+
+The columns of $B$ are the low coefficients of the remainders of
+$X^{n+l}$ modulo the monic node polynomial $Q=\prod_j(X-z_j)$.
+For two nodes the first column is $(-uv,u+v)$, recovering the
+[corrected slope as well as the constant](#changing-the-uncertainty-or-placement).
+On a regular circle the common nth power $\gamma$ gives
+$B_{kl}=\gamma$ at $k=l$ and zero elsewhere. Cyclic orthogonality
+gives $A_{kj}=1/(n z_j^k)$, also after rotation or permutation.
+The row test becomes exactly $R(r)$ above. For arbitrary nodes there
+need be no such cancellation.
+
+### A single witness for wrap and noise
+
+Assume $0\lt r\le1$, $|z_j|\le r$, common tail cap $H$ and box
+noise $\delta$. The argument also applies to a noise set containing
+that box and satisfying $\sum_j|e_j|\le n\delta$, in particular the
+aggregate ball at $\delta=\Delta/\sqrt n$. Write $q_i$ for the
+coefficients of $Q$. Pick $i\lt n$ maximising $|q_i|$ over lower
+coefficients, put $m=\max(1,|q_i|)$ and $k=\max(i,n-2)$.
+The polynomial
+
+```math
+(H/m)X^{k-i}Q
+```
+
+vanishes at every node. Its degree is at most $2n-2$ and every tail
+coefficient fits. The target magnitude at $k$ is $H|q_i|/m$, at
+least $H|q_0|=H\prod_j|z_j|$. Add a monomial at **that same index**
+of modulus $\delta/r^k$ with matching phase, choosing any phase at
+zero. Its samples can be erased. Opposite signs give the lower bound
+
+```math
+H\prod_j|z_j|+\delta/r^{n-2}.
+```
+
+If the next-to-leading term dominates, the construction uses the last
+row directly. There is no need to assume the penultimate row always
+has enough tail mass. The constant row separately hides $H|q_0|$
+using $HQ$, to which a constant perturbation can be added.
+
+On a common circle the product is $r^n$. The final monomial gives the
+other branch $\delta/r^{n-1}$. This proves the entire Fourier lower
+bound for all angles. The last reproduction identity also gives
+
+```math
+1=\left|\sum_j A_{n-1,j}z_j^{n-1}\right|
+\le r^{n-1}\sum_j|A_{n-1,j}|\le r^{n-1}nM^3.
+```
+
+The last inequality uses the slot test. Thus neither branch nor the
+height floor can be improved by varying the angles. Use the
+[three scalar tests](#three-scalar-tests) unchanged.
+
+### Which lists tie?
+
+For $n\ge3$ and either cap positive, a distinct common-circle list
+ties exactly when all nth powers agree. There are only $n$ roots
+of that equation, so this means a rotation and a permutation of
+the regular polygon. If both caps vanish every distinct list works.
+For two nodes retain the additional noiseless ties described above.
+
+**Last noise branch.** For positive noise, equality in the last-row
+triangle bound makes the masses $p_j=A_{n-1,j}z_j^{n-1}$ nonnegative
+real with sum one. Reproduction gives $\sum_j p_j/z_j^d=0$ for
+$1\le d\lt n$. Conjugation and common modulus give the corresponding
+positive moments. The matrix with entries $p_j/z_j^k$ is therefore a
+left inverse of $V$. In the reverse product its diagonal forces
+$n p_j=1$ and the off-diagonal geometric sums force equal nth powers.
+The inscribed box proves the same necessity for aggregate equality.
+This differs from a rigidity argument assuming a pointwise bound
+on each normalised inverse weight from the outset.
+
+**Wrapped branch.** Take $H\gt0$. Each row already pays at least
+$\delta/r^k$ by reproducing its own monomial. If $r\lt1$, equality
+forces every lower $|q_i|\lt1$, since otherwise the shifted witness
+would pay $H$ in place of $Hr^n$. Set $k=n-2$. The row sum of $|B|$
+therefore cannot exceed $r^n$. Applying the inverse to $X^{n-2}Q$
+gives
+
+```math
+q_0=-\sum_{l=0}^{n-2} B_{kl} q_{l+2}.
+```
+
+Since $|q_0|=r^n$, every term with $|q_{l+2}|\lt1$ must have zero
+response. Only the last column can remain. Smaller shifts
+$X^d Q$ with $0\le d\lt n-2$ then give $q_1=\cdots=q_{n-2}=0$.
+At $r=1$ use row zero instead. The first tail column already costs
+$|q_0|=1$, so later columns vanish in this row. Shifts with
+$1\le d\le n-2$ give $q_2=\cdots=q_{n-1}=0$.
+
+In either case $Q=X^n+aX^k+b$ with $k=1$ or $n-1$ and $b\ne0$.
+The values $x=z_j^k$ are distinct. For $k=n-1$ equality of two such
+powers would also imply equality of their nth powers, hence of the nodes.
+Both $|x|$ and $|ax+b|$ are fixed. If $a\ne0$, two different circles
+meet in at most two points. Equivalently substitute
+$\overline x=|x|^2/x$ into the squared second constraint and clear
+$x$ to get a quadratic with leading coefficient $a\overline b$.
+Thus $a=0$. This step explains the dimension restriction.
+
+### Checking all three triangle rows
+
+Write $z_j=r w_j$, $|w_j|=1$, $a=\sum_j w_j$, $p=\prod_j w_j$,
+$t=|a|$. The normalised cubic is
+$X^3-aX^2+p\overline a X-p$ by conjugating the unit nodes.
+In original scale put $s=ra$, $b=r^2p\overline a$, $c=r^3p$.
+The two columns are
+
+```math
+(c,-b,s)^{\mathsf T},\qquad (sc,c-sb,s^2-b)^{\mathsf T}.
+```
+
+The slope sum is $r^2t+r^3|1-t^2|$. Up to $t=1$ its excess over
+$r^3$ is $r^2t(1-rt)$, and above one the first term alone suffices.
+Add the slope noise $\delta/r$ before comparing with the last row.
+At $t=0$ the triangle is regular. At $t=r=1$ the last row pays
+$H(1+|s^2-b|)$ before noise and can tie in the noiseless case, as
+for $1,i,-i$. The constant row then pays $2H$ before noise, settling
+the apparent exception for positive tail. With only noise, use
+last-row rigidity.
+
+### What can a policy learn?
+
+At index $j$ the policy chooses a node from the previous $j$ returned
+values. It makes exactly $n$ queries, counting repetitions. The noise
+vector is indexed by query, including when it has one total budget.
+Take the list produced by supplying only zeros. For either sign of
+any invisible product on this list, induction on $j$ forces exactly
+that query and response. The estimator can use the entire transcript.
+It still gives the same answer on both signs.
+
+For centrally symmetric errors containing zero the resulting bound
+on every invisible signal suffices for fixed inversion. Indeed the
+negative of the inverse error is itself such a signal. In the more
+general noise sandwich, restrict the converse to the inscribed box
+and use the sum bound for fixed-grid attainment. Consequently it is
+enough to impose the circle and marked slot constraints on the zero
+path. Constant policies attain the fixed optimum even if the constraints
+are required on every path. No randomness, adaptive circuit price,
+extra registers or factor access are included.
+
+### Background and scope
+
+The calculations use classical Lagrange interpolation and row norms.
+Compare W. Gautschi, *On inverses of Vandermonde and confluent
+Vandermonde matrices*, for inverse estimates. The indistinguishable
+data argument belongs to deterministic optimal recovery, as in
+C. A. Micchelli and T. J. Rivlin, *A survey of optimal recovery*.
+N. S. Bakhvalov's work on optimal linear methods over convex classes
+provides context for the role of symmetry. The zero-path argument here
+is direct and uses the square unbounded-signal model. These are
+background leads, without a verified full-text comparison or priority
+claim. The [proof map](../../../lean/statements/incidence.md#arbitrary-node-recovery)
+distinguishes checked statements from computational evidence.
+
 ## Limits of optimal programs
 
 Consider any sequence of unrestricted programs in this model with

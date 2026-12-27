@@ -990,6 +990,42 @@ Import `CRT` and use `#check Incidence.Spectrum.stackEnergy` or search by declar
 - [Three.Design.ray_energy](../CRT/Algebraic/Observation/PlaneEnergy.lean) feeds [reduction, squeeze, rate, decision](../CRT/Algebraic/Observation/PlaneRates.lean). [coincident, separated, gap, secant_continuous, projected, normal_energy](../CRT/Algebraic/Observation/PlaneVelocity.lean) check the rank and first variation.
 - [ProductWitnessTangent.square_response, mixed_response, diagnostic, residual, estimation, unavoidable](../CRT/Algebraic/Observation/NetworkStencil.lean) concern the first output and affine nuisance.
 
+## Arbitrary node recovery
+
+[Placement guide](../../docs/mathematics/incidence/regular-pencils.md#can-other-nodes-beat-the-fourier-grid) · [Independent checks](../../docs/evidence/README.md#arbitrary-node-recovery)
+
+Open `Incidence.BilinearTensor.Noisy`. Start with optimalList for equality, buy for an accuracy decision, or the exact counterexample below.
+
+| Question | Status and route |
+|---|---|
+| Why do separate row tests suffice? | Lean [boxSharp and ballSharp](../CRT/Algebraic/Deformation/Lifting/SharpSupport.lean), [squareDecision, inverseRisk and necessaryUnit](../CRT/Algebraic/Deformation/Lifting/SquareRecovery.lean). Each independent block supplies a real support point for the row. |
+| Are those actual products? | Lean [realise, splitEval and nodeUnit](../CRT/Algebraic/Deformation/Lifting/NodeData.lean), [factors](../CRT/Algebraic/Deformation/Lifting/ProductExperiment.lean), [productRisk](../CRT/Algebraic/Deformation/Lifting/PlacementDecision.lean), [bridge, distinct, nodeBox, nodeBall, pairRows and gridRows](../CRT/Algebraic/Deformation/Lifting/NodeDecision.lean). The product class uses a common tail cap. The abstract system also allows anisotropy. |
+| What is priced? | Lean [nodeRegisters, nodeCompensate, nodeSlots and nodeFloor](../CRT/Algebraic/Deformation/Lifting/NodeSlots.lean) for the separated implementation. Dense scalar operation counts are paper estimates. |
+| Can a common circle improve? | Lean [diskWrap and circleBound](../CRT/Algebraic/Deformation/Lifting/HiddenShift.lean), [quadrature and lastRigid](../CRT/Algebraic/Deformation/Lifting/RowRigidity.lean), [regularSlots and regularDecision](../CRT/Algebraic/Deformation/Lifting/RegularReadout.lean). The disk bound alone need not be sharp. |
+| Who ties? | Lean [shiftEquation and slackZero](../CRT/Algebraic/Deformation/Lifting/SaturatedRow.lean), [sparseRegular](../CRT/Algebraic/Deformation/Lifting/SparseCircle.lean), [circleRigid](../CRT/Algebraic/Deformation/Lifting/CircleEquality.lean) and [optimalList](../CRT/Algebraic/Deformation/Lifting/PlacementDecision.lean) from dimension three. See [exactPairTie](../CRT/Algebraic/Deformation/Lifting/TwoNodes.lean) for the exception. |
+| How does the cubic check work? | Lean [triangleColumns and rowFloor](../CRT/Algebraic/Deformation/Lifting/TriangleRows.lean), [slopeSum and triangleRigid](../CRT/Algebraic/Deformation/Lifting/TriangleChoice.lean) in original scale. The normalised rewrite is algebra in the guide. |
+| Can adaptive policies or unequal radii help? | Lean [transcript, replay, freeze and policyDecision](../CRT/Algebraic/Deformation/Lifting/ZeroPath.lean), [regularAlias, gridPlaced, market and buy](../CRT/Algebraic/Deformation/Lifting/CircleMarket.lean), [unequalDecision and circlePenalty](../CRT/Algebraic/Deformation/Lifting/UnequalPair.lean). Only the zero path needs the list constraint. No randomised or circuit-wide conclusion. |
+
+Run from the repository root in Bash. Expect 1/4 for the asymmetric pair and 13/50 for the common-circle floor at the same height. The final two statements certify the comparison. The separate Python controls check interpolation and signed products.
+
+```sh
+scripts/lean-dev exec lake build CRT.Algebraic.Deformation.Lifting.{PlacementDecision,UnequalPair}
+cat >/tmp/reader421.lean <<'LEAN'
+import CRT.Algebraic.Deformation.Lifting.PlacementDecision
+import CRT.Algebraic.Deformation.Lifting.UnequalPair
+open Incidence.BilinearTensor.Noisy
+#eval (max ((6:Rat)/25+1/100) (1/5+2/100), (1:Rat)/4+1/100)
+#check productRisk
+#check nodeBox
+#check optimalList
+#check buy
+#check unequalDecision
+#check circlePenalty
+LEAN
+scripts/lean-dev exec lake env lean /tmp/reader421.lean
+python3 docs/mathematics/incidence/node-check.py
+```
+
 ## Noisy Fourier design
 
 [Experiment and design rule](../../docs/mathematics/incidence/regular-pencils.md#which-fourier-radius-survives-noise) · [Controls](../../docs/evidence/README.md#noisy-fourier-design)

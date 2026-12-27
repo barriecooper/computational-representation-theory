@@ -1,5 +1,7 @@
 # Evidence index
 
+[Arbitrary node recovery](#arbitrary-node-recovery) checks both tails, opposite products, adaptive replay and an asymmetric improvement.
+
 [Noisy Fourier design](#noisy-fourier-design) compares the slot floor, stationary point and crossing.
 
 [Robust observation prices](../mathematics/incidence/probe-reconstruction.md#what-does-robust-recovery-cost) · [Lean checks and executable example](../../lean/statements/incidence.md#robust-observation-prices) · Run `python3 docs/mathematics/incidence/robust-check.py` with Python 3.10+ for exact marked spectra, price and noise controls.
@@ -57,6 +59,16 @@ Use this page to check what a claim depends on, which revision was tested and wh
 - **Local solutions** — [analytic cost](#connected-intrinsic-circuit-gap), [overlap](#higher-overlap-descent-and-cycle-repair), [penalties](#hodge-elimination-and-penalty-relations), [feedback](#feedback-and-finite-dynamics) and [dispatch](#computational-atlases-and-charged-dispatch).
 - **Execution** — [Boolean interfaces](#bounded-interface-sat-and-semantic-summaries), [observer erasure](#observer-directed-erasure) and [machine foundations](#machine-foundation-assessment).
 - **Scope and history** — [claim dependencies](#claim-dependencies), [conditional results](#conditional-and-exploratory-material), [source provenance](../contributing/source-provenance.md) and [moved pages](#documentation-path-migration).
+
+## Arbitrary node recovery
+
+[Mathematical guide](../mathematics/incidence/regular-pencils.md#can-other-nodes-beat-the-fourier-grid) · [Proof map and reproduction](../../lean/statements/incidence.md#arbitrary-node-recovery)
+
+Run `python3 docs/mathematics/incidence/node-check.py` without optimisation (tested with Python 3, SymPy 1.14 and mpmath 1.3). The [script](../mathematics/incidence/node-check.py) builds Lagrange polynomials directly. It checks exact low reproduction, independent phase witnesses per row and a nonzero product readout. Both signs give zero transcripts under a rule that switches to the origin after any nonzero prefix. A separate 85-digit root split evaluates two factors at every scheduled point and checks cancellation within 1e-65. Numerical residuals are observations, not interval certificates. Exact arithmetic drives the branching decision.
+
+- At unit tail and sample cap 1/100, nodes 1 and 9999/10000 give slope loss 201.9999. Exact repetition hides arbitrarily scaled linear polynomials. The near collision illustrates inverse amplification.
+- The corrected 1,i slope at quarter noise is 5√2/4. At 3/5 and −2/5 the box row prices at noise 1/100 are 1/4 and 11/50, against 13/50 and 1/50 at the symmetric floor. Lean certifies the strict budget comparison.
+- At 1, i and (3+4i)/5 both slope tails contribute, with moduli √145/5 and 24/5. The slope noise term changes from 3/50 to √2/40 when the same numeric cap is a total Euclidean radius. The square at total radius 1/50 agrees with its box at 1/100. The mixed list 0, 1/2, −i checks a zero node and unequal radii.
 
 ## Noisy Fourier design
 
