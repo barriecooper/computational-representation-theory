@@ -1,6 +1,11 @@
 module
 
-public import CRT.Algebraic.Affine.WeightedCycle
+public import CRT.Algebraic.Affine.WeightedRepair
+
+/-!
+# Weighted energy and the incidence adjoint
+Use the energy identity to detect the Laplacian kernel.
+-/
 
 @[expose] public section
 
