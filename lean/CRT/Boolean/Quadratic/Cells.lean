@@ -35,6 +35,10 @@ theorem bit_xor (x y : Bool) : bit (x ^^ y) = bit x + bit y := by decide +revert
 
 variable {V : Type} [AddCommGroup V]
 
+/-- Doubling any vector over the binary field gives zero. -/
+theorem twice [Module F V] (x : V) : x+x = 0 := by
+  simpa [add_smul] using congrArg (fun c : F => c • x) (CharTwo.add_self_eq_zero (1 : F))
+
 /-- Linear observation on *all* truth tables. Its kernel consists of a
 constant plus an additive map (hence binary linear on binary spaces). -/
 def pol : (V → F) →ₗ[F] (V → V → F) where

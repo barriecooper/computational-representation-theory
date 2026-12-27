@@ -1,6 +1,6 @@
 module
 
-public import CRT.Boolean.Quadratic.QuadraticTests
+public import CRT.Boolean.Quadratic.QuadraticCore
 
 /-!
 # The gap between whole and separate quadratic tests

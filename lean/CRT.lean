@@ -358,6 +358,7 @@ public import CRT.Boolean.Quadratic.Frontier
 public import CRT.Boolean.Quadratic.Anchor
 public import CRT.Boolean.Quadratic.PrefixCover
 public import CRT.Boolean.Quadratic.CubicOffsets
+public import CRT.Boolean.Quadratic.QuadraticCore
 public import CRT.Boolean.Quadratic.QuadraticTests
 public import CRT.Boolean.Quadratic.RowGap
 public import CRT.Boolean.Quadratic.Separation
