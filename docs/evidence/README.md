@@ -1,6 +1,6 @@
 # Evidence index
 
-[Circuit replay](../mathematics/boolean-sat/quadratic-sharing.md#do-quadratic-outputs-always-admit-an-optimal-one-layer-circuit) checks two explicit shared circuits on all 64 rows with [circuit-check.py](../mathematics/boolean-sat/circuit-check.py). Lean supplies the lower bounds.
+[Circuit replay](../mathematics/boolean-sat/quadratic-sharing.md#do-quadratic-outputs-always-admit-an-optimal-one-layer-circuit) checks two explicit shared circuits on all 64 rows with [circuit-check.py](../mathematics/boolean-sat/circuit-check.py). Lean supplies the lower bounds. The same replay [distinguishes the Obuchi transcription](../mathematics/boolean-sat/quadratic-sharing.md#comparing-the-two-examples) by rank counts.
 
 [Arbitrary node recovery](#arbitrary-node-recovery) checks both tails, opposite products, adaptive replay and an asymmetric improvement.
 
