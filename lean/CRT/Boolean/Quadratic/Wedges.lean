@@ -31,6 +31,7 @@ theorem diag_pol (f : V → F) (x : V) : pol f x x = 0 := by
   rw [twice, add_assoc (f 0), twice, add_zero, twice]
 
 /-- Linear operands are free even before the first gate. -/
+/-- Linear input forms have zero polar table. -/
 theorem affine_of_linear (l : Dual F V) : pol (⇑l) = 0 := by
   funext x y
   change l (x+y) + l x + l y + l 0 = 0
