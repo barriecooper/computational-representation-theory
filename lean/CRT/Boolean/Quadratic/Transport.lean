@@ -67,6 +67,36 @@ the full cost set without requiring existence of a minimum. -/
 theorem costs (d : Reduces r q) (e : Reduces q r) (t : Bool) :
     {k | Realizes t r k} = {k | Realizes t q k} :=
   Set.ext fun _ => ⟨e.transfer,d.transfer⟩
+/-- Invertible affine input and output changes preserve the full cost set.
+The two translations may be arbitrary, including nonzero constants. -/
+theorem coordinates [Fintype O] [Fintype P] (q : O → (I → F) → F)
+    (L : (J → F) ≃ₗ[F] (I → F)) (a : I → F) (M : (O → F) ≃ₗ[F] (P → F))
+    (b : P → F) (t : Bool) :
+    {k | Realizes t (fun j x => (M (fun i => q i (L x + a)) + b) j) k} =
+    {k | Realizes t q k} := by
+  classical
+  have changeBasis {A B C D : Type} [Fintype A] (u : A → (C → F) → F)
+      (l : (D → F) ≃ₗ[F] (C → F)) (v : C → F) (m : (A → F) ≃ₗ[F] (B → F))
+      (w : B → F) :
+      Reduces (fun j x => (m (fun i => u i (l x + v)) + w) j) u := by
+    have eq (y : A → F) (j : B) : m y j = ∑ i, m (Pi.single i 1) j * y i := by
+      have e : ∑ i, y i • (Pi.single i 1 : A → F) = y := by
+        funext i
+        simp [Finset.sum_apply,Pi.single_apply]
+      conv_lhs => rw [← e,map_sum]
+      simp [Finset.sum_apply,mul_comm]
+    convert matrix u l.toLinearMap v (fun j i => m (Pi.single i 1) j)
+      (fun j _ => w j) (fun _ => const_pol _) using 1
+    funext j x
+    rw [Pi.add_apply,eq]
+    simp only [Pi.add_apply,Finset.sum_apply,Pi.smul_apply,smul_eq_mul,
+      LinearEquiv.coe_coe,add_comm]
+  apply costs (changeBasis q L a M b)
+  have inv := changeBasis (fun j x => (M (fun i => q i (L x + a)) + b) j)
+    L.symm (-(L.symm a)) M.symm (-(M.symm b))
+  simpa only [map_add,map_neg,LinearEquiv.apply_symm_apply,add_assoc,
+    neg_add_cancel,add_zero,LinearEquiv.symm_apply_apply,add_neg_cancel] using inv
+
 
 /-- Add new inputs and any affine coordinates on the enlarged domain. -/
 def extend (q : O → (I → F) → F) (c : P → (I ⊕ J → F) → F) :
