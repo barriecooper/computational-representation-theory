@@ -2,7 +2,7 @@
 
 ## Current priority
 
-[Selective consolidation](https://github.com/barriecooper/computational-representation-theory/issues/431) follows acceptance of #430. Check the [narrow imports](docs/evidence/README.md#interface-checks-after-the-audits) and [solver decision](docs/mathematics/incidence/feedback.md#which-section-solver-fits). The [programme](docs/research/programme.md#what-remains-open) separates residual questions from active work. A new investigation awaits researcher selection.
+After acceptance of #432, [Issue #433](https://github.com/barriecooper/computational-representation-theory/issues/433) studies [finite-step recovery under slot bounds](docs/mathematics/incidence/witness-coefficient-tangents.md#what-if-the-moving-slots-are-bounded). Check the distinction between a marked implementation and arbitrary realizations, and between fractional and exact sampling. Other [residual questions](docs/research/programme.md#what-remains-open) remain inactive.
 
 ## Recent results
 
