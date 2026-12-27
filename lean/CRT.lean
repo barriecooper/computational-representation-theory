@@ -42,6 +42,8 @@ public import CRT.Representations.Feedback.TariffStage
 public import CRT.Representations.Feedback.MatrixReads
 public import CRT.Representations.Feedback.TariffWork
 public import CRT.Representations.Feedback.StopPayoff
+public import CRT.Representations.Feedback.TariffResult
+public import CRT.Representations.Feedback.TariffChange
 public import CRT.Representations.Feedback.EssentialLink
 public import CRT.Representations.Feedback.ForestExtension
 public import CRT.Representations.Feedback.TreeLayout
