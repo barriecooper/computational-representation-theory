@@ -1126,6 +1126,18 @@ Expect `(111, 666, true, true)`. The arithmetic checks the two dual totals. The 
 
 ## Finite network design
 
+[Integer design](../../docs/mathematics/incidence/witness-coefficient-tangents.md#when-should-the-sample-locations-move) · [Root brackets and controls](../../docs/mathematics/incidence/integer-step.js)
+
+[IntegerRisk](../CRT/Algebraic/Observation/IntegerRisk.lean) gives `common`, `hidden`, `row` and `countBound` for the quadratic path at horizon one. [SixQueries](../CRT/Algebraic/Observation/SixQueries.lean) checks physical displacements and separates the moved rule from every rule on the fractional sites. [SixOptimum](../CRT/Algebraic/Observation/SixOptimum.lean) constructs a real root and identifies the least guarantee over all fixed six-query lists and arbitrary decoders. Inspect `Match` for the risk bracket, `Guarantees` for the squared noise convention and `globalLower` for the unrestricted list quantifier. The general adjacent-count criterion, cap transitions and rounding rate are paper results.
+
+```lean
+import CRT.Algebraic.Observation.SixOptimum
+open Incidence.ProductWitnessTangent.Experiment.IntegerRisk
+#check Six.physical
+#check Six.strictGain
+#check Six.globalOptimum
+```
+
 [Bounded slot design](../../docs/mathematics/incidence/witness-coefficient-tangents.md#what-if-the-moving-slots-are-bounded) · [Exact replay](../../docs/mathematics/incidence/bounded-step.js)
 
 [BallRecovery](../CRT/Algebraic/Observation/BallRecovery.lean) treats a linear target on a complex unit ball with noise included in the domain. [SlotSchedule](../CRT/Algebraic/Observation/SlotSchedule.lean) applies the result to all five independently scaled coefficients. Use `unit_iff` for the joint noise convention and `common` for realization by one path. [BoundedStep](../CRT/Algebraic/Observation/BoundedStep.lean) specializes the mixed gate response and compares all pairs of legal queries on the quadratic path without affine drift. The two-reading theorem uses horizon one and squared noise budget 32 times the square of R. The general spatial design and multistep comparisons are paper proofs.

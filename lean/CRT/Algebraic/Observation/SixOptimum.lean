@@ -18,10 +18,15 @@ open Capped
 /-- Vertex, slope and depth of a quadratic with matching residuals.
 The endpoint residual is v times the depth. -/
 structure Match (v s z : ℝ) : Prop where
+  /-- Location bracket inside the spatial interval. -/
   vertex : v ∈ Set.Icc (909/1000 : ℝ) (91/100)
+  /-- Rational enclosure for the minimum error. -/
   radius : s ∈ Set.Icc (16544613/10000000 : ℝ) (16544614/10000000)
+  /-- Negative of the residual at the vertex. -/
   depth : z = s*v^2 - 41/121
+  /-- Least-squares normal equation for this split. -/
   endpoint : 41/121 + 4*s*(1-v) = v*z
+  /-- Saturation of the joint noise budget. -/
   energy : (2*v^2+4)*z^2 = 6
 
 /-- Existence with a rational isolating bracket for the risk. -/

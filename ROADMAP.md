@@ -2,9 +2,11 @@
 
 ## Current priority
 
-After acceptance of #432, [Issue #433](https://github.com/barriecooper/computational-representation-theory/issues/433) studies [finite-step recovery under slot bounds](docs/mathematics/incidence/witness-coefficient-tangents.md#what-if-the-moving-slots-are-bounded). Check the distinction between a marked implementation and arbitrary realizations, and between fractional and exact sampling. Other [residual questions](docs/research/programme.md#what-remains-open) remain inactive.
+Following [acceptance of #434](https://github.com/barriecooper/computational-representation-theory/issues/433#issuecomment-8132780446), [Issue #435](https://github.com/barriecooper/computational-representation-theory/issues/435) studies [integer sampling](docs/mathematics/incidence/witness-coefficient-tangents.md#when-should-the-sample-locations-move). Compare the unrestricted six-query theorem with the conditional count test for larger budgets. Other strands remain inactive.
 
 ## Recent results
+
+After acceptance of #432, [Issue #433](https://github.com/barriecooper/computational-representation-theory/issues/433) studies [finite-step recovery under slot bounds](docs/mathematics/incidence/witness-coefficient-tangents.md#what-if-the-moving-slots-are-bounded). Check the distinction between a marked implementation and arbitrary realizations, and between fractional and exact sampling. Other [residual questions](docs/research/programme.md#what-remains-open) remain inactive.
 
 [Issue #429](https://github.com/barriecooper/computational-representation-theory/issues/429) gives [minimum eight for both matched lists](docs/mathematics/incidence/regular-pencils.md#can-the-separate-edge-survive) by coupling or reattaching a leaf.
 
