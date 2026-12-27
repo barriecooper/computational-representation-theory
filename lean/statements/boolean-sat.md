@@ -2,6 +2,8 @@
 
 [Statement index and pinned verification](../README.md) · [Topic exposition](../../docs/mathematics/boolean-sat/README.md)
 
+[Conventional optimum](../../docs/mathematics/boolean-sat/quadratic-sharing.md#do-quadratic-outputs-always-admit-an-optimal-one-layer-circuit) · [XAG.exact_iff](../CRT/Boolean/Quadratic/XAG.lean) · [XAG.coordinates](../CRT/Boolean/Quadratic/Transport.lean) · [XAG.circuit_gap and family](../CRT/Boolean/Quadratic/CircuitGap.lean)
+
 [Quadratic AND complexity and shared wedge covers](../../docs/mathematics/boolean-sat/quadratic-sharing.md) · [Proof modules](../CRT/Boolean/Quadratic)
 
 [Chronological defect and cancellation](../../docs/mathematics/boolean-sat/chronological-defect.md) · [Common replacement criterion](../CRT/Boolean/Quadratic/Anchor.lean)

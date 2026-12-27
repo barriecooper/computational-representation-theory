@@ -2,9 +2,11 @@
 
 ## Current priority
 
-Following [acceptance of #420](https://github.com/barriecooper/computational-representation-theory/issues/419#issuecomment-8119917647), [Issue 421](https://github.com/barriecooper/computational-representation-theory/issues/421) extends [radius choice](docs/mathematics/incidence/regular-pencils.md#which-fourier-radius-survives-noise) to [arbitrary lists and adaptive readings](docs/mathematics/incidence/regular-pencils.md#can-other-nodes-beat-the-fourier-grid). Review the placement classification and unequal-radius counterexample. The next decision is whether to commission the pending Boolean model and literature assessment. Keep the feedback planner paused. Indexed access to edge values and endpoints remains deferred. The [other proposals](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-8112008159) await separate decisions.
+After acceptance of #422, [Issue 423](https://github.com/barriecooper/computational-representation-theory/issues/423) transfers [six versus seven](docs/mathematics/boolean-sat/quadratic-sharing.md#do-quadratic-outputs-always-admit-an-optimal-one-layer-circuit) to shared XOR–AND circuits. Review the conventional bridge and conditional attribution. Seek primary sources before any historical claim. Prefer the next [strategic decision](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-8112008159) over more small searches. Keep the planner paused.
 
 ## Recent results
+
+Following [acceptance of #420](https://github.com/barriecooper/computational-representation-theory/issues/419#issuecomment-8119917647), [Issue 421](https://github.com/barriecooper/computational-representation-theory/issues/421) extends [radius choice](docs/mathematics/incidence/regular-pencils.md#which-fourier-radius-survives-noise) to [arbitrary lists and adaptive readings](docs/mathematics/incidence/regular-pencils.md#can-other-nodes-beat-the-fourier-grid).
 
 [Issue 415](https://github.com/barriecooper/computational-representation-theory/issues/415) separates [caching from selection](docs/mathematics/incidence/feedback.md#when-does-tree-selection-pay-for-itself).
 

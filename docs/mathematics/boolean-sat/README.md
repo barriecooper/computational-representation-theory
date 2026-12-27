@@ -1,5 +1,7 @@
 # Boolean circuits and bounded-interface SAT
 
+[Six versus seven](quadratic-sharing.md#do-quadratic-outputs-always-admit-an-optimal-one-layer-circuit) gives the conventional circuits and source assessment.
+
 [Quadratic Boolean sharing](quadratic-sharing.md) studies the AND-only cost with free affine readout, including normalization of unrestricted chronological programs.
 
 Boolean satisfiability (SAT) asks whether all clauses have a common satisfying assignment. The solver assumes a supplied decomposition. Finding one of small width is a separate problem. [Worked join across one shared variable](../introduction.md#from-shared-variables-to-shared-observations)

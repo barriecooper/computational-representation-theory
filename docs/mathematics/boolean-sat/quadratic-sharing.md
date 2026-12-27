@@ -8,6 +8,62 @@ Work over the binary field. Let $A$ be the span of the polarizations of a tuple 
 
 [Chronological defect and cancellation](chronological-defect.md) sharpens these thresholds and gives an exact one-defect search.
 
+## Do quadratic outputs always admit an optimal one-layer circuit?
+
+**No for binary AND cost with free XOR, one and sharing.** Five quadratic outputs cost six ANDs. Every circuit with at most one AND on each path to an output needs at least seven, and seven suffice. This refutes the universal assertion even if it asks only for *some* optimal circuit of that kind. It leaves the scalar and pair cases intact.
+
+### Replay the example
+
+Read bits in order $x,y,z,a,b,c$ with $x$ most significant. Addition means XOR and multiplication means AND. In output order zero through four the target is
+
+```math
+\begin{aligned}
+u &= x(y+z), & v &= (x+a)z, & w &= ay, \\
+q_3 &= yz+xa+b(x+y+z+a)+c(z+a)+z+a, \\
+q_4 &= xz+xa+ya+bx+c(x+a)+x.
+\end{aligned}
+```
+
+Store $u,v,w$ once in each circuit. Return them directly and append the two readouts below. Parentheses group free XOR trees. Each product on a new line names one shared wire.
+
+```text
+Chronological                      Parallel
+A = u+v+b                          S = (y+z)(x+a)
+B = u+w+c                          L = (x+y+b+c)(z+a+b)
+H = A B                            R = (x+a+b)(x+c)
+P = (A+z+a)(B+x+y+z+a)             D = b c
+T = (A+x+a)(B+x)                   C = u+v+S+D
+return P+H, T+H                    return C+L+z+a+b, C+R
+```
+
+Run `python3 docs/mathematics/boolean-sat/circuit-check.py` at the root. The [binary evaluator](circuit-check.py) checks all 64 rows against the expanded formulas, gate depths 111222 and 1111111, individual output depths, constants and a dead product fed by a cancelling XOR. It checks these listings only.
+
+**Why six works.** The nonquadratic part of $AB$ occurs three times. Adding the anchor to each shifted product cancels that part separately. The two surviving corrections exploit the same prefix. **Why fewer fail.** The polar target has dimension five. At equality every stored class belongs to it and quadratic registers flatten. Its own decomposable wedges fail to span it. Even a six-product parallel cover would have to span a one-dimensional extension by an outside wedge. Two combinations of Plücker equations rule out generation in every such extension. See the [proof and certificates](chronological-defect.md#six-chronological-gates-versus-seven-parallel). In [#384](https://github.com/barriecooper/computational-representation-theory/pull/384) a particular extension fails but a different outside wedge gives three gates in both models.
+
+### Why the counts transfer
+
+[Ordered syntax](../../../lean/CRT/Boolean/Quadratic/XAG.lean) uses a finite list of named binary products. At a new gate, `none` names its result and `some` keeps an old name. Read any name repeatedly. For a finite DAG, take any topological order and inline XOR nodes recursively until reaching inputs, one or stored products. This may duplicate free work. It preserves each AND node once, including unused ones, and all AND path lengths because an XOR takes the maximum of its branches. Conversely expand the trees into binary gates and connect equal names to one producer. This graph argument is informal. The ordered syntax onwards is checked in Lean.
+
+* `compile` maintains membership of the polar table of each eligible wire in the prefix span. By `readout` peel off a scalar multiple of the newest product repeatedly. The residue is affine by `modulo_affine`. In restricted mode a deep product cannot reach a permitted output, even through an XOR with itself. Spend its slot on zero times zero. Depth-zero expressions have zero polar table.
+* `synthesize` builds affine forms from coordinate coefficients, one and binary XOR (zero is one XOR one). In restricted mode it rebuilds both operands from inputs even if their original descriptions used cancellations. The prefix is common to all readouts. Thus even bounding every stored gate gives the same attainable counts as bounding output paths. The proof allows arbitrary input and output labels with finite inputs. Take finite output labels for finite graphs.
+* `exact_iff` holds at every count and `budget_iff` pads with unused zero products. `least_iff` transfers a witness and a universal lower bound together, without postulating a minimum. [CircuitGap](../../../lean/CRT/Boolean/Quadratic/CircuitGap.lean) specializes it to `circuit_gap` using `Separation.six_vs_seven`. Its `constants` and `cancellation` check the boundary cases.
+* [Transport](../../../lean/CRT/Boolean/Quadratic/Transport.lean) substitutes an affine input map into every register. `matrix` allows output mixing plus affine functions of the new input. One reduction transfers feasibility in one direction. `coordinates` uses inverse maps and translations, and `padded` projects then inserts zeros. Hence `family n m` has the same minima on $6+n$ inputs and $5+m$ outputs. This adds no independent difficulty. It proves neither increasing savings nor additivity across copies.
+
+### Source verdict on 27 December 2026
+
+The [earlier source check](https://github.com/barriecooper/computational-representation-theory/issues/387#issuecomment-7960966377) reports reading definitions and the question in the [2014 preprint series](https://arxiv.org/abs/1407.6169), §4 and final discussion, and the question in the [2018 author manuscript](https://findresearcher.sdu.dk/ws/portalfiles/portal/141816342/Multiplicative_Complexity_of_Vector_Valued_Boolean_Functions.pdf). [Review of #304](https://github.com/barriecooper/computational-representation-theory/pull/304#issuecomment-7765983975) independently points to §4 and the earlier scalar and pair results. On that reported reading **the answer to Boyar and Find is negative**. The attribution is conditional. Exact revision dates, pagination, cited definition chain and agreement with the published text still need primary comparison.
+
+| Reported convention or possible reading | Match and verdict |
+| --- | --- |
+| Arbitrary vector of degree at most two over the binary field | One counterexample suffices. Each coordinate has degree two. If homogeneous ANFs are required, remove the displayed linear tails for free in both directions. |
+| Binary AND counted once, free XOR and one | `Gates.count` and `Expr`. Repeated references permit copies and fanout. Even without one these two listings work and the stronger lower bounds survive. |
+| Simultaneous outputs, shared intermediates | `Realizes` uses one prefix and pointwise equality at every label. Separate bills per coordinate would lose the comparison. |
+| One product layer | `Expr.depth` counts ANDs only. An XOR–AND–XOR presentation with arbitrary XOR width gives the same bound by regrouping. Ordinary binary graph depth or unbounded AND fan-in needs a different translation. |
+| Every intermediate has degree at most two | Same minimum seven. The span of quadratic registers stays quadratic, so `Trace.flatten` applies. Conversely a single layer has only quadratic or affine wires. |
+| Only final degrees bounded | Six in both classes for this target. Such a condition alone is automatic for any circuit computing the given vector. |
+
+**Search limits.** Direct requests for arXiv and its export service, SDU, ScienceDirect, Crossref, OpenAlex, Semantic Scholar citation and reference data and a Google query for “quadratic circuits” with Boyar and Find failed at the network proxy (403). Backward coverage therefore relies on the linked reviews and [attribution below](#attribution-and-limits). The pair theorem stops at two classes. The tensor characterization concerns the parallel optimum alone. An infinite-field result cannot substitute for the binary calculation. GitHub repository searches for “quadratic circuits” with “multiplicative complexity”, “one-level” with “quadratic forms”, and “2608.30238” returned no matches. “multiplicative complexity” with Lean surfaced specialized multiplication and determinant projects. Repository metadata cannot rule out an implied separation. Forward citation coverage remains incomplete. Morse, MF-165 and the alternating-space leads below still require inspection for matching hypotheses and both bounds. No earlier answer was verified here. Neither novelty nor continued openness follows. A matching earlier example or a general separation theorem would change the historical assessment independently of the checked costs.
+
 ## Why an independent quadratic gate flattens
 
 The key [Lean argument](../../../lean/CRT/Boolean/Quadratic/Cells.lean) concerns actual functions. Suppose $f,g,h=fg$ are quadratic (degree at most two), and $h$ is independent of the earlier store modulo affine terms. The four joint fibre indicators are
