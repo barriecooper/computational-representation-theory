@@ -22,6 +22,8 @@
 
 [Join solver](../mathematics/incidence/feedback.md#how-do-we-buy-one-coherent-section) · After building JoinControls and Separator run `python docs/mathematics/incidence/join-check.py` to compare both Lean traversals with enumeration.
 
+[Bounded slot controls](../mathematics/incidence/witness-coefficient-tangents.md#what-if-the-moving-slots-are-bounded) · Run `node docs/mathematics/incidence/bounded-step.js`. The [exact replay](../mathematics/incidence/bounded-step.js) measures coefficients in units of the joint radius divided by the square root of the reading count at unit horizon. Former and threshold cases give 2, fixed affine slots 1/4, binding linear drift 8/9 and binding intercept 200/121. With the same joint displacement ceiling the last two protocols give 1/4 signed and 3/8 forward. The replay uses a common tuple per hypothesis, tests compensation away from the observation line and compares squared decoder noise support with the remaining error allowance. The rational controls do not prove the continuum optimization or verify Lean.
+
 [Eight-reading decision](../mathematics/incidence/witness-coefficient-tangents.md#how-far-should-the-network-move) · Run `python docs/mathematics/incidence/finite-step.py` with SymPy 1.14.
 
 [Conditioning and noise](../mathematics/incidence/probe-reconstruction.md#which-full-rank-measurement-survives-noise) · Run `python docs/mathematics/incidence/conditioning-check.py` to replay all twelve rows and both stencil distances.
