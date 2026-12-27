@@ -47,6 +47,7 @@ def diff (f : V → F) (a : V) : V → F := fun x => f (x+a) + f x
 /-- Degree at most two by finite differences. -/
 def Quad (f : V → F) := ∀ a, pol (diff f a) = 0
 
+/-- Quadratic truth tables are closed under binary XOR. -/
 theorem Quad.add {f g : V → F} (hf : Quad f) (hg : Quad g) : Quad (f+g) := by
   intro a
   have e : diff (f+g) a = diff f a + diff g a := by ext; simp [diff]; abel

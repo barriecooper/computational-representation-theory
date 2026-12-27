@@ -59,6 +59,7 @@ theorem wedge_product (l r : Dual F V) (c d : F) :
 theorem pol_mul (l r : Dual F V) : pol (⇑l * ⇑r) = wedge l r := by
   simpa [Pi.mul_def] using wedge_product l r 0 0
 
+/-- A product of two linear forms has degree at most two. -/
 theorem quad_mul (l r : Dual F V) : Quad (⇑l * ⇑r) := by
   rw [quad_iff, pol_mul]
   intros
