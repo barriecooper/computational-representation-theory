@@ -121,4 +121,16 @@ theorem leakageUpper (a : 2 < N) (d : 2^k < N) (q : k ≤ n) (b : 0 < k) :
   rw [eq]
   exact cyclicBound q l u (zero_le_one.trans c) w
 
+
+/-- A finite calibration test for the hub hypothesis, even when the
+program is not homogeneous. Axis and pair readings are reusable. -/
+theorem calibration (a : 2 < N) (d : 2^k < N) (p : TupleProgram (n+n) k Unit) :
+    let f := fun x : Fin (n+n) → ℂ =>
+      weightTwo (fun s : Fin N => eval (phase s • x) (p.output ()))
+    Null n p ↔ ∀ i j : Fin n, polarMatrix f (Fin.castAdd n i) (Fin.castAdd n j) = 0 := by
+  dsimp only
+  simp only [polarMatrix,rayRead a d]
+  exact ⟨fun h i j => congrArg (fun A : Matrix (Fin n) (Fin n) ℂ => A i j) h,
+    fun h => Matrix.ext h⟩
+
 end Incidence.Triangular

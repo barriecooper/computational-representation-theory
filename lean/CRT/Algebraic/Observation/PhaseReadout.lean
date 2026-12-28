@@ -99,4 +99,29 @@ theorem aliasTwo (h : 0 < N) (s : Fin N) : phase s ^ (N+2) = phase s ^ 2 := by
   rw [pow_add,phase,← pow_mul,Nat.mul_comm s.val N,pow_mul,(root_pow_eq_one N N h.ne').mpr dvd_rfl,
     one_pow,one_mul]
 
+
+/-- Normalized weight-two statistic of raw scalar readings. -/
+def weightTwo (y : Fin N → ℂ) :=
+  (∑ s, phase s ^ (N-2) * y s) / (N : ℂ)
+
+/-- Unit operator norm bound for measurement errors in the maximum norm. -/
+theorem weightError (h : 0 < N) (y z : Fin N → ℂ) (δ : ℝ)
+    (e : ∀ s, ‖y s - z s‖ ≤ δ) : ‖weightTwo y - weightTwo z‖ ≤ δ := by
+  rw [weightTwo,weightTwo,← sub_div,← Finset.sum_sub_distrib,norm_div,Complex.norm_natCast,
+    div_le_iff₀ (by exact_mod_cast h),mul_comm δ]
+  apply (norm_sum_le _ _).trans
+  have a (s : Fin N) : ‖phase s ^ (N-2) * y s - phase s ^ (N-2) * z s‖ ≤ δ := by
+    rw [← mul_sub,norm_mul,norm_pow,phaseNorm,one_pow,one_mul]
+    exact e s
+  simpa using Finset.sum_le_sum (s := Finset.univ) (fun s _ => a s)
+
+/-- Evaluate the quadratic component from a finite survey. -/
+theorem rayRead (h : 2 < N) (a : 2^k < N) (p : TupleProgram n k Unit) (x : Fin n → ℂ) :
+    weightTwo (fun s : Fin N => eval (phase s • x) (p.output ())) =
+      eval x (homogeneousComponent 2 (p.output ())) := by
+  have d : (p.output ()).totalDegree ≤ 2^k := p.program.output_degree_le (p.readout ())
+  have r := recover h (ray (p.output ()) x) ((ray_degree _ _).trans_lt (d.trans_lt a))
+  simp only [ray_eval,rayTwo] at r
+  rw [weightTwo,r,mul_div_cancel_left₀ _ (by exact_mod_cast (show N ≠ 0 by omega))]
+
 end Incidence.Radial
