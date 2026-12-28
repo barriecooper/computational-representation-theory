@@ -1,5 +1,7 @@
 # Evidence index
 
+[Independent response caps](../mathematics/incidence/probe-reconstruction.md#where-does-instability-go-when-we-save-products) · [Proof boundaries](../../lean/statements/incidence.md#independent-response-caps) · Run `python3 -B docs/mathematics/incidence/redistribution.py`. Compare 138,864 matchings, nine identity prices and 42 signed prefix witnesses. The finite experiment reuses nine reference readings and checks 71 readings per candidate, with noise, clipping and aliasing controls. The ranking checks use fractions and the phase checks use floating point.
+
 [Stable sharing](../mathematics/incidence/probe-reconstruction.md#how-much-leakage-can-sharing-tolerate) · Run `python3 -B docs/mathematics/incidence/stable-sharing.py` for [512 gluing checks and 315 scaled tables](../mathematics/incidence/stable-sharing.py). See the [proof map](../../lean/statements/incidence.md#stable-sharing) for formal scope.
 
 [Overlap budgets](../mathematics/incidence/probe-reconstruction.md#what-must-cross-an-overlap) · Run `python3 docs/mathematics/incidence/overlap.py` for the [exact rank and cycle checks](../mathematics/incidence/overlap.py). The [proof map](../../lean/statements/incidence.md#overlap-budgets) links fixed transport to the subsequent checked synthesis.

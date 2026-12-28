@@ -2,6 +2,8 @@
 
 This topic studies typed constraints, how their solutions combine and when a specified solution extends. The [shared square in the introduction](../introduction.md#what-must-agree-when-computations-meet) gives the concrete gluing example.
 
+[Where does instability go when we save products?](probe-reconstruction.md#where-does-instability-go-when-we-save-products) Compare two sensor limits on a marked binary network. A perfectly centered interaction can still overload a raw channel.
+
 [How much leakage can sharing tolerate?](probe-reconstruction.md#how-much-leakage-can-sharing-tolerate) Use sixty scalar readings to decide whether one product suffices, and see what changes when the shared quadratic is only approximately zero.
 
 [Sharing on overlaps](probe-reconstruction.md#what-must-cross-an-overlap) explains why changing one private probe doubles the bill and how to calculate the price of a whole family.

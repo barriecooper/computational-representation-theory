@@ -858,9 +858,171 @@ The mixed table is unchanged. The hub block scales as $t^2$, the private block a
 1\le D_{2n} H^{2k}\varepsilon^{2(n-k)}.
 ```
 
-The original synthesis has zero private and hub blocks. Hence the guarded coefficient exponent matches the exact-hub exponent. A reverse cap alone misses the private escape. The optimal constants and tradeoff for independent private and hub caps remain open here.
+The original synthesis has zero private and hub blocks. Hence the guarded coefficient exponent matches the exact-hub exponent. A reverse cap alone misses the private escape. The next section treats the caps independently.
 
 Run the [standard-library replay](stable-sharing.py) with Python 3. It checks all 512 binary specifications on two triples sharing two coordinates by polynomial gcd of minors in the missing entry. It independently solves Vandermonde systems for 315 scaled tables through size fifteen, expands all row choices in 45 small cases, and checks aliasing, the intervention and private escape. These are exact arithmetic controls alongside the general proofs.
+
+## Where does instability go when we save products?
+
+Two physical input ports can have different tolerances. A design that makes the first port quiet can overload the second. On the [binary network below](#which-binary-monitor-should-we-buy), allowing polar entries of size $1/2$ and $1$ buys a one-product monitor. Tightening the first limit to $1/4$ requires two products. Keeping one product by doubling the second limit requires raw range at least four on a single calibration pulse.
+
+[Proof status and Lean example](../../../lean/statements/incidence.md#independent-response-caps) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/450) · [Replay](redistribution.py)
+
+### What a product buys
+
+Work over the complex numbers. The quadratic component of one output in fixed coordinates has the form
+
+```math
+Q(x,z)=\tfrac12 x^T A x+x^T B z+\tfrac12 z^T D z,
+\qquad M=\begin{pmatrix} A&B\\ B^T&D\end{pmatrix},\qquad M^T=M .
+```
+
+Use ordinary transpose throughout polarization. The $m$ by $n$ mixed table $B$ is prescribed. A budget $k$ counts shared multiplication slots with free affine operations. Taking the degree-two part through each slot adds at most one product of linear forms to the span of previous quadratic parts, hence at most two to the output polar rank. Conversely a symmetric form of rank at most $2k$ is a sum of at most $2k$ squares by congruence, and $u^2+v^2=(u+iv)(u-iv)$. Pad with zeros as needed. Thus completion at rank at most $2k$ tests all such programs and synthesizes an actual homogeneous output. This gives existence for a specified quadratic response. A fixed high-degree witness can still disagree away from the jet.
+
+Write $a,d$ for norms of the pure blocks, initially maximum absolute entries. Replacing the program inputs by $(tx,t^{-1}z)$ preserves the mixed data, sends $(A,D)$ to $(t^2 A,t^{-2}D)$ and preserves rank. Between caps $(\delta,P)$ and $(\delta',P')$ with positive first limits and $\delta P\le\delta'P'$, choose $t=\sqrt{\delta'/\delta}$. Hence the only positive-cap parameter is the product. Rescaling two factors of one gate reciprocally leaves its output unchanged and cannot do this.
+
+For fixed coordinates and norms define the **price** to be the infimum of $ad$ over completions, infinity if empty. Let $r$ be the mixed rank.
+
+* For $r\le k$ the zero pure blocks work. Conversely if either block vanishes, restricting to an invertible mixed minor of size $r$ gives an invertible $2r$ square by swapping block columns. Thus a zero cap needs $r\le k$, even with the other port unrestricted.
+* For $r\gt 2k$ even the submatrix fails. Otherwise factor $B=L^T R$ through $2k$ coordinates and use the square sum above. One unrestricted port and any positive cap on the other suffice.
+* For $k\lt r\le 2k$ both norms are positive. Balance them to $\sqrt{ad}$ along a minimizing sequence. Bounded closed balls are compact here and rank limits are closed by minors. The minimum exists and is positive by the zero-block test. Rescale to fit any positive caps whose product covers it. This argument also applies to compact sets of allowed mixed tables.
+
+A useful alternative to searching programs is a **common kernel test**. In the intermediate case range over subspaces $K$ of dimension $m+n-2k$. Take columns of $\binom XY$ to be a basis. For this fixed choice solve two independent linear problems in symmetric matrices,
+
+```math
+AX=-BY,\qquad DY=-B^T X .
+```
+
+Discard inconsistent choices. Multiply the least attainable norms and minimize over $K$. This is exactly the price because the equations place the same space in the kernel, and every eligible completion supplies such a space. For entries, each inner minimum is convex. For example a complex linear functional $f$ on the first equation gives the bound $|f(BY)|$ whenever the sum of the absolute coefficients of $f(AX)$ in the independent triangular entries of $A$ is at most one. This is sharp for the chosen space by taking a norming functional for the quotient norm on the image of $A\mapsto AX$ and extending linearly. A certificate for just one space cannot exclude a cheaper kernel.
+
+### Pairing the singular directions
+
+[Dot's argument, relayed by the researcher](https://github.com/barriecooper/computational-representation-theory/issues/450#issuecomment-8156145274), gives the exact Euclidean operator price. The same pairing also gives an exact Frobenius price. List the positive singular values in decreasing order, allowing ties. Put $d_0=2(r-k)$ in the intermediate regime and define
+
+```math
+c_i=\sigma_{r-d_0+i}\sigma_{r+1-i}\quad(1\le i\le d_0),\qquad
+L=\max_i c_i,\qquad S=\sum_i c_i .
+```
+
+| Metric on both pure blocks | Minimum product |
+| --- | --- |
+| Euclidean operator | $L$ |
+| Frobenius | $S$ |
+| Maximum entry in the given bases | Between $S/(mn)$ and $L$ |
+
+For example $(9,4,2,1)$ and $k=2$ cost nine in operator product. Treating each direction separately would pay 81. At $k=3$ only the final two directions need pairing, costing two. The corresponding Frobenius prices are 34 and four.
+
+**Reduction.** For $B=U\Sigma V^{\ast}$ with full unitaries, use $C=\mathrm{diag}(\overline U,V)$ and $C^T M C$. The mixed block becomes $U^{\ast} B V$. Both norms and rank are preserved. Compress to the first $r$ coordinates on both sides. Restriction and projection contract both norms and cannot raise rank. Conversely pad an active solution with zeros and undo the congruence. In the full kernel, a vector could live entirely on an unused channel. After compression each projection of the kernel is injective since the active diagonal $T$ is invertible.
+
+**Operator obstruction.** Nullity is at least $d_0$. In that kernel require $y$ supported on the first $r-d_0+i$ coordinates and $x$ on the first $r+1-i$. These delete at most $d_0-i$ and $i-1$ dimensions from the same space. A nonzero pair survives, with both components nonzero. From $Ax=-Ty$ and $Dy=-Tx$,
+
+```math
+\sigma_{r-d_0+i}\|y\|_2\le\delta\lVert x\rVert_2,\qquad
+\sigma_{r+1-i}\lVert x\rVert_2\le P\|y\|_2 .
+```
+
+Multiply and cancel. Selecting the two projected vectors independently would leave no reason for these equations to hold.
+
+**Frobenius obstruction.** Take a $d_0$-dimensional subspace of this kernel. It is the graph of an isomorphism between its two projections. Its singular bases supply orthonormal lists $x_j,y_j$ with $(x_j,t_j y_j)$ in the kernel and $t_j\gt0$. Summing squared lengths on these lists and using Cauchy gives
+
+```math
+\|A\|_F\|D\|_F\ge
+\Big(\sum_j t_j^2\|Ty_j\|_2^2\Big)^{1/2}
+\Big(\sum_j t_j^{-2}\|Tx_j\|_2^2\Big)^{1/2}
+\ge\sum_j\|Ty_j\|_2\|Tx_j\|_2\ge S .
+```
+
+For the last step each length dominates the average of the singular values with weights the squared coordinate moduli, by RMS versus mean. Extend each list to a unitary basis. Its squared moduli give a doubly stochastic matrix, a convex combination of permutations. Indeed the positive support has a matching covering all rows by Hall's criterion, since each set of rows sends its total mass into at least as many columns. Subtract the smallest selected entry along this permutation and renormalize the remainder until exhausted. Expanding both averages now gives a mixture of pairings of two lists of distinct indices. Each minimum uses the smallest $d_0$ values on both sides. Opposite order minimizes their dot product since swapping two concordant pairs saves the product of the two differences.
+
+**Synthesis.** Leave the first $r-d_0$ directions purely mixed. On the tail use reversal $J$ and diagonal $T_0$ of the tail. For operator caps take $A=\delta J$ and $D=T_0 J T_0/\delta$. The latter is weighted reversal of norm $L/\delta$. For the Frobenius optimum take both blocks equal to $\mathrm{diag}(\sqrt{c_i})J$, symmetric since the weights agree under reversal. Each squared Frobenius norm is $S$. In either construction $D=T_0 A^{-1}T_0$ there, so elimination gives total rank $2(r-d_0)+d_0=2k$. Balance as necessary.
+
+### What survives in the given coordinates?
+
+An entry is bounded by the operator norm. Conversely the Frobenius norm of an $m$ square is at most $m$ times its maximum entry. This proves the table and strengthens the immediate necessary bound $L/(mn)$ from the review. Apply the lower test also to every mixed submatrix with its own dimensions and singular values, since the corresponding principal restriction preserves the caps.
+
+**The dimension loss is real.** For $B=I_n$ and $n=2k$, the top equations already have rank $n$, so the bottom equations follow from them. Substituting $z=-Ax$ forces $DA=I$. A diagonal entry gives $1\le n\delta P$. The symmetric Fourier matrix $F_{ab}=\exp(2\pi i ab/n)$ with zero-based indices has inverse $\bar F/n$ by geometric summation. These attain $1/n$, whereas the operator price is one. This proves the reviewer's control.
+
+In fact for $B=I_n$ and $d_0=2(n-k)$ dividing $n$, the entry price is exactly $d_0/n^2$, including intermediate budgets. Write $n=d_0 s$. Take $A=F_{d_0}\otimes {\bf 1}_{s\times s}$ with an all-ones second factor and $D=\bar A/(d_0 s^2)$. Then $DA$ projects onto vectors constant on each group, of dimension $d_0$. The kernel consists of $(x,-Ax)$ for exactly those vectors. This attains the Frobenius lower bound. For example at $n=4,k=3$ the price is $1/8$.
+
+Even identical singular lists can give different entry prices. With $k=1$, embed $I_2$ in four coordinates per side by zeros. Its active minor forces $1/2$, attained by padding. Instead embed each active coordinate as the normalized constant vector on a separate pair. Congruence by this real isometry halves every active entry in each pure block, yielding $1/8$, optimal by $S/16$. Both mixed tables have singular list $(1,1)$. This shows precisely why a free unitary change of the experiment would change the tariff.
+
+### How much reverse leakage can one product tolerate?
+
+For the preceding normalized prefix task use positive error $\varepsilon\le1$, reverse cap $H\ge1$, $k\le n$. If $\delta P\le\varepsilon H$ move the caps to $(\varepsilon,H)$ and apply the guarded determinant bound. Zero caps use the exact-hub rank test. Thus the earlier powered lower bound and the zero-pure construction still give the same fixed-size exponent under this guard.
+
+For two prefixes write $B$ in rows $(1,u),(v,1)$ with $|u|\le\varepsilon$, $|v|\le H$. For any invertible square mixed block saturating rank, substituting $z=-B^{-1}Ax$ as above forces $DB^{-1}A=B^T$. Thus $\det A\det D=(\det B)^2$. In dimension two each pure determinant costs at most twice its squared entry cap. The resulting bound also holds trivially when the mixed determinant vanishes,
+
+```math
+1-\varepsilon H\le |1-uv|\le 2\delta P .
+```
+
+For $H=\varepsilon+2$ and $\varepsilon H\le 1$ this is exact. Take $u=\varepsilon,v=H$ and
+
+```math
+A=\begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad
+D=B^T A^{-1}B=\frac{1-\varepsilon H}{2}
+\begin{pmatrix}1&-1\\-1&-1\end{pmatrix}.
+```
+
+Elimination gives rank two. Rescale to the desired caps. At $\varepsilon=1/10,H=21/10,P=1$ the precise first cap is $79/200$. At $39/100$ buy a second product, which realizes the identity with both pure blocks zero. Both first limits exceed the prior guard $21/100$. Equivalently, at the threshold even a slight tightening of reverse leakage rules out one product by the lower bound.
+
+For arbitrary $\varepsilon H\lt1$ the entry price lies between $(1-\varepsilon H)/2$ and $1/2$ using the identity. The operator price is $1-\varepsilon H$ by the product of the two singular values, attained at the two positive limits. For $\varepsilon H\ge1$ take $uv=1$ within the box and pay zero. The full entry frontier away from the sharp slice remains open.
+
+### Which binary monitor should we buy?
+
+**Experiment fixed before synthesis.** Use the [marked binary network](../../../lean/CRT/Algebraic/Deformation/Results/Minimal.lean) with registers $a(a+b),ab$ and readouts $a^2,ab$ by subtraction and direct wiring. Monitor the second output at the zero operating point. Two independent two-channel complex perturbation harnesses feed the same pins in opposite order, $a=x_1+z_2,b=x_2+z_1$. Think of distinguishing interactions between two sources of disturbance from responses already present with just one source. Unit pulses and sums of at most two pulses per port, including repeats, are legal within $\lVert x\rVert_1,\lVert z\rVert_1\le2$. Common complex phase rotations preserve these ranges. The target observable is the centered interaction of actual values,
+
+```math
+T(x,z)-T(x,0)-T(0,z)+T(0,0)=x_1z_1+x_2z_2,\qquad T(x,z)=(x_1+z_2)(x_2+z_1).
+```
+
+Use the four unit mixed pairs for exact reference calibration. A surrogate receives the four channels separately, returns one scalar and has the same affine and product permissions for every budget. It must reproduce those interactions in the measured quadratic component and keep the two solo polar tables below independent entry caps. The caps are design limits on unwanted solo output of the monitor. They need not equal the network's own solo responses. Reproducing the entire marked map or restricting the rival to the two summed pins would be different tasks.
+
+**Acquisition.** At each direction $v$ measure five raw values $p(\omega^j v)$ for $0\le j\lt5$ with $\omega=\exp(2\pi i/5)$. Average against $\omega^{-2j}$ to get $q(v)$. Every rival through two products has degree at most four. Character orthogonality therefore gives exactly its quadratic component. For each pair of the four channel axes use
+
+```math
+q(e_i+e_j)-q(e_i)-q(e_j)+q(0).
+```
+
+Compare mixed entries with the measured reference and apply the solo limits to the other entries, including diagonals. At degree two these specify the full polar table, hence also the simultaneous mixed response on arbitrary vectors. The synthesized homogeneous witnesses reproduce it by ordinary finite centering at every input. For a general rival, higher terms can change unfiltered finite contrasts. Two phases would alias a fourth power into the quadratic reading.
+
+Charge nine reference readings once (four pairs, four axes and origin). For each candidate, four singles, four doubles and six distinct pairs take 70 readings, plus one origin reused across phases, hence 71. The origin may be elided when its zero harmonic contribution is imposed analytically. These are counts for this protocol, without an optimal sampling claim. A product slot is charged per evaluation, so one full candidate sweep uses 71 or 142 slots at budgets one or two, before external metering arithmetic. Reference acquisition and phase combinations are common. A fresh ordinary centered query uses four evaluations with a reusable origin and reusable singles when inputs repeat. Exact complex constants, unbounded affine coefficients, readout storage and analog range have no exchange rate here. Report a frontier.
+
+**Decision and raw check.** The reference table is $I_2$. The original second gate itself has unit off-diagonal solo entries on both ports. Its unit product of caps is suboptimal. Two slots give $x_1z_1+x_2z_2$ with zero solo response. With one slot, put $G=A$ from the signed prefix construction. The threshold design takes $A=sG,D=G/(2s)$ for $s\gt0$. In fact with $(u,v)^T=x+Gz/(2s)$ the monitor is
+
+```math
+\frac{s}{2}\big(u+(1+\sqrt2)v\big)\big(u+(1-\sqrt2)v\big).
+```
+
+| First limit | Second limit | Minimum slots | Peak required on the doubled first private pulse at minimum slots |
+| --- | --- | --- | --- |
+| $1/2$ | $1$ | 1 | 2 |
+| $1/4$ | $1$ | 2 | 0 |
+| $1/4$ | $2$ | 1 | 4 |
+
+At equality every one-slot rival satisfies
+
+```math
+1=\lvert (DA)_{11}\rvert\le\delta(\lvert D_{11}\rvert+\lvert D_{12}\rvert)\le 2\delta P=1.
+```
+
+Thus $\lvert D_{11}\rvert=P$. The extracted solo value at $2e_1$ has magnitude $2P$, and no weighted average here exceeds the largest raw magnitude. Homogeneous synthesis attains this at every phase. In fact on either solo port of radius two the homogeneous output is bounded by twice its cap by expanding the quadratic. The peak claim in the table concerns one pulse. A safe bound for the entire homogeneous survey is $\max(2\delta,2P,1+(\delta+P)/2)$ by the unit mixed pulses.
+
+As $s$ decreases the centered answer stays fixed, yet the doubled private pulse costs $1/s$. At $s=1/2$ the raw unit mixed pair on channel one reads $7/4$, the solo readings $1/4,1/2$. Radial clipping at magnitude one before subtraction yields $1/4$ instead of one, also after phase extraction. If the private calibration channel cannot exceed two at first cap $1/4$ and second cap two, buy the second slot. No tighter contrast processing repairs that one-slot range violation.
+
+**Errors and simultaneous use.** In the absence of clipping, modulus error $\rho$ per raw reading gives at most $\rho$ per phase average and $4\rho$ per polar entry, or $3\rho$ with the zero term imposed. With independent reference errors bounded by $\rho$ too, allow $8\rho$ in a mixed comparison. Reuse correlates errors. These worst-case bounds require no independence. Equality decisions assume exact calibration. A conservative rejection also survives noise. If the true mixed entries are within $\eta\lt1/2$ of identity then $|\det B|\ge (1-\eta)^2-\eta^2=1-2\eta$. Thus one product still requires $2\delta P\ge1-2\eta$. For a zero measured mixed residual and observed solo maxima $1/4,1$ at $\rho=1/1000$, even inflating both maxima by $4\rho$ fails this necessary test at $\eta=8\rho$. Near equality a noisy pass alone cannot certify exactness.
+
+Solo pulses one axis at a time miss off-diagonal effects, as the original gate demonstrates. Entry limits imply $\lvert x^TAx\rvert\le\delta\lVert x\rVert_1^2$ and $\lvert x^TBz\rvert\le\lVert B\rVert_{\max}\lVert x\rVert_1\lVert z\rVert_1$. For unit **Euclidean** balls, imposing a bound on $\lvert x^TAx\rvert$ in every simultaneous direction is equivalent to the operator bound for symmetric $A$. Polarize with $x+y,x-y$ and use the parallelogram identity for two unit vectors to bound $|x^TAy|$. Its supremum is the operator norm by complex duality. The converse is Cauchy's inequality. Thus the one-slot cutoff becomes one, and the first row of the table now requires two slots. The same thresholds apply to twice the solo quadratic output at unit radius. Specify the radius and the factor of two.
+
+### What moves with the observer?
+
+For separate linear changes $x=Su,z=Tv$ the tables become $S^TAS,S^TBT,T^TDT$. Invertible changes carrying the norms and admissible sets along preserve feasibility. Fixed Euclidean tariffs allow unitary changes. Fixed entry tariffs allow permutations and unit phases. General changes inflate entry caps by at most the squares of the largest absolute column sums, with reverse estimates from the inverses. Output gain multiplies both norms and mixed data by its modulus in size. Recalibrate accordingly. Mixing the two ports changes which effects are called pure. Projecting away the private port can hide arbitrarily large response. A nonlinear input change with quadratic term also feeds the output's linear jet into the quadratic part. It needs separate subtraction or a vanishing linear jet.
+
+Here reciprocal scaling is available internally through affine wiring of the surrogate. A physical attempt to obtain it by increasing a stimulus can violate radius, gain or clipping limits. Even for a variable surrogate, bounds on intermediate values or register coefficients can exclude the balancing step. Factor height depends on the chosen decomposition, whereas the polar table depends only on the output. Neither finite-precision rounding costs nor native runtime follow from slot count.
+
+For a family at fixed dimensions and budget, a common pair of positive caps works with separately chosen banks exactly when its product covers the supremum of prices. This does not supply one bank or a continuous choice. For example $B=tI_2$ costs $|t|^2/2$ at one slot, finite pointwise and unbounded over positive $t$. Nonattainment can also enter through missing data. Tables with diagonal one, upper entry $1/t$ and reverse entry $t$ have rank one and zero pure price. As $t$ grows the observed upper error tends to zero. No finite reverse entry gives rank one at zero error. This is escape in an omitted mixed channel, compatible with attainment for each fixed complete table.
+
+Run `python3 -B docs/mathematics/incidence/redistribution.py` from the root. Exact ranks and matching comparisons use integers and fractions. The phase, clipping and noise controls use floating point with explicit slack. Next seek the full two-prefix entry frontier. The determinant test forgets the singular directions relative to the input pins, and the fixed-coordinate examples show that their orientation can set the bill.
 
 ## Sources and scope
 
