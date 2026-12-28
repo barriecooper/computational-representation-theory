@@ -63,6 +63,7 @@ multiplication here would change the budget in the degree bound. -/
 noncomputable def Program.output (p : Program r n) (f : AffineForm r n) : Polynomials r :=
   f.eval p.registers
 
+/-- All affine readouts from one register bank with no additional products. -/
 noncomputable def Program.span (p : Program r n) : Submodule ℂ (Polynomials r) :=
   Submodule.span ℂ (Set.range (basis p.registers))
 
@@ -76,6 +77,7 @@ theorem Program.one_mem (p : Program r n) : 1 ∈ p.span := by
   apply Submodule.subset_span
   exact ⟨Fin.castAdd (r + n) 0, by simp [basis]⟩
 
+/-- Every input is available at every stage, even with an empty bank. -/
 theorem Program.input_mem (p : Program r n) (i : Fin r) : MvPolynomial.X i ∈ p.span := by
   apply Submodule.subset_span
   exact ⟨Fin.natAdd 1 (Fin.castAdd n i), by simp [basis]⟩
