@@ -54,3 +54,4 @@ Mathlib.Order.KonigLemma
 Mathlib.RepresentationTheory.Character
 Mathlib.RepresentationTheory.Maschke
 Mathlib.Analysis.InnerProductSpace.SingularValues
+Mathlib.LinearAlgebra.BilinearForm.Orthogonal

@@ -1124,6 +1124,40 @@ python3 docs/mathematics/incidence/robust-check.py
 
 Expect `(111, 666, true, true)`. The arithmetic checks the two dual totals. The imported proofs supply the bounds and attainability.
 
+## Stable sharing
+
+[Worked decision and proof](../../docs/mathematics/incidence/probe-reconstruction.md#how-much-leakage-can-sharing-tolerate) · [Issue #448](https://github.com/barriecooper/computational-representation-theory/issues/448)
+
+| Step | Verified result and model |
+| --- | --- |
+| Singular extension | [FormExtension](../CRT/Algebraic/Observation/FormExtension.lean) `grow` extends a partial realization into a finite nonsingular complex symmetric space. `necessary` counts the retained radical. |
+| Simultaneous gluing | [BagSynthesis](../CRT/Algebraic/Observation/BagSynthesis.lean) `tree` under `Coherent`, then `completeKernel` and `starDimension` under `Star`. The witness chooses one padded kernel per bag. |
+| Product transfer | [BagPrice](../CRT/Algebraic/Observation/BagPrice.lean) `bank` uses [completion](../CRT/Algebraic/Observation/PairCompletion.lean) on ordered coordinate data. `starPrice` applies the rounded formula. |
+| Escape lower bound | [TriangularLoss](../CRT/Algebraic/Observation/TriangularLoss.lean) `perturb`, `obstruction` and `corner`. The determinant constant is explicit and conservative. |
+| Matching construction | [CyclicTable](../CRT/Algebraic/Observation/CyclicTable.lean) `cyclicRank`, `constants`, `cyclicBound` and `geometric`. |
+| Arbitrary programs | [PrefixBank](../CRT/Algebraic/Observation/PrefixBank.lean) `tableRank`, `implement`, `prefixPrice`, `onePrice`, `reject` and `build` using [quadratic extraction](../CRT/Algebraic/Deformation/Lifting/QuadraticRank.lean). |
+| Raw samples | [PhaseReadout](../CRT/Algebraic/Observation/PhaseReadout.lean) `recover`, `contrast`, `aliasTwo`, `weightError` and `rayRead` reuse [root sums](../CRT/Algebraic/Deformation/Lifting/TruncatedMultiplication.lean) and [rays](../CRT/Algebraic/Observation/RadialObserver.lean). |
+| Observable decisions | [Leakage](../CRT/Algebraic/Observation/Leakage.lean) `measured`, `leakageLower`, `leakageUpper` and `calibration`. Exact hub and diagonal contrasts, one forbidden axis at a time. [SurveyDecision](../CRT/Algebraic/Observation/SurveyDecision.lean) `decision` compares budgets on a common grid. |
+| Relaxed hub | [SoftHub](../CRT/Algebraic/Observation/SoftHub.lean) `softPrice` for arbitrary private response and `guarded` for a private cap. Both concern quadratic coefficients. |
+| Interpretation | Power-law statements follow on paper by substituting the parameter in the checked bounds. Reading counts, the two-phase alternative and compactness comparison are paper arguments. The [rational replay](../../docs/mathematics/incidence/stable-sharing.py) tests the predictions independently. No sharp slot-height or independent-cap law is claimed. |
+
+Paste this into Lean. The two-product bank faces the same phase count as every cheaper rival.
+
+```lean
+import CRT.Algebraic.Observation.BagPrice
+import CRT.Algebraic.Observation.SoftHub
+import CRT.Algebraic.Observation.SurveyDecision
+open Incidence Incidence.Triangular Incidence.ProjectiveProductPrograms
+#check Realization.tree
+#check Realization.starPrice
+#check onePrice
+#check measured
+#check softPrice
+example : (∃ p : TupleProgram 6 2 Unit, Survey 3 5 p (1/16) (1/4)) ∧
+    ∀ k < 2, ¬∃ p : TupleProgram 6 k Unit, Survey 3 5 p (1/16) (1/4) :=
+  Incidence.Triangular.decision
+```
+
 ## Overlap budgets
 
 [How to use the separator test](../../docs/mathematics/incidence/probe-reconstruction.md#what-must-cross-an-overlap) · [Issue #445](https://github.com/barriecooper/computational-representation-theory/issues/445)
@@ -1132,7 +1166,7 @@ Expect `(111, 666, true, true)`. The arithmetic checks the two dual totals. The 
 | --- | --- |
 | What survives restriction? | Lean [SeparatorRank](../CRT/Algebraic/Observation/SeparatorRank.lean) `separatorRank` for complex symmetric matrices and `separatorBudget` for observed bags and complete separator rows via [completion](../CRT/Algebraic/Observation/PairCompletion.lean). |
 | Can fixed frames align? | Lean [TreeTransport](../CRT/Algebraic/Observation/TreeTransport.lean) `treeTransport` assumes a group action and running intersection. Assignments outside bags are ignored. |
-| Which frames exist? | Paper proof in the guide for the complex quotient embedding, Witt extension, kernel messages, common-separator synthesis and whole bags. Lean proves the common-separator lower bound. |
+| Which frames exist? | The [checked construction](#stable-sharing) extends partial maps directly. The separate Witt argument, message interpretation and extension to whole bags are in the guide. |
 | Which probes fit? | Lean [NullHub](../CRT/Algebraic/Observation/NullHub.lean) `hubPrice`, `hubSpace`, `fullHub`, `oneProbe` for zero diagonal and null hub. `normalHub` uses [normalPrice](../CRT/Algebraic/Observation/FilteredChange.lean) under the stated scalar residual equality. |
 | How large is the gap? | Lean [ProbeFamily](../CRT/Algebraic/Observation/ProbeFamily.lean) `matchedPrice` for every size. The cycle gain rule and interpolation are paper arguments with [finite controls](../../docs/mathematics/incidence/overlap.py). |
 

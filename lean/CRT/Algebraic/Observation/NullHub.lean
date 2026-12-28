@@ -17,7 +17,8 @@ namespace Incidence.Radial
 open Module Submodule
 variable {n k : ℕ}
 
-private theorem doubleRank (B : Matrix (Fin n) (Fin n) ℂ) :
+/-- Symmetrization at most doubles the row rank. -/
+theorem doubleRank (B : Matrix (Fin n) (Fin n) ℂ) :
     (B + B.transpose).rank ≤ 2 * B.rank := by
   let U := span ℂ (Set.range B.row)
   let V := span ℂ (Set.range B.transpose.row)

@@ -10,6 +10,8 @@
 
 [Equivariant experiments](../mathematics/incidence/probe-reconstruction.md#can-symmetry-replace-a-reverse-step) use observed copy maps to predict cancellation. A complete forward orbit reaches the noise floor. A single signed channel has a uniform loss at odd budget. Under [pointed changes of observer](../mathematics/incidence/probe-reconstruction.md#what-does-changing-the-observer-cost) with identity derivative, the normal restriction with one kernel argument is complete. Even identical aligned second jets can hide unbounded exact product costs. A further question is how much of a permitted observer correction fits a fixed shared product budget.
 
+[Stable sharing](../mathematics/incidence/probe-reconstruction.md#how-much-leakage-can-sharing-tolerate) links singular chart synthesis to leakage through the rank of the mixed responses. A private cap restores the exponent when the shared quadratic has small error. The tradeoff for independent private and hub caps remains open.
+
 [Dependent charts](../mathematics/incidence/probe-reconstruction.md#what-must-cross-an-overlap) require compatible linear relations. One common separator gives a rank formula. Different separators already encode arbitrary rectangular completion. A candidate next question is when restricted observation patterns admit efficient separator tests.
 
 [Filtered observer changes](../mathematics/incidence/probe-reconstruction.md#which-local-observers-can-share-one-program) connect the normal residual to a shared product dictionary. Independent chart blocks synchronize scalar outputs at the maximum local price. Tuples can need the sum. The next structural question is which dependent direction sets still permit efficient optimal joint completion.

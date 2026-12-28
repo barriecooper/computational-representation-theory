@@ -1,6 +1,8 @@
 # Evidence index
 
-[Overlap budgets](../mathematics/incidence/probe-reconstruction.md#what-must-cross-an-overlap) · Run `python3 docs/mathematics/incidence/overlap.py` for the [exact rank and cycle checks](../mathematics/incidence/overlap.py). The [proof map](../../lean/statements/incidence.md#overlap-budgets) separates formal transport from the paper extension argument.
+[Stable sharing](../mathematics/incidence/probe-reconstruction.md#how-much-leakage-can-sharing-tolerate) · Run `python3 -B docs/mathematics/incidence/stable-sharing.py` for [512 gluing checks and 315 scaled tables](../mathematics/incidence/stable-sharing.py). See the [proof map](../../lean/statements/incidence.md#stable-sharing) for formal scope.
+
+[Overlap budgets](../mathematics/incidence/probe-reconstruction.md#what-must-cross-an-overlap) · Run `python3 docs/mathematics/incidence/overlap.py` for the [exact rank and cycle checks](../mathematics/incidence/overlap.py). The [proof map](../../lean/statements/incidence.md#overlap-budgets) links fixed transport to the subsequent checked synthesis.
 
 [Filtered changes](../mathematics/incidence/probe-reconstruction.md#which-local-observers-can-share-one-program) · Run `python3 docs/mathematics/incidence/observer-sharing.py` for the [rank and parity controls](../mathematics/incidence/observer-sharing.py). [Proof boundaries](../../lean/statements/incidence.md#filtered-observer-changes) distinguish the Lean budget tests from the orthogonality certificate and its paper extension.
 
