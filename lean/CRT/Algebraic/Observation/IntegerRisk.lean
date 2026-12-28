@@ -33,6 +33,25 @@ def Guarantees (q : I → Query) (A L S B N : ℝ) (D : (I → ℂ) → ℂ) (r 
     ∀ z : I → ℂ, ∑ i, ‖z i‖^2 ≤ N →
       ‖D (fun i => signal (q i) a l c b + z i) - c‖ ≤ r
 
+/-- Hide one common raw signal by opposite noise vectors. -/
+theorem hiddenRaw {q : I → Query} {A L S B N r a l c b : ℝ} {D : (I → ℂ) → ℂ}
+    (ha : |a| ≤ A) (hl : |l| ≤ L) (hc : |c| ≤ S) (hb : |b| ≤ B)
+    (h : ∑ i, ‖signal (q i) a l c b‖^2 ≤ N)
+    (hd : Guarantees q A L S B N D r) : c ≤ r := by
+  let z (i : I) := signal (q i) a l c b
+  have hz : ∑ i, ‖z i‖^2 ≤ N := h
+  have p := hd a l c b (by simpa) (by simpa) (by simpa) (by simpa)
+    (fun i => -z i) (by simpa)
+  have m := hd (-a) (-l) (-c) (-b) (by simpa) (by simpa) (by simpa) (by simpa) z hz
+  have eq (i : I) : signal (q i) (-a) (-l) (-c) (-b) = -z i := by
+    simp [z,signal,raw,pulse]; ring
+  simp only [eq,neg_add_cancel] at m
+  simp only [z,add_neg_cancel] at p
+  have t := norm_sub_le (D (fun _ => 0) - -(c:ℂ)) (D (fun _ => 0) - (c:ℂ))
+  rw [show D (fun _ => 0) - -(c:ℂ) - (D (fun _ => 0) - (c:ℂ)) = 2*(c:ℂ) by ring,
+    norm_mul,Complex.norm_real,Real.norm_eq_abs,show ‖(2:ℂ)‖ = 2 by simp] at t
+  linarith [le_abs_self c]
+
 /-- A polynomial hidden at maximal magnitude gives a lower bound even at
 smaller steps of arbitrary signs. The decoder need not be linear. -/
 theorem hidden {q : I → Query} {A L S B N r a l c : ℝ} {D : (I → ℂ) → ℂ}
@@ -49,17 +68,7 @@ theorem hidden {q : I → Query} {A L S B N r a l c : ℝ} {D : (I → ℂ) → 
       sq_abs,mul_pow]
     exact mul_le_of_le_one_left (sq_nonneg _) (by
       simpa using pow_le_pow_left₀ (abs_nonneg _) (q i).step 2)
-  have p := hd a l c 0 (by simpa) (by simpa) (by simpa) (by simpa)
-    (fun i => -z i) (by simpa)
-  have m := hd (-a) (-l) (-c) 0 (by simpa) (by simpa) (by simpa) (by simpa) z hz
-  have eq (i : I) : signal (q i) (-a) (-l) (-c) 0 = -z i := by
-    simp [z,signal,raw,pulse]; ring
-  simp only [eq,neg_add_cancel] at m
-  simp only [z,add_neg_cancel] at p
-  have t := norm_sub_le (D (fun _ => 0) - -(c:ℂ)) (D (fun _ => 0) - (c:ℂ))
-  rw [show D (fun _ => 0) - -(c:ℂ) - (D (fun _ => 0) - (c:ℂ)) = 2*(c:ℂ) by ring,
-    norm_mul,Complex.norm_real,Real.norm_eq_abs,show ‖(2:ℂ)‖ = 2 by simp] at t
-  linarith [le_abs_self c]
+  exact hiddenRaw ha hl hc (b := 0) (by simpa) hz hd
 
 /-- A row with only intercept bias left. The squared price test avoids
 square roots and charges each duplicate separately. -/

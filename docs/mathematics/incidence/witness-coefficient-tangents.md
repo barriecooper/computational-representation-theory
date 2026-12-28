@@ -315,7 +315,7 @@ Subtract the known baseline, subtract the negative reading from the positive in 
 
 The worst error is below $1.65447$. On the old sites **every** fixed list and decoder costs at least $1.6545$. Moving slightly less, to $v$ near $0.909619$, achieves the global fixed optimum between $1.6544613$ and $1.6544614$. At that optimum two opposite paths separated in slope by twice the risk can both read zero. See the [Lean results](../../../lean/statements/incidence.md#finite-network-design) and [exact controls](integer-step.js). These statements concern the marked implementation. The list is chosen before seeing data.
 
-**Check the transfer.** Keep the same $a,\ell,c,b$ throughout. With $q=tc+t^2b$ the mixed product $(x+qy)(x+y)$ contributes an unwanted $(1+q)xy$. Its readout coefficient on the other product is $-1-q$. Thus displacements are $q,-q,ta,t\ell$ and the baseline is $x^2$. The ceiling is redundant if $M\ge\max(TA,TL,TS+T^2B)$, as here. In general intersect $A,L,S$ with $M/T$ first, writing the resulting slope cap as $S_0$. The slope bound follows by differencing the displacements at opposite endpoints. These marginal caps suffice for our upper rows because they cancel curvature. Every lower construction below has $b=0$, so the marginal caps suffice there too. The full coupled constraint still matters for a general row.
+**Check the transfer.** Keep the same $a,\ell,c,b$ throughout. With $q=tc+t^2b$ the mixed product $(x+qy)(x+y)$ contributes an unwanted $(1+q)xy$. Its readout coefficient on the other product is $-1-q$. Thus displacements are $q,-q,ta,t\ell$ and the baseline is $x^2$. The ceiling is redundant if $M\ge\max(TA,TL,TS+T^2B)$, as here. In general intersect $A,L,S$ with $M/T$ first, writing the resulting slope cap as $S_0$. The slope bound follows by differencing the displacements at opposite endpoints. These marginal caps suffice for our upper rows because they cancel curvature. Every lower construction in the curvature-free relaxation has $b=0$, so the marginal caps suffice there too. The full coupled constraint still matters for a general row.
 
 #### Price one list first
 
@@ -395,6 +395,63 @@ To bound the excess use the nearest positive implementable split $p=k/n$ at the 
 and $\sqrt{1+x}\le1+x/2$ give excess at most $r(2+u)(p-p_f)^2/(4u(2-u)p(1-p))$. With even $n$, both adjacent even counts interior and $p,1-p,u$ bounded below, this is $O(r/n^2)$ because $|p-p_f|\le1/n$. Reoptimizing cannot cost more. At a wrong split the old location need not even be stationary.
 
 **Nearest can fail.** At $r=1$, $L=4$, $S_0=2$, take $u=83/100$ and $A=2u^2/(2-u)^2-1$. For ten readings the target count is $830/283\lt3$. Among paired designs four wins over two, with errors near $1.49161$ and $1.49410$ at their stationary sites. The lower envelope for at most two high readings certifies the latter bound for all such lists. For $B=0$, eight readings and $u=897/1000$ with the same prescription for $A$, three beats the nearer integer two. Both tests use $\tau=17/10$. Moving the second site up to or beyond the threshold would put all readings in the high class. Since $X\lt Z$ on the winning branch in each example, that leaves strict noise slack and permits a slope increase. Thus the nearer split cannot tie by moving its second site.
+
+#### What does unknown curvature cost?
+
+Buy eight readings with $u=.897$, $A=2u^2/(2-u)^2-1$, $L=4$, $S=2$, $0\le B\le1$, unit horizon and no cubic. Subtract the known baseline. Each reading gives $t(a+\ell y+cy^2)+bt^2y^2$ plus its share of one noise vector of squared norm at most eight. All four complex coefficients are common. The four displacements above fit $M=4$ even at the ends of the step interval.
+
+| Cap | At 2 | At the interior site | Site | Minimax error |
+| --- | --- | --- | --- | --- |
+| Zero | ++− | ++++− | .922578757295… | 1.655993026… |
+| One | +− | +−+−+− | .867382470147… | 1.656068430… |
+
+Each sign costs one reading at unit magnitude. For $k$ high readings and $m=8-k$ others set $q=mv/(2k)$, $D=mv(2-v)$. Multiply each reading by its sign. Return $q$ times the sum at 2 minus the interior sum, all divided by $D$. The gains on the intercept, linear term and target are $-1/(2v),0,1$. Sign sums $i,j$ leave curvature gain $(4qi-jv^2)/D$. Add its absolute value times $B$ to the stationary price. For the odd row $i=1,j=3$ minimizes the leakage up to reversal, by comparing $4q/v^2$ with the odd integers and checking $i=3$. This row beats pairing through .000718.
+
+For the exact entries solve
+
+```math
+z=sv^2-A,\qquad A+4s(1-v)=qz,\qquad (kq^2+m)z^2=8.
+```
+
+Use the site intervals starting at the displayed twelve decimal places with width one trillionth. The [Lean comparison](../../../lean/statements/incidence.md#finite-network-design) isolates roots even more tightly. Its price intervals start at the displayed nine places with width one billionth. The increase lies between 75403 and 75405 billionths. The stationary adversary uses $\ell=-2sv$. With $\tau=1.7$, the two-count root has $q\gt1$ and covers at most two high readings. The three-count root has $q\lt1$ and covers at least three. Both pass the earlier envelope tests. This proves the zero-cap result. For any cap, paired lists have even high count. Four or more high readings already lose to the two-count price by the zero-curvature test below. So that price is the best paired purchase throughout.
+
+**A reusable test for pairing.** At each count pattern choose a single feasible real tuple with target at least the proposed paired price. Let $P=a+\ell y+cy^2$ and $P_\sigma=P+\sigma by^2$. Bound the absolute values of the latter by $X_\sigma$ above or at the threshold and $Z_\sigma$ below. For positive $d=c+\sigma b$, try $X_\sigma=a+2\ell+4d$ and $Z_\sigma=\ell^2/(4d)-a$. Check that the vertex is below the threshold, $a\le Z_\sigma$ and the threshold value lies between $-X_\sigma$ and $Z_\sigma$. Convexity and monotonicity then suffice. Require also that each bound exceeds or equals $4|b|$. For either bound $U$, $|P|\le2U$ in its region. With $h=|t|$ the sign-corrected signal is
+
+```math
+h(1-h)P+h^2P_\sigma,\qquad
+2h(1-h)+h^2=1-(1-h)^2\le1.
+```
+
+Thus unequal steps cannot break the bound. Sum the four squared bounds with their actual sign counts. If the result fits the squared noise budget for every pattern, cancel the whole vector and negate both tuple and noise for the second input. At zero data any decoder misses at least one target by the proposed price. A matching paired row now certifies global optimality over fixed lists. Setting $b=0$ recovers ordinary count tests. A failed test is inconclusive.
+
+For three high readings reverse all signs if needed so $i\gt0$, reversing the chosen curvature back afterwards. The original test uses $a=A$, $\ell=-3.0556$, $c=1.656069$ and $b=-.002$ except at $(1,5)$ where it uses $+.002$. The worst energy is between 7.998776413 and 7.998776414 at $(1,3)$. Zero perturbation fails here. With four or more high readings use zero perturbation, giving at most 7.518311563. Lean retunes the tuple to $\ell=-3.055193654$, $c=1.656068431$ and magnitude .000742 with the same sign rule. It rounds the envelopes outwards and proves pairing globally optimal from that cap onwards.
+
+#### Where does pairing take over?
+
+The following **paper argument** resolves the intermediate regime. Write $s_3,s_2$ for the odd and paired prices. For $0\le B\le.000742$ and $s_3\le c\le s_2$ take $a=A$, $b=-B$. Write $v_\sigma=-\ell/(2(c-\sigma B))$. Minimize over $-3.058\le\ell\le-3.053$ the energy for sign sums $(1,3)$,
+
+```math
+E=2X_+^2+X_-^2+4Z_+^2+Z_-^2,\qquad H(c,B)=\min_\ell E.
+```
+
+Here are details ensuring this one pattern suffices. The [rational checker](curvature.js) bounds the effective quadratic coefficients between 1.655250 and 1.656812. Monotone substitution gives $X$ in [.827,.844], $Z$ in [1.083,1.091], $v$ in [.921,.924] and threshold values in [−.093,0]. These pass all envelope checks. For four or more high readings use $b=0$ and the same box, since $4(.844^2+1.091^2)\lt8$.
+
+For positive $B$ put $R=(X_-^2-X_+^2)/(Z_+^2-Z_-^2)$. Differentiating in the effective coefficient gives $3\lt R\lt4$ by the mean value theorem, since the derivative ratio in magnitude is $4X/(Zv^2)$. Increasing the high sign sum by two saves $R$ units of the denominator and increasing the low sum by two costs one. Thus $i=3$ always improves on $(1,3)$ and so does $i=1,j\lt3$. At $(1,5)$ reverse the curvature, equivalent to $(-1,-5)$, changing the energy by $R-4$ units. At zero all signs tie.
+
+The minimum is unique and interior. The squared endpoint terms are strictly convex in $\ell$ and the squared depths convex there. Half the derivative is the sum of $2X$ over high rows minus the sum of $vZ$ over low rows. Even substituting the largest effective coefficient throughout gives a negative derivative on the left, and the smallest gives a positive one on the right. Write $P_i$ for the signed-polynomial values at the two endpoints of the design classes, namely $X_\sigma$ at 2 and $-Z_\sigma$ at $v_\sigma$. The box gives
+
+```math
+G=\sum P_i y_i^2\gt0,\quad
+J=\sum \sigma_i P_i y_i^2
+=4(2X_+-X_-)-4Z_+v_+^2+Z_-v_-^2\gt0,\quad
+\sum P_i\lt0.
+```
+
+Consequently $E_c=2G$ and $E_B=-2J$. These strict uniform signs persist for the continuous minimum. At zero curvature $H(s_3,0)=8$ by stationarity. At .000742 the retuned certificate gives $H(s_2,.000742)\lt8$. Hence the unique switch solves $H(s_2,B)=8$. Above it use pairs. Below it take the unique $c$ with $H(c,B)=8$. The envelope argument gives the lower bound for this price, using the two-count adversary for at most two high readings.
+
+**Buy the matching row.** Use two positive and one negative reading at 2, four positive at $v_+$ and one negative at $v_-$. Weight the raw data by $\sigma_i P_i/G$. The minimizing derivative gives $\sum P_i y_i=0$. Target gain is one. The intercept and curvature biases point the same way at $a=A,b=-B$. Noise contributes $8/G$ by saturation. Expanding $\sum P_i^2=8$ gives $8=A\sum P_i+cG-BJ$, so the total error is exactly $c$. This argument uses a known baseline and the marked path throughout. It makes no claim about adaptive queries or other implementations.
+
+Run `node curvature.js 741905046` from this directory. The argument is a cap in trillionths. The switch lies strictly above .000741905046 and at most .000741905047. The checker uses the earlier 70-step root brackets and 42 derivative bisections. It bounds the minimum from below by a tangent at the lower price and from above by a trial value at the upper price. Overlap returns `inconclusive`. It also replays raw gates, row gains, displacements and near-saturation at rational approximations, the failed perturbation and the six-reading control where pairing costs nothing. These are rational operations with growing integer lengths, separate from the eight observations. For general $n$, enumerating sign counts costs $\sum_{k=0}^n(k+1)(n-k+1)$ pattern tests with constant arithmetic per supplied tuple. Multiplying every coefficient cap, displacement ceiling and noise radius by the same positive factor scales data, errors and the switch by that factor, by scaling the decoder input back and its output forward. The inverse scaling transfers the lower bound.
 
 #### Reproduce the decision
 

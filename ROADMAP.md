@@ -2,9 +2,11 @@
 
 ## Current priority
 
-Following [acceptance of #434](https://github.com/barriecooper/computational-representation-theory/issues/433#issuecomment-8132780446), [Issue #435](https://github.com/barriecooper/computational-representation-theory/issues/435) studies [integer sampling](docs/mathematics/incidence/witness-coefficient-tangents.md#when-should-the-sample-locations-move). Compare the unrestricted six-query theorem with the conditional count test for larger budgets. Other strands remain inactive.
+Following [acceptance of #436](https://github.com/barriecooper/computational-representation-theory/issues/435#issuecomment-8133477416), [Issue #437](https://github.com/barriecooper/computational-representation-theory/issues/437) studies [the price of curvature](docs/mathematics/incidence/witness-coefficient-tangents.md#what-does-unknown-curvature-cost) for eight readings. Separate the certified endpoint comparison from the paper switch rule. Other strands remain inactive.
 
 ## Recent results
+
+[Integer design](docs/mathematics/incidence/witness-coefficient-tangents.md#when-should-the-sample-locations-move) gives the six-reading optimum and explains why rounding can fail.
 
 After acceptance of #432, [Issue #433](https://github.com/barriecooper/computational-representation-theory/issues/433) studies [finite-step recovery under slot bounds](docs/mathematics/incidence/witness-coefficient-tangents.md#what-if-the-moving-slots-are-bounded). Check the distinction between a marked implementation and arbitrary realizations, and between fractional and exact sampling. Other [residual questions](docs/research/programme.md#what-remains-open) remain inactive.
 

@@ -223,6 +223,11 @@ public import CRT.Algebraic.Observation.BoundedStep
 public import CRT.Algebraic.Observation.IntegerRisk
 public import CRT.Algebraic.Observation.SixQueries
 public import CRT.Algebraic.Observation.SixOptimum
+public import CRT.Algebraic.Observation.SignedCounts
+public import CRT.Algebraic.Observation.EightSigns
+public import CRT.Algebraic.Observation.Stationary
+public import CRT.Algebraic.Observation.EightPrices
+public import CRT.Algebraic.Observation.EightOptimum
 public import CRT.Algebraic.Deformation.GainBound
 public import CRT.Algebraic.Deformation.Gluing
 public import CRT.Algebraic.Deformation.HigherResponse
