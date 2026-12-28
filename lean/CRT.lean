@@ -247,6 +247,7 @@ public import CRT.Algebraic.Observation.ChartFamilies
 public import CRT.Algebraic.Observation.ObserverPath
 public import CRT.Algebraic.Observation.FilteredChange
 public import CRT.Algebraic.Observation.ObserverComposition
+public import CRT.Algebraic.Observation.ChartSharing
 public import CRT.Algebraic.Observation.JetCopies
 public import CRT.Algebraic.Deformation.GainBound
 public import CRT.Algebraic.Deformation.Gluing

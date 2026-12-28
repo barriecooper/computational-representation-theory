@@ -208,10 +208,12 @@ private theorem eval_first_add (a : Polynomials r) (x y : Fin r → ℂ) :
       simp [mul_add]
     · simp
 
+/-- Degree-one polynomials evaluate additively across directions. -/
 theorem eval_linear_add {a : Polynomials r} (ha : a.IsHomogeneous 1) (x y : Fin r → ℂ) :
     eval (x + y) a = eval x a + eval y a := by
   simpa only [homogeneousComponent_eq_self ha] using eval_first_add a x y
 
+/-- A homogeneous linear form contributes no constant term. -/
 theorem eval_linear_zero {a : Polynomials r} (ha : a.IsHomogeneous 1) :
     eval 0 a = 0 := by
   have h := eval_linear_add ha 0 0
@@ -387,6 +389,7 @@ def polarization : Polynomials r →ₗ[ℂ] Matrix (Fin r) (Fin r) ℂ where
       smul_eq_mul, RingHom.id_apply]
     ring
 
+/-- A product of two linear forms contributes the symmetrized outer product. -/
 theorem polarization_mul_linear {a b : Polynomials r}
     (ha : a.IsHomogeneous 1) (hb : b.IsHomogeneous 1) (i j : Fin r) :
     polarization (a * b) i j =
@@ -492,13 +495,16 @@ theorem symmetric_diagonal_basis (M : Matrix (Fin r) (Fin r) ℂ) (hM : M.IsSymm
     Matrix.rank_mul_eq_left_of_isUnit_det _ _ hT,
     Matrix.rank_mul_eq_right_of_isUnit_det _ _ (Matrix.isUnit_det_transpose _ hT)]
 
+/-- Encode a linear functional using its values on the standard basis. -/
 noncomputable def polynomialOfLinear (l : (Fin r → ℂ) →ₗ[ℂ] ℂ) : Polynomials r :=
   ∑ i, C (l (Pi.single i 1)) * X i
 
+/-- Encoding a functional uses only degree-one terms. -/
 theorem polynomialOfLinear_homogeneous (l : (Fin r → ℂ) →ₗ[ℂ] ℂ) :
     (polynomialOfLinear l).IsHomogeneous 1 :=
   IsHomogeneous.sum _ _ _ fun i _ => (isHomogeneous_X ℂ i).C_mul _
 
+/-- Evaluating the coordinate encoding recovers the functional. -/
 @[simp] theorem eval_polynomialOfLinear (l : (Fin r → ℂ) →ₗ[ℂ] ℂ) (x : Fin r → ℂ) :
     eval x (polynomialOfLinear l) = l x := by
   have hx : (∑ i : Fin r, x i • Pi.single i (1 : ℂ)) = x := by
@@ -771,6 +777,7 @@ theorem quadratic_tuple_budget_same_span (f : ι → Polynomials r) (g : κ → 
       ∃ p : TupleProgram r t κ, p.output = g := by
   rw [quadratic_tuple_iff_shared_budget f hf,quadratic_tuple_iff_shared_budget g hg,hs]
 
+/-- Every homogeneous member of a shared space obeys the scalar rank bound. -/
 theorem SharedQuadraticBudget.rank_le {S : Submodule ℂ (Polynomials r)}
     (h : SharedQuadraticBudget S t) {f : Polynomials r} (hf : f.IsHomogeneous 2) (hm : f ∈ S) :
     (quadraticPolarization f).rank ≤ 2*t := by
