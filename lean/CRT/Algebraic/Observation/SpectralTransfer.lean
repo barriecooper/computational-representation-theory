@@ -7,7 +7,8 @@ public import CRT.Algebraic.Observation.SchattenPrice
 
 The separate analytic input is weak log-majorization of the reversed
 tail by the products of the two singular lists in like order. We keep
-this as an explicit hypothesis. `priceOfLogBound` transfers it to all
+this as an explicit hypothesis here, discharged in `AllMoments`.
+`priceOfLogBound` transfers it to all
 positive exponents, including the trace price, without any triangle
 inequality for a quasi-norm.
 -/
@@ -69,7 +70,7 @@ def likeProducts (A D : Sq n) (i : Fin n) :=
   (portMap A).singularValues i * (portMap D).singularValues i
 
 /-- A single exponent-independent premise, applied only to actual
-completions. Its proof by compressed singular products is on paper.
+completions. The theorem pairedLog supplies it by a two-flag argument.
 The balanced construction for the upper bound needs no premise. -/
 theorem priceOfLogBound (p : ∀ i, 0 < s i) (hq : 0 < q) (hn : h ≤ n) (eq : n+h = 2*k)
     (spectral : ∀ A D, Fits A (spectrum s) D k →

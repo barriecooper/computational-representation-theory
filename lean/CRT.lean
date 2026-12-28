@@ -268,6 +268,11 @@ public import CRT.Algebraic.Observation.MonitorEnergy
 public import CRT.Algebraic.Observation.MonitorTrace
 public import CRT.Algebraic.Observation.SchattenPrice
 public import CRT.Algebraic.Observation.SpectralTransfer
+public import CRT.Algebraic.Observation.TwoFlags
+public import CRT.Algebraic.Observation.PlaneVolume
+public import CRT.Algebraic.Observation.FlagBounds
+public import CRT.Algebraic.Observation.SubsetProduct
+public import CRT.Algebraic.Observation.AllMoments
 public import CRT.Algebraic.Observation.Saturated
 public import CRT.Algebraic.Observation.FlatInverse
 public import CRT.Algebraic.Observation.PrefixPrice
