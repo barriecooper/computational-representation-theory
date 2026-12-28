@@ -1126,6 +1126,19 @@ Expect `(111, 666, true, true)`. The arithmetic checks the two dual totals. The 
 
 ## Finite network design
 
+[Price of curvature](../../docs/mathematics/incidence/witness-coefficient-tangents.md#what-does-unknown-curvature-cost) · [Rational replay](../../docs/mathematics/incidence/curvature.js)
+
+[SignedCounts](../CRT/Algebraic/Observation/SignedCounts.lean) turns one feasible tuple per sign pattern into a bound for arbitrary fixed lists. [Stationary](../CRT/Algebraic/Observation/Stationary.lean) isolates matches and charges residual curvature. [EightSigns](../CRT/Algebraic/Observation/EightSigns.lean) excludes three or more high readings above a sufficient cap. [EightPrices](../CRT/Algebraic/Observation/EightPrices.lean) proves both root brackets, displacement and count bounds. [EightOptimum](../CRT/Algebraic/Observation/EightOptimum.lean) gives the rows and unrestricted comparison. Use `common` for simultaneous realization. The sharper switch and intermediate row are paper results.
+
+```lean
+import CRT.Algebraic.Observation.EightOptimum
+open Incidence.ProductWitnessTangent.Experiment.IntegerRisk
+#check certificate
+#check Stationary.upper
+#check Eight.smallCap
+#check Eight.comparison
+```
+
 [Integer design](../../docs/mathematics/incidence/witness-coefficient-tangents.md#when-should-the-sample-locations-move) · [Root brackets and controls](../../docs/mathematics/incidence/integer-step.js)
 
 [IntegerRisk](../CRT/Algebraic/Observation/IntegerRisk.lean) gives `common`, `hidden`, `row` and `countBound` for the quadratic path at horizon one. [SixQueries](../CRT/Algebraic/Observation/SixQueries.lean) checks physical displacements and separates the moved rule from every rule on the fractional sites. [SixOptimum](../CRT/Algebraic/Observation/SixOptimum.lean) constructs a real root and identifies the least guarantee over all fixed six-query lists and arbitrary decoders. Inspect `Match` for the risk bracket, `Guarantees` for the squared noise convention and `globalLower` for the unrestricted list quantifier. The general adjacent-count criterion, cap transitions and rounding rate are paper results.
