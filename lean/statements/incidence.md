@@ -1124,6 +1124,37 @@ python3 docs/mathematics/incidence/robust-check.py
 
 Expect `(111, 666, true, true)`. The arithmetic checks the two dual totals. The imported proofs supply the bounds and attainability.
 
+## Filtered observer changes
+
+[Local data and global cost](../../docs/mathematics/incidence/probe-reconstruction.md#which-local-observers-can-share-one-program) · [Exact controls](../../docs/mathematics/incidence/observer-sharing.py)
+
+All names below are in `Incidence.Radial`. The budget counts products in one complex affine register bank. Correctness in `Buys` is exact along the lines. In `Changes` only the prescribed jet is tested.
+
+| Inference | Source and proof boundary |
+| --- | --- |
+| Exact ray extraction and finite scales | Lean [RadialObserver](../CRT/Algebraic/Observation/RadialObserver.lean) `realize`, `finiteTests` use [QuadraticRank](../CRT/Algebraic/Deformation/Lifting/QuadraticRank.lean) after univariate restriction. |
+| Joint trace dictionary | Lean [TraceSpace](../CRT/Algebraic/Observation/TraceSpace.lean) `dictionary`, `interpolating`, `axes`. Extension from independent directions by basis completion on paper. |
+| Prescribed derivative and output quotient | Lean [ObserverPath](../CRT/Algebraic/Observation/ObserverPath.lean) `along_eval`, `second` and [FilteredChange](../CRT/Algebraic/Observation/FilteredChange.lean) `normalPrice`. The supplied path has no higher coefficients. |
+| Composition and recoding | Lean [ObserverComposition](../CRT/Algebraic/Observation/ObserverComposition.lean) `accumulate`, `chain`, `compose`, `axisChange`. Two-sided recoding and dispatch comparison on paper. |
+| Independent blocks | Lean [ChartSharing](../CRT/Algebraic/Observation/ChartSharing.lean) `glue`, `scalarGlue` require the displayed linear block maps. |
+| Incomplete scalar data | Lean [PairCompletion](../CRT/Algebraic/Observation/PairCompletion.lean) `matrixTest`, `completion` and [PairGraph](../CRT/Algebraic/Observation/PairGraph.lean) `clique`, `code`, `twoColors`. |
+| Exact window and cycle budgets | Lean [ChartFamilies](../CRT/Algebraic/Observation/ChartFamilies.lean) `windowPrice`, `pentagonPrice` on rays. The extension to whole windows and the parity family use paper proofs with arithmetic controls. |
+| Beyond exact algebra | No numerical stability or efficient general completion algorithm is asserted. The orthogonal representation example uses the classical parity construction. Finding tractable optimal joint dictionaries beyond the interpolation regime remains open. |
+
+```lean
+import CRT.Algebraic.Observation.ChartSharing
+import CRT.Algebraic.Observation.ChartFamilies
+open Incidence.Radial
+#check normalPrice
+#check compose
+#check glue
+#check scalarGlue
+#check twoColors
+example : Fits (window 9 5) 3 ∧ ¬Fits (window 9 5) 2 := by
+  rw [windowPrice (by decide) (by decide),windowPrice (by decide) (by decide)]
+  decide
+```
+
 ## Changing the observer
 
 [Mixed restriction and wire prices](../../docs/mathematics/incidence/probe-reconstruction.md#what-does-changing-the-observer-cost) · [Exact replay](../../docs/mathematics/incidence/observer-check.py)

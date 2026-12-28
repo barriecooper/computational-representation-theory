@@ -239,6 +239,15 @@ public import CRT.Algebraic.Observation.PhaseRisk
 public import CRT.Algebraic.Observation.PhaseFloor
 public import CRT.Algebraic.Observation.PhaseGap
 public import CRT.Algebraic.Observation.PhaseOrbit
+public import CRT.Algebraic.Observation.RadialObserver
+public import CRT.Algebraic.Observation.TraceSpace
+public import CRT.Algebraic.Observation.PairCompletion
+public import CRT.Algebraic.Observation.PairGraph
+public import CRT.Algebraic.Observation.ChartFamilies
+public import CRT.Algebraic.Observation.ObserverPath
+public import CRT.Algebraic.Observation.FilteredChange
+public import CRT.Algebraic.Observation.ObserverComposition
+public import CRT.Algebraic.Observation.ChartSharing
 public import CRT.Algebraic.Observation.JetCopies
 public import CRT.Algebraic.Deformation.GainBound
 public import CRT.Algebraic.Deformation.Gluing

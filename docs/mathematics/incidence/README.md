@@ -45,6 +45,8 @@ The two affine charts of the plane blow-up and the weighted sign-quotient compar
 
 Two minimum-cost two-product programs with the same nonzero output tuple have equal readout spans and different first-order coefficient images. At their marked coefficient points the square and mixed witnesses have differential ranks 13 and 14, with kernel dimensions 11 and 10. The checked declarations `binaryWitness_rank` and `binaryWitness_kernel_finrank` concern actual coefficient variation, with product instructions as the witness cost. They can distinguish transformations preserving the coefficient complexes even though the observables agree. The linearized register quiver alone agrees on the pair. [Minimal programs and precise statements](witness-coefficient-tangents.md#two-minimal-programs-with-nonzero-outputs) · [Lean rank calculation](../../../lean/CRT/Algebraic/Deformation/Results/MinimalRanks.lean#L328) · [Register path transfer](register-quiver-transfer.md) · [Joint replay](joint-replay-obstructions.md)
 
+[Sharing one observer](probe-reconstruction.md#which-local-observers-can-share-one-program) gives the exact price of a moving window, a tuple of local corrections and a test for when independent charts can share every multiplication.
+
 [Changing the observer](probe-reconstruction.md#what-does-changing-the-observer-cost) classifies quadratic information and prices the difference between reading a power and manufacturing it.
 
 [Buying a forward orbit](probe-reconstruction.md#can-symmetry-replace-a-reverse-step) compares equal scalar budgets, including an odd budget where a single signed channel falls short.

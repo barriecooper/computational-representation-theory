@@ -612,6 +612,77 @@ Here are two checks on the nonlinear interpretation.
 
 Run `python3 observer-check.py` here. The [rational replay](observer-check.py) checks mixed terms on a basis, centres full polynomials by shared squaring, tests the shear inverses, prices and opposite perturbations. The [proof map](../../../lean/statements/incidence.md#changing-the-observer) distinguishes Lean theorems from the nonlinear and geometric arguments.
 
+## Which local observers can share one program?
+
+Suppose nine complex coordinates arrive with a promise. Only a window of five consecutive coordinates may be active. You want half the sum of their squares and nobody tells you the window. **Buy three products.** Add coordinates with the same residue modulo five, giving five sums. Pair the first four sums and square the last. Each pair costs one product because $(a+ib)(a-ib)=a^2+b^2$. Only one coordinate in each residue can be active. Conversely the first five coordinates alone force polar rank five, and each product can supply at most two ranks. An unrestricted nine-coordinate sum costs five. The saving comes from knowing the permitted supports, without branching on them.
+
+[Lean statements and boundaries](../../../lean/statements/incidence.md#filtered-observer-changes) · [Exact controls](observer-sharing.py) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/443)
+
+### Read the joint price from the local data
+
+Work over the complex numbers. A register holds the product of two affine combinations of inputs and previous registers. Constants, affine operations, readout and fan-out are free. Intermediate degrees and depth are unrestricted within the product budget. Padding by zero products makes a budget of $k$ equivalent to exactly $k$ slots. This measure excludes sensing, dispatch, coefficient precision, storage and stability. A selector or a nonlinear decoder is a separate resource.
+
+Let $v_j$ be the visible input directions. On $t v_j$ require output $t^2 f_j$ for every complex $t$, with $f_j$ a vector. The chart label is hidden. Three questions give different tests.
+
+1. **Determination.** A set-theoretic decoder exists exactly when equal visible inputs have equal requested outputs. In particular zero directions require zero readings, and replacing a direction by $a$ times itself must scale the reading by $a^2$.
+2. **Existence of one polynomial.** Form the matrix with rows indexed by directions and columns by unordered input pairs, with entries $v_{jp}v_{jq}$. Each requested scalar trace must belong to its column space. Indeed these are exactly the evaluations of homogeneous quadratics. The extraction argument below proves necessity even for arbitrary degrees. On the four directions $(1,0),(0,1),(1,1),(1,-1)$ the scalar readings $0,0,0,1$ agree at all intersections. The first three force every quadratic coefficient to vanish. No global polynomial works.
+3. **Joint acquisition.** Let $R$ be the row space of the output-by-direction table. Let $D$ be the space of traces of linear forms on the directions. Write $a\odot b$ for componentwise multiplication. The exact budget test is
+
+```math
+R\subseteq\mathrm{span}\{a_1\odot b_1,\ldots,a_k\odot b_k\},
+\qquad a_s,b_s\in D.
+```
+
+This test uses only the supplied directions and readings. For finite data it is a finite system of polynomial equations in the factors and a common readout matrix. With rational or algebraic input one can decide complex feasibility by ideal membership of one, using the Nullstellensatz. No fast general solver is claimed. Enumerating budgets through the number of quadratic monomials suffices after the existence test. Separate affordable tests need not be jointly purchasable. If only a function of the readings is required, specify its decoder and optimize for that function.
+
+**Why arbitrary register banks obey the test.** Restrict any output polynomial to one ray and take its coefficient of $t^2$. The result is its homogeneous quadratic part evaluated at the direction. For a multiplication of two earlier affine readouts the second component is
+
+```math
+(ab)_2=a_0 b_2+a_1 b_1+a_2 b_0.
+```
+
+Only the middle term can add a generator to the common quadratic span. Constants and higher-order cancellation therefore cannot defeat the bound. Conversely lift each pair of linear traces, multiply once and apply the common readout. This uses the existing CRT [shared quadratic normal form](../../../lean/CRT/Algebraic/Deformation/Lifting/QuadraticRank.lean). The extra step here is eliminating all unspecified output coefficients on the promised set. The same observer need not have the desired values off that set.
+
+For a finite experiment, more than $\max(2,2^k)$ distinct scales per direction suffice for the same feasibility decision at budget $k$. A product bank of size $k$ has degree at most $2^k$, so univariate interpolation forces the full ray identity. This sufficient count need not be minimal. At scales zero and one alone, $t^2=t$ permits a free linear readout. A jet constraint, exact agreement on a ray and agreement on arbitrary finite data must therefore be distinguished.
+
+### What does a curved input already supply?
+
+On the path $tv_j+t^2w_j$, prescribe a pointed observer with derivative $A$ on the whole input space. Require second output $T_j$ only through linear coordinates $P$, for instance a quotient by a nuisance subspace. Use the preceding test on the **residual**
+
+```math
+f_j=P(T_j-Aw_j).
+```
+
+This is an equivalence at every budget. Substitution into any output polynomial gives second coefficient $Aw_j+H(v_j)$ where $H$ is its quadratic part. Projecting this part is free. Conversely lift the residual output by a fixed linear section on the image of $P$, then add $A$ as the linear part. This preserves the product count and the prescribed derivative. There is no assumption of a split input or an injective velocity map.
+
+In the [observer change formula](#what-does-changing-the-observer-cost), use $v_j=Lx_j$ and $w_j=Q(x_j,x_j)$. Taking all velocities and quotienting by the tangent image tests normal corrections. Repeated visible directions must agree on residuals. In particular prescribing a quadratic correction that vanishes on the kernel alone misses mixed terms. For $(x,y)\mapsto x$, the correction $xy$ vanishes on the kernel but takes different values at $(1,0)$ and $(1,1)$. For independent visible directions any trace extends linearly by completing a basis. The joint price is then exactly $\dim R$. Use a basis of $R$ and one common second factor equal to one on each direction. Fewer products cannot span the rows. On coordinate axes this is the ordinary rank of the residual matrix. For example, with identity derivative and full output, requesting column $e_j$ on axis $j$ costs $n$ when $w_j=0$ and zero when $w_j=e_j$. The input carrying these second coefficients must itself be purchased or supplied.
+
+Restriction or repetition of directions preserves feasibility. Invertible linear input or output recoding preserves price by free substitution in both directions. For successive changes with derivatives $L,A$ and quadratic terms $Q,B$, the new term is $AQ+B(L,L)$. Replay the second bank on linear images of the inputs, keep the first bank and add the outputs. Costs add as an upper bound. A full intermediate jet suffices for composition. A quotient alone needs a decoder insensitive to the discarded coordinates. Dropping a nonzero second coordinate and then asking for that coordinate gives an immediate failure. A separately charged exact conversion instead uses [shared substitution](../../../lean/CRT/Algebraic/Observation/Transcript.lean) on the actual image.
+
+The jet construction leaves higher terms unconstrained. Squaring $t+t^2$ yields the requested second coefficient one but also a cubic and a quartic. In fact no polynomial in $t+t^2$ recovers $t^2$ exactly for every $t$, since zero and minus one have identical input. Even identical jets can hide the [power wire costs](#what-does-changing-the-observer-cost). None of the rank arguments controls worst-case error under fresh noise or says that an internal implementation respects a group action. Averaging several banks requires charging for their products. In particular an invariant corrected output need not have invariant factors.
+
+### When is the largest local budget enough?
+
+Suppose finitely many charts have linear block maps $P_c$ which fix the directions of chart $c$ and kill those of all other charts. Direct sums have this property. **A scalar global program costs exactly the maximum local price.** More generally a tuple fits $k$ precisely when each chart admits $k$ local product traces using the same output mixing matrix.
+
+To prove necessity, restrict one common dictionary. For sufficiency, write the first factor in slot $s$ on chart $c$ as $a_{cs}$. Use $\sum_c a_{cs}P_c$ as the global first factor and do the same for the second. All cross terms vanish on the promised union. Read out with the common matrix. For a scalar, absorb each local weight into its first factor and pad with zeros. For tuples the weights cannot generally be absorbed. On $n$ independent axes the local outputs $t^2 e_j$ each cost one product but jointly cost $n$ by the rank law. Returning the same fixed nonzero vector times $t^2$ everywhere costs one.
+
+The block hypothesis is stronger than pairwise trivial intersection. The four-line failure above shows why. Refining a cover without changing its union or revealing labels cannot change the single-program price. A [dispatched atlas](folding-and-sections.md#computational-atlases-and-charged-dispatch) can exploit labels only under its own permissions and must pay for selection and assembly. In an increasing family, a uniform local bound can coexist with escaping single-program costs. This is a separation of filtrations in the sense of [escape loci](escape-loci.md), without a claim about convergence in a new topology.
+
+### When observing pairs forces extra products
+
+For scalar data minimize the rank of a complex symmetric matrix $M$ subject to $v_j^T M v_j=2 f_j$. The price is half that minimum rounded up, or infinite if inconsistent. A product has symmetric polar rank at most two. Conversely a symmetric matrix of rank $d$ admits a congruence diagonalization into $d$ squares over the complex numbers, paired as in the opening example. This classical linear algebra argument uses transpose, not conjugate transpose.
+
+Measure the axes and $e_i+e_j$ for the edges of a loopless graph. Read half the sum of squares on each ray. These constraints say $M_{ii}=1$ and $M_{ij}=0$ on edges. Nonedges are free. More generally the pair reading minus the two axis readings specifies the corresponding off-diagonal entry. Every feasible quadratic completion also works on each entire measured coordinate plane. Hence strengthening the promise from rays to those planes leaves the price unchanged.
+
+A clique forces an identity minor. A proper coloring supplies a matrix with a one in each row at its color and zeros elsewhere. Its product with its transpose is feasible. More generally any assignment of bilinear unit vectors orthogonal on edges works. For the width $c$ window graph with $1\le c\le n$, join coordinates at positive distance below $c$. The first $c$ form a clique and residues modulo $c$ give a coloring. The exact global price is $\lceil c/2\rceil$. Each individual pair plane costs one. For $c=n$ this gives unbounded global price despite uniform local cost, full overlap agreement and an explicit global polynomial.
+
+**Clique size can underestimate.** One product fits exactly the bipartite graphs. If the factors have coordinate values $a_i,b_i$, then $2a_ib_i=1$. The edge equations imply $a_i/b_i=-a_j/b_j$. The sign of the first nonzero real or imaginary part two-colors the vertices. The converse follows from the coloring construction. A five-cycle therefore costs two despite having no triangle.
+
+**Coloring can overestimate.** The [reader control](observer-sharing.py) uses the standard four-dimensional Kochen–Specker parity construction (the 18-vector argument of Cabello, Estebaranz and García-Alcaine). Enumerate the 24 rays with entries zero or signed one, support size one, two or four, and first nonzero entry positive. Among their orthogonal tetrads the script extracts nine with each of eighteen rays used twice. Join vertices in each selected tetrad. Four colors would put each color in nine positions, impossible because each vertex appears twice. Yet normalizing the real vectors supplies a four-column code, and one tetrad forces rank four. Two products suffice where grouping by colors requires at least three. Joining $h$ copies with all cross edges gives a clique of size $4h$, a matching code in orthogonal blocks, and at least $5h$ colors. Thus the true price is $2h$ while the color prescription needs at least $\lceil5h/2\rceil$. This uses the parity obstruction as a design test, with no inference about physical observables.
+
+Run `python3 docs/mathematics/incidence/observer-sharing.py` from the repository root. The script checks exact integer orthogonality before normalization, binary incidence elimination, rational ranks and the adverse cases. It tests at most $\binom{24}{4}$ candidate tetrads and 32 binary and 243 ternary cycle labelings. These are offline computations. The window implementation needs linear many additions and no chart lookup. A dense rank computation on an $m$ by $n$ trace table uses $O(mn\min(m,n))$ field operations, separate from online products and from bit complexity.
+
 ## Sources and scope
 
 The [commission](https://github.com/barriecooper/computational-representation-theory/issues/331) credits the researcher's quantum $\mathfrak{sl}_2$ and $\mathfrak{sl}_3$ diagram work for the Yoneda approach. A Koszul comparison would additionally need a grading, a suitable degree-zero base, degree-one generators, quadratic relations and a proof of linear resolution exactness through the claimed degrees, including any terminal defect for almost-Koszulity. Splitting identities alone say nothing about that exactness.
