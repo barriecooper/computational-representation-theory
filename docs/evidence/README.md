@@ -1,5 +1,7 @@
 # Evidence index
 
+[Overlap budgets](../mathematics/incidence/probe-reconstruction.md#what-must-cross-an-overlap) · Run `python3 docs/mathematics/incidence/overlap.py` for the [exact rank and cycle checks](../mathematics/incidence/overlap.py). The [proof map](../../lean/statements/incidence.md#overlap-budgets) separates formal transport from the paper extension argument.
+
 [Filtered changes](../mathematics/incidence/probe-reconstruction.md#which-local-observers-can-share-one-program) · Run `python3 docs/mathematics/incidence/observer-sharing.py` for the [rank and parity controls](../mathematics/incidence/observer-sharing.py). [Proof boundaries](../../lean/statements/incidence.md#filtered-observer-changes) distinguish the Lean budget tests from the orthogonality certificate and its paper extension.
 
 [Observer changes](../mathematics/incidence/probe-reconstruction.md#what-does-changing-the-observer-cost) · Run `python3 docs/mathematics/incidence/observer-check.py`. The [exact controls](../mathematics/incidence/observer-check.py) check 125 symmetric normal differences on a two-dimensional source and four power chains, including tangent noise and collisions. The [proof map](../../lean/statements/incidence.md#changing-the-observer) separates finite controls from all-program and all-estimator bounds.

@@ -683,6 +683,80 @@ A clique forces an identity minor. A proper coloring supplies a matrix with a on
 
 Run `python3 docs/mathematics/incidence/observer-sharing.py` from the repository root. The script checks exact integer orthogonality before normalization, binary incidence elimination, rational ranks and the adverse cases. It tests at most $\binom{24}{4}$ candidate tetrads and 32 binary and 243 ternary cycle labelings. These are offline computations. The window implementation needs linear many additions and no chart lookup. A dense rank computation on an $m$ by $n$ trace table uses $O(mn\min(m,n))$ field operations, separate from online products and from bit complexity.
 
+## What must cross an overlap?
+
+Two inputs $x,y$ are shared. One chart adds $u$ and asks for $xu$. The other adds $v$ and asks for $yv$. Both answers vanish on the overlap. **Buy two products.** Replacing the second request by $xv$ reduces the bill to one, via $x(u+v)$. The local ranks and overlap matrices have stayed identical. What changed is which combinations of shared coordinates a private probe can detect.
+
+[Proof map and Lean reader](../../../lean/statements/incidence.md#overlap-budgets) · [Rational replay](overlap.py) · [Investigation](https://github.com/barriecooper/computational-representation-theory/issues/445)
+
+Use the [same register model](#read-the-joint-price-from-the-local-data) with a single scalar output. Each bag of coordinates $B_i$ supplies a complex symmetric matrix $A_i$. Check agreement on intersections first. Promise all scalar multiples of axes and within-bag pair sums, with reading $x^T A_i x/2$ in that bag. Transpose is bilinear throughout. The previous completion theorem prices every eligible program, even one with cancellations at high degree. A symmetric completion of rank $d$ costs $\lceil d/2\rceil$ products by diagonalization and pairing squares. Conversely $k$ products permit rank at most $2k$. This also prices the stronger promise of arbitrary inputs supported inside one bag. The rays give necessity and the synthesized quadratic agrees throughout each bag. No label, test of support, or charged dispatch is available.
+
+### The calculation for one common separator
+
+Assume a nonempty finite family covers the coordinates, with common part $S$ and otherwise disjoint bags. Read the separator rows of each bag and join them across columns, keeping shared columns once. Let $r_i$ be their rank inside bag $i$, $r$ their joined rank and $a_i$ the rank of the bag. Then the minimum completion rank and minimum product count are
+
+```math
+D=\max_i\{a_i+2(r-r_i)\},\qquad
+K=\max_i\{\lceil a_i/2\rceil+r-r_i\}.
+```
+
+Thus the maximum local price $L$ works exactly when every loss $r-r_i$ fits in $L-\lceil a_i/2\rceil$. The surcharge is $K-L$. Losing one relation consumes two dimensions, so a spare dimension from an odd local rank alone cannot cover it. An invertible separator gives $r_i=r=|S|$. Singular separators can also be free, as for the repeated probe above. Empty separators recover independent scalar sharing.
+
+**Lower bound.** Restrict all row vectors of a symmetric completion to the columns of one bag. Write $R$ for the rank of the bag rows before restriction. On the nested spans of separator, bag and all rows the dimensions lost are respectively $r-r_i$, $R-a_i$ and $\mathrm{rank}(M)-R$. The last identity uses transpose symmetry. Each loss is the dimension of intersection with the same kernel, so both larger spans lose at least $r-r_i$. Add their losses. This proof also applies to any measured bag and fully visible separator rows in a larger pattern.
+
+**Odd rank control.** Share $x$. Ask for $y^2/2$ on $(x,y)$ and $xz$ on $(x,z)$. The first bag has rank one and loses one relation. The second has rank two. The joint rank is three and the price rises from one to two. Now add $w^2/2$ to the second request on $(x,z,w)$. The same rank three suffices via $(y+w)^2/2+xz$. The larger local budget now absorbs the loss. A minimal vector realization of the first bag kills $x$. Even dimension two cannot keep it nonzero there. The global program must allow that bag a larger ambient space than its own optimum requires.
+
+### A tree criterion and the matching construction
+
+Order bags with a root first. Each later bag has an earlier parent containing every previously seen coordinate of the child. Use the following test at dimension $d$ (take $d=2k$ for a budget). Let $V_i$ be the formal coordinate space on bag $i$ and $N_i=\ker A_i$. Choose **one** subspace $K_i$ per bag with
+
+```math
+K_i\subseteq N_i,\qquad
+a_i+2(\dim N_i-\dim K_i)\le d.
+```
+
+On every parent edge require equal inverse images of the two chosen spaces under the coordinate inclusions of the separator. These conditions are necessary and sufficient. A bottom-up implementation sends the set of possible inverse images to the parent. Retain a local choice only if its restriction belongs to every child message, then project the surviving choices to the parent separator. A leaf has only the local test. Induction identifies survivors with extendible choices on that subtree. At the root test nonemptiness and backtrack for witnesses. The sets can be infinite.
+
+**Why these states?** Factor a completion of rank at most $d$ as the Gram matrix of vectors in $\mathbb C^d$ with the standard dot pairing, using congruence diagonalization and padding. On each bag the map taking formal coordinates to vectors has actual kernel $K_i$. Its image has a regular part of dimension $a_i$ and radical dimension $t=\dim N_i-\dim K_i$. After removing the regular part, that radical lies in its own orthogonal complement, forcing $2t\le d-a_i$. Conversely the quotient by any permitted kernel embeds with precisely this cost. Take an orthonormal basis for its regular part and use disjoint pairs of remaining standard vectors $e+if$ for its radical basis. Their span is totally isotropic. All nonzero diagonal coefficients can be normalized over the complex numbers.
+
+**Fixed witnesses.** On a separator equal kernels make the assignment of corresponding vectors a well-defined bijection of spans. Equal Grams make it an isometry. Gram equality alone fails even for $0$ versus $(1,i)$ in a plane. Padding the two fixed lists never repairs that failure. Rechoosing a realization can.
+
+Here is the isometry extension argument (the symmetric bilinear case of Witt's lemma). Choose an orthonormal regular basis and radical basis $u_j$ in the first span and transport both by the specified map. In each ambient regular complement choose partners $v_j$ with $\langle u_i,v_j\rangle=\delta_{ij}$, possible by independence and nonsingularity. Replace each partner by
+
+```math
+v_j-\tfrac12\sum_l \langle v_l,v_j\rangle u_l .
+```
+
+The partners now pair to zero with one another and retain their dual pairings. The enlarged spaces are nonsingular with identical basis Grams. Complete both by orthonormal bases of their nonsingular complements. The resulting ambient orthogonal map extends the specified map even for a degenerate separator. Compose each child alignment with the parent's frame. Running intersection ensures consistency on all earlier entries, proving sufficiency. Conversely global vectors supply compatible states. This argument uses classical form theory. The budget decision comes from combining its state constraints with the shared program test.
+
+**Finish the common-separator formula.** Inside the formal space on $S$, let $T_i=N_i\cap V_S$ and $T=\bigcap_i T_i$. Their codimensions are $r_i$ and $r$. Choose a complement of $T_i$ in $N_i$ and add $T$ to that complement to form $K_i$. These choices all restrict to $T$ and retain exactly $r-r_i$ radical dimensions. The tree construction realizes them at $D$. This gives synthesis using only local linear algebra, including when some probes vanish.
+
+**Where parent transport stops.** On the five-cycle of edge bags with identity edge Grams, every edge has a plane realization with trivial kernel. Each adjacent match is possible. In a plane the next unit vector must lie on the unique perpendicular line, forcing alternation and contradicting the closing edge. Three coordinate directions suffice by coloring the cycle. A coordinate disappearing and returning invalidates the induction. See the [checked cycle price](../../../lean/statements/incidence.md#filtered-observer-changes).
+
+### Different separators can encode an entire completion problem
+
+Take a central bag on $S$ with zero form. For each private coordinate $z_j$ use a leaf meeting the center on a subset $S_j$, asking for $z_j\sum_{i\in S_j} b_{ij} x_i$. Every leaf fits one product. Form the rectangular table with entries $b_{ij}$ on these subsets, leaving all other cells free. **The price is its minimum completion rank.** Equivalently, find the smallest space $W$ of linear forms on the hub whose restrictions contain every requested column on its own subset. Once $W$ is fixed these are independent linear systems. A basis and coefficient vectors constitute a certificate.
+
+Indeed, any symmetric completion has shape
+
+```math
+\begin{pmatrix}0&B\\ B^T&C\end{pmatrix}.
+```
+
+Its hub rows have rank $\mathrm{rank}(B)$ and restrict to zero on the hub. The nested loss argument forces at least twice this rank globally, whatever private block $C$ is chosen. Conversely take $C=0$. A factorization $B=UV^T$ gives one product per column pair by multiplying the corresponding linear forms on $x$ and $z$ and summing. The column span is the certificate $W$. Lean pads the table with zero columns on the hub and records cross entries in the hub-to-private orientation only. No unspecified cross entry has to be zero.
+
+With full visibility this gives an ordinary rank computation. Use one probe per hub axis, with the identity table. Then $n$ products are necessary and sufficient, a gap of $n-1$ for positive $n$. Keep every probe pointed along the first axis instead and a single product works. Both designs have identical bag dimensions, local ranks and separator Grams. If the readout can be designed, sharing a low-dimensional space of forms saves products. If all independent readings are required, rearranging the bank cannot save them.
+
+**A conflict despite running intersection.** Let each leaf read two hub coordinates $i,j$ with coefficients $(1,s)$, $s\ne0$. A one-dimensional $W$ requires a generator with $w_j=s w_i$ and both entries nonzero. Thus multiply gains along each cycle, inverting on reverse traversal. Price one for a nonempty edge family is equivalent to every cycle product being one. Necessity follows by cancellation. For sufficiency propagate from a nonzero root on each component, then scale per column. When this fails, two products always work. Label the vertices by distinct scalars and interpolate each pair of readings by an affine function of that label. The constant and label vectors span a common space.
+
+For three hub coordinates take gains $1,1,-1$ around a triangle. The **bag tree is a star**. The cycle lives among constraints on the center. Any two leaves fit one product together. In ambient dimension two each leaf forces its unique separator relation, since its rank already fills the plane. The center could meet each such condition separately by mapping to an isotropic line. No single kernel meets all three. The interpolation construction gives price two. This distinguishes simultaneous choice from the failure of running intersection above.
+
+**Change the observer.** On paths with first and second coefficients $v_j,w_j$, prescribe derivative $L$ and test one quotient coordinate $P$ of the second coefficient $y_j$. Apply the table test to $P(y_j-Lw_j)$ when those residuals are the hub readings on the indicated directions. For example let $L$ copy the first input into the first of two output coordinates and vanish in the second. Let $P$ select the first, and choose $w_j$ with first entry equal to the negative of the matched-probe reading on direction $v_j$. Requiring zero second output in the selected coordinate now costs $n$ products despite the constant target. Setting all curvatures to zero makes that target free. This prices the prescribed jet only. The tuple problem still requires common readout coefficients.
+
+Deleting tests can only lower or preserve price. Splitting bags while retaining the same measured pairs preserves it, even if the new cover loses the tree property. Adding cross readings can obstruct a previously feasible space. Offline, elimination computes the common-separator formula and checks a proposed basis by solving for each leaf. For a general mask even these tree instances contain arbitrary rectangular rank completion. One can impose vanishing minors on unknown entries, without any efficiency claim. Online only register products count.
+
+Run the [exact replay](overlap.py) with Python 3. It compares a supplied completion with the bound from measured entries, checks identity probes through size nine and tests all 729 absent or signed edge patterns on four vertices. Exhaustive sign assignments and products on even subgraphs agree. One empty pattern costs zero, 392 cost one and 336 cost two. Rational interpolation checks the two-product construction. These finite controls do not certify general complexity or floating-point stability.
+
 ## Sources and scope
 
 The [commission](https://github.com/barriecooper/computational-representation-theory/issues/331) credits the researcher's quantum $\mathfrak{sl}_2$ and $\mathfrak{sl}_3$ diagram work for the Yoneda approach. A Koszul comparison would additionally need a grading, a suitable degree-zero base, degree-one generators, quadratic relations and a proof of linear resolution exactness through the claimed degrees, including any terminal defect for almost-Koszulity. Splitting identities alone say nothing about that exactness.
