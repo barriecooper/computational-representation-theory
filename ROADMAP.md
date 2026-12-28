@@ -2,9 +2,11 @@
 
 ## Current priority
 
-After [acceptance of #446](https://github.com/barriecooper/computational-representation-theory/issues/445#issuecomment-8147766476), [Issue #448](https://github.com/barriecooper/computational-representation-theory/issues/448) investigates [how much leakage sharing tolerates](docs/mathematics/incidence/probe-reconstruction.md#how-much-leakage-can-sharing-tolerate). Other strands remain inactive.
+After [acceptance of #449](https://github.com/barriecooper/computational-representation-theory/issues/448#issuecomment-8155168895), [Issue #450](https://github.com/barriecooper/computational-representation-theory/issues/450) investigates [where instability goes when sharing products](docs/mathematics/incidence/probe-reconstruction.md#where-does-instability-go-when-we-save-products) under independent response limits. Other strands remain inactive.
 
 ## Recent results
+
+[Stable sharing](docs/mathematics/incidence/probe-reconstruction.md#how-much-leakage-can-sharing-tolerate) prices hidden leakage and tests the decision with finite phase readings.
 
 [Overlapping charts](docs/mathematics/incidence/probe-reconstruction.md#what-must-cross-an-overlap) can require extra products even when all shared outputs agree.
 

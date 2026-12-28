@@ -1124,6 +1124,45 @@ python3 docs/mathematics/incidence/robust-check.py
 
 Expect `(111, 666, true, true)`. The arithmetic checks the two dual totals. The imported proofs supply the bounds and attainability.
 
+## Independent response caps
+
+[Derivation and binary decision](../../docs/mathematics/incidence/probe-reconstruction.md#where-does-instability-go-when-we-save-products) · [Dot's lead and reviewer control](https://github.com/barriecooper/computational-representation-theory/issues/450#issuecomment-8156145274) · [Independent replay](../../docs/mathematics/incidence/redistribution.py)
+
+The new declarations are in `Incidence.Pure` and `Incidence.BinaryMeter`. Lean uses equal port sizes in the block interface. A cap is on a polar entry, so a diagonal cap is twice the corresponding square coefficient limit.
+
+| Result | Proof boundary |
+| --- | --- |
+| Actual scalar programs | [PureCaps](../CRT/Algebraic/Observation/PureCaps.lean) `ofProgram`, `bank`, `scale`, `move`, `invariant`, `free`, `zeroCap`, `guard`. Lean checks necessity for arbitrary degrees and homogeneous synthesis. The guarded powered inequality uses [SoftHub](../CRT/Algebraic/Observation/SoftHub.lean). Port exchange, compact attainment and the common kernel minimization are paper arguments. |
+| Euclidean price | [PairedObstruction](../CRT/Algebraic/Observation/PairedObstruction.lean) `pairedLower` and [PairedAssembly](../CRT/Algebraic/Observation/PairedAssembly.lean) `pairedPrice` check the complete positive decreasing diagonal case, allowing ties, with squared Euclidean norms. With zero-based indices, paired indices sum to twice the budget minus one. Rectangular SVD, compression, padding, the Frobenius theorem and norm comparisons are on paper. |
+| Fixed wires | [Saturated](../CRT/Algebraic/Observation/Saturated.lean) `forced`, `volume`, `identityLower`, `prefixLower`. [FlatInverse](../CRT/Algebraic/Observation/FlatInverse.lean) `identityPrice` checks the Fourier optimum at positive size twice the budget. The repeated-group extension is on paper. [PrefixPrice](../CRT/Algebraic/Observation/PrefixPrice.lean) `prefixPrice` checks necessity and sufficiency at reverse cap $\varepsilon+2$ when $0\le\varepsilon(\varepsilon+2)\le1$ and $\varepsilon\ge0$. |
+| Measured application | [BinaryMeter](../CRT/Algebraic/Observation/BinaryMeter.lean) `response`, `calibrated`, `reads`, `purchase`, `switch`, `buyTwo` use [binaryWitness_output](../CRT/Algebraic/Deformation/Results/Minimal.lean) and [rayRead](../CRT/Algebraic/Observation/PhaseReadout.lean). [RawPort](../CRT/Algebraic/Observation/RawPort.lean) `peak` and `attain` check the doubled private pulse at equality. Circuit costs per survey, noise propagation from `weightError`, simultaneous input bounds and clipping calculations are on paper. |
+
+Paste into Lean to run the two tariff decisions and the adverse raw test.
+
+```lean
+import CRT.Algebraic.Observation.PairedAssembly
+import CRT.Algebraic.Observation.PrefixPrice
+import CRT.Algebraic.Observation.RawPort
+open Incidence Incidence.BinaryMeter Incidence.ProjectiveProductPrograms
+
+#check Incidence.Pure.pairedPrice
+#check Incidence.Pure.prefixPrice
+#check peak
+
+example : ∃ p : TupleProgram 4 1 Unit, Pass 5 (1/2) 1 p :=
+  (switch (by norm_num)).mpr (by norm_num)
+
+example : (∃ p : TupleProgram 4 2 Unit, Pass 5 (1/4) 1 p) ∧
+    ∀ k < 2, ∀ p : TupleProgram 4 k Unit, ¬ Pass 5 (1/4) 1 p :=
+  buyTwo (by norm_num) (by norm_num) (by norm_num)
+
+example : ¬ ∃ p : TupleProgram 4 1 Unit, Pass 5 (1/4) 2 p ∧
+    ∀ s : Fin 5, ‖MvPolynomial.eval (Radial.phase s • doublePulse) (p.output ())‖ ≤ 2 := by
+  rintro ⟨p,v,r⟩
+  have := peak (by norm_num) (by norm_num) p v r
+  norm_num at this
+```
+
 ## Stable sharing
 
 [Worked decision and proof](../../docs/mathematics/incidence/probe-reconstruction.md#how-much-leakage-can-sharing-tolerate) · [Issue #448](https://github.com/barriecooper/computational-representation-theory/issues/448)
@@ -1139,7 +1178,7 @@ Expect `(111, 666, true, true)`. The arithmetic checks the two dual totals. The 
 | Raw samples | [PhaseReadout](../CRT/Algebraic/Observation/PhaseReadout.lean) `recover`, `contrast`, `aliasTwo`, `weightError` and `rayRead` reuse [root sums](../CRT/Algebraic/Deformation/Lifting/TruncatedMultiplication.lean) and [rays](../CRT/Algebraic/Observation/RadialObserver.lean). |
 | Observable decisions | [Leakage](../CRT/Algebraic/Observation/Leakage.lean) `measured`, `leakageLower`, `leakageUpper` and `calibration`. Exact hub and diagonal contrasts, one forbidden axis at a time. [SurveyDecision](../CRT/Algebraic/Observation/SurveyDecision.lean) `decision` compares budgets on a common grid. |
 | Relaxed hub | [SoftHub](../CRT/Algebraic/Observation/SoftHub.lean) `softPrice` for arbitrary private response and `guarded` for a private cap. Both concern quadratic coefficients. |
-| Interpretation | Power-law statements follow on paper by substituting the parameter in the checked bounds. Reading counts, the two-phase alternative and compactness comparison are paper arguments. The [rational replay](../../docs/mathematics/incidence/stable-sharing.py) tests the predictions independently. No sharp slot-height or independent-cap law is claimed. |
+| Interpretation | Power-law statements follow on paper by substituting the parameter in the checked bounds. Reading counts, the two-phase alternative and compactness comparison are paper arguments. The [rational replay](../../docs/mathematics/incidence/stable-sharing.py) tests the predictions independently. See [independent caps](#independent-response-caps) for the extension. Slot heights are separate. |
 
 Paste this into Lean. The two-product bank faces the same phase count as every cheaper rival.
 

@@ -3,6 +3,12 @@ module
 public import CRT.Algebraic.Deformation.SlotForms
 public import CRT.Algebraic.Programs.FilteredSpans
 
+/-!
+# Two minimal binary networks and their first variations
+
+The marked readouts agree, while their available register variations differ.
+-/
+
 @[expose] public section
 
 namespace Incidence.ProductWitnessTangent
@@ -11,13 +17,16 @@ open MvPolynomial
 open MELMultivariateArithmetic MELMultivariateFiltration ProjectiveProductPrograms
 open scoped BigOperators
 
+/-- Multiply the first input by itself or by the sum of the inputs. -/
 noncomputable def firstGate (mixed : Bool) : Program 2 1 :=
   Program.empty.push (inputForm 0 0) (if mixed then inputForm 0 0 + inputForm 0 1 else inputForm 0 0)
 
+/-- Two products with a common second readout and an optional first-readout subtraction. -/
 noncomputable def binaryWitness (mixed : Bool) : TupleProgram 2 2 (Fin 2) :=
   ⟨(firstGate mixed).push (inputForm 1 0) (inputForm 1 1),
     ![if mixed then registerForm 1 - registerForm 0 else registerForm 1, registerForm 0]⟩
 
+/-- Both marked networks return the same square and cross term. -/
 theorem binaryWitness_output (mixed : Bool) :
     (binaryWitness mixed).output = fun i => X 0 * X i := by
   funext i
