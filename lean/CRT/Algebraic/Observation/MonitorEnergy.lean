@@ -33,7 +33,8 @@ def quarter (k : ℕ) : Sq (k+k) :=
   reindex finSumFinEquiv finSumFinEquiv
     (fromBlocks (0 : Sq k) (1 : Sq k) (-1 : Sq k) (0 : Sq k))
 
-private theorem quarter_apply (x : Fin (k+k) → ℂ) (i : Fin k ⊕ Fin k) :
+/-- The signed harness evaluated on a specified coordinate. -/
+theorem quarter_apply (x : Fin (k+k) → ℂ) (i : Fin k ⊕ Fin k) :
     (quarter k *ᵥ x) (finSumFinEquiv i) =
       Sum.elim (fun j => x (finSumFinEquiv (Sum.inr j)))
         (fun j => -x (finSumFinEquiv (Sum.inl j))) i := by

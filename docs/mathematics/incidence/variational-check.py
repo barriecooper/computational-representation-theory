@@ -1,6 +1,6 @@
 """Run python3 variational-check.py with SymPy and NumPy.
 
-All checks through monitor() are exact. The seeded complex128 trials test
+All checks through upgrade() are exact. The seeded complex128 trials test
 the spectral argument numerically at tolerance 1e-8. Run without -O.
 """
 from itertools import combinations, permutations
@@ -103,6 +103,34 @@ def monitor():
     print('monitor cap 3 rejects 6 and 18/5, admits 14/5 and 2')
 
 
+def upgrade():
+    for m in range(1, 7):
+        # Compute the *whole* kernel, with independent nullspace coordinates.
+        o, u, i = zeros(m), eye(m), eye(2*m)
+        a = polar(o, u, u)
+        d = polar(o, u, o)
+        j = o.row_join(u).col_join((-u).row_join(o))
+        full = polar(a, i, d)
+        z = Matrix.hstack(*full.nullspace())
+        assert full.rank() == 3*m and z.cols == m
+        assert (-j).row_join(i)*z == zeros(2*m, m)
+        gram = z.H*z
+        response = j.row_join(i)*z
+        assert response.H*response == 2*gram
+        # Removing one diagonal correction leaves a larger kernel with
+        # a conjugate pair. The midpoint is then unavoidable.
+        a[m, m] = 0
+        loose = polar(a, i, d)
+        assert loose.rank() == 3*m-1
+        x = i[:, 0] + (1+I)*i[:, m]
+        y = j*x.conjugate()
+        pair = Matrix.hstack(x, y).col_join(-a*Matrix.hstack(x, y))
+        assert loose*pair == zeros(4*m, 2)
+        plus, minus = j.row_join(i)*pair, (-j).row_join(i)*pair
+        assert (plus.H*plus-minus.H*minus).trace().expand() == 0
+    print('6 fixed-wire upgrades, entire low kernel and failed larger kernel')
+
+
 def spectral():
     rng = np.random.default_rng(452)
     tol = 1e-8
@@ -147,4 +175,5 @@ if __name__ == '__main__':
     coupling([6, 5, 4, 3, 2, 1], 5)
     conservation()
     monitor()
+    upgrade()
     spectral()

@@ -266,6 +266,8 @@ public import CRT.Algebraic.Observation.MonitorAdapter
 public import CRT.Algebraic.Observation.MonitorBank
 public import CRT.Algebraic.Observation.MonitorEnergy
 public import CRT.Algebraic.Observation.MonitorTrace
+public import CRT.Algebraic.Observation.MonitorPairs
+public import CRT.Algebraic.Observation.MonitorUpgrade
 public import CRT.Algebraic.Observation.SchattenPrice
 public import CRT.Algebraic.Observation.SpectralTransfer
 public import CRT.Algebraic.Observation.TwoFlags
