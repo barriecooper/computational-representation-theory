@@ -2,9 +2,11 @@
 
 ## Current priority
 
-After [acceptance of #438](https://github.com/barriecooper/computational-representation-theory/issues/437#issuecomment-8138418020), [Issue #439](https://github.com/barriecooper/computational-representation-theory/issues/439) asks [when symmetry removes quadratic contamination](docs/mathematics/incidence/probe-reconstruction.md#can-symmetry-replace-a-reverse-step) at equal scalar cost. Other strands remain inactive.
+Following [acceptance of #440](https://github.com/barriecooper/computational-representation-theory/issues/439#issuecomment-8139134314), [Issue #441](https://github.com/barriecooper/computational-representation-theory/issues/441) asks [what changing the observer costs](docs/mathematics/incidence/probe-reconstruction.md#what-does-changing-the-observer-cost). Compare the mixed normal restriction with the charge for exact recovery. Other strands remain inactive.
 
 ## Recent results
+
+After [acceptance of #438](https://github.com/barriecooper/computational-representation-theory/issues/437#issuecomment-8138418020), [Issue #439](https://github.com/barriecooper/computational-representation-theory/issues/439) asks [when symmetry removes quadratic contamination](docs/mathematics/incidence/probe-reconstruction.md#can-symmetry-replace-a-reverse-step) at equal scalar cost.
 
 [The curvature price](docs/mathematics/incidence/witness-coefficient-tangents.md#what-does-unknown-curvature-cost) distinguishes paired and odd purchases in a marked two-product family.
 
