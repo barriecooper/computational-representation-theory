@@ -229,6 +229,12 @@ public import CRT.Algebraic.Observation.Stationary
 public import CRT.Algebraic.Observation.EightPrices
 public import CRT.Algebraic.Observation.EightOptimum
 public import CRT.Algebraic.Observation.JetSeparation
+public import CRT.Algebraic.Observation.ObserverChange
+public import CRT.Algebraic.Observation.ObserverSymmetry
+public import CRT.Algebraic.Observation.Transcript
+public import CRT.Algebraic.Observation.PowerWire
+public import CRT.Algebraic.Observation.WireNoise
+public import CRT.Algebraic.Observation.AlignedWire
 public import CRT.Algebraic.Observation.PhaseRisk
 public import CRT.Algebraic.Observation.PhaseFloor
 public import CRT.Algebraic.Observation.PhaseGap

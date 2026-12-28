@@ -1124,6 +1124,29 @@ python3 docs/mathematics/incidence/robust-check.py
 
 Expect `(111, 666, true, true)`. The arithmetic checks the two dual totals. The imported proofs supply the bounds and attainability.
 
+## Changing the observer
+
+[Mixed restriction and wire prices](../../docs/mathematics/incidence/probe-reconstruction.md#what-does-changing-the-observer-cost) · [Exact replay](../../docs/mathematics/incidence/observer-check.py)
+
+| Claim | Verification scope |
+| --- | --- |
+| Composition and normal ambiguity | Lean [ObserverChange](../CRT/Algebraic/Observation/ObserverChange.lean) `Jet.change_assoc`, `normalChange`, `normalClass`, `flatten`, `mixedObstruction`. Apply the criterion to the difference of two symmetric coefficients. Formal inverses, geometric transport and the mixed example are on paper. |
+| Finite actions | Lean [ObserverSymmetry](../CRT/Algebraic/Observation/ObserverSymmetry.lean) `symmetricExtension` averages a linear splitting. Residual representation decomposition on paper. |
+| Which tests suffice? | Lean [Transcript](../CRT/Algebraic/Observation/Transcript.lean) `factor`, `thresholds`, `sumPurchase` and `transport`. Each conversion supplies one shared tuple. Atlas conditions and combined tariffs on paper. |
+| Exact separation | Lean [PowerWire](../CRT/Algebraic/Observation/PowerWire.lean) `flatLower`, `separation`, `shearPrice`, `supplyPrice` count shared products with free affine operations on the promised image. [AlignedWire](../CRT/Algebraic/Observation/AlignedWire.lean) `fixedJetPrice` fixes the first three coefficients while proving the unbounded minimum. |
+| Noise | Lean [WireNoise](../CRT/Algebraic/Observation/WireNoise.lean) `centred` and `tangentPrice` for coefficients and arbitrary estimators of the tangent signal. Shrinking domains, transported noise and full nonlinear risks on paper. |
+
+```lean
+import CRT.Algebraic.Observation.ObserverSymmetry
+import CRT.Algebraic.Observation.AlignedWire
+#check Incidence.Jet.normalClass
+#check Incidence.Jet.symmetricExtension
+#check Incidence.Transcript.transport
+#check Incidence.Transcript.separation
+#check Incidence.Transcript.tangentPrice
+#check Incidence.Transcript.fixedJetPrice
+```
+
 ## Equivariant jet experiments
 
 [Derivation and purchases](../../docs/mathematics/incidence/probe-reconstruction.md#can-symmetry-replace-a-reverse-step) · [Independent arithmetic](../../docs/mathematics/incidence/phase-check.py)

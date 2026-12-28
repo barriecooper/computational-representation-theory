@@ -517,6 +517,101 @@ For the opening example let $H=3-\sum t_i^2$. If $H\ge1/4$ use $d=0$. Otherwise 
 
 Run `python3 phase-check.py` here for [exact rational controls](phase-check.py). The script computes in the cubic-root field, evaluates both opposite gate arrays for losing lists and tests saturating noise for winning ones. Six of 27 ordered forward triples and twelve of 216 signed triples win. This finite replay includes short steps and two full orbits. Checking one list with supplied phases and applying the row each take linear arithmetic in the list length. The control enumerates only the displayed bounded grids. See the [theorem and proof status table](../../../lean/statements/incidence.md#equivariant-jet-experiments).
 
+## What does changing the observer cost?
+
+Suppose the target is $x^8$ on the complex line. A supplier offers either $(x,0)$ or $(x,x^8)$. Both reveal $x$. With free affine operations and a charge of one for each shared binary product, the second saves **exactly three products** in decoding. Buy the upgrade for two extra units if products and purchases use the same currency. If you must manufacture the extra wire yourself, those three products reappear.
+
+There is also a geometric difference. Near one, centre both coordinates and subtract eight times the first from the second in the graph presentation. Its first derivative now agrees with the padded line, but the second coordinate starts with $28h^2$. Which part of such a quadratic signal can a change of observer erase?
+
+### The mixed restriction
+
+Use the [half-Hessian convention](#what-survives-a-change-of-path). Work at zero in finite-dimensional complex spaces. Write a pointed observer from $W$ to $Y$ as $(L,Q)$ and the next from $Y$ to $Z$ as $(A,B)$, recording the derivative and a symmetric bilinear coefficient. Substitution through degree two gives
+
+```math
+(A,B)\circ(L,Q)=(AL,AQ+B(L,L)).
+```
+
+Here $B(L,L)(v,w)=B(Lv,Lw)$. The identity is $(I,0)$. With a third pair $(C,D)$ either grouping gives $CAL$ and $CAQ+CB(L,L)+D(AL,AL)$. For a path with coefficients $v,a$, the new second coefficient is $ALa+AQ(v,v)+B(Lv,Lv)$. Passing to $Z/\mathrm{im}(AL)$ removes the first term. The induced **linear** map from $Y/\mathrm{im}(L)$ sends $[y]$ to $[Ay]$. The correction $[B(Lv,Lv)]$ has to be added separately. A lossy $A$ can kill a normal direction and enlarge the velocity kernel. For example, projecting $(x,xy)$ to the first coordinate deletes the entire second component.
+
+Fix $L$, put $K=\ker L$ and $N=Y/\mathrm{im}(L)$, and denote the quotient by $\pi$. Allow all target second jets $(I,B)$. Two normal coefficients are equivalent **exactly when they agree on $K\times W$**. Indeed, for $F=Q_2-Q_1$ the equation is
+
+```math
+\pi F(v,w)=\pi B(Lv,Lw).
+```
+
+Necessity follows by setting $Lv=0$. Conversely choose a linear $R:Y\to W$ with $LRL=L$ by splitting onto the image and extending. Replace $v$ by $RLv$, then $w$ by $RLw$. Both differences belong to $K$, so symmetry and the assumed restriction preserve the left side. Take $B(u,z)=F(Ru,Rz)$. This also works for data given only in $N$ by first choosing a linear section of $\pi$. The classification concerns normal coefficients. Equality of the full coefficients would require the same test before applying $\pi$.
+
+For a finite group with $L,Q_i$ intertwining, replace $R$ by the mean of $\rho_W(g)R\rho_Y(g^{-1})$. Each summand still splits the image. Reindexing gives equivariance, so the same criterion works with an equivariant correction. With a group-stable complement $W=K\oplus V$, the residual space is
+
+```math
+\mathrm{Hom}_G(\mathrm{Sym}^2 K,N)\oplus
+\mathrm{Hom}_G(K\otimes V,N).
+```
+
+Indeed the restriction gives these two blocks. Reflect the mixed block by symmetry and set the remaining block to zero to extend any pair. Thus disjoint irreducible supports of both source blocks from $N$ suffice for vanishing. The splitting is a choice, the restriction itself is canonical. As in the [copy test](#which-copies-must-be-observed), shared types only allow a map. Actual coefficients decide it.
+
+* For injective $L$, choose $B=-Q(R,R)$ to cancel even the full coefficient.
+* For $(x,y)\mapsto(x,xy)$, the kernel is the second axis. All its squares vanish, but the normal value at $(e_2,e_1)$ is $1/2$ in the second coordinate. The obstruction survives.
+* For an invertible target derivative $A$, first identify the two normal spaces via $A$. The same test applies after that identification. If $L$ is held literally fixed and derivatives may vary, also take orbits under the induced action of $AL=L$. A source change $(P,D)$ gives $(LP,LD+Q(P,P))$. For invertible $P$ it transports the restriction by $P$ and the acceleration term drops out. This is also why time reparametrization with unit derivative leaves the old normal class unchanged.
+
+The formal inverse of $(A,B)$ is $(A^{-1},-A^{-1}B(A^{-1},A^{-1}))$. The polynomial representative is locally invertible by the inverse function theorem. A global polynomial inverse need not exist, as $z+z^2$ on the line shows. Reimposing flat geometry in the new coordinates changes the experiment. If instead the ambient connection and metric are transported, the covariant acceleration transforms by $A$ alone. In new coordinates the transported connection at the point contributes $-2B(v,v)$ on the pair $Av,Av$, cancelling the second derivative of the coordinate change. A fixed noise ball also needs its own transport. The [phase comparison](#can-symmetry-replace-a-reverse-step) held its channels, nuisance ties and noise convention fixed throughout.
+
+### Three thresholds for a target
+
+For nested sets of individually affordable tests $T_b$, write $x\sim_b y$ when every such test agrees. Larger budgets refine the partition and induce surjections onto earlier quotients.
+
+1. **Determination.** The target $f$ is constant on these classes. Equivalently it factors through the image of the full observation. Define the factor using any representative. Equality on fibres makes the choice immaterial.
+2. **Acquisition.** One jointly affordable transcript determines $f$. If each coordinate belongs to $T_b$, this implies determination at $b$ and above.
+3. **Charged return.** A bought transcript admits an allowed decoder. Keep purchase and decoder budgets separate, or specify their exchange rate before adding them.
+
+For $d\ge1$ independent complex coordinates priced one each, take no informative test for free and only the individual coordinates as primitive tests. The whole family determines the sum at one. A joint transcript needs all $d$ since changing any omitted coordinate alone changes the sum. Free affine readout then suffices. Offering the sum itself at one leaves the generated algebra unchanged and cuts joint acquisition to one. With either catalogue the all-tests quotient at one is already equality.
+
+Let $D_o(f)$ be the least number of products to compute $f$ from supplied $o$, infinite if impossible. If $p$ can be jointly produced from $o$ for $a$ products, and conversely for $b$, then
+
+```math
+D_o(f)\le a+D_p(f),\qquad D_p(f)\le b+D_o(f).
+```
+
+Append the second program to the first and substitute the available affine outputs. Each stored product stays available. The conversion is paid once across the tuple. Further sharing can make either inequality strict. Correctness is required only on the attainable inputs. This is the [polynomial transport](../../../lean/statements/incidence.md#polynomial-transport-and-blow-up-charts) argument with promises. It gives bounds for intrinsic minima using actual witnesses, without equating a stored implementation with a minimum. The [interface quotient](feedback.md#how-much-must-a-receiver-remember) likewise separates visible distinctions from their price. Here no evolution or coherent choice of future representatives is assumed.
+
+### A sharp power family
+
+Set $m\ge1$, $n=2^m$, $p(x)=x^n$. The observations $o(x)=(x,0)$ and $g(x)=(x,p(x))$ generate the same polynomial algebra since both include $x$. The global shears $H_c(x,y)=(x,y+cp(x))$ have inverse $H_{-c}$ and $H_1o=g$. Near $x=1+h$ the aligned second wire is
+
+```math
+(1+h)^n-1-nh=\binom n2 h^2+O(h^3).
+```
+
+Subtracting this exact polynomial in $h$ is itself a global shear tangent to the identity. Indeed dividing the aligned wire by $\binom n2$ gives the **same second jet for every m**, while the exact product cost below is unbounded. The affine alignment and nonzero scaling are reversible for free in this tariff. They need not preserve a Euclidean noise ball.
+
+Use finite straight-line programs with arbitrary complex constants, free affine operations and unlimited reuse of earlier products. Count each binary product in the shared bank once. No division by inputs, branching, tables, free nonlinear preprocessing or approximations. This is a per-instance exact arithmetic count. Coefficient encoding, precision, uniform generation and parallel depth are separate questions.
+
+After $k$ products all affine readouts have total degree at most $2^k$ by induction. If any such decoder works on $o$, precompose with the free padding $(z,w)\mapsto(z,0)$. Its output equals $z^n$ on the whole complex plane, hence as a polynomial. Thus $k\ge m$. Repeated squaring attains equality, using the same register twice at each stage. Projection from $g$ costs zero. Every nontrivial global shear costs exactly $m$ as well, by restricting its second output to $y=0$ and scaling back. On the promise alone, erasing the second wire costs zero. Producing $g$ from $o$ costs $m$ since projection after production would decode the target.
+
+For example price either marked pair as a single purchase at one, with no free informative tests. In both catalogues determination and acquisition cost one. With unit product charge the total return costs are $1+m$ and one. If the graph costs an extra $a$ instead, choose the upgrade for $a\lt m$, tie at equality, and compute locally above it. Charging its actual production removes the decoding saving. The shear example and the sum example thus separate different thresholds.
+
+On a [computational atlas](folding-and-sections.md#what-a-local-price-buys) these inequalities apply on each domain with a common promised state and usable local conversion. A global tariff must also account for locating the domain, failed tests, transition data and dispatch. Gluing a single decoder requires compatible outputs on overlaps and an allowed assembly procedure. Uniform bounds on the required witnesses and any accuracy losses must be proved before comparing filtrations across a family.
+
+### Which noise is being priced?
+
+Fix a complex Euclidean ball of radius $\epsilon\gt0$ and absolute target error. If noise is added to $o(x)$ and the entire observation is pushed through $H_1$, the feasible sets are exactly $H_1(o(x)+\mathrm{Ball}_\epsilon)$. Inverting the shear recovers the old experiment pointwise. Both unrestricted minimax risks agree. In particular $x=1\pm\epsilon$ can give the same reading $(1,0)$ before and $(1,1)$ after transport. Half their target separation is at least $n\epsilon$ by binomial expansion. Recomputing the power wire has not created a new sensor.
+
+Now add **fresh** noise after selecting the coordinates. Linearize at one, subtracting the base values. For target $nh$ and two sensors $(h,dh)$ the exact risk against arbitrary estimators is
+
+```math
+\frac{n\epsilon}{\sqrt{1+d^2}},\qquad
+\widehat{nh}=\frac{n(z_1+dz_2)}{1+d^2},\quad d\ge0.
+```
+
+Cauchy–Schwarz gives the upper price. Opposite real $h=\pm\epsilon/\sqrt{1+d^2}$ can both read zero, giving equality. Padded data have $d=0$, the graph has $d=n$. Reading the power alone costs $\epsilon$ in error, by projection and the opposite perturbations $h=\pm\epsilon/n$. Thus both wires improve even on the power wire locally. For the eighth power the squared errors in units of $\epsilon^2$ are 64, $64/65$ and one respectively.
+
+Here are two checks on the nonlinear interpretation.
+
+* On $|x-1|\le2\epsilon$, for fixed $n$ as $\epsilon$ tends to zero, the tangent formulas give the leading risks with error $O(\epsilon^2)$. Use the same rows with the base values restored. Taylor errors are uniformly quadratic there. For a matching lower bound take the opposite tangent displacements scaled by $1-C\epsilon$. Their noiseless observations differ from the base by at most $(1-C\epsilon)\epsilon+O(\epsilon^2)$. A sufficiently large fixed $C$ permits both to read the base. Their target separation gives the claimed leading constant.
+* On the **whole line**, the fresh graph risk is exactly $\epsilon$, even with both wires. Projection suffices. For any $0\lt a\lt\epsilon$ choose positive real states $(R\pm a)^{1/n}$ for large $R$. Their first coordinates approach each other while the powers stay $2a$ apart, so the midpoint of the two noiseless graphs is feasible for both. Let $a$ increase to $\epsilon$. For the padded observer states $R\pm\epsilon$ instead have unbounded power separation and identical possible readings. The transported experiment inherits this infinite risk.
+
+Run `python3 observer-check.py` here. The [rational replay](observer-check.py) checks mixed terms on a basis, centres full polynomials by shared squaring, tests the shear inverses, prices and opposite perturbations. The [proof map](../../../lean/statements/incidence.md#changing-the-observer) distinguishes Lean theorems from the nonlinear and geometric arguments.
+
 ## Sources and scope
 
 The [commission](https://github.com/barriecooper/computational-representation-theory/issues/331) credits the researcher's quantum $\mathfrak{sl}_2$ and $\mathfrak{sl}_3$ diagram work for the Yoneda approach. A Koszul comparison would additionally need a grading, a suitable degree-zero base, degree-one generators, quadratic relations and a proof of linear resolution exactness through the claimed degrees, including any terminal defect for almost-Koszulity. Splitting identities alone say nothing about that exactness.

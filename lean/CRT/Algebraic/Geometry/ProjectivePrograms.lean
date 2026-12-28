@@ -198,6 +198,7 @@ theorem tuple_nonzero_iff {H : Polynomials r} {F G : ι → Polynomials r}
   · rintro ⟨hh, i, hg⟩
     exact ⟨i, hh, hg⟩
 
+/-- Evaluating a substituted polynomial reads the coordinate images first. -/
 theorem eval_substitution (φ : Fin r → Polynomials s) (z : Fin s → ℂ)
     (P : Polynomials r) : eval z (aeval φ P) = eval (fun i => eval z (φ i)) P := by
   have h : (aeval z).comp (aeval φ) = aeval (fun i => eval z (φ i)) := by

@@ -3,6 +3,13 @@ module
 public import CRT.Algebraic.Geometry.WeightedChartOrder
 public import CRT.Algebraic.Programs.FilteredSpans
 
+/-!
+# Cost of supplying weighted chart coordinates
+
+The repeated square bank pays for its products once and permits affine
+reuse in the lifted chart. Start with `repeated_square_coordinate`.
+-/
+
 @[expose] public section
 
 namespace Incidence.WeightedChart
@@ -10,6 +17,7 @@ namespace Incidence.WeightedChart
 open MvPolynomial
 open MELMultivariateArithmetic MELMultivariateFiltration ProjectiveProductPrograms
 
+/-- Successive shared squares supply the first coordinate raised to a power of two. -/
 theorem repeated_square_coordinate (m : ℕ) :
     ∃ p : Program 2 m, X 0 ^ (2 ^ m) ∈ p.span := by
   induction m with
