@@ -2,9 +2,11 @@
 
 ## Current priority
 
-After [acceptance of #449](https://github.com/barriecooper/computational-representation-theory/issues/448#issuecomment-8155168895), [Issue #450](https://github.com/barriecooper/computational-representation-theory/issues/450) investigates [where instability goes when sharing products](docs/mathematics/incidence/probe-reconstruction.md#where-does-instability-go-when-we-save-products) under independent response limits. Other strands remain inactive.
+After [acceptance of #451](https://github.com/barriecooper/computational-representation-theory/issues/450#issuecomment-8157458254), [Issue #452](https://github.com/barriecooper/computational-representation-theory/issues/452) investigates [when a variational optimum buys a program](docs/mathematics/incidence/probe-reconstruction.md#when-does-an-optimal-coupling-buy-a-program). Other strands remain inactive.
 
 ## Recent results
+
+[Independent caps](docs/mathematics/incidence/probe-reconstruction.md#where-does-instability-go-when-we-save-products) distinguish the cost on fixed wires from the operator price and predict a binary monitor’s raw range.
 
 [Stable sharing](docs/mathematics/incidence/probe-reconstruction.md#how-much-leakage-can-sharing-tolerate) prices hidden leakage and tests the decision with finite phase readings.
 

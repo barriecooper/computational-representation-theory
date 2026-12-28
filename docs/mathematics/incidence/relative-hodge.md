@@ -6,6 +6,8 @@ See [conditioning and recovery](probe-reconstruction.md#which-full-rank-measurem
 
 Can discarded corrections be replaced by allowed ones with the same response? This predicts both new harmonic classes and the part of an observation that pays for them.
 
+[Which monitor planes can a bank realize?](probe-reconstruction.md#which-monitor-planes-can-a-bank-realize) compares the bottom spectral subspace with kernels allowed by a shared multiplication budget. On fixed wires a strict improvement can require extra products.
+
 ## Fix the observations
 
 Take a cochain complex $X\xrightarrow{d}Y\xrightarrow{e}Z$, set $C=\ker e$ and corestrict $d$ to $C$. Replace only the source by $S$. For $e=0$ degree one is simply a cokernel. In general the quotients live inside cocycles.
