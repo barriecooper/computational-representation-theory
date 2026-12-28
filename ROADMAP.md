@@ -2,9 +2,11 @@
 
 ## Current priority
 
-Following [acceptance of #440](https://github.com/barriecooper/computational-representation-theory/issues/439#issuecomment-8139134314), [Issue #441](https://github.com/barriecooper/computational-representation-theory/issues/441) asks [what changing the observer costs](docs/mathematics/incidence/probe-reconstruction.md#what-does-changing-the-observer-cost). Compare the mixed normal restriction with the charge for exact recovery. Other strands remain inactive.
+After [acceptance of #442](https://github.com/barriecooper/computational-representation-theory/issues/441#issuecomment-8139802160), [Issue #443](https://github.com/barriecooper/computational-representation-theory/issues/443) asks [which local observers can share one program](docs/mathematics/incidence/probe-reconstruction.md#which-local-observers-can-share-one-program). Compare exact radial computation with prescribed jets and chart dispatch. Other strands remain inactive.
 
 ## Recent results
+
+[Changing the observer](docs/mathematics/incidence/probe-reconstruction.md#what-does-changing-the-observer-cost) separates normal ambiguity from exact wire cost.
 
 After [acceptance of #438](https://github.com/barriecooper/computational-representation-theory/issues/437#issuecomment-8138418020), [Issue #439](https://github.com/barriecooper/computational-representation-theory/issues/439) asks [when symmetry removes quadratic contamination](docs/mathematics/incidence/probe-reconstruction.md#can-symmetry-replace-a-reverse-step) at equal scalar cost.
 
