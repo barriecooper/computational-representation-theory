@@ -36,6 +36,8 @@ def check_power(m, surcharge):
     for _ in range(m):
         raw, shifted = square(raw), square(shifted)
     assert raw == [0]*n + [1] and shifted[:3] == [1, n, comb(n, 2)]
+    aligned = [0, 0] + [F(a, shifted[2]) for a in shifted[2:]]
+    assert aligned[:3] == [0, 0, 1] and aligned[-1] != 0
     assert 2**(m-1) < len(raw)-1 <= 2**m
     for x, y in product([F(-2), F(1, 3), F(5, 4)], repeat=2):
         wire = x
@@ -44,6 +46,7 @@ def check_power(m, surcharge):
         assert y + wire - x**n == y and y - wire + x**n == y
         h = x-1
         assert wire-1-n*h == sum(a*h**i for i, a in enumerate(shifted) if i >= 2)
+        assert shifted[2]*sum(a*h**i for i, a in enumerate(aligned)) + 1 + n*h == wire
     # Squared unit-noise prices. Verify a matching tangent collision
     # without radicals by choosing the noise radius sqrt(1+n^2).
     row = (F(n, 1+n*n), F(n*n, 1+n*n))

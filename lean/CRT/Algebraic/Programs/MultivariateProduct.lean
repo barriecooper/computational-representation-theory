@@ -73,6 +73,7 @@ theorem Program.mem_span_iff (p : Program r n) (y : Polynomials r) :
     y ∈ p.span ↔ ∃ f : AffineForm r n, p.output f = y :=
   Submodule.mem_span_range_iff_exists_fun ℂ
 
+/-- The unit slot supplies the constant one without products. -/
 theorem Program.one_mem (p : Program r n) : 1 ∈ p.span := by
   apply Submodule.subset_span
   exact ⟨Fin.castAdd (r + n) 0, by simp [basis]⟩
