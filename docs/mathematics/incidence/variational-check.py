@@ -57,6 +57,29 @@ def coupling(roots, k):
     print(n, k, count, 'indexed partial matchings, p1 p2 p4² p∞', optimum)
 
 
+def ties():
+    # For four equal singular values every permutation is optimal.
+    # The kernel equations force A and D directly on the full frames.
+    total = 0
+    for pi in permutations(range(4)):
+        y = eye(4)[:, list(pi)]
+        a, d = -y, -y.T
+        assert polar(a, eye(4), d)*eye(4).col_join(y) == zeros(8, 4)
+        assert polar(a, eye(4), d).rank() == 4
+        symmetric = a == a.T and d == d.T
+        assert symmetric == all(pi[pi[i]] == i for i in range(4))
+        total += int(symmetric)
+    assert total == 10
+    # A tied fractional plan with a symmetric zero diagonal on a triple.
+    # Any active column contributing to a diagonal zero has disjoint
+    # X and Y supports there. This plan is a transport control only.
+    cycle = eye(4)[:, [1, 2, 0, 3]]
+    plan = (cycle + cycle.T)/2
+    assert plan*Matrix.ones(4, 1) == Matrix.ones(4, 1)
+    assert plan.T == plan and sum(plan) == 4
+    print('10 of 24 tied permutation graphs lift, fractional cost 4')
+
+
 def conservation():
     a, b, d = diag(0, 2, 1), diag(3, 2*I, 1), diag(0, -2, 1)
     s = eye(3)
@@ -173,6 +196,7 @@ if __name__ == '__main__':
     coupling([3, 2, 1, 1], 2)
     coupling([5, 4, 3, 2, 1], 3)
     coupling([6, 5, 4, 3, 2, 1], 5)
+    ties()
     conservation()
     monitor()
     upgrade()

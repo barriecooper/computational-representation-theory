@@ -259,6 +259,7 @@ public import CRT.Algebraic.Observation.CouplingAssembly
 public import CRT.Algebraic.Observation.FrameCoupling
 public import CRT.Algebraic.Observation.FrameMoment
 public import CRT.Algebraic.Observation.KernelExtension
+public import CRT.Algebraic.Observation.GraphLift
 public import CRT.Algebraic.Observation.KernelFrames
 public import CRT.Algebraic.Observation.KernelPlane
 public import CRT.Algebraic.Observation.KernelReturn
