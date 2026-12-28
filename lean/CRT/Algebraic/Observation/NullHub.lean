@@ -121,4 +121,27 @@ theorem normalHub {m : ℕ} (S : Fin n → Prop) (mask : Fin n → Fin n → Pro
   rw [normalPrice, ← hubPrice S mask A diag null]
   simp only [Scalar,res]
 
+/-- A shared space of responses is a separator certificate. Once it is
+chosen, different leaves can test membership independently. -/
+theorem hubSpace (S : Fin n → Prop) (mask : Fin n → Fin n → Prop)
+    (A : Matrix (Fin n) (Fin n) ℂ) (diag : ∀ i, A i i = 0)
+    (null : ∀ i j, S i → S j → A i j = 0) :
+    Scalar (direction (hubPairs S mask)) (values (hubPairs S mask) A) k ↔
+      ∃ W : Submodule ℂ ({i // S i} → ℂ), finrank ℂ W ≤ k ∧
+        ∀ j, ∃ v ∈ W, ∀ i : {i // S i}, S j ∨ mask i j → v i = A i j := by
+  rw [hubPrice S mask A diag null]
+  constructor
+  · rintro ⟨D,e,r⟩
+    rw [Matrix.rank_eq_finrank_span_cols] at r
+    exact ⟨_,r,fun j => ⟨D.col j,subset_span ⟨j,rfl⟩,fun i => e i j⟩⟩
+  rintro ⟨W,r,h⟩
+  choose v hv e using h
+  refine ⟨Matrix.of (fun i j => v j i),fun i j => e j i,?_⟩
+  rw [Matrix.rank_eq_finrank_span_cols]
+  apply le_trans _ r
+  apply Submodule.finrank_mono
+  apply span_le.mpr
+  rintro _ ⟨j,rfl⟩
+  exact hv j
+
 end Incidence.Radial
