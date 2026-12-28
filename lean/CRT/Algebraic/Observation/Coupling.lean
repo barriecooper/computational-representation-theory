@@ -88,6 +88,33 @@ private theorem corner {W : Fin n → Fin n → ℝ}
   push_cast at r c ⊢
   linarith
 
+/-- Every reversed pair forces an occupied cell of at least its price.
+This uses the same marginal capacities as the additive comparison. -/
+theorem partialBottleneck {s t : Fin n → ℝ}
+    (p : ∀ i, 0 ≤ s i) (m : Antitone s) (r : ∀ j, 0 ≤ t j) (a : Antitone t)
+    (W : Fin n → Fin n → ℝ) (pos : ∀ i j, 0 ≤ W i j)
+    (row : ∀ i, ∑ j, W i j ≤ 1) (col : ∀ j, ∑ i, W i j ≤ 1)
+    (mass : (n:ℝ) - h ≤ ∑ i, ∑ j, W i j) {u : Fin n} (hu : h ≤ u.val) :
+    ∃ i j, 0 < W i j ∧ s u * t (flipAt h u) ≤ s i * t j := by
+  have c := corner pos row col mass u (flipAt h u)
+  have one : (1 : ℝ) ≤ ∑ i, ∑ j, if i ≤ u ∧ j ≤ flipAt h u then W i j else 0 := by
+    refine le_trans ?_ c
+    simpa [hu] using single_le_sum (f := fun i : Fin n =>
+      if h ≤ i.val ∧ i ≤ u ∧ flipAt h i ≤ flipAt h u then (1 : ℝ) else 0)
+      (fun _ _ => by split <;> simp) (mem_univ u)
+  by_contra! bad
+  have z : (∑ i, ∑ j, if i ≤ u ∧ j ≤ flipAt h u then W i j else 0) ≤ 0 := by
+    apply sum_nonpos
+    intro i _
+    apply sum_nonpos
+    intro j _
+    split
+    · next e =>
+        exact le_of_not_gt fun g => (bad i j g).not_ge
+          (mul_le_mul (m e.1) (a e.2) (r _) (p _))
+    · exact le_rfl
+  exact one_pos.not_ge (one.trans z)
+
 private theorem layer {s : Fin n → ℝ} (p : ∀ i, 0 ≤ s i) (m : Antitone s) :
     ∃ w : Fin n → ℝ, (∀ u, 0 ≤ w u) ∧
       ∀ i : Fin n, s i = ∑ u, if i ≤ u then w u else 0 := by
