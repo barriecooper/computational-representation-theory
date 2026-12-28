@@ -116,7 +116,8 @@ private theorem expand {α : Type} [Fintype α] (a : α → ℝ) (g : α → Fin
   rw [sum_comm]
   simp [sum_mul,mul_ite,ite_mul]
 
-private theorem liftPrefix {α β : Type} [Fintype α] [Fintype β]
+/-- Prefix dominance implies dominance against each nonnegative decreasing profile. -/
+theorem liftPrefix {α β : Type} [Fintype α] [Fintype β]
     (a : α → ℝ) (b : β → ℝ) (f : α → Fin n) (g : β → Fin n)
     {s : Fin n → ℝ} (p : ∀ i, 0 ≤ s i) (m : Antitone s)
     (l : ∀ u, (∑ i, if f i ≤ u then a i else 0) ≤ ∑ j, if g j ≤ u then b j else 0) :
