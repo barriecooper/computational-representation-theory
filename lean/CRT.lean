@@ -239,6 +239,7 @@ public import CRT.Algebraic.Observation.PhaseRisk
 public import CRT.Algebraic.Observation.PhaseFloor
 public import CRT.Algebraic.Observation.PhaseGap
 public import CRT.Algebraic.Observation.PhaseOrbit
+public import CRT.Algebraic.Observation.RadialObserver
 public import CRT.Algebraic.Observation.JetCopies
 public import CRT.Algebraic.Deformation.GainBound
 public import CRT.Algebraic.Deformation.Gluing

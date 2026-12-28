@@ -6,6 +6,14 @@ public import Mathlib.LinearAlgebra.Matrix.Rank
 public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 
+/-!
+# Quadratic cost in a shared product bank
+
+Start with `quadratic_exact_iff_rank` for one complex output or
+`quadratic_tuple_iff_shared_budget` for joint outputs. Projection to
+degree two also controls programs with higher-degree terms.
+-/
+
 @[expose] public section
 
 namespace Incidence.ProductWitnessTangent
@@ -366,6 +374,7 @@ theorem quadratic_output_iff_factors {f : Polynomials r} (hf : f.totalDegree ≤
   · rintro ⟨a, b, ha, hb, he⟩
     exact quadratic_output_of_factors hf a b ha hb he
 
+/-- Linear extraction of the polar matrix by evaluations. -/
 def polarization : Polynomials r →ₗ[ℂ] Matrix (Fin r) (Fin r) ℂ where
   toFun f := polarMatrix fun z => eval z f
   map_add' f g := by
@@ -398,6 +407,7 @@ noncomputable def matrixQuadratic : Matrix (Fin r) (Fin r) ℂ →ₗ[ℂ] Polyn
     simp only [Matrix.smul_apply, smul_eq_mul, RingHom.id_apply, Finset.smul_sum,
       smul_smul, mul_div_assoc]
 
+/-- Polarization determines a homogeneous complex quadratic. -/
 theorem matrixQuadratic_polarization {f : Polynomials r} (hf : f.IsHomogeneous 2) :
     matrixQuadratic (polarization f) = f := by
   rw [← homogeneousComponent_eq_self hf]
@@ -424,6 +434,7 @@ theorem matrixQuadratic_polarization {f : Polynomials r} (hf : f.IsHomogeneous 2
         ← add_smul, show (2⁻¹ : ℂ) + 2⁻¹ = 1 by norm_num]
     · simp
 
+/-- Swapping the two directions preserves the second difference. -/
 theorem polarization_isSymm (f : Polynomials r) : (polarization f).IsSymm := by
   apply Matrix.ext
   intro i j
@@ -549,6 +560,7 @@ full polynomial contains terms of higher degree. -/
 noncomputable def quadraticPolarization (f : Polynomials r) : Matrix (Fin r) (Fin r) ℂ :=
   polarization (homogeneousComponent 2 f)
 
+/-- Each shared register contributes at most two to the polar rank of any output. -/
 theorem quadraticPolarization_rank_le (p : TupleProgram r t ι) (i : ι) :
     (quadraticPolarization (p.output i)).rank ≤ 2 * t := by
   classical
@@ -648,6 +660,7 @@ theorem diagonalQuadratic_even_optimal (t : ℕ) :
     rw [hp, diagonalQuadratic_rank] at h
     omega
 
+/-- An arbitrary complex scalar quadratic costs half its polar rank rounded up. -/
 theorem quadratic_exact_iff_rank {f : Polynomials r} (hf : f.totalDegree ≤ 2) :
     (∃ p : TupleProgram r t Unit, p.output () = f) ↔
       (quadraticPolarization f).rank ≤ 2 * t := by
@@ -718,6 +731,7 @@ theorem SharedQuadraticBudget.mono {S T : Submodule ℂ (Polynomials r)} (h : S 
   obtain ⟨g,hg,hle⟩ := ht
   exact ⟨g,hg,h.trans hle⟩
 
+/-- Simultaneous quadratic readouts are priced by one common rank-two dictionary. -/
 theorem quadratic_tuple_iff_shared_budget (f : ι → Polynomials r)
     (hf : ∀ i, (f i).totalDegree ≤ 2) :
     (∃ p : TupleProgram r t ι, p.output = f) ↔
