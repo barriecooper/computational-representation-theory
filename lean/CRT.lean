@@ -251,6 +251,14 @@ public import CRT.Algebraic.Observation.PrefixBank
 public import CRT.Algebraic.Observation.Leakage
 public import CRT.Algebraic.Observation.SoftHub
 public import CRT.Algebraic.Observation.SurveyDecision
+public import CRT.Algebraic.Observation.PureCaps
+public import CRT.Algebraic.Observation.PairedObstruction
+public import CRT.Algebraic.Observation.PairedAssembly
+public import CRT.Algebraic.Observation.Saturated
+public import CRT.Algebraic.Observation.FlatInverse
+public import CRT.Algebraic.Observation.PrefixPrice
+public import CRT.Algebraic.Observation.BinaryMeter
+public import CRT.Algebraic.Observation.RawPort
 public import CRT.Algebraic.Observation.PairGraph
 public import CRT.Algebraic.Observation.ChartFamilies
 public import CRT.Algebraic.Observation.ObserverPath
