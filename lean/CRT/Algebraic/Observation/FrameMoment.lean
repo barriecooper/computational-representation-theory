@@ -43,10 +43,12 @@ theorem weightedMoment (hq : 1 ≤ q) (w : Fin l → Fin n → ℝ) (z : Fin n �
   rw [← Finset.sum_mul]
   exact mul_le_of_le_one_left (Real.rpow_nonneg (hz j) q) (b j)
 
-private theorem eigExpansion (F : Port n →ₗ[ℂ] Port n)
-    (b : OrthonormalBasis (Fin n) ℂ (Port n))
+/-- Energy in a right singular basis, also for restrictions to a subspace. -/
+theorem eigExpansion {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    [FiniteDimensional ℂ E] (F : E →ₗ[ℂ] Port n)
+    (b : OrthonormalBasis (Fin l) ℂ E)
     (e : ∀ i, F.adjoint (F (b i)) = ((F.singularValues i ^ 2 : ℝ) : ℂ) • b i)
-    (x : Port n) :
+    (x : E) :
     ‖F x‖^2 = ∑ i, ‖⟪x,b i⟫_ℂ‖^2 * (F.singularValues i ^ 2) := by
   apply Complex.ofReal_injective
   have hs : (‖F x‖ : ℂ)^2 = ⟪F x,F x⟫_ℂ := (inner_self_eq_norm_sq_to_K (𝕜 := ℂ) (F x)).symm
