@@ -31,6 +31,21 @@ theorem clique (h : Fits E k) (s : Fin c → Fin n) (inj : Function.Injective s)
   have b := (M.rank_submatrix_le s s).trans r
   rwa [sub,Matrix.rank_one,Fintype.card_fin] at b
 
+/-- A complex orthogonal representation buys two dimensions per product.
+Use the symmetric bilinear pairing, without complex conjugation. -/
+theorem code (B : Matrix (Fin n) (Fin c) ℂ)
+    (unit : ∀ i, (B * B.transpose) i i = 1)
+    (cross : ∀ i j, E i j → i ≠ j → (B * B.transpose) i j = 0)
+    (size : c ≤ 2*k) : Fits E k := by
+  apply (completion E 1).mpr
+  refine ⟨B*B.transpose,Matrix.isSymm_mul_transpose_self B,
+    fun i => by simp [unit],?_,?_⟩
+  · intro i j a
+    by_cases e : i = j
+    · subst j; simp [unit]
+    · rw [cross i j a e,Matrix.one_apply_ne e]
+  · exact (Matrix.rank_mul_le_left _ _).trans (B.rank_le_card_width.trans (by simpa))
+
 /-- The color incidence matrix supplies a symmetric completion. -/
 theorem coloring (f : Fin n → Fin c) (proper : ∀ i j, E i j → f i ≠ f j)
     (size : c ≤ 2*k) : Fits E k := by
@@ -39,13 +54,9 @@ theorem coloring (f : Fin n → Fin c) (proper : ∀ i j, E i j → f i ≠ f j)
     rw [Matrix.mul_apply]
     simp only [Matrix.transpose_apply]
     simp [B,eq_comm]
-  apply (completion E 1).mpr
-  refine ⟨B*B.transpose,?_,fun i => by simp [entry],?_,?_⟩
-  · exact Matrix.isSymm_mul_transpose_self B
-  · intro i j a
-    have h := proper i j a
-    simp [entry,h,ne_of_apply_ne f h]
-  · exact (Matrix.rank_mul_le_left _ _).trans (B.rank_le_card_width.trans (by simpa))
+  apply code B (fun i => by simp [entry]) _ size
+  intro i j a _
+  simp [entry,proper i j a]
 
 /-- A matching clique and coloring settle every budget. -/
 theorem sandwich (s : Fin c → Fin n) (inj : Function.Injective s)
