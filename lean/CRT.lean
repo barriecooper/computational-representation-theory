@@ -244,6 +244,8 @@ public import CRT.Algebraic.Observation.TraceSpace
 public import CRT.Algebraic.Observation.PairCompletion
 public import CRT.Algebraic.Observation.PairGraph
 public import CRT.Algebraic.Observation.ChartFamilies
+public import CRT.Algebraic.Observation.ObserverPath
+public import CRT.Algebraic.Observation.FilteredChange
 public import CRT.Algebraic.Observation.JetCopies
 public import CRT.Algebraic.Deformation.GainBound
 public import CRT.Algebraic.Deformation.Gluing
