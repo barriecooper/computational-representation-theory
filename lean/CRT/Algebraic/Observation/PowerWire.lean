@@ -102,4 +102,26 @@ theorem shearPrice (m : ℕ) (c : ℂ) (hc : c ≠ 0) :
     rw [a,inv_mul_cancel_left₀ hc]
     rfl
 
+/-- When the graph must be produced, projection does not save any
+products. Conversely erasing the graph wire on the promise is free. -/
+theorem supplyPrice (m : ℕ) :
+    IsLeast {k | Computes flat (graph m) k} m ∧ Computes (graph m) flat 0 := by
+  refine ⟨⟨?_,?_⟩,?_⟩
+  · have h := restrictStates (shearPrice m 1 one_ne_zero).1 flat
+    have eq : shear m 1 ∘ flat = graph m := by
+      funext x i
+      fin_cases i <;> simp [flat,graph,shear]
+    rw [eq] at h
+    exact h
+  · intro k h
+    have lower := flatLower (transport h (separation m).2.1)
+    simpa using lower
+  · refine ⟨Program.empty,![X 0,0],?_,?_⟩
+    · intro i
+      fin_cases i
+      · exact Program.empty.input_mem 0
+      · exact Submodule.zero_mem _
+    · intro x i
+      fin_cases i <;> simp [flat,graph]
+
 end Incidence.Transcript

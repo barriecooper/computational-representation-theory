@@ -233,6 +233,7 @@ public import CRT.Algebraic.Observation.ObserverChange
 public import CRT.Algebraic.Observation.ObserverSymmetry
 public import CRT.Algebraic.Observation.Transcript
 public import CRT.Algebraic.Observation.PowerWire
+public import CRT.Algebraic.Observation.WireNoise
 public import CRT.Algebraic.Observation.PhaseRisk
 public import CRT.Algebraic.Observation.PhaseFloor
 public import CRT.Algebraic.Observation.PhaseGap
