@@ -228,6 +228,7 @@ public import CRT.Algebraic.Observation.EightSigns
 public import CRT.Algebraic.Observation.Stationary
 public import CRT.Algebraic.Observation.EightPrices
 public import CRT.Algebraic.Observation.EightOptimum
+public import CRT.Algebraic.Observation.JetSeparation
 public import CRT.Algebraic.Deformation.GainBound
 public import CRT.Algebraic.Deformation.Gluing
 public import CRT.Algebraic.Deformation.HigherResponse
