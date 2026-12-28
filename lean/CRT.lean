@@ -273,6 +273,9 @@ public import CRT.Algebraic.Observation.PlaneVolume
 public import CRT.Algebraic.Observation.FlagBounds
 public import CRT.Algebraic.Observation.SubsetProduct
 public import CRT.Algebraic.Observation.AllMoments
+public import CRT.Algebraic.Observation.ActiveSpectrum
+public import CRT.Algebraic.Observation.PortContractions
+public import CRT.Algebraic.Observation.RectangularPrice
 public import CRT.Algebraic.Observation.Saturated
 public import CRT.Algebraic.Observation.FlatInverse
 public import CRT.Algebraic.Observation.PrefixPrice

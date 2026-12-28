@@ -19,14 +19,13 @@ variable {n h k : ℕ} {s : Fin n → ℝ} {A D : Sq n}
 
 private theorem pureVolume {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
     [FiniteDimensional ℂ E] (A : Sq n) (L : E →ₗ[ℂ] Port n)
-    (inj : Function.Injective L) (iso : ∀ x, ‖L x‖ = ‖x‖)
+    (iso : ∀ x, ‖L x‖ = ‖x‖)
     {l : ℕ} (d : finrank ℂ E = l) :
     volumeSq ((portMap A).comp L) ≤ ∏ i : Fin l, (portMap A).singularValues i ^ 2 := by
   rw [volumeProd _ d]
   apply prod_le_prod₀ (fun i _ => sq_nonneg _)
   intro i _
-  exact pow_le_pow_left₀ (singularValues_nonneg _ _) (restrictSingular _ L inj iso i
-    (d.symm ▸ i.isLt)) _
+  exact pow_le_pow_left₀ (singularValues_nonneg _ _) (restrictSingular _ L iso i) _
 
 private theorem onImages {E : Type} [AddCommGroup E] [Module ℂ E] [FiniteDimensional ℂ E]
     {U V : Type} [NormedAddCommGroup U] [InnerProductSpace ℂ U] [FiniteDimensional ℂ U]
@@ -38,7 +37,6 @@ private theorem onImages {E : Type} [AddCommGroup E] [Module ℂ E] [FiniteDimen
     (a : Flags.Meets W S (fun i => Flags.level X i.val))
     (b : Flags.Meets (ι := (Fin n)ᵒᵈ) W S (fun i => Flags.level Y (n+h-1-i.val)))
     (x : W ≃ₗ[ℂ] U) (y : W ≃ₗ[ℂ] V) (L : U →ₗ[ℂ] Port n) (R : V →ₗ[ℂ] Port n)
-    (iu : Function.Injective L) (iv : Function.Injective R)
     (lu : ∀ i, ‖L i‖ = ‖i‖) (lv : ∀ i, ‖R i‖ = ‖i‖)
     (xu : ∀ i, L (x i) = X i.val) (yv : ∀ i, R (y i) = Y i.val) :
     (∏ i ∈ S, s i * s (flipAt h i)) ≤
@@ -49,9 +47,9 @@ private theorem onImages {E : Type} [AddCommGroup E] [Module ℂ E] [FiniteDimen
   have r := Flags.mixedVolume (H := V) (ι := (Fin n)ᵒᵈ) (S := S) p m w Y y R
     yv lv (fun i => n+h-1-i.val) (flipAt h)
     (fun i hi => by have := (tail (hs i hi)).2; omega) b
-  have u := pureVolume (E := U) A L iu lu
+  have u := pureVolume (E := U) A L lu
     (x.finrank_eq.symm.trans w)
-  have v := pureVolume (E := V) D R iv lv
+  have v := pureVolume (E := V) D R lv
     (y.finrank_eq.symm.trans w)
   have f := volumePair (E := U) (H := V)
     ((portMap A).comp L) ((portMap (spectrum s)).comp L)
@@ -92,7 +90,7 @@ private theorem graphProduct {E : Type} [AddCommGroup E] [Module ℂ E] [FiniteD
   let x : W ≃ₗ[ℂ] U := LinearEquiv.ofInjective (X.domRestrict W) (ix.comp W.subtype_injective)
   let y : W ≃ₗ[ℂ] V := LinearEquiv.ofInjective (Y.domRestrict W) (iy.comp W.subtype_injective)
   exact onImages (U := ↥U) (V := ↥V) X Y rel p m S hs W w a b x y U.subtype V.subtype
-    U.subtype_injective V.subtype_injective (fun _ => rfl) (fun _ => rfl)
+    (fun _ => rfl) (fun _ => rfl)
     (fun _ => rfl) (fun _ => rfl)
 
 /-- Any selected products on the reversed tail are controlled by the

@@ -67,21 +67,16 @@ theorem singularTest {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimension
   exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (F.singularValues_nonneg _)
     (F.singularValues_antitone (not_lt.mp m)) _) (sq_nonneg _)
 
-/-- Singular values decrease on restricting the domain. -/
-theorem restrictSingular (F : Port n →ₗ[ℂ] Port n) (L : E →ₗ[ℂ] Port n) (inj : Function.Injective L) (iso : ∀ x, ‖L x‖ = ‖x‖)
-    (i : ℕ) (hi : i < finrank ℂ E) :
-    (F.comp L).singularValues i ≤ F.singularValues i := by
-  let G := F.comp L
+private theorem topSpace (G : E →ₗ[ℂ] Port n) (i : ℕ) (hi : i < finrank ℂ E) :
+    ∃ W : Submodule ℂ E, i < finrank ℂ W ∧
+      ∀ w : W, G.singularValues i ^ 2 * ‖w.val‖^2 ≤ ‖G w.val‖^2 := by
   obtain ⟨b,t⟩ := expansion G rfl
   let j (r : Fin (finrank ℂ E - (i+1))) : Fin (finrank ℂ E) := ⟨i+1+r.val,by omega⟩
   let T := tests (b ∘ j)
   have h := T.finrank_range_add_finrank_ker
   have u := (T.range).finrank_le
   simp only [Module.finrank_pi,Fintype.card_fin] at u
-  refine singularTest F (L.comp (ker T).subtype)
-    (inj.comp (ker T).subtype_injective) (by omega) fun w => ?_
-  change G.singularValues i ^ 2 * ‖L w.val‖^2 ≤ ‖G w.val‖^2
-  rw [iso]
+  refine ⟨ker T,by omega,fun w => ?_⟩
   rw [t,← b.sum_sq_norm_inner_left,Finset.mul_sum]
   apply sum_le_sum
   intro r _
@@ -93,6 +88,39 @@ theorem restrictSingular (F : Port n →ₗ[ℂ] Port n) (L : E →ₗ[ℂ] Port
   rw [mul_comm (G.singularValues i ^ 2)]
   exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (G.singularValues_nonneg _)
     (G.singularValues_antitone (not_lt.mp m)) _) (sq_nonneg _)
+
+/-- A contraction on either side cannot increase individual singular
+values, including beyond the smaller dimension. -/
+theorem contractSingular {m : ℕ} (F : Port m →ₗ[ℂ] Port m) (G : E →ₗ[ℂ] Port n)
+    (L : E →ₗ[ℂ] Port m) (a : ∀ x, ‖L x‖ ≤ ‖x‖) (b : ∀ x, ‖G x‖ ≤ ‖F (L x)‖)
+    (i : ℕ) : G.singularValues i ≤ F.singularValues i := by
+  by_cases pos : 0 < G.singularValues i
+  case neg => exact (not_lt.mp pos).trans (F.singularValues_nonneg i)
+  have hi : i < finrank ℂ E := by
+    by_contra! g
+    rw [G.singularValues_of_finrank_le g] at pos
+    exact lt_irrefl _ pos
+  obtain ⟨W,w,q⟩ := topSpace G i hi
+  have j : Function.Injective (L.comp W.subtype) := by
+    apply LinearMap.ker_eq_bot.mp
+    apply eq_bot_iff.mpr
+    intro x hx
+    have c : L x.val = 0 := mem_ker.mp hx
+    have r := (q x).trans (pow_le_pow_left₀ (norm_nonneg _) (b x.val) 2)
+    rw [c,map_zero,norm_zero,zero_pow (by decide : 2 ≠ 0)] at r
+    change x = 0
+    by_contra g
+    have nz : x.val ≠ 0 := fun e => g (Subtype.ext e)
+    exact (not_lt.mpr r) (by positivity)
+  exact singularTest F _ j w fun x =>
+    (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) (a x.val) 2)
+      (sq_nonneg _)).trans ((q x).trans (pow_le_pow_left₀ (norm_nonneg _) (b x.val) 2))
+
+/-- Singular values decrease on restricting the domain. -/
+theorem restrictSingular (F : Port n →ₗ[ℂ] Port n) (L : E →ₗ[ℂ] Port n)
+    (iso : ∀ x, ‖L x‖ = ‖x‖) (i : ℕ) :
+    (F.comp L).singularValues i ≤ F.singularValues i :=
+  contractSingular (n := n) (E := E) F (F.comp L) L (fun x => (iso x).le) (fun _ => le_rfl) i
 
 /-- Squared volume multiplier in the induced metrics. -/
 def volumeSq (F : E →ₗ[ℂ] H) := ‖(F.adjoint.comp F).det‖
