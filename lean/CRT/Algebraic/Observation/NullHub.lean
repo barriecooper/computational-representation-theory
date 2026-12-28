@@ -144,4 +144,21 @@ theorem hubSpace (S : Fin n → Prop) (mask : Fin n → Fin n → Prop)
   rintro _ ⟨j,rfl⟩
   exact hv j
 
+/-- A single private probe always fits one product even with all
+other axes still present. -/
+theorem oneProbe (S : Fin n → Prop) (a : Fin n)
+    (A : Matrix (Fin n) (Fin n) ℂ) (diag : ∀ i, A i i = 0)
+    (null : ∀ i j, S i → S j → A i j = 0) :
+    let E := hubPairs S (fun _ j => j = a)
+    Scalar (direction E) (values E A) 1 := by
+  classical
+  apply (hubSpace S _ A diag null).mpr
+  let v : {i // S i} → ℂ := fun i => A i a
+  refine ⟨span ℂ {v}, ?_, fun j => ?_⟩
+  · simpa using (finrank_span_le_card (R := ℂ) ({v} : Set ({i // S i} → ℂ)))
+  by_cases h : j = a
+  · subst j
+    exact ⟨v,subset_span (Set.mem_singleton v), fun _ _ => rfl⟩
+  exact ⟨0,zero_mem _,fun i p => (null i j i.property (p.resolve_right h)).symm⟩
+
 end Incidence.Radial
