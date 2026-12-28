@@ -757,6 +757,111 @@ Deleting tests can only lower or preserve price. Splitting bags while retaining 
 
 Run the [exact replay](overlap.py) with Python 3. It compares a supplied completion with the bound from measured entries, checks identity probes through size nine and tests all 729 absent or signed edge patterns on four vertices. Exhaustive sign assignments and products on even subgraphs agree. One empty pattern costs zero, 392 cost one and 336 cost two. Rational interpolation checks the two-product construction. These finite controls do not certify general complexity or floating-point stability.
 
+## How much leakage can sharing tolerate?
+
+Three hub inputs $x_i$ have three private probes $z_j$. Probe $j$ normally sees only the prefix through $j$. It should read $x_j z_j$ there. Each earlier coordinate may contribute at most $1/4$ in magnitude. A single later coordinate can leak in at amplitude $1/16$, with the same output tolerance. Assume the hub quadratic is exactly zero.
+
+**Buy two products.** Use
+
+```math
+(x_1-4x_3)(z_1-z_3/4)+(x_2+x_3)(4z_1+z_2).
+```
+
+The mixed table has rows $(1,0,-1/4)$, $(4,1,0)$ and $(0,1,1)$. The largest reverse entry is four. A single product would force a reverse entry of at least sixteen. Its leakage would reach one. Below we turn this into a decision on **60 scalar readings** for every candidate using at most two products. With exact prefixes the same task costs three.
+
+[Lean reader and proof map](../../../lean/statements/incidence.md#stable-sharing) · [Exact replay](stable-sharing.py) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/448) · [Original predictions](https://github.com/barriecooper/computational-representation-theory/issues/447#issuecomment-8147498233)
+
+### What the singular construction certifies
+
+The [tree criterion](#a-tree-criterion-and-the-matching-construction) and [common-separator price](#the-calculation-for-one-common-separator) now have Lean proofs. The checked construction extends a partial realization directly. Represent each bag by a subspace of one finite coordinate space $V$, with a projection onto it. Pad its form $A$ by that projection. Write $K$ for the desired actual kernel inside $\ker A$. For a nonsingular symmetric target of dimension $d$ the test is
+
+```math
+\dim V+\dim\ker A\le d+2\dim K.
+```
+
+The realized image needs $\dim V-\dim K$ dimensions and its radical needs $\dim\ker A-\dim K$ partners. Padding is harmless. Projecting a solution first kills the extra coordinates, and restricting a padded solution gives a witness on the bag.
+
+To extend, first add missing kernel directions with image zero. If a vector $u$ in the current radical detects a new direction $x$, solve the prescribed pairings of $x$ with the current image. The functional descends because the killed vectors belong to the kernel. Adding a multiple of the image of $u$ changes the square by twice that multiple times $A(u,x)$ while keeping all old pairings fixed. The new image is independent since it pairs nontrivially with the radical.
+
+Otherwise the current radical lies in the global kernel of the form. The domain so far and its orthogonal complement span the source. Take an orthogonal direction of nonzero square if possible. The dimension test leaves a nonzero square in the target complement modulo its radical, and complex rescaling matches the square. If only null directions remain, the test leaves at least two dimensions modulo that radical. Take one vector of nonzero square and an independent orthogonal vector there. A linear combination has square zero and remains outside the old span. This proves extension even for prescribed vectors on a degenerate overlap. For equal-dimensional nonsingular spaces and zero kernel it also yields the needed isometry extension.
+
+Splice the extended map with the previous map on the sum of their domains. The parent condition makes the full intersection agree. The formal test compares every pair of intersections using the same kernel per bag. The common-separator construction maximizes those kernels with the shared invisible space fixed. The Lean program transfer assumes covered coordinates and all ordered within-bag pairs, including the diagonal. Opposite orientations must agree. Transporting already chosen vectors can still fail as in the [zero versus isotropic example](#a-tree-criterion-and-the-matching-construction).
+
+### Prefix data and the price of a hidden response
+
+Work over the complex numbers with transpose pairing. Use one hidden-label bank, free affine combinations, arbitrary intermediate degrees and $k$ product registers. Extract the degree-two homogeneous part $Q$ of the output polynomial. The mixed entry $B_{ij}$ is the coefficient of $x_i z_j$. Require the entire hub block to vanish. The private quadratic block is unrestricted. Calibrate $B_{ii}=1$ exactly. Bound $|B_{ij}|$ by $\varepsilon$ for $i\lt j$. Write $H$ for a cap on $|B_{ij}|$ for $i\gt j$. These last entries belong to the actual program even when the observer never sees them.
+
+The prefix leaves have different separators. Use the [null hub](#different-separators-can-encode-an-entire-completion-problem). The polar matrix has rank at most $2k$ by quadratic extraction. Its hub rows restrict to zero on the hub, so the separator loss forces $\mathrm{rank}(B)\le k$. Conversely a rank factorization gives one product per column pair with both pure blocks zero. The checked implementation embeds the directed table, adds its transpose and compiles the homogeneous quadratic by the exact polar rank theorem. This controls **every** eligible program in the lower bound and supplies real registers in the upper bound.
+
+At zero tolerance every completion is unit lower triangular. Each leaf alone costs one, yet their shared response space must have dimension $n$. At any positive tolerance take $B_{ij}=t^{j-i}$ for $0\lt t\le\min(1,\varepsilon)$. This outer product works without a reverse cap. Rank one forces $B_{ij}B_{jl}=B_{il}$ by a two-row minor. Propagation from the first column forces $1\le\varepsilon^{n-1}H$. Taking $t=\varepsilon\le1$ attains equality.
+
+### Every intermediate budget
+
+Fix $1\le k\lt n$ and $0\lt \varepsilon\le1$. Put $D_n=2^n n!$. The checked rejection inequality is
+
+```math
+1\le D_n\max(1,H)^k\varepsilon^{n-k}.
+```
+
+Subtract the strict upper part of the table. The determinant becomes one. Expand by multilinearity in the rows, choosing an original row or a correction at each position. A term with more than $k$ original rows vanishes by dependence. For each surviving term every permutation product has at least $n-k$ factors bounded by $\varepsilon$. The rest are bounded by $\max(1,H)$. Sum over permutations and row choices. This coarse constant suffices for the exponent. Below $\varepsilon=D_n^{-1/(n-k)}$ the unit floor is inactive for feasible caps.
+
+For synthesis number the nodes from zero. Let $p_i$ be the polynomial of degree below $k$ taking value one at $i$ and zero at the next $k-1$ cyclic nodes. Multiply the corresponding linear factors and normalize at $i$. Use ordinary integer labels after wrapping. Set
+
+```math
+C=\max_{i,j}|p_i(j)|,\qquad B_{ij}=t^{j-i}p_i(j),\qquad 0\lt t\le1.
+```
+
+Evaluation factors through $k$ monomials. The diagonal scalings preserve that bound. The leading $k$ rows and columns are unit lower triangular. Surviving upper entries have $j-i\ge k$, and surviving lower entries have $i-j\le n-k$ because the zero window wraps. Thus the two caps are $Ct^k$ and $C/t^{n-k}$. Lean accepts any uniform bound $C\ge1$ and also constructs one from a sum. Set $t=(\varepsilon/C)^{1/k}$. The cap is at most $C^{n/k}\varepsilon^{-(n-k)/k}$. Together the inequalities pin down the growth of the infimum for fixed sizes, without assuming a minimizer. The constants depend on both sizes. Dividing the indices into independent integer blocks can lose the fractional exponent when $k$ does not divide $n$.
+
+The [border phenomenon](observable-geometry-and-resources.md#shared-products-mixed-coefficients-and-border-escape) occurs after restricting the observation. Full rank-limited tables form a closed set, but their visible prefixes can approach unattainable data while hidden responses escape every finite cap. A fixed slot bound also bounds all responses by continuity on a compact parameter box. This gives no sharp slot exponent. The [sharp W height bounds](observable-geometry-and-resources.md#sharp-height-bounds-and-paired-border-directions) concern full coefficient error against a bound on individual slots. Here rescaling factors inversely changes their heights at fixed response. Polynomial interpolation, matrix factorization and coefficient precision are offline costs.
+
+### Test the decision on finite values
+
+Choose the largest rival budget $b$ before measuring and fix $N\gt \max(2,2^b)$ for everyone. For each of the $N$ roots of unity $s$, measure the output $f$ on the private axes and on all indicated pairs. For each pair form the contrast
+
+```math
+f(s(a e_i+u_j))-f(su_j),
+```
+
+where $e_i$ is a hub axis and $u_j$ a private axis. Take $a=1$ on and above the diagonal and $a=\eta\gt 0$ below. The diagonal contrast must equal $s^2$ exactly. Every other contrast must have modulus at most $\tau$ at every phase. This is a maximum error on differences, with one forbidden input active at a time.
+
+Multiply by $s^{N-2}$ and average. The [cyclic character sum](regular-pencils.md#which-fourier-radius-survives-noise) selects degree two because each product at most doubles total degree. Here the grid avoids aliasing by covering the entire eligible degree range. The Fourier radius analysis for truncated multiplication instead balances wrap and noise. The private term cancels and the exact hub promise removes the pure hub term. What remains is $aB_{ij}$. Each raw reading error of modulus at most $\rho$ costs at most $\rho$ in a single averaged statistic and $2\rho$ in a contrast. Exact calibration still needs exact information. No small-noise inference of equality is implicit.
+
+The survey uses $N(n^2+n)$ raw scalar outputs with private axes reused. A two-phase alternative samples independent roots on the two active coordinates and takes weight $(1,1)$, using $N^2n^2$ pair readings before any reuse. It selects the mixed coefficient directly. The common-phase survey gives an exact **existence** test. Passing forces the coefficient bounds, and a homogeneous synthesis from any feasible table passes every phase. A particular high-degree witness can fail the survey despite acceptable quadratic coefficients.
+
+If the hub promise is not supplied, apply the same weight-two statistic to hub axes, sums of two distinct axes and doubled axes, plus the origin, then polarize. This literal implementation of the calibration test adds $N(2n+n(n-1)/2)+1$ raw readings, reusing the origin and reversed pairs. Homogeneity also lets one infer doubled axes and the zero value from the axis statistics alone, reducing the extra cost to $Nn(n+1)/2$. In the opening example $N=5$ and the exact hub is supplied. The optional reduced calibration adds 30 readings. Insufficient support aliases degrees two and $N+2$. Already $xz-(xz)^2$ vanishes on the unit pair at both signs and on both axes, despite unit mixed coefficient. Four corner values cannot generally determine that coefficient.
+
+### How much forbidden input is safe?
+
+The finite test is equivalent to rank at most $k$ with $\varepsilon=\tau$ and $H=\tau/\eta$. Thus for $0\lt \eta\le\tau\le1$,
+
+```math
+\eta^k\le D_n\tau^n.
+```
+
+For $\eta\gt \tau$ the unit floor instead rules out feasibility once $D_n\tau^{n-k}\lt 1$. The construction supplies $\tau=Ct^k$ and $\eta=t^n$, hence permits leakage up to $(\tau/C)^{n/k}$ by the same homogeneous witness. The threshold has order $\tau^{n/k}$ at fixed sizes. For one product the exact condition is $\eta\le\tau^n$. At three inputs and tolerance $1/4$ this means at most $1/64$. The opening decision therefore gives an alternative intervention if the product count cannot increase.
+
+### Why the hub guarantee matters
+
+Allow every hub polar entry magnitude at most $\delta\gt 0$, leaving the private block free. Now the exact mixed criterion is $\mathrm{rank}(B)\le 2k$. Necessity follows by taking a submatrix. Factor $B=L^T R$ with $2k$ rows after padding. Use the quadratic
+
+```math
+\tfrac12(tx_L+t^{-1}z_R)^T(tx_L+t^{-1}z_R),
+\qquad x_L=Lx,\quad z_R=Rz.
+```
+
+The mixed table is unchanged. The hub block scales as $t^2$, the private block as $t^{-2}$. Pair the squares to realize the output with $k$ products. Thus at exact prefixes any positive allowance cuts the price to $\lceil n/2\rceil$. For $2k\lt n$ the coefficient law uses $2k$ in place of $k$. This assertion concerns coefficients. The weight-two component of a common-phase contrast now contains an extra pure hub term of magnitude at most $a^2\delta/2$. Remove it using an additional hub-axis measurement or use independent phases.
+
+**A guard restores the exponent.** Cap every private polar entry at $H\ge1$ too and require $\delta\le\varepsilon\le1$. Swap the two column blocks of the polar matrix. Zero the hub block and subtract the strict upper errors in the mixed block and their transposes in the other copy. Every correction costs at most $\varepsilon$ per entry. The resulting block triangular determinant is one. The same perturbation argument gives
+
+```math
+1\le D_{2n} H^{2k}\varepsilon^{2(n-k)}.
+```
+
+The original synthesis has zero private and hub blocks. Hence the guarded coefficient exponent matches the exact-hub exponent. A reverse cap alone misses the private escape. The optimal constants and tradeoff for independent private and hub caps remain open here.
+
+Run the [standard-library replay](stable-sharing.py) with Python 3. It checks all 512 binary specifications on two triples sharing two coordinates by polynomial gcd of minors in the missing entry. It independently solves Vandermonde systems for 315 scaled tables through size fifteen, expands all row choices in 45 small cases, and checks aliasing, the intervention and private escape. These are exact arithmetic controls alongside the general proofs.
+
 ## Sources and scope
 
 The [commission](https://github.com/barriecooper/computational-representation-theory/issues/331) credits the researcher's quantum $\mathfrak{sl}_2$ and $\mathfrak{sl}_3$ diagram work for the Yoneda approach. A Koszul comparison would additionally need a grading, a suitable degree-zero base, degree-one generators, quadratic relations and a proof of linear resolution exactness through the claimed degrees, including any terminal defect for almost-Koszulity. Splitting identities alone say nothing about that exactness.

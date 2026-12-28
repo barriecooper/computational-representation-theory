@@ -2,9 +2,11 @@
 
 ## Current priority
 
-After [acceptance of #444](https://github.com/barriecooper/computational-representation-theory/issues/443#issuecomment-8146783401), [Issue #445](https://github.com/barriecooper/computational-representation-theory/issues/445) asks [what must cross an overlap](docs/mathematics/incidence/probe-reconstruction.md#what-must-cross-an-overlap) for one shared product budget. Other strands remain inactive.
+After [acceptance of #446](https://github.com/barriecooper/computational-representation-theory/issues/445#issuecomment-8147766476), [Issue #448](https://github.com/barriecooper/computational-representation-theory/issues/448) investigates [how much leakage sharing tolerates](docs/mathematics/incidence/probe-reconstruction.md#how-much-leakage-can-sharing-tolerate). Other strands remain inactive.
 
 ## Recent results
+
+[Overlapping charts](docs/mathematics/incidence/probe-reconstruction.md#what-must-cross-an-overlap) can require extra products even when all shared outputs agree.
 
 [Filtered observer changes](docs/mathematics/incidence/probe-reconstruction.md#which-local-observers-can-share-one-program) connect residual readings to shared quadratic computation.
 
