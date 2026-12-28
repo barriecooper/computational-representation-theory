@@ -18,17 +18,17 @@ open Capped
 def A : ℝ := 2*(897/1103 : ℝ)^2-1
 
 /-- A common strict lower bound for all competitors with at least three
-high readings. The test only needs a curvature budget of 1/500. -/
+high readings. The test only needs a curvature budget of 742/1000000. -/
 theorem exclude {q : Fin 8 → Query} {D : (Fin 8 → ℂ) → ℂ} {B r : ℝ}
     {k p m w : ℕ} (hs : splits q (17/10) k p m w)
     (total : k+m = 8) (hp : p ≤ k) (hw : w ≤ m) (hk : 3 ≤ k)
-    (cap : 1/500 ≤ B) (hd : Guarantees q A 4 2 B 8 D r) : 1656069/1000000 ≤ r := by
+    (cap : 742/1000000 ≤ B) (hd : Guarantees q A 4 2 B 8 D r) : 1656068431/1000000000 ≤ r := by
   by_cases h : 4 ≤ k
   · have tot : (k:ℝ)+m = 8 := by exact_mod_cast total
     have kl : (4:ℝ) ≤ k := by exact_mod_cast h
-    apply certificate (a := A) (l := -30556/10000) (b := 0)
-      (X := 835784/1000000) (Y := 835784/1000000)
-      (Z := 1086759/1000000) (W := 1086759/1000000) hs
+    apply certificate (a := A) (l := -3055193654/1000000000) (b := 0)
+      (X := 83659404023/100000000000) (Y := 83659404023/100000000000)
+      (Z := 108638394602/100000000000) (W := 108638394602/100000000000) hs
       (by norm_num [A]) (by norm_num) (by norm_num) (by rw [abs_zero]; linarith)
       _ _ (by norm_num) (by linarith) hd
     all_goals apply quadratic <;> norm_num [A]
@@ -38,9 +38,9 @@ theorem exclude {q : Fin 8 → Query} {D : (Fin 8 → ℂ) → ℂ} {B r : ℝ}
   have pp : (p:ℝ) ≤ 3 := by exact_mod_cast hp
   have ww : (w:ℝ) ≤ 5 := by exact_mod_cast hw
   by_cases t : (2 ≤ p ∧ w ≤ 4) ∨ p = 3 ∨ (p = 1 ∧ w = 0)
-  · apply certificate (a := A) (l := -30556/10000) (b := -1/500)
-      (X := 827784/1000000) (Y := 843784/1000000)
-      (Z := 1088463/1000000) (W := 1085059/1000000) hs
+  · apply certificate (a := A) (l := -3055193654/1000000000) (b := -742/1000000)
+      (X := 83362604023/100000000000) (Y := 83956204023/100000000000)
+      (Z := 108701557125/100000000000) (W := 108575288653/100000000000) hs
       (by norm_num [A]) (by norm_num) (by norm_num) (by norm_num; linarith)
       _ _ (by norm_num) _ hd
     · apply quadratic <;> norm_num [A]
@@ -56,9 +56,9 @@ theorem exclude {q : Fin 8 → Query} {D : (Fin 8 → ℂ) → ℂ} {B r : ℝ}
       · norm_num [a,d]
 
   · have tt : (p ≤ 1 ∧ 1 ≤ w) ∨ p = 0 ∨ (p = 2 ∧ w = 5) := by omega
-    apply certificate (a := A) (l := -30556/10000) (b := 1/500)
-      (X := 843784/1000000) (Y := 827784/1000000)
-      (Z := 1085059/1000000) (W := 1088463/1000000) hs
+    apply certificate (a := A) (l := -3055193654/1000000000) (b := 742/1000000)
+      (X := 83956204023/100000000000) (Y := 83362604023/100000000000)
+      (Z := 108575288653/100000000000) (W := 108701557125/100000000000) hs
       (by norm_num [A]) (by norm_num) (by norm_num) (by norm_num; linarith)
       _ _ (by norm_num) _ hd
     · apply quadratic <;> norm_num [A]
