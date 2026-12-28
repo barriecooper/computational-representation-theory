@@ -15,16 +15,19 @@ namespace Incidence.Pure
 open Module Matrix Submodule
 variable {n k h : ℕ}
 
-private def flipAt (h : ℕ) (i : Fin n) : Fin n :=
+/-- Leave the first h positions fixed and reverse the remaining positions. -/
+def flipAt (h : ℕ) (i : Fin n) : Fin n :=
   if _a : i.val < h then i else ⟨n+h-1-i.val,by omega⟩
 
-private theorem flips (h : ℕ) : Function.Involutive (flipAt (n := n) h) := by
+/-- The tail reversal is its own inverse. -/
+theorem flips (h : ℕ) : Function.Involutive (flipAt (n := n) h) := by
   intro i
   apply Fin.ext
   unfold flipAt
   split_ifs <;> simp_all <;> omega
 
-private theorem tail {i : Fin n} (a : h ≤ i.val) :
+/-- A tail index and its reflection have fixed sum, and both lie in the tail. -/
+theorem tail {i : Fin n} (a : h ≤ i.val) :
     h ≤ (flipAt h i).val ∧ i.val + (flipAt h i).val + 1 = n+h := by
   unfold flipAt
   split
@@ -32,10 +35,12 @@ private theorem tail {i : Fin n} (a : h ≤ i.val) :
   · change h ≤ n+h-1-i.val ∧ i.val + (n+h-1-i.val) + 1 = n+h
     omega
 
-private def stripe (h : ℕ) (w : Fin n → ℂ) : Sq n :=
+/-- Put weights on the reversed tail and leave every other entry zero. -/
+def stripe (h : ℕ) (w : Fin n → ℂ) : Sq n :=
   Matrix.of fun i j => if i.val < h then 0 else if flipAt h i = j then w i else 0
 
-private theorem stripeSym (w : Fin n → ℂ) (a : ∀ i, w (flipAt h i) = w i) :
+/-- Weights constant on reflection orbits give a symmetric stripe. -/
+theorem stripeSym (w : Fin n → ℂ) (a : ∀ i, w (flipAt h i) = w i) :
     (stripe h w).IsSymm := by
   apply Matrix.ext
   intro i j
@@ -65,7 +70,8 @@ private theorem stripeOp {b : ℝ} (p : 0 ≤ b) (w : Fin n → ℂ)
   exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (norm_nonneg _) (a i (not_lt.mp z)) 2)
     (sq_nonneg _)
 
-private theorem rowLimit (M : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℂ) (q : h ≤ n)
+/-- A row certificate for the product budget. The paired lower rows are redundant. -/
+theorem rowLimit (M : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℂ) (q : h ≤ n)
     (r : ∀ i : Fin n, h ≤ i.val → ∃ a : ℂ, M.row (.inr i) = a • M.row (.inl (flipAt h i))) :
     M.rank ≤ n + h := by
   let b : Fin n ⊕ Fin h → Fin n ⊕ Fin n := Sum.map id (Fin.castLE q)
