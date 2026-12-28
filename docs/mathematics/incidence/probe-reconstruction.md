@@ -438,6 +438,85 @@ Double the complete 111-batch design. Under one radius-24 ball and tolerance one
 
 **Context.** The lower frame inequality, E-optimal design criterion, least-eigenspace test and invariant averaging are established methods. Compare Kiefer, *Optimum Experimental Designs* (1959) and *General Equivalence Theory for Optimum Designs (Approximate Theory)* (1974), and Pukelsheim and Studden, *E-optimal designs for polynomial regression* (1993). The transfer here starts with the allowed differential of a fixed program, fixes the inherited source metric, and certifies exact integer purchases against the specified competitors. Changing coordinates without transporting the metric can change the answer.
 
+## Can symmetry replace a reverse step?
+
+Buy one forward reading from each of three channels. With $\omega$ a nonreal cube root of unity, the noiseless outputs at input $z=c$ are
+
+```math
+F_j(z)=\omega^j z+\kappa\omega^{2j}z^2,\qquad j=0,1,2.
+```
+
+Multiply reading $j$ by $\omega^{-j}$ and average. The linear terms agree and the quadratic terms sum to zero. With one joint Euclidean noise ball of radius $\sqrt3$, the worst absolute error is one. For $|c|\le2$ and $|\kappa|\le1$, **even three signed readings from one channel cannot guarantee error below 1.01**. The distinction is access to different phases. Here is how to predict it and how to tell when it disappears.
+
+### What survives a change of path?
+
+Take finite-dimensional complex representations of a finite group, with a fixed base point translated to zero. Use a holomorphic second jet, or simply a polynomial, with equivariant observer $F$ and invariant Hermitian metrics. Average positive forms over the group if the metric is a design choice. A prescribed noise metric must actually be checked. With the constant removed, write $F(z)=Lz+Q(z,z)+o(\Vert z\Vert^2)$ where $Q$ is symmetric and equals half the second differential. For real time and $z(t)=tv+t^2a+o(t^2)$ the first two coefficients are
+
+```math
+Lv,\qquad La+Q(v,v).
+```
+
+Thus acceleration is $2a$. For the exact quadratic map on the truncated path the remaining terms are $2t^3Q(v,a)+t^4Q(a,a)$. Substituting $t=s+\lambda s^2$ adds $\lambda Lv$ to the second coefficient. The class of $Q(v,v)$ modulo the image of $L$ survives both choices. Orthogonal projection gives its minimum-norm representative. For an immersion with a Euclidean ambient metric this is half the normal acceleration. With a kernel there need not even be a well-defined form on observed velocities. For example $F(x,y)=(x,y^2)$ distinguishes lifts of the same first coefficient at second order.
+
+The mesh and action constrain which maps are allowed. They do not supply an embedding, a metric, an evolution law, a sampling operator or a preferred lift. The [repair calculation](#which-repairs-survive) also discards an image, for a different purpose. The [eight-reading experiment](witness-coefficient-tangents.md#what-does-unknown-curvature-cost) has spatial terms $tcy^2$ and $t^2by^2$ proportional at a common step. No spatial projection there separates them. That coefficient describes a chosen path. Unrestricted $a$ likewise adds the entire velocity image to the nuisance at a common nonzero step. Distinct step sizes can change the stacked images. Higher-order remainders require their own bounds before a jet prediction becomes a finite-step guarantee.
+
+### Which copies must be observed?
+
+After sampling, let $L:W\to Y$ denote the actual velocity map and $N$ the linear span of unwanted observations. In characteristic zero, polarization gives the span of $Q(v,v)$ as the image of the induced map from $\mathrm{Sym}^2 W$. Include all permitted acceleration images and other drift. With $P$ orthogonal projection onto $N^\perp$, a linear decoder satisfying $DL=I$ and $DN=0$ exists exactly when $PL$ is injective. Indeed such a decoder factors through the quotient. Conversely invert there on the velocity image and extend linearly.
+
+For nonzero $W$ and injective $PL$ the least gain and optimal amplification are
+
+```math
+\sigma^2=\lambda_{\min}(L^*PL),\qquad \|D\|_{\min}=1/\sigma.
+```
+
+The projected least-squares inverse achieves the bound. A unit minimizing direction forces it by applying the decoder to its projected image. For arbitrary additive nuisance and unrestricted velocities, noise radius $\delta$ gives exact error $\delta/\sigma$ even against nonlinear decoders. Cancel the tangent-to-nuisance component with an allowed nuisance vector and use opposite velocities of length $\delta/\sigma$ along that direction, cancelling the residual with noise. If injectivity fails, scale a hidden velocity arbitrarily. A zero velocity space costs zero, as does zero noise in the injective case. These lower bounds require the stated freedoms. A bounded or tied family can have much smaller risk.
+
+Equivariance at the fixed point makes $L$ and the symmetric-square map intertwiners by comparing coefficients and polarizing. For a character $\chi$ of $W$, the symmetric-square character at $g$ is $(\chi(g)^2+\chi(g^2))/2$ by summing unordered eigenvalue products. Use the character inner product to locate possible common types. If $L$ is injective and the nuisance has disjoint types, Schur's lemma gives separation and invariant metrics make the two images orthogonal. For a cyclic eigenline of weight one the square has weight two. This predicts a forward contrast before optimizing any steps.
+
+With overlap write the actual maps on the copies of each simple $U$ as $A_U,B_U$ for velocity and nuisance. Test
+
+```math
+\mathrm{rank}[B_U\ A_U]-\mathrm{rank}(B_U)=\dim\mathrm{Hom}_G(U,W).
+```
+
+Indeed the projected map on that block is the identity on $U$ tensored with the projected copy map. Its kernel dimension contributes $\dim U$ times the copy nullity. Take the smallest eigenvalue over the projected copy Grams in orthonormal copy coordinates, using the [copy metrics](#how-to-measure-a-copy). For two identical output characters, place velocity at $(1,0)$ and nuisance at $(0,1)$, $(1,0)$ or $(2,1)$. The squared gains are one, zero and one fifth with identical character data. This occurs for genuine quadratic jets already with trivial actions on a scalar source and $Q(z,z)=z^2$ times the specified column.
+
+Check sampling separately. A complete orbit at a common step carries the shift action. Restricting to a subgroup requires decomposing again. A lone channel has no such cyclic shift and both columns can coincide. A partial list or unequal step assignment requires a new intertwining check or direct Gram computation. The [network stencil](#a-network-diagnostic-without-symmetry) illustrates why rank alone cannot price that loss.
+
+### Which lists reach the floor?
+
+Mark a complex input wire prepared at $z=tc$ by the experiment, a fixed phase multiplier, a square gate and an affine readout with shared unknown weight $\kappa$. The input and intermediate wires are inaccessible. Equivalently fan out the input and its square with the displayed phase weights. Rotation by $\omega$ shifts channel $j$ to $j+1$ modulo $q$ because $\omega^q=1$. For a primitive root and odd $q\ge3$ these are distinct channels. The proof of cancellation needs only a nontrivial unit root. The parameter is invariant under rotation, fixed within a hypothesis and free to change between hypotheses.
+
+Charge one preparation and one scalar complex read for each of $n$ predetermined queries, including repeats. A negative real step needs reverse access and costs a full reading. Zero baseline is known algebraically and costs no query. Generating the whole orbit has no discount. A device supporting arbitrary phase preparation on one channel can emulate the orbit at the same scalar cost. A device exposing internal wires or charging for a whole array at once defines another experiment.
+
+Put $x_i=t_i\omega^{j_i}$ with $0\lt |t_i|\le1$, and $r=\delta/\sqrt n$ with $0\lt r\lt S$, $K\gt0$. The observation is $x_ic+\kappa(x_ic)^2$ plus noise with squared norm at most $nr^2$, for $|c|\le S$, $|\kappa|\le K$. Every decoder pays at least $r$ since $c=\pm r$, $\kappa=0$ can both give zero data. The floor is attainable exactly when
+
+```math
+|t_i|=1\quad\text{for every }i,\qquad
+\sum_i t_i^3\omega^{j_i}=0.
+```
+
+The sum is the column correlation $\sum_i\overline{x_i}x_i^2$. At unit magnitude it equals $u=\sum_i x_i$. Use $\sum_i\overline{x_i}y_i/n$ on the raw data $y$. Its norm is $1/\sqrt n$ and the quadratic response vanishes. In the independent relaxation the squared projected gain at unit magnitudes is $n-|u|^2/n$. The [fixed-list minimax construction](witness-coefficient-tangents.md#price-one-list-first) also prices bounded independent discs of radii $S,KS^2$ and the joint ball. This gives an upper bound for the tied model. To prove necessity we must return to actual gates.
+
+Set $d=\kappa c$ and $E(d)=\sum_i |x_i(1+x_id)|^2$. A short step gives $E(0)\lt n$. Otherwise if $u\ne0$, take $d=-h\overline u$ with $h=\min(Kr/|u|,1/n)$. Then
+
+```math
+E(d)=n+n|d|^2+2\Re(ud)=n-(2h-nh^2)|u|^2\lt n.
+```
+
+In either case choose $r\lt s\le S$ sufficiently close to $r$ that $s^2 E(d)\le nr^2$. Use $(c,\kappa)=(s,d/s)$ and $(-s,-d/s)$. Each uses one legal shared weight, the signals are opposite, and a single noise vector per hypothesis cancels the entire list. The common output forces error at least $s$. If $K=0$ the moment constraint disappears. At $r\ge S$ zero decoding already attains $S$ by the same opposite-input test. At zero noise the strict perturbation argument does not apply.
+
+### What does symmetry save?
+
+A forward full orbit sums to zero by the geometric series. For three channels the sole real relation among $1,\omega,\omega^2$ is their sum, by taking imaginary parts after eliminating $\omega^2$. Hence forward counts must agree. With signed access the positive counts minus negative counts must agree across channels. A missing channel defeats any nonempty forward purchase at the floor. Repeating complete orbits works. One opposite pair works even on one channel, and so do repeated pairs at any even budget. Signed multichannel access always includes the forward choices.
+
+For odd $n=q$ on one channel absorb its unit phase into $c$. Even the closed cube of real steps including zero has no balanced unit list by parity. At each list the strict inequality $s^2E(d)\lt nr^2$ holds at $s=r$ for some $|d|\le Kr$. This union of open sets contains the product of the singleton radius and the compact cube. The tube lemma gives one larger $s\le S$ valid for the entire cube with a list-dependent $d$. Thus even the infimum over signed single-channel schedules exceeds the floor.
+
+For the opening example let $H=3-\sum t_i^2$. If $H\ge1/4$ use $d=0$. Otherwise $1-|t|^3\le3(1-t^2)/2$ gives $|\sum t_i^3|\ge1-3H/2\gt1/2$ by rounding to three signs. Choose $d$ of magnitude $1/6$ opposite that real sum. The cross term saves at least $1/6$ and the quartic term costs at most $3/36$. Thus $1.01^2 E(d)\lt3$ in both cases. At equal cost the three phases avoid reverse access and the odd-budget loss. The comparison does not price an extra phase generator.
+
+Run `python3 phase-check.py` here for [exact rational controls](phase-check.py). The script computes in the cubic-root field, evaluates both opposite gate arrays for losing lists and tests saturating noise for winning ones. Six of 27 ordered forward triples and twelve of 216 signed triples win. This finite replay includes short steps and two full orbits. Checking one list with supplied phases and applying the row each take linear arithmetic in the list length. The control enumerates only the displayed bounded grids. See the [theorem and proof status table](../../../lean/statements/incidence.md#equivariant-jet-experiments).
+
 ## Sources and scope
 
 The [commission](https://github.com/barriecooper/computational-representation-theory/issues/331) credits the researcher's quantum $\mathfrak{sl}_2$ and $\mathfrak{sl}_3$ diagram work for the Yoneda approach. A Koszul comparison would additionally need a grading, a suitable degree-zero base, degree-one generators, quadratic relations and a proof of linear resolution exactness through the claimed degrees, including any terminal defect for almost-Koszulity. Splitting identities alone say nothing about that exactness.

@@ -1124,6 +1124,31 @@ python3 docs/mathematics/incidence/robust-check.py
 
 Expect `(111, 666, true, true)`. The arithmetic checks the two dual totals. The imported proofs supply the bounds and attainability.
 
+## Equivariant jet experiments
+
+[Derivation and purchases](../../docs/mathematics/incidence/probe-reconstruction.md#can-symmetry-replace-a-reverse-step) · [Independent arithmetic](../../docs/mathematics/incidence/phase-check.py)
+
+| Question | Source and status |
+| --- | --- |
+| What changes under acceleration? | Lean [JetCopies](../CRT/Algebraic/Observation/JetCopies.lean) `Jet.expand` and [JetSeparation](../CRT/Algebraic/Observation/JetSeparation.lean) `Jet.normal` for polynomials. Taylor expansion and reparametrisation on paper. |
+| Can we cancel a span? | Lean `Jet.separate`, `Jet.projected`, `Jet.characters`, `Jet.product` and `Jet.copies`. The projected risk assumes arbitrary additive nuisance. The symmetric-square character formula, metric interpretation and placement examples are on paper. |
+| Can an arbitrary decoder beat the demodulated row? | Lean [PhaseRisk](../CRT/Algebraic/Observation/PhaseRisk.lean) `Phase.hidden`, `floorBound` and [PhaseFloor](../CRT/Algebraic/Observation/PhaseFloor.lean) `criterion` for the tied family. `relaxedPrice` concerns independent discs. |
+| Does buying phases help? | Lean [PhaseOrbit](../CRT/Algebraic/Observation/PhaseOrbit.lean) `equivariant`, `distinct`, `forward`, `moment` and `triple`. Grouping by signed counts and gate costs on paper. |
+| Could single-channel lists approach the floor? | Lean [PhaseGap](../CRT/Algebraic/Observation/PhaseGap.lean) `uniformGap` and `oddGap` for a compact family and the real cube. Phase rotation and the numerical 1.01 bound on paper. |
+
+Read `r` as noise radius divided by the square root of the number of readings. The least gain in `Jet.projected` refers to the composed map.
+
+```lean
+import CRT.Algebraic.Observation.JetCopies
+import CRT.Algebraic.Observation.PhaseOrbit
+open Incidence
+#check Jet.copies
+#check Jet.projected
+#check Phase.criterion
+#check Phase.forward
+#check Phase.oddGap
+```
+
 ## Finite network design
 
 [Price of curvature](../../docs/mathematics/incidence/witness-coefficient-tangents.md#what-does-unknown-curvature-cost) · [Rational replay](../../docs/mathematics/incidence/curvature.js)

@@ -8,6 +8,8 @@
 
 [Noisy Fourier design](#noisy-fourier-design) compares the slot floor, stationary point and crossing.
 
+[Equivariant experiments](../mathematics/incidence/probe-reconstruction.md#can-symmetry-replace-a-reverse-step) · Run `python3 docs/mathematics/incidence/phase-check.py` for [exact cubic-root arithmetic](../mathematics/incidence/phase-check.py), shared adverse hypotheses and placement controls. [Lean coverage](../../lean/statements/incidence.md#equivariant-jet-experiments) includes arbitrary decoders and the uniform odd-budget gap.
+
 [Robust observation prices](../mathematics/incidence/probe-reconstruction.md#what-does-robust-recovery-cost) · [Lean checks and executable example](../../lean/statements/incidence.md#robust-observation-prices) · Run `python3 docs/mathematics/incidence/robust-check.py` with Python 3.10+ for exact marked spectra, price and noise controls.
 
 [Planning payoff](../mathematics/incidence/feedback.md#when-does-tree-selection-pay-for-itself) · Run `python3 docs/mathematics/incidence/payoff-check.py docs/mathematics/incidence/payoff.csv` for the retained native measurements. The guide includes quick and full reproduction commands.

@@ -8,6 +8,8 @@
 
 [Ordered Boolean circuits](../mathematics/boolean-sat/quadratic-sharing.md#do-quadratic-outputs-always-admit-an-optimal-one-layer-circuit) preserve both exact AND cost sets under affine coordinate changes. The six versus seven gap answers the reported single-layer question. Historical priority remains unresolved.
 
+[Equivariant experiments](../mathematics/incidence/probe-reconstruction.md#can-symmetry-replace-a-reverse-step) use observed copy maps to predict cancellation. A complete forward orbit reaches the noise floor. A single signed channel has a uniform loss at odd budget. Which aspects of normal variation survive changes of embedding and observer remains open.
+
 [Robust observation prices](../mathematics/incidence/probe-reconstruction.md#what-does-robust-recovery-cost) connect repeated simple types to a lower bound for arbitrary bounded real readings. The same least directions force radial counts without forcing particular angles. The [approved shift](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-8112110347) pauses feedback optimisation, including the indexed-access question below.
 
 [Choosing a section solver](../mathematics/incidence/feedback.md#which-section-solver-fits) now covers tree purchase, cyclic bags, sparse support, automatic recognition, selection and reuse. A tree in each state fibre suffices for agreement. A common uniform tree can be recognised without enumerating all graphs. For fixed visible boundaries, tariff changes preserve actual scans. The crossover depends on the setup premium and cumulative savings.
