@@ -247,6 +247,7 @@ public import CRT.Algebraic.Observation.NullHub
 public import CRT.Algebraic.Observation.ProbeFamily
 public import CRT.Algebraic.Observation.TreeTransport
 public import CRT.Algebraic.Observation.BagPrice
+public import CRT.Algebraic.Observation.PrefixBank
 public import CRT.Algebraic.Observation.PairGraph
 public import CRT.Algebraic.Observation.ChartFamilies
 public import CRT.Algebraic.Observation.ObserverPath
