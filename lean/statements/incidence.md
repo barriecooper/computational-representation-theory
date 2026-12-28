@@ -1124,6 +1124,37 @@ python3 docs/mathematics/incidence/robust-check.py
 
 Expect `(111, 666, true, true)`. The arithmetic checks the two dual totals. The imported proofs supply the bounds and attainability.
 
+## Overlap budgets
+
+[How to use the separator test](../../docs/mathematics/incidence/probe-reconstruction.md#what-must-cross-an-overlap) · [Issue #445](https://github.com/barriecooper/computational-representation-theory/issues/445)
+
+| Question | Evidence and assumptions |
+| --- | --- |
+| What survives restriction? | Lean [SeparatorRank](../CRT/Algebraic/Observation/SeparatorRank.lean) `separatorRank` for complex symmetric matrices and `separatorBudget` for observed bags and complete separator rows via [completion](../CRT/Algebraic/Observation/PairCompletion.lean). |
+| Can fixed frames align? | Lean [TreeTransport](../CRT/Algebraic/Observation/TreeTransport.lean) `treeTransport` assumes a group action and running intersection. Assignments outside bags are ignored. |
+| Which frames exist? | Paper proof in the guide for the complex quotient embedding, Witt extension, kernel messages, common-separator synthesis and whole bags. Lean proves the common-separator lower bound. |
+| Which probes fit? | Lean [NullHub](../CRT/Algebraic/Observation/NullHub.lean) `hubPrice`, `hubSpace`, `fullHub`, `oneProbe` for zero diagonal and null hub. `normalHub` uses [normalPrice](../CRT/Algebraic/Observation/FilteredChange.lean) under the stated scalar residual equality. |
+| How large is the gap? | Lean [ProbeFamily](../CRT/Algebraic/Observation/ProbeFamily.lean) `matchedPrice` for every size. The cycle gain rule and interpolation are paper arguments with [finite controls](../../docs/mathematics/incidence/overlap.py). |
+
+Try seven probes. The first six products cannot suffice even with arbitrary intermediate degrees.
+
+```lean
+import CRT.Algebraic.Observation.ProbeFamily
+import CRT.Algebraic.Observation.TreeTransport
+open Incidence.Radial
+#check treeTransport
+#check separatorBudget
+#check hubSpace
+#check normalHub
+#check oneProbe
+example :
+    let E := hubPairs (firstHalf 7) (fun _ _ => True)
+    Scalar (direction E) (values E (matched 7)) 7 ∧
+      ¬Scalar (direction E) (values E (matched 7)) 6 := by
+  exact ⟨(matchedPrice 7).mpr le_rfl, fun h =>
+    (by decide : ¬7 ≤ 6) ((matchedPrice 7).mp h)⟩
+```
+
 ## Filtered observer changes
 
 [Local data and global cost](../../docs/mathematics/incidence/probe-reconstruction.md#which-local-observers-can-share-one-program) · [Exact controls](../../docs/mathematics/incidence/observer-sharing.py)

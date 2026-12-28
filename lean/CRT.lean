@@ -242,6 +242,10 @@ public import CRT.Algebraic.Observation.PhaseOrbit
 public import CRT.Algebraic.Observation.RadialObserver
 public import CRT.Algebraic.Observation.TraceSpace
 public import CRT.Algebraic.Observation.PairCompletion
+public import CRT.Algebraic.Observation.SeparatorRank
+public import CRT.Algebraic.Observation.NullHub
+public import CRT.Algebraic.Observation.ProbeFamily
+public import CRT.Algebraic.Observation.TreeTransport
 public import CRT.Algebraic.Observation.PairGraph
 public import CRT.Algebraic.Observation.ChartFamilies
 public import CRT.Algebraic.Observation.ObserverPath

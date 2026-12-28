@@ -2,9 +2,11 @@
 
 ## Current priority
 
-After [acceptance of #442](https://github.com/barriecooper/computational-representation-theory/issues/441#issuecomment-8139802160), [Issue #443](https://github.com/barriecooper/computational-representation-theory/issues/443) asks [which local observers can share one program](docs/mathematics/incidence/probe-reconstruction.md#which-local-observers-can-share-one-program). Compare exact radial computation with prescribed jets and chart dispatch. Other strands remain inactive.
+After [acceptance of #444](https://github.com/barriecooper/computational-representation-theory/issues/443#issuecomment-8146783401), [Issue #445](https://github.com/barriecooper/computational-representation-theory/issues/445) asks [what must cross an overlap](docs/mathematics/incidence/probe-reconstruction.md#what-must-cross-an-overlap) for one shared product budget. Other strands remain inactive.
 
 ## Recent results
+
+[Filtered observer changes](docs/mathematics/incidence/probe-reconstruction.md#which-local-observers-can-share-one-program) connect residual readings to shared quadratic computation.
 
 [Changing the observer](docs/mathematics/incidence/probe-reconstruction.md#what-does-changing-the-observer-cost) separates normal ambiguity from exact wire cost.
 
