@@ -2,9 +2,9 @@ module
 
 public import CRT.Boolean.Quadratic.Pinning
 
-/-! # Independent representatives for order-three orbits
+/-! # Representatives for closed spans of integral rank
 
-Binary form of the linear Hall theorem for pairs. Closing a subspace under
+Start with `Scale.spanning`, a linear Hall theorem for pairs. Closing a subspace under
 a turn satisfying J² = I + J makes every new orbit contribute two dimensions
 or none. Shrink one pair at a time while preserving all subset inequalities.
 -/
@@ -130,103 +130,112 @@ def Reserve (J : E →ₗ[F] E) (a b : I → E) (s : Finset I) (d : ℕ) :=
 
 variable {δ : ℕ}
 
-private theorem exactSize (rot : ∀ x, J (J x) = x + J x) (A : Submodule F E)
-    (k : ℕ) (le : 2*k ≤ finrank F (hull J A) + 2*δ)
-    (lt : finrank F (hull J A) + 2*δ < 2*k+2) :
-    finrank F (hull J A) + 2*δ = 2*k := by
-  have := even rot A (k-δ) (by omega) (by omega)
-  omega
+/-- A span enlargement with an integral rank measured in units of d.
+The sum law ensures submodularity after rescaling. -/
+structure Scale (C : Submodule F E → Submodule F E) (d : ℕ) : Prop where
+  /-- Deleting a pair costs at most two binary dimensions. -/
+  size : 2 ≤ d
+  /-- Closing keeps the given rows. -/
+  incl : ∀ A, A ≤ C A
+  /-- Closing the union amounts to summing closed spans. -/
+  join : ∀ A B, C (A ⊔ B) = C A ⊔ C B
+  /-- Every closed dimension is a whole number of units. -/
+  units : ∀ A, d ∣ finrank F (C A)
 
-private theorem obstruction (rot : ∀ x, J (J x) = x + J x)
-    (h : Reserve J a b s δ) (i : I) (e : ¬ Reserve J a (Function.update b i (a i)) s δ) :
-    ∃ t ⊆ s, i ∉ t ∧ finrank F (hull J (both a b t)) + 2*δ < 2*t.card+2 ∧
-      a i ∈ hull J (both a b t) := by
-  unfold Reserve at e
+namespace Scale
+variable {C : Submodule F E → Submodule F E} {d : ℕ} (law : Scale C d)
+include law
+
+omit [FiniteDimensional F E] in
+/-- Enlarging the input cannot shrink its closure. -/
+theorem mono (h : A ≤ P) : C A ≤ C P := by
+  have := law.join A P
+  rw [sup_eq_right.mpr h] at this
+  exact sup_eq_right.mp this.symm
+
+private def Enough (C : Submodule F E → Submodule F E) (d : ℕ)
+    (a b : I → E) (s : Finset I) (δ : ℕ) :=
+  ∀ t : Finset I, t ⊆ s → d*t.card ≤ finrank F (C (both a b t)) + d*δ
+
+private theorem failed (h : Enough C d a b s δ)
+    (i : I) (e : ¬ Enough C d a (Function.update b i (a i)) s δ) :
+    ∃ u ⊆ s, i ∈ u ∧
+      finrank F (C (both a (Function.update b i (a i)) u)) + d*δ + d ≤ d*u.card := by
+  unfold Enough at e
   push Not at e
   obtain ⟨u,j,k⟩ := e
   let P := both a (Function.update b i (a i)) u
   have mem := both_le.mp (show P ≤ P from le_rfl)
-  have d : i ∈ u := by
-    by_contra n
+  refine ⟨u,j,?_,?_⟩
+  · by_contra n
     have sub : both a b u ≤ P := both_le.mpr fun x r => by
       simpa [Function.update_of_ne (show x ≠ i by rintro rfl; contradiction)] using mem x r
-    exact k.not_ge ((h u j).trans (Nat.add_le_add_right (finrank_mono
-      (close_le (sub.trans (inside J P)) fun _ => turn rot)) _))
-  let t := u.erase i
-  have ss : t ⊆ s := (Finset.erase_subset _ _).trans j
-  have sub : both a b t ≤ P := both_le.mpr fun x r => by
-    obtain ⟨n,z⟩ := Finset.mem_erase.mp r
-    simpa [Function.update_of_ne n] using mem x z
-  have r := close_le (sub.trans (inside J P)) (fun _ => turn rot)
-  have v := finrank_mono r
-  have count : u.card = t.card+1 := (Finset.card_erase_add_one d).symm
-  change finrank F (hull J P) + 2*δ < 2*u.card at k
-  refine ⟨t,ss,Finset.notMem_erase _ _,by omega,?_⟩
-  by_contra n
-  have := jump rot r _ (mem i d).1 n
-  have := h t ss
-  omega
+    exact k.not_ge ((h u j).trans (Nat.add_le_add_right (finrank_mono (law.mono sub)) _))
+  obtain ⟨r,eq⟩ := law.units P
+  change finrank F (C P) + d*δ < _ at k
+  rw [eq,← Nat.mul_add] at k
+  change finrank F (C P) + d*δ + d ≤ _
+  rw [eq,← Nat.mul_add,← Nat.mul_succ]
+  exact Nat.mul_le_mul_left _ (Nat.lt_of_mul_lt_mul_left k)
 
-
-omit [FiniteDimensional F E] [DecidableEq I] in
-private theorem flip (h : Reserve J a b s δ) : Reserve J b a s δ := by
+omit law [FiniteDimensional F E] [DecidableEq I] in
+private theorem flip (h : Enough C d a b s δ) : Enough C d b a s δ := by
   intro u i
   rw [both,sup_comm,← both]; exact h u i
 
--- Two failed choices would give two tight subsets. Their union admits the
--- entire pair at no additional dimension, contradicting the subset bound.
-private theorem one (rot : ∀ x, J (J x) = x + J x) (h : Reserve J a b s δ) {i} (hi : i ∈ s) :
-    Reserve J a (Function.update b i (a i)) s δ ∨ Reserve J (Function.update a i (b i)) b s δ := by
+-- Both failed subsets contain i. Adding the shrunk spans restores the
+-- full pair on the union, losing just i from the intersection.
+private theorem one (h : Enough C d a b s δ) {i} :
+    Enough C d a (Function.update b i (a i)) s δ ∨
+    Enough C d (Function.update a i (b i)) b s δ := by
   by_contra! no
-  obtain ⟨u,j,n,p,e⟩ := obstruction rot h i no.1
-  obtain ⟨v,k,m,q,d⟩ := obstruction rot (flip h) i (fun y => no.2 (flip y))
-  rw [both,sup_comm,← both] at q d
-  let P := hull J (both a b u)
-  let Q := hull J (both a b v)
-  have l : hull J (both a b (insert i (u ∪ v))) ≤ P ⊔ Q := by
-    apply close_le
-    · apply both_le.mpr
-      intro x hx
-      rcases Finset.mem_insert.mp hx with rfl|r
-      · exact ⟨mem_sup_left e,mem_sup_right d⟩
-      rcases Finset.mem_union.mp r with z|z
-      · have t := both_le.mp (inside J (both a b u)) x z
-        exact ⟨mem_sup_left t.1,mem_sup_left t.2⟩
-      have t := both_le.mp (inside J (both a b v)) x z
-      exact ⟨mem_sup_right t.1,mem_sup_right t.2⟩
-    rintro _ hz
-    obtain ⟨w,r,y,t,rfl⟩ := mem_sup.mp hz
-    rw [map_add]
-    exact mem_sup.mpr ⟨_,turn rot r,_,turn rot t,rfl⟩
-  have z : hull J (both a b (u ∩ v)) ≤ P ⊓ Q := by
-    apply close_le
-    · apply both_le.mpr
-      intro x hx
-      have r := both_le.mp (inside J (both a b u)) x (Finset.mem_inter.mp hx).1
-      have t := both_le.mp (inside J (both a b v)) x (Finset.mem_inter.mp hx).2
-      exact ⟨⟨r.1,t.1⟩,⟨r.2,t.2⟩⟩
-    exact fun _ hx => ⟨turn rot hx.1,turn rot hx.2⟩
-  have lt := (h _ (Finset.insert_subset hi (Finset.union_subset j k))).trans (Nat.add_le_add_right (finrank_mono l) _)
-  have le := (h _ (Finset.inter_subset_left.trans j)).trans (Nat.add_le_add_right (finrank_mono z) _)
-  rw [Finset.card_insert_of_notMem (by simp [n,m])] at lt
-  have eu := exactSize rot _ _ (h u j) p
-  have ev := exactSize rot _ _ (h v k) q
-  have eq := finrank_sup_add_finrank_inf_eq P Q
-  have card := Finset.card_union_add_card_inter u v
-  change finrank F P + 2*δ < _ at p
-  change finrank F Q + 2*δ < _ at q
-  change finrank F P + 2*δ = 2*u.card at eu
-  change finrank F Q + 2*δ = 2*v.card at ev
+  obtain ⟨u,j,n,p⟩ := law.failed h i no.1
+  obtain ⟨v,k,m,q⟩ := law.failed (flip h) i (fun y => no.2 (flip y))
+  let P := both a (Function.update b i (a i)) u
+  let Q := both b (Function.update a i (b i)) v
+  have l := both_le.mp (le_refl P)
+  have r := both_le.mp (le_refl Q)
+  have un : both a b (u ∪ v) ≤ P ⊔ Q := by
+    apply both_le.mpr
+    intro x hx
+    by_cases t : x = i
+    · subst x; exact ⟨mem_sup_left (l i n).1,mem_sup_right (r i m).1⟩
+    rcases Finset.mem_union.mp hx with z|z
+    · have e := l x z
+      rw [Function.update_of_ne t] at e
+      exact ⟨mem_sup_left e.1,mem_sup_left e.2⟩
+    have e := r x z
+    rw [Function.update_of_ne t] at e
+    exact ⟨mem_sup_right e.2,mem_sup_right e.1⟩
+  have inter : both a b ((u ∩ v).erase i) ≤ P ⊓ Q := by
+    apply both_le.mpr
+    intro x hx
+    obtain ⟨t,hx⟩ := Finset.mem_erase.mp hx
+    have e := l x (Finset.mem_inter.mp hx).1
+    have f := r x (Finset.mem_inter.mp hx).2
+    rw [Function.update_of_ne t] at e f
+    exact ⟨⟨e.1,f.2⟩,⟨e.2,f.1⟩⟩
+  have a₁ := law.mono un
+  rw [law.join] at a₁
+  have a₂ := le_inf (law.mono (inter.trans inf_le_left)) (law.mono (inter.trans inf_le_right))
+  have lt := (h _ (Finset.union_subset j k)).trans (Nat.add_le_add_right (finrank_mono a₁) _)
+  have le := (h _ ((Finset.erase_subset _ _).trans (Finset.inter_subset_left.trans j))).trans
+    (Nat.add_le_add_right (finrank_mono a₂) _)
+  have eq := finrank_sup_add_finrank_inf_eq (C P) (C Q)
+  have card := congrArg (d * ·) (Finset.card_union_add_card_inter u v)
+  rw [← Finset.card_erase_add_one (Finset.mem_inter.mpr ⟨n,m⟩)] at card
+  simp only [Nat.mul_add,Nat.mul_one] at card
+  change finrank F (C P) + _ + _ ≤ _ at p
+  change finrank F (C Q) + _ + _ ≤ _ at q
+  have := law.size
   omega
 
-/-- Choose one of each pair so that the chosen vectors and their turns
-jointly lose at most the allowed number of orbits. -/
-theorem selectReserve (rot : ∀ x, J (J x) = x + J x) (h : Reserve J a b s δ) :
+private theorem choose (h : Enough C d a b s δ) :
     ∃ f : I → E, (∀ i ∈ s, f i = a i ∨ f i = b i) ∧
-      2*s.card ≤ finrank F (hull J (rows f s)) + 2*δ := by
+      d*s.card ≤ finrank F (C (rows f s)) + d*δ := by
   suffices ∀ t : Finset I, t ⊆ s →
-      ∃ c d, Reserve J c d s δ ∧ (∀ i ∈ t, c i = d i ∧ (c i = a i ∨ c i = b i)) ∧
-        ∀ i ∉ t, c i = a i ∧ d i = b i by
+      ∃ c d', Enough C d c d' s δ ∧ (∀ i ∈ t, c i = d' i ∧ (c i = a i ∨ c i = b i)) ∧
+        ∀ i ∉ t, c i = a i ∧ d' i = b i by
     obtain ⟨c,d,r,k,_⟩ := this s le_rfl
     have e : rows d s ≤ rows c s := row_le.mpr fun i m => by
       rw [← (k i m).1]; exact row_le.mp (show rows c s ≤ rows c s from le_rfl) i m
@@ -241,7 +250,7 @@ theorem selectReserve (rot : ∀ x, J (J x) = x + J x) (h : Reserve J a b s δ) 
     obtain ⟨m,z⟩ := Finset.insert_subset_iff.mp sub
     obtain ⟨c,d,r,k,w⟩ := ih z
     have u := w i hi
-    rcases one rot r m with y|y
+    rcases law.one (i := i) r with y|y
     · refine ⟨_,_,y,?_,?_⟩
       · intro j hj
         rcases Finset.mem_insert.mp hj with rfl|j'
@@ -262,6 +271,20 @@ theorem selectReserve (rot : ∀ x, J (J x) = x + J x) (h : Reserve J a b s δ) 
     simp only [Finset.mem_insert,not_or] at hj
     rw [Function.update_of_ne hj.1]
     exact w j hj.2
+
+end Scale
+
+private theorem binary (rot : ∀ x, J (J x) = x + J x) : Scale (hull J) 2 := by
+  refine ⟨le_rfl,inside J,fun A B => ?_,fun A => ?_⟩
+  · simp only [hull,Submodule.map_sup]
+    ac_rfl
+  exact ⟨_,even rot A (finrank F (hull J A) / 2) (by omega) (by omega)⟩
+
+/-- Choose representatives with the allowed shortage of binary orbits. -/
+theorem selectReserve (rot : ∀ x, J (J x) = x + J x) (h : Reserve J a b s δ) :
+    ∃ f : I → E, (∀ i ∈ s, f i = a i ∨ f i = b i) ∧
+      2*s.card ≤ finrank F (hull J (rows f s)) + 2*δ :=
+  (binary rot).choose (a := a) (b := b) (s := s) (δ := δ) h
 
 /-- With no shortage, the representatives and their turns are independent. -/
 theorem select (rot : ∀ x, J (J x) = x + J x) (h : Room J a b s) :
@@ -300,40 +323,51 @@ private theorem pairBound (a b : I → E) (s : Finset I) :
   have := rowBound b s
   omega
 
-/-- The orbit span of one representative per pair can fill the space
-whenever the original pairs span it over the binary field. Dependencies
-among the original pairs are permitted. -/
-theorem spanning (rot : ∀ x, J (J x) = x + J x) (full : both a b s = ⊤) :
-    ∃ f : I → E, (∀ i ∈ s, f i = a i ∨ f i = b i) ∧ hull J (rows f s) = ⊤ := by
-  have top : hull J (⊤ : Submodule F E) = ⊤ := top_unique (inside _ _)
-  have ev := even rot ⊤ (finrank F E / 2) (by rw [top,finrank_top]; omega)
-    (by rw [top,finrank_top]; omega)
-  rw [top,finrank_top] at ev
+/-- Any integral scale at least two admits a spanning prescription.
+The allowance is the excess of the pair count over the ambient rank. -/
+theorem Scale.spanning {C : Submodule F E → Submodule F E} {d : ℕ}
+    (law : Scale C d) (full : both a b s = ⊤) :
+    ∃ f : I → E, (∀ i ∈ s, f i = a i ∨ f i = b i) ∧ C (rows f s) = ⊤ := by
+  obtain ⟨k,ev⟩ := law.units ⊤
+  rw [top_unique (law.incl ⊤),finrank_top] at ev
   have size := pairBound a b s
   rw [full,finrank_top] at size
-  let d := s.card - finrank F E / 2
-  have reserve : Reserve J a b s d := by
+  have pos := law.size
+  have cnt := Nat.mul_le_mul_right s.card pos
+  have ks := Nat.le_of_mul_le_mul_left (ev.ge.trans (size.trans cnt)) (by omega)
+  let δ := s.card - k
+  have bal : d*s.card = finrank F E + d*δ := by
+    rw [ev,← Nat.mul_add,Nat.add_sub_of_le ks]
+  have reserve : Scale.Enough C d a b s δ := by
     intro t sub
-    have e : both a b s ≤ hull J (both a b t) ⊔ both a b (s \ t) := by
+    have e : both a b s ≤ C (both a b t) ⊔ both a b (s \ t) := by
       apply both_le.mpr
       intro i hi
       by_cases k : i ∈ t
-      · have z := both_le.mp (inside J (both a b t)) i k
+      · have z := both_le.mp (law.incl (both a b t)) i k
         exact ⟨mem_sup_left z.1,mem_sup_left z.2⟩
       have z := both_le.mp (le_refl (both a b (s \ t))) i (Finset.mem_sdiff.mpr ⟨hi,k⟩)
       exact ⟨mem_sup_right z.1,mem_sup_right z.2⟩
     have h := finrank_mono e
     rw [full,finrank_top] at h
     have q := pairBound a b (s \ t)
-    have j := finrank_sup_add_finrank_inf_eq (hull J (both a b t)) (both a b (s \ t))
+    have j := finrank_sup_add_finrank_inf_eq (C (both a b t)) (both a b (s \ t))
     rw [Finset.card_sdiff_of_subset sub] at q
     have := Finset.card_le_card sub
-    unfold d
+    have q' := q.trans (Nat.mul_le_mul_right _ pos)
+    rw [Nat.mul_sub] at q'
+    have := Nat.mul_le_mul_left d (Finset.card_le_card sub)
     omega
-  obtain ⟨r,c,t⟩ := selectReserve rot reserve
+  obtain ⟨r,c,t⟩ := law.choose reserve
   refine ⟨r,c,eq_top_of_finrank_eq ?_⟩
-  have := (hull J (rows r s)).finrank_le
-  unfold d at t
+  have := (C (rows r s)).finrank_le
   omega
+
+/-- The orbit span of one representative per pair can fill the space
+whenever the original pairs span it over the binary field. Dependencies
+among the original pairs are permitted. -/
+theorem spanning (rot : ∀ x, J (J x) = x + J x) (full : both a b s = ⊤) :
+    ∃ f : I → E, (∀ i ∈ s, f i = a i ∨ f i = b i) ∧ hull J (rows f s) = ⊤ := by
+  exact (binary rot).spanning full
 
 end Incidence.BooleanQuadratic.Pairs.Orbit

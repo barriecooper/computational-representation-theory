@@ -111,14 +111,14 @@ private theorem describe {m : ℕ} {S : Space V} (p : Trace false m S) :
     · exact v y hy
     exact k _ old y (j hy)
 
-/-- Any jointly essential store has a clearing slice whose annihilator
-and its turn span the dual. There is no independence assumption on gates,
-nor any degree restriction on the readouts defining the store. -/
-theorem prescribed {m : ℕ} {S : Space V} (p : Trace false m S)
-    {J : Dual F V →ₗ[F] Dual F V} (rot : ∀ x, J (J x) = x + J x)
+/-- Freeze a spanning set of raw pairs before allowing any prescription.
+Repeated pairs may share a choice. The charge still counts every gate. -/
+theorem prescriptions {m : ℕ} {S : Space V} (p : Trace false m S)
     (sees : ∀ u : V, (∀ f, pol f ∈ S → ∀ v, pol f u v = 0) → u = 0) :
-    ∃ (U : Submodule F V) (x : V), finrank F V ≤ finrank F U + m ∧
-      Cleared S U x ∧ hull J U.dualAnnihilator = ⊤ := by
+    ∃ s : Finset (RowPair V), both Prod.fst Prod.snd s = ⊤ ∧
+      ∀ c : RowPair V → Dual F V, (∀ i ∈ s, c i = i.1 ∨ c i = i.2) →
+        ∃ (U : Submodule F V) (x : V), finrank F V ≤ finrank F U + m ∧
+          Cleared S U x ∧ rows c s ≤ U.dualAnnihilator := by
   classical
   obtain ⟨s,R,raw,eq,pin⟩ := describe p
   let A := both Prod.fst Prod.snd s
@@ -144,7 +144,8 @@ theorem prescribed {m : ℕ} {S : Space V} (p : Trace false m S)
       rw [add_right_comm _ (f u),i,add_assoc,j,twice]
     rw [← Subspace.dualCoannihilator_dualAnnihilator_eq (W := A),zero]
     simp
-  obtain ⟨c,choice,spans⟩ := spanning rot all
+  refine ⟨s,all,?_⟩
+  intro c choice
   obtain ⟨U,x,n,r,k⟩ := pin c choice
   refine ⟨U,x,n,?_,?_⟩
   · intro f h
@@ -155,8 +156,21 @@ theorem prescribed {m : ℕ} {S : Space V} (p : Trace false m S)
       rw [← z,add_assoc,twice,add_zero]
     rw [show f ∘ slice U x = ⇑(l.comp U.subtype) + fun _ => f x from funext inc,
       map_add,affine_of_linear,const_pol,add_zero]
-  have sub : rows c s ≤ U.dualAnnihilator := row_le.mpr fun i h =>
-    (mem_dualAnnihilator _).mpr (r i h)
+  exact row_le.mpr fun i h => (mem_dualAnnihilator _).mpr (r i h)
+
+/-- Any jointly essential store has a clearing slice whose annihilator
+and its turn span the dual. There is no independence assumption on gates,
+nor any degree restriction on the readouts defining the store. -/
+theorem prescribed {m : ℕ} {S : Space V} (p : Trace false m S)
+    {J : Dual F V →ₗ[F] Dual F V} (rot : ∀ x, J (J x) = x + J x)
+    (sees : ∀ u : V, (∀ f, pol f ∈ S → ∀ v, pol f u v = 0) → u = 0) :
+    ∃ (U : Submodule F V) (x : V), finrank F V ≤ finrank F U + m ∧
+      Cleared S U x ∧ hull J U.dualAnnihilator = ⊤ := by
+  classical
+  obtain ⟨s,all,pin⟩ := prescriptions p sees
+  obtain ⟨c,choice,spans⟩ := spanning rot all
+  obtain ⟨U,x,n,k,sub⟩ := pin c choice
+  refine ⟨U,x,n,k,?_⟩
   exact top_unique (spans ▸ (show hull J (rows c s) ≤ hull J U.dualAnnihilator from
     sup_le_sup sub (map_mono sub)))
 
