@@ -109,6 +109,9 @@ def geometry():
                 assert 3*d <= 6
                 assert e & set(map(turn, e)) == {0}
                 assert {image(v, 0) for v in e} <= set(map(dual, a))
+                if d == 2:
+                    assert set(a) & set(map(dual, a)) == {
+                        image(v, 0) ^ image(w, 1) for v in e for w in u}
             counts[d, closed.bit_length()-1, len(e).bit_length()-1] += 1
     assert total == 2825
     assert counts == {(0, 6, 0): 1, (1, 6, 0): 63, (2, 6, 0): 84,
@@ -138,6 +141,106 @@ def selection():
     print("first turn insufficient, dependent prescription and offset fallback checked")
 
 
+def rank(rows):
+    pivots = {}
+    for x in rows:
+        while x:
+            i = x.bit_length()
+            if i not in pivots:
+                pivots[i] = x
+                break
+            x ^= pivots[i]
+    return len(pivots)
+
+
+def twice(action, v):
+    # Two consecutive six-bit columns. The high one starts at bit six.
+    return action(v & 63) | (action(v >> 6) << 6)
+
+
+def closed(rows):
+    return rank(x for r in rows for x in
+                (r, twice(dual, r), twice(dual, twice(dual, r))))
+
+
+def extension():
+    # Fix the first four lines, compare indexed completions and all
+    # subset tests. The third case needs different picks at a repeated pair.
+    prefix = ((1, 64), (2, 128), (4, 256), (8, 512))
+    cases = [
+        ((16, 32), (1024, 2048), (1, 1), (0, 0)),
+        ((16, 32), (1, 2), (4, 8), (1088, 2048)),
+        ((1, 64), (1, 64), (8, 512), (8, 512)),
+        ((16, 32), (64, 512), (1024, 2048), (0, 0)),
+    ]
+    outcomes = Counter()
+    for fixed in product(*prefix):
+        assert rank(fixed) == 4 and closed(fixed) >= 6
+        for pairs in cases:
+            if pairs != cases[2]:
+                assert rank([r for p in prefix+pairs for r in p]) == 12
+            fails = set()
+            for mask in range(16):
+                retained = [r for i, pair in enumerate(pairs) if mask >> i & 1 for r in pair]
+                q = 4-mask.bit_count()
+                if closed(fixed+tuple(retained))+3*q < 12:
+                    fails.add(q)
+            possible = any(closed(fixed+c) == 12 for c in product(*pairs))
+            assert possible == (not fails) and fails <= {0, 1}
+            outcomes[tuple(sorted(fails))] += 1
+    repeated = cases[2]
+    assert sum(closed(c) == 12 for c in product(*repeated)) == 4
+    assert all(closed((a, a, b, b)) < 12 for a in repeated[0] for b in repeated[2])
+    assert outcomes == {(): 59, (0,): 1, (0, 1): 3, (1,): 1}
+    print("omitted pair counts failing extension", sorted(outcomes.items()))
+
+
+def grid():
+    # No search over grids. Every line choice on this fixed independent
+    # grid has a nonzero common radical, even on a translated slice.
+    pairs = ((1, 64), (4, 256), (3, 192), (16, 1024))
+    assert rank([r for pair in pairs for r in pair]) == 8
+    offsets = ((0, 0), (1, 0), (0, 1), (1, 1))
+    for a, b in offsets:
+        for x, y in product(range(2), repeat=2):
+            choices = (x == a, y == b, x ^ y == 1 ^ a ^ b)
+            assert sum(choices) == (0 if (x ^ a)*(y ^ b) else 2)
+
+    def value(v):
+        # Pack the two target bits together.
+        p, q = target(v & 63)
+        r, s = target(v >> 6)
+        return (p ^ r) | ((q ^ s) << 1)
+
+    def swap(v):
+        return ((v & 7) << 3) | (v >> 3)
+
+    counts = Counter()
+    for choice in product(range(3), repeat=4):
+        rows = [(l, r, l ^ r)[c] for (l, r), c in zip(pairs, choice)]
+        levels = [(a, b, 1 ^ a ^ b)[c] for (a, b), c in zip(offsets, choice)]
+        a = span(rows)
+        assert len(a) == 16
+        # Row test via the explicit dual action and inverse first polar.
+        overlap = {b for b in a if twice(dual, b) in a}
+        predicted = {twice(swap, b) for b in overlap
+                     if all(not parity(twice(swap, b) & r) for r in rows)}
+        # Independently evaluate both truth tables on the affine slice.
+        patch = [v for v in range(4096) if [parity(v & r) for r in rows] == levels]
+        assert len(patch) == 256
+        assert all(not ((parity(v & l) ^ i)*(parity(v & r) ^ j))
+                   for v in patch for (l, r), (i, j) in zip(pairs, offsets))
+        x = patch[0]
+        directions = [v ^ x for v in patch]
+        table = {v: value(v ^ x) for v in directions}
+        radical = {v for v in directions if all(
+            table[v ^ w] ^ table[v] ^ table[w] ^ table[0] == 0 for w in directions)}
+        assert predicted == radical
+        counts[len(overlap).bit_length()-1, len(radical).bit_length()-1] += 1
+    assert counts == {(1, 1): 72, (3, 2): 6, (3, 3): 3}
+    print("grid overlap and common radical dimensions", sorted(counts.items()))
+
+
 def other_actions():
     def orbit_size(action, x):
         return len(span([x, action(x), action(action(x)), action(action(action(x)))]))
@@ -161,4 +264,6 @@ if __name__ == "__main__":
     replay()
     geometry()
     selection()
+    extension()
+    grid()
     other_actions()
