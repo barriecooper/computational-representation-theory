@@ -74,7 +74,7 @@ The middle sum uses **realized** squared increments. The last uses their conditi
 
 ### What stopping buys
 
-For a padded reader use $H_k=\mathbf{1}_{\{k+1\le\tau\}}$. Its integral telescopes to $M_d-M_0$ since the posterior stays fixed after stopping. Write $R(f,g)$ for expected squared error. Apply the terminal projection identity twice, first to the old estimate and then to the actual leaf. The isometry now gives
+For a padded reader use $H_k=\mathbf{1}_{k+1\le\tau}$. Its integral telescopes to $M_d-M_0$ since the posterior stays fixed after stopping. Write $R(f,g)$ for expected squared error. Apply the terminal projection identity twice, first to the old estimate and then to the actual leaf. The isometry now gives
 
 ```math
 R(f,g)+\mathbb E\sum_{k=0}^{d-1} H_k\Delta_k^2
