@@ -1371,7 +1371,151 @@ With fixed exact retention even the **infimum** needs no common gain. The exact 
 
 The shear family above shows failure of uniformity on actual programs even with constant nullity. Every exact kernel costs $2b$. For every positive cutoff the supremum over unbounded $L$ is $2a$, since the displayed adverse directions converge to purely expensive ones. This explains why no continuity estimate for a single optimizer can replace the all-bank obstructions.
 
-Next determine the best fixed-pin cone price between the half-port and full-port results, particularly the gap between the phase lower bound and the two-correction certificate. The quantitative gap on a fixed purchase remains meaningful without requiring an eigenvalue separation.
+## Can redesign replace tighter calibration?
+
+**No at the four-wire purchase.** With identity pins, three products and two directions to retain, the cap must exceed $3.004$ for each passing design at $\tau=1/2$, $\epsilon=1/8$. The requested $3$ is below even the infimum. With the same hardware budget, reducing the radius to $1/64$ suffices for the two-correction design above. The obstruction uses the guard alone. Relinquishing one more direction does not repair it.
+
+[Issue #456](https://github.com/barriecooper/computational-representation-theory/issues/456) · [Proof map and reader](../../../lean/statements/incidence.md#pricing-the-entire-cone) · [Independent replay](guard-check.py) · [Application to finite edits](#which-two-readings-protect-the-mixed-witness)
+
+### What the adversary can reach
+
+First choose the scalar program, including both pure blocks. On $N=2m$ complex wires per port its degree-two polar has the form
+
+```math
+M=\begin{pmatrix}A&I\\I&D\end{pmatrix},\qquad A^t=A,\quad D^t=D,\quad \mathrm{rank}\,M\le 2k.
+```
+
+The mixed table is prescribed. Each shared product contributes at most a symmetrized pair of first-order columns beyond inherited quadratic terms, even with arbitrary constants and higher terms. The [rank bridge](../../../lean/CRT/Algebraic/Observation/PureCaps.lean) also goes back by pairing squares over the complex numbers. All gains use the unweighted Hilbert norm on the installed coordinates.
+
+For $0\le\epsilon\le\tau$, a common subspace of dimension $2N-\mathrm{rank} M$ survives every field perturbation of operator norm at most $\epsilon$, namely the kernel. Thus if this covers $\ell$, it remains exactly to guard the nominal cone at $T=\tau+\epsilon$. One inclusion is the triangle inequality. Conversely, given any nonzero $z$ in this cone and $T\gt 0$, take
+
+```math
+W=M-\frac{\epsilon}{T}(Mz)\frac{z^*}{\lVert z\rVert^2}.
+```
+
+The change costs at most $\epsilon$, and the field gain on this vector is at most $\tau$, including equality. At zero take $W=M$. A different field may serve each direction. The field need not be symmetric or realizable by the program. This direction of the argument needs no rank room. Without room one must also test retention. In fact for square tables the worst field raises every singular value by $\epsilon$ in a common SVD, extending the polar isometry across the zeros. The min-max principle and triangle inequality therefore require and suffice for at least $\ell$ nominal singular values at most $\tau-\epsilon$.
+
+### One scalar for a fixed bank
+
+For a Hermitian loss $H$ and gain square $G=M^{\ast}M$, put $f(z)=z^{\ast}(G-T^2I)z$, $h(z)=z^{\ast}(H-RI)z$. If some $f\lt 0$, the whole-cone test is equivalent to
+
+```math
+R I-H+\lambda(G-T^2 I)\succeq0\qquad\text{for some }\lambda\ge0.
+```
+
+This is the standard homogeneous S-lemma. Here is the two-vector proof used in Lean. Rescale a positive and a negative test to opposite equal magnitudes. Rotate their pair of columns until the first has zero constraint by continuity. Their sum of constraint values is invariant, so both are on the boundary. The sum of loss excesses is invariant too and hence nonpositive. Undoing the scaling gives $h(x)/f(x)\le h(y)/f(y)$ for every positive $x$ and negative $y$ in this sign convention. The supremum of the left ratios together with zero is bounded by each right ratio. Take it for the multiplier, using the original test at zero. The reverse implication is immediate. Real orthogonal mixing works on complex columns.
+
+Consequently the worst unit loss equals the minimum over nonnegative $\lambda$ of the top eigenvalue of $H-\lambda(G-T^2I)$. A strict direction forces growth at infinity. This scalar convex minimization has an attained optimum, even at a tied cap. For a nonzero finite input space with $G-T^2 I$ positive definite the unit test is empty and every finite cap admits a multiplier. At the minimum squared gain, including zero for a singular bank, compress the loss to the bottom eigenspace. Its maximum is the infimum of the same dual expression. Indeed maximizing unit vectors as $\lambda$ tends to infinity have constraint tending to zero by bounded loss and the compressed lower bound. Every cluster point is in that eigenspace. At a sharp cap a finite multiplier exists exactly when every top vector of the compression is a full loss eigenvector there. Necessity follows from zero quadratic value for a positive semidefinite matrix. For sufficiency split off those eigenvectors. The remaining bottom block has strictly positive slack, and the complementary gain block is positive definite, so a large multiplier absorbs the cross term by the Schur complement. For $G=\mathrm{diag}(0,1)$, $T=0$ and all-ones loss, the price is one but the slack determinant is always $-1$. Bank synthesis still involves a quadratic gain and rank constraint. Neither averaging designs nor exchanging extrema is used.
+
+### How a kernel can hide a response
+
+For $a\gt b$ let $P$ project on the expensive graph, so that
+
+```math
+P(x,y)=\tfrac12(x+Jy,y-Jx),\qquad E=2b+2(a-b)\lVert Pz\rVert^2,\qquad \rho=\frac{R-2b}{2(a-b)}
+```
+
+on the unit sphere. Let $K$ be a nonzero kernel. For a unit active direction $v\perp K$ of gain $d\gt 0$, a unit $u\in K$, and active amplitude $0\le t\le\min(1,T/d)$, maximizing over relative phase gives precisely
+
+```math
+t^2\lVert Pv\rVert^2+(1-t^2)\lVert Pu\rVert^2+2t\sqrt{1-t^2}\,|\langle Pv,Pu\rangle|.
+```
+
+These tests exhaust the cone, including the pure kernel. The cross term can change the verdict. In the replay, take the two-correction bank with both corrections $3/2$, replacing the two off-diagonal ones in $A$ by $4/5$ and in $D$ by $5/4$. For $k_0=(5,0,0,-4)$ in the kernel and $v=(4,0,0,5)$, the two normalized vectors from $10k_0\pm3v$ have the same admissible gain but straddle $1/8$.
+
+For $PK=0$ and $T\gt 0$ the exact requirement is $\lVert Pv\rVert^2\le\rho\max(1,d^2/T^2)$ for each such $v$ and $\rho\ge0$. The global ratio inequality with factor $\rho/T^2$ is necessary on $d\ge T$. It is equivalent throughout if the active minimum gain is at least $T$, or more generally if the stricter ratio also holds below $T$. At the sharp price this says exactly that the supremum of $\lVert Pv\rVert^2/d^2$ can be reached at $d\ge T$ (for a nonempty active sphere and positive supremum). A low-gain maximizer alone cannot be scaled **up** with kernel mass. For example at $T=1$, $G=\mathrm{diag}(0,1/1000,100)$ and $P=ww^{\ast}$ for $w=(0,1,\sqrt{99})/10$, the cap $1/8$ holds by $\lambda=1/20$, yet the second coordinate violates the ratio.
+
+### A second test forced by the pins
+
+Here the computational constraint enters. Regard the same space as real with inner product the real part of the complex one. Set $Fz=\overline{Mz}$, $S(x,y)=(x,-y)$ and $L(x,y)=(-\bar y,\bar x)$. Ordinary transpose symmetry makes $F$ self-adjoint. The two isometries satisfy
+
+```math
+S^2=I,\quad PS=S(I-P),\quad L^*=-L,\quad PL=LP,\quad FS=SF+2L.
+```
+
+The first four follow by substitution using the real orthogonal quarter turn. In the last, both pure terms cancel and the two identity blocks remain. The phase bound $2b+(a-b)T^2/2$ also applies to other isometric mixed blocks. It forgets this particular alignment with the monitor. The full-retention trace argument tests a whole spectral band. Here **one** kernel vector suffices and we test a second direction obtained from the dual inequality.
+
+Suppose the guard passes at $T=5/8$, $\rho=251/2000$. A saved product gives a nonzero kernel and hence strict feasibility. The multiplier yields
+
+```math
+\lVert Py\rVert^2\le g\lVert Fy\rVert^2+s\lVert y\rVert^2,\quad g\ge0,\qquad s=\rho-25g/64.
+```
+
+Testing the kernel and its sign partner gives $s\ge0$ and $1\le4g+2s$ by addition. Round $g,s$ **up** to positive $G_0,H_0$ with $H_0\lt 1$. In the rest of this calculation abbreviate these two scalars by $G,H$. Choose $U,B\ge0$ with $U^2\ge G$ and $(1-H)B^2\ge H$. Normalize a kernel vector by its cheap part to write it as $p+q$ with $Pp=0$, $\lVert p\rVert=1$, $Pq=q$. This is possible since the kernel fraction is at most $H$, and then $\lVert q\rVert\le B$.
+
+The expensive unit vector $Sp$ gives $\langle Sp,y\rangle^2\le G\lVert Fy\rVert^2+H\lVert y\rVert^2$. Solve $(GF^2+HI)y=Sp$, possible by strict positivity. Substitution gives $0\le\langle Sp,y\rangle\le1$. Set $x=GFy$, $e=Hy$, $X=\lVert x\rVert$, $Z=\lVert e\rVert$. Then
+
+```math
+Fx+e=Sp,\qquad HX^2+GZ^2\le GH,\qquad X\le U.
+```
+
+Write $A_0=\langle Lp,x\rangle$, $C=\langle Sp,e\rangle$. Pair $FS(p+q)=2L(p+q)$ with $x$, then expand $FSx=p-Se+2Lx$. This gives
+
+```math
+2A_0=1-C-\langle Sq,e\rangle-2\langle Lq,x\rangle,
+```
+
+```math
+\lVert FSx\rVert^2=1+4X^2+Z^2-4A_0-2C-4\langle Se,Lx\rangle.
+```
+
+Since $Lp$ is cheap and unit, $A_0-1/4\le\lVert (I-P)x\rVert^2=\lVert PSx\rVert^2$ by completing a square. Apply the rounded guard to $Sx$ and eliminate $A_0$ **before** estimating $C$, leaving coefficient $1/2$ on $C$. Cauchy–Schwarz gives
+
+```math
+1/4+G\le(4G+H)X^2+GZ^2+(1+4G)BU+cZ,\qquad c=4GU+1/2+(1/2+2G)B.
+```
+
+Use the joint budget for $X^2$ and maximize $cZ-4G^2Z^2/H$. The necessary inequality becomes
+
+```math
+1/4+G\le(4G+H)G+(1+4G)BU+Hc^2/(16G^2).
+```
+
+Start at $g\ge(1-2\rho)/(4-50/64)$. Each row covers through its $G$ inclusive, starting at the preceding endpoint. The last exceeds $64\rho/25$.
+
+| $1000G$ | $10000H$ | $1000U$ | $1000B$ |
+| --- | --- | --- | --- |
+| 247 | 357 | 498 | 193 |
+| 265 | 291 | 516 | 174 |
+| 286 | 220 | 536 | 150 |
+| 312 | 138 | 560 | 119 |
+| 322 | 37 | 568 | 61 |
+
+In each row the left side exceeds the right by more than $0.00181$, checked by exact fractions. This contradicts the guard without assumptions on pure norms, multiplicities, phases, kernel tilt or a repeating design. Monotonicity excludes **all** $T\ge5/8$, $\rho\le251/2000$ for $k\lt N$. At weights five and one the earlier phase floor is $89/32$. The new floor on the infimum is $751/250$. Strict rejection at the latter cap alone does not prove a strict inequality for the infimum.
+
+### What can be bought at half retention?
+
+For $\ell=m$ and $k=\lceil3m/2\rceil$ the forced nullity is $m$ for even $m$ and $m-1$ for odd $m$. For odd $m$ a sufficient additional condition is rank at most $3m$, or use the singular-value test above. Rejection needs neither condition for $m\ge2$. When $m=1$ the budget saves nothing. Taking $A=D=cI$ with real $c\gt 1+T$ leaves the nominal cone empty on units, yet fails retention already at the nominal field. The saving proof does not decide the optimum in this exceptional case.
+
+For every $m$ the [two corrections](#which-near-silent-directions-are-safe) have rank $3m$ and retain $m$. Let $d_{\ast}=2(\sqrt5-1)$ and choose $L=\sqrt{d_{\ast}}$. At $0\le\rho\le1$ this gives a pass whenever $T^2\le d_{\ast}\rho$, including equality. For the four-wire cap the achievable tolerance reaches $\sqrt{d_{\ast}/8}$ (about $0.556$), while $0.625$ is excluded. At $T=5/8$ the infimum of passing caps for the saving family is bounded by
+
+```math
+3.004\ \le\ \inf R\ \le\ 2+8(5/8)^2/d_{\ast} \quad\text{(about }3.264\text{ at the upper end)}.
+```
+
+The upper end is attained **within** the equal-correction family. Indeed for any $L\gt 0$ the ratio minimizer above has expensive fraction either one or $1/(1+4L^2/(4+L^2)^2)\ge4/5$. Its mixtures with the free kernel reach fraction $\min(4/5,T^2/G^2)$ where $G^2=\min(L^2,16/(4+L^2))\le d_{\ast}$. Thus whenever $T^2/d_{\ast}\le4/5$ the best price in this family is exactly $T^2/d_{\ast}$ in fraction units, by the matching upper certificate. This covers the benchmark. For $L=3/2$ the price in loss units is $61/18$. Sending $L$ either to zero or infinity fails at the target. The general lower proof also rules out escape by other unbounded completions. We do not identify the overall optimum or claim it is attained.
+
+As a competing search, allow positive off-diagonal scales $c,1/c$ in $A,D$ and independent real corrections. The vector $(1,0,0,-c)$ remains in the kernel, so repeating gives legal rank at most $3m$. The [replay](guard-check.py) minimizes the top eigenvalue jointly over the three parameters and a multiplier from five seeds, with $0.1\le c\le10$ and $0\le g\le2$. The best observed fraction was about $0.15803$. One run went to corrections near $385$ and $0.008$ with fraction near $0.19531$. These local searches suggest no improvement and give no global bound. The exact rejection rests on the sign partner.
+
+### Which two readings protect the mixed witness?
+
+The [marked minimum network](witness-coefficient-tangents.md) already distinguishes the hidden $y^2$ coefficient and uses the diagnostic line $x=0$. Freeze the [prediction before search](https://github.com/barriecooper/computational-representation-theory/issues/456#issuecomment-8176508914). The mixed implementation computes $x(x+y)$ and $xy$, subtracts to return $x^2$ and also returns $xy$. Permit the first left factor to pick up $uy$ and the first affine readout to pick up $vy+w$. The second output is unchanged. These are three separately writable complex entries, measured with unit budget $|u|^2+|v|^2+|w|^2=1$. This is a specified calibration model on that representation. Changing the factor basis would change that budget.
+
+The first-output error is exactly $u(xy+y^2)+vy+w$. On the diagnostic line the other two entries can mask curvature. Damage is the squared coefficient $|u|^2$, which also measures the mixed-coefficient error separately. It gives no uniform finite-input bound on an unbounded domain. For these edits the finite formula is exact because neither the other operand nor the register weight changes. Other slots can introduce higher interactions.
+
+Use two first-output residuals at different nodes from $0,1,2$ with equal readout units. For nodes $i,j$ let $C$ have rows $(y^2,y,1)$ at those nodes. The response is their Euclidean length. The reference readings are known zeros. Allow a linear calibration error from the three coefficients to the two readings of operator norm at most $1/40$, and guard every observed gain at most $1/10$. Every field retains a complex line by dimension. The same rank-one argument works for rectangular maps, giving $T=1/8$. No raw survey is needed. If an additional additive error vector is bounded by $\eta$ on the unit tests, the sufficient nominal radius grows to $1/8+\eta$ by the triangle inequality. A fixed offset does not define a linear field or justify homogeneous rescaling.
+
+**Buy 1 and 2.** At cap $1/8$ and multiplier two, the slack multiplied by 32 is
+
+```math
+3I+64C^*C-32\mathrm{diag}(1,0,0)=\begin{pmatrix}1059&576&320\\576&323&192\\320&192&131\end{pmatrix}.
+```
+
+Its leading minors are $1059,10281,11515$. Positive definiteness proves the guard for every phase and both nuisance terms. The endpoint rival misses $(1,-2,0)$ even without drift, giving fraction $1/5$ after normalization. Nodes 0 and 1 miss $(1,-1,0)$ with fraction $1/2$. The winning null line $(1,-3,2)$ gives only $1/14$. Testing that line alone would predict a pass even at cap $0.11$, incorrectly.
+
+For an independent near-boundary check use $(1000000,-2486359,1193698)$ divided by its length. Its nominal gain is below $1/8$ and damage exceeds $0.1161859$. The field perturbation can bring it to the observed cone. At cap $0.116186$ and multiplier $1.53536$ the three leading slack minors are strictly positive by rational arithmetic. Thus the worst damage lies strictly between those two decimals. The scalar search and a top eigenvector suggested these numbers. The exact tests in [guard-check.py](guard-check.py) use the original evaluator, direction and determinants.
+
+The access assumption matters. Both choices run the same two-product program twice per diagnostic, observe one complex scalar per run and compare two squared moduli added together to the squared cutoff for a unit test. That is four product executions if the marked network runs intact. The zero node could be cheaper under specialization, which is outside this comparison. Programming the three affine entries adds no shared products. Offline synthesis selects two nodes from three pairs. Analysis forms a three-column Gram matrix and checks a scalar certificate by three minors, with optional eigenvalue search for a tighter bound. Routine evaluation still uses two products. No calibration procedure, measurement of unknown slot norm, training or runtime advantage follows. The transfer changes a sensor decision under the stated access and drift assumptions. A field application would need independent evidence for those assumptions.
 
 ## Sources and scope
 

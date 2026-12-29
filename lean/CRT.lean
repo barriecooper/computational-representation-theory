@@ -294,6 +294,15 @@ public import CRT.Algebraic.Observation.ReturnGain
 public import CRT.Algebraic.Observation.SkewTest
 public import CRT.Algebraic.Observation.TurnedGuard
 public import CRT.Algebraic.Observation.WireTrace
+public import CRT.Algebraic.Observation.ConeDual
+public import CRT.Algebraic.Observation.DualLift
+public import CRT.Algebraic.Observation.FieldCone
+public import CRT.Algebraic.Observation.FixedGap
+public import CRT.Algebraic.Observation.GuardGap
+public import CRT.Algebraic.Observation.KernelPartner
+public import CRT.Algebraic.Observation.PartnerPrice
+public import CRT.Algebraic.Observation.WirePartner
+public import CRT.Algebraic.Observation.WitnessGuard
 public import CRT.Algebraic.Observation.Saturated
 public import CRT.Algebraic.Observation.FlatInverse
 public import CRT.Algebraic.Observation.PrefixPrice

@@ -4,6 +4,8 @@ See [conditioning and recovery](probe-reconstruction.md#which-full-rank-measurem
 
 A tuple of polynomials can have two minimum-cost shared programs with the same readout span and different first-order output variations. The distinction occurs at the coefficient points of the actual programs. [Issue #188](https://github.com/barriecooper/computational-representation-theory/issues/188)
 
+[Which two readings protect the mixed witness?](probe-reconstruction.md#which-two-readings-protect-the-mixed-witness) keeps the same diagnostic line. A joint bound on three coefficient edits makes a guard possible with two readings even though the unrestricted affine nuisance prevents recovery.
+
 ## The coefficient differential
 
 [Univariate two-product jets](two-product-jets.md) characterize the union over implementations, its joint closure and a case with the same obstruction line at every minimum witness.
