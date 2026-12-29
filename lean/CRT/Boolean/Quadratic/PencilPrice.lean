@@ -16,6 +16,19 @@ open Module Submodule
 variable {V : Type} [AddCommGroup V] [Module F V] [Fintype V]
   {f h : V → F} {J : Dual F V →ₗ[F] Dual F V} {r k : ℕ}
 
+/-- At any cut, the independent grid branch flattens when the input
+dimension covers the prefix once and the continuation twice. -/
+theorem Pencil.gridLift {a : Quad f} {b : Quad h} (p : Pencil a b J)
+    {m s : ℕ} {S T : Space V} {D : Set V} {K : Submodule F V}
+    (g : Grid m D K) (w : Window S D m) (tail : Tail S s T)
+    (size : m + 2*s ≤ finrank F V) (read : required (pair f h) ≤ T) :
+    Computes true (pair f h) (m+s) := by
+  obtain ⟨U,x,d,e,full⟩ := g.full p
+  have q : Quiet (slice U x) S ⊤ := fun v m y _ z =>
+    congrFun (congrFun (w.clear e v m) y) z
+  have low : ∀ i, Quad (pair f h i) := by intro u; cases u; exact a; exact b
+  exact tail.lift w q (by omega) full low (fun u => sliceQuad (low u) U x) read
+
 /-- For three full prices r ≥ 6, the binary order-three relation rules
 out every chronological budget below r+3. The dimension inequality can
 also be read directly from one full price. -/
@@ -30,11 +43,7 @@ theorem Pencil.lower {a : Quad f} {b : Quad h} (p : Pencil a b J)
   obtain ⟨S,pre,tail⟩ := cut tr
   obtain ⟨D,K,g,w⟩ := (dichotomy pre).resolve_left
     (rejectShort a b (by omega) (by omega) (by omega) (by omega) tail read)
-  obtain ⟨U,x,d,e,full⟩ := g.full p
-  have q : Quiet (slice U x) S ⊤ := fun v m y _ z =>
-    congrFun (congrFun (w.clear e v m) y) z
-  have low : ∀ i, Quad (pair f h i) := by intro u; cases u; exact a; exact b
-  have flat := tail.lift w q (by omega) full low (fun u => sliceQuad (low u) U x) read
+  have flat := p.gridLift g w tail (by omega) read
   have := perimeter a b flat
   omega
 
