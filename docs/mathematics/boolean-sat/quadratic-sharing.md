@@ -2,6 +2,8 @@
 
 [Issue #303](https://github.com/barriecooper/computational-representation-theory/issues/303) · [Research direction](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7713204214) · [Lean source](../../../lean/CRT/Boolean/Quadratic)
 
+[Cubic pencils](#how-much-does-a-cubic-pencil-cost) require at least 16 ANDs on 24 pins. Pairing blocks gives 18.
+
 [Three ANDs per column](#can-nonlinear-sharing-beat-three-ands-per-column) gives an exact unrestricted cost for a family of quadratic pairs.
 
 Work over the binary field. Let $A$ be the span of the polarizations of a tuple of quadratic truth tables, $d$ its dimension, $s$ the minimum chronological AND count and $p$ the minimum with affine operands. Free affine readout is shared across the tuple. Write $ij$ for the product of coordinates $i,j$ or its polar wedge when discussing classes.
@@ -155,6 +157,106 @@ More generally if all three polar maps are nondegenerate and a nonzero shared ta
 Run `python3 docs/mathematics/boolean-sat/pair-check.py`. The [independent replay](pair-check.py) evaluates zero through three columns, affine offsets, dependent pairs and all six ordered bases for one column. It checks the image example, minimizes over six-bit alternating tables for the indicated pencil and extracts the ANF on each of 255 hyperplanes by binary Möbius inversion. These are finite controls. The linked Lean theorems establish the dimension-independent bounds.
 
 The reviewer also reports [Obuchi’s one-sided inequality and block test](https://github.com/ObuchiYuki/small-open-problems/tree/main/problems/one-sided-circuits-quadratic-pairs), a failed unrestricted proof step and a reference to an ANIMA six-variable one-layer result. The arguments here use no external build. The numerical maximum attributed to Theorem 4.5 is separate from the pair equality attributed to Theorem 4.6. Journal wording, the original decomposition assumptions, external proofs, priority and present openness remain for source review.
+
+## How much does a cubic pencil cost?
+
+**On 24 pins, every ordered circuit needs at least 16 ANDs. A parallel circuit uses 18, the least possible in one layer.** Whether 16 or 17 suffice when later gates can read earlier products remains open here. The initial forecast required at least 15. The extra exclusion comes from counting the directions where the two polar images overlap.
+
+[Issue #462](https://github.com/barriecooper/computational-representation-theory/issues/462) · [Lean statements and executable reader](../../../lean/statements/boolean-sat.md#cubic-pencils-on-binary-pins) · [Independent checks](cubic-check.py)
+
+In each of $j$ columns take binary triples $x,y$. Sum $x^T y$ for the first output $f$ and $x^T C y$ for the second output $h$, where
+
+```math
+C(a,b,c)=(c,a+c,b),\qquad C^T(a,b,c)=(b,c,a+b).
+```
+
+Write $n=6j$. The ordered cost lies between $4j$ and $\lceil 9j/2\rceil$, with the upper endpoint exact for parallel circuits. At width zero both costs vanish. At width one both are five. The [last-gate test](#when-can-a-pair-save-a-product) would flatten any four-gate solution at scalar price three, contradicting the parallel lower bound. Count each shared binary AND once. All affine operations and readouts are free. Previous products may enter either operand with arbitrary cancellations and intermediate degrees.
+
+### The relative action
+
+Write $B_f v=P(f)(v,-)$ and similarly for $h$. The first polar map swaps the two triples when we identify rows with coordinate vectors. The second sends $(x,y)$ to $(Cy,C^T x)$. Thus $B_h=JB_f$ for the row action $J=\mathrm{diag}(C,C^T)$ applied in each column. Its transpose on inputs is $T=\mathrm{diag}(C^T,C)$. Substitution gives $C^3=I+C$, hence $J^3=I+J$. In particular $J$ and $I+J=J^3$ are invertible, with $J^{-1}=I+J^2$. All three nonzero output combinations have polar rank $6j$ and scalar price $3j$. On 24 pins the scalar test gives 12, and the last-gate test raises this to 14. The earlier order-three test would require $J^2=I+J$, impossible here since the two irreducible polynomials are coprime. The local and parallel perimeter arguments give 18 only under their extra hypotheses.
+
+The lower bound works on any binary input space with $B_f$ invertible and $B_h=JB_f$ satisfying the cubic identity. In general define $T$ by $(J l)(v)=l(Tv)$ for every covector $l$. Symmetry gives $B_f T=B_h$ by testing against all input directions. No block decomposition of the circuit is required.
+
+### Choose rows before counting dimensions
+
+Use the [prescribed fibre](#a-fibre-with-prescribed-rows) with the cut at the end. Fix the operand representatives first. Both raw rows together across the gates span the dual, by injectivity of $B_f$. For **any** choice of one row per pair, some affine slice with direction $U$ and codimension at most the gate count $s$ freezes those rows and every product. Identical pairs may use the same choice. A selected operand already constant at one forces us to pin the other operand, which still costs at most one equation. All readouts become affine there. Therefore both polar forms vanish on $U$ paired with itself.
+
+We can force the annihilator $A$ of $U$ to satisfy
+
+```math
+A+JA+J^2A=V^*.
+```
+
+Here is the selection argument in a form that also applies to other actions. Suppose an enlargement $L$ of row subspaces contains its argument, preserves sums and always has dimension divisible by a fixed $d\ge2$. Then $L$ is monotone. Write $r(P)=\dim L(P)/d$. Given $p$ pairs spanning the dual, allow a shortage $b=p-n/d$. This is a nonnegative integer since the full space is closed and $n\le 2p$. For each subset $S$ of indices with span $P_S$ of all available options require
+
+```math
+r(P_S)+b\ge \lvert S\rvert.
+```
+
+Initially deleting an index costs at most two binary dimensions in the raw span. This proves the inequalities, including for the empty set. Shrink one pair to a singleton. If both choices fail, let $R,S$ be violating subsets for the respective choices, both containing the changed index $i$. Write $P,Q$ for their spans after the respective shrinks. Their sum contains the original span on the union. Their intersection contains the original span on the intersection with $i$ removed. By the dimension formula and monotonicity,
+
+```math
+\lvert R\rvert+\lvert S\rvert-2 \ge r(P)+r(Q)+2b
+\ge \lvert R\cup S\rvert+\lvert R\cap S\rvert-1.
+```
+
+This is impossible. After shrinking all pairs, the full-set inequality gives the required span. No gate expression changes during this argument.
+
+For the cubic, take $L(P)=P+JP+J^2P$. This space is invariant. Modulo any invariant subspace, a vector outside adds three dimensions together with its two turns. Indeed the seven nonempty sums of the three vectors are successive powers of $J$ on the vector in some order. None vanishes in the quotient because the inverse is a polynomial in $J$. Starting at zero and adjoining orbits proves divisibility by three, including for the zero space.
+
+One turn alone can fail. Pair each of the three left coordinate rows with the corresponding right row. Three choices give at most one row on one side, and that row with its first turn cannot span three dimensions. Six of the eight choices span with two turns. This tests the selection problem on raw rows and makes no claim that such a list computes the pair.
+
+### Count the overlap twice
+
+Put $a=\dim A$, $u=\dim U=n-a$, $B=B_f U$ and $D=B_h U=JB$. Isotropy puts $B+D$ inside $A$. Let $E$ consist of the directions $v$ in $U$ with $Tv$ also in $U$, and put $e=\dim E$. Then
+
+```math
+E=(A+JA)^\perp,\qquad B\cap D=B_h E,\qquad 2u-e\le a.
+```
+
+Here the perpendicular means annihilation by rows. The middle equality follows from $B_h v=B_f(Tv)$ and injectivity. If the first hull is full then $e=0$, already giving $2u\le a$ without an order-three law. In the [order-three case](#can-nonlinear-sharing-beat-three-ands-per-column) both images even lie in $A\cap JA$ because $J^{-1}=I+J$. For a general action the additional containment needed is $J^{-1}B\subseteq A$.
+
+With two turns giving full span, no nonzero $v,Tv,T^2v$ can all lie in $U$. Thus $E$ and $TE$ are disjoint inside $U$ and $2e\le u$. This yields $5u\le 2n$ and the forecast $5s\ge 3n$.
+
+**The same overlap also enlarges the intersection.** Certainly $D\subseteq A\cap JA$. For $v\in E$ the inverse turn of $B_f v$ is $B_f v+B_h(Tv)$, which lies in $A$. Thus $B_f E$ also lies in the intersection. It is disjoint from $D$, since $B_f v=B_h w$ with $w\in U$ would put $w,Tw,T^2w$ in $U$. The deficiency of the sum cancels exactly.
+
+```math
+2a=\dim(A+JA)+\dim(A\cap JA)\ge (n-e)+(u+e)=n+u.
+```
+
+Hence $3u\le n$ and **$3s\ge 2n$**. The proof uses only one prescribed slice. A plane in the left triple of a single column is jointly isotropic, has full annihilator closure and attains $3u=n$. Its intersection with its turn is a line since there is no invariant plane. So even $2e=u$ is attainable. This geometry cannot by itself exclude four gates on six pins, though the last-gate argument does.
+
+### Longer chains
+
+Let $H_i=A+JA+\cdots+J^i A$. Its annihilator consists of directions whose starting vector and first $i$ turns stay in $U$. Each increase in dimension is at most the first increase $u-e$, since $H_{i+1}=A+JH_i$ and $A\cap JH_i$ contains $A\cap JA$. If $H_m$ is full then $u\le m(u-e)$. This bounds overlap without an inverse recurrence.
+
+A stronger result uses $m=k+1$ turns with $k\ge1$. Suppose that whenever a row and its first $k+1$ turns belong to a subspace, so does its inverse turn. Let $Z$ annihilate $H_k$. For $v\in Z$, the first $k$ input turns remain in $U$. Thus $B_f v$ through its $(k+1)$st turn lie in $A$, the last by the second polar form. As above $B_f Z$ and $D$ are disjoint in $A\cap JA$. A nonzero predecessor in $U$ would survive through $k+1$ turns. Consequently
+
+```math
+n=\dim H_k+\dim Z\le a+k(a-u),\qquad (2k+1)s\ge(k+1)n.
+```
+
+Indeed each of the $k$ increments is at most $a-u-\dim Z$. The checked circuit implication requires the integral rank law for selection and the inverse condition. The cubic discharges both in Lean at $k=1$.
+
+For an irreducible binary polynomial of degree $d\ge3$ annihilating $J$, take $k=d-2$. Here is the **paper** specialization. The quotient of the polynomial ring by the irreducible polynomial is a field acting by evaluation at $J$. The powers from zero through $d-1$ span this field over the binary field, so closing a subspace under them is its field span. Each field basis vector contributes exactly $d$ binary dimensions. This proves the integral rank law and the inverse condition, giving $(2d-3)s\ge(d-1)n$. A direct sum of irreducible degrees two and three has invariant subspaces of dimensions two and three, so no common divisor works. Two identical order-three blocks with the identity above the diagonal have orbits of dimensions two and four. Indeed the quadratic evaluated on this action is the off-diagonal identity, with square zero. Degree-four growth fails here although units of two still work by filtering by the invariant first block. The identity on a plane already fails selection for one spanning pair because either choice spans only a line. Failure of a rank hypothesis alone need not imply failure of selection.
+
+### A shared upper bound and independent checks
+
+Use three banks of products. XOR the shared bank with each separate bank to obtain the two outputs, as in the [common-part formula](#when-can-a-pair-save-a-product). The entries below are pairs of decimal masks on the concatenated left and right triples respectively. A mask takes parity on its specified bits. Bit zero is the first coordinate and the second column begins at bit three.
+
+| Columns | Shared | First only | Second only |
+| --- | --- | --- | --- |
+| One | (1,1) | (2,2), (4,4) | (4,2), (3,5) |
+| Two | (1,17), (8,8), (38,2) | (4,6), (32,34), (17,16) | (3,21), (34,18), (24,40) |
+
+To check the identities add the outer products of the two mask vectors in each required bank. The shared and first-only sum gives the identity, the shared and second-only sum gives one or two diagonal copies of $C$. Cross terms cancel. Pair off columns and use the first row for a leftover. The upper cost $9\lfloor j/2\rfloor+5(j\bmod 2)$ meets the rounded parallel perimeter. At 24 pins use the double bank twice and XOR corresponding readouts. No additivity of minima is assumed.
+
+Run `python3 -B docs/mathematics/boolean-sat/cubic-check.py`. The [control](cubic-check.py) reduces modulo the cubic independently, checks all 64 single and 4,096 double inputs, and tests the transpose, scalar ranks, fallback and selection. It enumerates each subspace once by its unique reduced echelon basis, choosing pivot columns and all permitted entries to their right. Testing basis pairs suffices by alternating bilinearity. Of 2,825 subspaces there are 1, 63, 147 and 9 jointly isotropic spaces of dimensions zero through three respectively. Only the nine three-spaces lose full closure. Among the planes, 84 have zero overlap and 63 have overlap one. No circuit exclusions rely on this enumeration.
+
+Generating the bank uses linear work and storage in indexed instructions, with logarithmic bits per index. Replay uses linear work per input and at most linear storage in bits, or a constant number of accumulators and block wires when streamed. Full replay would take $2^{6j}$ rows. The fixed block checks suffice by composition. The echelon census is exponential in the square of the dimension if scaled up. It streams bases and materializes spans only for the current small case. Selection proves existence. Testing all prescriptions would take up to $2^p$ rank checks.
+
+One remaining question is whether **several** prescriptions on the same ordered trace constrain one another. At two columns the open interval is eight to nine. A single sharp isotropic slice gives no simultaneous realization. Neither pair equality nor a universal chronological perimeter follows.
 
 ## Can nonlinear sharing beat three ANDs per column?
 
