@@ -1174,7 +1174,204 @@ A two-slot adapter needs $s\ge3/4$. With no recoding the extra product suffices.
 
 For independently measured matrices, at most $1+2N+N(2N+1)$ directions suffice for origin, all singles and all unordered pairs including doubles. For the four-wire comparison use nine phases per nonzero direction for every rival through three slots, as in [finite extraction](#which-binary-monitor-should-we-buy). That is 397 raw scalar evaluations per bank, reusing singles and origin. Exactly known polynomials need no acquisition. The physical monitor takes $2N$ complex readings per test direction with the same signed harness reused. A full kernel frame of size $l$ needs $2Nl$ such readings to form the compressed Gram matrix. Use an orthonormal basis or include its Gram denominator. This costs order $Nl^2$ arithmetic and a Hermitian eigenproblem of size $l$. A finite set of small coordinate losses by itself does not certify the worst simultaneous direction. These counts assume exact calibration. Small perturbations can remove polar null directions, and a Rayleigh cap on the exact kernel gives no uniform cap on almost-null directions without a positive gap. No runtime or precision equivalence is assumed.
 
-Run `python3 -B docs/mathematics/incidence/variational-check.py` with SymPy and NumPy. The replay compares indexed partial matchings, tests the failed tied lifts, changes transpose to adjoint, averages optimizers, reconstructs entire monitor kernels and tests the partial-isometry bounds on separately generated complex banks. Next investigate approximate silence at fixed wiring with a lower bound on the first nonzero singular value. The exact rank switch explains why that conditioning hypothesis matters. The [general two-prefix problem](#how-much-reverse-leakage-can-one-product-tolerate) remains open.
+Run `python3 -B docs/mathematics/incidence/variational-check.py` with SymPy and NumPy. The replay compares indexed partial matchings, tests the failed tied lifts, changes transpose to adjoint, averages optimizers, reconstructs entire monitor kernels and tests the partial-isometry bounds on separately generated complex banks. The [approximate test](#which-near-silent-directions-are-safe) below distinguishes gain-dependent transfer from structural obstructions. The [general two-prefix problem](#how-much-reverse-leakage-can-one-product-tolerate) remains open.
+
+## Which near-silent directions are safe?
+
+**Keep four directions, buy two products and a signed turn** if reassignment is permitted. With the [same two physical monitors](#which-monitor-planes-can-a-bank-realize), a third product on fixed pins cannot do this job. Even the old rotation with sine $4/5$ can miss the cap. The decision depends on what gets tested between singular directions.
+
+[Commission and checkpoints](https://github.com/barriecooper/computational-representation-theory/issues/454) · [Proof map and reader](../../../lean/statements/incidence.md#near-silent-directions) · [Independent replay](quiet-check.py)
+
+### The contract before optimization
+
+Fix $N=2m\gt0$ complex wires per port, one scalar output, free affine operations and at most $k$ shared products. Use the [polar convention](#what-a-product-buys). For the full mixed table $B$ the matrix $M$ has rows of blocks $(A,B)$ and $(B^T,D)$, with $A,D$ symmetric, and rank at most $2k$. This is an equivalence with an actual program, including arbitrary intermediate degrees. The response tests interaction with **every** second probe at the operating point. A small scalar quadratic value in one direction alone says little about this.
+
+Fix the signed turn $J$ above and weights $a\gt b\ge0$. On a unit pair $u=(x,y)$ put
+
+```math
+p=y+Jx,\qquad d=y-Jx,\qquad
+E(u)=2b+(a-b)\lVert d\rVert^2=2b+2(a-b)\lVert P_-u\rVert^2 .
+```
+
+Here $P_-$ projects onto the expensive graph $y=-Jx$. Its orthogonal complement is the cheap graph $y=Jx$. For arbitrary length multiply the constant term by $\lVert u\rVert^2$. All gains use Euclidean norms and adjoints. Complex transpose still governs the program. Between $2b$ and $2a$ write $\rho=(R-2b)/(2(a-b))$ for the permitted expensive mass.
+
+1. Fix wiring permission, budget, retained complex dimension $1\le l\le N$, threshold $\tau\ge0$, loss cap $R$ and an error model. Choose the bank. Fixed pins require $B=I$. Where permitted, an adapter changes $B$ while leaving the monitor and units fixed. The broader pricing comparison allows any unitary $B$.
+2. A field response $W$ may differ from the design $M$ by at most $\epsilon$ in operator norm. This ball allows arbitrary linear response errors after synthesis. It need not preserve rank, symmetry or the mixed table. A known exact implementation takes $W=M$. Separately a survey estimates the true program matrix by $\widehat M$ within $\delta$. Measurement uncertainty does not change the actual bank.
+3. For each allowed field response require at least $l$ directions together, then test **every** unit $u$ with $\lVert Wu\rVert\le\tau$. The retained plane may depend on the response. Our robust constructions even exhibit a common plane.
+
+| Test | Requirement |
+| --- | --- |
+| Selected plane | Some $l$-plane passes both bounds on its whole unit sphere. |
+| Low band | The right singular subspace for gains at most $\tau$ has dimension at least $l$ and passes the loss cap throughout. Include all ties. |
+| Whole cone | Require the same dimension and test the loss on all residual-small unit vectors. This is the purchase contract. |
+
+The band has the largest possible dimension at the response cutoff. Project a response plane onto it. A nonzero vector killed by this projection would have strictly larger gain, by expansion in a right singular basis. This is the complex analogue of the [ordered energy test](relative-hodge.md#moving-planes). The last requirement implies the second and the second implies the first. Both reversals fail below. At zero cutoff the last two coincide with whole-kernel safety and retention. Without a dimension floor, an empty test could pass.
+
+### Transfer from a known or measured response
+
+For a response $T$ let $K=\ker T$. Assume $\lVert Tz\rVert\ge g\lVert z\rVert$ on $K^\perp$ with $g\gt0$. Take the smallest positive singular gain if there is one. For $\lVert T-U\rVert\le\delta$, $\lVert Uu\rVert\le\tau$ and $\lVert u\rVert=1$,
+
+```math
+\lVert P_{K^\perp}u\rVert\le h=\min(1,(\tau+\delta)/g).
+```
+
+Indeed $T$ kills the kernel part and the triangle inequality bounds the rest. A linear monitor with norms at most $c,L$ on the two summands therefore has reading norm at most $c+Lh$. If $K$ shrinks from $K_0$, the squared distance splits into the old active energy and the energy in $K_0\cap K^\perp$. The [relative Hodge identity](relative-hodge.md) charges both to the same residual budget. This extends the [repair picture](repair-budget.md) to a guard.
+
+For a sharper angular test let the largest expensive projection on the unit kernel be $\sin\alpha$, $0\le\alpha\le\pi/2$. The expensive projection on the cone is at most $\sin(\min(\pi/2,\alpha+\arcsin h))$. Normalize the nearby kernel projection and use the triangle inequality for spherical angles to the cheap space. If the projection vanishes use the trivial bound one. Equality occurs in a real two-dimensional section with gain $g$ on the orthogonal direction. A zero response has no active part. A zero kernel with $\tau+\delta\lt g$ fails retention.
+
+For testing from an estimate, certify the dimension at $\tau-\delta\ge0$ and the whole-cone cap at $\tau+\delta$, both on the estimate. A failure of dimension even at the larger cutoff or a bad vector at the smaller cutoff certifies rejection. Otherwise refine or report uncertainty. This follows from the two pointwise inclusions, so neither a subspace gap nor continuity of a chosen basis is required.
+
+A gap **does** matter to a claim about the band itself. Singular gains move by at most $\delta$ by the same plane test in both directions. If the old low and high groups end at $s$ and start at $t$, with $s+\delta\le\tau\lt t-\delta$, the count is fixed. For an angle bound put $G=T^\ast T$ and $\widehat G=U^\ast U$. Compress the identity $G-\widehat G$ from the new low to the old high space. For their overlap map $X$ it gives $G_H X-X\widehat G_L=C$, with $\lVert C\rVert\le(2\lVert T\rVert+\delta)\delta$. Integrate $e^{-vG_H} C e^{v\widehat G_L}$ from zero to infinity. Differentiating the corresponding expression with $X$ in place of $C$ proves the integral is $X$, hence
+
+```math
+\lVert X\rVert\le\frac{(2\lVert T\rVert+\delta)\delta}{t^2-(s+\delta)^2}.
+```
+
+This bounds the sine of the largest angle. An expensive mode of gain $\tau$ can leave the band under an arbitrarily small increase. The scalar diagonal pair $(0,\tau)$ with the second coordinate expensive gives a jump of one in projector norm. Scaling a positive gain down to the threshold also shows why the kernel estimate cannot be uniform without a lower gain or another obstruction.
+
+### What fixed pins forbid
+
+**A margin even for a selected plane.** Suppose $l\gt N/2$ and the tested table is within $\epsilon$ of a symmetric completion with mixed block $I$. Every such plane satisfies
+
+```math
+a+b-R\le (a-b)(\tau+\epsilon).
+```
+
+There is no uniform gain hypothesis. A mixed-block error of norm $\epsilon$ alone costs the same radius on the stacked table, since the transpose has the same norm. Even with unrestricted pure blocks one may keep their actual symmetric values and pay just this mixed error.
+
+Take two vectors $u,v$ of the plane, not both zero, with $p_v=\overline{Jp_u}$. This imposes $2N$ real linear conditions on $4l$ real parameters. Write $v=(z,w)$. Skewness gives
+
+```math
+p_v^T Jp_u-d_v^T Jd_u=2(z^T y-w^T x).
+```
+
+The real part of the left side is at least half the sum over both vectors of $\lVert p\rVert^2-\lVert d\rVert^2$, by Cauchy and $\lVert p_v\rVert=\lVert p_u\rVert$. That sum is at least $2(a+b-R)(\lVert u\rVert^2+\lVert v\rVert^2)/(a-b)$ by the cap. The right side equals $(z,-w)^T Mu-(x,-y)^T Mv$. Both pure blocks cancel by transpose symmetry. Its modulus is at most $(\tau+\epsilon)(\lVert u\rVert^2+\lVert v\rVert^2)$. This uses both rows, where eliminating a single row would charge an uncontrolled pure gain.
+
+For $\epsilon=0$, $0\le s\le1$, $c^2+s^2=1$ and $c\ge0$, take $A=D=cI$ and select $y=-cx+sJx$. The two residuals are $sJx,-sJy$ and the loss per unit is $a+b-(a-b)s$. Thus the plane margin is sharp at $\tau=s$ with $N$ slots. For $c=3/5,s=4/5$ the low band is instead $y=-x$, of gain $2/5$ and loss $a+b$. At weights five and one a selected loss $14/5$ hides loss six.
+
+**No full cheap band at any threshold.** Set $Q=P_+-P_-$ where $P_+=I-P_-$. Then $\langle u,Qu\rangle=\lVert p\rVert^2-\lVert u\rVert^2$. For identity pins,
+
+```math
+\mathop{\mathrm{tr}}\nolimits\bigl(Q(M^\ast M-\tau^2 I)\bigr)=0 .
+```
+
+Indeed $Q$ has off-diagonal blocks $-J,J$ and zero diagonal. The off-diagonal blocks of the Gram matrix are $A^\ast+D$ and $A+D^\ast$. Both are transpose symmetric, hence pair to zero with $J$ by transposing the trace.
+
+If a band of dimension at least $N$ lies strictly below the midpoint, $p$ strictly expands it and maps it onto the whole port. For a nonzero high vector $v$, choose a low $u$ with $p_u=p_v$. Then
+
+```math
+4\lVert p_v\rVert^2\le 2\lVert u+v\rVert^2=2(\lVert u\rVert^2+\lVert v\rVert^2)
+\lt 2(\lVert p_v\rVert^2+\lVert v\rVert^2).
+```
+
+Thus every high vector is strictly expensive. Sum the centered trace in a right singular basis. Low terms are nonpositive, high terms strictly negative, and at least one high mode exists. This contradicts zero. The proof tolerates ties and any product budget. It also works for another observation pair satisfying the same expansion bound and centered trace condition.
+
+**Where the infimum goes.** With full retention the fixed-wire infimum is exactly $a+b$ for any finite $\tau$ and $k\ge N/2$. The same holds against a whole operator ball when $\epsilon\le\tau$. Use $A=tI,D=I/t$ for $t\gt0$. Rank is $N$, the kernel $y=-tx$ is neutral, and the positive gain is $t+1/t$. The angle estimate tends to the midpoint uniformly over the ball. At zero cutoff and zero error the midpoint is attained. At positive cutoff and $k\lt N$ it is **not attained**. A nonzero kernel vector has strict response slack, so must lie strictly on the cheap side at a passing midpoint cap. A neutral vector could be moved a little toward the expensive side. On the band we have weak expansion, hence weak contraction on its complement by the same argument. Now at least one kernel term in the centered trace is strictly negative. With $k\ge N$ and no error, $A=D=(1+\tau)I$ attains the midpoint since only $y=-x$ meets the cutoff.
+
+### Which cone price is attainable?
+
+For any unitary mixed table, every saving $k\lt N$ forces a nonzero kernel. For $0\le\tau\le\sqrt2$ every passing cap satisfies
+
+```math
+R\ge 2b+\tfrac12(a-b)\tau^2 .
+```
+
+Take a unit kernel vector $(x,y)$. Replace $x$ by $\zeta x$ and by $\bar\zeta x$ with $|\zeta|=1$, $|\zeta-1|=\tau$. The two response rows for the first test are $(1-\zeta)By$ and $(\zeta-1)B^T x$, so both tests have gain $\tau$. Their mean expensive mismatch squared is $\tau^2/2+\Re(\zeta)\lVert d\rVert^2$. The real part is nonnegative exactly in the stated range. This price persists even if the retained dimension is reduced.
+
+**Signed synthesis.** Choose $B=J$, $A=D=I$. The first response is $Jd$, the second $d$. The kernel is the cheap graph and the gain on the expensive graph is two. Thus for any unit input
+
+```math
+E(u)=2b+\tfrac12(a-b)\lVert Mu\rVert^2.
+```
+
+The signed bank reaches the universal bound with $N/2$ products and full retention. Its band price is $2b$ for $\tau\lt2$. At any such positive threshold the whole cone costs more. Opposite cheap components can cancel on addition, leaving a purely expensive direction. For $\tau\ge\sqrt2$ the saving-budget infimum over unitary choices is the midpoint by the test at $\sqrt2$ and the escaping fixed family.
+
+**Robust price on paper.** Take $0\le\epsilon\le\tau$ and $T=\tau+\epsilon$. The signed worst cap over the full error ball is $2b+(a-b)\min(T,2)^2/2$. It is minimax over all saving designs with unitary wiring for $T\le\sqrt2$. Indeed the original kernel still meets the response cutoff. Conversely any nominal unit test of gain $g\le T$ can be brought inside by subtracting the rank-one map taking that input to $(g-\tau)_+$ times its unit response and killing its orthogonal complement. No correction is needed at zero gain. Apply the phase lower test at $T$. For the signed design every gain from zero to two occurs by orthogonal mixing. A real symmetric extremizer in the replay uses a reflection instead of a rank-one map. These adversaries concern field errors, without an extra register restriction on the perturbation. If $\epsilon\gt\tau$, add $\epsilon$ to every singular value in a full SVD. No design retains even one direction against this ball.
+
+**Intermediate adapters.** For the particular two-slot construction generalized to $N/2$ slots, $A=D=I$, $B=cI+sJ$, the kernel and its orthogonal complement again have gains zero and two. All kernel vectors make angle $\alpha$ with the cheap space, where $\sin^2\alpha=(1-s)/2$. This follows by substituting $y=-B^T x$. The angular upper bound is exact with $h=\min(1,T/2)$. Indeed the projection onto the cheap graph restricted to the kernel is a scaled isometry between equal dimensions. For a unit kernel vector $u$, its normalized cheap projection $v$ therefore projects back to $\cos\alpha$ times $u$. The perpendicular direction in their real plane is active. Rotate away from $v$ until the threshold or a purely expensive direction is reached. At $\alpha=0$ use any expensive unit vector. The same adversary realizes the inflated threshold. This calculation prices that particular assembly. The all-program lower test allows redesign of both pure blocks.
+
+### What does reducing the retained dimension buy?
+
+Assume fixed identity wiring, a cap below the midpoint and $\epsilon\le\tau$. For robust success the nominal kernel must pass, hence $4k\ge3N$ by the [exact upgrade test](#which-monitor-planes-can-a-bank-realize). When $T\lt(a+b-R)/(a-b)$, any $l\gt N/2$ fails even on the weaker selected-plane test for **every** response in the ball. At $l=N$ the nominal trace test already rules out robust success at every cutoff.
+
+Here is a matching slot purchase for $1\le l\le m=N/2$ on an explicit positive interval. Use
+
+```math
+A=\begin{pmatrix}0&I\\I&L I\end{pmatrix},\qquad
+D=\begin{pmatrix}L I&I\\I&0\end{pmatrix},\qquad L\gt0 .
+```
+
+Write $u_\pm=(x_1\pm y_2)/\sqrt2$, $v_\pm=(x_2\pm y_1)/\sqrt2$ using two groups per port. Directly adding and subtracting rows gives
+
+```math
+\lVert P_-u\rVert^2=\lVert u_+\rVert^2+\lVert v_-\rVert^2,\qquad
+\lVert Mu\rVert^2=4\lVert v_+\rVert^2+\lVert 2u_++Lv_+\rVert^2+L^2\lVert v_-\rVert^2 .
+```
+
+Only $u_-$ is free in the kernel. Rank is $3m$, so buy $\lceil3m/2\rceil$ products. Minimizing over $v_+$ by completing the square gives
+
+```math
+\lVert Mu\rVert^2\ge G^2\lVert P_-u\rVert^2,\qquad
+G^2=\min\{L^2,16/(4+L^2)\}.
+```
+
+Thus $T\le G\sqrt{\rho}$ suffices. Both constants are realized as ratios, by the pure $v_-$ mode or by $v_+=-2L u_+/(4+L^2)$ with $v_-=0$. For $L=3/2$ the first wins. Mix it with the free kernel to obtain every expensive mass through one. This gives the exact robust cap for this bank, $2b+2(a-b)\min(1,T^2/L^2)$. Within the two-correction family the best ratio certificate occurs at $L^2=2(\sqrt5-1)$. The phase lower bound still applies whenever this purchase saves a product. These are bounds on the general frontier. Optimal intermediate retention outside the matched slot interval remains open.
+
+The old lift used only the correction on $A$ with coefficient one. For a real unit group vector $z$, take $(x_1,x_2,y_1,y_2)=(z,z,-z,-z)$. The squared response is one on input energy four and the loss per unit is $a+b$. Its exact kernel still costs $2b$. This is a failure of exact-kernel pricing on the original bank.
+
+### The four-wire survey
+
+Fix $N=4$, $a=5$, $b=1$, $R=3$, $\tau=1/2$. The unrestricted cheap plane costs two. For a known design allow $\epsilon=1/8$.
+
+| Retained | Permission and slots | Decision before search |
+| --- | --- | --- |
+| 4 | Identity, two or three or more | Reject. Even the selected plane would require $3/4\le5/8$. |
+| 4 | Signed turn, two | Pass. Worst loss $2+2(5/8)^2=89/32$. |
+| 4 | Old $s=4/5$ adapter with unit pure blocks, two | Reject even without error. The angle $\arcsin(1/\sqrt{10})+\arcsin(1/4)$ exceeds $\arcsin(1/\sqrt8)$. |
+| 2 | Original identity upgrade, three | Reject at nominal response by the mixture above. |
+| 2 | Both corrections $3/2$, three | Reject at radius $1/8$. Pass if the radius is reduced to $1/64$, since $33/64\lt(3/2)/\sqrt8$. |
+
+The last two rows are a different contract. Better measurement cannot fix a physical violation. If the radius is an uncertainty bound around an estimate of an unknown table, improved calibration can certify the redesigned bank. If the radius is a field drift allowance, the drift must actually be reduced.
+
+**Testing an unknown program.** Promise at most three products before sampling. The true polar table is now the target. Use all singles and unordered pairs with repeats on eight pins. At every nonzero probe use nine common phases, enough for total degree at most eight. Reuse a single origin reading across phases. Take the [weight-two mean](#which-binary-monitor-should-we-buy) at each direction. Discrete orthogonality extracts the quadratic component even with affine and higher terms. Six phases would alias degree eight with two. A scalar error at most $\eta$ in complex modulus contributes at most $\eta$ to a mean. Polarization uses the pair minus both singles plus origin, so the entry error is at most $4\eta$, including repeats. Row Cauchy gives operator error at most $8\cdot4\eta$. This needs no independence. The conclusion concerns the quadratic interaction only.
+
+With $\eta=1/512$ the survey costs radius $1/16$. Certify a pass when the estimate is within $1/16$ of the signed design. Certify a failure when it is within $1/16$ of **any** identity completion with symmetric pure blocks. For an entrywise symmetric estimate simply keep the observed pure blocks. Triangle inequalities give total radius $1/8$ in either case. Both exact centers always certify under the stated raw error. Outside these sufficient tests return inconclusive or refine. Allow any additional drift separately. Do not charge the same $1/8$ twice while using the same certificate.
+
+**Accounts.** The common schedule uses $1+9(8+36)=397$ raw complex evaluations per candidate, at most 794 or 1191 product executions for two or three slots. The origin mean is zero when its reading is repeated. With precomputed normalized weights, 44 means cost 396 scalar multiplications and 352 additions, followed by at most 108 signed additions for 36 entries. An exact test of a distance $d$ to a reference checks positive semidefiniteness of $d^2 I-\Delta^\ast\Delta$ for their difference $\Delta$. Charge dense cubic arithmetic and quadratic storage in port width for this test and separately for congruence synthesis. Use rigorous enclosures or debit numerical error from the margin. No eigensolver timing claim is needed. The fixed monitor matrices are known. Measuring them afresh would cost eight complex readings per test direction plus a new error budget. For known polynomials no raw survey is necessary. Online charges follow the [same assembly account](#which-monitor-planes-can-a-bank-realize), including four routes and two signs for the turn. A physical dense pair rotation takes eight coefficient multiplications and four additions unless folded into the factors.
+
+### A return spectrum that gives the wrong decision
+
+The [conserved return](#a-return-map-and-a-common-plane) changes by similarity. The physical residual does not. With residual rows $f,g$ and invertible mixed block,
+
+```math
+y=B^{-1}(f-Ax),\qquad (I-R_B)x=B^{-T}(g-DB^{-1}f),
+\qquad R_B=B^{-T}DB^{-1}A.
+```
+
+On the upper graph $f=0$ the physical residual is $\lVert B^T(I-R_B)x\rVert$ on input length $\sqrt{\lVert x\rVert^2+\lVert B^{-1}Ax\rVert^2}$. This is a direct rejection test if the direction is expensive. For a sufficient exclusion test take identity pins, $\lVert A\rVert\le c$, $\lVert D\rVert\le d$ and minimum singular gain $q$ of $I-DA$. Then $q\lVert x\rVert\le(1+d)\lVert Mu\rVert$ and $\lVert u\rVert\le\lVert Mu\rVert+(1+c)\lVert x\rVert$. Hence
+
+```math
+q\lVert u\rVert\le(q+(1+c)(1+d))\lVert Mu\rVert.
+```
+
+Eigenvalue distance can supply $q$ for a normal return. Even then elimination matters. At $A=tI,D=0$ the return is zero while the unit graph gain is $1/\sqrt{1+t^2}$.
+
+**A second purchase.** Use two independent wire pairs, each with its own signed monitor. Keep the first pair signed as above. On the second require identity interaction and choose $A$ the negative exchange matrix and $D=\mathrm{diag}(-L,0)$, $L\gt0$. The return is a nonzero nilpotent shear with entry $L$ above the diagonal. All these returns are similar with eigenvalue distance one from unity. Both banks together cost three products by rank six, and retain two directions on the first pair. Fix weights five and one, cap three, threshold $1/16$ and field error $1/64$ on the **whole** system.
+
+* At $L=1/10$ take $q=9/10$ by the reverse triangle inequality. The second block has gain at least $9/31$. The first controls its expensive projection with gain two. Summing squares bounds the total expensive mass by $((5/64)/(9/31))^2\lt1/8$. Buy this calibration.
+* At $L=16$ the second pair alone has $x=(L,1)$ and $y=(1,L)$. The response length is one, the input length $\sqrt{2L^2+2}$ and the loss per unit $2+8L^2/(L^2+1)$. Even after adding $1/64$ the gain remains below $1/16$. Reject. The singular residual of $I-DA$ on $x$ has relative size $1/\sqrt{L^2+1}$.
+
+No extra products are hidden in similarity. The two designs have the same mixed table and different pure blocks. Changing coefficients is a synthesis choice. The two cheap directions on the signed pair remain available under either perturbation. Unknown versions would use the same 397 readings and need tighter raw accuracy, for instance $\eta=1/4096$ for half of the new radius.
+
+### Limits and remaining decisions
+
+On a fixed bank the cone decreases to the kernel as the cutoff tends to zero. With exact retention this recovers the [earlier upgrade criterion](#which-monitor-planes-can-a-bank-realize) at zero. For a family retaining $l$ exact directions with common active gain $g$, the angular estimate bounds the increase in worst loss uniformly by $2(a-b)\arcsin h$ since squared sine is one-Lipschitz. Thus both infima and suprema commute with the limit. For robust retention take $\epsilon\le\tau$ as both vanish.
+
+With fixed exact retention even the **infimum** needs no common gain. The exact price bounds below, and any fixed near-minimizer recovers its price as the cutoff shrinks. If only approximate retention is required, compactness alone need not protect the limiting kernel. For example take a direct sum of a zero cheap mode, a second cheap gain $t$, and an expensive gain $2t$, with $0\le t\le1$. Require two retained directions. At zero cutoff only $t=0$ qualifies and costs $2a$. At cutoff $\tau\le1$ take $t=\tau$. The band is cheap and the whole cone allows at most $1/4$ expensive mass, reached using the zero mode. This is a linear response counterexample to general limit exchange.
+
+The shear family above shows failure of uniformity on actual programs even with constant nullity. Every exact kernel costs $2b$. For every positive cutoff the supremum over unbounded $L$ is $2a$, since the displayed adverse directions converge to purely expensive ones. This explains why no continuity estimate for a single optimizer can replace the all-bank obstructions.
+
+Next determine the best fixed-pin cone price between the half-port and full-port results, particularly the gap between the phase lower bound and the two-correction certificate. The quantitative gap on a fixed purchase remains meaningful without requiring an eigenvalue separation.
 
 ## Sources and scope
 

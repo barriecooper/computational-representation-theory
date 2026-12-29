@@ -2,9 +2,11 @@
 
 ## Current priority
 
-After [acceptance of #451](https://github.com/barriecooper/computational-representation-theory/issues/450#issuecomment-8157458254), [Issue #452](https://github.com/barriecooper/computational-representation-theory/issues/452) investigates [when a variational optimum buys a program](docs/mathematics/incidence/probe-reconstruction.md#when-does-an-optimal-coupling-buy-a-program). Other strands remain inactive.
+After [acceptance of #453](https://github.com/barriecooper/computational-representation-theory/issues/452#issuecomment-8169570342), [Issue #454](https://github.com/barriecooper/computational-representation-theory/issues/454) investigates [near-silent directions](docs/mathematics/incidence/probe-reconstruction.md#which-near-silent-directions-are-safe) under a retained dimension requirement and imperfect calibration. Other strands remain inactive.
 
 ## Recent results
+
+[Variational prices](docs/mathematics/incidence/probe-reconstruction.md#when-does-an-optimal-coupling-buy-a-program) give the sharp rectangular Schatten law. A coupling that reaches the relaxed optimum need not lift to the specified kernel.
 
 [Independent caps](docs/mathematics/incidence/probe-reconstruction.md#where-does-instability-go-when-we-save-products) distinguish the cost on fixed wires from the operator price and predict a binary monitor’s raw range.
 

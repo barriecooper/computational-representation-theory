@@ -2,6 +2,8 @@
 
 This topic studies typed constraints, how their solutions combine and when a specified solution extends. The [shared square in the introduction](../introduction.md#what-must-agree-when-computations-meet) gives the concrete gluing example.
 
+[Which near-silent directions are safe?](probe-reconstruction.md#which-near-silent-directions-are-safe) Compare a selected plane, a spectral band and every small response. Test a four-wire purchase from noisy measurements.
+
 [When does an optimal coupling buy a program?](probe-reconstruction.md#when-does-an-optimal-coupling-buy-a-program) Pair singular directions to price every Schatten norm. Test whether an inexpensive plane can be the kernel of a bank on the available wires.
 
 [Where does instability go when we save products?](probe-reconstruction.md#where-does-instability-go-when-we-save-products) Compare two sensor limits on a marked binary network. A perfectly centered interaction can still overload a raw channel.
