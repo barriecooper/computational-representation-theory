@@ -1024,6 +1024,158 @@ For a family at fixed dimensions and budget, a common pair of positive caps work
 
 Run `python3 -B docs/mathematics/incidence/redistribution.py` from the root. Exact ranks and matching comparisons use integers and fractions. The phase, clipping and noise controls use floating point with explicit slack. Next seek the full two-prefix entry frontier. The determinant test forgets the singular directions relative to the input pins, and the fixed-coordinate examples show that their orientation can set the bill.
 
+## When does an optimal coupling buy a program?
+
+A relaxed minimization can answer two different questions here. For singular values it gives the **exact product of two Schatten costs**, for every exponent. For fixed wires it can recommend a plane that no affordable program can use. On four coordinates per port the difference changes a two-product purchase to three.
+
+[Commission](https://github.com/barriecooper/computational-representation-theory/issues/452) · [Checked statements and reader](../../../lean/statements/incidence.md#variational-prices) · [Replay](variational-check.py)
+
+### A return map and a common plane
+
+Keep the [scalar block convention](#what-a-product-buys), including complex transpose symmetry, free affine wiring and arbitrary intermediate degrees. The mixed table $B$ has shape $m$ by $n$ and rank $r$. For invertible square $B$, the [researcher's conservation question](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-8156719658) has a precise answer. Eliminating the second coordinate in the polar kernel gives
+
+```math
+y=-B^{-1}Ax,\qquad Rx=x,\qquad R=B^{-T}DB^{-1}A .
+```
+
+Projection to $x$ and this reconstruction are inverse. Hence $\mathrm{rank}(M)+\dim\ker(I-R)=2r$. Every bank with $k$ products forces at least $2(r-k)$ **independent fixed vectors**. Algebraic eigenvalue multiplicity alone would be insufficient. At saturation $r=2k$ this forces $R=I$.
+
+Under $S^TBT=B$ the pure blocks become $S^TAS,T^TDT$. Substituting $B^{-1}S^T=T^{-1}B^{-1}$ and its counterpart for $B^T$ conjugates the return to $S^{-1}RS$. This preserves all closed powers up to similarity. Reciprocal scalar scaling fixes the operator itself. General changes can alter metric prices, as the complex shear in the replay shows. Different banks need only satisfy the fixed-space bound. For instance at $B=I_3,k=2$ take $A=I_3,D=\mathrm{diag}(1,1,t)$. Every $t$ fits and the third eigenvalue varies. For rectangular or singular data compress by any two frames yielding an invertible mixed minor of size $r$. Congruence cannot increase rank, so the bound survives. The full kernel can have extra silent coordinates. No canonical return on the original spaces follows.
+
+**Exact variational domain.** Choose a plane of dimension $\max(0,m+n-2k)$ with independent stacked columns $(X,Y)$. For each choice price the symmetric extensions $AX=-BY$ and $DY=-B^TX$ separately. Their joint feasibility is equivalent to a program whose kernel contains that plane, since the equations force the rank bound and the polar construction realizes it. Every eligible program supplies such a plane by nullity. Right multiplication of both frames by one invertible matrix preserves independence and both equations.
+
+For $HU=V$, symmetric $H$ exists exactly when $\ker U\subseteq\ker V$ and $U^TV$ is symmetric. Necessity follows by substitution. Split the kernel and image of $U$ to choose $G$ with $UGU=U$, so $VGU=V$. Then
+
+```math
+H=VG+(VG)^T-G^TU^TVG
+```
+
+is symmetric and multiplies $U$ to $V$ because the last two terms cancel there. In particular for two injected projections the only condition left is symmetry of $X^TBY$. This gives the feasibility test **before** optimizing any pure tariff. Without injectivity check both kernel inclusions too.
+
+Discard empty fibres. In each nonempty fibre a norm achieves its minimum by restricting to a bounded sublevel set. Multiply the two independent minima, then minimize across planes. The preceding [balancing and compactness argument](#what-a-product-buys) gives global attainment for a fixed feasible table even if optimal extensions vary discontinuously with the frame. In the positive regime the mean $(a^2 t^4+b^2/t^4)/2$ for norms $a,b$ is minimized at $t^4=b/a$, with value $ab$. With just one norm zero and the other positive this scalar orbit has infimum zero without a minimizing positive scale. The global zero price occurs at $r\le k$, and $r\gt2k$ gives an empty problem. The [escaping prefix example](#what-moves-with-the-observer) illustrates another failure of attainment when some data are omitted.
+
+### One coupling for every Schatten price
+
+Let $k\lt r\le2k$, $d=2(r-k)$ and $h=r-d$. Write $\sigma_1\ge\cdots\ge\sigma_r\gt0$ for the active singular values and $c_i=\sigma_{h+i}\sigma_{r+1-i}$ for $1\le i\le d$. With the usual unnormalized Schatten norms the answer is
+
+```math
+\min_{\mathrm{rank}(M)\le 2k}\|A\|_{S_p}\|D\|_{S_p}
+=\left(\sum_{i=1}^d c_i^{p/2}\right)^{2/p}
+\quad (1\le p\lt\infty),\qquad
+\min\|A\|_{\mathrm{op}}\|D\|_{\mathrm{op}}=\max_i c_i .
+```
+
+The powered statement even holds for $0\lt p\lt1$, without a norm triangle inequality. The [operator argument from Dot](https://github.com/barriecooper/computational-representation-theory/issues/450#issuecomment-8156145274) and the earlier Frobenius calculation are the maximum and sum cases. For $(9,4,1,1)$ and $k=2$ the pairs give $(9,4,4,9)$, hence prices 100, 26 and 9 at $p=1,2,\infty$.
+
+**Transport calculation.** Following the [researcher's coupling question](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-8156958882), allow a nonnegative matrix of mass $d$, each indexed row and column of capacity one. The two supports can vary. With supports fixed to the final $d$ positions all these marginals equal one there. Divide by $d$ for probability marginals and multiply expectations by $d$ for sums. Ties retain their indices.
+
+For any leading rectangle of size $u$ by $v$, at most $2r-u-v$ mass lies outside, hence inside there is at least $\max(0,d-2r+u+v)$. Tail reversal meets every such bound. For decreasing nonnegative row and column scores expand each as a nonnegative combination of prefix indicators by successive differences down to zero. Multiply and sum against the plan. The rectangle bounds prove simultaneous optimality for every additive product score, including the two lists of $\sigma_i^{p/2}$. At each paired rectangle $u=h+i,v=r+1-i$ at least one unit occurs. Its largest occupied product is at least $c_i$, proving bottleneck optimality. These lower arguments also allow excess mass. They are combinatorial and do not yet price arbitrary banks.
+
+**Which plans lift?** A selected active kernel plane has two injective projections. Singular bases for the isomorphism between them give columns $(X,Y\Lambda)$, with $X,Y$ orthonormal lists and $\Lambda$ positive diagonal. The associated plan is
+
+```math
+W_{ij}=\sum_{\ell=1}^{d}|X_{i\ell}|^2|Y_{j\ell}|^2 .
+```
+
+Bessel gives the capacities. Conversely a plan arises this way from a selected plane in an affordable kernel exactly when it has such a factorization with $X^T\Sigma Y\Lambda$ symmetric, by the extension test. This asserts containment, with no guarantee that this particular lift minimizes cost. For an exact kernel of that dimension one can also choose the first extension invertible. Indeed, in a basis beginning with $X$, its prescribed columns are independent. Diagonalize their leading symmetric block by congruence, eliminate the nonsingular part and pair each remaining zero direction with an independent complementary coordinate using the full column rank. Set the free complementary block to zero on these partners and identity on the remainder in the resulting coordinates. This is nonsingular. Then take $D=\Sigma A^{-1}\Sigma+N$ with symmetric $N$ having kernel exactly the image of $Y$ (congruence of a zero and identity block). Elimination gives precisely the chosen plane.
+
+* A matching of size $d$ forces every column pair to be on single axes, since its nonnegative outer product is supported on a matching. For edges $i_\ell\mapsto j_\ell$ the cross matrix has entry in position $(u,\ell)$ exactly when $i_u=j_\ell$. This support must be symmetric. Thus edges meeting another at a shared index must form loops or two-cycles. Edges with both ends outside the overlap are unrestricted. Symmetric support suffices by taking positive axes and scales $1/\sigma_{j_\ell}$ so every nonzero cross entry is one. On equal supports precisely the involutions lift.
+* At four equal values all 24 permutations optimize and only 10 lift. Even the symmetric fractional plan with a fixed fourth index and weight one half off diagonal on the first three fails. The fourth unit mass forces one common fourth axis by equality in the row capacity. On the triple each pair of column supports must be disjoint to keep the diagonal zero. Each of the three column pairs therefore contains a singleton. One frame has at least two singleton columns and hence is a permutation up to phases. The other would need squared moduli one half off diagonal up to column order, impossible since two columns intersect at exactly one nonzero entry.
+* Convex averaging of implementations is unsafe even for the same optimal plan. Negate both pure blocks of the balanced witness. This preserves rank and costs by congruence with scalars $i,-i$. Averaging the two polar tables leaves rank $2r$.
+
+### Why every bank pays the coupling price
+
+**Compression and synthesis.** Take the thin decomposition $B=U\Sigma V^{\ast}$. The port maps $\overline U,V$ compress by ordinary transpose congruence. The reverse maps $U^T,V^{\ast}$ reconstruct the mixed table. Both directions contract on each side of a pure block, so no singular value increases, using zeros beyond the smaller dimension. Indeed a subspace on which a composed map expands lengths by at least a positive factor maps injectively through the first contraction to a space of the same dimension on which the middle map expands at least as much. Apply singular min-max. Thus one may work with the positive diagonal. The Gram eigenbasis gives these frames even with ties, dividing by singular values only on the active part.
+
+On the first $h$ coordinates use zero pure responses. On the tail both pure blocks are the reversal with weights $\sqrt{c_i}$. Symmetry follows from paired equal weights. The private rows there are multiples of corresponding hub rows. Total rank is $2h+d=2k$ and the two squared singular profiles are the $c_i$ padded with zeros. Pair the congruence squares of the resulting symmetric form to implement it. This one output attains all the claimed prices together.
+
+**A stronger obstruction.** For any subset $I$ of the tail positions with cardinality $l$, and decreasing pure singular lists $\alpha,\beta$, every active completion satisfies
+
+```math
+\prod_{i\in I} c_i\ \le\ \prod_{j=1}^{l}\alpha_j\beta_j .
+```
+
+Here is a direct proof of the weak log-majorization required in the [commission](https://github.com/barriecooper/computational-representation-theory/issues/452). It avoids differentiating a matrix power.
+
+1. Inside the kernel choose a $d$-plane. Both projections are injective. Let $F_i$ require the first projection supported through $h+i$ and $G_i$ the second through $r+1-i$. They have dimensions at least $i$ and $d+1-i$ by counting the discarded coordinates.
+2. Shrink to an $l$-plane meeting every selected $F_i$ in dimension at least the number of retained indices through $i$ and every selected $G_i$ in dimension at least the number from $i$ onward. To delete one index, keep a nested subflag realizing the earlier requirements on the left. Grow it by one vector at each earlier level inside the available intersection. Do the same in reverse for later levels on the right. Together these span at most the current dimension minus one. Take a hyperplane containing both. Each other requirement drops by at most one, exactly the permitted loss. Iterate. Coincident flags cause no problem.
+3. Call the two projected planes $E,H$, and their graph isomorphism $C:E\to H$. The flag dimensions imply that the singular values of $\Sigma$ restricted to $E$ dominate the selected first factors in decreasing order. Indeed at selected index number $j$ there are at least $j$ independent directions spanning a space with that minimum length gain. A direction orthogonal to the first $j-1$ Gram eigenvectors survives. Apply the same argument in reverse on $H$ for the second factors.
+4. For an injection on an $l$-plane let its volume be the product of its singular values, equivalently the square root of its Gram determinant. The equations $A|_E=-(\Sigma|_H)C$ and $D|_H C=-\Sigma|_E$ cancel the volume factor of $C$ on multiplication. Thus the two restricted pure volumes multiply to the two mixed volumes' product. Restricting the domain bounds each pure volume by the product of its first $l$ singular values. Combine with step 3.
+
+Sort $c$ in decreasing order for the largest-subset tests. Logarithms give prefix inequalities through the positive tail. For $q=p/2\gt0$, apply the tangent inequality for the exponential at each $q\log c_i$ with argument $q\log(\alpha_i\beta_i)$. Sum. The linear correction is nonnegative by summation by parts because the weights $q c_i^q$ decrease. Thus
+
+```math
+\sum_i c_i^q\le\sum_j(\alpha_j\beta_j)^q
+\le\left(\sum_j\alpha_j^{2q}\sum_j\beta_j^{2q}\right)^{1/2}.
+```
+
+Zero padding only contributes zero. This is the lower bound in exactly the powered units used in Lean. Taking the positive root gives the stated prices.
+
+**Two independent checks on the argument.** In the graph singular frames, $AX=-\Sigma Y\Lambda$ and $DY=-\Sigma X\Lambda^{-1}$. For $1\le q\le2$ the plan score with entries $\sigma_i^q\sigma_j^q$ is bounded above by the sum of products of the corresponding powered column lengths of $\Sigma X,\Sigma Y$, by the power mean inequality. The graph scales cancel. Cauchy and convexity of the power with exponent $q$ on squared lengths bound this by the right side above, using Bessel in the Gram eigenbasis. This also works with excess nullity. It proves the earlier Frobenius conjecture independently. The frame upper bound reverses its Jensen direction below one, while the column estimate loses its direction above two.
+
+The proposed partial-isometry route also works. Write $P=(AX)(DY)^{\ast}=(\Sigma Y)(\Sigma X)^{\ast}$. Leading singular products are operator norms of exterior powers, by SVD on orthonormal wedge bases. Submultiplicativity bounds those of $P$ above by the corresponding products for $A,D$. For the lower comparison restrict $P$ to the range of $\Sigma X$. There $(\Sigma X)^{\ast}$ is invertible onto the parameter space and has the same positive singular values as $\Sigma X$. Both rectangular factors have singular values at least the corresponding smallest $d$ active values by the codimension bound. Use as first flag the leading right singular spaces of this restricted adjoint. For the opposite flag pull back the leading right singular spaces of $\Sigma Y$ by that adjoint. Step 2 gives a common $l$-plane. On its image the second factor has the required opposite gains. Volumes multiply under composition on these planes, proving the lower comparison. This verifies the proposed intermediate inequality separately on paper. The direct Lean proof bypasses it.
+
+### Which monitor planes can a bank realize?
+
+**Permissions.** Fix two physical ports $x,y$ with $N=2m\gt0$ complex wires each. Signals are simultaneous, with total squared Euclidean energy one. The signed harness $J(u,v)=(v,-u)$ is fixed. A differential monitor returns $y-Jx$ and a second monitor returns $y+Jx$. Penalize their squared lengths with weights $a\ge b\ge0$. A direction is silent for a candidate bank when its **whole polar action** vanishes. Merely making its quadratic value zero leaves possible interactions with other pulses. Require every silent direction to have weighted loss at most the specified cap per unit energy. This models a scalar interaction sensor whose blind directions must be safe according to two independent physical readouts.
+
+Initially demand the mixed table $I_N$, with no pure caps, and pay $m$ products. In the recodable variant a known orthogonal adapter $B=cI+sJ$ acts on the second physical port before the logical identity interaction, with real $c^2+s^2=1$ and $s\ge0$. Keep both monitors on the original pins. This changes the required physical mixed table to $B$. It is a permitted design intervention only where the logical labels can be reassigned. For immutable labels compare extra slots on the original table below.
+
+**Relaxation.** As in [relative Hodge comparison](relative-hodge.md#moving-planes), stack response maps with square-root weights. Their Gram sum is a positive operator. Its kernel is the common kernel of the positive-weight responses, by summing squared lengths. The worst Rayleigh quotient on an unrestricted plane of prescribed dimension is minimized by the bottom spectral subspace. Intersect any candidate with the complement of the lower eigenvectors. The sum on an orthonormal frame is minimized by the same plane, since the squared overlaps with the eigenbasis lie between zero and one and total the dimension. Here
+
+```math
+\mathcal E(x,y)=2b(\|x\|^2+\|y\|^2)+(a-b)\|y-Jx\|^2 .
+```
+
+The two orthogonal graphs $y=\pm Jx$ carry eigenvalues $2b,2a$. The relaxed $N$-plane price is $2b$, or $2Nb$ in aggregate. If $a\gt b$ only the first graph reaches that floor in dimension $N$. With $b=0$ and $a\gt0$ it is exactly invisible. Positive $b$ removes exact silence for the monitors, and leaves a quantitative low plane. These claims concern the monitors. The bank can still have an exact kernel.
+
+**What the wiring costs.** Every saturated bank has kernel $By=-Ax$ because the upper equations already use all $N$ rank slots. With $z=By$ and $L=a+b-(a-b)s$, expand the loss using $BJ=cJ-sI$,
+
+```math
+\mathcal E(x,y)=L(\|x\|^2+\|z\|^2)
++\tfrac12(a-b)c(\|z-Jx\|^2-\|z+Jx\|^2)
++(a-b)s\|z+x\|^2 .
+```
+
+Take the $N$ probes $x=e_i,z=-Ae_i$ from the **same** graph. The signed middle terms sum to zero because $A$ is symmetric and $J$ skew. Summing the cap inequalities therefore forces a cap at least $L$. Choosing $A=D=I$ gives $z=-x$, the middle contrast vanishes in each direction since $J^{\ast}=-J$, and the final term vanishes too. Rank is $N$ because $B^TB=I$. Thus $L$ is exact. In particular the relaxed optimum is purchasable at saturation exactly when $a=b$ or $s=1$.
+
+For identity wiring even the **orthonormal** aggregate is fixed at $N(a+b)$. For a stacked orthonormal kernel basis $(X,Y)$, put $F=-A$, so $Y=FX$. Then $XX^{\ast}=(I+F^{\ast}F)^{-1}$ and $YX^{\ast}=F(I+F^{\ast}F)^{-1}=(I+FF^{\ast})^{-1}F$ is symmetric by transposition. Its trace pairing with the skew monitor vanishes. This justifies the aggregate claim without treating the coordinate graph probes as orthonormal.
+
+**Buying more products with the pins fixed.** At $2b\le R\lt a+b$ the exact identity-wiring criterion is
+
+```math
+4k\ge 3N .
+```
+
+Projection of the kernel onto its first-coordinate image $U$ is injective since $y=-Ax$. Its dimension is at least $2N-2k$. If this exceeds $N/2$, it contains a nonzero $x$ and $x'=J\bar x$. Indeed the conjugate turn preserves real dimension, and $U$ and its image must intersect. Turning twice gives $-x$. The two cross terms in the loss cancel because $(x')^TAx=x^TAx'$. Adding both cap tests forces $R\ge a+b$. This works even if the pure matrices and directions are complex.
+
+For the matching lift use two groups of $m$ wires on each port and
+
+```math
+A=\begin{pmatrix}0&I\\I&I\end{pmatrix},\qquad
+D=\begin{pmatrix}0&I\\I&0\end{pmatrix},\qquad B=I_N .
+```
+
+The equations force exactly $x=(u,0),y=(0,-u)=Jx$. Thus rank is $3m$ and pairing squares uses $\lceil3m/2\rceil$ products. Removing one diagonal correction leaves an extra conjugate pair in the kernel. This intervention changes nullity. If the contract also requires $N$ silent directions, buying slots this way fails that contract. For $R\lt2b$ every nonzero kernel fails, so full rank is required and $N$ products with zero pure blocks suffice. At or above the midpoint $m$ slots are necessary by mixed rank and sufficient by the identity design.
+
+**Choose before search.** Take four wires per port, weights five and one, cap three. The two-slot relaxation says two units of loss. Compare complete implementations using identical monitoring and calibration.
+
+| Allowed wiring | Products | Least worst loss at that purchase | Verdict |
+| --- | --- | --- | --- |
+| Fixed identity | 2 | 6 | Reject |
+| Fixed identity | 3 | 2 | Buy if labels are fixed |
+| Rotation with $s=3/5,c=4/5$ | 2 | $18/5$ | Reject |
+| Rotation with $s=4/5,c=3/5$ | 2 | $14/5$ | Feasible |
+| Signed turn | 2 | 2 | Buy if signed reassignment is free |
+
+A two-slot adapter needs $s\ge3/4$. With no recoding the extra product suffices. An orthogonal remapping that also rotates the monitor would change the comparison. The same loss formulas apply at all even sizes. The intervening prices come from orientation to the admissible graphs, even though all these mixed tables have identical singular values.
+
+**Separate charges.** These are source counts per scalar bank evaluation with free affine operations. The chosen saturated output is $\frac12\sum_i(x_i+(By)_i)^2$, paired into $m$ products. The enlarged lift uses $\frac12(x,y)^TM(x,y)$ factored by congruence once during synthesis. Elimination takes cubic scalar arithmetic and quadratic storage in $N$, with exact complex constants and at most $2k$ dense linear factors. Per evaluation a generic realization uses at most $4Nk$ coefficient multiplications and as many additions before $k$ gate products and their sum. If implemented separately, a dense pair rotation costs $2N$ real-coefficient multiplications on complex values and $N$ additions, while the signed turn is $N$ routes and $m$ sign changes. Count that stage once if not folded into the factors.
+
+For independently measured matrices, at most $1+2N+N(2N+1)$ directions suffice for origin, all singles and all unordered pairs including doubles. For the four-wire comparison use nine phases per nonzero direction for every rival through three slots, as in [finite extraction](#which-binary-monitor-should-we-buy). That is 397 raw scalar evaluations per bank, reusing singles and origin. Exactly known polynomials need no acquisition. The physical monitor takes $2N$ complex readings per test direction with the same signed harness reused. A full kernel frame of size $l$ needs $2Nl$ such readings to form the compressed Gram matrix. Use an orthonormal basis or include its Gram denominator. This costs order $Nl^2$ arithmetic and a Hermitian eigenproblem of size $l$. A finite set of small coordinate losses by itself does not certify the worst simultaneous direction. These counts assume exact calibration. Small perturbations can remove polar null directions, and a Rayleigh cap on the exact kernel gives no uniform cap on almost-null directions without a positive gap. No runtime or precision equivalence is assumed.
+
+Run `python3 -B docs/mathematics/incidence/variational-check.py` with SymPy and NumPy. The replay compares indexed partial matchings, tests the failed tied lifts, changes transpose to adjoint, averages optimizers, reconstructs entire monitor kernels and tests the partial-isometry bounds on separately generated complex banks. Next investigate approximate silence at fixed wiring with a lower bound on the first nonzero singular value. The exact rank switch explains why that conditioning hypothesis matters. The [general two-prefix problem](#how-much-reverse-leakage-can-one-product-tolerate) remains open.
+
 ## Sources and scope
 
 The [commission](https://github.com/barriecooper/computational-representation-theory/issues/331) credits the researcher's quantum $\mathfrak{sl}_2$ and $\mathfrak{sl}_3$ diagram work for the Yoneda approach. A Koszul comparison would additionally need a grading, a suitable degree-zero base, degree-one generators, quadratic relations and a proof of linear resolution exactness through the claimed degrees, including any terminal defect for almost-Koszulity. Splitting identities alone say nothing about that exactness.

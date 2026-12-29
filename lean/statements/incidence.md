@@ -1124,6 +1124,57 @@ python3 docs/mathematics/incidence/robust-check.py
 
 Expect `(111, 666, true, true)`. The arithmetic checks the two dual totals. The imported proofs supply the bounds and attainability.
 
+## Variational prices
+
+[Proof, cost and design](../../docs/mathematics/incidence/probe-reconstruction.md#when-does-an-optimal-coupling-buy-a-program) · [Issue #452](https://github.com/barriecooper/computational-representation-theory/issues/452) · [Replay](../../docs/mathematics/incidence/variational-check.py)
+
+Start at `Incidence.Pure.Kernel.rectangularPrice`. For finite positive $p$ set $q=p/2$. The checked minimum is the product of the two sums of singular values to power $p$, which is the norm product raised to $p$ when $p\ge1$. The theorem uses the active list of the actual mixed matrix. Only the first row below uses independent arbitrary port predicates.
+
+| Result | Source and status |
+| --- | --- |
+| Common kernel plane | [KernelPlane](../CRT/Algebraic/Observation/KernelPlane.lean) `rectangular`, `frameCriterion`, `purchase`. Unconditional for arbitrary internal degrees, independent caps and rectangular tables. Uses [quadratic rank](../CRT/Algebraic/Deformation/Lifting/QuadraticRank.lean). |
+| Extension and frame changes | [KernelExtension](../CRT/Algebraic/Observation/KernelExtension.lean) `symmetricExtension`, `basisFrame`, `basisExtension`. [GraphLift](../CRT/Algebraic/Observation/GraphLift.lean) `graphLift` checks kernel containment for injected projections, without pure tariffs. |
+| Conservation | [KernelReturn](../CRT/Algebraic/Observation/KernelReturn.lean) `fixedEquiv`, `rankFixed`, `forcedDimension`, `conjugate`, `portTransport`, `compressedDimension`. Invertibility is required at the chosen compression. |
+| Coupling optimization | [Coupling](../CRT/Algebraic/Observation/Coupling.lean) `partialBottleneck` and `partialOpposite` check both objectives at unit capacities and mass at least the tail length. [CouplingAssembly](../CRT/Algebraic/Observation/CouplingAssembly.lean) `balancedFits`, `balancedEnergy` give synthesis using [reversal](../CRT/Algebraic/Observation/PairedAssembly.lean). |
+| Independent frame proof | [KernelFrames](../CRT/Algebraic/Observation/KernelFrames.lean) `graphData`, `graphFrames`, [FrameMoment](../CRT/Algebraic/Observation/FrameMoment.lean) `momentFrame`, [FrameCoupling](../CRT/Algebraic/Observation/FrameCoupling.lean) `frameCoupling`, `momentLower` and [SchattenPrice](../CRT/Algebraic/Observation/SchattenPrice.lean) `schattenPrice` are unconditional on active diagonal data for $2\le p\le4$. `attainMoment` covers every positive exponent. |
+| All-exponent obstruction | [TwoFlags](../CRT/Algebraic/Observation/TwoFlags.lean) `select` imposes two flag constraints on one plane. [PlaneVolume](../CRT/Algebraic/Observation/PlaneVolume.lean) `singularTest`, `volumePair`, [FlagBounds](../CRT/Algebraic/Observation/FlagBounds.lean) `coordinatePlane`, `mixedVolume` and [SubsetProduct](../CRT/Algebraic/Observation/SubsetProduct.lean) `subsetProduct` prove the multiplicative obstruction. |
+| Analytic premise discharged | [SpectralTransfer](../CRT/Algebraic/Observation/SpectralTransfer.lean) `priceOfLogBound` is conditional on a weak log-majorization certificate. [AllMoments](../CRT/Algebraic/Observation/AllMoments.lean) `pairedLog` proves the premise and `allMoments` the unconditional minimum. The exponent may be below one. |
+| Original ports | [ActiveSpectrum](../CRT/Algebraic/Observation/ActiveSpectrum.lean) `thin` checks the rectangular SVD. [PortContractions](../CRT/Algebraic/Observation/PortContractions.lean) `cheaper` gives the metric program transfer. [RectangularPrice](../CRT/Algebraic/Observation/RectangularPrice.lean) `rectangularPrice`, `freePrice`, `emptyPrice`, `rectangularOp` cover finite moments at all budgets and the operator endpoint at intermediate budgets with positive first cap. These results are unconditional under their stated rank and tariff hypotheses. |
+| Fixed monitors | [MonitorEnergy](../CRT/Algebraic/Observation/MonitorEnergy.lean) `planePrice`, [MonitorBank](../CRT/Algebraic/Observation/MonitorBank.lean) `fixedPrice`, `turnedPrice`, [MonitorAdapter](../CRT/Algebraic/Observation/MonitorAdapter.lean) `adapterPrice` and [MonitorTrace](../CRT/Algebraic/Observation/MonitorTrace.lean) `graphTrace` check the plane, saturated bank, rotation frontier and symmetric graph aggregate. |
+| Immutable labels | [MonitorPairs](../CRT/Algebraic/Observation/MonitorPairs.lean) `extraLower` and [MonitorUpgrade](../CRT/Algebraic/Observation/MonitorUpgrade.lean) `upgradePrice` give the exact budget between the spectral floor and the midpoint. The cap applies to the entire physical kernel. |
+| Paper and experimental boundaries | Compactness, exact-kernel refinement, classification of matching supports and the fractional counterexample, the alternative partial-isometry proof, general spectral interpretation and acquisition costs are paper arguments. The Python checks use exact arithmetic through the fixed-wire controls and floating point for random banks. |
+
+Paste the following into Lean. The unrestricted price is two. A cap of three rejects two products under identity wiring and admits three. With a permitted adapter two products reach 14/5.
+
+```lean
+import CRT.Algebraic.Observation.GraphLift
+import CRT.Algebraic.Observation.MonitorTrace
+import CRT.Algebraic.Observation.RectangularPrice
+import CRT.Algebraic.Observation.MonitorAdapter
+import CRT.Algebraic.Observation.MonitorUpgrade
+
+open Incidence.Pure.Monitor
+#check Incidence.Pure.Kernel.rectangularPrice
+#check Incidence.Pure.Kernel.rectangularOp
+#check Incidence.Pure.pairedLog
+
+example : IsLeast {r | Relaxed (quarter 2) 5 1 r} 2 := by
+  simpa using planePrice (quarterRotation 2) (by decide) (a := 5) (b := 1) (by norm_num)
+
+example : ¬ Attained (quarter 2) 1 2 5 1 3 := by
+  rw [upgradePrice (by norm_num) (by norm_num)]
+  decide
+
+example : Attained (quarter 2) 1 3 5 1 3 := by
+  rw [upgradePrice (by norm_num) (by norm_num)]
+
+example : IsLeast {r | Attained (quarter 2) (adapter (quarter 2) (3/5) (4/5)) 2 5 1 r}
+    (14/5) := by
+  convert adapterPrice (quarterRotation 2) (c := 3/5) (s := 4/5) (by norm_num)
+    (a := 5) (b := 1) (by norm_num) (by norm_num) (by decide) (k := 2) (by decide) using 1
+  norm_num
+```
+
 ## Independent response caps
 
 [Derivation and binary decision](../../docs/mathematics/incidence/probe-reconstruction.md#where-does-instability-go-when-we-save-products) · [Dot's lead and reviewer control](https://github.com/barriecooper/computational-representation-theory/issues/450#issuecomment-8156145274) · [Independent replay](../../docs/mathematics/incidence/redistribution.py)
@@ -1132,8 +1183,8 @@ The new declarations are in `Incidence.Pure` and `Incidence.BinaryMeter`. Lean u
 
 | Result | Proof boundary |
 | --- | --- |
-| Actual scalar programs | [PureCaps](../CRT/Algebraic/Observation/PureCaps.lean) `ofProgram`, `bank`, `scale`, `move`, `invariant`, `free`, `zeroCap`, `guard`. Lean checks necessity for arbitrary degrees and homogeneous synthesis. The guarded powered inequality uses [SoftHub](../CRT/Algebraic/Observation/SoftHub.lean). Port exchange, compact attainment and the common kernel minimization are paper arguments. |
-| Euclidean price | [PairedObstruction](../CRT/Algebraic/Observation/PairedObstruction.lean) `pairedLower` and [PairedAssembly](../CRT/Algebraic/Observation/PairedAssembly.lean) `pairedPrice` check the complete positive decreasing diagonal case, allowing ties, with squared Euclidean norms. With zero-based indices, paired indices sum to twice the budget minus one. Rectangular SVD, compression, padding, the Frobenius theorem and norm comparisons are on paper. |
+| Actual scalar programs | [PureCaps](../CRT/Algebraic/Observation/PureCaps.lean) `ofProgram`, `bank`, `scale`, `move`, `invariant`, `free`, `zeroCap`, `guard`. Lean checks necessity for arbitrary degrees and homogeneous synthesis. The guarded powered inequality uses [SoftHub](../CRT/Algebraic/Observation/SoftHub.lean). Port exchange and compactness are on paper. See [variational prices](#variational-prices) for checked common kernel feasibility. |
+| Euclidean price | [PairedObstruction](../CRT/Algebraic/Observation/PairedObstruction.lean) `pairedLower` and [PairedAssembly](../CRT/Algebraic/Observation/PairedAssembly.lean) `pairedPrice` check the complete positive decreasing diagonal case, allowing ties, with squared Euclidean norms. With zero-based indices, paired indices sum to twice the budget minus one. The [variational extension](#variational-prices) checks the rectangular reduction and Frobenius price. The general entry comparisons are on paper. |
 | Fixed wires | [Saturated](../CRT/Algebraic/Observation/Saturated.lean) `forced`, `volume`, `identityLower`, `prefixLower`. [FlatInverse](../CRT/Algebraic/Observation/FlatInverse.lean) `identityPrice` checks the Fourier optimum at positive size twice the budget. The repeated-group extension is on paper. [PrefixPrice](../CRT/Algebraic/Observation/PrefixPrice.lean) `prefixPrice` checks necessity and sufficiency at reverse cap $\varepsilon+2$ when $0\le\varepsilon(\varepsilon+2)\le1$ and $\varepsilon\ge0$. |
 | Measured application | [BinaryMeter](../CRT/Algebraic/Observation/BinaryMeter.lean) `response`, `calibrated`, `reads`, `purchase`, `switch`, `buyTwo` use [binaryWitness_output](../CRT/Algebraic/Deformation/Results/Minimal.lean) and [rayRead](../CRT/Algebraic/Observation/PhaseReadout.lean). [RawPort](../CRT/Algebraic/Observation/RawPort.lean) `peak` and `attain` check the doubled private pulse at equality. Circuit costs per survey, noise propagation from `weightError`, simultaneous input bounds and clipping calculations are on paper. |
 
