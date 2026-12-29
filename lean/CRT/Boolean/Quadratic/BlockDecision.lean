@@ -1,9 +1,10 @@
 module
 
 public import CRT.Boolean.Quadratic.PencilPrice
+public import CRT.Boolean.Quadratic.PencilFibre
 public import CRT.Boolean.Quadratic.PairBlocks
 
-/-! # Three columns require nine ANDs
+/-! # Three ANDs per column for every width
 
 The binary turn sends each pair (a,b) to (b,a+b), simultaneously on
 both halves of every column. Its action on the input dual relates the
@@ -60,6 +61,17 @@ theorem lower (n : 3 ≤ j) (t : Computes false (pair (first j) (second j)) k) :
 theorem nine : IsLeast {k | Computes false (pair (first 3) (second 3)) k} 9 := by
   obtain ⟨S,t,h⟩ := upper 3
   exact ⟨⟨S,forget_parallel t,h⟩,fun _ e => lower le_rfl e⟩
+
+/-- The unrestricted optimum matches the parallel construction at every
+width. Nonlinear use of an earlier gate cannot buy another column. -/
+theorem optimum (j : ℕ) : IsLeast {k | Computes false (pair (first j) (second j)) k} (3*j) := by
+  obtain ⟨S,t,h⟩ := upper j
+  refine ⟨⟨S,forget_parallel t,h⟩,?_⟩
+  intro k e
+  have d := (pencil j).price e
+  rw [finrank_pi_fintype] at d
+  simp at d
+  omega
 
 /-- Flatten the four rows to individual input pins for conventional syntax. -/
 def outputs (j : ℕ) (i : Bool) (x : Fin 4 × Fin j → F) :=
