@@ -68,6 +68,7 @@ variable {ι : Type}
 /-- The required space forgets affine terms, output order and repetition. -/
 def required (q : ι → V → F) : Space V := span F (Set.range fun i => pol (q i))
 
+/-- An affine readout of a quadratic tuple is still quadratic. -/
 theorem quad_of_mem {q : ι → V → F} (hq : ∀ i, Quad (q i))
     {f : V → F} (hf : pol f ∈ required q) : Quad f := by
   rw [quad_iff]
@@ -83,6 +84,7 @@ def Computes (parallel : Bool) (q : ι → V → F) (s : ℕ) :=
 
 variable [Fintype V] {s : ℕ} {S : Space V} {b : Bool}
 
+/-- A stored AND can add at most one independent polar table, even with feedback. -/
 theorem Trace.bound (h : Trace b s S) : finrank F S ≤ s := by
   induction h with
   | nil => simp

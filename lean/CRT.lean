@@ -464,6 +464,8 @@ public import CRT.Boolean.Quadratic.CircuitGap
 public import CRT.Boolean.Quadratic.PairGeometry
 public import CRT.Boolean.Quadratic.PairBlocks
 public import CRT.Boolean.Quadratic.BlockDecision
+public import CRT.Boolean.Quadratic.FibreRows
+public import CRT.Boolean.Quadratic.PencilFibre
 public import CRT.Boolean.Quadratic.GridRows
 public import CRT.Boolean.Quadratic.OrbitChoice
 public import CRT.Boolean.Quadratic.PencilPrice

@@ -1,5 +1,7 @@
 # Boolean circuits and bounded-interface SAT
 
+[Three ANDs per column](quadratic-sharing.md#can-nonlinear-sharing-beat-three-ands-per-column) Choose a fibre through an arbitrary ordered circuit. Count the two polar images to exclude every cheaper realization.
+
 [Why nine ANDs?](quadratic-sharing.md#why-do-three-columns-require-nine-ands) An independent slice rules out every eight-gate implementation of a twelve-bit pair, even when nonlinear wires cancel at readout.
 
 [Quadratic pairs](quadratic-sharing.md#when-can-a-pair-save-a-product) compares scalar prices, protected substitutions and locally replaceable products.

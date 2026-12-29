@@ -2,6 +2,8 @@
 
 [Issue #303](https://github.com/barriecooper/computational-representation-theory/issues/303) · [Research direction](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7713204214) · [Lean source](../../../lean/CRT/Boolean/Quadratic)
 
+[Three ANDs per column](#can-nonlinear-sharing-beat-three-ands-per-column) gives an exact unrestricted cost for a family of quadratic pairs.
+
 Work over the binary field. Let $A$ be the span of the polarizations of a tuple of quadratic truth tables, $d$ its dimension, $s$ the minimum chronological AND count and $p$ the minimum with affine operands. Free affine readout is shared across the tuple. Write $ij$ for the product of coordinates $i,j$ or its polar wedge when discussing classes.
 
 **A strict saving requires $d < s < p$, a register of degree at least three and $p ≥ d+2$. If $A$ contains no nonzero rational wedge it requires $s ≥ d+2$ and $p ≥ d+3$.** The [pair bounds](#when-can-a-pair-save-a-product) give additional necessary conditions. The [pair claim](#attribution-and-limits) would exclude all $d≤2$ together with the scalar result. The resulting three-class frontier is conditional pending review of a reported proof gap. The five-input computation below separately points to at least six inputs. The threshold deductions are checked in CRT; no priority claim is intended.
@@ -129,7 +131,7 @@ In each column of four bits $a,b,c,d$ buy $ac,bd,(a+b)(c+d)$. Add the first to t
 s_{\rm local}=p=3j.
 ```
 
-The upper bound uses an actual shared bank. The unrestricted lower bound combines the last-gate test with the perimeter. The costs coincide through two columns, including the empty family. The [collective argument](#why-do-three-columns-require-nine-ands) below settles three columns and improves the family bound.
+The upper bound uses an actual shared bank. The unrestricted lower bound combines the last-gate test with the perimeter. The costs coincide through two columns, including the empty family. The [collective argument](#why-do-three-columns-require-nine-ands) below settles three columns. The [prescribed-row proof](#can-nonlinear-sharing-beat-three-ands-per-column) below gives the exact unrestricted price at every width.
 
 **Where the extension fails.** Raw grouping of chronological products keeps their earlier dependencies. It supplies neither separate scalar programs nor a quadratic common part. Replacing every product locally also fails. After buying the four disjoint monomials, the product $(12+34)(56+78)$ retains degree four on every linear hyperplane in eight bits. Every old readout restricts to degree at most two. This defeats the gate lemma even allowing arbitrary prefix corrections. It gives no example requiring that gate for a quadratic pair. A general proof still needs a common quadratic within budget or another way to establish the same inequality. Even an unrestricted perimeter bound alone would leave the six-input example above to explain.
 
@@ -153,6 +155,97 @@ More generally if all three polar maps are nondegenerate and a nonzero shared ta
 Run `python3 docs/mathematics/boolean-sat/pair-check.py`. The [independent replay](pair-check.py) evaluates zero through three columns, affine offsets, dependent pairs and all six ordered bases for one column. It checks the image example, minimizes over six-bit alternating tables for the indicated pencil and extracts the ANF on each of 255 hyperplanes by binary Möbius inversion. These are finite controls. The linked Lean theorems establish the dimension-independent bounds.
 
 The reviewer also reports [Obuchi’s one-sided inequality and block test](https://github.com/ObuchiYuki/small-open-problems/tree/main/problems/one-sided-circuits-quadratic-pairs), a failed unrestricted proof step and a reference to an ANIMA six-variable one-layer result. The arguments here use no external build. The numerical maximum attributed to Theorem 4.5 is separate from the pair equality attributed to Theorem 4.6. Journal wording, the original decomposition assumptions, external proofs, priority and present openness remain for source review.
+
+## Can nonlinear sharing beat three ANDs per column?
+
+**No. Four columns need twelve ANDs, and every width $j$ needs exactly $3j$.** The two outputs are the sums of $ac+bd$ and $ad+bc+bd$ over disjoint columns. Each AND has two inputs and is charged once, even when both outputs use it. XORs, constants and affine readouts are free. Gates can use earlier products of arbitrary degree. In each column buy $ac,bd,(a+b)(c+d)$, then add the first product to the second and to the third. This proves the upper bound. The lower bound permits mixing all columns at every gate.
+
+[Issue #460](https://github.com/barriecooper/computational-representation-theory/issues/460) · [Checked statements and reader](../../../lean/statements/boolean-sat.md#the-exact-column-price) · [Independent replay](pencil-check.py)
+
+### A restriction chosen for the outputs
+
+The previous [three-column proof](#why-do-three-columns-require-nine-ands) sought enough fresh directions after a prefix to flatten the remaining computation. Instead take the cut at the very end and **prescribe which linear forms the restriction must freeze**. Constant product values make every readout affine on that slice. A count of the directions on which both polar forms vanish then prices the original circuit.
+
+Work over the binary field on an $n$-dimensional input space $V$. For quadratic outputs $f,h$, let $B_f x=P(f)(x,-)$ and likewise for $h$. Suppose $B_h$ is injective and for a linear map $J$ on the dual,
+
+```math
+B_h=JB_f,\qquad J^2=I+J.
+```
+
+Then **every** chronological realization with $s$ ANDs satisfies $4s\ge3n$. There is no scalar price assumption or restriction to a marked realization. For the columns, pull forms back by applying $(u,v)\mapsto(v,u+v)$ on both halves of each column. Substitution gives the two identities. Testing the four pins per column gives injectivity. With $n=4j$ the bound matches the construction, including $j=0$. Equivalently, the pair is the sum of products in the four-element field written in two binary coordinates. This proof addresses the stated binary circuit cost.
+
+### A fibre with prescribed rows
+
+Choose one expression for each operand as a linear form in the original inputs, an offset and a sum of earlier registers. Call the two input forms at a gate its **raw rows**. On points giving the same earlier product values, the difference of either operand is exactly its raw row on the input difference. A fibre here is a set with common values of all the products under consideration. There are two useful quantifier orders.
+
+1. Fix the expressions **before** choosing any rows. Their combined rows span the dual. Indeed translating by a vector killed by every row fixes the first product, then all later products by induction. Every readout has constant difference along this vector. It belongs to the common polar radical and hence is zero. This works for any jointly essential store, meaning no nonzero direction gives constant differences for all available wires.
+2. For **any** prescription of one row per pair, there is a translate $x+U$ of codimension at most $s$ on which all products and all prescribed rows are constant. Begin with the entire input space. On the current translate, both operands are affine. If the prescribed one varies, set it to zero by one equation. If constant, fix the other at its current value, again costing at most one equation. Either way the product is constant. The smaller translate preserves every earlier condition.
+
+The second rule is important. Consider $g_1=x_0x_1$, $g_2=x_2x_3$, $g_3=(1+x_0+g_2)(x_3+g_1)$, prescribing the first operand row each time. The first two zero choices force the last selected operand to one. Pinning the other operand works. Demanding three simultaneous zero levels fails.
+
+The formal proof uses equality of previous product values as a relation on pairs of points. The [readout step](../../../lean/CRT/Boolean/Quadratic/Programs.lean) peels off the latest product, leaving an older representative with a single common slope on all fibres. Thus it does not need a canonical expansion or independence of stored functions. Identical ordered row pairs may share a prescription. Every occurrence still pays a gate.
+
+### Why one row per pair is enough
+
+For a row space $C$ put $\widehat C=C+JC$. This is closed under $J$. Each new orbit has binary dimension two modulo a closed space unless it contributes nothing, since the induced turn has neither a kernel nor a nonzero fixed vector. Closed dimensions are even. We need a choice whose closed span is the whole dual, even for dependent raw pairs.
+
+Here is the allowance version of the [linear Hall argument](#choose-a-slice-that-keeps-all-directions-visible). For a set $I$ of $p$ pairs spanning the dual in total, put $d=p-n/2$. It is a nonnegative integer. Write $C_T$ for the span of both options at indices in $T$. Require for every $T\subseteq I$
+
+```math
+\dim\widehat C_T+2d\ge2|T|.
+```
+
+This holds initially because omitting $p-|T|$ pairs loses at most $2(p-|T|)$ binary dimensions. Shrink one pair to a singleton, retaining the inequalities. To see that some choice works, a failed first choice at $i$ gives a violating subset containing $i$. Removing $i$ leaves a tight subset whose closed span contains that first row. Otherwise the dimension jump of two would suffice. A failed second choice gives another tight subset. Their union is tight by the dimension formula, since the intersection of the closed spans contains the closed span of the intersection of indices. The allowance cancels in this comparison. Both options now lie in the closed span of the union, contradicting the original inequality after inserting $i$. Repeat to the end. Taking $T=I$ gives full closed span. At zero allowance this recovers the earlier selection lemma.
+
+Apply the prescription to this selection. Put $A=U^\circ$, the annihilator of the resulting directions, and $a=\dim A$. The selected rows lie in $A$, so
+
+```math
+a\le s,\qquad A+JA=V^\vee.
+```
+
+This step absorbs arbitrary row dependence. There is no need to preserve a grid when an operand is already constant.
+
+### Counting in the intersection
+
+Being affine on $x+U$ makes both restricted polars zero on $U\times U$, since translation cancels from quadratic polarization. Hence $B_f U$ and $B_h U$ lie in $A$. Both also lie in $JA$, since $B_h=JB_f$ and $B_f=J(B_f+B_h)$.
+
+**The two images are disjoint except at zero.** Suppose $B_f u=B_h v$ for $u,v\in U$. The map $B_f$ is injective by the assumptions, hence surjective onto the dual. Writing an arbitrary form as $l=B_f z$, symmetry gives
+
+```math
+(Jl)(v)=(B_h z)(v)=(B_h v)(z)=(B_f u)(z)=l(u).
+```
+
+For $l\in A$ the last value is zero. Thus $v$ is killed by $JA$ as well as $A$, so $v=0$ and then $u=0$. This argument uses only the spanning condition for disjointness. Isotropy was needed for containment. Consequently
+
+```math
+2(n-a)=\dim(B_f U+B_h U)\le\dim(A\cap JA)=2a-n.
+```
+
+Thus $4s\ge4a\ge3n$. At equality every step of this construction must spend a dimension, and the images exhaust the intersection. For one column a line attains the quarter bound. The plane $c=d=0$ is common isotropic too, but the annihilator is already closed under the turn, so it fails the spanning test. Merely finding a large common isotropic space would not prove the result.
+
+Free invertible affine changes of input transport the slice and conjugate the turn on covectors. Affine output corrections do not change the polars. An invertible binary output change permutes the three nonzero combinations, whose maps are $B_f,JB_f,J^2B_f$. Depending on their order the new turn is $J$ or $J^2$. More directly, the [circuit reductions](../../../lean/CRT/Boolean/Quadratic/Transport.lean) in both directions preserve the entire set of feasible costs. The concrete family theorem uses the original pins indexed by row and column and both affine readouts. It lower-bounds the actual gate count. For a budget formulation one can pad a shorter trace **up** with unused gates.
+
+### What happens to the missing directions?
+
+For the original proposal at $r\ge8$, cut after $m$ gates of a padded $r+3$ trace with $n=2r$. On an independent grid the [chosen slice](#choose-a-slice-that-keeps-all-directions-visible) has zero common radical and dimension at least $2r-m$. This covers twice the suffix length ${s}^{\prime}=r+3-m$ as soon as $m\ge6$. The shared error bank and affine substitutes come from the same grid window. At six the parallel perimeter would give $3r\le2(r+3)$, impossible for $r\ge8$.
+
+On any cleared slice of dimension $N$, start with all directions. At each suffix gate intersect the previous surviving space with the kernels of the two operand increments on it. The increments are constant in the base point and linear in the direction. This keeps every stored wire quiet, meaning its difference is constant. The drop $d_i$ lies between zero and two. The final survivors $Z$ lie **inside** the common radical of the restricted quadratic outputs. Therefore
+
+```math
+\sum_i(2-d_i)=2s^{\prime}-N+\dim Z,\qquad \dim\mathrm{rad}_{\rm common}\ge N-2s^{\prime}.
+```
+
+One may use the dimension after quotienting by the common radical in the full-drop test. If that dimension reaches $2s^{\prime}$, every drop is two and [the same lift](#lift-the-whole-readout-space) applies provided the window hypotheses hold. At cuts five and four the independent branch allows total deficiencies at most one and two. This bounds the number of exceptional steps but places no bound on how many later gates can reuse a high wire. The two-gate example $x(xy+z)$ still refutes automatic affine-operand inference one direction short.
+
+For the short six-gate alternative, codimension at most four leaves all three prices at least $r-4=s^{\prime}-1$, so the last-gate test and perimeter exclude it. At codimension five there must be a surviving nonzero direction, forcing both its polar rows into the annihilator. Moving offsets alone cannot remove a polar radical. The prescribed-fibre proof handles this possibility without asserting that this particular annihilator avoids a whole orbit or has an error bank. It chooses constraints throughout the trace and **allows** the intersection, then prices its dimension.
+
+The older nonlocal quartic still defeats gate-by-gate replacement. The [five-output separation](chronological-defect.md#six-chronological-gates-versus-seven-parallel) remains possible. The new argument gives a gate lower bound from two linked forms and does not flatten all readouts of the store. No unrestricted perimeter theorem, universal pair equality, direct-sum law or historical priority follows.
+
+### Independent checks and cost
+
+Run `python3 -B docs/mathematics/boolean-sat/pencil-check.py`. The [replay](pencil-check.py) compares the nine- and twelve-gate masks with polynomial reduction on all 4,096 and 65,536 rows. Across 20,160 ordered four-bit bases with two redundant rows added, elimination and direct subset sums agree on every selection. All lists have a spanning choice, although 8,640 individual choices fail. For all 67 subspaces of one column, joint radical sizes from direct tests agree with elimination. The fifteen lines attain the dimension bound, and five common isotropic planes fail the spanning hypothesis. These finite checks also exercise the forced-one branch. The exclusion is analytic and checked in Lean.
+
+For explicit affine operands stored as dense masks, a prescription takes one bit per gate. A translate and row basis for its direction space take at most quadratic storage in $n$. To find a prescription by exhaustive choice, allow $2^s$ trials, each testing the selected rows and turns by binary elimination. Once a prescription is known, maintain a translated basis, processing each operand using the earlier constant gate bits. Evaluate one new constraint and perform at most one elimination per gate. With dense bit operations, $O((n+s)^3)$ work and $O((n+s)^2)$ bits suffice to check the row ranks, levels and polar containments for given tables and a marked circuit. This certificate checks the restriction. It does not certify that an arbitrary circuit computes the claimed functions. Full row replay for the indexed construction uses $2^{4j}$ rows and $O(j)$ wire operations and working bits per row. The circuit itself uses $O(j)$ indexed instructions. The all-circuit lower bound needs no search over circuits.
 
 ## Why do three columns require nine ANDs?
 
@@ -222,7 +315,7 @@ In a formal polynomial ring the terms of degree above two form an ideal, so disc
 * The disjunction of the all-quadratic register test and this criterion strictly enlarges the former test. The criterion permits high wires and requires no local correction for each product. Take four disjoint products, put $u=12+34$, $v=56+78$, buy $H=uv$ and $P=u(v+1)$, then buy $ij$ on two fresh bits. Output $H+P+ij,v$. The prefix through $P$ clears on the four-pair zero region, and its error bank needs only four slots, padded to six. Fix the first eight bits at zero. The last two directions are essential. Yet $H$ fails the [local test](#three-restrictions-and-the-four-bit-family) on every linear hyperplane. This witness illustrates extraction, with no optimality claim. The [defect test](chronological-defect.md#prefix-spaces-and-the-chronological-test) instead counts independent high residues. One can repeat this prefix on disjoint inputs for arbitrarily many independent residues, keeping the same two fresh bits.
 * The dimension threshold is sharp for the operand inference. With $p=xy$ and the second gate $x(p+z)$ the two outputs are $xy,xy+xz$. Their common radical is zero, yet the second operand is nonlinear. Here three directions replace the required four. The bank still flattens, so the sufficient criterion is unnecessary in general.
 * Dropping the dimension requirement altogether would falsely flatten the [five-output example](#do-quadratic-outputs-always-admit-an-optimal-one-layer-circuit) with empty prefix and full input region. The six inputs are jointly essential, but six gates would require twelve directions. The pair enters our proof in the last-gate perimeter test and the two polar maps used to find the slice. The lifting lemma itself handles tuples.
-* The previous two-column minimum remains six. The six-input pair $13+24,15+26$ still has perimeter lower bound three and parallel cost four. Neither universal perimeter nor general pair equality follows. For four columns the remaining question is eleven versus twelve. A short four-gate cut at eleven can leave seven gates and prices as low as five. The last-gate argument no longer forces equality. Also the guaranteed twelve-dimensional slice falls short of fourteen directions.
+* The previous two-column minimum remains six. The six-input pair $13+24,15+26$ still has perimeter lower bound three and parallel cost four. Neither universal perimeter nor general pair equality follows. The independent four-gate cut alone leaves eleven versus twelve at four columns. The [global restriction](#can-nonlinear-sharing-beat-three-ands-per-column) above resolves it. A short four-gate cut at eleven can leave seven gates and prices as low as five. The last-gate argument no longer forces equality. Also the guaranteed twelve-dimensional slice falls short of fourteen directions.
 
 Run `python3 -B docs/mathematics/boolean-sat/pencil-check.py`. The [reader control](pencil-check.py) independently reduces binary polynomial products and replays the nine-gate masks on all 4,096 inputs. It checks the selection example, a 37-column evaluation matrix with four hidden coefficients, nonlocal cancellation and the Walsh branch conflict. The construction for $j$ columns generates $3j$ gates in linear time and storage in indexed instructions, with a logarithmic number of bits per index. Row replay takes linear work and at most linear storage in bits for wires. Full truth-table replay takes $2^{4j}$ rows, streamed here. Dense bit masks in the fixed example would require quadratic bit storage if scaled up. To construct the proof slice for a given independent prefix, test at most sixteen choices by binary elimination on eight rows of length $4j$, linear work and storage in $j$ for this fixed cut. Enumerating both choices per index at a variable cut would be exponential in the cut length. The small rank checks use binary elimination. No exclusion depends on enumerating circuits.
 

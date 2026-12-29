@@ -24,6 +24,8 @@ private def Level (R : V → V → Prop) (U : Submodule F V) (x : V) :=
 private def Slope (R : V → V → Prop) (f : V → F) (l : Dual F V) :=
   ∀ y z, R y z → f y + f z = l y + l z
 
+-- If the prescribed slope is already pinned, the other operand can be
+-- frozen instead. Otherwise translate to a zero of the prescribed operand.
 private theorem pinOne {R : V → V → Prop} {U : Submodule F V} {x : V}
     {f g : V → F} {l r : Dual F V} (p : Level R U x)
     (a : Slope R f l) (b : Slope R g r) :
@@ -56,6 +58,8 @@ private theorem pinOne {R : V → V → Prop} {U : Submodule F V} {x : V}
   rw [← add_assoc,← add_assoc]
   exact p _ (U.add_mem hy.1 k) _ (U.add_mem hz.1 k)
 
+-- Fix the readout representatives before choosing which rows to pin.
+-- Repeated ordered pairs share one prescription but each gate still pays.
 private theorem describe {m : ℕ} {S : Space V} (p : Trace false m S) :
     ∃ (s : Finset (RowPair V)) (R : V → V → Prop),
       (∀ f, pol f ∈ S → ∃ l, Slope R f l) ∧

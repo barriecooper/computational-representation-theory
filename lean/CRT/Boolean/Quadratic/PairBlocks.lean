@@ -5,7 +5,7 @@ public import CRT.Boolean.Quadratic.PairFrontier
 /-! # Sums of binary four-bit multiplication blocks
 
 All three nonzero combinations have full polar rank. The common product
-bank attains the perimeter bound. See `bounds` for unrestricted scope.
+bank attains the perimeter bound. See `bounds` for the elementary estimates and `BlockDecision` for the exact unrestricted price.
 -/
 
 @[expose] public section
