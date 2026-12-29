@@ -34,6 +34,8 @@ private theorem plan {f g : V → F} (w : Wedges m B) :
 
 variable [FiniteDimensional F W]
 
+-- Under full dimension loss, a restricted affine wire can never need the latest product.
+-- For a quadratic wire that does need it, the same fact applies to each operand.
 private theorem propagate (p : Tail S s T) (start : Quiet φ S ⊤)
     (free : ∀ f, pol f ∈ S → MatchOn D ⊥ f) (w : Wedges m B) :
     ∃ U : Submodule F W, Quiet φ T U ∧ finrank F W ≤ finrank F U + 2*s ∧

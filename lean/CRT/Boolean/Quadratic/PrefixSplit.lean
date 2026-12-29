@@ -74,6 +74,7 @@ private theorem shrink (p : Short S m) (a : pol f ∈ S) (b : pol g ∈ S) :
   exact (h z).trans (by rw [← eq,LinearMap.mem_ker.mp y.property.2,zero_add])
 
 omit [FiniteDimensional F V] in
+-- A proper image in the two-bit plane has a nonzero linear relation.
 private theorem alt (l r : Dual F V) (K : Submodule F V) :
     (∃ a ∈ K, l a = 1 ∧ r a = 0) ∧ (∃ b ∈ K, l b = 0 ∧ r b = 1) ∨
     ∃ u v : F, (u=1 ∨ v=1) ∧ ∀ y ∈ K, u*l y + v*r y = 0 := by

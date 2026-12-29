@@ -160,6 +160,8 @@ private theorem flip (h : Room J a b s) : Room J b a s := by
   intro u i
   rw [both,sup_comm,← both]; exact h u i
 
+-- Two failed choices would give two tight subsets. Their union admits the
+-- entire pair at no additional dimension, contradicting the subset bound.
 private theorem one (rot : ∀ x, J (J x) = x + J x) (h : Room J a b s) {i} (hi : i ∈ s) :
     Room J a (Function.update b i (a i)) s ∨ Room J (Function.update a i (b i)) b s := by
   by_contra! no
