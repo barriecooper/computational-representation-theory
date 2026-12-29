@@ -109,4 +109,13 @@ theorem circuitNine : IsLeast {k | XAG.Realizes false (outputs 3) k} 9 :=
 theorem circuitFamily (n : 3 ≤ j) (t : XAG.Realizes false (outputs j) k) :
     2*j+3 ≤ k := lower n (wire.mp t)
 
+/-- Exact shared AND count in conventional syntax, with four rows of
+individual input pins and both original outputs. -/
+theorem circuitOptimum (j : ℕ) : IsLeast {k | XAG.Realizes false (outputs j) k} (3*j) :=
+  ⟨wire.mpr (optimum j).1,fun _ h => (optimum j).2 (wire.mp h)⟩
+
+/-- The sixteen-input purchase needs twelve shared two-input ANDs. -/
+theorem circuitTwelve : IsLeast {k | XAG.Realizes false (outputs 4) k} 12 :=
+  circuitOptimum 4
+
 end Incidence.BooleanQuadratic.Pairs.Blocks
