@@ -17,7 +17,9 @@ namespace Incidence.Pure.Monitor
 open Module Matrix LinearMap
 variable {n k : ℕ} {A J : Sq n} {a b r : ℝ}
 
-private theorem paired {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+/-- A real-linear matching constraint on two copies of a large complex source
+leaves a nonzero pair. No injectivity of the projection is required. -/
+theorem paired {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
     (X : V →ₗ[ℂ] (Fin n → ℂ)) (L : (Fin n → ℂ) →ₗ[ℝ] (Fin n → ℂ))
     (g : n < 2*finrank ℂ V) :
     ∃ u v, (u,v) ≠ (0,0) ∧ X v = L (X u) := by
