@@ -146,4 +146,35 @@ theorem reversal (hn : 2 ≤ n) (p : Purchase) :
   rw [wins_iff (by omega),wins_iff (by omega)]
   cases p <;> norm_num [score,start,frontier,show ¬ n+4 ≤ 5 by omega,show ¬ n ≤ 1 by omega]
 
+/-- Resolve the pairwise comparison by innovation and approximation
+error. From one read onward the coarse mean is affordable. Its squared
+distance from the fine mean is 3/4. The fine approximation bill is one
+until n reads, then zero. Both sides pay the same acquisition and output. -/
+theorem balance (hn : 0 < n) {k : ℕ} (hk : 0 < k) :
+    (law n).Best shrink (reads sensor k) 0 ∧
+    (law n).Best target (reads fine k) (if n ≤ k then 0 else 1) ∧
+    (law n).risk target shrink = 3/4 ∧
+    (score n .metered .raw k < score n .metered .noisy k ↔ n ≤ k) := by
+  have a : (law n).Best shrink (reads sensor k) 0 := by
+    refine ⟨⟨shrink,?_,((law n).zero_iff _ _).mpr rfl⟩,fun g _ => (law n).nonneg _ g⟩
+    obtain ⟨g,m,e⟩ := (coarsePrice hn k).attain
+    have v : Determines sensor g := reads_visible _ _ m
+    have seen : Determines coarse g := fun _ _ t => v _ _ (funext fun _ => t)
+    rw [(posterior hn).split seen,coarseRisk hn,ite_eq_right hk.ne'] at e
+    rwa [((law n).zero_iff shrink g).mp (by linarith)]
+  have exactFine : (law n).Projection fine target target := by
+    refine ⟨fun _ _ e => congrArg target (fine_injective e),?_⟩
+    intro v _
+    simp [Law.pairing]
+  have legal : reads (@sensor n) k ⊆ (visible (@coarse n) : Set (State n → ℝ)) := by
+    intro g h x y e
+    exact (show Determines sensor g from reads_visible _ _ h) x y (funext fun _ => e)
+  have nested : Determines (@fine n) coarse := fun _ _ e => congrArg coarse (fine_injective e)
+  have t := (Law.compare nested (posterior hn) exactFine legal
+    (reads_visible _ _) a (finePrice n k)).2.2.2
+  refine ⟨a,finePrice n k,coarseRisk hn,?_⟩
+  rw [((law n).zero_iff target target).mpr rfl,coarseRisk hn,zero_add,add_zero] at t
+  rw [score,score,ite_eq_right hk.ne',t]
+  split <;> norm_num <;> omega
+
 end Incidence.Transcript.Parity
