@@ -10,6 +10,8 @@ A quadratic output can hide a high-degree computation. How much of that computat
 
 [Collective extraction on a slice](quadratic-sharing.md#why-do-three-columns-require-nine-ands) gives a different sufficient condition at arbitrary defect. It controls every quadratic readout together by charging two fresh directions per remaining product. This settles three columns for the binary pair without extending the one-defect replacement lemma.
 
+[Prescribing one row per gate](quadratic-sharing.md#can-nonlinear-sharing-beat-three-ands-per-column) prices the order-three pencil at all widths. That argument counts two polar images on a common fibre and allows arbitrary chronological defect. It does not extract a parallel bank for general tuples.
+
 ## Prefix spaces and the chronological test
 
 [Defect](../../../lean/CRT/Boolean/Quadratic/Defect.lean) uses the linear polarization observation $P$ on all truth tables, with kernel exactly the affine functions. For a prefix space $S$ of polar tables put $C=S∩Q$, where $Q$ tests additivity of the first slot. On actual tables this is equivalent to quadratic degree. Let $H$ be the image of $S$ in the ambient quotient by $Q$. The resulting short exact sequence

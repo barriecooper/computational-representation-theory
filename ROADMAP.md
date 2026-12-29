@@ -2,7 +2,7 @@
 
 ## Current priority
 
-Following [acceptance of #457](https://github.com/barriecooper/computational-representation-theory/issues/456#issuecomment-8177783786), [Issue #458](https://github.com/barriecooper/computational-representation-theory/issues/458) returns to the [independent Boolean comparison](docs/mathematics/boolean-sat/quadratic-sharing.md#why-do-three-columns-require-nine-ands). Three columns require nine ANDs. Four columns leave eleven versus twelve. Other strands remain inactive.
+Following [acceptance of #459](https://github.com/barriecooper/computational-representation-theory/issues/458#issuecomment-8184585341), [Issue #460](https://github.com/barriecooper/computational-representation-theory/issues/460) tests nonlinear sharing at a small dimension deficit. [Three ANDs per column](docs/mathematics/boolean-sat/quadratic-sharing.md#can-nonlinear-sharing-beat-three-ands-per-column) is exact at every width. The proposed next question is which other pairs admit a comparable restriction. Other strands remain inactive.
 
 ## Recent results
 

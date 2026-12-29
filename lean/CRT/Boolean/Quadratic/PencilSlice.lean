@@ -26,27 +26,6 @@ structure Pencil (a : Quad f) (b : Quad h) (J : Dual F V →ₗ[F] Dual F V) : P
   /-- No direction is silent for the second form. -/
   faithful : Function.Injective (form b)
 
-private theorem sizes {I E : Type} [AddCommGroup E] [Module F E] [FiniteDimensional F E]
-    (f : I → E) (s : Finset I) : finrank F (rows f s) ≤ s.card := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => rw [show rows f ∅ = ⊥ by simp [rows],finrank_bot]; exact Nat.zero_le _
-  | @insert i s n ih =>
-    have eq : rows f (insert i s) = rows f s ⊔ F ∙ f i := by
-      refine le_antisymm (row_le.mpr ?_) (sup_le (row_le.mpr ?_)
-        ((span_singleton_le_iff_mem _ _).mpr
-          (row_le.mp (le_refl (rows f (insert i s))) i (Finset.mem_insert_self _ _))))
-      · intro j h
-        rcases Finset.mem_insert.mp h with rfl|m
-        · exact mem_sup_right (mem_span_singleton_self _)
-        exact mem_sup_left (row_le.mp (le_refl (rows f s)) _ m)
-      exact fun j m => row_le.mp (le_refl (rows f (insert i s))) j (Finset.mem_insert_of_mem m)
-    rw [eq,Finset.card_insert_of_notMem n]
-    by_cases e : f i ∈ rows f s
-    · rw [sup_eq_left.mpr ((span_singleton_le_iff_mem _ _).mpr e)]; omega
-    rw [finrank_sup_span_singleton e]
-    omega
-
 /-- Choose a translate inside the grid on which the pair sees every
 direction. Only one binary linear constraint per grid pair is used. -/
 theorem Grid.full {a : Quad f} {b : Quad h} {J : Dual F V →ₗ[F] Dual F V}
@@ -60,7 +39,7 @@ theorem Grid.full {a : Quad f} {b : Quad h} {J : Dual F V →ₗ[F] Dual F V}
   obtain ⟨x,k⟩ := z r c
   let A := rows r s
   let U := A.dualCoannihilator
-  have u : finrank F A ≤ s.card := sizes r s
+  have u : finrank F A ≤ s.card := rowBound r s
   have v := Subspace.finrank_add_finrank_dualCoannihilator_eq A
   have i := finrank_sup_add_finrank_inf_eq A (A.map J)
   have j := finrank_map_le J A

@@ -1,9 +1,10 @@
 module
 
 public import CRT.Boolean.Quadratic.PencilPrice
+public import CRT.Boolean.Quadratic.PencilFibre
 public import CRT.Boolean.Quadratic.PairBlocks
 
-/-! # Three columns require nine ANDs
+/-! # Three ANDs per column for every width
 
 The binary turn sends each pair (a,b) to (b,a+b), simultaneously on
 both halves of every column. Its action on the input dual relates the
@@ -61,6 +62,17 @@ theorem nine : IsLeast {k | Computes false (pair (first 3) (second 3)) k} 9 := b
   obtain ⟨S,t,h⟩ := upper 3
   exact ⟨⟨S,forget_parallel t,h⟩,fun _ e => lower le_rfl e⟩
 
+/-- The unrestricted optimum matches the parallel construction at every
+width. Nonlinear use of an earlier gate cannot buy another column. -/
+theorem optimum (j : ℕ) : IsLeast {k | Computes false (pair (first j) (second j)) k} (3*j) := by
+  obtain ⟨S,t,h⟩ := upper j
+  refine ⟨⟨S,forget_parallel t,h⟩,?_⟩
+  intro k e
+  have d := (pencil j).price e
+  rw [finrank_pi_fintype] at d
+  simp at d
+  omega
+
 /-- Flatten the four rows to individual input pins for conventional syntax. -/
 def outputs (j : ℕ) (i : Bool) (x : Fin 4 × Fin j → F) :=
   pair (first j) (second j) i (Function.curry x)
@@ -96,5 +108,14 @@ theorem circuitNine : IsLeast {k | XAG.Realizes false (outputs 3) k} 9 :=
 /-- The family exclusion also holds for conventional circuits. -/
 theorem circuitFamily (n : 3 ≤ j) (t : XAG.Realizes false (outputs j) k) :
     2*j+3 ≤ k := lower n (wire.mp t)
+
+/-- Exact shared AND count in conventional syntax, with four rows of
+individual input pins and both original outputs. -/
+theorem circuitOptimum (j : ℕ) : IsLeast {k | XAG.Realizes false (outputs j) k} (3*j) :=
+  ⟨wire.mpr (optimum j).1,fun _ h => (optimum j).2 (wire.mp h)⟩
+
+/-- The sixteen-input purchase needs twelve shared two-input ANDs. -/
+theorem circuitTwelve : IsLeast {k | XAG.Realizes false (outputs 4) k} 12 :=
+  circuitOptimum 4
 
 end Incidence.BooleanQuadratic.Pairs.Blocks

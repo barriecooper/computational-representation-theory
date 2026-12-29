@@ -99,18 +99,37 @@ structure Window (S : Space V) (D : Set V) (m : ℕ) : Prop where
 def Essential {ι : Type} (q : ι → V → F) (φ : W → V) :=
   ∀ x, (∀ i y, pol (q i ∘ φ) x y = 0) → x = 0
 
-/-- A full slice in a prefix window forces parallel feasibility for
-any number of quadratic outputs. No degree bound on registers is used. -/
-theorem Tail.lift {ι : Type} {q : ι → V → F} (p : Tail S s T)
-    (win : Window S D m) (base : Quiet φ S ⊤) (size : 2*s ≤ finrank F W)
-    (full : Essential q φ) (low : ∀ i, Quad (q i)) (onSlice : ∀ i, Quad (q i ∘ φ))
+omit [Module F V] in
+/-- The final quiet space supplies at least the excess over two
+directions per suffix gate to the common radical. No window or
+independent prefix is required. -/
+theorem Tail.survivors {ι : Type} {q : ι → V → F} (p : Tail S s T)
+    (base : Quiet φ S ⊤) (read : required q ≤ T) :
+    ∃ U : Submodule F W, finrank F W ≤ finrank F U + 2*s ∧
+      ∀ x ∈ U, ∀ i y, pol (q i ∘ φ) x y = 0 := by
+  have count {s T} (t : Tail S s T) :
+      ∃ U : Submodule F W, Quiet φ T U ∧ finrank F W ≤ finrank F U + 2*s := by
+    induction t with
+    | nil => exact ⟨⊤,base,by simp⟩
+    | gate _ _ _ l r ih =>
+      obtain ⟨U,e,d⟩ := ih
+      obtain ⟨A,k,h,_⟩ := e.step l r
+      exact ⟨A,k,by omega⟩
+  obtain ⟨U,e,d⟩ := count p
+  exact ⟨U,d,fun x hx i => e (q i) (read (subset_span ⟨i,rfl⟩)) x hx⟩
+
+/-- It suffices to have two directions per gate after accounting for
+the common radical. The error bank is still required on the larger set. -/
+theorem Tail.liftModulo {ι : Type} {q : ι → V → F} (p : Tail S s T)
+    (win : Window S D m) (base : Quiet φ S ⊤)
+    (size : ∀ U : Submodule F W, (∀ x ∈ U, ∀ i y, pol (q i ∘ φ) x y = 0) →
+      finrank F U + 2*s ≤ finrank F W)
+    (low : ∀ i, Quad (q i)) (onSlice : ∀ i, Quad (q i ∘ φ))
     (read : required q ≤ T) : Computes true q (m+s) := by
   obtain ⟨B,w,cover⟩ := win.cover
   obtain ⟨U,u,bound,go⟩ := propagate p base win.free w
-  have z : U = ⊥ := eq_bot_iff.mpr fun x hx => full x fun i =>
-    u (q i) (read (subset_span ⟨i,rfl⟩)) x hx
-  rw [z,finrank_bot] at go
-  obtain ⟨C,t,sub,sim⟩ := (go (by omega)).2
+  have full := size U fun x hx i => u (q i) (read (subset_span ⟨i,rfl⟩)) x hx
+  obtain ⟨C,t,sub,sim⟩ := (go full).2
   refine ⟨C,parallel_iff.mpr t,span_le.mpr ?_⟩
   rintro _ ⟨i,rfl⟩
   obtain ⟨v,h,e⟩ := sim _ (read (subset_span ⟨i,rfl⟩)) (onSlice i)
@@ -119,5 +138,16 @@ theorem Tail.lift {ι : Type} {q : ι → V → F} (p : Tail S s T)
   rw [map_add] at a
   change pol (q i) ∈ C
   simpa only [add_assoc,twice,add_zero] using C.add_mem a h
+
+/-- A full slice in a prefix window forces parallel feasibility for
+any number of quadratic outputs. No degree bound on registers is used. -/
+theorem Tail.lift {ι : Type} {q : ι → V → F} (p : Tail S s T)
+    (win : Window S D m) (base : Quiet φ S ⊤) (size : 2*s ≤ finrank F W)
+    (full : Essential q φ) (low : ∀ i, Quad (q i)) (onSlice : ∀ i, Quad (q i ∘ φ))
+    (read : required q ≤ T) : Computes true q (m+s) := by
+  refine p.liftModulo win base ?_ low onSlice read
+  intro U h
+  have z : U = ⊥ := eq_bot_iff.mpr fun x hx => full x (h x hx)
+  rwa [z,finrank_bot,zero_add]
 
 end Incidence.BooleanQuadratic.Pairs

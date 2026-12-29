@@ -22,6 +22,45 @@ example {V W : Type} [AddCommGroup V] [Module F V] [AddCommGroup W] [Module F W]
 
 [Chronological defect and cancellation](../../docs/mathematics/boolean-sat/chronological-defect.md) · [Common replacement criterion](../CRT/Boolean/Quadratic/Anchor.lean)
 
+## The exact column price
+
+[Proof and cost model](../../docs/mathematics/boolean-sat/quadratic-sharing.md#can-nonlinear-sharing-beat-three-ands-per-column) · [Issue #460](https://github.com/barriecooper/computational-representation-theory/issues/460) · [Independent controls](../../docs/mathematics/boolean-sat/pencil-check.py)
+
+Start at `Incidence.BooleanQuadratic.Pairs.Blocks.circuitOptimum`. Its first component supplies an ordered circuit. Its second lower-bounds the count of any such circuit. Both use every original pin and both output functions. The pencil bound needs an injective second polar map and a turn relating it to the first. There is no hypothesis on the degrees of the intermediate registers.
+
+| Checked step | Declaration and scope |
+| --- | --- |
+| Selection with dependencies | [OrbitChoice](../CRT/Boolean/Quadratic/OrbitChoice.lean) `Orbit.selectReserve` preserves the common allowance on all subsets. `Orbit.spanning` needs the binary span of both lists to be full. |
+| Prescribed constraints | [FibreRows](../CRT/Boolean/Quadratic/FibreRows.lean) `prescribed` finds an affine slice with spanning annihilator orbits for any jointly essential store. Uses [Programs](../CRT/Boolean/Quadratic/Programs.lean) `Trace`, `readout`, [Wedges](../CRT/Boolean/Quadratic/Wedges.lean) `affine_parts` and [Pinning](../CRT/Boolean/Quadratic/Pinning.lean) `cutDim`. |
+| Polar images | [PencilFibre](../CRT/Boolean/Quadratic/PencilFibre.lean) `Pencil.separate`, `quarter`, `price` prove joint independence, the common isotropic dimension bound and the unrestricted gate bound. Uses [PencilSlice](../CRT/Boolean/Quadratic/PencilSlice.lean) `Pencil`, [Scalar](../CRT/Boolean/Quadratic/Scalar.lean) `form` and [Polarization](../CRT/Boolean/Quadratic/Polarization.lean) `pullback`. |
+| Ordered circuits | [BlockDecision](../CRT/Boolean/Quadratic/BlockDecision.lean) `Blocks.optimum`, `circuitOptimum`, `circuitTwelve` use [PairBlocks](../CRT/Boolean/Quadratic/PairBlocks.lean) `upper`, [XAG](../CRT/Boolean/Quadratic/XAG.lean) `exact_iff` and [Transport](../CRT/Boolean/Quadratic/Transport.lean) `substitute`. |
+| Alternative cuts | [TailLift](../CRT/Boolean/Quadratic/TailLift.lean) `Tail.survivors` lower-bounds the common radical. `Tail.liftModulo` accounts for the radical under a window hypothesis. [PencilPrice](../CRT/Boolean/Quadratic/PencilPrice.lean) `Pencil.gridLift` applies the earlier independent-grid argument at variable prefix length. |
+
+The telescoping count of exceptional drops, offset example, coordinate interpretation and certificate costs are explained on paper. The new lower bound bypasses the need to bound the later uses of an exceptional gate. It gives no unrestricted perimeter theorem. To try the following reader, save it as `/tmp/reader460.lean` and run `scripts/lean-dev exec lake env lean /tmp/reader460.lean`.
+
+```lean
+import CRT.Boolean.Quadratic.BlockDecision
+open Incidence.BooleanQuadratic Incidence.BooleanQuadratic.Pairs
+
+#check Orbit.spanning
+#check prescribed
+#check Tail.survivors
+#check Pencil.gridLift
+#check Pencil.quarter
+#check Pencil.price
+#check Blocks.circuitOptimum
+
+example : ¬ XAG.Realizes false (Blocks.outputs 4) 11 := by
+  intro h
+  exact (by decide : ¬ 12 ≤ 11) (Blocks.circuitTwelve.2 h)
+
+example : XAG.Realizes false (Blocks.outputs 4) 12 :=
+  Blocks.circuitTwelve.1
+
+example : IsLeast {k | XAG.Realizes false (Blocks.outputs 3) k} 9 :=
+  Blocks.circuitOptimum 3
+```
+
 ## Nine ANDs for three columns
 
 [Argument and limits](../../docs/mathematics/boolean-sat/quadratic-sharing.md#why-do-three-columns-require-nine-ands) · [Replay](../../docs/mathematics/boolean-sat/pencil-check.py) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/458)

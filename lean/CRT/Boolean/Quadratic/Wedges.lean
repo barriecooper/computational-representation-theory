@@ -23,6 +23,7 @@ theorem symm_pol (f : V → F) (x y : V) : pol f x y = pol f y x := by
   rw [add_comm x y]
   abel
 
+/-- Every Boolean polar table vanishes on the diagonal, even above degree two. -/
 theorem diag_pol (f : V → F) (x : V) : pol f x x = 0 := by
   change f (x+x) + f x + f x + f 0 = 0
   rw [twice, add_assoc (f 0), twice, add_zero, twice]
