@@ -32,29 +32,16 @@ private theorem plan {f g : V → F} (w : Wedges m B) :
     exact fun x hx => congrArg₂ (· * ·) (e hx) (h hx)
   exact ⟨_,w.cons 0 0,le_sup_left,fun a b => (ok ⟨a,b⟩).elim⟩
 
-variable [FiniteDimensional F W]
+/-- Substitutes on the whole window detected on a single test slice. -/
+def Substitutes (φ : W → V) (D : Set V) (T B : Space V) (n : ℕ) :=
+  (∀ f, pol f ∈ T → pol (f ∘ φ) = 0 → MatchOn D ⊥ f) ∧
+  ∃ C, Wedges n C ∧ B ≤ C ∧ ∀ f, pol f ∈ T → Quad (f ∘ φ) → MatchOn D C f
 
--- Under full dimension loss, a restricted affine wire can never need the latest product.
--- For a quadratic wire that does need it, the same fact applies to each operand.
-private theorem propagate (p : Tail S s T) (start : Quiet φ S ⊤)
-    (free : ∀ f, pol f ∈ S → MatchOn D ⊥ f) (w : Wedges m B) :
-    ∃ U : Submodule F W, Quiet φ T U ∧ finrank F W ≤ finrank F U + 2*s ∧
-      (finrank F U + 2*s ≤ finrank F W →
-        (∀ f, pol f ∈ T → pol (f ∘ φ) = 0 → MatchOn D ⊥ f) ∧
-        ∃ C, Wedges (m+s) C ∧ B ≤ C ∧
-          ∀ f, pol f ∈ T → Quad (f ∘ φ) → MatchOn D C f) := by
-  induction p with
-  | nil =>
-    refine ⟨⊤,start,by simp,fun _ => ⟨fun f h _ => free f h,B,w,le_rfl,?_⟩⟩
-    intro f h _
-    obtain ⟨v,r,e⟩ := free f h
-    exact ⟨v,by rw [show pol v = 0 from r]; simp,e⟩
-  | @gate n A _ f g a b ih =>
-    obtain ⟨U,q,i,k⟩ := ih
-    obtain ⟨E,r,j,l⟩ := q.step a b
-    refine ⟨E,r,by omega,fun h => ?_⟩
-    obtain ⟨lower,C,t,sub,sim⟩ := k (by omega)
-    have fresh := l (by omega)
+/-- A fully fresh gate preserves the lifting invariant. -/
+theorem advance {A : Space V} {U : Submodule F W} {f g : V → F}
+    (a : pol f ∈ A) (b : pol g ∈ A) (q : Quiet φ A U) (fresh : Fresh φ U f g)
+    (prev : Substitutes φ D A B m) : Substitutes φ D (push A (f*g)) B (m+1) := by
+    obtain ⟨lower,C,t,sub,sim⟩ := prev
     have split (v) (hv : pol v ∈ push A (f*g)) :
         pol v ∈ A ∨ ∃ u, pol u ∈ A ∧ v = u + f*g := by
       obtain ⟨u,e,c,rfl⟩ := (readout _ _ _).mp hv
@@ -85,6 +72,31 @@ private theorem propagate (p : Tail S s T) (start : Quiet φ S ⊤)
     obtain ⟨w,hw,ew⟩ := sim u d old
     exact ⟨w+z,by rw [map_add]; exact P.add_mem (inc hw) hz,
       fun x r => congrArg₂ (· + ·) (ew r) (ez r)⟩
+
+variable [FiniteDimensional F W]
+
+-- Under full dimension loss, a restricted affine wire can never need the latest product.
+-- For a quadratic wire that does need it, the same fact applies to each operand.
+private theorem propagate (p : Tail S s T) (start : Quiet φ S ⊤)
+    (free : ∀ f, pol f ∈ S → MatchOn D ⊥ f) (w : Wedges m B) :
+    ∃ U : Submodule F W, Quiet φ T U ∧ finrank F W ≤ finrank F U + 2*s ∧
+      (finrank F U + 2*s ≤ finrank F W →
+        (∀ f, pol f ∈ T → pol (f ∘ φ) = 0 → MatchOn D ⊥ f) ∧
+        ∃ C, Wedges (m+s) C ∧ B ≤ C ∧
+          ∀ f, pol f ∈ T → Quad (f ∘ φ) → MatchOn D C f) := by
+  induction p with
+  | nil =>
+    refine ⟨⊤,start,by simp,fun _ => ⟨fun f h _ => free f h,B,w,le_rfl,?_⟩⟩
+    intro f h _
+    obtain ⟨v,r,e⟩ := free f h
+    exact ⟨v,by rw [show pol v = 0 from r]; simp,e⟩
+  | @gate n A _ f g a b ih =>
+    obtain ⟨U,q,i,k⟩ := ih
+    obtain ⟨E,r,j,l⟩ := q.step a b
+    refine ⟨E,r,by omega,fun h => ?_⟩
+    obtain ⟨lower,C,t,sub,sim⟩ := k (by omega)
+    have fresh := l (by omega)
+    exact advance a b q fresh ⟨lower,C,t,sub,sim⟩
 
 /-- A prefix test using a set of cheap inputs. Affine substitutions
 on D cost nothing. Quadratic corrections vanishing on D use one shared
