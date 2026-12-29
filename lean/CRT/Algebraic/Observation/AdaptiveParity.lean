@@ -110,7 +110,9 @@ theorem constantBound (hn : 0 < n) (q : Quote) :
     1 ≤ (law n).risk target (fun _ => q.value) :=
   fineBound (.leaf q) hn
 
-private theorem partialScan (a : Finset (Fin n)) (z : ℝ) (hz : z^2 = 1) :
+/-- A sign already carried by the branch may be multiplied with any
+remaining subset of coordinates without an extra query. -/
+theorem partialScan (a : Finset (Fin n)) (z : ℝ) (hz : z^2 = 1) :
     ∃ t : Tree (Option (Fin n)), t.depth = a.card ∧
       ∀ s : State n, t.run (fine s) = z * ∏ i ∈ a, sign (s.1 i) := by
   induction a using Finset.induction_on generalizing z with
