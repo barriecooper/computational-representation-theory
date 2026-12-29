@@ -26,6 +26,7 @@ noncomputable def active (s : Finset (RowPair V)) (Z : Submodule F V) : Finset (
   exact s.filter fun i => ¬ (i.1 ∈ Z.dualAnnihilator ∧ i.2 ∈ Z.dualAnnihilator)
 
 omit [FiniteDimensional F V] [DecidableEq (RowPair V)] in
+/-- A listed pair is active exactly when at least one row varies on Z. -/
 theorem active_iff {i : RowPair V} : i ∈ active s Z ↔
     i ∈ s ∧ ¬ (i.1 ∈ Z.dualAnnihilator ∧ i.2 ∈ Z.dualAnnihilator) := by
   classical
