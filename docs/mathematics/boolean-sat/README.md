@@ -1,5 +1,7 @@
 # Boolean circuits and bounded-interface SAT
 
+[Two cubic columns](quadratic-sharing.md#why-two-cubic-columns-need-nine-ands) See how the same four suffix gates must work on every restriction, forcing an exact cost of nine.
+
 [Cubic pencils](quadratic-sharing.md#how-much-does-a-cubic-pencil-cost) Count directions shared by the polar images and compare the resulting lower bound with a circuit that mixes two blocks.
 
 [Three ANDs per column](quadratic-sharing.md#can-nonlinear-sharing-beat-three-ands-per-column) Choose a fibre through an arbitrary ordered circuit. Count the two polar images to exclude every cheaper realization.

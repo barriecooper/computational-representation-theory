@@ -160,6 +160,8 @@ The reviewer also reports [Obuchi’s one-sided inequality and block test](https
 
 ## How much does a cubic pencil cost?
 
+**Two cubic columns on twelve pins cost exactly nine shared ANDs.** The [simultaneous slice argument](#why-two-cubic-columns-need-nine-ands) excludes eight even with nonlinear feedback.
+
 **On 24 pins, every ordered circuit needs at least 16 ANDs. A parallel circuit uses 18, the least possible in one layer.** Whether 16 or 17 suffice when later gates can read earlier products remains open here. The initial forecast required at least 15. The extra exclusion comes from counting the directions where the two polar images overlap.
 
 [Issue #462](https://github.com/barriecooper/computational-representation-theory/issues/462) · [Lean statements and executable reader](../../../lean/statements/boolean-sat.md#cubic-pencils-on-binary-pins) · [Independent checks](cubic-check.py)
@@ -180,7 +182,7 @@ The lower bound works on any binary input space with $B_f$ invertible and $B_h=J
 
 ### Choose rows before counting dimensions
 
-Use the [prescribed fibre](#a-fibre-with-prescribed-rows) with the cut at the end. Fix the operand representatives first. Both raw rows together across the gates span the dual, by injectivity of $B_f$. For **any** choice of one row per pair, some affine slice with direction $U$ and codimension at most the gate count $s$ freezes those rows and every product. Identical pairs may use the same choice. A selected operand already constant at one forces us to pin the other operand, which still costs at most one equation. All readouts become affine there. Therefore both polar forms vanish on $U$ paired with itself.
+Use the [prescribed fibre](#a-fibre-with-prescribed-rows) with the cut at the end. Fix the operand representatives first. Both raw rows together across the gates span the dual, by injectivity of $B_f$. For **any** choice of one row per pair, some affine slice with direction $U$ and codimension at most the gate count $s$ freezes those rows and every product. Identical pairs at distinct gate indices can receive different choices. A selected operand already constant at one forces us to pin the other operand, which still costs at most one equation. All readouts become affine there. Therefore both polar forms vanish on $U$ paired with itself.
 
 We can force the annihilator $A$ of $U$ to satisfy
 
@@ -256,7 +258,75 @@ Run `python3 -B docs/mathematics/boolean-sat/cubic-check.py`. The [control](cubi
 
 Generating the bank uses linear work and storage in indexed instructions, with logarithmic bits per index. Replay uses linear work per input and at most linear storage in bits, or a constant number of accumulators and block wires when streamed. Full replay would take $2^{6j}$ rows. The fixed block checks suffice by composition. The echelon census is exponential in the square of the dimension if scaled up. It streams bases and materializes spans only for the current small case. Selection proves existence. Testing all prescriptions would take up to $2^p$ rank checks.
 
-One remaining question is whether **several** prescriptions on the same ordered trace constrain one another. At two columns the open interval is eight to nine. A single sharp isotropic slice gives no simultaneous realization. Neither pair equality nor a universal chronological perimeter follows.
+### Which prescriptions extend?
+
+Suppose the fixed prefix choices span $P$ and $I$ indexes the remaining pairs. Count occurrences separately, even when their two rows repeat. With $P_S$ the span of both options in $S$, a completion with full cubic closure exists exactly when
+
+```math
+\dim L(P+P_S)+3\lvert I\setminus S\rvert\ge n\qquad(S\subseteq I).
+```
+
+Each excluded index can contribute only one orbit, proving necessity. For sufficiency use the same two failed shrinks with $C(Q)=L(P+Q)$. It preserves sums, and the normalized inequality adds a fixed demand $n/3$ on the left and allowance $\lvert I\rvert$ on the right of the test $\lvert S\rvert\le\dim C(P_S)/3$. Both constants occur twice and cancel in the contradiction.
+
+On twelve pins four independent chosen rows give at least six dimensions after closure by divisibility. With four pairs left, only the full set and the four triples need checking. The targets are twelve and nine respectively. If the starting closure has dimension nine, only the full-set test remains. At six, two independent orbits modulo that closure must be available at distinct indices. Both tests matter in the [replay](cubic-check.py). Requiring identical choices at repeated pairs could lose a completion. Two copies each of $(1,64)$ and $(8,512)$ need opposite choices within each duplicate pair to span with two turns, packing consecutive six-bit columns.
+
+The extension theorem concerns rows. The [fibre construction](#a-fibre-with-prescribed-rows) supplies compatible levels separately. At $4j$ gates every full-closure clearing has $u=2j$ and $a=4j$ by the count above. The direct sum already exhibited therefore exhausts the intersection,
+
+```math
+A\cap JA=B_f E\oplus B_h U.
+```
+
+Each of the nested cuts must spend a dimension. A cheaper step cannot be recovered later. This applies even if the actual pins span more than the selected rows, as can happen when an operand is forced to one. To exclude eight gates we use a different simultaneous consequence that keeps the same **suffix** across many slices.
+
+## Why two cubic columns need nine ANDs
+
+[Issue #464](https://github.com/barriecooper/computational-representation-theory/issues/464) · [Lean proof map](../../../lean/statements/boolean-sat.md#cubic-pencils-on-binary-pins) · [Replay](cubic-check.py)
+
+**Every binary quadratic pair on $n=2s+4$ inputs with three nonsingular scalar polars costs at least $s+5$ shared ANDs when $s\ge4$.** This puts the cost at least three above the individual scalar price. There is no hypothesis on the turn. At $s=4$ the [nine-product bank](#a-shared-upper-bound-and-independent-checks) attains the bound. For $j\ge3$ the earlier cubic bound $4j$ is already at least $3j+3$.
+
+### One suffix for all slices
+
+Suppose $4+s$ gates suffice, padding if needed. Parallel realization is impossible since $3(s+2)\gt 2(4+s)$. [Cut after four products](#cut-after-four-products). The short branch loses at most three dimensions and leaves all three scalar prices at least $s-1$. The last-gate theorem would give a parallel suffix, contradicting $3(s-1)\gt 2s$.
+
+The other branch gives independent raw row pairs $(l_i,r_i)$ and a region $D$ where all four products are zero. The operands there are represented by $l_i+c_i,r_i+d_i$ in the sense that these formulas hold on the earlier zero region. At each step impose one equation
+
+```math
+l_i=c_i,\qquad r_i=d_i,\qquad l_i+r_i=1+c_i+d_i.
+```
+
+In the third case the operands are complementary. The two fresh axes adjust the offset while preserving earlier equations. Every choice yields a nonempty translate $x+W$ in the same $D$, of dimension $2s$. The four-product correction bank for quadratic errors vanishing on $D$ is unchanged. This use of XOR is local to the grid.
+
+Fix a subspace $Z$ of input directions as follows. Begin with the entire space. At each suffix gate the two operand differences between points of $D$ separated by a current direction are given by fixed linear forms. This holds initially because prefix readouts are affine on $D$. Intersect with their two kernels. The product difference now vanishes, so every new readout again has a fixed linear increment on the smaller space. This induction uses the same gate expressions throughout and imposes no degree bound. At the end $\dim Z\ge n-2s=4$.
+
+For **every** test slice, $Z\cap W$ lies in its common polar radical. Indeed the output difference along such a direction is constant throughout that translate. If even one intersection is zero, each suffix step must have lost two dimensions within that slice. Both operand increments at each step can then be prescribed freely. The [lifting proof](#lift-the-whole-readout-space) gives a parallel bank on $D$ and the shared correction bank completes it globally. Consequently every choice must meet $Z$ nontrivially. This argument only needs the common directions constructed from the trace. The full radical might be larger.
+
+### A missing scalar on each pair
+
+Write $\Delta_i(z,y)=l_i(z)r_i(y)+r_i(z)l_i(y)$. If all four determinants vanish, each pair of projections spans at most a line, so one of the three choices kills both projections. Thus whenever $z\in Z$, both polar pairings with $y$ vanish in this situation.
+
+On the axis where $y$ changes only pair $i$, each scalar pairing on $Z$ times that axis is either zero or $\Delta_i$. To see this, fix $z$. The functional on $y$ vanishes on the determinant kernel, hence is zero or the determinant over the binary field. The two alternatives define subspaces of $Z$, whose union covers it. One must be all of $Z$, since a sum of vectors exclusive to opposite sides would belong to neither. Choose as the colour of $i$ one of $f,h,f+h$ that is zero on this axis. There is always such a choice. By independence one can split any $y$ into these coordinate changes and an untested direction. Hence a scalar polar pairing vanishes if all determinants outside its colour vanish.
+
+Call a pair active if its projection of $Z$ is nonzero. Delete all pairs of a single colour. The remaining active projections still distinguish all of $Z$, since a vector killed by them pairs to zero with every input for that nonsingular scalar. There are at least three active pairs, since deleting even one must leave at least four binary dimensions. With four active pairs some colour occurs twice. With three, every colour occurs once. Either way deletion shows $\dim Z=4$.
+
+Select one independent test on $Z$ per active pair. Here are the subset checks for the same shrinking argument in units of one, with ranks modulo $Z^\perp$. Write $t$ for the number of active pairs. The full family has rank four. Every nonempty proper subfamily of size $b$ has rank at least one by activity and at least $4-2(t-1-b)$ by first deleting one outside pair for free. Together these give rank at least $b$ for $t\le4$. Shrinking leaves independent tests using the two original options. With four active pairs this would make $Z\cap W=0$.
+
+### Why three active pairs are impossible
+
+Keep independent tests on the three active pairs and choose either row at the inactive pair. For each scalar $q$, take $z\in Z$ detected by its missing pair's test alone, possible by independence. Then $z\notin W$ but $B_q z$ kills $W$. Indeed every other pair has vanishing determinant between $z$ and each $y\in W$.
+
+The restricted radical maps injectively under $B_q$ into $W^\perp$ and misses $B_q z$. Thus its dimension is strictly below four. Since the restricted polar rank is even, it is at least $2s-2$. All three scalar prices on **this same slice** are at least $s-1$, which again forces the impossible parallel suffix. This rules out every ordered history at the proposed budget.
+
+### A grid that defeats both geometric tests
+
+Pack each column in six bits, low triple first, with the second column starting at bit six. Use row masks $(1,64),(4,256),(3,192),(16,1024)$. These eight rows are independent. The first three planes use only left pins, with rows respectively $p(u),J^2p(u),J^3p(u)$ for binary two-vectors $u$, where $p$ places the bits at positions zero and six. For any three selected lines in these coordinates choose $u,v,u+v$ in the respective lines with $(u,v)\ne(0,0)$. Three homogeneous equations on four bits suffice. The selected span $A$ contains both
+
+```math
+b=p(u)+J^2p(v),\qquad Jb=p(u)+J^3p(u+v).
+```
+
+The first row is nonzero. Its inverse image under $B_f$ uses only the right pins in positions zero and two of each triple, so is killed by every selected row including the fourth. Thus the common radical always survives. This is a grid, and the preceding theorem excludes it as part of an eight-gate solution.
+
+The replay uses all four offset pairs and checks all $3^4$ choices. It compares actual radical sets by direct differences of the translated truth tables and by the two polar rows. The dimensions of $A\cap JA$ and of the radical are $(1,1)$ in 72 cases, $(3,2)$ in six and $(3,3)$ in three. No circuit exclusion depends on enumeration. For $m$ planes, generating a choice costs $O(m)$ indices. The direct check scans $2^n$ inputs per choice and at most $2^{2(n-m)}$ pairs of slice points, retaining one slice and its row span. The extension control compares all subsets with all binary completions on 64 fixed instances. Each test uses binary elimination on at most twelve pins. For $p$ remaining indices these two enumerations each cost at most $2^p$ rank checks with polynomial working space.
 
 ## Can nonlinear sharing beat three ANDs per column?
 
@@ -285,7 +355,7 @@ Choose one expression for each operand as a linear form in the original inputs, 
 
 The second rule is important. Consider $g_1=x_0x_1$, $g_2=x_2x_3$, $g_3=(1+x_0+g_2)(x_3+g_1)$, prescribing the first operand row each time. The first two zero choices force the last selected operand to one. Pinning the other operand works. Demanding three simultaneous zero levels fails.
 
-The formal proof uses equality of previous product values as a relation on pairs of points. The [readout step](../../../lean/CRT/Boolean/Quadratic/Programs.lean) peels off the latest product, leaving an older representative with a single common slope on all fibres. Thus it does not need a canonical expansion or independence of stored functions. Identical ordered row pairs may share a prescription. Every occurrence still pays a gate.
+The formal proof uses equality of previous product values as a relation on pairs of points. The [readout step](../../../lean/CRT/Boolean/Quadratic/Programs.lean) peels off the latest product, leaving an older representative with a single common slope on all fibres. Thus it does not need a canonical expansion or independence of stored functions. The indexed version numbers gates in reverse order. The earlier set formulation follows by choosing the same option on identical ordered row pairs. Every occurrence still pays a gate.
 
 ### Why one row per pair is enough
 
