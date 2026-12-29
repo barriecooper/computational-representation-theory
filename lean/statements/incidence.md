@@ -1406,6 +1406,36 @@ example : Fits (window 9 5) 3 ∧ ¬Fits (window 9 5) 2 := by
   decide
 ```
 
+## Conditional risk and sensor choice
+
+[When should we buy less information?](../../docs/mathematics/incidence/conditional-risk.md) · [Exact replay](../../docs/mathematics/incidence/sensor-check.py)
+
+| Claim | Verification scope |
+| --- | --- |
+| Conditional projection | [ConditionalRisk](../CRT/Algebraic/Observation/ConditionalRisk.lean) proves `Law.project`, `Projection.split` and `innovation` for positive finite laws. Iteration along a filtration is explained in the guide. |
+| Comparing purchases | [PurchaseRisk](../CRT/Algebraic/Observation/PurchaseRisk.lean) gives `Law.compare` with attained minima, `Law.simulation` and the shared product transfer `productSimulation`. |
+| Adaptive lower bound | [ParitySensor](../CRT/Algebraic/Observation/ParitySensor.lean) computes the posterior. [AdaptiveParity](../CRT/Algebraic/Observation/AdaptiveParity.lean) proves `fineBound` for every tree below the scan depth and constructs `scan`. |
+| Optimal choice | [SensorPrices](../CRT/Algebraic/Observation/SensorPrices.lean) prices the three nonempty purchases. [SensorChoice](../CRT/Algebraic/Observation/SensorChoice.lean) proves `decision`, `wins_iff`, `reversal` and `balance` with the stated acquisition and emission charges. |
+| Recoding | [SensorRecoding](../CRT/Algebraic/Observation/SensorRecoding.lean) distinguishes a supplied extra address from exact manufacture. The small rational optimization is an independent executable check. |
+
+```lean
+import CRT.Algebraic.Observation.SensorRecoding
+open Incidence.Transcript Incidence.Transcript.Parity
+#check Law.compare
+#check fineBound
+#check balance
+#check wins_iff
+example (p : Purchase) :
+    (Wins 6 .free 5 p ↔ p = .raw) ∧ (Wins 6 .metered 5 p ↔ p = .noisy) :=
+  reversal (by decide) p
+example : Wins 6 .metered 9 .both := by
+  rw [wins_iff (by decide)]
+  norm_num [start, score, Parity.frontier]
+example : (law 6).Best target (menu 6 .metered 10) 0 := by
+  simpa [Parity.frontier] using decision (n := 6) (by decide) .metered 10
+#check manufacture
+```
+
 ## Changing the observer
 
 [Mixed restriction and wire prices](../../docs/mathematics/incidence/probe-reconstruction.md#what-does-changing-the-observer-cost) · [Exact replay](../../docs/mathematics/incidence/observer-check.py)

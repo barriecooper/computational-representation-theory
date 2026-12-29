@@ -2,6 +2,8 @@
 
 This topic studies typed constraints, how their solutions combine and when a specified solution extends. The [shared square in the introduction](../introduction.md#what-must-agree-when-computations-meet) gives the concrete gluing example.
 
+[When should we buy less information?](conditional-risk.md) Compare a noisy bit with the complete data. Find the budget at which reading both becomes the unique best purchase.
+
 [Can redesign replace tighter calibration?](probe-reconstruction.md#can-redesign-replace-tighter-calibration) Follow the obstruction from one kernel vector to every three-product completion. Test the certificate on a different sensor choice.
 
 [Which near-silent directions are safe?](probe-reconstruction.md#which-near-silent-directions-are-safe) Compare a selected plane, a spectral band and every small response. Test a four-wire purchase from noisy measurements.

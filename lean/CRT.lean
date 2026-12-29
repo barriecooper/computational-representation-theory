@@ -232,6 +232,13 @@ public import CRT.Algebraic.Observation.JetSeparation
 public import CRT.Algebraic.Observation.ObserverChange
 public import CRT.Algebraic.Observation.ObserverSymmetry
 public import CRT.Algebraic.Observation.Transcript
+public import CRT.Algebraic.Observation.ConditionalRisk
+public import CRT.Algebraic.Observation.PurchaseRisk
+public import CRT.Algebraic.Observation.ParitySensor
+public import CRT.Algebraic.Observation.AdaptiveParity
+public import CRT.Algebraic.Observation.SensorPrices
+public import CRT.Algebraic.Observation.SensorChoice
+public import CRT.Algebraic.Observation.SensorRecoding
 public import CRT.Algebraic.Observation.PowerWire
 public import CRT.Algebraic.Observation.WireNoise
 public import CRT.Algebraic.Observation.AlignedWire
