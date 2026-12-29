@@ -231,7 +231,7 @@ Hence $3u\le n$ and **$3s\ge 2n$**. The proof uses only one prescribed slice. A 
 
 Let $H_i=A+JA+\cdots+J^i A$. Its annihilator consists of directions whose starting vector and first $i$ turns stay in $U$. Each increase in dimension is at most the first increase $u-e$, since $H_{i+1}=A+JH_i$ and $A\cap JH_i$ contains $A\cap JA$. If $H_m$ is full then $u\le m(u-e)$. This bounds overlap without an inverse recurrence.
 
-A stronger result uses $m=k+1$ turns with $k\ge1$. Suppose that whenever a row and its first $k+1$ turns belong to a subspace, so does its inverse turn. Let $Z$ annihilate $H_k$. For $v\in Z$, the first $k$ input turns remain in $U$. Thus $B_f v$ through its $(k+1)$st turn lie in $A$, the last by the second polar form. As above $B_f Z$ and $D$ are disjoint in $A\cap JA$. A nonzero predecessor in $U$ would survive through $k+1$ turns. Consequently
+A stronger result uses $m=k+1$ turns with $k\ge1$. Suppose that whenever a row and its first $k+1$ turns belong to a subspace, so does its inverse turn. Let $Z$ annihilate $H_k$. For $v\in Z$, the first $k$ input turns remain in $U$. Thus $B_f v$ through turn $k+1$ lie in $A$, the last by the second polar form. As above $B_f Z$ and $D$ are disjoint in $A\cap JA$. A nonzero predecessor in $U$ would survive through $k+1$ turns. Consequently
 
 ```math
 n=\dim H_k+\dim Z\le a+k(a-u),\qquad (2k+1)s\ge(k+1)n.
