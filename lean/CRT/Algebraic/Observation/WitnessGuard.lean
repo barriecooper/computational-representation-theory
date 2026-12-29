@@ -19,7 +19,7 @@ namespace Incidence.ProductWitnessTangent
 def edited (u v w x y : ℂ) := (x+u*y)*(x+y) - x*y + v*y+w
 
 /-- Exact measured change at zero first input. -/
-theorem sample (u v w y : ℂ) : edited u v w 0 y - edited 0 0 0 0 y = u*y^2+v*y+w := by
+theorem editedSample (u v w y : ℂ) : edited u v w 0 y - edited 0 0 0 0 y = u*y^2+v*y+w := by
   unfold edited
   ring
 
