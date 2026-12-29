@@ -8,6 +8,8 @@ A quadratic output can hide a high-degree computation. How much of that computat
 
 **Paper result.** A cubic with a linear exterior factor as the sole high direction gives no saving. In particular $g=1$ is also excluded at this budget. Combined with the earlier wedge-free result this leaves $2≤g≤d-2$, hence $d≥4$, for a one-extra-gate saving. The conclusion about cubic directions uses the exterior argument below in addition to the Lean replacement theorem. No general comparison is claimed for arbitrary defect or even all defect-one stores.
 
+[Collective extraction on a slice](quadratic-sharing.md#why-do-three-columns-require-nine-ands) gives a different sufficient condition at arbitrary defect. It controls every quadratic readout together by charging two fresh directions per remaining product. This settles three columns for the binary pair without extending the one-defect replacement lemma.
+
 ## Prefix spaces and the chronological test
 
 [Defect](../../../lean/CRT/Boolean/Quadratic/Defect.lean) uses the linear polarization observation $P$ on all truth tables, with kernel exactly the affine functions. For a prefix space $S$ of polar tables put $C=S∩Q$, where $Q$ tests additivity of the first slot. On actual tables this is equivalent to quadratic degree. Let $H$ be the image of $S$ in the ambient quotient by $Q$. The resulting short exact sequence

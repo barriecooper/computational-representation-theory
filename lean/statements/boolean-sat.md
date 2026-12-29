@@ -22,6 +22,40 @@ example {V W : Type} [AddCommGroup V] [Module F V] [AddCommGroup W] [Module F W]
 
 [Chronological defect and cancellation](../../docs/mathematics/boolean-sat/chronological-defect.md) · [Common replacement criterion](../CRT/Boolean/Quadratic/Anchor.lean)
 
+## Nine ANDs for three columns
+
+[Argument and limits](../../docs/mathematics/boolean-sat/quadratic-sharing.md#why-do-three-columns-require-nine-ands) · [Replay](../../docs/mathematics/boolean-sat/pencil-check.py) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/458)
+
+The following results are proved in Lean in `Incidence.BooleanQuadratic.Pairs`. Each implication has its stated hypotheses. The block decision discharges them all.
+
+| Step | Source and scope |
+| --- | --- |
+| Cut and count | [TailSpace](../CRT/Boolean/Quadratic/TailSpace.lean) `cut`, `Quiet.step` and `Fresh.low` handle arbitrary ordered continuations. |
+| Joint extraction | [TailLift](../CRT/Boolean/Quadratic/TailLift.lean) `Window` and `Tail.lift` use a shared bank for quadratic errors and a slice with zero common radical of dimension at least twice the remaining count. Applies to arbitrary tuples. |
+| Prefix alternatives | [ZeroRegion](../CRT/Boolean/Quadratic/ZeroRegion.lean) `Axes.repair`, `Window.extend`, [Pinning](../CRT/Boolean/Quadratic/Pinning.lean) `Grid.pin`, [PrefixSplit](../CRT/Boolean/Quadratic/PrefixSplit.lean) `dichotomy`. The short alternative is excluded for the stated prices by [ShortPrice](../CRT/Boolean/Quadratic/ShortPrice.lean) `slicePrice` and `rejectShort` using `last_gate`. |
+| Selecting the slice | [GridRows](../CRT/Boolean/Quadratic/GridRows.lean) `Grid.present` gives the subset ranks and offsets. [OrbitChoice](../CRT/Boolean/Quadratic/OrbitChoice.lean) `Orbit.select` and [PencilSlice](../CRT/Boolean/Quadratic/PencilSlice.lean) `Grid.full` prove existence for the specified turn on the dual. |
+| Unrestricted minimum | [PencilPrice](../CRT/Boolean/Quadratic/PencilPrice.lean) `Pencil.lower` and `circuitLower` exclude two gates of slack. [BlockDecision](../CRT/Boolean/Quadratic/BlockDecision.lean) `Blocks.pencil`, `nine`, `circuitNine` and `circuitFamily` combine the lower result with [PairBlocks](../CRT/Boolean/Quadratic/PairBlocks.lean) `upper` and `prices`. [Transport](../CRT/Boolean/Quadratic/Transport.lean) and [XAG](../CRT/Boolean/Quadratic/XAG.lean) connect the row presentation to the conventional circuit with one pin per row and column. |
+
+The Walsh branch example, the limits of the derivative argument and the cost of replay are paper explanations with independent finite controls. Neither general pair equality nor unrestricted perimeter is assumed or concluded.
+
+```lean
+import CRT.Boolean.Quadratic.BlockDecision
+open Incidence.BooleanQuadratic Incidence.BooleanQuadratic.Pairs
+#check Tail.lift
+#check Pencil.lower
+#check Blocks.circuitNine
+
+example : ¬ XAG.Realizes false (Blocks.outputs 3) 8 := by
+  intro h
+  exact (by decide : ¬ 9 ≤ 8) (Blocks.circuitNine.2 h)
+
+example : XAG.Realizes false (Blocks.outputs 3) 9 :=
+  Blocks.circuitNine.1
+
+example {k : ℕ} (h : XAG.Realizes false (Blocks.outputs 4) k) : 11 ≤ k :=
+  Blocks.circuitFamily (by decide) h
+```
+
 ## Boolean circuits and Tseitin CNF
 
 | Statement | Checked declarations |

@@ -16,6 +16,8 @@
 
 [Observer changes](../mathematics/incidence/probe-reconstruction.md#what-does-changing-the-observer-cost) · Run `python3 docs/mathematics/incidence/observer-check.py`. The [exact controls](../mathematics/incidence/observer-check.py) check 125 symmetric normal differences on a two-dimensional source and four power chains, including tangent noise and collisions. The [proof map](../../lean/statements/incidence.md#changing-the-observer) separates finite controls from all-program and all-estimator bounds.
 
+[Three columns](../mathematics/boolean-sat/quadratic-sharing.md#why-do-three-columns-require-nine-ands) · [Lean proof map](../../lean/statements/boolean-sat.md#nine-ands-for-three-columns) · Run `python3 -B docs/mathematics/boolean-sat/pencil-check.py` for [independent multiplication and slice controls](../mathematics/boolean-sat/pencil-check.py). The 4,096 input rows test the upper witness. Lean excludes every ordered circuit of cost at most eight.
+
 [Pair controls](../mathematics/boolean-sat/quadratic-sharing.md#when-can-a-pair-save-a-product) check block sums, complements, a strict perimeter bound and the [hyperplane obstruction](../mathematics/boolean-sat/pair-check.py).
 
 [Circuit replay](../mathematics/boolean-sat/quadratic-sharing.md#do-quadratic-outputs-always-admit-an-optimal-one-layer-circuit) checks two explicit shared circuits on all 64 rows with [circuit-check.py](../mathematics/boolean-sat/circuit-check.py). Lean supplies the lower bounds. The same replay [distinguishes the Obuchi transcription](../mathematics/boolean-sat/quadratic-sharing.md#comparing-the-two-examples) by rank counts.

@@ -46,6 +46,7 @@ def pol : (V → F) →ₗ[F] (V → V → F) where
   map_add' f g := by ext x y; simp only [Pi.add_apply]; abel
   map_smul' c f := by ext x y; simp [smul_eq_mul, mul_add]
 
+/-- Binary first difference along a translation. It is affine for every direction precisely for quadratic functions. -/
 def diff (f : V → F) (a : V) : V → F := fun x => f (x+a) + f x
 
 /-- Degree at most two by finite differences. -/

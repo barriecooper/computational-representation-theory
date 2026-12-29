@@ -463,6 +463,17 @@ public import CRT.Boolean.Quadratic.Separation
 public import CRT.Boolean.Quadratic.CircuitGap
 public import CRT.Boolean.Quadratic.PairGeometry
 public import CRT.Boolean.Quadratic.PairBlocks
+public import CRT.Boolean.Quadratic.BlockDecision
+public import CRT.Boolean.Quadratic.GridRows
+public import CRT.Boolean.Quadratic.OrbitChoice
+public import CRT.Boolean.Quadratic.PencilPrice
+public import CRT.Boolean.Quadratic.PencilSlice
+public import CRT.Boolean.Quadratic.Pinning
+public import CRT.Boolean.Quadratic.PrefixSplit
+public import CRT.Boolean.Quadratic.ShortPrice
+public import CRT.Boolean.Quadratic.TailLift
+public import CRT.Boolean.Quadratic.TailSpace
+public import CRT.Boolean.Quadratic.ZeroRegion
 public import CRT.Boolean.Quadratic.FiveGap
 public import CRT.Boolean.Quadratic.CorrectionGap
 public import CRT.SAT.Bounded.Core

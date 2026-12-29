@@ -15,6 +15,7 @@ variable {V : Type} [AddCommGroup V] [Module F V]
 def Isotropic (S : Space V) (U : Submodule F V) :=
   ∀ B ∈ S, ∀ x ∈ U, ∀ y ∈ U, B x y = 0
 
+/-- On an isotropic subspace a wire is affine. Subtracting the value at zero gives its linear part. -/
 theorem linear_part (U : Submodule F V) (f : V → F)
     (h : ∀ x ∈ U, ∀ y ∈ U, pol f x y = 0) :
     ∃ l : U →ₗ[F] F, ∀ x : U, l x = f x + f 0 := by
