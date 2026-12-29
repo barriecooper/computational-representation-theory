@@ -35,7 +35,8 @@ private theorem rigid (t : Rotation J) (u : c^2+s^2 = 1) :
   simp only [Pi.add_apply,Pi.smul_apply,smul_eq_mul,Pi.neg_apply]
   linear_combination ((Pi.single i 1 : Fin n → ℂ) j)*h
 
-private theorem isometric (t : Rotation J) (u : c^2+s^2 = 1) (x : Fin n → ℂ) :
+/-- A real unit-circle adapter preserves the physical Euclidean metric. -/
+theorem adapterIso (t : Rotation J) (u : c^2+s^2 = 1) (x : Fin n → ℂ) :
     energy (adapter J c s *ᵥ x) = energy x := by
   have eq : energy (adapter J c s *ᵥ x) = c^2 * energy x + s^2 * energy (J *ᵥ x) +
       c*s/2 * (energy (-x-J *ᵥ x) - energy (-x+J *ᵥ x)) := by
@@ -71,10 +72,10 @@ theorem adapterLoss (t : Rotation J) (u : c^2+s^2 = 1)
   have f : energy (y-J *ᵥ x) - energy (y+J *ᵥ x) =
       c * (energy (z-J *ᵥ x) - energy (z+J *ᵥ x)) -
       s * (energy (z-x) - energy (z+x)) := by
-    rw [← isometric t u (y-J *ᵥ x),← isometric t u (y+J *ᵥ x),mulVec_sub,mulVec_add,
+    rw [← adapterIso t u (y-J *ᵥ x),← adapterIso t u (y+J *ᵥ x),mulVec_sub,mulVec_add,
       turn t,e,contrast]
   have h := pairEnergy t x y
-  rw [← isometric t u y,e] at h
+  rw [← adapterIso t u y,e] at h
   have p : energy (z+x) + energy (z-x) = 2 * (energy z + energy x) := by
     unfold energy
     simp only [Pi.add_apply,Pi.sub_apply,← Finset.sum_add_distrib,Finset.mul_sum]
@@ -108,7 +109,7 @@ private theorem adapterLower (t : Rotation J) (u : c^2+s^2 = 1)
       | inl i => exact congrFun (show A *ᵥ x + B *ᵥ y = 0 by rw [eq,add_neg_cancel]) i
       | inr i => exact congrFun low i
     have p := cap x y e
-    rw [adapterLoss t u x y _ eq,← isometric t u y,show adapter J c s *ᵥ y = _ from eq] at p
+    rw [adapterLoss t u x y _ eq,← adapterIso t u y,show adapter J c s *ᵥ y = _ from eq] at p
     exact le_trans (le_add_of_nonneg_right
       (mul_nonneg (mul_nonneg (sub_nonneg.mpr w) hs) (by unfold energy; positivity))) p
   let f (i : Fin n) : Fin n → ℂ := Pi.single i 1
@@ -139,7 +140,7 @@ theorem adapterPrice (t : Rotation J) (u : c^2+s^2 = 1)
   have z : (1 : Sq n) *ᵥ x + adapter J c s *ᵥ y = 0 := funext fun i => congrFun e (.inl i)
   rw [one_mulVec] at z
   have eq := eq_neg_of_add_eq_zero_right z
-  rw [adapterLoss t u x y _ eq,← isometric t u y,eq,flat t,sub_self,neg_add_cancel]
+  rw [adapterLoss t u x y _ eq,← adapterIso t u y,eq,flat t,sub_self,neg_add_cancel]
   simp [energy]
 
 end Incidence.Pure.Monitor
