@@ -59,18 +59,18 @@ private theorem pinOne {R : V → V → Prop} {U : Submodule F V} {x : V}
   exact p _ (U.add_mem hy.1 k) _ (U.add_mem hz.1 k)
 
 -- Fix the readout representatives before choosing which rows to pin.
--- Repeated ordered pairs share one prescription but each gate still pays.
+-- Index in reverse gate order so that the last pair is at zero.
 private theorem describe {m : ℕ} {S : Space V} (p : Trace false m S) :
-    ∃ (s : Finset (RowPair V)) (R : V → V → Prop),
+    ∃ (s : Fin m → RowPair V) (R : V → V → Prop),
       (∀ f, pol f ∈ S → ∃ l, Slope R f l) ∧
-      (∀ y z, (∀ i ∈ s, i.1 y = i.1 z ∧ i.2 y = i.2 z) → R y z) ∧
-      ∀ c : RowPair V → Dual F V, (∀ i ∈ s, c i = i.1 ∨ c i = i.2) →
+      (∀ y z, (∀ i, (s i).1 y = (s i).1 z ∧ (s i).2 y = (s i).2 z) → R y z) ∧
+      ∀ c : Fin m → Dual F V, (∀ i, c i = (s i).1 ∨ c i = (s i).2) →
         ∃ (U : Submodule F V) (x : V), finrank F V ≤ finrank F U + m ∧
-          (∀ i ∈ s, ∀ y ∈ U, c i y = 0) ∧ Level R U x := by
+          (∀ i, ∀ y ∈ U, c i y = 0) ∧ Level R U x := by
   classical
   induction p with
   | nil =>
-    refine ⟨∅,fun _ _ => True,?_,by simp,fun _ _ => ⟨⊤,0,by simp,by simp,by intro; simp⟩⟩
+    refine ⟨Fin.elim0,fun _ _ => True,?_,by simp,fun _ _ => ⟨⊤,0,by simp,by simp,by intro; simp⟩⟩
     intro f h
     obtain ⟨l,e⟩ := affine_parts h
     exact ⟨l,fun y z _ => by rw [e y,e z,add_add_add_comm,twice,add_zero]⟩
@@ -80,7 +80,7 @@ private theorem describe {m : ℕ} {S : Space V} (p : Trace false m S) :
     obtain ⟨r,b⟩ := raw g hg
     let i : RowPair V := (l,r)
     let T := fun y z => R y z ∧ (f*g) y = (f*g) z
-    refine ⟨insert i s,T,?_,?_,?_⟩
+    refine ⟨Fin.cons i s,T,?_,?_,?_⟩
     · intro v h
       obtain ⟨u,k,d,rfl⟩ := (readout _ _ _).mp h
       obtain ⟨j,t⟩ := raw u k
@@ -88,8 +88,8 @@ private theorem describe {m : ℕ} {S : Space V} (p : Trace false m S) :
       simp only [Pi.add_apply,Pi.smul_apply,e.2,add_add_add_comm (u y) _ (u z),twice,
         add_zero,t y z e.1]
     · intro y z h
-      have d := eq y z fun j hj => h j (Finset.mem_insert_of_mem hj)
-      have v : l y = l z ∧ r y = r z := h i (Finset.mem_insert_self _ _)
+      have d := eq y z fun j => h j.succ
+      have v : l y = l z ∧ r y = r z := h 0
       have e := a y z d
       have k := b y z d
       rw [v.1,twice] at e
@@ -97,31 +97,30 @@ private theorem describe {m : ℕ} {S : Space V} (p : Trace false m S) :
       have same : ∀ i j : F, i+j=0 → i=j := by decide
       exact ⟨d,congrArg₂ (· * ·) (same _ _ e) (same _ _ k)⟩
     intro c h
-    obtain ⟨U,x,d,k,u⟩ := pin c fun j hj => h j (Finset.mem_insert_of_mem hj)
+    obtain ⟨U,x,d,k,u⟩ := pin (fun j => c j.succ) fun j => h j.succ
     have step : ∃ (W : Submodule F V) (t : V), W ≤ U ∧ finrank F U ≤ finrank F W + 1 ∧
-        (∀ y ∈ W, c i y = 0) ∧ Level T W t := by
-      rcases h i (Finset.mem_insert_self _ _) with e|e
+        (∀ y ∈ W, c 0 y = 0) ∧ Level T W t := by
+      have opt : c 0 = l ∨ c 0 = r := h 0
+      rcases opt with e|e
       · rw [e]; exact pinOne u a b
       rw [e]
       simpa only [mul_comm g f] using pinOne u b a
     obtain ⟨W,t,j,o,v,w⟩ := step
     refine ⟨W,t,by omega,?_,w⟩
-    intro q hq y hy
-    rcases Finset.mem_insert.mp hq with rfl|old
-    · exact v y hy
-    exact k _ old y (j hy)
+    intro q
+    refine Fin.cases v (fun z y hy => k z y (j hy)) q
 
-/-- Freeze a spanning set of raw pairs before allowing any prescription.
-Repeated pairs may share a choice. The charge still counts every gate. -/
-theorem prescriptions {m : ℕ} {S : Space V} (p : Trace false m S)
+/-- Fix both rows of every gate occurrence before choosing pins. Equal
+pairs at distinct reverse indices may receive different choices. -/
+theorem indexedPrescriptions {m : ℕ} {S : Space V} (p : Trace false m S)
     (sees : ∀ u : V, (∀ f, pol f ∈ S → ∀ v, pol f u v = 0) → u = 0) :
-    ∃ s : Finset (RowPair V), both Prod.fst Prod.snd s = ⊤ ∧
-      ∀ c : RowPair V → Dual F V, (∀ i ∈ s, c i = i.1 ∨ c i = i.2) →
+    ∃ s : Fin m → RowPair V, both (fun i => (s i).1) (fun i => (s i).2) Finset.univ = ⊤ ∧
+      ∀ c : Fin m → Dual F V, (∀ i, c i = (s i).1 ∨ c i = (s i).2) →
         ∃ (U : Submodule F V) (x : V), finrank F V ≤ finrank F U + m ∧
-          Cleared S U x ∧ rows c s ≤ U.dualAnnihilator := by
+          Cleared S U x ∧ rows c Finset.univ ≤ U.dualAnnihilator := by
   classical
   obtain ⟨s,R,raw,eq,pin⟩ := describe p
-  let A := both Prod.fst Prod.snd s
+  let A := both (fun i => (s i).1) (fun i => (s i).2) Finset.univ
   have all : A = ⊤ := by
     have zero : A.dualCoannihilator = ⊥ := by
       apply eq_bot_iff.mpr
@@ -129,8 +128,8 @@ theorem prescriptions {m : ℕ} {S : Space V} (p : Trace false m S)
       apply sees
       have same (v : V) : R (u+v) v := by
         apply eq
-        intro i hi
-        have t := both_le.mp (le_refl A) i hi
+        intro i
+        have t := both_le.mp (le_refl A) i (Finset.mem_univ _)
         have z := (mem_dualCoannihilator _).mp hu
         rw [map_add,map_add,z _ t.1,z _ t.2,zero_add,zero_add]
         exact ⟨rfl,rfl⟩
@@ -156,7 +155,28 @@ theorem prescriptions {m : ℕ} {S : Space V} (p : Trace false m S)
       rw [← z,add_assoc,twice,add_zero]
     rw [show f ∘ slice U x = ⇑(l.comp U.subtype) + fun _ => f x from funext inc,
       map_add,affine_of_linear,const_pol,add_zero]
-  exact row_le.mpr fun i h => (mem_dualAnnihilator _).mpr (r i h)
+  exact row_le.mpr fun i h => (mem_dualAnnihilator _).mpr (r i)
+
+/-- Freeze a spanning set of raw pairs before allowing any prescription.
+Repeated pairs may share a choice. The charge still counts every gate. -/
+theorem prescriptions {m : ℕ} {S : Space V} (p : Trace false m S)
+    (sees : ∀ u : V, (∀ f, pol f ∈ S → ∀ v, pol f u v = 0) → u = 0) :
+    ∃ s : Finset (RowPair V), both Prod.fst Prod.snd s = ⊤ ∧
+      ∀ c : RowPair V → Dual F V, (∀ i ∈ s, c i = i.1 ∨ c i = i.2) →
+        ∃ (U : Submodule F V) (x : V), finrank F V ≤ finrank F U + m ∧
+          Cleared S U x ∧ rows c s ≤ U.dualAnnihilator := by
+  classical
+  obtain ⟨s,all,pin⟩ := indexedPrescriptions p sees
+  let t := Finset.univ.image s
+  have mem (i) : s i ∈ t := Finset.mem_image_of_mem s (Finset.mem_univ i)
+  refine ⟨t,top_unique (all.ge.trans (both_le.mpr ?_)),?_⟩
+  · exact fun i _ => both_le.mp (le_refl (both Prod.fst Prod.snd t)) _ (mem i)
+  intro c h
+  obtain ⟨U,x,n,e,k⟩ := pin (c ∘ s) fun i => h _ (mem i)
+  refine ⟨U,x,n,e,row_le.mpr ?_⟩
+  intro i hi
+  obtain ⟨j,m,rfl⟩ := Finset.mem_image.mp hi
+  exact row_le.mp k j m
 
 /-- Apply an integral closure law to a jointly essential store. The
 chosen slice clears the store and its annihilator has full closure. -/
