@@ -1124,6 +1124,58 @@ python3 docs/mathematics/incidence/robust-check.py
 
 Expect `(111, 666, true, true)`. The arithmetic checks the two dual totals. The imported proofs supply the bounds and attainability.
 
+## Near-silent directions
+
+[Derivation and accounts](../../docs/mathematics/incidence/probe-reconstruction.md#which-near-silent-directions-are-safe) · [Issue #454](https://github.com/barriecooper/computational-representation-theory/issues/454) · [Independent controls](../../docs/mathematics/incidence/quiet-check.py)
+
+Start at `Incidence.Pure.Monitor.Decision.buy` for the four-wire purchase. The general transfer lemmas live in `Incidence.Quiet`. Every row below denotes checked Lean results at the stated hypotheses. In the band interface the parameter is a **squared** cutoff. `Contract` uses the gain itself. The whole-cone test plus an injected plane makes retention explicit.
+
+| Claim | Source and scope |
+| --- | --- |
+| Gain and measurement | [QuietTransfer](../CRT/Algebraic/Observation/QuietTransfer.lean) `shift`, `distance`, `transfer`, `lost`. Kernel and active bounds are premises. Uses [RelativeHodge](../CRT/Algebraic/Deformation/Lifting/RelativeHodge.lean) for nested loss. |
+| Closed spectral band | [QuietBand](../CRT/Algebraic/Observation/QuietBand.lean) `bandBound`, `retained` give simultaneous bounds and the dimension comparison. [BandTrace](../CRT/Algebraic/Observation/BandTrace.lean) `traceBarrier` takes a balanced trace and a bounded reading. |
+| Test on physical ports | [PolarCut](../CRT/Algebraic/Observation/PolarCut.lean) `Plane`, `Contract`, `Near.chain`, `Plane.shift`. Arbitrary additive response errors. |
+| Selected-plane margin | [MonitorPairs](../CRT/Algebraic/Observation/MonitorPairs.lean) `paired`, [SkewTest](../CRT/Algebraic/Observation/SkewTest.lean) `skewUpper`, `cross` and [PlaneMargin](../CRT/Algebraic/Observation/PlaneMargin.lean) `fixedMargin` cover all programs when the plane exceeds half a port. [PlaneEquality](../CRT/Algebraic/Observation/PlaneEquality.lean) `sharpPlane` realizes the boundary with a whole port of slots using [MonitorAdapter](../CRT/Algebraic/Observation/MonitorAdapter.lean) `adapterIso`. |
+| All cutoffs | [WireTrace](../CRT/Algebraic/Observation/WireTrace.lean) `wireBalance` discharges the trace premise. [FullRetention](../CRT/Algebraic/Observation/FullRetention.lean) `bandBarrier`, `fullBarrier`, `fixedAll` rule out a full cheap band and a full cheap contract at exact identity wiring, independent of budget. |
+| Exact cone price | [KernelPhase](../CRT/Algebraic/Observation/KernelPhase.lean) `twist`, `phaseLower` and [ConePrice](../CRT/Algebraic/Observation/ConePrice.lean) `savingLower` cover isometric mixed tables, every saving budget, through squared threshold two. `conePrice` proves the minimum at half a port of slots and full retention. |
+| Signed assembly | [TurnedGuard](../CRT/Algebraic/Observation/TurnedGuard.lean) `turnedLoss`, `turnedGuard`, `turnedProgram` give an actual uniform witness, including the radius and retention. |
+| Raw data | [PhaseReadout](../CRT/Algebraic/Observation/PhaseReadout.lean) `rayRead`, `weightError` and [PolarSurvey](../CRT/Algebraic/Observation/PolarSurvey.lean) `entries`, `surveyError` propagate raw pulse errors for arbitrary register outputs below the phase degree limit. |
+| Decision | [MonitorDecision](../CRT/Algebraic/Observation/MonitorDecision.lean) `buy`, `reject`, `resolution`, `measuredPass`, `measuredFail`. The measured tests require the stated observed distances, with no rank condition on the estimate. |
+| Conserved return | [KernelReturn](../CRT/Algebraic/Observation/KernelReturn.lean) `roundTrip` and [ReturnGain](../CRT/Algebraic/Observation/ReturnGain.lean) `graphResidual`, `eliminateBound`, `returnGain`. Identity pins for the quantitative bounds. The lower singular gain of the return residual is a premise. |
+
+**Paper results.** The guide derives the angular and moving-band estimates, exact adversarial inflation, the intermediate adapter calculation, fixed-wire infimum and attainment refinements, reduced-retention redesign, general elimination, shear purchase, limit tests and operation counts. The replay checks finite instances and runs seeded numerical stress tests. Optimization over every reduced-retention completion beyond the stated intervals remains open.
+
+**Reader.** In a scratch file under the pinned project, compare the signed robust cap with the rejection of any three-slot identity bank. Then give the measured certificate its two independent inputs, raw errors and observed distance. The code uses the full eight-input program.
+
+```lean
+import CRT.Algebraic.Observation.MonitorDecision
+import CRT.Algebraic.Observation.FullRetention
+import CRT.Algebraic.Observation.ConePrice
+
+open Incidence.Pure Incidence.Pure.Monitor
+open Incidence.ProjectiveProductPrograms
+
+#check conePrice
+#check fixedAll
+#check Decision.measuredPass
+#check Decision.measuredFail
+
+example : ∃ p : TupleProgram 8 2 Unit, polar 4 p = block 1 Decision.J 1 ∧
+    ∀ W, Near (polar 4 p) W (1/8) → Contract W Decision.J 4 5 1 (1/2) (89/32) :=
+  turnedProgram (quarterRotation 2) (by norm_num) (by decide) (by norm_num) (by norm_num)
+
+example {A D : Sq 4} {p : TupleProgram 8 3 Unit}
+    (e : polar 4 p = block A 1 D) :
+    ¬ Contract (polar 4 p) Decision.J 4 5 1 (1/2) 3 :=
+  fixedAll (n := 2) (by decide) e (by norm_num) (by norm_num) (by norm_num)
+
+example {p : TupleProgram 8 3 Unit} {y : (Fin 8 → ℂ) → Fin 9 → ℂ}
+    (h : Raw p y (1/512))
+    (obs : Near (block 1 Decision.J 1) (estimate 4 y) (1/16)) :
+    Contract (polar 4 p) Decision.J 4 5 1 (1/2) 3 :=
+  Decision.measuredPass (by decide) h obs
+```
+
 ## Variational prices
 
 [Proof, cost and design](../../docs/mathematics/incidence/probe-reconstruction.md#when-does-an-optimal-coupling-buy-a-program) · [Issue #452](https://github.com/barriecooper/computational-representation-theory/issues/452) · [Replay](../../docs/mathematics/incidence/variational-check.py)

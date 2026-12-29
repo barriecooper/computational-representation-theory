@@ -1,5 +1,7 @@
 # Evidence index
 
+[Near-silent directions](../mathematics/incidence/probe-reconstruction.md#which-near-silent-directions-are-safe) · [Proof map and reader](../../lean/statements/incidence.md#near-silent-directions) · Run `python3 -B docs/mathematics/incidence/quiet-check.py` with SymPy and NumPy. Exact controls check the sharp field error, low band, reduced dimension and nonnormal return. Seed 454 tests 72 complex banks and two noisy 397-reading surveys numerically.
+
 [Variational prices](../mathematics/incidence/probe-reconstruction.md#when-does-an-optimal-coupling-buy-a-program) · [Proof boundaries and examples](../../lean/statements/incidence.md#variational-prices) · Run `python3 -B docs/mathematics/incidence/variational-check.py` with SymPy and NumPy. Exact controls cover 1,074 indexed partial matchings, 24 tied graphs, transpose and averaging failures, monitor energies and six fixed-wire upgrades. The 48 seeded complex banks use numerical singular values.
 
 [Independent response caps](../mathematics/incidence/probe-reconstruction.md#where-does-instability-go-when-we-save-products) · [Proof boundaries](../../lean/statements/incidence.md#independent-response-caps) · Run `python3 -B docs/mathematics/incidence/redistribution.py`. Compare 138,864 matchings, nine identity prices and 42 signed prefix witnesses. The finite experiment reuses nine reference readings and checks 71 readings per candidate, with noise, clipping and aliasing controls. The ranking checks use fractions and the phase checks use floating point.

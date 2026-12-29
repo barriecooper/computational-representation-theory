@@ -44,6 +44,8 @@ fixes $S$ and satisfies $dx-dRx=P_{E_S}dx$. For any competing $s\in S$ the squar
 
 ## Moving planes
 
+[Near-silent directions](probe-reconstruction.md#which-near-silent-directions-are-safe) use the nested loss identity to charge a shrinking kernel, then give a separate trace test that does not require a uniform active gain.
+
 For $\dim S=k$, $\dim E_S=\mathop{\mathrm{rank}}\nolimits d-k+\dim(S\cap\ker d)$. With the same positive active lower bound $c$ on two restrictions,
 
 $$
