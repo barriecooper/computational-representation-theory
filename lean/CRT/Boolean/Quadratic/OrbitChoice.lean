@@ -142,8 +142,23 @@ structure Scale (C : Submodule F E → Submodule F E) (d : ℕ) : Prop where
   /-- Every closed dimension is a whole number of units. -/
   units : ∀ A, d ∣ finrank F (C A)
 
-namespace Scale
-variable {C : Submodule F E → Submodule F E} {d : ℕ} (law : Scale C d)
+/-- The part of a scale needed for shrinking. Allows unit rank and a
+fixed contracted subspace. -/
+structure Grade (C : Submodule F E → Submodule F E) (d : ℕ) : Prop where
+  /-- A positive rank step. -/
+  pos : 1 ≤ d
+  /-- Closing preserves binary sums. -/
+  join : ∀ A B, C (A ⊔ B) = C A ⊔ C B
+  /-- All closed ranks are integral in this unit. -/
+  units : ∀ A, d ∣ finrank F (C A)
+
+omit [FiniteDimensional F E] in
+/-- Forget the two-dimension deletion estimate. -/
+theorem Scale.grade {C : Submodule F E → Submodule F E} {d : ℕ} (law : Scale C d) :
+    Grade C d := ⟨le_trans (by decide : 1 ≤ 2) law.size, law.join, law.units⟩
+
+namespace Grade
+variable {C : Submodule F E → Submodule F E} {d : ℕ} (law : Grade C d)
 include law
 
 omit [FiniteDimensional F E] in
@@ -153,14 +168,17 @@ theorem mono (h : A ≤ P) : C A ≤ C P := by
   rw [sup_eq_right.mpr h] at this
   exact sup_eq_right.mp this.symm
 
-private def Enough (C : Submodule F E → Submodule F E) (d : ℕ)
-    (a b : I → E) (s : Finset I) (δ : ℕ) :=
-  ∀ t : Finset I, t ⊆ s → d*t.card ≤ finrank F (C (both a b t)) + d*δ
+/-- Subset condition with a fixed demand and allowance in rank units. -/
+def Enough (C : Submodule F E → Submodule F E) (d : ℕ)
+    (a b : I → E) (s : Finset I) (δ demand : ℕ) :=
+  ∀ t : Finset I, t ⊆ s → d*t.card + d*demand ≤ finrank F (C (both a b t)) + d*δ
 
-private theorem failed (h : Enough C d a b s δ)
-    (i : I) (e : ¬ Enough C d a (Function.update b i (a i)) s δ) :
+variable {demand : ℕ}
+
+private theorem failed (h : Enough C d a b s δ demand)
+    (i : I) (e : ¬ Enough C d a (Function.update b i (a i)) s δ demand) :
     ∃ u ⊆ s, i ∈ u ∧
-      finrank F (C (both a (Function.update b i (a i)) u)) + d*δ + d ≤ d*u.card := by
+      finrank F (C (both a (Function.update b i (a i)) u)) + d*δ + d ≤ d*u.card + d*demand := by
   unfold Enough at e
   push Not at e
   obtain ⟨u,j,k⟩ := e
@@ -173,21 +191,21 @@ private theorem failed (h : Enough C d a b s δ)
     exact k.not_ge ((h u j).trans (Nat.add_le_add_right (finrank_mono (law.mono sub)) _))
   obtain ⟨r,eq⟩ := law.units P
   change finrank F (C P) + d*δ < _ at k
-  rw [eq,← Nat.mul_add] at k
+  rw [eq,← Nat.mul_add,← Nat.mul_add] at k
   change finrank F (C P) + d*δ + d ≤ _
-  rw [eq,← Nat.mul_add,← Nat.mul_succ]
+  rw [eq,← Nat.mul_add,← Nat.mul_succ,← Nat.mul_add]
   exact Nat.mul_le_mul_left _ (Nat.lt_of_mul_lt_mul_left k)
 
 omit law [FiniteDimensional F E] [DecidableEq I] in
-private theorem flip (h : Enough C d a b s δ) : Enough C d b a s δ := by
+private theorem flip (h : Enough C d a b s δ demand) : Enough C d b a s δ demand := by
   intro u i
   rw [both,sup_comm,← both]; exact h u i
 
 -- Both failed subsets contain i. Adding the shrunk spans restores the
 -- full pair on the union, losing just i from the intersection.
-private theorem one (h : Enough C d a b s δ) {i} :
-    Enough C d a (Function.update b i (a i)) s δ ∨
-    Enough C d (Function.update a i (b i)) b s δ := by
+private theorem one (h : Enough C d a b s δ demand) {i} :
+    Enough C d a (Function.update b i (a i)) s δ demand ∨
+    Enough C d (Function.update a i (b i)) b s δ demand := by
   by_contra! no
   obtain ⟨u,j,n,p⟩ := law.failed h i no.1
   obtain ⟨v,k,m,q⟩ := law.failed (flip h) i (fun y => no.2 (flip y))
@@ -227,14 +245,15 @@ private theorem one (h : Enough C d a b s δ) {i} :
   simp only [Nat.mul_add,Nat.mul_one] at card
   change finrank F (C P) + _ + _ ≤ _ at p
   change finrank F (C Q) + _ + _ ≤ _ at q
-  have := law.size
+  have := law.pos
   omega
 
-private theorem choose (h : Enough C d a b s δ) :
+/-- Shrink pairs to representatives preserving the total target. -/
+theorem choose (h : Enough C d a b s δ demand) :
     ∃ f : I → E, (∀ i ∈ s, f i = a i ∨ f i = b i) ∧
-      d*s.card ≤ finrank F (C (rows f s)) + d*δ := by
+      d*s.card + d*demand ≤ finrank F (C (rows f s)) + d*δ := by
   suffices ∀ t : Finset I, t ⊆ s →
-      ∃ c d', Enough C d c d' s δ ∧ (∀ i ∈ t, c i = d' i ∧ (c i = a i ∨ c i = b i)) ∧
+      ∃ c d', Enough C d c d' s δ demand ∧ (∀ i ∈ t, c i = d' i ∧ (c i = a i ∨ c i = b i)) ∧
         ∀ i ∉ t, c i = a i ∧ d' i = b i by
     obtain ⟨c,d,r,k,_⟩ := this s le_rfl
     have e : rows d s ≤ rows c s := row_le.mpr fun i m => by
@@ -272,6 +291,15 @@ private theorem choose (h : Enough C d a b s δ) :
     rw [Function.update_of_ne hj.1]
     exact w j hj.2
 
+end Grade
+
+namespace Scale
+
+omit [FiniteDimensional F E] in
+/-- Scale monotonicity from preservation of joins. -/
+theorem mono {C : Submodule F E → Submodule F E} {d : ℕ} (law : Scale C d)
+    (h : A ≤ P) : C A ≤ C P := law.grade.mono h
+
 end Scale
 
 /-- A turn satisfying the irreducible quadratic supplies units of two. -/
@@ -285,7 +313,7 @@ theorem binary (rot : ∀ x, J (J x) = x + J x) : Scale (hull J) 2 := by
 theorem selectReserve (rot : ∀ x, J (J x) = x + J x) (h : Reserve J a b s δ) :
     ∃ f : I → E, (∀ i ∈ s, f i = a i ∨ f i = b i) ∧
       2*s.card ≤ finrank F (hull J (rows f s)) + 2*δ :=
-  (binary rot).choose (a := a) (b := b) (s := s) (δ := δ) h
+  by simpa using (binary rot).grade.choose (a := a) (b := b) (s := s) (δ := δ) (demand := 0) (by simpa [Grade.Enough,Reserve] using h)
 
 /-- With no shortage, the representatives and their turns are independent. -/
 theorem select (rot : ∀ x, J (J x) = x + J x) (h : Room J a b s) :
@@ -316,7 +344,8 @@ theorem rowBound {I E : Type} [AddCommGroup E] [Module F E] [FiniteDimensional F
     omega
 
 omit [DecidableEq I] in
-private theorem pairBound (a b : I → E) (s : Finset I) :
+/-- Two binary rows per occurrence give the deletion estimate. -/
+theorem pairBound (a b : I → E) (s : Finset I) :
     finrank F (both a b s) ≤ 2*s.card := by
   have h := finrank_sup_add_finrank_inf_eq (rows a s) (rows b s)
   unfold both
@@ -339,8 +368,9 @@ theorem Scale.spanning {C : Submodule F E → Submodule F E} {d : ℕ}
   let δ := s.card - k
   have bal : d*s.card = finrank F E + d*δ := by
     rw [ev,← Nat.mul_add,Nat.add_sub_of_le ks]
-  have reserve : Scale.Enough C d a b s δ := by
+  have reserve : Grade.Enough C d a b s δ 0 := by
     intro t sub
+    rw [Nat.mul_zero,add_zero]
     have e : both a b s ≤ C (both a b t) ⊔ both a b (s \ t) := by
       apply both_le.mpr
       intro i hi
@@ -359,7 +389,7 @@ theorem Scale.spanning {C : Submodule F E → Submodule F E} {d : ℕ}
     rw [Nat.mul_sub] at q'
     have := Nat.mul_le_mul_left d (Finset.card_le_card sub)
     omega
-  obtain ⟨r,c,t⟩ := law.choose reserve
+  obtain ⟨r,c,t⟩ := law.grade.choose reserve
   refine ⟨r,c,eq_top_of_finrank_eq ?_⟩
   have := (C (rows r s)).finrank_le
   omega

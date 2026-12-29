@@ -2,9 +2,11 @@
 
 ## Current priority
 
-Following [acceptance of #461](https://github.com/barriecooper/computational-representation-theory/issues/460#issuecomment-8185698473), [Issue #462](https://github.com/barriecooper/computational-representation-theory/issues/462) studies [cubic pencils](docs/mathematics/boolean-sat/quadratic-sharing.md#how-much-does-a-cubic-pencil-cost). On 24 pins every ordered circuit uses at least 16 ANDs and the best parallel cost is 18. The proposed next test is whether different prescriptions on the same trace can rule out eight gates on 12 pins. Other strands remain inactive.
+Following [acceptance of #463](https://github.com/barriecooper/computational-representation-theory/issues/462#issuecomment-8187192177), [Issue #464](https://github.com/barriecooper/computational-representation-theory/issues/464) uses [simultaneous restrictions](docs/mathematics/boolean-sat/quadratic-sharing.md#why-two-cubic-columns-need-nine-ands) to settle two cubic columns at nine shared ANDs. The proposed next question is whether the common directions missed by a suffix still give useful information when some gates lose fewer than two dimensions. Other strands remain inactive.
 
 ## Recent results
+
+Following [acceptance of #461](https://github.com/barriecooper/computational-representation-theory/issues/460#issuecomment-8185698473), [Issue #462](https://github.com/barriecooper/computational-representation-theory/issues/462) studies [cubic pencils](docs/mathematics/boolean-sat/quadratic-sharing.md#how-much-does-a-cubic-pencil-cost). On 24 pins every ordered circuit uses at least 16 ANDs and the best parallel cost is 18.
 
 Following [acceptance of #459](https://github.com/barriecooper/computational-representation-theory/issues/458#issuecomment-8184585341), [Issue #460](https://github.com/barriecooper/computational-representation-theory/issues/460) tests nonlinear sharing at a small dimension deficit. [Three ANDs per column](docs/mathematics/boolean-sat/quadratic-sharing.md#can-nonlinear-sharing-beat-three-ands-per-column) is exact at every width.
 

@@ -469,6 +469,13 @@ public import CRT.Boolean.Quadratic.CubicOrbit
 public import CRT.Boolean.Quadratic.CubicPrice
 public import CRT.Boolean.Quadratic.PolarOverlap
 public import CRT.Boolean.Quadratic.TripleDecision
+public import CRT.Boolean.Quadratic.CubicCompatibility
+public import CRT.Boolean.Quadratic.CommonTail
+public import CRT.Boolean.Quadratic.AxisColour
+public import CRT.Boolean.Quadratic.ActivePlanes
+public import CRT.Boolean.Quadratic.StrictSlice
+public import CRT.Boolean.Quadratic.FourGateBound
+public import CRT.Boolean.Quadratic.CubicDecision
 public import CRT.Boolean.Quadratic.TurnChain
 public import CRT.Boolean.Quadratic.FibreRows
 public import CRT.Boolean.Quadratic.PencilFibre

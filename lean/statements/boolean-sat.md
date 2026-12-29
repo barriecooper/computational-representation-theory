@@ -26,11 +26,31 @@ example {V W : Type} [AddCommGroup V] [Module F V] [AddCommGroup W] [Module F W]
 
 [Argument and circuit masks](../../docs/mathematics/boolean-sat/quadratic-sharing.md#how-much-does-a-cubic-pencil-cost) · [Issue #462](https://github.com/barriecooper/computational-representation-theory/issues/462) · [Independent replay](../../docs/mathematics/boolean-sat/cubic-check.py)
 
-Start with `Triples.benchmark`. Its lower bound quantifies over every exact shared AND count for the two outputs on the original 24 pins. Its witnesses use 18 gates. The parallel optimum is exact. For unrestricted gates the costs 16 and 17 are undecided.
+[Two-column argument](../../docs/mathematics/boolean-sat/quadratic-sharing.md#why-two-cubic-columns-need-nine-ands) · [Issue #464](https://github.com/barriecooper/computational-representation-theory/issues/464)
+
+Start with `Triples.circuitTwo` for the exact minimum of nine shared ANDs on twelve pins. The lower bound uses the same suffix across a family of affine slices. The upper bound is the existing parallel bank.
+
+For four columns see `Triples.benchmark`. Its lower bound quantifies over every exact shared AND count for the two outputs on the original 24 pins. Its witnesses use 18 gates. The parallel optimum is exact. For unrestricted gates the costs 16 and 17 are undecided.
 
 ```lean
-import CRT.Boolean.Quadratic.TripleDecision
+import CRT.Boolean.Quadratic.CubicDecision
+import CRT.Boolean.Quadratic.CubicCompatibility
 open Incidence.BooleanQuadratic Incidence.BooleanQuadratic.Pairs
+
+#check indexedPrescriptions
+#check Cubic.extension
+#check Cubic.exhaustion
+#check Cubic.simultaneous
+#check Tail.obstruction
+#check Axial.strictTests
+#check fourGateBound
+#check Triples.twoColumns
+
+example : IsLeast {s | XAG.Realizes false (Triples.outputs 2) s} 9 :=
+  Triples.circuitTwo
+
+example : ¬ XAG.Realizes false (Triples.outputs 2) 8 :=
+  fun h => (by decide : ¬ 9 ≤ 8) (Triples.circuitTwo.2 h)
 
 #check Orbit.Scale.spanning
 #check PolarTurn.chainPrice
@@ -55,7 +75,13 @@ example : IsLeast {s | XAG.Realizes false (Triples.outputs 1) s} 5 :=
 
 | Step | Checked source in `Incidence.BooleanQuadratic.Pairs` |
 | --- | --- |
-| Fix representatives, then pin | [FibreRows](../CRT/Boolean/Quadratic/FibreRows.lean) `prescriptions`, `Orbit.Scale.clear` handle arbitrary ordered stores with no common silent direction. |
+| Exact decision | [CubicDecision](../CRT/Boolean/Quadratic/CubicDecision.lean) `Triples.extra`, `twoColumns`, `circuitTwo` connect all ordered histories to the original pins. |
+| General exclusion | [FourGateBound](../CRT/Boolean/Quadratic/FourGateBound.lean) `fourGateBound` uses the [prefix split](../CRT/Boolean/Quadratic/PrefixSplit.lean), [short case](../CRT/Boolean/Quadratic/ShortPrice.lean) and [last gate](../CRT/Boolean/Quadratic/PairFrontier.lean). |
+| Common suffix | [GridRows](../CRT/Boolean/Quadratic/GridRows.lean) `Grid.presentThree` and [CommonTail](../CRT/Boolean/Quadratic/CommonTail.lean) `Tail.obstruction` compare translates in the same window using [TailLift](../CRT/Boolean/Quadratic/TailLift.lean) `advance`. |
+| Active pairs | [AxisColour](../CRT/Boolean/Quadratic/AxisColour.lean) `Axial.colour`, `omitMissing` and [ActivePlanes](../CRT/Boolean/Quadratic/ActivePlanes.lean) `classify`, `tests` apply `Orbit.Grade.choose` in units of one. |
+| Scalar losses | [StrictSlice](../CRT/Boolean/Quadratic/StrictSlice.lean) `Axial.strictLoss`, `strictTests` exhibit one slice with three strict price losses relative to the codimension bound. |
+| Equality and extension | [CubicCompatibility](../CRT/Boolean/Quadratic/CubicCompatibility.lean) `Cubic.extension`, `exhaustion`, `simultaneous` address raw choices and actual pins separately from the decision. |
+| Fix representatives, then pin | [FibreRows](../CRT/Boolean/Quadratic/FibreRows.lean) `indexedPrescriptions`, `prescriptions`, `Orbit.Scale.clear` handle arbitrary ordered stores with no common silent direction. |
 | Select one row per pair | [OrbitChoice](../CRT/Boolean/Quadratic/OrbitChoice.lean) `Orbit.Scale.spanning` needs an extensive sum-preserving enlargement with integral rank units of size at least two. [CubicOrbit](../CRT/Boolean/Quadratic/CubicOrbit.lean) `Cubic.scale` supplies units of three. |
 | Count the overlap | [PolarOverlap](../CRT/Boolean/Quadratic/PolarOverlap.lean) `PolarTurn.overlap`, `disjoint`, `count`, `half` separate image intersection from the cubic recurrence. |
 | Longer chains | [TurnChain](../CRT/Boolean/Quadratic/TurnChain.lean) `gain`, `chainBound`, `chainPrice` use successive row spans. The price needs both `Returns` and `Scale`. The general irreducible-polynomial specialization is on paper. |
