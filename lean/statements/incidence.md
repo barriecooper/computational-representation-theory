@@ -1124,6 +1124,50 @@ python3 docs/mathematics/incidence/robust-check.py
 
 Expect `(111, 666, true, true)`. The arithmetic checks the two dual totals. The imported proofs supply the bounds and attainability.
 
+## Pricing the entire cone
+
+[Issue #456](https://github.com/barriecooper/computational-representation-theory/issues/456) · [Proof and decisions](../../docs/mathematics/incidence/probe-reconstruction.md#can-redesign-replace-tighter-calibration) · [Independent checks](../../docs/mathematics/incidence/guard-check.py)
+
+Start at `Incidence.Pure.Monitor.threeSlot`. The quantifier over programs is implicit. Supply the polar identity, then a purported all-field contract, to derive a contradiction.
+
+| Checked step | Source and hypotheses |
+| --- | --- |
+| Scalar separation | [ConeDual](../CRT/Algebraic/Observation/ConeDual.lean) `Guard.multiplier` assumes two continuous homogeneous forms with the pair rotation law and a strict negative constraint value. `form` supplies squared linear readings minus a squared-norm charge. |
+| Dual test | [DualLift](../CRT/Algebraic/Observation/DualLift.lean) `dualLift` solves the regularized system for a dominated reading with two positive weights on a finite real inner product space. |
+| One nonzero kernel vector | [KernelPartner](../CRT/Algebraic/Observation/KernelPartner.lean) `Partner.range`, `tilted`, `partnerEq` and `partnerSq` retain the error pairings. [PartnerPrice](../CRT/Algebraic/Observation/PartnerPrice.lean) `price` bounds the joint budget. [GuardGap](../CRT/Algebraic/Observation/GuardGap.lean) `gap` checks the five rational intervals. |
+| Installed complex metric | [WirePartner](../CRT/Algebraic/Observation/WirePartner.lean) `reflect_norm`, `costly_sq`, `wirePartner` on [Wires](../CRT/Algebraic/Observation/WireTrace.lean). The rotation commutes with conjugation and both pure blocks have transpose symmetry. |
+| Exact field reduction | [FieldCone](../CRT/Algebraic/Observation/FieldCone.lean) `moveToCut` constructs a field for each test. `fieldIff` uses rank room and nonnegative error at most the cutoff with [Near and Contract](../CRT/Algebraic/Observation/PolarCut.lean). |
+| Any saving program | [FixedGap](../CRT/Algebraic/Observation/FixedGap.lean) `fixedGap`, `threeSlot` use [ofProgram](../CRT/Algebraic/Observation/PureCaps.lean) and the [quarter turn](../CRT/Algebraic/Observation/MonitorEnergy.lean). Retention need not be inferred to reject. |
+| Separate sensor choice | [WitnessGuard](../CRT/Algebraic/Observation/WitnessGuard.lean) `sample`, `witnessCertificate`, `witnessSafe`, `witnessMiss` on explicit finite edits of the formula from [Minimal](../CRT/Algebraic/Deformation/Results/Minimal.lean). The safe result consumes a scalar drift bound. |
+
+The zero-slack dual boundary without strict feasibility, sharp price within the equal-correction family, extra retention test by singular values, identification of the three selected slots with the edited formula, rectangular drift reduction, application costs and tighter numerical enclosure are outside these Lean statements. No synthesis optimum is asserted. Save this block as a scratch file and run `scripts/lean-dev exec lake env lean /tmp/reader456.lean` if using that path.
+
+```lean
+import CRT.Algebraic.Observation.FixedGap
+import CRT.Algebraic.Observation.WitnessGuard
+
+open Incidence.Pure Incidence.Pure.Monitor Incidence.ProjectiveProductPrograms
+open Incidence.ProductWitnessTangent
+
+#check Incidence.Guard.multiplier
+#check Incidence.Guard.Partner.price
+#check fieldIff
+#check fixedGap
+#check witnessCertificate
+
+example {p : TupleProgram 8 3 Unit} {A D : Sq 4} (h : polar 4 p = block A 1 D)
+    (ok : ∀ W, Near (polar 4 p) W (1/8) → Contract W (quarter 2) 2 5 1 (1/2) 3) :
+    False := threeSlot h ok
+
+example (u v w : ℂ) (unit : slotMass u v w = 1) (obs : ℝ)
+    (e : Real.sqrt (readMass 1 2 u v w) ≤ obs + 1/40) (q : obs ≤ 1/10) :
+    ‖u‖^2 ≤ 1/8 := by
+  have h := witnessSafe u v w obs (by simpa [unit] using e) (by simpa [unit] using q)
+  rwa [unit] at h
+
+#check witnessMiss
+```
+
 ## Near-silent directions
 
 [Derivation and accounts](../../docs/mathematics/incidence/probe-reconstruction.md#which-near-silent-directions-are-safe) · [Issue #454](https://github.com/barriecooper/computational-representation-theory/issues/454) · [Independent controls](../../docs/mathematics/incidence/quiet-check.py)

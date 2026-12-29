@@ -1,5 +1,7 @@
 # Evidence index
 
+[Fixed-pin guard](../mathematics/incidence/probe-reconstruction.md#can-redesign-replace-tighter-calibration) · [Lean results and reader](../../lean/statements/incidence.md#pricing-the-entire-cone) · Run `python3 -B docs/mathematics/incidence/guard-check.py` with SymPy for the five intervals, opposite phases, boundary controls and rational damage enclosure. Add `--search` with NumPy and SciPy for five local rival searches and the sensor prediction check.
+
 [Near-silent directions](../mathematics/incidence/probe-reconstruction.md#which-near-silent-directions-are-safe) · [Proof map and reader](../../lean/statements/incidence.md#near-silent-directions) · Run `python3 -B docs/mathematics/incidence/quiet-check.py` with SymPy and NumPy. Exact controls check the sharp field error, low band, reduced dimension and nonnormal return. Seed 454 tests 72 complex banks and two noisy 397-reading surveys numerically.
 
 [Variational prices](../mathematics/incidence/probe-reconstruction.md#when-does-an-optimal-coupling-buy-a-program) · [Proof boundaries and examples](../../lean/statements/incidence.md#variational-prices) · Run `python3 -B docs/mathematics/incidence/variational-check.py` with SymPy and NumPy. Exact controls cover 1,074 indexed partial matchings, 24 tied graphs, transpose and averaging failures, monitor energies and six fixed-wire upgrades. The 48 seeded complex banks use numerical singular values.

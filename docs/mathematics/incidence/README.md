@@ -2,6 +2,8 @@
 
 This topic studies typed constraints, how their solutions combine and when a specified solution extends. The [shared square in the introduction](../introduction.md#what-must-agree-when-computations-meet) gives the concrete gluing example.
 
+[Can redesign replace tighter calibration?](probe-reconstruction.md#can-redesign-replace-tighter-calibration) Follow the obstruction from one kernel vector to every three-product completion. Test the certificate on a different sensor choice.
+
 [Which near-silent directions are safe?](probe-reconstruction.md#which-near-silent-directions-are-safe) Compare a selected plane, a spectral band and every small response. Test a four-wire purchase from noisy measurements.
 
 [When does an optimal coupling buy a program?](probe-reconstruction.md#when-does-an-optimal-coupling-buy-a-program) Pair singular directions to price every Schatten norm. Test whether an inexpensive plane can be the kernel of a bank on the available wires.

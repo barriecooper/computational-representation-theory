@@ -2,7 +2,7 @@
 
 ## Current priority
 
-After [acceptance of #453](https://github.com/barriecooper/computational-representation-theory/issues/452#issuecomment-8169570342), [Issue #454](https://github.com/barriecooper/computational-representation-theory/issues/454) investigates [near-silent directions](docs/mathematics/incidence/probe-reconstruction.md#which-near-silent-directions-are-safe) under a retained dimension requirement and imperfect calibration. Other strands remain inactive.
+After [acceptance of #455](https://github.com/barriecooper/computational-representation-theory/issues/454#issuecomment-8176402557), [Issue #456](https://github.com/barriecooper/computational-representation-theory/issues/456) tests [redesign against calibration](docs/mathematics/incidence/probe-reconstruction.md#can-redesign-replace-tighter-calibration). A saved product forces an unsafe direction at the fixed-pin benchmark. The same cone certificate selects two readings of a marked minimum witness. Pending review, the recommendation is to rotate to the [independent comparator](https://github.com/barriecooper/computational-representation-theory/issues/447#issuecomment-8176413129). Other strands remain inactive.
 
 ## Recent results
 
