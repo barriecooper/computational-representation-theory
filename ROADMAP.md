@@ -2,9 +2,11 @@
 
 ## Current priority
 
-Following [acceptance of #463](https://github.com/barriecooper/computational-representation-theory/issues/462#issuecomment-8187192177), [Issue #464](https://github.com/barriecooper/computational-representation-theory/issues/464) uses [simultaneous restrictions](docs/mathematics/boolean-sat/quadratic-sharing.md#why-two-cubic-columns-need-nine-ands) to settle two cubic columns at nine shared ANDs. The proposed next question is whether the common directions missed by a suffix still give useful information when some gates lose fewer than two dimensions. Other strands remain inactive.
+[Issue #466](https://github.com/barriecooper/computational-representation-theory/issues/466) assesses the integrated library at the [accepted #465 merge](https://github.com/barriecooper/computational-representation-theory/issues/464#issuecomment-8194693302). The [release assessment](docs/evidence/2026-12-29-release-assessment.md) recommends repairing source links and rendered mathematics before a release decision. The researcher retains that decision.
 
 ## Recent results
+
+Following [acceptance of #463](https://github.com/barriecooper/computational-representation-theory/issues/462#issuecomment-8187192177), [Issue #464](https://github.com/barriecooper/computational-representation-theory/issues/464) uses [simultaneous restrictions](docs/mathematics/boolean-sat/quadratic-sharing.md#why-two-cubic-columns-need-nine-ands) to settle two cubic columns at nine shared ANDs. The parked question is whether common directions missed by a suffix still give useful information when some gates lose fewer than two dimensions.
 
 Following [acceptance of #461](https://github.com/barriecooper/computational-representation-theory/issues/460#issuecomment-8185698473), [Issue #462](https://github.com/barriecooper/computational-representation-theory/issues/462) studies [cubic pencils](docs/mathematics/boolean-sat/quadratic-sharing.md#how-much-does-a-cubic-pencil-cost). On 24 pins every ordered circuit uses at least 16 ANDs and the best parallel cost is 18.
 
