@@ -86,6 +86,27 @@ theorem isometry {H : ℕ → S → ℝ} (h : p.Predictable H) (d : ℕ) :
         rw [ih]
         simp only [z,mul_zero,add_zero,avg,sum_range_succ,mul_add,sum_add_distrib]
 
+/-- The predictable bracket uses a conditional second moment on the
+old cell. It gives the same expectation against every predictable
+squared stake, even when the realized square varies within that cell. -/
+theorem conditionalVariation {H : ℕ → S → ℝ} (h : p.Predictable H) (d : ℕ) :
+    μ.avg (fun x => (p.integral H d x)^2) =
+    μ.avg (fun x => ∑ k ∈ range d, (H k x)^2 *
+      μ.mean (p.obs k) (fun y => (p.diff k y)^2) x) := by
+  rw [p.isometry h]
+  simp only [avg,mul_sum]
+  rw [sum_comm,sum_comm (s := univ)]
+  apply sum_congr rfl
+  intro k _
+  have z := (μ.project (p.obs k) (fun y => (p.diff k y)^2)).normal
+    (fun x => (H k x)^2) (fun x y e => congrArg (· ^ 2) (h k x y e))
+  apply sub_eq_zero.mp
+  rw [← sum_sub_distrib,← z]
+  apply sum_congr rfl
+  intro x _
+  simp only [Pi.sub_apply]
+  ring
+
 /-- Unit stake precisely while the next answer will be requested. -/
 def live (τ : S → ℕ) (k : ℕ) (x : S) : ℝ := if k < τ x then 1 else 0
 
