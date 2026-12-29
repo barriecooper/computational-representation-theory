@@ -22,6 +22,47 @@ example {V W : Type} [AddCommGroup V] [Module F V] [AddCommGroup W] [Module F W]
 
 [Chronological defect and cancellation](../../docs/mathematics/boolean-sat/chronological-defect.md) · [Common replacement criterion](../CRT/Boolean/Quadratic/Anchor.lean)
 
+## Cubic pencils on binary pins
+
+[Argument and circuit masks](../../docs/mathematics/boolean-sat/quadratic-sharing.md#how-much-does-a-cubic-pencil-cost) · [Issue #462](https://github.com/barriecooper/computational-representation-theory/issues/462) · [Independent replay](../../docs/mathematics/boolean-sat/cubic-check.py)
+
+Start with `Triples.benchmark`. Its lower bound quantifies over every exact shared AND count for the two outputs on the original 24 pins. Its witnesses use 18 gates. The parallel optimum is exact. For unrestricted gates the costs 16 and 17 are undecided.
+
+```lean
+import CRT.Boolean.Quadratic.TripleDecision
+open Incidence.BooleanQuadratic Incidence.BooleanQuadratic.Pairs
+
+#check Orbit.Scale.spanning
+#check PolarTurn.chainPrice
+#check Cubic.price
+#check Triples.interval
+
+example {s : ℕ} (h : XAG.Realizes false (Triples.outputs 4) s) : 16 ≤ s :=
+  Triples.benchmark.1 s h
+
+example : ¬ XAG.Realizes false (Triples.outputs 4) 14 := by
+  intro h
+  exact (by decide : ¬ 16 ≤ 14) (Triples.benchmark.1 14 h)
+
+example : XAG.Realizes false (Triples.outputs 4) 18 := Triples.benchmark.2.1
+
+example : IsLeast {s | XAG.Realizes true (Triples.outputs 4) s} 18 :=
+  Triples.benchmark.2.2
+
+example : IsLeast {s | XAG.Realizes false (Triples.outputs 1) s} 5 :=
+  ⟨(Triples.interval 1).2.1, (Triples.interval 1).2.2⟩
+```
+
+| Step | Checked source in `Incidence.BooleanQuadratic.Pairs` |
+| --- | --- |
+| Fix representatives, then pin | [FibreRows](../CRT/Boolean/Quadratic/FibreRows.lean) `prescriptions`, `Orbit.Scale.clear` handle arbitrary ordered stores with no common silent direction. |
+| Select one row per pair | [OrbitChoice](../CRT/Boolean/Quadratic/OrbitChoice.lean) `Orbit.Scale.spanning` needs an extensive sum-preserving enlargement with integral rank units of size at least two. [CubicOrbit](../CRT/Boolean/Quadratic/CubicOrbit.lean) `Cubic.scale` supplies units of three. |
+| Count the overlap | [PolarOverlap](../CRT/Boolean/Quadratic/PolarOverlap.lean) `PolarTurn.overlap`, `disjoint`, `count`, `half` separate image intersection from the cubic recurrence. |
+| Longer chains | [TurnChain](../CRT/Boolean/Quadratic/TurnChain.lean) `gain`, `chainBound`, `chainPrice` use successive row spans. The price needs both `Returns` and `Scale`. The general irreducible-polynomial specialization is on paper. |
+| Cubic price | [CubicPrice](../CRT/Boolean/Quadratic/CubicPrice.lean) `Cubic.returns`, `third`, `price` need the cubic identity, linked polar maps and injectivity of the first form. |
+| Construction | [CubicBank](../CRT/Boolean/Quadratic/CubicBank.lean) `Triples.recipe` proves the shared and separate bank identities for arbitrary linear observations, using the [common-part formula](../CRT/Boolean/Quadratic/PairCost.lean). |
+| Actual circuits | [TripleDecision](../CRT/Boolean/Quadratic/TripleDecision.lean) `Triples.relation`, `link`, `faithful`, `prices`, `interval`, `benchmark` discharge all hypotheses and apply [XAG.exact_iff](../CRT/Boolean/Quadratic/XAG.lean) on the specified pins. |
+
 ## The exact column price
 
 [Proof and cost model](../../docs/mathematics/boolean-sat/quadratic-sharing.md#can-nonlinear-sharing-beat-three-ands-per-column) · [Issue #460](https://github.com/barriecooper/computational-representation-theory/issues/460) · [Independent controls](../../docs/mathematics/boolean-sat/pencil-check.py)

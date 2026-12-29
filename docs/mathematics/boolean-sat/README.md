@@ -1,5 +1,7 @@
 # Boolean circuits and bounded-interface SAT
 
+[Cubic pencils](quadratic-sharing.md#how-much-does-a-cubic-pencil-cost) Count directions shared by the polar images and compare the resulting lower bound with a circuit that mixes two blocks.
+
 [Three ANDs per column](quadratic-sharing.md#can-nonlinear-sharing-beat-three-ands-per-column) Choose a fibre through an arbitrary ordered circuit. Count the two polar images to exclude every cheaper realization.
 
 [Why nine ANDs?](quadratic-sharing.md#why-do-three-columns-require-nine-ands) An independent slice rules out every eight-gate implementation of a twelve-bit pair, even when nonlinear wires cancel at readout.
