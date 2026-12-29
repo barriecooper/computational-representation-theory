@@ -274,7 +274,8 @@ private theorem choose (h : Enough C d a b s δ) :
 
 end Scale
 
-private theorem binary (rot : ∀ x, J (J x) = x + J x) : Scale (hull J) 2 := by
+/-- A turn satisfying the irreducible quadratic supplies units of two. -/
+theorem binary (rot : ∀ x, J (J x) = x + J x) : Scale (hull J) 2 := by
   refine ⟨le_rfl,inside J,fun A B => ?_,fun A => ?_⟩
   · simp only [hull,Submodule.map_sup]
     ac_rfl

@@ -158,6 +158,19 @@ theorem prescriptions {m : ℕ} {S : Space V} (p : Trace false m S)
       map_add,affine_of_linear,const_pol,add_zero]
   exact row_le.mpr fun i h => (mem_dualAnnihilator _).mpr (r i h)
 
+/-- Apply an integral closure law to a jointly essential store. The
+chosen slice clears the store and its annihilator has full closure. -/
+theorem Orbit.Scale.clear {C : Submodule F (Dual F V) → Submodule F (Dual F V)} {d : ℕ}
+    (law : Scale C d) {m : ℕ} {S : Space V} (p : Trace false m S)
+    (sees : ∀ u : V, (∀ f, pol f ∈ S → ∀ v, pol f u v = 0) → u = 0) :
+    ∃ (U : Submodule F V) (x : V), finrank F V ≤ finrank F U + m ∧
+      Cleared S U x ∧ C U.dualAnnihilator = ⊤ := by
+  classical
+  obtain ⟨s,all,pin⟩ := prescriptions p sees
+  obtain ⟨c,choice,spans⟩ := law.spanning all
+  obtain ⟨U,x,n,k,sub⟩ := pin c choice
+  exact ⟨U,x,n,k,top_unique (spans ▸ law.mono sub)⟩
+
 /-- Any jointly essential store has a clearing slice whose annihilator
 and its turn span the dual. There is no independence assumption on gates,
 nor any degree restriction on the readouts defining the store. -/
@@ -166,12 +179,6 @@ theorem prescribed {m : ℕ} {S : Space V} (p : Trace false m S)
     (sees : ∀ u : V, (∀ f, pol f ∈ S → ∀ v, pol f u v = 0) → u = 0) :
     ∃ (U : Submodule F V) (x : V), finrank F V ≤ finrank F U + m ∧
       Cleared S U x ∧ hull J U.dualAnnihilator = ⊤ := by
-  classical
-  obtain ⟨s,all,pin⟩ := prescriptions p sees
-  obtain ⟨c,choice,spans⟩ := spanning rot all
-  obtain ⟨U,x,n,k,sub⟩ := pin c choice
-  refine ⟨U,x,n,k,?_⟩
-  exact top_unique (spans ▸ (show hull J (rows c s) ≤ hull J U.dualAnnihilator from
-    sup_le_sup sub (map_mono sub)))
+  exact (Orbit.binary rot).clear p sees
 
 end Incidence.BooleanQuadratic.Pairs

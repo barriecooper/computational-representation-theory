@@ -130,10 +130,6 @@ theorem prescribed {V : Type} [AddCommGroup V] [Module F V] [FiniteDimensional F
     (sees : ∀ u : V, (∀ f, pol f ∈ S → ∀ v, pol f u v = 0) → u = 0) :
     ∃ (U : Submodule F V) (x : V), finrank F V ≤ finrank F U + m ∧
       Cleared S U x ∧ closure K U.dualAnnihilator = ⊤ := by
-  classical
-  obtain ⟨s,all,pin⟩ := prescriptions p sees
-  obtain ⟨c,choice,spans⟩ := (scale r).spanning all
-  obtain ⟨U,x,n,k,sub⟩ := pin c choice
-  exact ⟨U,x,n,k,top_unique (spans ▸ (scale r).mono sub)⟩
+  exact (scale r).clear p sees
 
 end Incidence.BooleanQuadratic.Pairs.Cubic
