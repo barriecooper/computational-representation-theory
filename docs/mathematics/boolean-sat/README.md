@@ -1,5 +1,7 @@
 # Boolean circuits and bounded-interface SAT
 
+[Why nine ANDs?](quadratic-sharing.md#why-do-three-columns-require-nine-ands) An independent slice rules out every eight-gate implementation of a twelve-bit pair, even when nonlinear wires cancel at readout.
+
 [Quadratic pairs](quadratic-sharing.md#when-can-a-pair-save-a-product) compares scalar prices, protected substitutions and locally replaceable products.
 
 [Six versus seven](quadratic-sharing.md#do-quadratic-outputs-always-admit-an-optimal-one-layer-circuit) gives the conventional circuits and source assessment.

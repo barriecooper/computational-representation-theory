@@ -2,9 +2,11 @@
 
 ## Current priority
 
-After [acceptance of #455](https://github.com/barriecooper/computational-representation-theory/issues/454#issuecomment-8176402557), [Issue #456](https://github.com/barriecooper/computational-representation-theory/issues/456) tests [redesign against calibration](docs/mathematics/incidence/probe-reconstruction.md#can-redesign-replace-tighter-calibration). A saved product forces an unsafe direction at the fixed-pin benchmark. The same cone certificate selects two readings of a marked minimum witness. Pending review, the recommendation is to rotate to the [independent comparator](https://github.com/barriecooper/computational-representation-theory/issues/447#issuecomment-8176413129). Other strands remain inactive.
+Following [acceptance of #457](https://github.com/barriecooper/computational-representation-theory/issues/456#issuecomment-8177783786), [Issue #458](https://github.com/barriecooper/computational-representation-theory/issues/458) returns to the [independent Boolean comparison](docs/mathematics/boolean-sat/quadratic-sharing.md#why-do-three-columns-require-nine-ands). Three columns require nine ANDs. Four columns leave eleven versus twelve. Other strands remain inactive.
 
 ## Recent results
+
+[Redesign against calibration](docs/mathematics/incidence/probe-reconstruction.md#can-redesign-replace-tighter-calibration) forces an unsafe direction at the fixed-pin benchmark. The same cone certificate selects two readings of a marked minimum witness.
 
 [Variational prices](docs/mathematics/incidence/probe-reconstruction.md#when-does-an-optimal-coupling-buy-a-program) give the sharp rectangular Schatten law. A coupling that reaches the relaxed optimum need not lift to the specified kernel.
 

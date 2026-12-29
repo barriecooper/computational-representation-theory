@@ -56,7 +56,7 @@ def trial():
 
 
 def selection():
-    # Four raw pairs in two columns. Only some choices retain all directions.
+    # Compare two pairings of eight raw rows in two columns.
     choices = list(product(*[(i, i+1) for i in (0, 2, 4, 6)]))
     good = 0
     for fixed in choices:
@@ -117,8 +117,24 @@ def boundaries():
     print("1024 quartic cancellations, one missing direction, full six-bit tuple")
 
 
+def alignment():
+    # Each balanced phase is a spare bit plus three disjoint products.
+    def phase(t):
+        return (t & 1) ^ parity((t >> 1) & (t >> 2) & 0b10101)
+
+    pairs = [(phase(x), phase(x >> 7)) for x in range(1 << 14)]
+    for offset in (0, 1):
+        value = sum((-1)**(a*b ^ offset*a) for a, b in pairs)
+        assert abs(value) == len(pairs)//2
+        old = [sum((-1)**((offset ^ i)*a ^ j*b) for a, b in pairs)
+               for i, j in product(range(2), repeat=2)]
+        assert [i for i, n in enumerate(old) if 2*abs(n) >= abs(value)] == [2*offset]
+    print("disjoint half-correlation branches on 16384 rows")
+
+
 if __name__ == "__main__":
     trial()
     selection()
     cells()
     boundaries()
+    alignment()
