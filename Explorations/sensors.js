@@ -70,14 +70,15 @@
     get("hint").textContent = single ? "Choose a key for a fresh one-read plan. The other answers stay hidden." :
       scan ? "Read all six coin signs. The noise key stays closed." :
       ticket ? "Keep the fine package. This ticket reads nothing." :
-      fine || plan === "none" ? "No package bought." : "Only the supplied product can be read.";
+      plan === "none" ? "No package bought." : "Only the supplied product can be read.";
     const answer = scan ? values.reduce((x, y) => x * y, 1) :
       plan === "noisy" ? code * values[0] / 2 : 0;
     const output = answer === 0 ? "0" : answer === 0.5 ? "+1/2" : "+1";
     get("observation").textContent = (single ?
-      "Read " + (key === 6 ? "N" : "X" + (key + 1)) + ". Flip unread X" +
+      "Read " + (key === 6 ? "N" : "X" + (key + 1)) + " = " +
+        (values[0] > 0 ? "+1" : "−1") + ". Flip unread X" +
         (key === 5 ? 5 : 6) + " and the target changes sign. " :
-      scan ? "Two minus signs cancel. " : "") + "Return " + output + ".";
+      scan ? "Two minus signs cancel. " : plan === "noisy" ? "Read C = +1. " : "") + "Return " + output + ".";
     const bill = rule === "free" ? "3 to buy. Decoding and return included." :
       "3 to buy + " + paid.length + " to read + 1 to answer = " + (4 + paid.length) +
       (ticket ? " this run. Mean bill 5." : " units.");
@@ -91,7 +92,7 @@
     const weight = mean ? radio("weight") : "1/3";
     const {losses, winners, code, error} = compare(rule, lottery, weight);
     get("options").hidden = !mean;
-    get("terms").textContent = (mean ? "Average over executed reads. " :
+    get("terms").textContent = (mean ? "At most one executed read on average. " :
       rule === "free" ? "All decoding and return included. " : "At most one read on any path. ") +
       "Error probability " + error + (mean ? "." : " (original law).");
     get("winner").textContent = winners.length === 3 ? "All three choices tie" :
@@ -103,7 +104,7 @@
       row.querySelector("span").style.setProperty("--fill", (100 * n / d) + "%");
     }
     get("reason").textContent = (rule === "free" ? "Fine can compute the product exactly." :
-      lottery ? "A one-in-six scan cuts fine loss to 5/6." :
+      lottery ? "Buy fine every time and scan on one ticket in six for loss 5/6." :
       mean ? "Without a seed, a first read on every run leaves nothing for a second." :
       "One fine read always leaves a coin hidden.") + " " +
       (code === 0 ? "At equal odds the best noisy answer is zero." :

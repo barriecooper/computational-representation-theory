@@ -56,3 +56,14 @@ for page in pages:
 for row in json.loads((site / "topics.json").read_text()):
     check(site / "index.html", row[1])
 print(f"{len(pages)} HTML pages, {len(sources)} distinct source ranges at {revision}")
+
+# The sensor article depends on proofs outside both smaller module sets.
+full = not inventory["omitted"]
+for asset in ("Sensors.html", "sensors.js", "sensors.css"):
+    assert (site / asset).is_file() == full, asset
+assert ('href="Sensors.html"' in (site / "index.html").read_text()) == full
+if full:
+    article = (site / "Sensors.html").read_text()
+    assert "codespaces.new" not in article and "@proof(" not in article and "@repo/" not in article
+    for route in re.findall(r'href="([^"]+/blob/[^"]+)"', article):
+        assert route.startswith(repo) and Path(route[len(repo):].split("#")[0]).is_file(), route

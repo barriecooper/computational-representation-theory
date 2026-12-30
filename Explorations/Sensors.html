@@ -40,7 +40,7 @@
   <div id="options" hidden>
     <label class="seed"><input type="checkbox" id="seed"> Allow a free independent lottery after purchase</label>
     <fieldset>
-      <legend>Disagreement weight <i>q</i></legend>
+      <legend>Disagreement weight <i>q</i> (agreement weighs 1)</legend>
       <label><input type="radio" name="weight" value="1/3" checked>1/3</label>
       <label><input type="radio" name="weight" value="7/17">7/17</label>
       <label><input type="radio" name="weight" value="5/11">5/11</label>
@@ -93,7 +93,7 @@
     </table>
     <figcaption>Each + means +1 and each − means −1. Flip just the last coin.</figcaption>
   </figure>
-  <p>This pairing works after <em>any</em> reading, including a read of the noise sign. As long as one coin is unread, flipping it preserves the probability and every answer so far. Even if later questions depend on earlier answers, replay takes exactly the same path. At each stopping point, pair states using a coin missing from that path.</p>
+  <p>This pairing works after <em>any</em> fine reading, including a read of the noise sign. As long as one coin is unread, flipping it preserves the probability and every answer so far. Even if later questions depend on earlier answers, replay takes exactly the same path. At each stopping point, pair states using a coin missing from that path.</p>
   <p>Your loss for returning <i>a</i> is the square of the difference from <i>Y</i>. For the two opposite targets, its average is</p>
   <p class="equation">½(1 − a)² + ½(−1 − a)² = 1 + a².</p>
   <p>So the best fine answer is <strong>zero, with loss 1</strong>. Free abstention achieves that too. All seven keys together determine <i>C</i>, but computing it exactly from scratch takes seven reads. Skipping even one input could change its sign. The supplier does this work upstream.</p>
@@ -106,7 +106,7 @@
   <p>Predict +½. A correct sign leaves a gap of ½ and a wrong sign a gap of 3/2. Square those gaps before taking the average.</p>
   <p class="equation">¾ × (½)² + ¼ × (3/2)² = <strong>3/4</strong></p>
   <p>For any answer <i>a</i> to +1, the same calculation gives 3/4 + (a − ½)². Nothing beats +½. Reverse the signs for −1. <strong>The noisy package wins</strong> with one read per path.</p>
-  <aside><strong>Change just the reading price.</strong> If any calculation on purchased data and returning the result are included, the fine reader multiplies the six coins exactly. Its loss falls to zero. Noisy still loses 3/4 because its single bit cannot distinguish a genuine +1 from a flipped −1.</aside>
+  <aside><strong>What if decoding were free?</strong> If any calculation on purchased data and returning the result are included, the fine reader multiplies the six coins exactly. Its loss falls to zero. Noisy still loses 3/4 because its single bit cannot distinguish a genuine +1 from a flipped −1.</aside>
   <a class="try" data-rule="free" href="#experiment" hidden>Try free decoding ↑</a>
 </section>
 <section>
@@ -130,7 +130,7 @@
   <h2>How noisy is too noisy?</h2>
   <p>Keep the lottery. Give each state where <i>C</i> agrees with <i>Y</i> weight 1, and each disagreement weight <i>q</i>, between zero (excluded) and one. Each coin pattern has one of each. Dividing by their combined weight gives</p>
   <p class="equation">Chance of error = q / (1 + q).</p>
-  <p>So our original ¼ error corresponds to <i>q</i> = 1/3. The coin patterns stay equally likely. The average noise sign is <b>ρ = (1 − q)/(1 + q)</b>. After seeing <i>C</i>, your ideal answer is ρ<i>C</i>. The loss of an answer <i>a</i> is</p>
+  <p>So our original ¼ error corresponds to <i>q</i> = 1/3. The coin patterns stay equally likely. The average noise sign is <b>ρ = (1 − q)/(1 + q)</b>. Seeing <i>C</i> still leaves those noise odds unchanged. Since <i>Y</i> = <i>C</i> × <i>N</i>, its conditional average is ρ<i>C</i>. Expand the square and use <i>Y</i>² = 1. The average loss of an answer <i>a</i> given this reading is</p>
   <p class="equation">1 − ρ² + (a − ρC)².</p>
   <p>Use the closest legal code. In the direction of the observed sign, round the magnitude to 0 below ¼, to ½ between ¼ and ¾, and to 1 above ¾. At a boundary either adjacent code works. Every nonzero noisy estimate in the table uses the half-sign.</p>
   <table id="outcomes">
@@ -143,7 +143,7 @@
       <tr><th scope="row">1</th><td>1/2</td><td>5/6</td><td>1</td><td>Fine</td></tr>
     </tbody>
   </table>
-  <p>Returning half the observed sign costs 5/4 − ρ in average loss. Equating this to 5/6 gives ρ = 5/12, or <strong>q = 7/17</strong>. Below that weight noisy wins, above it fine wins. At equality either purchase works. You still cannot afford both.</p>
+  <p>Returning half the observed sign costs 5/4 − ρ in average loss. Equating this to 5/6 gives ρ = 5/12, or <strong>q = 7/17</strong>. As q increases, ρ falls. Each positive code gets worse (loss 1 + a² − 2aρ for magnitude a), and zero always loses 1. So below that weight noisy wins, above it fine wins. At equality either purchase works. You still cannot afford both.</p>
   <p>At <b>5/11</b> the ideal magnitude is 3/8. Rounding to ½ gives loss 7/8, worse than the scan lottery. Now withdraw the independent seed. Fine returns to loss 1 and noisy wins again. At <i>q</i> = 1 all states have equal weight. With no seed both single purchases then tie free abstention at loss 1.</p>
   <a class="try" data-rule="switch" href="#experiment" hidden>Try 5/11, then turn off the lottery ↑</a>
 </section>
@@ -158,9 +158,9 @@
     <p>For q = exp(−β), this law uniquely minimizes relative entropy to uniform counting plus β times mean energy. The <a href="@repo/docs/mathematics/incidence/stopped-risk.md#variational-characterization-on-paper">entropy argument</a> is mathematical exposition. Lean checks the weights, conditional means and decision.</p>
   </details>
   <details>
-    <summary>Why a finished scan counts as one unit of information</summary>
-    <p>Group states by the ordered questions and answers so far. On each group the best unrestricted estimate is the weighted average of the target. This is conditional projection. The residual averages to zero against every function of that history.</p>
-    <p>Let M<sub>k</sub> be that estimate after k reads, held fixed once the reader stops. The next change Δ<sub>k</sub> has mean zero within each old group. A decision to continue, H<sub>k</sub> = 1 or 0, is made from that group before the next answer. In the expected square of the sum of H<sub>k</sub> Δ<sub>k</sub>, cross terms vanish because earlier changes and the next stake are already known.</p>
+    <summary>Why a finished scan removes one unit of squared loss</summary>
+    <p>Fix the ticket first. Group states by the ordered questions and answers so far. On each group the best unrestricted estimate is the weighted average of the target. This is conditional projection. The residual averages to zero against every function of that history.</p>
+    <p>Let M<sub>k</sub> be that estimate after k reads, held fixed once the reader stops. The next change Δ<sub>k</sub> = M<sub>k+1</sub> − M<sub>k</sub> has mean zero within each old group. A decision to continue, H<sub>k</sub> = 1 or 0, is made from that group before the next answer. In the expected square of the sum of H<sub>k</sub> Δ<sub>k</sub>, cross terms vanish because earlier changes and the next stake are already known.</p>
     <p>Thus the reduction in risk from the initial mean to the final mean equals the expected sum of squared changes along the run, called stopped quadratic variation in expectation. For fine data the estimate jumps from zero to the product exactly on completion. The realized sum is then one, otherwise zero.</p>
     <p>Emitting a legal code adds its mean squared distance from the final mean. So the gain over returning zero is completion probability <em>minus</em> this terminal coding error. The lottery makes that error zero in both branches.</p>
   </details>

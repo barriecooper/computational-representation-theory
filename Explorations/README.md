@@ -88,6 +88,10 @@ Open [the local start page](http://127.0.0.1:8000/computational-representation-t
 tar -C "$out/preview" -chzf "$out/crt-reference.tar.gz" computational-representation-theory
 ```
 
+The full build opens with a six-sign experiment. Follow **Make your prediction** or open `Sensors.html`. The article and table work without scripts. Changing a key starts a separate example. This page has no editable lab. The smaller `sharing` and `journey` builds omit it and its assets.
+
+With Chromium and Python Playwright installed, run `python3 Explorations/check-browser.py "$out/preview"` on the full build from the matching checkout. The browser test compares each offered rule and weight with the two exact Python optimizers. It also tests the prediction, keyboard controls, reset, narrow layouts and reading without JavaScript.
+
 ## What the coverage count means
 
 [The builder](../scripts/crt-reference) uses the pinned generator's prefix command on the CRT root for one shared import environment. It checks the database module set against tracked Lean files and fills the per-module source URL column before rendering. Partial runs use the generator's single-module command instead. Recheck that schema and the [postprocessor](reference.py) on generator upgrades.

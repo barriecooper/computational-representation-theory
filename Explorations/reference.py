@@ -237,7 +237,7 @@ if mode == "full":
     search.append(["When would you pay for less information?", "Sensors.html",
                    "Compare a noisy sensor with six signs. Try expected reads, a lottery and a change of law.",
                    "Guided experiment", ""])
-    start_page = Path("Explorations/cover.html").read_text() + start_page[start_page.index("<section"):]
+    start_page = Path("Explorations/cover.html").read_text() + start_page[start_page.index('<section class="lookup"'):]
 
 for name, item in entries.items():
     module = item["docLink"][2:].split(".html#")[0].replace("/", ".")
