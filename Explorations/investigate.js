@@ -120,3 +120,54 @@ panel("preview", "Lock one default", (box, get) => {
   box.onchange = begin;
   begin();
 });
+
+panel("recipes", "Follow the products", (box, get) => {
+  box.innerHTML = `<div class="controls">
+    ${select("recipe","First machine",[["reuse","Reuse x²"],["copy","Copy x²"],["cube","Via x³"],["fourth","Via x⁴"]])}
+    ${select("input","Input x",[0,1,2,3],2)}
+    ${select("observe","Receipts",[["keep","Keep numbers"],["blank","Blank slips"],["drop","Discard"]])}
+    </div><div class="pair" id="machines" role="status"></div>`;
+  function machine(kind) {
+    const x = Number(get("input").value);
+    // Each pair indexes the input (0) or an already computed product.
+    const [title, ...pairs] = {
+      reuse: ["Reuse x²", [0,0],[1,1]],
+      copy: ["Copy x²", [0,0],[0,0],[1,2]],
+      cube: ["Via x³", [0,0],[1,0],[2,2]],
+      fourth: ["Via x⁴", [0,0],[1,1],[1,2]]
+    }[kind];
+    const points = kind === "copy" ? [[140,23],[70,96],[210,96],[140,169]]
+      : [[140,23],[140,96],[140,169],[140,242]];
+    const values = [x], steps = [];
+    let wires = "", nodes = "";
+    pairs.forEach(([a,b], i) => {
+      const [cx,cy] = points[i+1];
+      [a,b].forEach((source, side) => {
+        const [sx,sy] = points[source];
+        const offset = side ? 14 : -14;
+        const bend = cy-sy > 80 ? (side ? 259 : 21) : sx+offset;
+        wires += `<path d="M${sx+offset} ${sy+16} Q${bend} ${(sy+cy)/2} ${cx+offset} ${cy-17}"
+          fill="none" stroke="#bfe6d5" stroke-width="2.5"/>`;
+      });
+      const product = values[a]*values[b];
+      steps.push(`${values[a]} × ${values[b]} = ${product}`);
+      values.push(product);
+      nodes += `<rect x="${cx-55}" y="${cy-17}" width="110" height="34" rx="7" fill="#ffda78"/>
+        <text x="${cx}" y="${cy+5}" fill="#133936">${i+1} · ${product}</text>`;
+    });
+    const mode = get("observe").value;
+    const slips = mode === "drop" ? [] : values.slice(1).map(v => mode === "blank" ? "□" : v);
+    return `<div><strong>${title}</strong>
+      ${diagram(points[pairs.length][1]+25, title + ". " + steps.join(". "),
+        wires + '<text x="140" y="28">x = ' + x + '</text>' + nodes)}
+      <div class="result"><b>Order</b><br>${steps.join("<br>")}<br>
+      <b>Stored</b> ${pairs.length} · <b>Dense</b> ${pairs.length === 2 ? 14 : 27}<br>
+      <b>Receipts</b> ${slips.join(", ") || "none"}<br><b>Count</b> ${slips.length}</div></div>`;
+  }
+  box.onchange = () => {
+    const first = get("recipe").value;
+    const other = {reuse:"copy", copy:"reuse", cube:"fourth", fourth:"cube"}[first];
+    get("machines").innerHTML = machine(first) + machine(other);
+  };
+  box.onchange();
+});
