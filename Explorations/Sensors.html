@@ -1,0 +1,187 @@
+<article class="sensors">
+<header id="choice">
+  <div class="kicker">An experiment in six signs</div>
+  <h1>When would you pay for <em>less</em> information?</h1>
+  <p class="lead">Six independent coins each give +1 or −1 with equal chances. Predict their product <i>Y</i>. Every minus sign flips it. Your aim is the smallest average squared error.</p>
+  <p>A supplier also draws an independent noise sign <i>N</i>, negative one time in four. You have <strong>five units</strong>. Which package would you buy before seeing any data?</p>
+  <div class="budget" aria-label="Five units available">
+    <span>3 to buy</span><span>1 to read</span><span>1 to answer</span>
+  </div>
+  <div class="offers">
+    <a href="#proof" data-pick="fine">
+      <span class="kicker">Package A · Fine</span>
+      <strong>All the ingredients</strong>
+      <span class="keys" aria-hidden="true"><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>N</b></span>
+      <span>Six coin signs and the noise sign, each behind its own key. Read any <b>one</b>.</span>
+      <span class="call">Choose fine <span aria-hidden="true">→</span></span>
+    </a>
+    <a href="#proof" data-pick="noisy">
+      <span class="kicker">Package B · Noisy</span>
+      <strong>One ready-made answer</strong>
+      <span class="keys" aria-hidden="true"><b>C</b></span>
+      <span>The supplier has already multiplied everything. Read <b>C = Y × N</b>, correct three times in four.</span>
+      <span class="call">Choose noisy <span aria-hidden="true">→</span></span>
+    </a>
+  </div>
+  <p class="small"><a href="#proof" data-pick="none">Abstain and return 0</a> for free. Both packages together cost six. Once you buy, pay for the answer even if you skip the read. You can return only <strong>−1, −½, 0, +½ or +1</strong>.</p>
+  <noscript><p>Pick a prediction above, then follow the worked experiment below. All calculations and comparisons are included.</p></noscript>
+</header>
+
+<section class="desk" id="experiment" hidden aria-labelledby="experiment-title">
+  <div class="line"><h2 id="experiment-title" tabindex="-1">Test your prediction</h2>
+    <button type="button" id="reset">↺ Reset</button></div>
+  <p id="prediction"></p>
+  <fieldset id="rules">
+    <legend>How are reads charged?</legend>
+    <label><input type="radio" name="rule" value="free">Free decoding</label>
+    <label><input type="radio" name="rule" value="worst" checked>One per path</label>
+    <label><input type="radio" name="rule" value="mean">One on average</label>
+  </fieldset>
+  <div id="options" hidden>
+    <label class="seed"><input type="checkbox" id="seed"> Allow a free independent lottery after purchase</label>
+    <fieldset>
+      <legend>Disagreement weight <i>q</i></legend>
+      <label><input type="radio" name="weight" value="1/3" checked>1/3</label>
+      <label><input type="radio" name="weight" value="7/17">7/17</label>
+      <label><input type="radio" name="weight" value="5/11">5/11</label>
+      <label><input type="radio" name="weight" value="1/1">1</label>
+    </fieldset>
+  </div>
+  <p id="terms"></p>
+  <div class="verdict" aria-live="polite" aria-atomic="true">
+    <h3 id="winner"></h3>
+    <div class="small">Best average squared loss · shorter is better</div>
+    <div class="score" data-id="fine">Fine <span></span><b></b></div>
+    <div class="score" data-id="noisy">Noisy <span></span><b></b></div>
+    <div class="score" data-id="none">Abstain <span></span><b></b></div>
+    <p id="reason"></p>
+  </div>
+  <fieldset>
+    <legend>Inspect one plan</legend>
+    <label><input type="radio" name="inspect" value="fine">Fine</label>
+    <label><input type="radio" name="inspect" value="noisy">Noisy</label>
+    <label><input type="radio" name="inspect" value="none">Abstain</label>
+  </fieldset>
+  <fieldset id="branches" hidden>
+    <legend>Inspect a lottery branch</legend>
+    <label><input type="radio" name="branch" value="skip" checked>5/6 · Skip reads</label>
+    <label><input type="radio" name="branch" value="scan">1/6 · Scan six</label>
+  </fieldset>
+  <div class="reader">
+    <p id="hint"></p>
+    <div id="addresses" role="group" aria-label="Available keys and observed values"></div>
+    <div class="small">? purchased but unread &nbsp; / &nbsp; × unavailable</div>
+    <div aria-live="polite" aria-atomic="true">
+      <p id="observation"></p>
+      <p id="bill"></p>
+    </div>
+  </div>
+  <p class="small">Each change starts a separate illustration. The reader never carries answers between runs. The bars compare all possible inputs, independently of this example.</p>
+  <a href="#proof">Why can’t another plan do better? ↓</a>
+</section>
+
+<section id="proof">
+  <div class="kicker">01 / Two possible worlds</div>
+  <h2>What can one key tell you?</h2>
+  <p>Suppose you read the first coin and see +1. Here are two equally likely states. Only the highlighted first entry was visible to your reader. We can inspect the rest afterwards.</p>
+  <figure>
+    <table class="pair">
+      <caption>Same reading, opposite products</caption>
+      <thead><tr><th scope="col">Read</th><th scope="col">Other five coins</th><th scope="col">N</th><th scope="col">Y</th></tr></thead>
+      <tbody><tr><td>+</td><td>+ + + + <b>+</b></td><td>+</td><td>+1</td></tr>
+      <tr><td>+</td><td>+ + + + <b>−</b></td><td>+</td><td>−1</td></tr></tbody>
+    </table>
+    <figcaption>Each + means +1 and each − means −1. Flip just the last coin.</figcaption>
+  </figure>
+  <p>This pairing works after <em>any</em> reading, including a read of the noise sign. As long as one coin is unread, flipping it preserves the probability and every answer so far. Even if later questions depend on earlier answers, replay takes exactly the same path. At each stopping point, pair states using a coin missing from that path.</p>
+  <p>Your loss for returning <i>a</i> is the square of the difference from <i>Y</i>. For the two opposite targets, its average is</p>
+  <p class="equation">½(1 − a)² + ½(−1 − a)² = 1 + a².</p>
+  <p>So the best fine answer is <strong>zero, with loss 1</strong>. Free abstention achieves that too. All seven keys together determine <i>C</i>, but computing it exactly from scratch takes seven reads. Skipping even one input could change its sign. The supplier does this work upstream.</p>
+</section>
+
+<section>
+  <div class="kicker">02 / A useful mistake</div>
+  <h2>Why return half a sign?</h2>
+  <p>The noisy package reports <i>C</i>. For either fixed value of the noise, the fair product makes +1 and −1 equally likely readings. Seeing <i>C</i> leaves the noise odds unchanged. If you see +1, the target is +1 with probability ¾ and −1 with probability ¼.</p>
+  <p>Predict +½. A correct sign leaves a gap of ½ and a wrong sign a gap of 3/2. Square those gaps before taking the average.</p>
+  <p class="equation">¾ × (½)² + ¼ × (3/2)² = <strong>3/4</strong></p>
+  <p>For any answer <i>a</i> to +1, the same calculation gives 3/4 + (a − ½)². Nothing beats +½. Reverse the signs for −1. <strong>The noisy package wins</strong> with one read per path.</p>
+  <aside><strong>Change just the reading price.</strong> If any calculation on purchased data and returning the result are included, the fine reader multiplies the six coins exactly. Its loss falls to zero. Noisy still loses 3/4 because its single bit cannot distinguish a genuine +1 from a flipped −1.</aside>
+  <a class="try" data-rule="free" href="#experiment" hidden>Try free decoding ↑</a>
+</section>
+<section>
+  <div class="kicker">03 / One read on average</div>
+  <h2>Could you save up for a full scan?</h2>
+  <p>Restore the price of one per read and one per answer. Now charge the average number of reads actually made, including repeats. The allowance is still one. A fixed plan either stops immediately or spends one on every run. A second read on any possible path pushes its average above one, since every state has positive probability.</p>
+  <p>Change one more rule. After committing to a package, you may draw a free random choice independent of all the signs. Imagine six equally likely tickets. You always buy fine and pay to return an answer.</p>
+  <div class="tickets" aria-label="One ticket scans six coins. Five tickets read nothing.">
+    <b>Scan</b><span>Skip</span><span>Skip</span><span>Skip</span><span>Skip</span><span>Skip</span>
+  </div>
+  <p>On one ticket read all six coins and give the exact product. On the other five, read nothing and return zero. You spend 10 or 4 units, averaging five. The mean read count is 6 × 1/6 = 1. The loss is <strong>5/6</strong>. The noisy answer still wins at 3/4.</p>
+  <h3>Can clever stopping beat the lottery?</h3>
+  <p>Call a run complete when it has read every coin. If the completion probability is <i>p</i>, the average read count is at least 6<i>p</i>. With one read on average, <i>p</i> is at most 1/6. Every incomplete run belongs to a paired set with average loss at least one. Complete runs cannot have negative loss.</p>
+  <p class="equation">Average loss ≥ 1 − p ≥ 5/6.</p>
+  <p>Fix any lottery ticket first and the same pairing works. Averaging over independent tickets preserves the bound. Asking the same question twice or reading the noise costs a read without adding a missing coin.</p>
+  <a class="try" data-rule="lottery" href="#experiment" hidden>Compare the two lottery branches ↑</a>
+</section>
+
+<section>
+  <div class="kicker">04 / Change only the odds</div>
+  <h2>How noisy is too noisy?</h2>
+  <p>Keep the lottery. Give each state where <i>C</i> agrees with <i>Y</i> weight 1, and each disagreement weight <i>q</i>, between zero (excluded) and one. Each coin pattern has one of each. Dividing by their combined weight gives</p>
+  <p class="equation">Chance of error = q / (1 + q).</p>
+  <p>So our original ¼ error corresponds to <i>q</i> = 1/3. The coin patterns stay equally likely. The average noise sign is <b>ρ = (1 − q)/(1 + q)</b>. After seeing <i>C</i>, your ideal answer is ρ<i>C</i>. The loss of an answer <i>a</i> is</p>
+  <p class="equation">1 − ρ² + (a − ρC)².</p>
+  <p>Use the closest legal code. In the direction of the observed sign, round the magnitude to 0 below ¼, to ½ between ¼ and ¾, and to 1 above ¾. At a boundary either adjacent code works. Every nonzero noisy estimate in the table uses the half-sign.</p>
+  <table id="outcomes">
+    <caption>Best losses with one read on average and a free lottery</caption>
+    <thead><tr><th scope="col">q</th><th scope="col">Error</th><th scope="col">Fine</th><th scope="col">Noisy</th><th scope="col">Winner</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1/3</th><td>1/4</td><td>5/6</td><td>3/4</td><td>Noisy</td></tr>
+      <tr><th scope="row">7/17</th><td>7/24</td><td>5/6</td><td>5/6</td><td>Tie</td></tr>
+      <tr><th scope="row">5/11</th><td>5/16</td><td>5/6</td><td>7/8</td><td>Fine</td></tr>
+      <tr><th scope="row">1</th><td>1/2</td><td>5/6</td><td>1</td><td>Fine</td></tr>
+    </tbody>
+  </table>
+  <p>Returning half the observed sign costs 5/4 − ρ in average loss. Equating this to 5/6 gives ρ = 5/12, or <strong>q = 7/17</strong>. Below that weight noisy wins, above it fine wins. At equality either purchase works. You still cannot afford both.</p>
+  <p>At <b>5/11</b> the ideal magnitude is 3/8. Rounding to ½ gives loss 7/8, worse than the scan lottery. Now withdraw the independent seed. Fine returns to loss 1 and noisy wins again. At <i>q</i> = 1 all states have equal weight. With no seed both single purchases then tie free abstention at loss 1.</p>
+  <a class="try" data-rule="switch" href="#experiment" hidden>Try 5/11, then turn off the lottery ↑</a>
+</section>
+
+<section>
+  <div class="kicker">Go deeper</div>
+  <h2>What changed, exactly?</h2>
+  <p>The packages distinguish the same states as before. The price controls what you can read. The probability law controls how heavily each mistake counts. A seed changes the plans you can afford on average.</p>
+  <details>
+    <summary>From a squared difference to a probability law</summary>
+    <p>Put <i>Y</i> and <i>C</i> at the ends of one edge. Its energy <b>E = (Y − C)²/4</b> is zero on agreement and one on disagreement. Starting with equally weighted states and multiplying by q<sup>E</sup> gives the odds above. The edge compares values within a state. Its scale and the starting weights are choices.</p>
+    <p>For q = exp(−β), this law uniquely minimizes relative entropy to uniform counting plus β times mean energy. The <a href="@repo/docs/mathematics/incidence/stopped-risk.md#variational-characterization-on-paper">entropy argument</a> is mathematical exposition. Lean checks the weights, conditional means and decision.</p>
+  </details>
+  <details>
+    <summary>Why a finished scan counts as one unit of information</summary>
+    <p>Group states by the ordered questions and answers so far. On each group the best unrestricted estimate is the weighted average of the target. This is conditional projection. The residual averages to zero against every function of that history.</p>
+    <p>Let M<sub>k</sub> be that estimate after k reads, held fixed once the reader stops. The next change Δ<sub>k</sub> has mean zero within each old group. A decision to continue, H<sub>k</sub> = 1 or 0, is made from that group before the next answer. In the expected square of the sum of H<sub>k</sub> Δ<sub>k</sub>, cross terms vanish because earlier changes and the next stake are already known.</p>
+    <p>Thus the reduction in risk from the initial mean to the final mean equals the expected sum of squared changes along the run, called stopped quadratic variation in expectation. For fine data the estimate jumps from zero to the product exactly on completion. The realized sum is then one, otherwise zero.</p>
+    <p>Emitting a legal code adds its mean squared distance from the final mean. So the gain over returning zero is completion probability <em>minus</em> this terminal coding error. The lottery makes that error zero in both branches.</p>
+  </details>
+  <details id="evidence">
+    <summary>Check the proofs or reproduce the numbers</summary>
+    <p>These links are optional. Each named result opens its Lean statement with a link to the source at this build’s revision.</p>
+    <ul>
+      <li>One read per path — @proof(reversal), @proof(fineBound), @proof(manufacture) and the <a href="@repo/lean/statements/incidence.md#conditional-risk-and-sensor-choice">worked reader</a>.</li>
+      <li>Mean reads — @proof(Tree.accounting), @proof(Tree.gainBound), @proof(Tilt.lotteryPrice), @proof(Tilt.codedPrice), @proof(Tilt.switch), @proof(Tilt.withoutSeed) and the <a href="@repo/lean/statements/incidence.md#stopped-innovations-and-expected-reads">checked examples</a>.</li>
+      <li>Read the <a href="@repo/docs/mathematics/incidence/conditional-risk.md">original comparison</a> and the <a href="@repo/docs/mathematics/incidence/stopped-risk.md">stopped calculation</a>. Reviews of the <a href="https://github.com/barriecooper/computational-representation-theory/pull/468#issuecomment-8203273940">first result</a> and <a href="https://github.com/barriecooper/computational-representation-theory/pull/471#issuecomment-8204042846">lottery result</a> record their scope.</li>
+    </ul>
+    <p>To reproduce the exact optimizations, use Python 3.9 or later with assertions enabled. From the <a href="@repo/Explorations/README.md#match-a-revision">matching checkout</a>, run each command separately.</p>
+    <p><code>python3 -B docs/mathematics/incidence/<a href="@repo/docs/mathematics/incidence/sensor-check.py">sensor-check.py</a></code></p>
+    <p><code>python3 -B docs/mathematics/incidence/<a href="@repo/docs/mathematics/incidence/stopping-check.py">stopping-check.py</a></code></p>
+    <p>The first tries all stop answers and queries under the path limit. The second compares attainable average costs and losses, then allows mixtures within a package. These finite checks complement the proofs for every legal reader.</p>
+  </details>
+  <aside class="question"><span class="kicker">An open question</span>
+    <h3>What if randomness costs money?</h3>
+    <p>A bounded number of fair coin flips gives probabilities with a power of two as denominator. None gives exactly 1/6. An approximation can come close, but using more flips may leave fewer reads. If each flip has a price, which purchase wins, and when can the best loss actually be attained?</p>
+  </aside>
+  <a href="index.html">← Back to the reference</a>
+</section>
+</article>
+<script defer src="sensors.js"></script>
