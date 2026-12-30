@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local controls for the measurement wrapper and the checkout-free Pages gate."""
+"""Local controls for resource measurement, reference selection and Pages gates."""
 import json
 import os
 from pathlib import Path
@@ -81,41 +81,87 @@ with TemporaryDirectory() as tmp:
         return run("git", "-c", "user.name=Fixture", "-c", "user.email=test@example.invalid",
                    *args, cwd=tmp).strip()
 
-    def commit(path):
-        p = Path(tmp, path)
-        p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text("fixture\n")
+    def commit(path=None, contents="fixture\n"):
+        if path is not None:
+            p = Path(tmp, path)
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(contents)
         git("add", "-A")
         git("commit", "-qm", "fixture")
         return git("rev-parse", "HEAD")
 
+    errors = []
+
     def expect(event, base, value):
         out = run(selector, cwd=tmp, env=dict(os.environ, GITHUB_EVENT_NAME=event, BASE_SHA=base))
         if out.splitlines()[-1] != value:
-            raise SystemExit(f"Selection error: {event} {base} {out}")
+            change = git("diff", "--name-status", "HEAD^", "HEAD")
+            errors.append(f"{event} from {base} after {change}: expected {value}, got {out.strip()}")
+
+    def expect_both(value):
+        previous = git("rev-parse", "HEAD^")
+        for event in ("pull_request", "push"):
+            expect(event, previous, value)
 
     git("init", "-q")
     start = commit("README.md")
     upstream = commit("lean/CRT/Test.lean")
     git("checkout", "-q", "--detach", start)
-    prose = commit("docs/contributing/notes.md")
+    commit("docs/contributing/notes.md")
     expect("pull_request", upstream, "false")
     expect("push", upstream, "true")
     expect("push", "0" * 40, "true")
     expect("pull_request", "missing", "true")
-    previous = prose
     for path in ("lean/CRT.lean", "lean/CRT/Test.lean", "lean/lean-toolchain", "lean/lakefile.toml",
                  "Explorations/start.html", "docs/mathematics/new\nname.md", "scripts/lean-dev",
                  "scripts/crt-reference", "scripts/mathlib-cache-roots.txt", ".github/workflows/reference.yml",
                  ".github/workflows/lean.yml", "scripts/crt-resources", "scripts/ci-reference",
                  "scripts/reference-needed", "LICENSE", "NOTICE"):
-        current = commit(path)
-        for event in ("pull_request", "push"):
-            expect(event, previous, "true")
-        previous = current
+        commit(path)
+        expect_both("true")
     git("mv", "NOTICE", "old notice")
-    commit("more prose")
-    expect("pull_request", previous, "true")
+    commit()
+    expect_both("true")
+
+    # Each delta stands alone. Changing the selector itself would mask a missed input.
+    index = "lean/statements/README.md"
+    guide = "lean/statements/incidence.md"
+    commit(index)
+    expect_both("true")
+    commit(index, "Edited question\n")
+    expect_both("true")
+    start = commit(guide)
+    expect_both("true")
+    upstream = commit(guide, "# Changed heading\n")
+    expect_both("true")
+
+    # Only upstream edited the guide. A PR ignores that edit, a push sees its removal.
+    git("checkout", "-q", "--detach", start)
+    commit("docs/contributing/other.md")
+    expect_both("false")
+    expect("pull_request", upstream, "false")
+    expect("push", upstream, "true")
+    # Now the tips agree on the guide, but the PR still changed it from the merge base.
+    commit(guide, "# Changed heading\n")
+    expect("pull_request", upstream, "true")
+    expect("push", upstream, "false")
+
+    sibling = "lean/statements-old/incidence.md"
+    commit(sibling)
+    expect_both("false")
+    git("mv", sibling, "lean/statements/new.md")
+    commit()
+    expect_both("true")
+    git("mv", "lean/statements/new.md", sibling)
+    commit()
+    expect_both("true")
+    git("rm", guide)
+    commit()
+    expect_both("true")
+    commit("lean/statements/nested/input.txt")
+    expect_both("true")
+    if errors:
+        raise SystemExit("\n".join(errors))
 
 # The automatic result job has no checkout. Test its exact fail-closed shell code.
 automatic = Path(".github/workflows/lean.yml").read_text()
