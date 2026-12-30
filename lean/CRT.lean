@@ -370,6 +370,7 @@ public import CRT.Examples.Representations.Unfolding.SquareForest
 public import CRT.Examples.Representations.Unfolding.SquareLifts
 public import CRT.Examples.Representations.Unfolding.TowerReplay
 public import CRT.Execution.Observers.FibreCost
+public import CRT.Execution.Observers.ReplayBounds
 public import CRT.Execution.Observers.ReplaySearch
 public import CRT.Execution.Observers.ReplayTransport
 public import CRT.Execution.Observers.ReplayValues

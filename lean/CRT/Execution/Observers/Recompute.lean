@@ -4,7 +4,11 @@ public import CRT.Execution.Observers.Frontier
 public import CRT.Foundations.DAG.Transport
 public import Mathlib.Data.Finset.Powerset
 
-/-! # Pending histories and charged recomputation -/
+/-! # Pending histories and charged recomputation
+
+Use `Replay.valid` to check an instruction list and `Replay.high` to
+measure its allocation peak. A deleted vertex may be computed again.
+-/
 
 @[expose] public section
 
@@ -48,12 +52,18 @@ def allowed (s a : Finset V) (v : V) (c : Finset V) : Bool :=
   decide (v ∈ s ∧ v ∉ a ∧ (∀ i, P.operand v i ∈ a) ∧ c ⊆ insert v a ∧
     ∀ j, P.output j ∈ insert v a → P.output j ∈ c)
 
+/-- A list of computations. Each pair names a vertex and the bank
+to keep after computing it. List length charges recomputations too. -/
 abbrev Plan (V : Type) := List (V × Finset V)
 
+/-- Check every step against the allowed vertices and current bank.
+The first bank is supplied for free and the last must match exactly. -/
 def valid (s : Finset V) : Finset V → Plan V → Finset V → Bool
   | a, [], t => decide (a = t)
   | a, (v,c)::xs, t => allowed P s a v c && valid s c xs t
 
+/-- Largest number of live values just after allocation, before any
+deletion. With no instructions there is no allocation peak. -/
 def high : Finset V → Plan V → Nat
   | _, [] => 0
   | a, (_,c)::xs => max (a.card+1) (high c xs)

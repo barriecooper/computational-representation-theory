@@ -2,6 +2,12 @@
 
 Build the library below, then [run Euclid’s algorithm](#run-a-small-example) or [apply a theorem about multiplication](#use-the-algebra-results). For the mathematical questions, start with the [introduction](../docs/mathematics/introduction.md).
 
+## Find a selective import
+
+Start with the [question index](statements/README.md#find-a-result-by-question). For [replay work and storage](statements/incidence.md#work-and-storage-for-replay), try “pebbling” or “recomputation”. For [which sensor can I afford?](statements/incidence.md#stopped-innovations-and-expected-reads), distinguish expected reads from the worst path. For [SAT on a supplied tree decomposition](statements/boolean-sat.md#bounded-interface-sat-and-semantic-summaries), check how bag size relates to treewidth.
+
+In the [reference](https://barriecooper.github.io/computational-representation-theory/) search by question or qualified name. Copy the defining import into a fresh client, then use `#check` with the full name. A guide may recommend another entry that also supplies examples or notation. Match the reference revision to the package you use. [Reproduce the client checks](../docs/research/reuse/README.md).
+
 ## Reproduce the verification
 
 Start with Git and the [environment requirements](../docs/contributing/development-environment.md). In a shell, clone the project and record the exact revision. For an earlier result, check out its tag or full commit before setup.

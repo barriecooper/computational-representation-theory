@@ -8,6 +8,8 @@ import subprocess
 import sys
 import shutil
 
+from reference_imports import add_owner, moved_links, questions
+
 out = Path(sys.argv[1])
 revision, mode = sys.argv[2:]
 site = out / "doc"
@@ -16,6 +18,7 @@ library = set((out / "library").read_text().splitlines())
 expected = set((out / "modules").read_text().splitlines())
 modules = {}
 entries = {}
+owners = {}
 signatures = {}
 for file in sorted((out / "doc-data").glob("declaration-data-*.bmp")):
     data = json.loads(file.read_text())
@@ -34,6 +37,7 @@ for file in sorted((out / "doc-data").glob("declaration-data-*.bmp")):
             raise ValueError(f"Unexpected source for {name}: {link}")
         if info["docLink"] != f"./{path}.html#{name}" or name not in anchors:
             raise ValueError(f"Missing anchor for {name}")
+        add_owner(owners, module, info, expected)
         entries[name] = info
         signatures[name] = unescape(re.sub("<[^>]+>", "", declaration["header"]))
 if set(modules) != expected or not expected <= library:
@@ -41,6 +45,10 @@ if set(modules) != expected or not expected <= library:
 stock = json.loads((site / "declarations/declaration-data.bmp").read_text())["declarations"]
 if set(stock) != set(entries):
     raise ValueError(f"Search index mismatch: {set(stock) ^ set(entries)}")
+for name, item in stock.items():
+    if item["docLink"] != entries[name]["docLink"]:
+        raise ValueError(f"Name search disagrees on owner of {name}")
+guides = questions(Path("lean/statements/README.md"), entries, library, expected)
 inventory = {"revision": revision, "generated": modules, "omitted": sorted(library - expected)}
 
 coverage = f"{len(modules)} of {len(library)} CRT modules · {len(entries)} indexed declarations"
@@ -96,6 +104,15 @@ routes = [
 ]
 paths = []
 related = {}
+for name, (question, hints, guide) in guides.items():
+    item = entries[name]
+    filename = item["docLink"][2:].partition("#")[0]
+    reading = f'<a href="{repo}{guide}">{escape(question)}</a>'
+    related[filename] = reading
+    paths.append(f'<li>{reading} {escape(hints)}<br>'
+                 f'<a href="{escape(item["docLink"])}">{escape(name)}</a> · '
+                 f'<code>import {escape(owners[name])}</code></li>')
+
 for question, guide, short, chapter in routes:
     guide_file = f"docs/mathematics/{guide}.md"
     if not Path(guide_file).is_file():
@@ -149,6 +166,8 @@ for filename in sorted(html_files):
     if filename.startswith("CRT"):
         links = related.get(filename, "").format(root=root)
         text = text.replace("<main>", f'<main><p class="route">{links} {edit} · Dependency pages omitted</p>')
+    if filename == "CRT/Examples/Representations/Unfolding/ReplayFrontier.html":
+        text = text.replace("</main>", moved_links(entries, root) + "</main>")
     file.write_text(re.sub(r'href="([^"]+)"', lambda m: check_target(m, directory), text))
 if mode == "full" and any(p.startswith("CRT/") for p in omissions):
     raise ValueError("Missing internal CRT pages in full build")
@@ -177,7 +196,7 @@ h1,h2{{line-height:1.18;margin-top:1.4em}} h1{{font-family:Georgia,serif;font-si
 a{{color:#00695e;text-underline-offset:.16em}} a:focus-visible{{outline:3px solid #df8522}}
 table{{display:block;overflow:auto;border-collapse:collapse}} td,th{{padding:.45em;border-bottom:1px solid #ccd9dc}}
 input{{font:inherit;width:100%;padding:.5em;box-sizing:border-box}} code{{background:#edf4f3}}
-.lookup{{background:#edf4f3;padding:1rem}} #hits small{{display:block}} li{{margin-bottom:1em}}
+.lookup{{background:#edf4f3;padding:1rem}} #hits small,#hits code{{display:block}} #hits code{{user-select:all;overflow-wrap:anywhere}} li{{margin-bottom:1em}}
 button{{font:inherit;padding:.3rem 1rem}} :focus-visible{{outline:3px solid #a84900}}
 .eyebrow,label{{font-weight:bold;color:#215452}} #hits p{{margin:0;font-size:1rem}}
 </style>{styles}<nav>{menu}</nav>
@@ -240,8 +259,12 @@ if mode == "full":
     start_page = Path("Explorations/cover.html").read_text() + start_page[start_page.index('<section class="lookup"'):]
 
 for name, item in entries.items():
-    module = item["docLink"][2:].split(".html#")[0].replace("/", ".")
-    search.append([name, item["docLink"], item["doc"], f'{item["kind"]} · {module}', signatures[name]])
+    module = owners[name]
+    route = guides.get(name)
+    search.append([name, item["docLink"], item["doc"], f'{item["kind"]} · {module}', signatures[name],
+                   module, [route[0], route[1], repo + route[2]] if route else None])
+# Keep chapters in search, but rank direct question matches before incidental hits.
+search.sort(key=lambda row: row[0] not in guides)
 (site / "topics.json").write_text(json.dumps(search, ensure_ascii=False))
 shutil.copyfile("Explorations/topics.js", site / "topics.js")
 write_page("index", start_page + f"""
@@ -251,7 +274,9 @@ Follow a theorem to its assumptions and use its source link to see the proof.
 To run your own Lean example, check out <code>{revision}</code>
 and follow <strong>{edit}</strong>. The chapters and updated commentary postdate v0.3.0.</p>
 <h2>Choose a question</h2><ol>{"".join(paths)}</ol>
-<p>Guides open at this revision on GitHub. Search covers CRT and the chapters.
+<p>Guides open at this revision on GitHub. Search covers questions, CRT and the chapters.
+A defining import loads the module that owns the declaration. A guide may recommend
+another entry point for companion results or notation.
 Dimmed references lead outside this build and are disabled.</p>""")
 # Pages can serve the error document at any nesting depth.
 (site / "404.html").write_text('<!doctype html><html lang="en"><title>Page missing</title>'

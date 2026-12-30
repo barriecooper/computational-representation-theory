@@ -276,6 +276,19 @@ and the path indexing in [finite unfolding](https://github.com/barriecooper/comp
 It uses the same ordered `Fin` positions as incidence syntax and adds DAG-specific
 hypotheses at the graph level. The ordered path counts use classical cardinalities.
 
+## Work and storage for replay
+
+How much does recomputation cost? In this pebbling model each instruction allocates one value and can then discard values. The peak counts the allocation **before** deletion. Supply a rooted port network with decidable vertex equality, allowed vertices and a [valid plan](../CRT/Execution/Observers/Recompute.lean) between exact initial and final banks. Work counts instructions. The initial bank is prepaid.
+
+`import CRT.Execution.Observers.ReplayBounds` gives two lower bounds for **every** such plan.
+
+- [`Incidence.RootedPorts.Replay.first_use`](../CRT/Execution/Observers/ReplayBounds.lean#L19-L25) applies to a final vertex absent initially. Any subset of its distinct parents must fit alongside the new vertex. Their count plus one also bounds initial size plus work from below. Two ports reading one parent only need one slot for it.
+- [`Incidence.RootedPorts.Replay.volume`](../CRT/Execution/Observers/ReplayBounds.lean#L47-L51) bounds final size by initial size plus work and by the larger of initial size and peak. An empty plan may keep the entire initial bank.
+
+The [two-port client](../../docs/research/reuse/Bounds.lean.in) attains both work bounds with one prepaid parent and one instruction. Checking a proposed plan proves feasibility. For minimum length start empty, supply a finite allowed set, linearly ordered vertices, exact target and peak cap, and import `CRT.Execution.Observers.ReplaySearch`. [`Incidence.RootedPorts.Replay.shortest_spec`](../CRT/Execution/Observers/ReplaySearch.lean#L254-L266) certifies either impossibility or a feasible plan of least length. Peak among ties can vary.
+
+For the [six-vertex frontier](../CRT/Examples/Representations/Unfolding/ReplayFrontier.lean#L184-L191) and [star family](../CRT/Examples/Representations/Unfolding/ReplayFrontier.lean#L124-L157), the old `CRT.Examples.Representations.Unfolding.ReplayFrontier` import still supplies the bounds and search. [Work and peak pairs](../../docs/mathematics/incidence/forest-repair.md#replay-and-simulation) · [Search run and its limits](../../docs/evidence/2026-12-16-forest-jets.md)
+
 ## Incidence unfolding and assignment descent
 
 [PR #35](https://github.com/barriecooper/computational-representation-theory/pull/35)
@@ -1437,6 +1450,13 @@ example : (law 6).Best target (menu 6 .metered 10) 0 := by
 ```
 
 ## Stopped innovations and expected reads
+
+**Which sensor can I afford?** The target is the product of independent fair signs. Buy access to the individual signs and error bit, or to the product flipped by that independent bit, before observing. At five units one package costs three, emission costs one and each executed query costs one. Both packages already cost six. The supplier provides the noisy bit upstream. Under squared loss the metered reader must emit zero, a half sign or a full sign.
+
+- For at most one read on **every path**, use [`Incidence.Transcript.Parity.wins_iff`](../CRT/Algebraic/Observation/SensorChoice.lean#L132) with the metered mode in `CRT.Algebraic.Observation.SensorChoice` with flip probability one quarter. A rare long scan still breaks the cap.
+- For one read **on average**, `import CRT.Algebraic.Observation.TiltDecision`. Supply at least two target signs, disagreement odds q with `0 < q ≤ 1`, a policy and a purchase to [`Incidence.Transcript.Parity.Tilt.decision`](../CRT/Algebraic/Observation/TiltDecision.lean#L47-L55). An independent free seed may mix trees within the chosen package. [`Tilt.switch`](../CRT/Algebraic/Observation/TiltDecision.lean#L95) specializes to six signs. At disagreement odds one to two the [checked client](../../docs/research/library-audit/client/Choice.lean.in) finds a lottery tie at twelve and a fine-reader win at eight. Without the seed only noisy wins at eight.
+
+The [Python checks](../../docs/evidence/README.md#reproduce-the-sensor-decisions) independently optimize small instances. The [interactive experiment](../../Explorations/sensors.js) displays the six-sign calculation. A wrong answer loses that cross-check or display. The Lean purchase results above still hold under their stated laws and policies.
 
 [Can energy change which sensor to buy?](../../docs/mathematics/incidence/stopped-risk.md) · [Exact stopping replay](../../docs/mathematics/incidence/stopping-check.py)
 

@@ -92,6 +92,12 @@ The full build opens with a six-sign experiment. Follow **Make your prediction**
 
 With Chromium and Python Playwright installed, run `python3 Explorations/check-browser.py "$out/preview"` on the full build from the matching checkout. The browser test compares each offered rule and weight with the two exact Python optimizers. It also tests the prediction, keyboard controls, reset, narrow layouts and reading without JavaScript.
 
+## From a question to an import
+
+In a full build try **pebbling**, **which sensor can I afford?** or **treewidth**. Follow the question on the matching result to see the assumptions and a checked client. Copy the defining import and use the qualified name in Lean. The import comes from the declaration's module, which can differ from its namespace or a guide's suggested entry. If clipboard access fails, the button selects the text for manual copying. With scripting off, follow **Choose a question** below search. Old bookmarks for `first_use` and `volume` on ReplayFrontier lead to static links to their new home.
+
+To maintain these routes, edit the marked list in the [question index](../lean/statements/README.md#find-a-result-by-question). Each row has a question linked to a simple statement heading, search hints and one code link to a Lean range beginning on the first line doc-gen4 reports (including a docstring). Keep the label equal to the theorem's short name. The generator checks the file, first line, name and owner, skips omitted modules and rejects ambiguous matches. Run `python3 -B Explorations/test-imports.py` for failure controls and rebuild the reference to check real metadata.
+
 ## What the coverage count means
 
 [The builder](../scripts/crt-reference) uses the pinned generator's prefix command on the CRT root for one shared import environment. It checks the database module set against tracked Lean files and fills the per-module source URL column before rendering. Partial runs use the generator's single-module command instead. Recheck that schema and the [postprocessor](reference.py) on generator upgrades.

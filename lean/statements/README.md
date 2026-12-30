@@ -4,6 +4,12 @@ Source modules use the `CRT` import root and retain their mathematical declarati
 
 ## Find a result by question
 
+<!-- import-questions -->
+- [How much work and storage does replay require?](incidence.md#work-and-storage-for-replay) Use pebbling bounds for recomputation with a prepaid bank. [`first_use`](../CRT/Execution/Observers/ReplayBounds.lean#L19-L25)
+- [Which sensor can I afford?](incidence.md#stopped-innovations-and-expected-reads) Compare expected reads with the worst path under an observation law. [`decision`](../CRT/Algebraic/Observation/TiltDecision.lean#L47-L55)
+- [What does a supplied tree decomposition cost?](boolean-sat.md#bounded-interface-sat-and-semantic-summaries) Check the SAT treewidth convention and bag size before counting tests. [`work_bounds`](../CRT/SAT/Bounded/Cost.lean#L86-L90)
+<!-- end-import-questions -->
+
 - Which linear maps come from whole diagram substitutions? [Signed gluing of port rows](incidence.md#signed-gluing-of-port-rows).
 
 - How many products suffice? [Truncated multiplication](incidence.md#truncated-multiplication), [mixed cost](incidence.md#mixed-coefficient-cost), [sharp error](incidence.md#full-coefficients-and-conditional-moment-rigidity) and [Fourier limits](incidence.md#subsequential-fourier-rigidity).

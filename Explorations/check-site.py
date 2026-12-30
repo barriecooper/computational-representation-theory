@@ -53,8 +53,26 @@ for page in pages:
     assert not re.search(r'<(?:script|img|iframe|link) [^>]*(?:src|href)="(?:https?:)?//', text), page
     for url in re.findall(r' (?:href|src)="([^"]+)"', text):
         check(page, unescape(url))
+# Independently compare every offered import with the stock name index.
+stock = json.loads((site / "declarations/declaration-data.bmp").read_text())["declarations"]
+seen = set()
+routes = set()
 for row in json.loads((site / "topics.json").read_text()):
-    check(site / "index.html", row[1])
+    name, url = row[:2]
+    check(site / "index.html", url)
+    if name not in stock:
+        assert len(row) == 5 and not url.startswith("./CRT/"), row
+        continue
+    owner, guide = row[5:]
+    assert name not in seen and owner in inventory["generated"], name
+    seen.add(name)
+    assert url == stock[name]["docLink"] == f"./{owner.replace('.', '/')}.html#{name}", name
+    if guide:
+        routes.add(name)
+        assert guide[2].startswith(repo + "lean/statements/"), guide
+        assert guide[2] in (site / "index.html").read_text(), guide
+assert seen == stock.keys()
+print(f"{len(seen)} defining imports, {len(routes)} question routes")
 print(f"{len(pages)} HTML pages, {len(sources)} distinct source ranges at {revision}")
 
 # The sensor article depends on proofs outside both smaller module sets.
@@ -63,6 +81,12 @@ for asset in ("Sensors.html", "sensors.js", "sensors.css"):
     assert (site / asset).is_file() == full, asset
 assert ('href="Sensors.html"' in (site / "index.html").read_text()) == full
 if full:
+    assert len(routes) >= 3
+    for suffix in ("first_use", "volume"):
+        name = "Incidence.RootedPorts.Replay." + suffix
+        old = "CRT/Examples/Representations/Unfolding/ReplayFrontier.html"
+        check(site / "index.html", old + "#" + name)
+        assert stock[name]["docLink"] == "./CRT/Execution/Observers/ReplayBounds.html#" + name
     article = (site / "Sensors.html").read_text()
     assert "codespaces.new" not in article and "@proof(" not in article and "@repo/" not in article
     for route in re.findall(r'href="([^"]+/blob/[^"]+)"', article):

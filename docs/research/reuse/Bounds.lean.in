@@ -1,0 +1,24 @@
+import CRT.Execution.Observers.ReplayBounds
+
+/-! Both inputs of the final vertex read the same prepaid parent. -/
+open Incidence Incidence.RootedPorts.Replay
+
+private def fork : RootedPorts Bool where
+  arity v := if v then 2 else 0
+  operand _ _ := false
+  outputCount := 1
+  output _ := true
+
+/-- Computing the child and retaining both values attains both work bounds. -/
+example :
+    ∃ u, valid fork {true} {false} u {false, true} = true ∧
+      high {false} u = 2 ∧ u.length = 1 := by
+  exact ⟨[(true, {false, true})], by decide⟩
+
+/-- No plan from this initial bank can do better in either measure. -/
+example (u : Plan Bool) (h : valid fork {true} {false} u {false, true} = true) :
+    2 ≤ high {false} u ∧ 1 ≤ u.length := by
+  have a := first_use h (v := true) (by decide) (by decide) {false} (by decide)
+  have b := (volume h).1
+  simp at a b
+  omega

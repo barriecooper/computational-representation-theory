@@ -176,6 +176,10 @@ These declarations share the `Incidence.BooleanCircuit` namespace. Use [Core](..
 
 ## Bounded-interface SAT and semantic summaries
 
+**What does a supplied tree decomposition cost?** For Boolean satisfiability (SAT), `import CRT.SAT.Bounded.Cost`. Supply the binary tree with clause lists at their owners and a bound k on [width](../CRT/SAT/Bounded/Core.lean#L41-L43). This is the maximum bag list length, including repeats. With distinct entries, bag size k corresponds to the usual tree decomposition width k minus one for a nonempty largest bag. There is no minimization over decompositions as in graph treewidth.
+
+[`Incidence.BoundedSAT.Tree.work_bounds`](../CRT/SAT/Bounded/Cost.lean#L86-L90) charges at most `2^k` candidates per node and `2^k` inspections per literal occurrence. Each edge costs at most `4^k` pair tests and k times that many bit comparisons. The [width-three client](../../docs/research/library-audit/client/Width.lean.in) combines the last two bounds to get 256 per edge. These operation counts give no wall-clock estimate. They require no validity premise and neither find nor validate the tree. Check [validity](../CRT/SAT/Bounded/Core.lean#L528) separately before using the solver's semantic guarantee.
+
 - `BoundedSAT.Tree.validCheck_iff`, `extends_fork` and `extends_fork_pullback` certify the decomposition checks and the semantic join on shared positions.
 - `BoundedSAT.Tree.rows_distinct`, `mem_table` and `decideSAT_correct` certify candidate filtering and root nonemptiness. `BoundedSAT.Examples.tseitinTree_correct` connects the solver to circuit satisfiability.
 - `BoundedSAT.Tree.runWithObserver_rows` and `runWithObserver_independent` certify the ordered result for arbitrary observers. `observedCounts_eq` identifies each additive counter with the accepted `countedTable` specification. `observedCounts_work`, `observedCounts_width` and `observedCounts_logarithmic_width` transport the six bounds. The storage readouts still use `countedTable`.
