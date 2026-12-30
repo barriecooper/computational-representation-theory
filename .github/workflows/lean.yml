@@ -8,14 +8,21 @@ on:
 permissions:
   contents: read
 
+# Only first-attempt PR runs share a cancellable group. A retry of an old
+# revision must never displace a newer run, a main build or a deployment.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.run_attempt == 1 && format('pr-{0}', github.event.pull_request.number) || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.run_attempt == 1 }}
+
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
       - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
         with:
           lake-package-directory: lean
@@ -23,11 +30,11 @@ jobs:
           use-mathlib-cache: 'false'
           use-github-cache: 'false'
       - name: Fetch the Mathlib cache for the Lean imports
-        run: scripts/lean-dev cache
+        run: scripts/crt-resources -- scripts/lean-dev cache
       - name: Build all modules and audit transitive axioms
         env:
           EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           git rev-parse HEAD
           test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
-          scripts/lean-dev verify
+          scripts/crt-resources -- scripts/lean-dev verify
