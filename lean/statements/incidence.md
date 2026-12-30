@@ -1436,6 +1436,40 @@ example : (law 6).Best target (menu 6 .metered 10) 0 := by
 #check manufacture
 ```
 
+## Stopped innovations and expected reads
+
+[Can energy change which sensor to buy?](../../docs/mathematics/incidence/stopped-risk.md) · [Exact stopping replay](../../docs/mathematics/incidence/stopping-check.py)
+
+| Claim | Verification scope |
+| --- | --- |
+| Law and posterior | [Disagreement](../CRT/Algebraic/Observation/Disagreement.lean) proves the edge identity, normalization, bias, counting and one-third controls, projection and residual loss. The entropy characterization is on paper. |
+| Predictable transforms | [StoppedInnovation](../CRT/Algebraic/Observation/StoppedInnovation.lean) proves the martingale test, isometry, conditional variation, duration and stopped loss for finite prefixes. The anticipative counterexample is on paper. |
+| Executed prefixes | [ReadHistory](../CRT/Algebraic/Observation/ReadHistory.lean) proves refinement, stopping, cost and replay. [ParityHistory](../CRT/Algebraic/Observation/ParityHistory.lean) identifies the conditional mean before and after coverage. |
+| Sharp read costs | [Completion](../CRT/Algebraic/Observation/Completion.lean) charges each completion through stopped variation. [ExpectedReads](../CRT/Algebraic/Observation/ExpectedReads.lean) solves the fine lottery for any nonnegative allowance and the deterministic one-read case. [CodedSensor](../CRT/Algebraic/Observation/CodedSensor.lean) prices rounding and fractional reads. |
+| Purchase at five | [TiltDecision](../CRT/Algebraic/Observation/TiltDecision.lean) gives all optimal purchases under either policy for at least two signs, the exact six-sign switch, the tie and the fixed-reader control. The Python optimization is independent. |
+
+```lean
+import CRT.Algebraic.Observation.TiltDecision
+open Incidence.Transcript Incidence.Transcript.Parity
+#check Law.Stream.martingale
+#check Law.Stream.isometry
+#check Law.Stream.stopped
+#check Tree.cost
+#check Tree.accounting
+#check Tilt.lotteryPrice
+#check Tilt.codedPrice
+#check Tilt.decision
+example (p : Purchase) :
+    Tilt.optimal ⟨7/17, by norm_num, by norm_num⟩ 6 .lottery p ↔
+      p = .noisy ∨ p = .raw := by
+  norm_num [Tilt.switch]
+example (p : Purchase) :
+    Tilt.optimal ⟨5/11, by norm_num, by norm_num⟩ 6 .fixed p ↔ p = .noisy :=
+  Tilt.withoutSeed p
+example : Tilt.gain ⟨5/11, by norm_num, by norm_num⟩ = 1/8 := by
+  norm_num [Tilt.gain, Tilt.rho]
+```
+
 ## Changing the observer
 
 [Mixed restriction and wire prices](../../docs/mathematics/incidence/probe-reconstruction.md#what-does-changing-the-observer-cost) · [Exact replay](../../docs/mathematics/incidence/observer-check.py)

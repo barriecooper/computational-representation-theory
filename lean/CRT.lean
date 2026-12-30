@@ -239,6 +239,14 @@ public import CRT.Algebraic.Observation.AdaptiveParity
 public import CRT.Algebraic.Observation.SensorPrices
 public import CRT.Algebraic.Observation.SensorChoice
 public import CRT.Algebraic.Observation.SensorRecoding
+public import CRT.Algebraic.Observation.Disagreement
+public import CRT.Algebraic.Observation.StoppedInnovation
+public import CRT.Algebraic.Observation.ReadHistory
+public import CRT.Algebraic.Observation.ParityHistory
+public import CRT.Algebraic.Observation.Completion
+public import CRT.Algebraic.Observation.ExpectedReads
+public import CRT.Algebraic.Observation.CodedSensor
+public import CRT.Algebraic.Observation.TiltDecision
 public import CRT.Algebraic.Observation.PowerWire
 public import CRT.Algebraic.Observation.WireNoise
 public import CRT.Algebraic.Observation.AlignedWire
