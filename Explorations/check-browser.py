@@ -1,9 +1,13 @@
 """Playwright smoke test for a full build. Pass the preview parent or extracted archive directory."""
+from fractions import Fraction
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from itertools import product
 import json
+from math import prod
 from pathlib import Path
 import re
+from runpy import run_path
 from shutil import which
 import sys
 from threading import Thread
@@ -115,8 +119,158 @@ def check(browser, width):
     tab.close()
 
 
+def sensor_cases():
+    """Compute the reference answers from the existing finite optimizers."""
+    folder = Path(__file__).resolve().parents[1] / "docs/mathematics/incidence"
+    sensor = run_path(str(folder / "sensor-check.py"))
+    stopping = run_path(str(folder / "stopping-check.py"))
+    signs = list(product((-1, 1), repeat=7))
+    queries = [[lambda x, i=i: x[i] for i in range(7)], [prod]]
+    states = [(x, 3 if x[-1] == 1 else 1) for x in signs]
+    yield "worst", "1/3", False, [
+        sensor["optimizer"](states, qs, lambda x: prod(x[:-1]))(1) for qs in queries]
+    yield "free", "1/3", False, [sensor["free_loss"](states, qs) for qs in queries]
+    for weight in ("1/3", "7/17", "5/11", "1/1"):
+        q = Fraction(weight)
+        fixed, lottery = [], []
+        for qs in queries:
+            rows = [(tuple(f(x) for f in qs), prod(x[:-1]),
+                     q.numerator if x[-1] == -1 else q.denominator) for x in signs]
+            points, hull = stopping["frontier"](rows)
+            fixed.append(min(loss for cost, loss in points if cost <= 1))
+            lottery.append(stopping["mixed"](hull, 1))
+        yield "mean", weight, True, lottery
+        yield "mean", weight, False, fixed
+
+
+def check_sensors(browser, width, cases, scripts):
+    tab = browser.new_page(viewport={"width": width, "height": 844}, java_script_enabled=scripts)
+    errors = []
+    tab.on("pageerror", lambda error: errors.append(str(error)))
+    tab.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
+
+    def local(route):
+        if route.request.url.startswith(url):
+            route.continue_()
+        else:
+            errors.append(route.request.url)
+            route.abort()
+
+    def fits():
+        assert tab.evaluate("document.documentElement.scrollWidth") == width
+        # A word broken across lines can fit the viewport but be hard to read.
+        for link in tab.locator("nav a:not(.brand)").all():
+            assert link.evaluate("e => e.offsetHeight <= Math.ceil(parseFloat(getComputedStyle(e).lineHeight))")
+
+    def choose(group, value):
+        tab.check(f'input[name="{group}"][value="{value}"]')
+
+    def focused(selector):
+        assert tab.locator(selector + ":focus-visible").evaluate(
+            "e => parseFloat(getComputedStyle(e).outlineWidth) >= 2")
+
+    tab.route("**/*", local)
+    tab.goto(url)
+    fits()
+    if scripts:
+        tab.wait_for_function('document.querySelector("#status").textContent.includes("Search by")')
+        tab.fill("#query", "noisy sensor")
+        assert tab.locator('#hits a[href="Sensors.html"]').count() == 1
+    tab.click(".launch")
+    tab.wait_for_url(url + "Sensors.html")
+    assert tab.is_hidden("#experiment")
+    fits()
+    for summary in tab.locator("summary").all():
+        summary.click()
+    fits()
+    source = f"https://github.com/barriecooper/computational-representation-theory/blob/{revision}/"
+    for script in ("sensor-check.py", "stopping-check.py"):
+        assert tab.get_by_text(script, exact=True).get_attribute("href") == (
+            source + "docs/mathematics/incidence/" + script)
+    assert tab.get_by_text("Tilt.switch", exact=True).get_attribute("href").endswith(
+        "#Incidence.Transcript.Parity.Tilt.switch")
+    assert revision in tab.inner_text("footer")
+    expected = []
+    for rule, weight, seed, (fine, noisy) in cases:
+        if seed:
+            q = Fraction(weight)
+            expected.append([str(q), str(q/(1+q)), str(fine), str(noisy),
+                             "Tie" if fine == noisy else "Fine" if fine < noisy else "Noisy"])
+    assert [row.locator("th,td").all_inner_texts()
+            for row in tab.locator("#outcomes tbody tr").all()] == expected
+    tab.focus("[data-pick=fine]")
+    tab.keyboard.press("Enter")
+    if not scripts:
+        tab.wait_for_url(url + "Sensors.html#proof")
+        assert tab.is_hidden("#experiment") and not tab.locator(".try:visible").count()
+        assert not errors, errors
+        tab.close()
+        return
+
+    tab.keyboard.press("Tab")
+    focused("#reset")
+    tab.keyboard.press("Tab")
+    focused('[name="rule"]:checked')
+    tab.keyboard.press("ArrowLeft")
+    assert tab.inner_text("#winner") == "Fine wins"
+    tab.keyboard.press("ArrowRight")
+    for i in range(7):
+        tab.locator("#addresses button").nth(i).click()
+        assert tab.locator(".read").count() == 1
+        assert tab.locator("#addresses button").nth(i).get_attribute("class") == "read"
+        assert tab.locator(".unread").count() == 6
+        assert tab.inner_text(".out") == "C\n×"
+        assert tab.inner_text("#bill").endswith("= 5 units.")
+        assert tab.inner_text("#observation").endswith("Return 0.")
+    for rule, weight, seed, pair in cases:
+        choose("rule", rule)
+        if rule == "mean":
+            choose("weight", weight)
+            tab.set_checked("#seed", seed)
+        q = Fraction(weight)
+        assert f"Error probability {q/(1+q)}" in tab.inner_text("#terms")
+        losses = pair + [1]
+        best = [name for name, loss in zip(["Fine", "Noisy", "Abstain"], losses) if loss == min(losses)]
+        title = {1: best[0] + " wins", 2: "Fine and noisy tie", 3: "All three choices tie"}
+        assert tab.inner_text("#winner") == title[len(best)]
+        assert tab.locator(".score b").all_inner_texts() == list(map(str, losses))
+        fits()
+        choose("inspect", "noisy")
+        assert tab.inner_text(".read") == "C\n+1" and tab.locator(".out").count() == 7
+        assert tab.inner_text("#observation").endswith("Return 0." if q == 1 else "Return +1/2.")
+        choose("inspect", "fine")
+        if rule == "free":
+            assert tab.locator(".read").count() == 6
+            assert "included" in tab.inner_text("#bill")
+    tab.click("[data-rule=switch]")
+    assert tab.inner_text("#winner") == "Fine wins"
+    assert not tab.locator(".read").count() and "= 4 this run" in tab.inner_text("#bill")
+    choose("branch", "scan")
+    assert tab.locator(".read").count() == 6 and tab.inner_text(".unread") == "N\n?"
+    assert "= 10 this run. Mean bill 5." in tab.inner_text("#bill")
+    assert tab.inner_text("#observation").endswith("Return +1.")
+    tab.uncheck("#seed")
+    assert tab.inner_text("#winner") == "Noisy wins" and tab.is_hidden("#branches")
+    choose("inspect", "none")
+    assert tab.locator(".out").count() == 8 and tab.inner_text("#bill").startswith("0 units")
+    tab.click("#reset")
+    assert tab.is_hidden("#experiment")
+    tab.keyboard.press("Enter")
+    assert tab.is_checked('[value="worst"]') and tab.inner_text(".read") == "X1\n+1"
+    tab.click(".sensors a[href='index.html']")
+    tab.wait_for_url(url + "index.html")
+    tab.wait_for_function('document.querySelector("#status").textContent.includes("Search by")')
+    assert not errors, errors
+    print(width, "sensor choices checked against both optimizers, static and interactive")
+    tab.close()
+
+
+cases = list(sensor_cases())
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch(executable_path=which("chromium"))
-    for width in [390, 1280]:
-        check(browser, width)
+    for width in [320, 390, 1280]:
+        for scripts in (False, True):
+            check_sensors(browser, width, cases, scripts)
+        if width >= 390:
+            check(browser, width)
     browser.close()

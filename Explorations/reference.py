@@ -160,9 +160,16 @@ nav = " · ".join(f'<a href="{p}.html">{p}</a>' for p in pages)
 
 
 def write_page(name, article):
+    flag = mode == "full" and name in {"index", "Sensors"}
+    styles = '<link rel="stylesheet" href="sensors.css">' if flag else ""
+    title = "When would you pay for less information?" if name == "Sensors" else name
+    menu = f'<a href="index.html">CRT reference</a> · {nav} · {edit}'
+    if flag:
+        menu = ('<a class="brand" href="index.html">Computational representation theory</a>'
+                '<a href="index.html#query">Search</a><a href="index.html#chapters">Chapters</a>')
     (site / (name + ".html")).write_text(f"""<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{name} · CRT reference</title>
+<title>{title} · CRT reference</title>
 <style>
 body{{font:1.12rem/1.62 system-ui;color:#182f40;margin:auto;max-width:44rem;padding:2rem 5%;overflow-wrap:anywhere}}
 nav,footer{{font-size:.94rem;border-block:1px solid #ccd9dc;padding-block:1rem}}
@@ -173,7 +180,7 @@ input{{font:inherit;width:100%;padding:.5em;box-sizing:border-box}} code{{backgr
 .lookup{{background:#edf4f3;padding:1rem}} #hits small{{display:block}} li{{margin-bottom:1em}}
 button{{font:inherit;padding:.3rem 1rem}} :focus-visible{{outline:3px solid #a84900}}
 .eyebrow,label{{font-weight:bold;color:#215452}} #hits p{{margin:0;font-size:1rem}}
-</style><nav><a href="index.html">CRT reference</a> · {nav} · {edit}</nav>
+</style>{styles}<nav>{menu}</nav>
 <main>{article}</main><footer>{coverage} · <a href="inventory.json">Inventory</a><br>
 Revision {revision} · Dependency pages omitted<br>
 <a href="LICENSE.txt">Apache 2.0</a> · <a href="NOTICE.txt">Notices</a></footer></html>""")
@@ -214,16 +221,34 @@ Compare its first line with <code>{revision}</code>. Main can move and resumed f
 <a href="{repo}Explorations/README.md#match-a-revision">Recover this revision</a>.</p></aside>"""
     write_page(page, editor + re.sub(r'<a href="([^"]+)">([^<]+)</a>', resolve, article))
     search.append([page, page + ".html", unescape(re.sub("<[^>]+>", " ", article)), "Exploration", ""])
+# The guided experiment needs neither a Lean template nor a Codespace.
+start_page = Path("Explorations/start.html").read_text()
+if mode == "full":
+    def proof_link(match):
+        label = match[1]
+        item = entries["Incidence.Transcript.Parity." + label]
+        return f'<a href="{escape(item["docLink"])}">{label}</a>'
+
+    article = Path("Explorations/Sensors.html").read_text()
+    article = re.sub(r"@proof\(([\w.]+)\)", proof_link, article)
+    write_page("Sensors", article.replace("@repo/", repo))
+    for asset in ("sensors.js", "sensors.css"):
+        shutil.copyfile("Explorations/" + asset, site / asset)
+    search.append(["When would you pay for less information?", "Sensors.html",
+                   "Compare a noisy sensor with six signs. Try expected reads, a lottery and a change of law.",
+                   "Guided experiment", ""])
+    start_page = Path("Explorations/cover.html").read_text() + start_page[start_page.index('<section class="lookup"'):]
+
 for name, item in entries.items():
     module = item["docLink"][2:].split(".html#")[0].replace("/", ".")
     search.append([name, item["docLink"], item["doc"], f'{item["kind"]} · {module}', signatures[name]])
 (site / "topics.json").write_text(json.dumps(search, ensure_ascii=False))
 shutil.copyfile("Explorations/topics.js", site / "topics.js")
-write_page("index", Path("Explorations/start.html").read_text() + f"""
-<h2>Read a calculation or change it</h2>
+write_page("index", start_page + f"""
+<h2 id="chapters">Read a calculation or change it</h2>
 <p>Start with {nav}. Predict the outcome before reading each table.
 Follow a theorem to its assumptions and use its source link to see the proof.
-These pages are static. To run your own example, check out <code>{revision}</code>
+To run your own Lean example, check out <code>{revision}</code>
 and follow <strong>{edit}</strong>. The chapters and updated commentary postdate v0.3.0.</p>
 <h2>Choose a question</h2><ol>{"".join(paths)}</ol>
 <p>Guides open at this revision on GitHub. Search covers CRT and the chapters.
