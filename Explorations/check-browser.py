@@ -119,6 +119,73 @@ def check(browser, width):
     tab.close()
 
 
+def check_imports(browser, width):
+    tab = browser.new_page(viewport={"width": width, "height": 844})
+    errors = []
+    tab.on("pageerror", lambda e: errors.append(str(e)))
+    tab.route("**/*", lambda r: r.continue_() if r.request.url.startswith(url) else r.abort())
+    tab.context.grant_permissions(["clipboard-read", "clipboard-write"])
+    tab.goto(url + "?q=pebbling")
+    tab.wait_for_selector("#hits code")
+    assert tab.input_value("#query") == "pebbling"
+    for queries, name, module in [
+        (["pebbling", "recomputation", "how much work and storage does replay require?"],
+         "Incidence.RootedPorts.Replay.first_use", "CRT.Execution.Observers.ReplayBounds"),
+        (["expected reads", "worst path", "which sensor can I afford?"],
+         "Incidence.Transcript.Parity.Tilt.decision", "CRT.Algebraic.Observation.TiltDecision"),
+        (["bag size", "bag-size", "treewidth", "what does a supplied tree decomposition cost?"],
+         "Incidence.BoundedSAT.Tree.work_bounds", "CRT.SAT.Bounded.Cost"),
+    ]:
+        first = tab.locator("#hits li").first
+        for phrase in queries + [name]:
+            tab.fill("#query", phrase)
+            assert first.locator("a").first.inner_text() == name, phrase
+            assert first.locator("code").inner_text() == "import " + module
+            assert tab.evaluate("document.documentElement.scrollWidth") == width, phrase
+        assert tab.locator("#hits li").count() == 1
+        guide = first.locator("a").last.get_attribute("href")
+        assert f"/blob/{revision}/lean/statements/" in guide
+        first.get_by_role("button").focus()
+        tab.keyboard.press("Enter")
+        status = first.get_by_role("status")
+        status.wait_for()
+        if status.inner_text() == "Copied":
+            assert tab.evaluate("navigator.clipboard.readText()") == "import " + module
+        else:
+            assert tab.evaluate("getSelection().toString()") == "import " + module
+        first.locator("a").first.focus()
+        tab.keyboard.press("Enter")
+        target = tab.locator(":target")
+        target.wait_for()
+        assert target.get_attribute("id") == name
+        source = target.locator(".gh_link a").get_attribute("href")
+        assert f"/blob/{revision}/lean/{module.replace('.', '/')}.lean#L" in source
+        assert tab.locator(".route a").first.get_attribute("href") == guide
+        assert tab.evaluate("document.documentElement.scrollWidth") == width
+        tab.go_back()
+        tab.wait_for_selector("#hits code")
+    tab.fill("#query", "negation")
+    chapter = tab.locator("#hits li").filter(has=tab.get_by_role("link", name="Feedback", exact=True))
+    assert chapter.count() == 1 and not chapter.locator("code").count()
+    assert not errors, errors
+    tab.close()
+
+    # Static routes, including both old inbound bookmarks, require no script.
+    tab = browser.new_page(viewport={"width": width, "height": 844}, java_script_enabled=False)
+    tab.goto(url)
+    assert tab.locator("main li code").count() >= 3
+    for suffix in ("first_use", "volume"):
+        name = "Incidence.RootedPorts.Replay." + suffix
+        tab.goto(url + "CRT/Examples/Representations/Unfolding/ReplayFrontier.html#" + name)
+        tab.locator(":target a").focus()
+        tab.keyboard.press("Enter")
+        tab.wait_for_url(url + "CRT/Execution/Observers/ReplayBounds.html#" + name)
+        assert tab.locator(":target").get_attribute("id") == name
+        assert tab.locator(":target .gh_link a").count()
+    print(width, "questions, defining imports, keyboard copy and old bookmarks passed")
+    tab.close()
+
+
 def sensor_cases():
     """Compute the reference answers from the existing finite optimizers."""
     folder = Path(__file__).resolve().parents[1] / "docs/mathematics/incidence"
@@ -269,6 +336,7 @@ cases = list(sensor_cases())
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch(executable_path=which("chromium"))
     for width in [320, 390, 1280]:
+        check_imports(browser, width)
         for scripts in (False, True):
             check_sensors(browser, width, cases, scripts)
         if width >= 390:
