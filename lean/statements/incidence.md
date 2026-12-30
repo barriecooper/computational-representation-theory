@@ -703,16 +703,16 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 
 [Mathematical explanation](../../docs/mathematics/incidence/observable-geometry-and-resources.md#truncated-multiplication) · [Worked Lean application](../README.md#use-the-algebra-results)
 
-* [`truncated_exact_minimum`](../CRT/Algebraic/Deformation/Lifting/TruncatedMultiplication.lean#L543)
+* [`truncated_exact_minimum`](../CRT/Algebraic/Deformation/Lifting/TruncatedMultiplication.lean#L553)
   uses polynomial equality. For a $t$-product competitor,
-  [`truncated_box_exact_lower`](../CRT/Algebraic/Deformation/Lifting/TruncatedMultiplication.lean#L798)
+  [`truncated_box_exact_lower`](../CRT/Algebraic/Deformation/Lifting/TruncatedMultiplication.lean#L811)
   requires both $2\le 2^{\mathrm{ambient}}$ and $2^t\le 2^{\mathrm{ambient}}$
   so the box contains the whole support.
-* [`truncated_border_minimum`](../CRT/Algebraic/Deformation/Lifting/TruncatedMultiplication.lean#L218)
+* [`truncated_border_minimum`](../CRT/Algebraic/Deformation/Lifting/TruncatedMultiplication.lean#L228)
   needs only $2\le 2^{\mathrm{ambient}}$ for closure in the box.
   `truncated_two_is_W` identifies the dual-number case.
 * `truncated_mixed_lower`, `truncated_three_mixed_minimum`,
-  `truncated_four_mixed_minimum` and [`truncated_mixed_border_minimum`](../CRT/Algebraic/Deformation/Lifting/TruncatedMultiplication.lean#L875)
+  `truncated_four_mixed_minimum` and [`truncated_mixed_border_minimum`](../CRT/Algebraic/Deformation/Lifting/TruncatedMultiplication.lean#L888)
   cover the actual mixed projection.
 * `truncated_balanced_parallel` checks the actual slot height and coefficient
   error for the separated wrapped family.
@@ -862,7 +862,7 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 * [`full_error_limit`](../CRT/Algebraic/Deformation/Lifting/FourierLimit.lean#L133), [`parallel_error_limit`](../CRT/Algebraic/Deformation/Lifting/FourierLimit.lean#L153)
 * [`compile_quadratic`](../CRT/Algebraic/Deformation/Lifting/QuadraticCompiler.lean#L75)
 * [`controlled_quadratic`](../CRT/Algebraic/Deformation/Lifting/ControlledReadout.lean#L100)
-* [`fourier_moment_rigidity`](../CRT/Algebraic/Deformation/Lifting/FourierMoments.lean#L91)
+* [`fourier_moment_rigidity`](../CRT/Algebraic/Deformation/Lifting/FourierMoments.lean#L99)
 
 ### Presented modules and compatible chain lifts
 
@@ -927,7 +927,7 @@ uses namespace `PaddedFork`.
 
 * [`cubic_step`](../CRT/Algebraic/Deformation/Lifting/LocalCorrection.lean#L22), [`cubic_defect`](../CRT/Algebraic/Deformation/Lifting/LocalCorrection.lean#L27), [`correct_near`](../CRT/Algebraic/Deformation/Lifting/LocalCorrection.lean#L38), [`nearby_projection_rank`](../CRT/Algebraic/Deformation/Lifting/LocalCorrection.lean#L99), [`lift_projection`](../CRT/Algebraic/Deformation/Lifting/LocalCorrection.lean#L117)
 * [`compile_pairs`](../CRT/Algebraic/Deformation/Lifting/LocalPairs.lean#L21), [`PairedChart.projector`](../CRT/Algebraic/Deformation/Lifting/LocalPairs.lean#L47), [`local_pairs`](../CRT/Algebraic/Deformation/Lifting/LocalPairs.lean#L93)
-* [`budget`](../CRT/Algebraic/Deformation/Lifting/BlockPrograms.lean#L18), [`transport_budget`](../CRT/Algebraic/Deformation/Lifting/BlockPrograms.lean#L28), [`sum_budget`](../CRT/Algebraic/Deformation/Lifting/BlockPrograms.lean#L68), [`Block`](../CRT/Algebraic/Deformation/Lifting/BlockPrograms.lean#L84), [`block_exists`](../CRT/Algebraic/Deformation/Lifting/BlockPrograms.lean#L92), [`Block.restrict`](../CRT/Algebraic/Deformation/Lifting/BlockPrograms.lean#L133)
+* [`budget`](../CRT/Algebraic/Deformation/Lifting/BlockPrograms.lean#L18), [`transport_budget`](../CRT/Algebraic/Deformation/Lifting/BlockPrograms.lean#L28-L31), [`sum_budget`](../CRT/Algebraic/Deformation/Lifting/BlockPrograms.lean#L70), [`Block`](../CRT/Algebraic/Deformation/Lifting/BlockPrograms.lean#L86), [`block_exists`](../CRT/Algebraic/Deformation/Lifting/BlockPrograms.lean#L94), [`Block.restrict`](../CRT/Algebraic/Deformation/Lifting/BlockPrograms.lean#L135)
 * [`Block.unit`](../CRT/Algebraic/Deformation/Lifting/LocalBudget.lean#L32), [`LocalBudget`](../CRT/Algebraic/Deformation/Lifting/LocalBudget.lean#L41), [`local_of_one_block`](../CRT/Algebraic/Deformation/Lifting/LocalBudget.lean#L46), [`local_minimum`](../CRT/Algebraic/Deformation/Lifting/LocalBudget.lean#L58), [`restrict_budget`](../CRT/Algebraic/Deformation/Lifting/LocalBudget.lean#L81), [`budget_iff_blocks`](../CRT/Algebraic/Deformation/Lifting/LocalBudget.lean#L113), [`budget_iff_invariant_blocks`](../CRT/Algebraic/Deformation/Lifting/LocalBudget.lean#L144)
 * [`Block.generated`](../CRT/Algebraic/Deformation/Lifting/JointCorner.lean#L24), [`cornerEquiv`](../CRT/Algebraic/Deformation/Lifting/JointCorner.lean#L62), [`border_corner_bound`](../CRT/Algebraic/Deformation/Lifting/JointCorner.lean#L107)
 * [`exact_iff_primary`](../CRT/Algebraic/Deformation/Lifting/PrimaryBudget.lean#L51)
@@ -1446,7 +1446,7 @@ example : (law 6).Best target (menu 6 .metered 10) 0 := by
 | Predictable transforms | [StoppedInnovation](../CRT/Algebraic/Observation/StoppedInnovation.lean) proves the martingale test, isometry, conditional variation, duration and stopped loss for finite prefixes. The anticipative counterexample is on paper. |
 | Executed prefixes | [ReadHistory](../CRT/Algebraic/Observation/ReadHistory.lean) proves refinement, stopping, cost and replay. [ParityHistory](../CRT/Algebraic/Observation/ParityHistory.lean) identifies the conditional mean before and after coverage. |
 | Sharp read costs | [Completion](../CRT/Algebraic/Observation/Completion.lean) charges each completion through stopped variation. [ExpectedReads](../CRT/Algebraic/Observation/ExpectedReads.lean) solves the fine lottery for any nonnegative allowance and the deterministic one-read case. [CodedSensor](../CRT/Algebraic/Observation/CodedSensor.lean) prices rounding and fractional reads. |
-| Purchase at five | [TiltDecision](../CRT/Algebraic/Observation/TiltDecision.lean) gives all optimal purchases under either policy for at least two signs, the exact six-sign switch, the tie and the fixed-reader control. The Python optimization is independent. |
+| Purchase at five | [TiltDecision](../CRT/Algebraic/Observation/TiltDecision.lean) gives all optimal purchases under either policy for at least two signs, the exact six-sign switch [`Tilt.switch`](../CRT/Algebraic/Observation/TiltDecision.lean#L95), the tie and the fixed-reader control. The Python optimization is independent. |
 
 ```lean
 import CRT.Algebraic.Observation.TiltDecision

@@ -396,7 +396,7 @@ A single circuit on the full open disk restricts to every smaller concentric
 disk. Conversely, if every table failed somewhere on the full disk, one
 smaller concentric disk would contain a counterexample for each table, which
 would contradict its circuit witness at the same budget. The
-[controls](../CRT/Analytic/EML/Exhaustion.lean#L476) cover both zero-budget
+[controls](../CRT/Analytic/EML/Exhaustion.lean#L456-L489) cover both zero-budget
 leaf outputs and an unused undefined gate with repeated operands.
 [Issue #98](https://github.com/barriecooper/computational-representation-theory/issues/98)
 

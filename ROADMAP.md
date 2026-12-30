@@ -2,7 +2,9 @@
 
 ## Current priority
 
-[Issue #466](https://github.com/barriecooper/computational-representation-theory/issues/466) assesses the integrated library at the [accepted #465 merge](https://github.com/barriecooper/computational-representation-theory/issues/464#issuecomment-8194693302). The [release assessment](docs/evidence/2026-12-29-release-assessment.md) recommends repairing source links and rendered mathematics before a release decision. The researcher retains that decision.
+[Issue #472](https://github.com/barriecooper/computational-representation-theory/issues/472) repairs links, mathematical notation and reference search following the [#470 assessment](docs/evidence/2026-12-29-release-assessment.md) of the #465 merge. That assessment predates the [metered sensor comparison](docs/mathematics/incidence/conditional-risk.md) in #468 and the [six-sign lottery](docs/mathematics/incidence/stopped-risk.md) in #471. A later release would still need fresh verification and researcher disclosure review.
+
+The [probability and geometry directions](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-8203389799), [priced randomness](https://github.com/barriecooper/computational-representation-theory/pull/471#issuecomment-8204042846) and [Boolean compatibility](https://github.com/barriecooper/computational-representation-theory/issues/464#issuecomment-8194693302) remain [proposals](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-8204718888).
 
 ## Recent results
 

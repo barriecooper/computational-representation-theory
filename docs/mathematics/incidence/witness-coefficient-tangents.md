@@ -92,8 +92,8 @@ polynomial degree bound transfers to that model.
 
 Choose inner products on directions and observations, and write $A$
 for the matrix of $J_Z$ in those metric coordinates. The empirical
-tangent Gram operator $AA^*$ is the [Hodge operator with zero outgoing differential](../../../lean/CRT/Algebraic/Deformation/BatchMetric.lean).
-Its image is the attainable space and its kernel is $\ker A^*$.
+tangent Gram operator $`AA^*`$ is the [Hodge operator with zero outgoing differential](../../../lean/CRT/Algebraic/Deformation/BatchMetric.lean).
+Its image is the attainable space and its kernel is $`\ker A^*`$.
 The shortest least-squares lift $u$ is perpendicular to $\ker A$ and
 $y-Au$ is the orthogonal obstruction. A positive lower gain $s$ on the
 kernel complement gives $s\lVert u\rVert\le\lVert y\rVert$.

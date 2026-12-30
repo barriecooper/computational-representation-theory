@@ -9,7 +9,7 @@ A constant plus a linear combination of named quantities. Product programs permi
 
 ### Assignment
 
-For a presentation in a fixed model, values on the wires and relation data at occurrences, respecting the ordered ports. With the input fixed it is a point in the corresponding [fibre](#fibre). [Lean `Assignment`](../../lean/CRT/Foundations/Presentations/Syntax.lean#L65) · [Introduction](introduction.md#what-must-agree-when-computations-meet)
+For a presentation in a fixed model, values on the wires and relation data at occurrences, respecting the ordered ports. With the input fixed it is a point in the corresponding [fibre](#fibre). [Lean `Assignment`](../../lean/CRT/Foundations/Presentations/Syntax.lean#L82) · [Introduction](introduction.md#what-must-agree-when-computations-meet)
 
 ### Border cost
 
@@ -17,7 +17,7 @@ The least budget for which an output lies in a specified closure of the exact wi
 
 ### Boundary representation
 
-A state space with an input map and a readout map. In Lean this is a `BoundarySpan`. It may come from a presentation and model, or be specified directly. [Lean definition](../../lean/CRT/Representations/Sections/Core.lean#L9) · [Transport](incidence/folding-and-sections.md#sections-observables-and-transport) · [Introduction](introduction.md#what-must-agree-when-computations-meet)
+A state space with an input map and a readout map. In Lean this is a `BoundarySpan`. It may come from a presentation and model, or be specified directly. [Lean definition](../../lean/CRT/Representations/Sections/Core.lean#L18) · [Transport](incidence/folding-and-sections.md#sections-observables-and-transport) · [Introduction](introduction.md#what-must-agree-when-computations-meet)
 
 ### Circuit
 
@@ -55,7 +55,7 @@ Directed acyclic graph. Its arrows admit an ordering that places dependencies be
 <a name="tariff"></a>
 ### Declared charge
 
-A count specified by the execution model, sometimes called a tariff. Charges can count producers, selections and observer updates without measuring runtime or bit operations. [Lean erasure cost](../../lean/CRT/Execution/Observers/EventErasureCost.lean#L11)
+A count specified by the execution model, sometimes called a tariff. Charges can count producers, selections and observer updates without measuring runtime or bit operations. [Lean erasure cost](../../lean/CRT/Execution/Observers/EventErasureCost.lean#L18)
 
 ### Delayed feedback
 
@@ -100,7 +100,7 @@ The smallest unital algebra containing specified operators. Its regular action m
 <a name="pushout"></a>
 ### Gluing
 
-Identifying the images of a common interface in two presentations. A **pushout** is the joined presentation characterized by a bijection between maps out of it and pairs of maps agreeing on the interface. To assign values on it, the two assignments must agree on the interface, including required occurrence data. [Detailed construction](incidence/presentations-and-gluing.md) · [Lean gluing](../../lean/CRT/Foundations/Presentations/Pushout.lean#L64) · [Introduction](introduction.md#what-must-agree-when-computations-meet)
+Identifying the images of a common interface in two presentations. A **pushout** is the joined presentation characterized by a bijection between maps out of it and pairs of maps agreeing on the interface. To assign values on it, the two assignments must agree on the interface, including required occurrence data. [Detailed construction](incidence/presentations-and-gluing.md) · [Lean gluing](../../lean/CRT/Foundations/Presentations/Pushout.lean#L72) · [Introduction](introduction.md#what-must-agree-when-computations-meet)
 
 ### Homology
 
@@ -189,7 +189,7 @@ An ordered position in a constraint or operation, incident to a wire of the requ
 
 ### Presentation
 
-In the incidence model, a finite typed diagram of wires and constraint occurrences with ordered ports. It specifies the constraints to solve. A model and assignment give their interpretation and a solution. [Lean `Presentation`](../../lean/CRT/Foundations/Presentations/Syntax.lean#L25)
+In the incidence model, a finite typed diagram of wires and constraint occurrences with ordered ports. It specifies the constraints to solve. A model and assignment give their interpretation and a solution. [Lean `Presentation`](../../lean/CRT/Foundations/Presentations/Syntax.lean#L36)
 
 ### Program
 
@@ -209,7 +209,7 @@ In quadratic feedback, a state displacement of order $k$ at the marked critical 
 
 ### Readout
 
-A map from an internal state to the reported output. In a shared product program it may be an affine expression using the registers. The observable function results from applying the readout to the chosen states. [Lean boundary span](../../lean/CRT/Representations/Sections/Core.lean#L9)
+A map from an internal state to the reported output. In a shared product program it may be an affine expression using the registers. The observable function results from applying the readout to the chosen states. [Lean boundary span](../../lean/CRT/Representations/Sections/Core.lean#L18)
 
 ### Register
 
@@ -241,7 +241,7 @@ A shared-product program whose operands are homogeneous linear forms on separate
 
 ### Stored cost
 
-Cost assigned to the stored presentation, with a per-wire and per-occurrence weight in the incidence model. A shared gate appears once in storage, even if its unfolded expression uses it more than once. [Lean `storedCost`](../../lean/CRT/Foundations/Presentations/Cost.lean#L20)
+Cost assigned to the stored presentation, with a per-wire and per-occurrence weight in the incidence model. A shared gate appears once in storage, even if its unfolded expression uses it more than once. [Lean `storedCost`](../../lean/CRT/Foundations/Presentations/Cost.lean#L29)
 
 ### Summary
 

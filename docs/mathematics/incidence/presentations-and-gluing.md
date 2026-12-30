@@ -54,7 +54,7 @@ Fix finite nonnegative weights $a_s,b_r$ on vertex sorts and occurrence labels. 
  c(G_1\amalg_H G_2)=c(G_1)+c(G_2)-c(H).
 ```
 
-The Lean formula also holds when just the right leg is injective on vertices and occurrences. [Checked one-leg formula](../../../lean/CRT/Foundations/Presentations/Cost.lean#L134)
+The Lean formula also holds when just the right leg is injective on vertices and occurrences. [Checked one-leg formula](../../../lean/CRT/Foundations/Presentations/Cost.lean#L143)
 
 For arbitrary maps in the same fixed signature the pushout cost is at most $c(G_1)+c(G_2)$.
 

@@ -24,7 +24,7 @@ Given a valid tree covering the formula, the solver joins child tables on shared
 
 ## A lower bound at a fixed cut
 
-The exhibited formula in conjunctive normal form (CNF) for equality of two $k$-bit blocks uses $2k$ binary clauses. An accepting rectangle across the block cut can contain at most one diagonal point. Including two would force an off-diagonal point into the rectangle. Lean checks the resulting lower bound of $2^k$ rectangles for an exact cover at that cut. The statement concerns this representation of equality and leaves other decompositions and unrestricted circuit size open. These results give no P versus NP separation. [Checked rectangle bound](../../../lean/CRT/SAT/Bounded/Summaries.lean#L126) · [Restricted lower bounds](bounded-interface-sat.md#restricted-lower-bounds)
+The exhibited formula in conjunctive normal form (CNF) for equality of two $k$-bit blocks uses $2k$ binary clauses. An accepting rectangle across the block cut can contain at most one diagonal point. Including two would force an off-diagonal point into the rectangle. Lean checks the resulting lower bound of $2^k$ rectangles for an exact cover at that cut. The statement concerns this representation of equality and leaves other decompositions and unrestricted circuit size open. These results give no P versus NP separation. [Checked rectangle bound](../../../lean/CRT/SAT/Bounded/Summaries.lean#L122) · [Restricted lower bounds](bounded-interface-sat.md#restricted-lower-bounds)
 
 ## In this folder
 

@@ -68,7 +68,7 @@ The last case is exactly four-pattern support. The base gives 00, incomparabilit
 
 ## An actual substitution image
 
-Take an arbitrary list of directed edges $p:I\to V\times V$. The source vertices are leaves $V$ and binary consumers $I$, with ports in the order specified by $p$. Fix **one** relation $R\subseteq\{0,1\}^2$. The target vertices are the two nullary bits and one binary consumer per tuple in $R$, reading precisely that tuple. Both output lists are empty. These are ordinary [ordered diagrams](probe-presentations.md), with every substitution allowed.
+Take an arbitrary list of directed edges $p:I\to V\times V$. The source vertices are leaves $V$ and binary consumers $I$, with ports in the order specified by $p$. Fix **one** relation $`R\subseteq\{0,1\}^2`$. The target vertices are the two nullary bits and one binary consumer per tuple in $R$, reading precisely that tuple. Both output lists are empty. These are ordinary [ordered diagrams](probe-presentations.md), with every substitution allowed.
 
 Arity forces leaves to bits and consumers to consumers. The two operand equations identify the target tuple with the chosen endpoint bits. Its membership in $R$ is exactly the hard constraint. Conversely each solution supplies the unique consumer choices. `assign_decode` and `decode_assign` give the inverse equations, including repeated endpoints, isolated leaves and repeated edges. A consumer may have four possible images. The Boolean variables here are the leaves. Different relations at different consumers would need an additional construction.
 

@@ -81,16 +81,16 @@ remain reviewed mathematical calculations.
 
 ## Based presentation contractions
 
-[`Contraction`](../CRT/Transformations/PresentationContraction.lean#L20) packages maps
+[`Contraction`](../CRT/Transformations/PresentationContraction.lean#L28) packages maps
 in both directions, the two split identities and an endpoint homotopy for
-rectangular matrices over a commutative ring. [`Contraction.trans_assoc`](../CRT/Transformations/PresentationContraction.lean#L87)
-and [`Contraction.map_trans`](../CRT/Transformations/PresentationContraction.lean#L116)
+rectangular matrices over a commutative ring. [`Contraction.trans_assoc`](../CRT/Transformations/PresentationContraction.lean#L97)
+and [`Contraction.map_trans`](../CRT/Transformations/PresentationContraction.lean#L128)
 check composition and entrywise base change. The constructors are
-[`rowChange`](../CRT/Transformations/PresentationContraction.lean#L125),
-[`schur`](../CRT/Transformations/PresentationContraction.lean#L193) and
-[`append`](../CRT/Transformations/PresentationContraction.lean#L209), with supplied
-inverses where required. [`ChargedOperation.counts_append`](../CRT/Transformations/PresentationContraction.lean#L291)
-and [`counts_output_sum`](../CRT/Transformations/PresentationContraction.lean#L299) concern
+[`rowChange`](../CRT/Transformations/PresentationContraction.lean#L137),
+[`schur`](../CRT/Transformations/PresentationContraction.lean#L205) and
+[`append`](../CRT/Transformations/PresentationContraction.lean#L221), with supplied
+inverses where required. [`ChargedOperation.counts_append`](../CRT/Transformations/PresentationContraction.lean#L307)
+and [`counts_output_sum`](../CRT/Transformations/PresentationContraction.lean#L315) concern
 operand-erased operation lists. The nonlinear graph comparison and full
 schedules are reviewed prose. [Mathematical scope](../../docs/mathematics/transformations/presentation-contraction-composition.md) · [Acceptance](https://github.com/barriecooper/computational-representation-theory/issues/86#issuecomment-7344599900)
 
