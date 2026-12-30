@@ -33,13 +33,17 @@ Run these independent exact controls from the repository root. Follow each state
 
 [Observer changes](../mathematics/incidence/probe-reconstruction.md#what-does-changing-the-observer-cost) · Run `python3 docs/mathematics/incidence/observer-check.py`. The [exact controls](../mathematics/incidence/observer-check.py) check 125 symmetric normal differences on a two-dimensional source and four power chains, including tangent noise and collisions. The [proof map](../../lean/statements/incidence.md#changing-the-observer) separates finite controls from all-program and all-estimator bounds.
 
+### Boolean costs
+
 [Cubic pencils](../mathematics/boolean-sat/quadratic-sharing.md#how-much-does-a-cubic-pencil-cost) · [Lean proof map](../../lean/statements/boolean-sat.md#cubic-pencils-on-binary-pins) · Run `python3 -B docs/mathematics/boolean-sat/cubic-check.py` for [block and geometry checks](../mathematics/boolean-sat/cubic-check.py). Test all 64 single and 4,096 paired inputs, then classify the common isotropic spaces among 2,825 subspaces. Geometric equality is attainable. [Simultaneous restrictions](../mathematics/boolean-sat/quadratic-sharing.md#why-two-cubic-columns-need-nine-ands) prove the exact ordered minimum nine on twelve pins in Lean. The replay compares 64 indexed extension cases and both radical calculations on all 81 slices of a counterexample grid. The exact unrestricted 24-pin cost remains between 16 and 18.
 
 [Three ANDs per column](../mathematics/boolean-sat/quadratic-sharing.md#can-nonlinear-sharing-beat-three-ands-per-column) · [Lean proof map](../../lean/statements/boolean-sat.md#the-exact-column-price) · Run `python3 -B docs/mathematics/boolean-sat/pencil-check.py` for [binary controls](../mathematics/boolean-sat/pencil-check.py). Replay 4,096 and 65,536 rows of the three- and four-column witnesses, 20,160 dependent row lists and all 67 subspaces on four bits. Lean gives the lower bound for every ordered realization.
 
 [Pair controls](../mathematics/boolean-sat/quadratic-sharing.md#when-can-a-pair-save-a-product) check block sums, complements, a strict perimeter bound and the [hyperplane obstruction](../mathematics/boolean-sat/pair-check.py).
 
-[Circuit replay](../mathematics/boolean-sat/quadratic-sharing.md#do-quadratic-outputs-always-admit-an-optimal-one-layer-circuit) checks two explicit shared circuits on all 64 rows with [circuit-check.py](../mathematics/boolean-sat/circuit-check.py). Lean supplies the lower bounds. The same replay [distinguishes the Obuchi transcription](../mathematics/boolean-sat/quadratic-sharing.md#comparing-the-two-examples) by rank counts.
+[Circuit replay](../mathematics/boolean-sat/quadratic-sharing.md#do-quadratic-outputs-always-admit-an-optimal-one-layer-circuit) checks two explicit shared circuits on all 64 rows with [circuit-check.py](../mathematics/boolean-sat/circuit-check.py). Lean supplies the lower bounds. The same replay [distinguishes the Obuchi transcription](../mathematics/boolean-sat/quadratic-sharing.md#comparing-the-two-examples) by rank counts. For the checked result use `import CRT.Boolean.Quadratic.CircuitGap` and inspect `Incidence.BooleanQuadratic.XAG.circuit_gap` in the [statement reference](../../lean/statements/boolean-sat.md).
+
+### Further incidence controls
 
 [Arbitrary node recovery](#arbitrary-node-recovery) checks both tails, opposite products, adaptive replay and an asymmetric improvement.
 

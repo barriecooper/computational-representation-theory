@@ -1,10 +1,30 @@
 # Mathematics at a glance
 
-A computation has an answer, a way of obtaining it and a cost. Sharing work changes the cost without changing the answer. Forgetting an intermediate value can change which computations are possible next. What can we recover after we replace a computation by a linear representation? Start with [repeated pieces](#which-pieces-occur-repeatedly), ask [which maps come from diagrams](#which-maps-come-from-diagrams), then test [what a repair costs](#what-does-it-cost-to-keep-a-repair-direction).
+Suppose two calculations give the same answer on every input. Can we substitute one for the other? It depends on what the next step needs. A shared intermediate value may save work. A single recorded bit may hide the inputs yet make a prediction cheaper. Even two programs with the same price can react differently when we adjust them.
+
+Start with [sharing](#can-two-computations-share-work), try [buying information](#which-sensor-should-we-buy), then ask [which changes are possible](#what-does-it-cost-to-keep-a-repair-direction). In each case specify what we keep, what we may do with it and what we pay for.
 
 ## Can two computations share work?
 
 In the [shared square](introduction.md), a single multiplication supplies two inputs to the next gate. If two pieces use the same intermediate value, their internal choices must agree where they meet. [Gluing assignments](incidence/presentations-and-gluing.md) makes that condition precise. Counting a shared operation once can give a much smaller cost than expanding it at every use.
+
+For a sharper test take bits, make XOR and constants free, and pay once for each AND. In a **parallel** circuit each AND takes combinations of the original bits and constants. In an **ordered** circuit it may also use earlier products. If the outputs only contain terms of degree at most two, why pay to form terms of higher degree? Because they can cancel. For [five particular outputs on six bits](boolean-sat/quadratic-sharing.md#do-quadratic-outputs-always-admit-an-optimal-one-layer-circuit), six ordered ANDs suffice and are necessary. Every parallel solution needs at least seven, and seven work.
+
+Does that saving survive with just two outputs? This remains open in general. In one [family of pairs](boolean-sat/quadratic-sharing.md#how-much-does-a-cubic-pencil-cost) each column takes two triples of bits. Sum their dot products for one answer. For the other, first apply the same fixed linear change to the second triple in each column. On two columns (twelve input pins) both prices are nine. On four (24 pins) the parallel price is exactly 18 and the ordered price lies between 16 and 18 inclusive. [Lean bounds](../../lean/statements/boolean-sat.md#cubic-pencils-on-binary-pins) cover all allowed circuits. [Replaying example circuits](../evidence/README.md#boolean-costs) checks the constructions.
+
+## Which sensor should we buy?
+
+Sharing a product upstream can change what a buyer can afford downstream. Predict the product of six independent fair signs, scoring a prediction by its mean squared error. The fine package offers the six signs and a separate independent error sign that is negative one time in four. The coarse package supplies just the product multiplied by that error sign. Each costs three. Choose before seeing the data, with five units to spend. Abstaining gives zero as the prediction and one as the loss.
+
+With free decoding the fine package wins outright. Its full record, or **transcript**, determines the target and even the coarse bit. The bit alone leaves both answers possible. Now pay one to emit a prediction and one per coordinate read, with the budget binding on every path. **Buy the coarse bit.** Why can no clever choice of the first fine address match it?
+
+Only one read fits. Flip an unread target sign. The reader sees the same answer, the state is equally likely and the target changes sign. Paired this way, the best prediction is zero, with loss one. With the supplied bit the target agrees three times in four. Predict half the observed sign for loss 3/4. Both predictions are allowed codes. The buyer cannot manufacture that bit in a single fine read. [Supplier and reader rules](incidence/conditional-risk.md#what-the-supplier-sells)
+
+What if only the **average** number of reads must be at most one? A fixed decision tree either stops immediately or pays for its first read on every run, leaving no room for a second read with positive probability. But a free independent lottery **within the chosen purchase** can fund a complete six-sign scan one time in six and return zero otherwise. This is optimal for the fine package. Every completed scan costs at least six reads and every unfinished history still has the sign pairing. The loss is 5/6. At the original error rate the noisy bit still wins.
+
+Now increase the odds of disagreement (probability of disagreement divided by probability of agreement). At odds **7/17** either single purchase is optimal with the lottery, each with loss 5/6. At **5/11** the noisy loss rises to 7/8 and the fine package wins. Withdraw the seed at those same odds and the noisy package wins again. [Changing the law](incidence/stopped-risk.md) derives the switch. The finite stopping and purchase results are checked in Lean. Selecting the law by entropy minimisation is a prose argument. [Imports, reviews and replays](../evidence/README.md#reproduce-the-sensor-decisions)
+
+The distinction between what a record contains and what an allowed operation can extract also matters in algebra. Start by specifying how much of a product we want to retain.
 
 ## How many products does multiplication need?
 
@@ -12,19 +32,19 @@ Multiply two complex polynomials and keep the first $n$ coefficients, with $n\ge
 
 ## When do several outputs fit the same budget?
 
-Each product can contribute to several outputs, but they must use the same stored products. Recording the coefficients that mix two groups of inputs gives one matrix per output. For [two matrices of even size with an invertible combination](incidence/regular-pencils.md), normalize that combination to the identity. The fewest products allowed by rank suffice exactly when the other matrix is diagonal in some basis with entries repeated in pairs. [Larger families](incidence/regular-pencils.md#the-generated-algebra) can pass every pairwise test and still fail together.
+Each stored product may contribute to several answers. Here keep only coefficients that mix two groups of inputs, ignoring terms within either group. Arrange those coefficients in a matrix per answer, with one row per input in the first group and one column per input in the second. For [two matrices of even size with an invertible combination](incidence/regular-pencils.md), change coordinates so that combination becomes the identity. The fewest products allowed by rank suffice exactly when the other matrix is diagonal in some basis with entries repeated in pairs. [Larger families](incidence/regular-pencils.md#the-generated-algebra) can pass every pairwise test and still fail together.
 
 ## Which pieces occur repeatedly?
 
-A line can sit inside a representation without splitting off. To count copies of a given indecomposable piece, pair maps into the representation with maps back. Over the complex numbers, take the normalized trace of each composite on the piece. The rank of this pairing gives the [multiplicity](incidence/summands.md#why-the-rank-counts-copies). The count is intrinsic. Choosing the copies calls for actual inclusions and projections.
+To understand repetition, picture a diagram of finite-dimensional vector spaces and linear maps along arrows. Such a diagram is a **representation**. A line can be preserved by all the maps without having a preserved complement. To count copies that do split off, fix a nonzero piece that cannot itself be split as a direct sum of smaller pieces. Pair maps into the representation with maps back, respecting all the arrows. Over the complex numbers take the trace of each round trip on the piece divided by its total dimension. The rank of this pairing gives the [multiplicity](incidence/summands.md#why-the-rank-counts-copies). The count is intrinsic. Choosing the copies calls for actual inclusions and projections.
 
 This use of classical Krull–Schmidt theory has a [computational test](incidence/summands.md#read-a-diamond-from-arrow-equations). Solve the arrow equations in both directions to count a specified four-register diamond inside a larger diagram, without first decomposing it. A cost calculation needs more. For example, [restricting a minimum mixed product budget](incidence/regular-pencils.md#restriction-and-recombination-at-minimum-cost) uses projectors in the algebra generated by the normalized matrices. Commuting with those matrices alone does not put a projector in that algebra.
 
 ## Which maps come from diagrams?
 
-A **probe** is a test object whose maps into a representation we can observe. A Yoneda argument can [recover an arrow without a section](incidence/probe-presentations.md#recovering-arrows-without-a-section). Present the source by generators and relations built from finite sums and retracts of probes. If every probe map lifts through the presentation, compatible linear responses determine a unique arrow. The presentation itself need not split.
+A **probe** is a test object whose maps into a representation we can observe. Can we reconstruct a transformation from its effect on all these tests? A [reconstruction argument](incidence/probe-presentations.md#recovering-arrows-without-a-section) builds the source from sums of probes and their direct summands, then imposes relations. If every probe map to the source lifts before imposing the relations, compatible linear responses determine a unique arrow. This works even without a single linear choice of lifts respecting the diagram.
 
-An ordered diagram substitution sends vertices to vertices and preserves operand positions and outputs. It acts on functions by pullback. A recovered linear map can commute with every port operator and fix the outputs yet lie outside even the span of pullbacks. Conversely an average of two pullbacks can preserve the outputs without being a single substitution. With outputs present, fixing them requires the coefficients to sum to one.
+What if the arrow must implement a particular operation? An ordered diagram substitution sends vertices to vertices and preserves operand positions and outputs. Composing a function with the substitution gives its **pullback**. A recovered linear map can respect the operations of following each input port and fix the outputs yet lie outside even the span of pullbacks. Conversely an average of two pullbacks can preserve the outputs without being a single substitution. With outputs present, fixing them requires the coefficients to sum to one.
 
 **Can all rows use the same coefficients?** Two consumers of the same two leaves might agree on each leaf separately while one always sees equal values and the other always sees different values. Three methods locate what must agree.
 
@@ -36,9 +56,13 @@ The [Fano calculation](incidence/affine-tables.md#the-seven-line-control) keeps 
 
 ## What does it cost to keep a repair direction?
 
+A missing observation can also be a missing control. Fix a **marked** program, meaning we specify which parameters may change, which occurrences move together and which outputs we measure. Can we correct a requested error within a bound on the size of those changes?
+
 For [common lifts](incidence/summands.md#ordered-repairs-for-a-marked-extension), chosen invariant splittings of the kernel and quotient separate unrestricted linear corrections by ordered pairs of pieces. Adding their squared errors requires compatible orthogonal measurements. Sharing a parameter can couple choices again.
 
-In [three banks of squaring gates](incidence/repair-budget.md#three-actual-banks), vary gains $a,b,c$ with the readouts fixed. The response is $(a+b,tC(b+c))$ for a fixed linear map $C$. Cancel the first output and write $u=b+c$. Free gains deliver $u$ at minimum Euclidean norm $`\sqrt{2/3}\,\|u\|`$. Tying $a=b$ forces both to zero and raises the price to $`\|u\|`$. All directions survive, yet a fixed budget reaches a smaller ball. Tying $a=c$ instead forces $u=0$. The limiting repair theorem predicts the residual for these actual banks as $t$ tends to zero through nonzero values with budget $R/|t|$, $R>0$. This measures gain changes in the specified implementation.
+In [three banks of squaring gates](incidence/repair-budget.md#three-actual-banks), vary gains $a,b,c$ with the readouts fixed. The response is $(a+b,tC(b+c))$ for a fixed linear map $C$. Cancel the first output and write $u=b+c$. Free gains deliver $u$ at minimum Euclidean norm $`\sqrt{2/3}\,\|u\|`$. Tying $a=b$ forces both to zero and raises the price to $`\|u\|`$. All directions survive, yet a fixed budget reaches a smaller ball. Tying $a=c$ instead forces $u=0$. The limiting repair theorem predicts the residual for these actual banks as $t$ tends to zero through nonzero values with budget $R/|t|$, $R\gt 0$. This measures gain changes in the specified implementation.
+
+Even measuring the first response to a change can miss the answer. In a [two-edge cycle](incidence/repair-budget.md#a-forest-driving-a-gain-cycle) charge the two upstream gains, with their copies tied. The edge factors $1+t$ and $1-t$ have product $1-t^2$. Change the return factor to $1/(1+t)$. The derivatives at zero agree with the old ones, but the product now stays exactly one. For the unit target with equal coordinates, give the gains Euclidean budget $R/t^2$. In the first system the limiting error falls to zero at $R=2$. In the second it stays one for every positive $R$. [The second-order law](../research/programme.md#second-order-repair) explains why cancelling the visible error first matters. This prediction concerns the specified wiring and measurements. It gives no guarantee for an arbitrary implementation or an external physical system.
 
 ## Can a solution be extended or varied?
 
@@ -63,6 +87,8 @@ On a cycle, a nonzero total discrepancy prevents exact matching. For total discr
 A state fed back as input must reproduce itself. In [quadratic feedback](incidence/feedback.md#complex-branches-and-actual-descent), two local states have the same squared displacement. That value can be reported globally even when no continuous state can be chosen. This is the [square-root obstruction](introduction.md#from-one-input-to-a-whole-domain) again. Failure of one state choice still leaves open the cost of other recipes. That is why the logarithm example needs a classification of all cheaper circuits.
 
 ## What information must a solver or a machine keep?
+
+Return to the sensor. Two histories with the same present prediction might permit different next reads. For a machine, [comparing every legal continuation](incidence/feedback.md#which-data-must-survive-a-charged-step) can distinguish states even when the current answer agrees. That test charges the steps a machine takes. The sensor calculation instead averages loss over a specified law. Each comparison needs its own assumptions.
 
 [Boolean satisfiability](boolean-sat/README.md) illustrates how pieces of a formula can share just the assignments on their boundary. [Observed execution](execution/README.md) asks when a machine can skip generating event data without affecting a requested result. These bounds concern specific models and costs. They leave open whether efficient verification implies efficient solution (P versus NP) and the algebraic complexity question VP versus VNP.
 

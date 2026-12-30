@@ -1,16 +1,18 @@
 # Boolean circuits and bounded-interface SAT
 
-[Two cubic columns](quadratic-sharing.md#why-two-cubic-columns-need-nine-ands) See how the same four suffix gates must work on every restriction, forcing an exact cost of nine.
+Count shared ANDs with free affine operations. [Five outputs on six bits](quadratic-sharing.md#do-quadratic-outputs-always-admit-an-optimal-one-layer-circuit) cost six in order and seven in parallel. Whether any **pair** saves an AND remains open. [Proof status and replays](../../evidence/README.md#boolean-costs)
 
-[Cubic pencils](quadratic-sharing.md#how-much-does-a-cubic-pencil-cost) Count directions shared by the polar images and compare the resulting lower bound with a circuit that mixes two blocks.
+[Two cubic columns](quadratic-sharing.md#why-two-cubic-columns-need-nine-ands) See why the same suffix must work on every restriction. Two six-bit columns cost nine ANDs in either model.
+
+[Four cubic columns](quadratic-sharing.md#how-much-does-a-cubic-pencil-cost) Compare the ordered interval 16–18 with exact parallel cost 18.
 
 [Three ANDs per column](quadratic-sharing.md#can-nonlinear-sharing-beat-three-ands-per-column) Choose a fibre through an arbitrary ordered circuit. Count the two polar images to exclude every cheaper realization.
 
-[Why nine ANDs?](quadratic-sharing.md#why-do-three-columns-require-nine-ands) An independent slice rules out every eight-gate implementation of a twelve-bit pair, even when nonlinear wires cancel at readout.
+[Why nine ANDs?](quadratic-sharing.md#why-do-three-columns-require-nine-ands) A different twelve-bit pair uses three four-bit columns. An independent slice rules out eight gates even when nonlinear wires cancel at readout.
 
 [Quadratic pairs](quadratic-sharing.md#when-can-a-pair-save-a-product) compares scalar prices, protected substitutions and locally replaceable products.
 
-[Six versus seven](quadratic-sharing.md#do-quadratic-outputs-always-admit-an-optimal-one-layer-circuit) gives the conventional circuits and source assessment.
+[Source comparison](quadratic-sharing.md#comparing-the-two-examples) distinguishes the six-bit example from the transcription of Obuchi’s example.
 
 [Quadratic Boolean sharing](quadratic-sharing.md) studies the AND-only cost with free affine readout, including normalization of unrestricted chronological programs.
 
