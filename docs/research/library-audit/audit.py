@@ -137,8 +137,11 @@ def metadata(path, graph):
     compiled = {}
     counts = Counter()
     references = Counter()
+    complete = False
+    private_count = 0
     with path.open() as stream:
         for row in stream:
+            require(not complete, "trailing metadata")
             tag, *fields = row.rstrip("\n").split("\t")
             if tag == "M":
                 m, = fields
@@ -151,17 +154,29 @@ def metadata(path, graph):
             elif tag == "D":
                 m, _, private = fields
                 counts[m] += 1
+                private_count += private == "true"
             elif tag == "R":
                 m, _, n, _ = fields
                 references[m, n] += 1
+            elif tag == "End":
+                require(fields == [str(sum(counts.values()))], "bad declaration count")
+                complete = True
             else:
                 raise ValueError(row[:200])
+    require(complete, "incomplete metadata")
+    require(all(n in compiled for deps in compiled.values() for n, _ in deps),
+            "unresolved upstream module")
+    print("private constants", private_count)
     owners = {n for n in compiled if n == ROOT or n.startswith(ROOT + ".")}
     require(owners == graph.keys(), "compiled CRT inventory mismatch")
     for m in graph:
-        got = {(n, f) for n, f in compiled[m] if n != "Init"}
+        got = compiled[m] - {("Init", (True, meta, False)) for meta in (True, False)}
         require(got == graph[m], f"{m}: {got ^ graph[m]}")
     return compiled, counts, references
+
+
+def area(m):
+    return "Examples" if m.startswith(EX) else "Controls" if m.startswith(CTRL) else "other"
 
 
 def main():
@@ -188,7 +203,7 @@ def main():
         print("indexed", inventory(args.inventory, graph, sha))
     if args.metadata:
         compiled, counts, refs = metadata(args.metadata, graph)
-        upstream = closure({m: {n for n, _ in deps if n in compiled}
+        upstream = closure({m: {n for n, _ in deps}
                             for m, deps in compiled.items()})
         print("headers agree, CRT constants", sum(counts.values()))
     rows = {}
@@ -197,8 +212,11 @@ def main():
                    closure=sorted(reach(m)), public=sorted(public(m)), users=sorted(users(m)),
                    external=sorted({n for k in reach(m) for n, _ in graph[k] if n not in graph}))
         if args.metadata:
-            row.update(upstream=sorted(upstream(m) - graph.keys()), constants=counts[m],
+            other = upstream(m) - graph.keys()
+            row.update(upstream=len(other), byRoot=Counter(n.split(".")[0] for n in other),
+                       constants=counts[m],
                        references={n: refs[m, n] for n in sorted(reach(m)) if refs[m, n]})
+        row["crossings"] = sorted(n for n in adj[m] if area(n) != area(m))
         rows[m] = row
         if m.startswith((EX, CTRL)) or m == ROOT:
             continue
@@ -210,6 +228,8 @@ def main():
                     sorted(body, key=lambda m: -len(rows[m][key]))[:5]])
     for m in args.entries:
         print(m, {k: len(v) for k, v in rows[m].items() if isinstance(v, list)})
+        if args.metadata:
+            print("upstream", rows[m]["upstream"], rows[m]["byRoot"])
         print("imports", rows[m]["imports"])
     if args.json:
         args.json.write_text(json.dumps(dict(revision=sha, modules=rows), indent=1) + "\n")

@@ -1,0 +1,23 @@
+import CRT.Examples.Representations.Unfolding.ReplayFrontier
+
+/-! A prepaid initial store changes the length bound, not the peak lower bound
+at first use. The second example checks the empty-store boundary. -/
+open Incidence.RootedPorts.Replay
+
+/-- Four distinct operands and at most two prepaid values force at least
+three more instructions. A large terminal set can strengthen that bound. -/
+theorem residualBill {V : Type} [DecidableEq V] {P : Incidence.RootedPorts V}
+    {s a t : Finset V} {u : Plan V} {v : V} (d : Finset V)
+    (h : valid P s a u t = true) (out : v ∈ t) (fresh : v ∉ a)
+    (parents : d ⊆ Finset.univ.image (P.operand v))
+    (four : d.card = 4) (paid : a.card ≤ 2) :
+    5 ≤ high a u ∧ max 5 t.card ≤ 2 + u.length := by
+  obtain ⟨peak, work⟩ := first_use h out fresh d parents
+  have final := (volume h).1
+  omega
+
+example (k : ℕ) :
+    (∃ u, valid (star 8) Finset.univ ∅ u {none} = true ∧
+      high ∅ u ≤ 10 ∧ u.length ≤ k) ↔ 9 ≤ k := by
+  rw [star_frontier]
+  omega
