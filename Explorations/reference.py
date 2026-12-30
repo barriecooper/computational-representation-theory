@@ -185,8 +185,12 @@ nav = " · ".join(f'<a href="{p}.html">{p}</a>' for p in pages)
 def write_page(name, article):
     flag = mode == "full" and name in {"index", "Sensors"}
     styles = '<link rel="stylesheet" href="sensors.css">' if flag else ""
+    if name in pages:
+        styles = '<link rel="stylesheet" href="investigate.css"><script defer src="investigate.js"></script>'
     title = "When would you pay for less information?" if name == "Sensors" else name
     menu = f'<a href="index.html">CRT reference</a> · {nav} · {edit}'
+    if name in pages:
+        menu = f'<a href="index.html">CRT reference</a><a href="index.html#query">Search</a>{nav}'
     if flag:
         menu = ('<a class="brand" href="index.html">Computational representation theory</a>'
                 '<a href="index.html#query">Search</a><a href="index.html#chapters">Chapters</a>')
@@ -232,6 +236,9 @@ def resolve(match):
     return f'<a href="{repo}{dest}{fragment}">{label}</a>'
 
 
+for asset in ("investigate.css", "investigate.js"):
+    shutil.copyfile("Explorations/" + asset, site / asset)
+
 search = []
 for page in pages:
     article = subprocess.check_output(["pandoc", "-f", "gfm", "-t", "html", "--wrap=none",
@@ -244,7 +251,11 @@ At <a href="https://github.com/codespaces">Your codespaces</a> use the ⋯ menu 
 <p>Choose <strong>{page}.lean</strong> in the editor tabs or under Explorations.
 Compare its first line with <code>{revision}</code>. Main can move and resumed files can be older.
 <a href="{repo}Explorations/README.md#match-a-revision">Recover this revision</a>.</p></aside>"""
-    write_page(page, editor + re.sub(r'<a href="([^"]+)">([^<]+)</a>', resolve, article))
+    article = re.sub(r'<a href="([^"]+)">([^<]+)</a>', resolve, article)
+    article = re.sub(r'<!-- try:([a-z]+) -->', r'<section id="\1" class="bench" hidden></section>', article)
+    note = ("<p class='limits'>The controls use local JavaScript to illustrate the calculations. "
+            "Lean checks the linked mathematical statements. It does not check this display.</p>")
+    write_page(page, f'<div class="series">Investigation · {page}</div>' + article + note + editor)
     search.append([page, page + ".html", unescape(re.sub("<[^>]+>", " ", article)), "Exploration", ""])
 # The guided experiment needs neither a Lean template nor a Codespace.
 start_page = Path("Explorations/start.html").read_text()

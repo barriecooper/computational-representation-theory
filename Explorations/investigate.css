@@ -1,0 +1,53 @@
+/* The four calculation pages, including the small offline builds. */
+:root {--ink:#133936;--deep:#0c4641;--green:#106456;--line:#bfcec6;--pale:#e1efe7;--gold:#ffda78}
+[hidden] {display:none !important}
+* {box-sizing:border-box}
+body {max-width:48rem;padding:0 4% 3rem;color:var(--ink);background:#faf9f3}
+nav {display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;border-top:0;font-weight:650}
+nav a:first-child {margin-right:auto;color:var(--ink)}
+a {color:var(--green)}
+h1,h2 {font-family:Georgia,serif;text-wrap:balance;letter-spacing:-.03em}
+h1 {font-size:clamp(2.35rem,5vw,3.8rem);line-height:1.05;font-weight:500;margin:.25em 0}
+h1+p {font:1.32rem/1.5 Georgia,serif}
+h2 {font-size:clamp(1.65rem,4vw,2.25rem);margin:1.6em 0 .45em}
+.series,.caption {font:bold .79rem/1.4 system-ui;letter-spacing:.1em;text-transform:uppercase}
+.series {margin-top:2rem;color:var(--green)}
+table {display:table;width:100%;font-size:1rem;font-variant-numeric:tabular-nums}
+th {text-align:left;background:var(--pale)}
+td,th {padding:.5rem .35rem;vertical-align:top;border-color:var(--line)}
+td {background:white}
+blockquote {margin:1.4rem 0;padding:.1rem 1rem;background:#fff2ce;border-left:.3rem solid #c78a1e}
+pre {white-space:pre-wrap;overflow-wrap:anywhere;font-size:.94rem}
+code {background:var(--pale)}
+aside,.limits,footer {font-size:.95rem;margin-top:2rem}
+aside {padding:1.1rem;background:var(--pale)}
+aside p:last-child {margin-bottom:0}
+.bench {border:1px solid var(--line);background:white;border-radius:1rem;margin:1.6rem 0 2rem;
+  padding:clamp(.8rem,3vw,1.35rem);font-size:1rem;font-variant-numeric:tabular-nums}
+.bench header,.controls,.pair {display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
+.bench header {justify-content:space-between;margin-bottom:.8rem}
+.bench label {display:grid;gap:.3rem;font-size:.94rem;flex:1 1 7.5rem;min-width:0}
+.controls {align-items:end;margin:.7rem 0}
+button,select {font:600 1rem/1.25 system-ui;border:1px solid var(--green);border-radius:.45rem;
+  padding:.56rem .65rem;min-height:44px;max-width:100%;color:var(--deep);background:white;cursor:pointer}
+button {background:var(--deep);color:white}
+button:hover {background:#16685b}
+button.reset {color:var(--green);background:white;text-decoration:underline;border:0;padding:.3rem}
+button:disabled {color:#4d625e;background:#edf0ed;border-color:var(--line);cursor:default}
+:focus-visible,a:focus-visible {outline:3px solid #a13c0b;outline-offset:3px}
+.bench svg {display:block;width:100%;max-width:28rem;margin:auto;font:bold 15px system-ui}
+.diagram {background:var(--deep);color:white;border-radius:.6rem;padding:.6rem;text-align:center}
+.result {margin-top:.8rem;background:var(--pale);border-radius:.55rem;padding:.85rem}
+.result p {margin:.35rem 0}
+.pair {align-items:stretch}
+.pair>* {flex:1 1 13rem;min-width:0}
+.bits {display:flex;gap:.55rem;flex-wrap:wrap;margin:.8rem 0;align-items:center}
+.bits button {width:2.8rem}
+.bits span {min-width:1.75rem;text-align:center;border-bottom:2px dashed var(--line)}
+@media(max-width:32rem){
+  body {font-size:1.04rem}
+  nav {font-size:.88rem;gap:.4rem .7rem}
+  nav a:first-child {width:60%}
+  table {font-size:.86rem}
+  td,th {padding:.4rem .18rem}
+}
