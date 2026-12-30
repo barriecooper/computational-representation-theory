@@ -104,12 +104,13 @@ routes = [
 ]
 paths = []
 related = {}
-for name, (question, hints, guide) in guides.items():
+groups = {}
+for name, (question, hints, guide, group) in guides.items():
     item = entries[name]
     filename = item["docLink"][2:].partition("#")[0]
     reading = f'<a href="{repo}{guide}">{escape(question)}</a>'
-    related[filename] = reading
-    paths.append(f'<li>{reading} {escape(hints)}<br>'
+    related.setdefault(filename, []).append(reading)
+    groups.setdefault(group, []).append(f'<li>{reading} {escape(hints)}<br>'
                  f'<a href="{escape(item["docLink"])}">{escape(name)}</a> · '
                  f'<code>import {escape(owners[name])}</code></li>')
 
@@ -127,13 +128,16 @@ for question, guide, short, chapter in routes:
     reading = f'<a href="{repo}{guide_file}">Guide</a>'
     if chapter:
         reading += f' · <a href="{{root}}{chapter}.html">{chapter}</a>'
-    related[filename] = reading
+    related.setdefault(filename, []).append(reading)
     paths.append(f'<li>{question}<br>{reading.format(root="")} · <a href="{filename}">{short}</a></li>')
 edit = f'<a href="{repo}Explorations/README.md#edit-one-calculation">Edit locally</a>'
 pages = ["Sharing"] if mode == "sharing" else ["Feedback", "Sharing", "Cycle", "Diamond"]
 for chapter in pages:
     for path in re.findall(r"\(../lean/(CRT/[^)]+)\.lean\)", Path(f"Explorations/{chapter}.md").read_text()):
-        related.setdefault(path + ".html", f'<a href="{{root}}{chapter}.html">{chapter}</a>')
+        link = f'<a href="{{root}}{chapter}.html">{chapter}</a>'
+        links = related.setdefault(path + ".html", [])
+        if not any(link in row for row in links):
+            links.append(link)
 omissions = set()
 html_files = {p.relative_to(site).as_posix() for p in site.rglob("*.html")}
 
@@ -164,7 +168,7 @@ for filename in sorted(html_files):
     text = text.replace('name="q"', 'aria-label="Search declarations" name="q"')
     text = text.replace("<body>", '<body id="top"><!-- CRT navigation and local assets -->')
     if filename.startswith("CRT"):
-        links = related.get(filename, "").format(root=root)
+        links = " · ".join(related.get(filename, [])).format(root=root)
         text = text.replace("<main>", f'<main><p class="route">{links} {edit} · Dependency pages omitted</p>')
     if filename == "CRT/Examples/Representations/Unfolding/ReplayFrontier.html":
         text = text.replace("</main>", moved_links(entries, root) + "</main>")
@@ -196,6 +200,8 @@ h1,h2{{line-height:1.18;margin-top:1.4em}} h1{{font-family:Georgia,serif;font-si
 a{{color:#00695e;text-underline-offset:.16em}} a:focus-visible{{outline:3px solid #df8522}}
 table{{display:block;overflow:auto;border-collapse:collapse}} td,th{{padding:.45em;border-bottom:1px solid #ccd9dc}}
 input{{font:inherit;width:100%;padding:.5em;box-sizing:border-box}} code{{background:#edf4f3}}
+summary{{cursor:pointer;font-weight:bold;padding:.6rem 0;color:#215452}}
+details{{border-top:1px solid #ccd9dc}} details code{{user-select:all}}
 .lookup{{background:#edf4f3;padding:1rem}} #hits small,#hits code{{display:block}} #hits code{{user-select:all;overflow-wrap:anywhere}} li{{margin-bottom:1em}}
 button{{font:inherit;padding:.3rem 1rem}} :focus-visible{{outline:3px solid #a84900}}
 .eyebrow,label{{font-weight:bold;color:#215452}} #hits p{{margin:0;font-size:1rem}}
@@ -263,8 +269,9 @@ for name, item in entries.items():
     route = guides.get(name)
     search.append([name, item["docLink"], item["doc"], f'{item["kind"]} · {module}', signatures[name],
                    module, [route[0], route[1], repo + route[2]] if route else None])
-# Keep chapters in search, but rank direct question matches before incidental hits.
-search.sort(key=lambda row: row[0] not in guides)
+questions_html = "".join(
+    f'<details><summary>{escape(group)} ({len(items)})</summary><ol>{"".join(items)}</ol></details>'
+    for group, items in groups.items())
 (site / "topics.json").write_text(json.dumps(search, ensure_ascii=False))
 shutil.copyfile("Explorations/topics.js", site / "topics.js")
 write_page("index", start_page + f"""
@@ -273,7 +280,8 @@ write_page("index", start_page + f"""
 Follow a theorem to its assumptions and use its source link to see the proof.
 To run your own Lean example, check out <code>{revision}</code>
 and follow <strong>{edit}</strong>. The chapters and updated commentary postdate v0.3.0.</p>
-<h2>Choose a question</h2><ol>{"".join(paths)}</ol>
+<h2>Choose a question</h2>{questions_html}
+<h2>More reading paths</h2><ol>{"".join(paths)}</ol>
 <p>Guides open at this revision on GitHub. Search covers questions, CRT and the chapters.
 A defining import loads the module that owns the declaration. A guide may recommend
 another entry point for companion results or notation.

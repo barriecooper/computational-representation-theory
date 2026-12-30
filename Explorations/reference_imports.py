@@ -19,16 +19,26 @@ def questions(index, entries, library, expected):
     _, tail = index.read_text().split("<!-- import-questions -->\n")
     block, _ = tail.split("\n<!-- end-import-questions -->")
     result = {}
+    seen = set()
+    group = "Questions"
     for row in block.split("\n"):
+        if not row:
+            continue
+        if row.startswith("### ") and row[4:].strip():
+            group = row[4:].strip()
+            continue
         match = re.fullmatch(
             r"- \[([^]]+)\]\(([\w-]+\.md)#([\w-]+)\) (.+) "
             r"\[`([\w.]+)`\]\(\.\./(CRT/[\w/]+)\.lean#L(\d+)-L(\d+)\)", row)
         if not match:
             raise ValueError(f"Broken import question: {row}")
         question, guide, anchor, hints, label, source, start, end = match.groups()
+        if question in seen:
+            raise ValueError(f"Duplicate question: {question}")
+        seen.add(question)
         path = index.parent / guide
         headings = re.findall(r"^#+ (.+)$", path.read_text(), re.M)
-        if sum(h.lower().replace(" ", "-") == anchor for h in headings) != 1:
+        if sum(re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") == anchor for h in headings) != 1:
             raise ValueError(f"Missing or ambiguous question destination: {guide}#{anchor}")
         module = source.replace("/", ".")
         if module not in library:
@@ -38,9 +48,14 @@ def questions(index, entries, library, expected):
         candidates = [name for name, info in entries.items()
                       if info["docLink"] == f"./{source}.html#{name}"
                       and info["line"] == int(start) and name.endswith("." + label)]
-        if len(candidates) != 1 or candidates[0] in result or int(end) < int(start):
+        if len(candidates) != 1 or candidates[0] in result:
             raise ValueError(f"Expected one declaration for {row}")
-        result[candidates[0]] = (question, hints, f"{path}#{anchor}")
+        name, = candidates
+        span = entries[name]["sourceLink"].partition("#")[2]
+        bounds = re.fullmatch(r"L(\d+)-L(\d+)", span)
+        if not bounds or bounds[1] != start or not int(start) <= int(end) <= int(bounds[2]):
+            raise ValueError(f"Outside declaration range for {row}")
+        result[name] = (question, hints, f"{path}#{anchor}", group)
     return result
 
 

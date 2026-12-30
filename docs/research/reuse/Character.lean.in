@@ -1,0 +1,13 @@
+import CRT.Algebraic.Deformation.Lifting.PrimarySeparation
+
+/-! A twelve-dimensional test of what equal characters can miss. -/
+open Incidence.BilinearTensor
+
+/-- Even comparing the characteristic polynomials at every input
+cannot decide feasibility at six products in the closure. -/
+example : ∃ (o : Fin 6) (A B : RadicalAction 6 (6+6) o),
+    Function.Injective A.act ∧ Function.Injective B.act ∧
+    (∀ u, (A.act u).trace = (B.act u).trace ∧ (A.act u).charpoly = (B.act u).charpoly) ∧
+    A.slices ∈ budget true (6+6) 6 6 ∧ B.slices ∉ budget true (6+6) 6 6 := by
+  obtain ⟨o,A,B,ha,hb,_,_,_,eq,least,lower⟩ := Parity.separation (t := 6) (by decide)
+  exact ⟨o,A,B,ha,hb,eq,least.1,fun h => (Nat.lt_irrefl 6) (lower 6 h)⟩

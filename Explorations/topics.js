@@ -38,6 +38,10 @@ function definingImport(li, owner, name) {
   li.append(element("small", "Defining import"), line, copy, feedback);
 }
 
+function words(text) {
+  return text.match(/[\p{L}\p{N}_]+/gu) || [];
+}
+
 function render() {
   hits.replaceChildren();
   pager.hidden = true;
@@ -47,8 +51,20 @@ function render() {
     return;
   }
   const terms = text.split(/\s+/);
-  const matches = rows.filter(row => terms.every(term =>
-    row.key.includes(term) || row.key.includes(term.replaceAll("-", " "))));
+  // A full name is unambiguous. Rank only the words the guide actually covers.
+  const exact = rows.filter(row => row.owner && row.name === query.value.trim());
+  const tokens = words(text);
+  const direct = [];
+  const other = [];
+  const covers = key => terms.every(term =>
+    key.includes(term) || key.includes(term.replaceAll("-", " ")));
+  if (!exact.length) {
+    for (const row of rows) {
+      if (row.question && tokens.length && tokens.every(word => row.question.has(word))) direct.push(row);
+      else if (covers(row.key)) other.push(row);
+    }
+  }
+  const matches = exact.length ? exact : direct.concat(other);
   const count = matches.length;
   if (!count) {
     statusLine.textContent = "No results. Try fewer words or use the name search below.";
@@ -65,13 +81,13 @@ function render() {
     const link = element("a", row.name);
     link.href = row.url;
     li.append(link, element("small", row.context));
-    if (row.summary) li.append(element("p", row.summary));
-    if (row.owner) definingImport(li, row.owner, row.name);
     if (row.route) {
       const guide = element("a", row.route[0]);
       guide.href = row.route[2];
-      li.append(guide);
+      li.append(guide, element("p", row.route[1]));
     }
+    if (row.summary) li.append(element("p", row.summary));
+    if (row.owner) definingImport(li, row.owner, row.name);
     hits.append(li);
   }
   previous.disabled = page === 1;
@@ -113,6 +129,7 @@ async function start() {
     const data = await response.json();
     rows = data.map(([name, url, doc, context, signature, owner, route]) => ({
       name, url, context, owner, route, summary: (doc || signature).slice(0, 260),
+      question: route && new Set(words(route.slice(0, 2).join(" ").toLowerCase())),
       key: [name, doc, context, signature, ...(route || []).slice(0, 2)].join(" ").toLowerCase()
     }));
   } catch {

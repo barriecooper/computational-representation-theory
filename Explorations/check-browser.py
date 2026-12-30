@@ -35,7 +35,7 @@ def check(browser, width):
     tab.goto(url)
     tab.wait_for_function('document.querySelector("#status").textContent.includes("Search by")')
     query = tab.locator("#query")
-    hits = tab.locator("#hits a")
+    hits = tab.locator("#hits li > a:first-child")
     for phrase, end in [("blank event", "fold_project"), ("cycle defect", "harmonic_energy"),
                         ("arrow cancellation", "actual_sum_relation_iff"),
                         ("multiplicity spaces", "count"), ("tied gains", "adjacent_price")]:
@@ -128,10 +128,38 @@ def check_imports(browser, width):
     tab.goto(url + "?q=pebbling")
     tab.wait_for_selector("#hits code")
     assert tab.input_value("#query") == "pebbling"
+    # Probe the model distinctions independently of the displayed question titles.
+    for phrase, suffix in [
+        ("diagram map", "RootedPorts.image_iff"), ("group character", "Spectrum.multiplicity"),
+        ("same character", "Parity.separation"), ("count copies", "Summands.count"),
+        ("exact products", "BilinearTensor.truncated_exact_minimum"),
+        ("approximate products", "BilinearTensor.truncated_border_minimum"),
+        ("share multiplications", "ProductWitnessTangent.quadratic_tuple_iff_shared_factors"),
+        ("matrix slices", "BilinearTensor.regular_exact_pencil"),
+        ("lift a solution", "Presentation.lifts_iff"), ("uniform rate", "Cycle.weighted_repair_iff"),
+        ("quadratic repair", "Cycle.harmonic_energy"), ("lower gain", "Linearized.reconstruction_stable"),
+        ("first variation", "ProductWitnessTangent.J_eq_dual"), ("finite step", "Design.centred"),
+        ("close a loop", "Step.equilibrium_iff_one_tick"), ("choose a chart", "AtlasDispatch.dispatch_hit_cost"),
+        ("what survives erasure", "Program.compile_factorised"), ("shortest plan", "Replay.shortest_spec"),
+        ("storage lower bound", "Replay.first_use"), ("purchase seed", "Tilt.decision"),
+    ]:
+        tab.fill("#query", phrase)
+        first = tab.locator("#hits li").first
+        name = first.locator("a").first.inner_text()
+        assert name.endswith("." + suffix), (phrase, name)
+        assert first.locator("p").first.inner_text() and first.locator("code").count() == 1
+        tab.fill("#query", name)
+        assert tab.locator("#hits li").count() == 1 and first.locator("a").first.inner_text() == name
+    tab.fill("#query", "repair cost")
+    prices = tab.locator("#hits li > a:first-child").all_text_contents()[:2]
+    assert {p.split(".")[-1] for p in prices} == {"weighted_repair_iff", "harmonic_energy"}, prices
+
     for queries, name, module in [
         (["pebbling", "recomputation", "how much work and storage does replay require?"],
          "Incidence.RootedPorts.Replay.first_use", "CRT.Execution.Observers.ReplayBounds"),
-        (["expected reads", "worst path", "which sensor can I afford?"],
+        (["worst path", "worst-path"],
+         "Incidence.Transcript.Parity.wins_iff", "CRT.Algebraic.Observation.SensorChoice"),
+        (["expected reads", "which sensor can I afford?"],
          "Incidence.Transcript.Parity.Tilt.decision", "CRT.Algebraic.Observation.TiltDecision"),
         (["bag size", "bag-size", "treewidth", "what does a supplied tree decomposition cost?"],
          "Incidence.BoundedSAT.Tree.work_bounds", "CRT.SAT.Bounded.Cost"),
@@ -160,20 +188,34 @@ def check_imports(browser, width):
         assert target.get_attribute("id") == name
         source = target.locator(".gh_link a").get_attribute("href")
         assert f"/blob/{revision}/lean/{module.replace('.', '/')}.lean#L" in source
-        assert tab.locator(".route a").first.get_attribute("href") == guide
+        assert tab.locator(f'.route a[href="{guide}"]').count() == 1
         assert tab.evaluate("document.documentElement.scrollWidth") == width
         tab.go_back()
         tab.wait_for_selector("#hits code")
     tab.fill("#query", "negation")
     chapter = tab.locator("#hits li").filter(has=tab.get_by_role("link", name="Feedback", exact=True))
     assert chapter.count() == 1 and not chapter.locator("code").count()
+    tab.evaluate("Object.defineProperty(navigator, 'clipboard', {value: undefined})")
+    tab.fill("#query", "expected reads")
+    first.get_by_role("button").click()
+    assert "Selected" in first.get_by_role("status").inner_text()
+    assert tab.evaluate("getSelection().toString()") == first.locator("code").inner_text()
     assert not errors, errors
     tab.close()
 
     # Static routes, including both old inbound bookmarks, require no script.
     tab = browser.new_page(viewport={"width": width, "height": 844}, java_script_enabled=False)
     tab.goto(url)
-    assert tab.locator("main li code").count() >= 3
+    assert tab.locator("details li code").count() >= 22
+    summary = tab.locator("summary").filter(has_text="Exact and approximate")
+    summary.focus()
+    tab.keyboard.press("Enter")
+    link = tab.locator('details[open] a[href$=".truncated_exact_minimum"]')
+    assert link.is_visible() and tab.evaluate("document.documentElement.scrollWidth") == width
+    link.focus()
+    tab.keyboard.press("Enter")
+    assert tab.locator(":target").get_attribute("id").endswith(".truncated_exact_minimum")
+    assert tab.locator('.route a[href*="#truncated-multiplication"]').count() == 2
     for suffix in ("first_use", "volume"):
         name = "Incidence.RootedPorts.Replay." + suffix
         tab.goto(url + "CRT/Examples/Representations/Unfolding/ReplayFrontier.html#" + name)

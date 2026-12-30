@@ -1,0 +1,22 @@
+import CRT.Algebraic.Affine.CycleHarmonic
+
+/-! Compare two prices for a cycle with lengths two and three. -/
+open Incidence.AffineGraph.Cycle
+noncomputable section
+
+private def lengths : Edges 1 ℝ := Sum.elim (fun _ => 2) (fun _ => 3)
+private def rises : Edges 1 ℝ := fun _ => 5
+
+private theorem positive (i) : 0 < lengths i := by
+  cases i <;> norm_num [lengths]
+
+/-- At defect ten the energy is twenty, but a uniform rate of two suffices. -/
+example : edgeEnergy lengths (harmonic lengths 10) = 20 ∧
+    (∀ r : ℝ, (∃ u : Vertices 1 ℝ, Weighted lengths (rises - (graph 1).deltaOver u) r) ↔
+      2 ≤ r) := by
+  constructor
+  · rw [harmonic_energy lengths positive]
+    norm_num [total, lengths]
+  · intro r
+    rw [weighted_repair_iff lengths rises positive]
+    norm_num [weightedMean, total, lengths, rises, Real.norm_eq_abs]
