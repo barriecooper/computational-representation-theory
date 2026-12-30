@@ -1,0 +1,8 @@
+import CRT.Examples.Complexity.ErrorIteration
+
+/-! A client for the general recurrence filed with two worked runs. -/
+open Incidence.AtlasDispatch.ErrorPropagation
+
+example (n : ℕ) : iterateAffine (-1) 6 7 (2*n) = 7 := by
+  rw [iterate_formula _ _ _ _ (by decide), pow_mul]
+  norm_num

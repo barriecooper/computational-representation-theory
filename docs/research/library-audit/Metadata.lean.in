@@ -1,0 +1,34 @@
+import CRT
+import Lean.Elab.Command
+import Lean.Util.FoldConsts
+
+/-! Extract compiled module headers and direct CRT expression references.
+Run in the producer's pinned environment. Only the diagnostic loads CRT wholesale.
+Rows M and I describe modules and imports. D and R describe owned constants and
+their cross-module references. These are observations, not proof certificates. -/
+
+open Lean in
+run_cmd do
+  let some path ← IO.getEnv "CRT_ROWS" | throwError "set CRT_ROWS to an output file"
+  let out ← IO.FS.Handle.mk path .write
+  let env := (← getEnv).setExporting false
+  let names := env.header.moduleNames
+  for m in names, data in env.header.moduleData do
+    out.putStrLn s!"M\t{m}"
+    for i in data.imports do
+      out.putStrLn s!"I\t{m}\t{i.module}\t{i.isExported}\t{i.isMeta}\t{i.importAll}"
+  -- Match the environment ownership rule used by lean/Audit.lean.
+  let mut count := 0
+  for (name, ci) in env.constants.toList do
+    let some index := env.getModuleIdxFor? name | continue
+    let m := names[index]!
+    unless (`CRT).isPrefixOf m do continue
+    count := count + 1
+    out.putStrLn s!"D\t{m}\t{name}\t{isPrivateName name}"
+    for n in ci.getUsedConstantsAsSet do
+      let some idx := env.getModuleIdxFor? n | continue
+      let owner := names[idx]!
+      if owner != m && (`CRT).isPrefixOf owner then
+        out.putStrLn s!"R\t{m}\t{name}\t{owner}\t{n}"
+  out.putStrLn s!"End\t{count}"
+  out.flush

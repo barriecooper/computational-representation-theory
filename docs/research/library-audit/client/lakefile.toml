@@ -1,0 +1,6 @@
+name = "selective"
+[[require]]
+name = "crt"
+git = "https://github.com/barriecooper/computational-representation-theory.git"
+rev = "118c567d042ad4af767c1e6f90014f50e055ff65"
+subDir = "lean"

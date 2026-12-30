@@ -1,0 +1,16 @@
+import CRT.Algebraic.Observation.TiltDecision
+
+/-! At disagreement odds one to two, compare eight and twelve target
+signs at the same expected budget. Neither case uses the six-sign switch. -/
+open Incidence.Transcript Incidence.Transcript.Parity
+
+/-- The fine lottery ties at twelve, wins at eight, and loses its advantage
+without the seed. Each statement compares all purchases. -/
+theorem changingWidth (p : Purchase) :
+    let a : Tilt := ⟨1/2, by norm_num, by norm_num⟩
+    (a.optimal 12 .lottery p ↔ p = .noisy ∨ p = .raw) ∧
+    (a.optimal 8 .lottery p ↔ p = .raw) ∧
+    (a.optimal 8 .fixed p ↔ p = .noisy) := by
+  dsimp only
+  rw [Tilt.decision _ (by decide), Tilt.decision _ (by decide), Tilt.decision _ (by decide)]
+  cases p <;> norm_num [Tilt.rawGain, Tilt.gain, Tilt.rho]

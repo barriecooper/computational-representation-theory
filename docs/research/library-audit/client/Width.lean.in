@@ -1,0 +1,10 @@
+import CRT.SAT.Bounded.Cost
+
+/-! A work envelope for a supplied SAT tree. No search for the tree. -/
+open Incidence.BoundedSAT
+
+/-- At width at most three a linear budget suffices for the two counters. -/
+theorem smallBags {n : Nat} (t : Tree n) (h : t.width ≤ 3) :
+    t.work.pairTests + t.work.bitComparisons ≤ t.edges * 256 := by
+  obtain ⟨_, _, pairs, bits⟩ := t.work_bounds 3 h
+  omega
