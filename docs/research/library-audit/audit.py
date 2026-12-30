@@ -232,7 +232,7 @@ def main():
             print("upstream", rows[m]["upstream"], rows[m]["byRoot"])
         print("imports", rows[m]["imports"])
     if args.json:
-        args.json.write_text(json.dumps(dict(revision=sha, modules=rows), indent=1) + "\n")
+        args.json.write_text(json.dumps(dict(revision=sha, modules=rows), indent=1, sort_keys=True) + "\n")
 
 
 if __name__ == "__main__":
