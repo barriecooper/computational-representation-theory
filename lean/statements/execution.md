@@ -12,6 +12,8 @@ also records the runner boundary convention, source provenance and benchmark.
 
 ### Declared support and erasure
 
+`Incidence.Instrumentation.EventErasure.Program.compile_factorised` equates the compiled and full observed runs for the same fuel, state and accumulator. The update must factor through the projection at **every** accumulator and packet, including skipped events. Agreement on one trace cannot justify discarding a field. This preservation result gives no entitlement to read a field for free.
+
 Import [`CRT.Execution.Observers.EventErasure`](../CRT/Execution/Observers/EventErasure.lean) for `Program`, `Support`, `Packet.project` and the compiled runner. Give each event kind an occurrence bit and two field bits. The two typed producers are independent functions of the tag and endpoints. Supply a projected update or a `Factors` witness for an existing full update.
 
 - [`Program.run_correct`](../CRT/Execution/Observers/EventErasure.lean#L210) equates the selected runner with full execution followed by support projection.

@@ -6,6 +6,8 @@ Build the library below, then [run Euclid’s algorithm](#run-a-small-example) o
 
 Start with the [question index](statements/README.md#find-a-result-by-question). For [replay work and storage](statements/incidence.md#work-and-storage-for-replay), try “pebbling” or “recomputation”. For [which sensor can I afford?](statements/incidence.md#stopped-innovations-and-expected-reads), distinguish expected reads from the worst path. For [SAT on a supplied tree decomposition](statements/boolean-sat.md#bounded-interface-sat-and-semantic-summaries), check how bag size relates to treewidth.
 
+For [equal traces](statements/incidence.md#equal-traces-and-different-budgets), [product budgets](statements/incidence.md#truncated-multiplication) or [repair costs](statements/incidence.md#quadratic-overlap-energy-and-relation-limits), [try changing the inputs](../docs/research/reuse/second-pass.md).
+
 In the [reference](https://barriecooper.github.io/computational-representation-theory/) search by question or qualified name. Copy the defining import into a fresh client, then use `#check` with the full name. A guide may recommend another entry that also supplies examples or notation. Match the reference revision to the package you use. [Reproduce the client checks](../docs/research/reuse/README.md).
 
 ## Reproduce the verification

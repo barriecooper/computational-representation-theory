@@ -40,6 +40,8 @@ The first six modules use `Incidence.Tables`. The final two use `Incidence.Roote
 
 ## Signed gluing of port rows
 
+`import CRT.Representations.Morphisms.PortImage` and use `Incidence.RootedPorts.image_iff`. For diagrams with equal output counts and a join tree on the source bags, check that rows use only extendable assignments and that every joint gap on a tree edge vanishes. This decides membership in the linear span over the field. A signed combination need not be one substitution.
+
 [Image criterion](../../docs/mathematics/incidence/port-rows.md) · [Evidence](../../docs/evidence/2026-12-17-port-rows.md)
 
 The first two modules use `Incidence.Tables`. The adapters use `Incidence.RootedPorts`. The field is arbitrary through the defect test.
@@ -96,6 +98,8 @@ The first two modules use `Incidence.Tables`. The adapters use `Incidence.Rooted
 
 ### Character bounds and permitted measurements
 
+`import CRT.Algebraic.Observation.SimpleColumns` for `Incidence.Spectrum.multiplicity`. For finite-dimensional complex representations of a finite group, average the target character at each group element times the test character at its inverse. This gives the dimension of the intertwiner space. An irreducible test turns that dimension into a copy count. For [general operators](#summands-and-ordered-repairs), why expect an intertwiner to split?
+
 [Worked calculation](../../docs/mathematics/incidence/probe-reconstruction.md#choosing-six-measurements-by-character) · Search under `Incidence.Spectrum` and `Incidence.Three`.
 
 | Declarations | Scope |
@@ -113,7 +117,13 @@ The first two modules use `Incidence.Tables`. The adapters use `Incidence.Rooted
 | [`triple_units`](../CRT/Algebraic/Observation/TripleOffers.lean), [`three_halves`](../CRT/Algebraic/Observation/DensityCover.lean), [`doubled`, `density_bound`](../CRT/Algebraic/Observation/PlaneDensity.lean) | Scalar transfer for triples and the two-row density guarantee. |
 | [`certificate`, `affordable`, `union_price`](../CRT/Algebraic/Observation/OrbitCertificate.lean), [`table`, `density`, `additive_optimum`, `shared_optimum`](../CRT/Algebraic/Observation/OrbitTariffs.lean) | Exact pair and triple selection, greedy failure and shared calibration prices. |
 
+### Equal traces and different budgets
+
+`import CRT.Algebraic.Deformation.Lifting.PrimarySeparation`. For every t ≥ 5, `Incidence.BilinearTensor.Parity.separation` supplies two faithful actions in dimension 2t with square-zero radical. Their joint algebras are isomorphic and every input has matching trace and characteristic polynomial. One needs exactly t mixed products in closure, the other more than t. This [family](../../docs/mathematics/incidence/regular-pencils.md#a-positive-family-with-the-same-character) concerns algebra actions outside the finite-group character argument. It gives no exact price for the second action. [Check t = 6](../../docs/research/reuse/Character.lean.in).
+
 ## Summands and ordered repairs
+
+`import CRT.Representations.Summands.Multiplicity` for `Incidence.Summands.count`. Given a decomposition into indecomposable blocks, the rank of the composition pairing for an indecomposable test object counts the isomorphic blocks. Counting all maps into the object can overestimate this number. The [shear example](../CRT/Algebraic/Deformation/ShearSummands.lean#L71) admits a nonzero map but has multiplicity zero.
 
 [Mathematical account](../../docs/mathematics/incidence/summands.md) · [Evidence](../../docs/evidence/2026-12-17-summands.md)
 
@@ -406,6 +416,8 @@ The continuation in `MELMaximalExtensions` checks `normalized_log_of_within_two`
 
 ## Witness coefficient tangents
 
+`import CRT.Algebraic.Deformation.Tangent` and use `Incidence.ProductWitnessTangent.J_eq_dual`. For the supplied tuple program, coefficient direction and output index, the first variation is the second component of dual evaluation. This fixes the witness. It neither optimizes over equivalent programs nor prices noise at a [finite step](#finite-network-design).
+
 [Two-product classification](../../docs/mathematics/incidence/two-product-jets.md) gives the exact and limiting images. [UnivariateBorder](../CRT/Algebraic/Deformation/UnivariateBorder.lean) proves the joint gap. [FourthTangent](../CRT/Algebraic/Deformation/FourthTangent.lean) proves the common obstruction line.
 
 Import `CRT.Algebraic.Deformation` for the generic slot, differential, transport and replay interfaces. Add the topic-local result modules for named zero-product or square witnesses. [Deformation import map](../../docs/research/issue-210/deformation.md#reading-paths)
@@ -496,6 +508,8 @@ The checked weighted chart equations and reciprocal dual-number identity give th
 
 ## Feedback and finite dynamics
 
+`import CRT.Execution.Feedback.Delayed` for `Incidence.Delayed.Step.equilibrium_iff_one_tick`. Fix the input and a proposed state. The state is an equilibrium exactly when a delayed tick returns it. This gives no guarantee of existence or convergence. Try [negation](../../Explorations/Feedback.md).
+
 | Checked declaration | Scope |
 | --- | --- |
 | [`Feedback.assignmentEquiv`](../CRT/Foundations/Presentations/Feedback.lean) | Agreement of both typed boundary restrictions, including occurrence witnesses. |
@@ -572,6 +586,8 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 
 ## Computational atlases and charged dispatch
 
+`import CRT.Execution.Atlases.Dispatch`. For an ordered list with a failing prefix and a successful next test, `Incidence.AtlasDispatch.dispatch_hit_cost` adds the failed tests, the successful test and its evaluation. The suffix costs nothing. This [scan](../CRT/Execution/Atlases/Dispatch.lean) does not choose the cheapest ordering.
+
 | Lean declarations | Scope and source |
 | --- | --- |
 | `Atlas.restrict`, `Atlas.refine`, `Atlas.refineBy`, `Atlas.storage_le` | Actual inherited witnesses and finite storage inequality. [Atlas](../CRT/Representations/Sections/Atlas.lean) |
@@ -616,6 +632,8 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 
 ## Restricted overlap and weighted subdivision
 
+`import CRT.Algebraic.Affine.WeightedRepair`. For real edge data on a cycle with positive lengths, `Incidence.AffineGraph.Cycle.weighted_repair_iff` says a vertex correction meets a uniform rate precisely when that rate covers the absolute total defect divided by total length. See the [attaining potential](#importing-weighted-repair). For a sum of squares use the [energy calculation](#quadratic-overlap-energy-and-relation-limits).
+
 | Lean declarations | Source |
 | --- | --- |
 | `actual_mark_values`, `edgeCoordinates`, `expand_cocycle`, `connecting_mark`, `restricted_glues` | [Patches](../CRT/Algebraic/Affine/GraphPatch.lean) · [Restricted matching](../CRT/Algebraic/Affine/RestrictedMatching.lean) |
@@ -625,6 +643,8 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 | `restricted_triangle_nonzero`, `collapse_escape`, `normalized_class_and_bounds`, `solveRational_residual` | [Cycle controls](../CRT/Examples/Foundations/Presentations/CycleComparison.lean) |
 
 ## Quadratic overlap energy and relation limits
+
+`import CRT.Algebraic.Affine.CycleHarmonic` and use `Incidence.AffineGraph.Cycle.harmonic_energy`. With positive edge lengths, the harmonic residual spreads the defect in proportion to length. Its energy is squared defect divided by total length. This evaluation alone does not compare every competitor. The [unequal lengths client](../../docs/research/reuse/Repair.lean.in) gives energy 20 and uniform rate 2 for defect 10.
 
 | Lean declarations | Source |
 | --- | --- |
@@ -636,6 +656,8 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 | `projection_idempotent`, `symmetric_pairing`, `graph_lagrangian`, `vertical_lagrangian`, `lift_graph`, `lift_readout`, `relative_graph`, `horizontal_limit`, `vertical_limit_atTop`, `vertical_limit`, `projection_escape_locus` | [Framed scalar relations and escape](../CRT/Algebraic/Deformation/Lifting/ScalarRelation.lean) |
 
 ## Hodge, elimination and penalty relations
+
+`import CRT.Algebraic.Deformation.Lifting.OrthogonalReconstruction`. If the map expands every vector orthogonal to its kernel by at least a factor c > 0, `Incidence.Linearized.reconstruction_stable` bounds the change of the reconstructed vector by the change of data divided by c. Can it recover a hidden kernel component? The [reconstruction](../CRT/Algebraic/Deformation/Lifting/OrthogonalReconstruction.lean) picks the orthogonal representative.
 
 | Lean declarations | Source |
 | --- | --- |
@@ -675,6 +697,8 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 
 ### Bounded height, shared quadratic forms and slice equations
 
+`import CRT.Algebraic.Deformation.Lifting.QuadraticRank`. For complex outputs of degree at most two, `Incidence.ProductWitnessTangent.quadratic_tuple_iff_shared_factors` tests a common budget of t products. The quadratic parts must lie in the span of the same t products of homogeneous linear forms. Each output can choose its own coefficients and affine part. Separate short schedules do not prove this joint condition. For two regular slices see the [pencil test](#regular-pencils-and-sharp-approximation).
+
 * `boundedSlotError_attained`, `boundedSlotError_le_iff`,
   `mem_border_iff_boundedSlotError` and `exactCoordinates_mem_slotEscape`
   distinguish required height from unbounded families of exact witnesses.
@@ -713,6 +737,8 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
   the induced minimizer on affine translates.
 
 ### Truncated multiplication
+
+`import CRT.Algebraic.Deformation.Lifting.TruncatedMultiplication` for both prices of the first m coefficients of a product, with m = n + 1. `Incidence.BilinearTensor.truncated_exact_minimum` needs exactly 2m − 1 products for polynomial equality. `Incidence.BilinearTensor.truncated_border_minimum` needs m in the closure of the coefficient image when the ambient degree bound is at least two. Closure gives no coefficient height bound at a prescribed tolerance. [Four products reach only the limit for four coefficients](../../docs/research/reuse/Products.lean.in).
 
 [Mathematical explanation](../../docs/mathematics/incidence/observable-geometry-and-resources.md#truncated-multiplication) · [Worked Lean application](../README.md#use-the-algebra-results)
 
@@ -846,6 +872,8 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 
 ## Regular pencils and sharp approximation
 
+`import CRT.Algebraic.Deformation.Lifting.PencilTransport` for `Incidence.BilinearTensor.regular_exact_pencil`. Take two complex slices of size 2t, an invertible mixing of the outputs and an invertible first mixed slice. Multiply the second on the left by the inverse of the first. Exact mixed cost t is feasible precisely when the result is similar to a diagonal with entries repeated in pairs. A square characteristic polynomial alone misses the diagonalizability test. Compare the closure criterion below.
+
 [Proof guide and scope](../../docs/mathematics/incidence/regular-pencils.md)
 
 ### Mixed coefficient cost
@@ -887,6 +915,8 @@ The [mathematical account](../../docs/mathematics/incidence/feedback.md) records
 [Issue #289](https://github.com/barriecooper/computational-representation-theory/issues/289) · [Presentation guide](../../docs/mathematics/incidence/diamond-specialization.md#intrinsic-cycles-and-liftability) · [Pencil and approximation guide](../../docs/mathematics/incidence/regular-pencils.md#testing-all-centers)
 
 ### Principal reductions and liftability
+
+`import CRT.Homological.Quivers.Results.Diamond.JetLifts` for `Incidence.DiamondRepresentation.Terminal.Presentation.lifts_iff`. Use an injective presentation into a torsion-free module over a commutative domain and a nonzero parameter u. A cycle modulo u lifts modulo u^(m+1) exactly when its class under `cycleEquiv` is divisible by u^m in the presented module. A test at one depth does not supply compatible lifts at every depth.
 
 * [`cycleEquiv`](../CRT/Homological/Quivers/Results/Diamond/PrincipalCycles.lean#L76), [`cycleEquiv_apply`](../CRT/Homological/Quivers/Results/Diamond/PrincipalCycles.lean#L115), [`cycleEquiv_symm`](../CRT/Homological/Quivers/Results/Diamond/PrincipalCycles.lean#L119), [`cycle_natural`](../CRT/Homological/Quivers/Results/Diamond/PrincipalCycles.lean#L152)
 * [`transition_apply`](../CRT/Homological/Quivers/Results/Diamond/PrincipalCycles.lean#L193), [`jet_down`](../CRT/Homological/Quivers/Results/Diamond/PrincipalCycles.lean#L202), [`jet_up`](../CRT/Homological/Quivers/Results/Diamond/PrincipalCycles.lean#L209)
@@ -1421,6 +1451,8 @@ example : Fits (window 9 5) 3 ∧ ¬Fits (window 9 5) 2 := by
 
 ## Conditional risk and sensor choice
 
+`import CRT.Algebraic.Observation.SensorChoice`. With at least one fair sign and independent flip probability one quarter, `Incidence.Transcript.Parity.wins_iff` characterizes all winning purchases including ties. The purchase must fit and its best remaining score must reach the frontier. Metered mode caps each path. Free mode permits arbitrary decoding. To allow rare long scans at a mean charge use the [expected reads theorem](#stopped-innovations-and-expected-reads).
+
 [When should we buy less information?](../../docs/mathematics/incidence/conditional-risk.md) · [Exact replay](../../docs/mathematics/incidence/sensor-check.py)
 
 | Claim | Verification scope |
@@ -1580,7 +1612,7 @@ import CRT.Algebraic.Observation.SlotSchedule
 
 [Worked decision](../../docs/mathematics/incidence/witness-coefficient-tangents.md#how-far-should-the-network-move) · [Replay](../../docs/mathematics/incidence/finite-step.py)
 
-Import `CRT`. Try `#check Incidence.Design.centred` in Infoview.
+`import CRT.Algebraic.Observation.StepRisk` for `Incidence.Design.centred`. Fix a positive step t and a finite list of real locations whose squared quadratic distance D from the affine span is positive. The two readings have opposite signals and affine nuisance, an arbitrary common offset, coefficient drift of magnitude at most Ct² and a single Euclidean error budget δ across both readings. For nonnegative C and δ the least worst-case coefficient error is `Ct² + δ / (√2 · t · √D)`. This prices a supplied step. The worked choice of step above is a paper argument with a separate Python replay. This theorem does not optimize the step.
 
 - [Incidence.Design.triple, midpoint, ceiling and balanced](../CRT/Algebraic/Observation/Placement.lean) bound the distance. [gaps](../CRT/Algebraic/Observation/TripleGap.lean) gives the exact unequal-gap formula.
 - [residual, minimax, one_sided, optimal, invisible, centred, ambiguous and signed_cap](../CRT/Algebraic/Observation/StepRisk.lean) use raw Euclidean noise. The variable shift in Safe is measured in slope units.

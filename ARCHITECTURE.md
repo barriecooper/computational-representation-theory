@@ -36,4 +36,4 @@ For executable presentations, define semantic events in the authoritative implem
 
 Native bounded Post belongs to the ordinary CRT library. Its ordered net and block interfaces retain the graph and its named outputs, and its controls and private declarations participate in the standard build and transitive audit. Frontier remains an independently certified historical comparison in Git. [Native Post](docs/mathematics/execution/native-post/README.md) · [Frontier archive and validation](docs/research/machine-foundation-validation.md)
 
-[Worked imports](lean/README.md#use-the-algebra-results) · [Statement index](lean/statements/README.md) · [Historical module migration](docs/research/issue-210/README.md)
+[Worked imports](lean/README.md#use-the-algebra-results) · [Statement index by question](lean/statements/README.md#find-a-result-by-question) · [What equal characters miss](lean/statements/incidence.md#equal-traces-and-different-budgets) · [Finite-step precision](lean/statements/incidence.md#finite-network-design) · [Historical module migration](docs/research/issue-210/README.md)
