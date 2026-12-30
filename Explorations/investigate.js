@@ -171,3 +171,100 @@ panel("recipes", "Follow the products", (box, get) => {
   };
   box.onchange();
 });
+
+// All operands in these controls are small integers.
+function fraction(n, d=1) {
+  if (d <= 0) throw new RangeError("Use a positive denominator");
+  let a = Math.abs(n), b = d;
+  while (b) [a,b] = [b,a%b];
+  return (n < 0 ? "−" : "") + Math.abs(n)/a + (d === a ? "" : "/" + d/a);
+}
+
+function vertex(x, y, name) {
+  return `<circle cx="${x}" cy="${y}" r="16" fill="#ffda78"/>
+    <text x="${x}" y="${y+5}" fill="#133936">${name}</text>`;
+}
+
+panel("rises", "Walk the triangle", (box, get) => {
+  box.innerHTML = `<div class="controls">
+    ${select("origin","Height at 0",[-2,0,5],0)}
+    ${select("rise","Rise 2 → 0",[-4,-3,-2,-1,0,1],-2)}
+    ${select("extra","Test 0 → 2",[["off","No edge"],3,4])}</div>
+    <div id="triangle"></div><div class="result" id="closure" role="status"></div>`;
+  box.onchange = () => {
+    const h = Number(get("origin").value), c = Number(get("rise").value), d = get("extra").value;
+    const test = d === "off" ? "" : `<path d="M38 160 Q140 248 242 160" stroke="#ffda78"
+      stroke-width="2" stroke-dasharray="5 4" fill="none"/><path d="M222 169l14-4-6 13"/>
+      <text x="140" y="191">Test +${d}</text>`;
+    get("triangle").innerHTML = diagram(d === "off" ? 178 : 218,
+      `0 to 1 rise 1, 1 to 2 rise 2, 2 to 0 rise ${c}. Test edge ${d}.`, `
+      <path d="M38 144L140 42L242 144Z" stroke="#bfe6d5" stroke-width="2" fill="none"/>
+      <path d="M113 61l14-6-6 14M158 68l-6-14 14 6M77 138l-12 6 12 6"/>
+      <text x="70" y="85">+1</text><text x="210" y="85">+2</text>
+      <text x="140" y="133">${fraction(c)}</text>${test}
+      ${vertex(38,144,0)}${vertex(140,42,1)}${vertex(242,144,2)}
+      <text x="38" y="117">h=${h}</text><text x="140" y="18">h=${h+1}</text>
+      <text x="242" y="117">h=${h+3}</text>`);
+    get("closure").textContent = `Walk ${h} → ${h+1} → ${h+3} → ${h+3+c}. Triangle ${c === -3 ? "closes" : "fails"}.
+      Defect ${fraction(3+c)}.` + (d === "off" ? "" : ` Direct test ${d === "3" ? "passes" : "fails"} (need 3).`);
+  };
+  box.onchange();
+});
+
+panel("repair", "Spread the defect", (box, get) => {
+  box.innerHTML = `<div class="controls">
+    ${select("lengthB","Closing length b",[1,2,3,4,[0,"0 · test"]])}
+    ${select("defect","Total defect s",[-1,0,1,2,3],1)}</div>
+    <div id="allocation"></div><div class="result" id="prices" role="status"></div>`;
+  box.onchange = () => {
+    const b = Number(get("lengthB").value), s = Number(get("defect").value), total = b+2;
+    if (!b) {
+      get("allocation").replaceChildren();
+      get("prices").textContent = "Stop. Lengths must be positive. A zero length makes the energy division undefined.";
+      return;
+    }
+    const values = [1,1,b].map(length => fraction(length*s,total));
+    const labels = ["0 → 1","1 → 2","2 → 0"];
+    const bars = values.map((value,i) => {
+      const y = 47+35*i;
+      return `<text x="30" y="${y}">${labels[i]}</text>
+        <rect x="68" y="${y-12}" width="${158*Math.abs(s)*(i===2?b:1)/total/2}" height="12" rx="3" fill="#ffda78"/>
+        <text x="251" y="${y}">${value}</text>`;
+    });
+    get("allocation").innerHTML = diagram(133, "Signed residuals " + values.join(", "), `
+      <text x="140" y="18">Residuals · bars show size</text>${bars.join("")}`);
+    get("prices").innerHTML = `Rises 1, 2, ${fraction(s-3)}. Total length ${total}.<br>
+      <b>Rate ${fraction(Math.abs(s),total)} · Energy ${fraction(s*s,total)}</b><br>
+      Attaining heights 0, ${fraction(total-s,total)}, ${fraction(3*total-2*s,total)}.`;
+  };
+  box.onchange();
+});
+
+panel("paths", "Send a signal", (box, get) => {
+  box.innerHTML = `<div class="controls">
+    ${select("parameter","Parameter a",[[1,"1"],[0,"0"],[2,"1/2"],[4,"1/4"],[8,"1/8"],[-4,"−1/4"]])}
+    ${select("position","Put −a on",[["last","2 → 3"],["first","0 → 2"]])}</div>
+    <div id="diamond"></div><div class="result" id="signals" role="status"></div>
+    <div class="controls">${select("coefficient","Send coefficient u along 2 → 3",[-8,-4,-2,-1,0,1,2,4,8],1)}</div>
+    <div class="result" id="lift" role="status"></div>`;
+  box.onchange = () => {
+    // Signed reciprocal codes with a separate zero. Never take a reciprocal of zero.
+    const code = Number(get("parameter").value), d = Math.abs(code) || 1, p = Math.sign(code);
+    const moved = get("position").value === "first";
+    const first = moved ? fraction(-p,d) : "1", last = moved ? "1" : fraction(-p,d);
+    const u = Number(get("coefficient").value);
+    get("diamond").innerHTML = diagram(192, `Top weights 1, 1. Bottom weights ${first}, ${last}.`, `
+      <path d="M26 96L140 24L254 96L140 168Z" stroke="#bfe6d5" stroke-width="2" fill="none"/>
+      <path d="M101 42l14-2-8 12M168 35l8 13-14-3M101 150l14 2-8-12M168 157l8-13-14 3"/>
+      ${vertex(26,96,0)}${vertex(140,24,1)}${vertex(254,96,3)}${vertex(140,168,2)}
+      <text x="68" y="46">1</text><text x="212" y="46">1</text>
+      <text x="68" y="164">${first}</text><text x="212" y="164">${last}</text>
+      <text x="140" y="88">Upper · 1</text><text x="140" y="113">Lower · ${fraction(-p,d)}</text>`);
+    get("signals").innerHTML = `Equal sum <b>${fraction(d-p,d)}</b> · Weighted sum <b>0</b><br>
+      Last arrow <b>${last}</b> · Accessible positions <b>${p ? 9 : 8}</b>`;
+    const numerator = moved ? u*d : -u*p;
+    get("lift").textContent = `Entry (3,2) = ${fraction(numerator,d)}. ` +
+      (numerator === d ? "Unit reached." : !p && !moved ? "No coefficient can make 1." : "Can you make exactly 1?");
+  };
+  box.onchange();
+});
