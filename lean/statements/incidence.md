@@ -287,7 +287,7 @@ How much does recomputation cost? In this pebbling model each instruction alloca
 
 The [two-port client](../../docs/research/reuse/Bounds.lean.in) attains both work bounds with one prepaid parent and one instruction. Checking a proposed plan proves feasibility. For minimum length start empty, supply a finite allowed set, linearly ordered vertices, exact target and peak cap, and import `CRT.Execution.Observers.ReplaySearch`. [`Incidence.RootedPorts.Replay.shortest_spec`](../CRT/Execution/Observers/ReplaySearch.lean#L254-L266) certifies either impossibility or a feasible plan of least length. Peak among ties can vary.
 
-For the [six-vertex frontier and star family](../CRT/Examples/Representations/Unfolding/ReplayFrontier.lean), the old `CRT.Examples.Representations.Unfolding.ReplayFrontier` import still supplies the bounds and search. [Work and peak pairs](../../docs/mathematics/incidence/forest-repair.md#replay-and-simulation) · [Search run and its limits](../../docs/evidence/2026-12-16-forest-jets.md)
+For the [six-vertex frontier](../CRT/Examples/Representations/Unfolding/ReplayFrontier.lean#L184-L191) and [star family](../CRT/Examples/Representations/Unfolding/ReplayFrontier.lean#L124-L157), the old `CRT.Examples.Representations.Unfolding.ReplayFrontier` import still supplies the bounds and search. [Work and peak pairs](../../docs/mathematics/incidence/forest-repair.md#replay-and-simulation) · [Search run and its limits](../../docs/evidence/2026-12-16-forest-jets.md)
 
 ## Incidence unfolding and assignment descent
 

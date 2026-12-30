@@ -16,8 +16,11 @@ remain available here together with the search interface.
 
 namespace Incidence.ReplayChecks
 open RootedPorts RootedPorts.Replay
+
+/-- Values available at an instruction boundary in the six-vertex example. -/
 abbrev State := Finset (Fin 6)
 
+/-- Indicator for a vertex absent from the current bank. -/
 def missing (a : State) (i : Fin 6) := if i ∈ a then 0 else 1
 
 /-- With three slots the join evicts source zero. Pay for a late
@@ -28,6 +31,7 @@ def remaining (tight : Bool) (a : State) :=
       if 2 ∈ a ∧ 3 ∈ a then 0 else
         if 1 ∈ a then 0 else 1 + if tight then missing a 0 else 0
 
+/-- Deleting values cannot decrease the remaining-work lower bound. -/
 theorem anti (tight : Bool) {a c : State} (h : c ⊆ a) :
     remaining tight a ≤ remaining tight c := by
   have h0 := @h 0
@@ -44,6 +48,9 @@ theorem anti (tight : Bool) {a c : State} (h : c ⊆ a) :
   have := m 3
   grind (splits := 18)
 
+/-- One instruction can reduce the certificate by at most one.
+The tight certificate needs the three-slot limit at allocation.
+The other certificate works with any amount of storage. -/
 theorem local_bound (tight : Bool) (a c : State) (v : Fin 6)
     (ok : allowed net Finset.univ a v c = true)
     (bound : tight = true → a.card+1 ≤ 3) :
@@ -77,6 +84,9 @@ theorem local_bound (tight : Bool) (a c : State) (v : Fin 6)
     have f : 0 ∈ a := parents ⟨1,by decide⟩
     simp [remaining,missing,fresh,e,f]
 
+/-- Sum the one-step estimates along a valid plan ending with vertex 5.
+The certificate vanishes at that final bank. The starting bank need
+not be empty, so this also bounds the cost of completing a prefix. -/
 theorem lower (tight : Bool) (a : State) (u : Plan (Fin 6))
     (h : valid net Finset.univ a u {5} = true)
     (bound : tight = true → high a u ≤ 3) : remaining tight a ≤ u.length := by
@@ -95,6 +105,19 @@ theorem lower (tight : Bool) (a : State) (u : Plan (Fin 6))
 end Incidence.ReplayChecks
 
 namespace Incidence.RootedPorts.Replay
+
+/-! ## When does counting parents suffice?
+
+The general bounds formerly here are now in
+`CRT.Execution.Observers.ReplayBounds`. Use `first_use` for the
+parents present just before a new value is computed and `volume`
+for the size of the final bank. Both remain in this namespace.
+
+For the star, the first bound already accounts for every source
+and the join. Loading all sources first realizes equality. For the
+six-vertex example, first use alone misses the cost of reloading
+source zero. This is why the proof of `frontier` also uses `lower`.
+-/
 
 /-- All sources feed a single join. Two output positions request the
 same value, so the terminal bank only needs one entry. -/
