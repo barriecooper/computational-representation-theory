@@ -1,6 +1,6 @@
 """Check a generated site from the corresponding checkout, including deep links."""
 from functools import cache
-from html import unescape
+from html import escape, unescape
 import json
 from pathlib import Path
 import re
@@ -57,6 +57,12 @@ for page in pages:
 stock = json.loads((site / "declarations/declaration-data.bmp").read_text())["declarations"]
 seen = set()
 routes = set()
+home = (site / "index.html").read_text()
+index = Path("lean/statements/README.md").read_text().split("<!-- import-questions -->")[1]
+index = index.split("<!-- end-import-questions -->")[0]
+questions = re.findall(r"^- \[([^]]+)\].+\(\.\./(CRT/[^)]+)\.lean#", index, re.M)
+available = {q for q, path in questions if path.replace("/", ".") in inventory["generated"]}
+shown = set()
 for row in json.loads((site / "topics.json").read_text()):
     name, url = row[:2]
     check(site / "index.html", url)
@@ -70,7 +76,12 @@ for row in json.loads((site / "topics.json").read_text()):
     if guide:
         routes.add(name)
         assert guide[2].startswith(repo + "lean/statements/"), guide
-        assert guide[2] in (site / "index.html").read_text(), guide
+        shown.add(guide[0])
+        link = f'<a href="{guide[2]}">{escape(guide[0])}</a>'
+        assert link in home and link in (site / url.split("#")[0]).read_text(), guide
+        assert f'<a href="{url}">{escape(name)}</a>' in home, name
+assert shown == available and len(shown) == len(routes)
+assert home.count("<code>import ") == len(routes)
 assert seen == stock.keys()
 print(f"{len(seen)} defining imports, {len(routes)} question routes")
 print(f"{len(pages)} HTML pages, {len(sources)} distinct source ranges at {revision}")
@@ -81,7 +92,7 @@ for asset in ("Sensors.html", "sensors.js", "sensors.css"):
     assert (site / asset).is_file() == full, asset
 assert ('href="Sensors.html"' in (site / "index.html").read_text()) == full
 if full:
-    assert len(routes) >= 3
+    assert len(routes) == len(questions) >= 22
     for suffix in ("first_use", "volume"):
         name = "Incidence.RootedPorts.Replay." + suffix
         old = "CRT/Examples/Representations/Unfolding/ReplayFrontier.html"
