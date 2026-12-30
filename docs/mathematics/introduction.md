@@ -30,7 +30,7 @@ Consider the assignments $(x,y)$ satisfying $y^2=x$. On the positive real number
 
 Start at $x=1$ and travel once around zero along $x=e^{it}$ for $0\le t\le 2\pi$. A continuous root divided by $e^{it/2}$ takes only the values $1$ and $-1$, so the ratio stays constant. The root ends at the negative of its starting value. The input is back at $1$, so a section would have to give the original value. Thus every fibre is nonempty but there is no continuous global section.
 
-The [formal definition of a section](../../lean/CRT/Representations/Sections/Core.lean#L20) also allows a specified input map $j:U\to D$, for instance the inclusion of a smaller domain. The condition then reads $p\circ s=j$. This lets us ask how much work we save by choosing solutions locally.
+The [formal definition of a section](../../lean/CRT/Representations/Sections/Core.lean#L29) also allows a specified input map $j:U\to D$, for instance the inclusion of a smaller domain. The condition then reads $p\circ s=j$. This lets us ask how much work we save by choosing solutions locally.
 
 ## A cheap computation that exists only locally
 
