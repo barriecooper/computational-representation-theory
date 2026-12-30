@@ -1,0 +1,12 @@
+import CRT.Algebraic.Deformation.Lifting.TruncatedMultiplication
+
+/-! Four products reach the limit for four coefficients, but cannot be exact. -/
+open Incidence.BilinearTensor Incidence.ProductWitnessTangent
+open Incidence.ProjectiveProductPrograms
+
+example : encodeTensor 2 (truncatedTensor 4) ∈ closure (programBoxImage 8 4 2 (Fin 4)) ∧
+    truncatedOutput 4 ∉ ExactOutput 8 4 (Fin 4) := by
+  refine ⟨(truncated_border_minimum 3 2 (by decide)).1, ?_⟩
+  intro exactFour
+  have impossible : 7 ≤ 4 := (truncated_exact_minimum 3).2 exactFour
+  omega
