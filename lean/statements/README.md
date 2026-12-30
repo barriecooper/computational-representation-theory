@@ -24,7 +24,7 @@ Open a question for the assumptions and defining import. The last link on each l
 
 ### Repair, stability and numerical design
 
-- [What is the uniform repair cost?](incidence.md#restricted-overlap-and-weighted-subdivision) On a cycle with positive lengths the least error rate is absolute total defect divided by total length. [`weighted_repair_iff`](../CRT/Algebraic/Affine/WeightedRepair.lean#L54-L58)
+- [What is the uniform repair cost?](incidence.md#restricted-overlap-and-weighted-subdivision) On a cycle with positive lengths the least uniform rate is absolute total defect divided by total length. [`weighted_repair_iff`](../CRT/Algebraic/Affine/WeightedRepair.lean#L54-L58)
 - [What is the quadratic repair cost?](incidence.md#quadratic-overlap-energy-and-relation-limits) On a cycle with positive lengths the harmonic residual costs squared defect divided by total length. [`harmonic_energy`](../CRT/Algebraic/Affine/CycleHarmonic.lean#L60-L64)
 - [How stable is a repair?](incidence.md#hodge-elimination-and-penalty-relations) A positive lower gain on the kernel complement bounds error amplification in orthogonal reconstruction. [`reconstruction_stable`](../CRT/Algebraic/Deformation/Lifting/OrthogonalReconstruction.lean#L190-L193)
 - [What is the first variation of a program?](incidence.md#witness-coefficient-tangents) Fix the product schedule, coefficients and perturbation. Dual numbers give the linear response. [`J_eq_dual`](../CRT/Algebraic/Deformation/Tangent.lean#L284-L286)
@@ -35,7 +35,7 @@ Open a question for the assumptions and defining import. The last link on each l
 - [How do we close a loop?](incidence.md#feedback-and-finite-dynamics) Test a proposed feedback equilibrium at fixed input by checking whether one delayed tick returns the state. [`equilibrium_iff_one_tick`](../CRT/Execution/Feedback/Delayed.lean#L196-L197)
 - [What does it cost to choose a chart?](incidence.md#computational-atlases-and-charged-dispatch) In an ordered computational atlas, charge all failed tests before the first hit, then its test and evaluation. [`dispatch_hit_cost`](../CRT/Execution/Atlases/Dispatch.lean#L151-L155)
 - [What survives erasure?](execution.md#declared-support-and-erasure) Selective emission preserves the observer result when its update factors through the retained fields. [`compile_factorised`](../CRT/Execution/Observers/EventErasure.lean#L248-L255)
-- [Which sensor can I afford?](incidence.md#stopped-innovations-and-expected-reads) At five units and at least two signs, compare purchases at disagreement odds in (0, 1] under expected reads with a fixed tree or a free independent seed. [`decision`](../CRT/Algebraic/Observation/TiltDecision.lean#L47-L55)
+- [Which sensor can I afford?](incidence.md#stopped-innovations-and-expected-reads) At five units and at least two signs, compare each purchase under expected reads for odds 0 < q ≤ 1 with a fixed tree or a free independent seed. [`decision`](../CRT/Algebraic/Observation/TiltDecision.lean#L47-L55)
 - [Which sensor wins under a worst path budget?](incidence.md#conditional-risk-and-sensor-choice) At a quarter flip probability and positive sign count, metered decoding caps every path. Free readout uses another rule. [`wins_iff`](../CRT/Algebraic/Observation/SensorChoice.lean#L131-L134)
 
 ### Work and storage
