@@ -4,6 +4,8 @@
 
 Start with any question, skipping the edits if you do not use Lean. In the [generated reference](../docs/contributing/reference.md), links on theorem names open generated signatures beside links to their sources. Here they open the source files directly.
 
+In the generated chapters try a bit on a loop before locking a default, compare two recipes after throwing away their receipts, spread one unit of error along a longer edge, or move the weak arrow in a diamond. Start with a prediction. Each article also gives the calculation on this page’s linked Markdown route without requiring scripts or an editor.
+
 ## Edit one calculation
 
 The [published chapters](https://barriecooper.github.io/computational-representation-theory/) work without signing in. For editing after publication, select **Open in Codespaces** in a chapter. The [launch page](https://codespaces.new/barriecooper/computational-representation-theory/tree/main?quickstart=1) offers creation or resumption for main. Sign in, check your remaining allowance and confirm only if you want to use it. There is no prebuild. Initial toolchain, Mathlib and CRT preparation can take several minutes and multiple gigabytes. Look for **Ready** in the creation log.
@@ -91,6 +93,10 @@ tar -C "$out/preview" -chzf "$out/crt-reference.tar.gz" computational-representa
 The full build opens with a six-sign experiment. Follow **Make your prediction** or open `Sensors.html`. The article and table work without scripts. Changing a key starts a separate example. This page has no editable lab. The smaller `sharing` and `journey` builds omit it and its assets.
 
 With Chromium and Python Playwright installed, run `python3 Explorations/check-browser.py "$out/preview"` on the full build from the matching checkout. The browser test compares each offered rule and weight with the two exact Python optimizers. It also tests the prediction, keyboard controls, reset, narrow layouts and reading without JavaScript.
+
+Run `python3 -B Explorations/check-investigations.py "$out/preview"` on **each** of the three builds. It visits the available chapters directly at 320, 390 and 1280 pixels, with and without scripts. It checks the locked replay against both fixed bills, the product traces and observer counts, both repair prices reconstructed from the displayed heights and the cost of hitting the marked entry. It also compares the two Boolean recipes on all 64 inputs. Run `python3 -B docs/mathematics/incidence/preview-check.py` for an independent finite replay of the preview game through length ten.
+
+The articles are the static source. The generator turns each `<!-- try:… -->` marker into a hidden slot. [Local controls](investigate.js) fill it and reveal it only after setup. Keep the worked reasoning outside those slots. JavaScript, Python, Pandoc and the generated pages are unverified aids. A mistake could affect the demonstration or its tests. The linked Lean statements establish the mathematical bounds independently of that code. Layout and keyboard checks do not establish reader understanding.
 
 ## From a question to an import
 

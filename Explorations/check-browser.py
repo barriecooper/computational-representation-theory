@@ -150,6 +150,10 @@ def check_imports(browser, width):
         assert first.locator("p").first.inner_text() and first.locator("code").count() == 1
         tab.fill("#query", name)
         assert tab.locator("#hits li").count() == 1 and first.locator("a").first.inner_text() == name
+    # Reader probes, not promises of natural-language ranking.
+    for probe in ("How much does repair cost?", "Can two outputs share multiplications?"):
+        tab.fill("#query", probe)
+        print(width, probe, tab.locator("#hits li > a:first-child").all_text_contents()[:3])
     tab.fill("#query", "repair cost")
     prices = tab.locator("#hits li > a:first-child").all_text_contents()[:2]
     assert {p.split(".")[-1] for p in prices} == {"weighted_repair_iff", "harmonic_energy"}, prices

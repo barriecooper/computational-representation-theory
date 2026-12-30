@@ -59,7 +59,7 @@ Look at H = xy + az and K = xy + xz + ay. The term az times xy contributes xyza 
     P₂+P₀ = Ax + (x+a)B + (x+a)x
            = xz + xa + ya + bx + c(x+a) + x
 
-Here Ax contributes xy + xaz + bx. The xaz cancels against axz in (x+a)K, and the two axy terms there cancel each other. The first difference also reduces to degree two. The expensive intermediate is real even though none of the five answers displays it.
+Here Ax contributes xy + xaz + bx. The xaz cancels against axz in (x+a)K, and the two axy terms there cancel each other. The first difference reduces to yz + xa + b(x+y+z+a) + c(z+a) + z + a. The expensive intermediate is real even though none of the five answers displays it.
 
 **Why can’t six parallel gates do the same job?** Ignore free linear terms and record one bit per distinct pair of variables in each answer. The five lists are independent. A parallel AND makes a very special list, because it comes from just two linear factors. Within the five-dimensional target only the first three nonzero product lists are available. Six gates can add at most one direction outside it. The checked obstruction below shows that whichever outside product you choose, products in the enlarged space still miss a required direction. This rules out redesigning the whole bank, even replacing u, v and w.
 

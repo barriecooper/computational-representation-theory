@@ -2,8 +2,8 @@
 
 Two routes carry a signal from 0 to 3. The meter adds their contributions and reads zero. Did a wire fail? Would you bet that you can still send a signal from 2 to 3?
 
-    Upper     0 ── 1 ──▶ 1 ── 1 ──▶ 3
-    Lower     0 ── 1 ──▶ 2 ─ −a ──▶ 3
+    Upper   0 ─1→ 1 ─ 1→ 3
+    Lower   0 ─1→ 2 ─−a→ 3
 
 The labels along each route are multipliers. Start with a = 1. Try 0 next, then 1/8. Keep the factor −a on the last arrow for now. Can you choose a number to send on that arrow so the receiver gets exactly 1?
 

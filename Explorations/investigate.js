@@ -15,6 +15,7 @@ function panel(id, title, setup) {
   function start() {
     root.innerHTML = `<header><span class="caption">${title}</span>
       <button class="reset" aria-label="Reset ${title}">Reset</button></header><div></div>`;
+    root.setAttribute("aria-label", title);
     const reset = root.querySelector("button");
     reset.onclick = () => { start(); root.querySelector("button").focus(); };
     setup(root.lastElementChild, key => root.querySelector("#" + key));
