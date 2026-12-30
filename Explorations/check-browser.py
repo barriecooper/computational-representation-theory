@@ -158,6 +158,9 @@ def check_sensors(browser, width, cases, scripts):
 
     def fits():
         assert tab.evaluate("document.documentElement.scrollWidth") == width
+        # A word broken across lines can fit the viewport but be hard to read.
+        for link in tab.locator("nav a:not(.brand)").all():
+            assert link.evaluate("e => e.offsetHeight <= Math.ceil(parseFloat(getComputedStyle(e).lineHeight))")
 
     def choose(group, value):
         tab.check(f'input[name="{group}"][value="{value}"]')
