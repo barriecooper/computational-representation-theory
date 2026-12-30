@@ -2,14 +2,14 @@
 
 ## Open questions
 
-Can one split a joint computation into smaller independent actions and recombine them without extra cost? Can a small local error be repaired with a bounded change of state? The [proposed tests](programme.md#predictions-to-test-next) specify what would count as a counterexample. [How to contribute](../contributing/README.md)
+Can one split a joint computation into smaller independent actions and recombine them without extra cost? Can one repair a small local error with a bounded change of state? Compare [predictions with their outcomes](programme.md#outcomes-and-open-predictions), including [second-order repair](programme.md#second-order-repair). The [open questions](programme.md#what-remains-open) are research leads. For agreed work follow the [current priority](../../ROADMAP.md#current-priority). [How to contribute](../contributing/README.md)
 
 ## Programme and historical records
 
-The [programme](programme.md) records the questions that remain open, including effective uniformity, local-to-global cost and what survives deformation. The [foundation assessment](machine-foundation-assessment.md) maps candidate interfaces. The [validation note](machine-foundation-validation.md) records the checked finite control and legacy tableau equivalences. The wider compatibility and trust gate remains partial. [Current roadmap](../../ROADMAP.md)
+The [programme](programme.md) develops the mathematical questions. The [foundation assessment](machine-foundation-assessment.md) and [validation note](machine-foundation-validation.md) record historical machine comparisons, including isolated external tableau checks. The [native bounded Post construction](../mathematics/execution/native-post/README.md#encoded-request-continuation) is part of the standard Lean build and axiom audit. Its encoded reduction and source charges leave bit-machine simulation and symbolic uniformity separate. [Machine evidence](../evidence/README.md#machine-foundation-assessment)
 
 - **Frontiers.** The [analytic readiness note](formalisation-readiness.md) is the historical Issue #74 planning record. Follow the [current EML topic](../mathematics/eml/README.md) for the later checked bounds.
 - **Exploratory mathematics.** [Regular families](regular-deformation-and-specialization.md), [singular limits](singular-limits-and-observables.md), [representation morphisms](representation-morphisms.md) and [border complexity](bounded-cost-and-border-complexity.md) develop prose arguments and open questions. The [transformations topic](../mathematics/transformations/README.md) identifies the fixed algebraic cases that have Lean counterparts.
-- **Dated record.** The [notebook](notebook/README.md) records decisions and evidence available at each date.
+- **Dated record.** The [notebook](notebook/README.md) ends on [8 December 2026](notebook/2026-12-08.md). Continue with [researcher decisions](https://github.com/barriecooper/computational-representation-theory/issues/1), [investigations and their linked reviews](../../ROADMAP.md#recent-results) and [verification records](../evidence/README.md). For example, compare the [sensor investigation](https://github.com/barriecooper/computational-representation-theory/issues/469) with its [accepted result](https://github.com/barriecooper/computational-representation-theory/issues/469#issuecomment-8204717629) and [replay](../evidence/README.md#reproduce-the-sensor-decisions).
 
 [Documentation guide](../README.md) · [Evidence and verification](../evidence/README.md)

@@ -71,7 +71,7 @@ Keep the [mathematical introduction](../mathematics/introduction.md) stable. Rev
 
 Maintain each result in one thematic note. Use the introduction for the motivating argument, the overview for connections between subjects and the directory for links. When a result changes, update its explanation and check existing routes to it. Add a glossary entry only when a term needs clarification. Keep version history in release notes and revision-specific checks in evidence. Preserve meaningful anchors when consolidating pages.
 
-Before review, follow the intended entry routes and check that each deeper link adds detail. Verify formulas, first uses, model assumptions and exact statement links.
+Before review, follow the intended entry routes and check that each deeper link adds detail. Verify formulas, first uses, model assumptions and exact statement links. For example, follow the guide to a release preparation record. Can a reader tell which commit was actually published? Compare the answer with the tag, qualification receipt and GitHub Release. A link can resolve while still describing a completed check as pending.
 
 ### Check the reading routes locally
 

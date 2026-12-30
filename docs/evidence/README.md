@@ -1,6 +1,21 @@
 # Evidence index
 
-[Release assessment at the #465 merge](2026-12-29-release-assessment.md) · [Reader tests](2026-12-29-release-discovery.md) · [Verification and consumer replay](2026-12-29-release-verification.md)
+[Published versions and source revisions](../releases/README.md) · [Find the evidence](#find-the-evidence) · [Moved pages](#documentation-path-migration)
+
+## Which revision was checked?
+
+- #470 reports on the #465 merge, before either sensor decision. [Release assessment at the #465 merge](2026-12-29-release-assessment.md) · [Reader tests](2026-12-29-release-discovery.md) · [Verification and consumer replay](2026-12-29-release-verification.md)
+- [#473](https://github.com/barriecooper/computational-representation-theory/issues/472#issuecomment-8215674820) repaired discovery, notation and search after both decisions.
+- [#474 qualification](https://github.com/barriecooper/computational-representation-theory/issues/474#issuecomment-8216846547) and [acceptance](https://github.com/barriecooper/computational-representation-theory/issues/474#issuecomment-8216929618) concern only `1c846a08371e38146ad7cac9d15c0948d1138b40`. Local checks passed. Hosted reference and deployment succeeded, but the merge Lean run was cancelled before the audit. The successful PR run was on another commit. Later changes require fresh verification and publication remains on hold.
+
+## Reproduce the sensor decisions
+
+Run these independent exact controls from the repository root. Follow each statement link for a Lean example at the project pins. Both compare purchases made before observing six fair independent signs, with squared loss and a five-unit budget. The coarse product sign is supplied upstream.
+
+- **Worst path.** [Quarter-error comparison](../mathematics/incidence/conditional-risk.md) · [Statements and reader](../../lean/statements/incidence.md#conditional-risk-and-sensor-choice) · [#468 review](https://github.com/barriecooper/computational-representation-theory/pull/468#issuecomment-8203273940) · [Acceptance](https://github.com/barriecooper/computational-representation-theory/issues/467#issuecomment-8203385500). Use `import CRT.Algebraic.Observation.SensorRecoding` and run `python3 -B docs/mathematics/incidence/sensor-check.py`. Check `Incidence.Transcript.Parity.reversal` with free decoding and then with a unit charge for emission and another for every query on the longest path.
+- **Expected reads.** [Changing the law](../mathematics/incidence/stopped-risk.md) · [Statements and reader](../../lean/statements/incidence.md#stopped-innovations-and-expected-reads) · [#471 review](https://github.com/barriecooper/computational-representation-theory/pull/471#issuecomment-8204042846) · [Acceptance](https://github.com/barriecooper/computational-representation-theory/issues/469#issuecomment-8204717629). Use `import CRT.Algebraic.Observation.TiltDecision` and run `python3 -B docs/mathematics/incidence/stopping-check.py`. Compare `Incidence.Transcript.Parity.Tilt.switch` at relative disagreement weight 7/17 (both single purchases optimal with a free independent lottery) with `Tilt.withoutSeed` at 5/11 (only noisy wins with a fixed tree). Lean checks the finite stopping and risk results. The entropy minimisation argument is prose.
+
+## Further checks on working results
 
 [Fixed-pin guard](../mathematics/incidence/probe-reconstruction.md#can-redesign-replace-tighter-calibration) · [Lean results and reader](../../lean/statements/incidence.md#pricing-the-entire-cone) · Run `python3 -B docs/mathematics/incidence/guard-check.py` with SymPy for the five intervals, opposite phases, boundary controls and rational damage enclosure. Add `--search` with NumPy and SciPy for five local rival searches and the sensor prediction check.
 
@@ -18,13 +33,17 @@
 
 [Observer changes](../mathematics/incidence/probe-reconstruction.md#what-does-changing-the-observer-cost) · Run `python3 docs/mathematics/incidence/observer-check.py`. The [exact controls](../mathematics/incidence/observer-check.py) check 125 symmetric normal differences on a two-dimensional source and four power chains, including tangent noise and collisions. The [proof map](../../lean/statements/incidence.md#changing-the-observer) separates finite controls from all-program and all-estimator bounds.
 
+### Boolean costs
+
 [Cubic pencils](../mathematics/boolean-sat/quadratic-sharing.md#how-much-does-a-cubic-pencil-cost) · [Lean proof map](../../lean/statements/boolean-sat.md#cubic-pencils-on-binary-pins) · Run `python3 -B docs/mathematics/boolean-sat/cubic-check.py` for [block and geometry checks](../mathematics/boolean-sat/cubic-check.py). Test all 64 single and 4,096 paired inputs, then classify the common isotropic spaces among 2,825 subspaces. Geometric equality is attainable. [Simultaneous restrictions](../mathematics/boolean-sat/quadratic-sharing.md#why-two-cubic-columns-need-nine-ands) prove the exact ordered minimum nine on twelve pins in Lean. The replay compares 64 indexed extension cases and both radical calculations on all 81 slices of a counterexample grid. The exact unrestricted 24-pin cost remains between 16 and 18.
 
 [Three ANDs per column](../mathematics/boolean-sat/quadratic-sharing.md#can-nonlinear-sharing-beat-three-ands-per-column) · [Lean proof map](../../lean/statements/boolean-sat.md#the-exact-column-price) · Run `python3 -B docs/mathematics/boolean-sat/pencil-check.py` for [binary controls](../mathematics/boolean-sat/pencil-check.py). Replay 4,096 and 65,536 rows of the three- and four-column witnesses, 20,160 dependent row lists and all 67 subspaces on four bits. Lean gives the lower bound for every ordered realization.
 
 [Pair controls](../mathematics/boolean-sat/quadratic-sharing.md#when-can-a-pair-save-a-product) check block sums, complements, a strict perimeter bound and the [hyperplane obstruction](../mathematics/boolean-sat/pair-check.py).
 
-[Circuit replay](../mathematics/boolean-sat/quadratic-sharing.md#do-quadratic-outputs-always-admit-an-optimal-one-layer-circuit) checks two explicit shared circuits on all 64 rows with [circuit-check.py](../mathematics/boolean-sat/circuit-check.py). Lean supplies the lower bounds. The same replay [distinguishes the Obuchi transcription](../mathematics/boolean-sat/quadratic-sharing.md#comparing-the-two-examples) by rank counts.
+[Circuit replay](../mathematics/boolean-sat/quadratic-sharing.md#do-quadratic-outputs-always-admit-an-optimal-one-layer-circuit) checks two explicit shared circuits on all 64 rows with [circuit-check.py](../mathematics/boolean-sat/circuit-check.py). Lean supplies the lower bounds. The same replay [distinguishes the Obuchi transcription](../mathematics/boolean-sat/quadratic-sharing.md#comparing-the-two-examples) by rank counts. For the checked result use `import CRT.Boolean.Quadratic.CircuitGap` and inspect `Incidence.BooleanQuadratic.XAG.circuit_gap` in the [statement reference](../../lean/statements/boolean-sat.md).
+
+### Further incidence controls
 
 [Arbitrary node recovery](#arbitrary-node-recovery) checks both tails, opposite products, adaptive replay and an asymmetric improvement.
 
@@ -66,7 +85,7 @@ Use this page to check what a claim depends on, which revision was tested and wh
 
 [Relative Hodge comparison](2026-12-17-relative-hodge.md) records the restriction, deformation and transfer checkpoints for #322.
 
-[Proposed v0.3.0 preparation](2026-12-17-release-preparation.md) links the mathematical cutoff, comparison and checks still due on a frozen candidate.
+[v0.3.0 preparation](2026-12-17-release-preparation.md) records the cutoff and proposed checks. [v0.3.0 passed qualification and was published](../releases/README.md#v030).
 
 ## Find the evidence
 
@@ -88,7 +107,7 @@ Use this page to check what a claim depends on, which revision was tested and wh
 - [Chronological defect](../mathematics/boolean-sat/chronological-defect.md) separates the Lean budget and feedback theorems, paper cubic and quartic reductions, and targeted controls including a [chronological obstruction to a common anchor](../mathematics/boolean-sat/chronological-defect.md#a-chronological-obstruction-to-the-local-criterion).
 
 - [Observer documentation pilot](2026-12-14-observer-docs.md) compares generated reference with manually maintained statements.
-- [Release preparation and revision receipts](2026-12-14-release-preparation.md#review-history) cover the candidate checks, downstream use and limits of the review.
+- [v0.2.0 preparation and revision receipts](2026-12-14-release-preparation.md#review-history) cover candidate checks and downstream use. [v0.2.0 was tagged and published](../releases/README.md#earlier-releases).
 - **Product programs and modules** — [sequential weights](#sequential-weights-and-derived-specialization), [sharp height](#sharp-sequential-height-and-finite-jets), [regular pencils](#regular-pencils-and-sharp-approximation), [intrinsic jets](#intrinsic-jets-and-optimal-programs) and [generated algebras and reflection](#generated-algebras-and-lift-reflection).
 - **Local solutions** — [analytic cost](#connected-intrinsic-circuit-gap), [overlap](#higher-overlap-descent-and-cycle-repair), [penalties](#hodge-elimination-and-penalty-relations), [feedback](#feedback-and-finite-dynamics) and [dispatch](#computational-atlases-and-charged-dispatch).
 - **Execution** — [Boolean interfaces](#bounded-interface-sat-and-semantic-summaries), [observer erasure](#observer-directed-erasure) and [machine foundations](#machine-foundation-assessment).
@@ -350,6 +369,8 @@ Issue #157 identifies the actual affine polynomial Jacobian with the graph cobou
 Issue #154 checks the affine graph constraint model, its vertices-only incidence pushout, and the choice-independent mismatch class. The interface quotient is linearly isomorphic to the global classes that restrict to zero on both pieces. The parallel-edge and path checks compute compatibility on the stated control shapes. [Theorems and controls](../mathematics/incidence/affine-interface.md)
 
 ## Machine foundation assessment
+
+The external comparison entries below describe the trials at their recorded pins. For the library in the standard build see [native Post](../mathematics/execution/native-post/README.md#what-is-checked) and the [encoded request](../mathematics/execution/native-post/README.md#encoded-request-continuation).
 
 Issue #151 certifies the canonical input round trip, encoded reduction and actual output length bound. The observed reduction agrees with the accepted decoder and generator, and its total word/record charge is polynomial for every input stream. Native Post is included in the standard Lake build and coverage-checked axiom audit. Bit-machine simulation, symbolic uniformity and the observer proofs are deferred under the strategic pause. [Encoded reduction](../mathematics/execution/native-post/encoded-requests.md) · [Construction-cost evidence](../mathematics/execution/native-post/construction-cost.md)
 

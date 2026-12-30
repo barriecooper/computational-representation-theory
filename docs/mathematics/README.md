@@ -38,7 +38,7 @@
 
 ## Boolean interfaces and SAT
 
-[Sharing ANDs across outputs](boolean-sat/README.md) · [SAT with a supplied decomposition](boolean-sat/bounded-interface-sat.md) · [Equality at a fixed cut](boolean-sat/README.md#a-lower-bound-at-a-fixed-cut)
+[Five outputs versus pairs](boolean-sat/README.md) · [Twelve and 24 pins](boolean-sat/quadratic-sharing.md#how-much-does-a-cubic-pencil-cost) · [SAT with a supplied decomposition](boolean-sat/bounded-interface-sat.md) · [Equality at a fixed cut](boolean-sat/README.md#a-lower-bound-at-a-fixed-cut)
 
 ## Observations and bounded machines
 
