@@ -73,6 +73,14 @@ Maintain each result in one thematic note. Use the introduction for the motivati
 
 Before review, follow the intended entry routes and check that each deeper link adds detail. Verify formulas, first uses, model assumptions and exact statement links.
 
+### Check the reading routes locally
+
+From the repository root run `python3 scripts/check-discovery.py` with Pandoc supporting `gfm+sourcepos`. The [check](../../scripts/check-discovery.py) runs small failure and control cases, then scans the working copies of tracked Markdown files. A local Lean line link labelled with one code span must include a declaration head with that final name. A range may begin at its docstring. A reference to the name inside another proof is insufficient. Review descriptive labels, pinned URLs, namespaces and examples separately. A multiline declaration head can give a false alarm and another namespace can supply the same short name.
+
+The math check includes inline, display and fenced math. It skips literal code and flags the macro below, unprotected set braces and pairs of trailing adjoint stars between blank lines. The last two are warnings about Markdown interpretation. Protect the inline expression using backticks inside the dollars and check the rendered result. Isolated stars, table escaping, row alignment and other unsupported commands still need inspection. [Issue #244](https://github.com/barriecooper/computational-representation-theory/issues/244) records a mobile Preview rejection even though earlier rendering checks had passed. A preserved payload can still fail the site's macro policy.
+
+After a [full reference build](../../Explorations/README.md), run `python3 Explorations/check-browser.py "$out/preview"` with Playwright and Chromium, setting `out` to the printed build directory. Check broad search by membership and exact search separately. For example follow [expected reads](../mathematics/incidence/stopped-risk.md) to the [statement and import](../../lean/statements/incidence.md#stopped-innovations-and-expected-reads). Search for `Incidence.Transcript.Parity.Tilt.switch` and compare the source revision and both inequalities with the row for 7/17.
+
 ## Markdown mathematics
 
 Avoid the TeX command `operatorname` in repository Markdown. Use `\mathop{\mathrm{im}}\nolimits` for an upright image operator with operator spacing, for example. From the repository root run `git grep -nF '\'operatorname -- '*.md'`. Expect no matches (exit 1). The shell joins the quoted backslash to the command name so the check skips its own example. Counting math nodes alone misses unsupported commands. [Researcher report](https://github.com/barriecooper/computational-representation-theory/issues/343#issuecomment-7824346128)
