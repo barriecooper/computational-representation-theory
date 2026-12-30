@@ -15,6 +15,29 @@ function element(tag, text) {
   return item;
 }
 
+function definingImport(li, owner, name) {
+  const line = element("code", "import " + owner);
+  const copy = element("button", "Copy import");
+  copy.type = "button";
+  copy.setAttribute("aria-label", "Copy import for " + name);
+  const feedback = element("small", "");
+  feedback.setAttribute("role", "status");
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(line.textContent);
+      feedback.textContent = "Copied";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(line);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      feedback.textContent = "Selected. Use your device’s copy command.";
+    }
+  };
+  li.append(element("small", "Defining import"), line, copy, feedback);
+}
+
 function render() {
   hits.replaceChildren();
   pager.hidden = true;
@@ -24,7 +47,8 @@ function render() {
     return;
   }
   const terms = text.split(/\s+/);
-  const matches = rows.filter(row => terms.every(term => row.key.includes(term)));
+  const matches = rows.filter(row => terms.every(term =>
+    row.key.includes(term) || row.key.includes(term.replaceAll("-", " "))));
   const count = matches.length;
   if (!count) {
     statusLine.textContent = "No results. Try fewer words or use the name search below.";
@@ -42,6 +66,12 @@ function render() {
     link.href = row.url;
     li.append(link, element("small", row.context));
     if (row.summary) li.append(element("p", row.summary));
+    if (row.owner) definingImport(li, row.owner, row.name);
+    if (row.route) {
+      const guide = element("a", row.route[0]);
+      guide.href = row.route[2];
+      li.append(guide);
+    }
     hits.append(li);
   }
   previous.disabled = page === 1;
@@ -81,9 +111,9 @@ async function start() {
     const response = await fetch("topics.json");
     if (!response.ok) throw Error(response.status);
     const data = await response.json();
-    rows = data.map(([name, url, doc, context, signature]) => ({
-      name, url, context, summary: (doc || signature).slice(0, 260),
-      key: [name, doc, context, signature].join(" ").toLowerCase()
+    rows = data.map(([name, url, doc, context, signature, owner, route]) => ({
+      name, url, context, owner, route, summary: (doc || signature).slice(0, 260),
+      key: [name, doc, context, signature, ...(route || []).slice(0, 2)].join(" ").toLowerCase()
     }));
   } catch {
     statusLine.textContent = "The index could not load. Reload over HTTP or browse the module links below.";
