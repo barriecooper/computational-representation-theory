@@ -14,7 +14,7 @@ FILES = {
 
 
 def relevant(path):
-    return (path in FILES or path.startswith(("lean/CRT/", "Explorations/", "docs/mathematics/"))
+    return (path in FILES or path.startswith(("lean/CRT/", "lean/statements/", "Explorations/", "docs/mathematics/"))
             or (path.startswith("lean/lake") and path.count("/") == 1))
 
 
