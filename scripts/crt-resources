@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""Read-only space check, or measure a command from the CRT checkout root."""
+import argparse
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import threading
+import time
+
+MIB = 1024**2
+
+
+def memory():
+    """Available host RAM capped by visible cgroup v2 headroom on Linux."""
+    try:
+        fields = Path("/proc/meminfo").read_text().splitlines()
+        free = next(int(line.split()[1]) * 1024 for line in fields if line.startswith("MemAvailable:"))
+    except (OSError, StopIteration):
+        return None
+    group = Path("/sys/fs/cgroup")
+    try:
+        limit = (group / "memory.max").read_text().strip()
+        if limit != "max":
+            free = min(free, max(0, int(limit) - int((group / "memory.current").read_text())))
+    except OSError:
+        pass
+    return free
+
+
+def mib(value):
+    return "unknown" if value is None else f"{value // MIB} MiB"
+
+
+def existing(path):
+    path = path.resolve()
+    while not path.exists() and path != path.parent:
+        path = path.parent
+    return path
+
+
+def measure(command, volume):
+    # Sample the whole volume. Report a high-water delta, not per-process allocation.
+    start = time.monotonic()
+    initial = shutil.disk_usage(volume).free
+    low_disk, low_ram = initial, memory()
+    stop = threading.Event()
+
+    def sample():
+        nonlocal low_disk, low_ram
+        while True:
+            low_disk = min(low_disk, shutil.disk_usage(volume).free)
+            ram = memory()
+            if ram is not None:
+                low_ram = ram if low_ram is None else min(low_ram, ram)
+            if stop.wait(1):
+                break
+
+    watcher = threading.Thread(target=sample, daemon=True)
+    built = {"CRT": 0, "Mathlib": 0}
+    watcher.start()
+    try:
+        with subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT) as proc:
+            for line in proc.stdout:
+                sys.stdout.buffer.write(line)
+                sys.stdout.buffer.flush()
+                match = re.search(rb"\[\d+/\d+\] Built (CRT|Mathlib)(?=\.|\s)", line)
+                if match:
+                    built[match[1].decode()] += 1
+        code = proc.returncode
+    finally:
+        stop.set()
+        watcher.join()
+    low_disk = min(low_disk, shutil.disk_usage(volume).free)
+    print(f"elapsed={time.monotonic()-start:.3f}s exit={code} Built records={built} "
+          f"peak space increase={mib(initial-low_disk)} minimum available RAM={mib(low_ram)}")
+    return code if code >= 0 else 128 - code
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--volume", type=Path, default=Path("lean/.lake/build"),
+                        help="path on the filesystem to sample (default lean/.lake/build)")
+    parser.add_argument("--min-free-mib", type=int, default=0)
+    parser.add_argument("--min-ram-mib", type=int, default=0)
+    parser.add_argument("command", nargs=argparse.REMAINDER, help="optional command after --")
+    args = parser.parse_args()
+    if min(args.min_free_mib, args.min_ram_mib) < 0:
+        parser.error("minimums cannot be negative")
+    if not Path("lean/lean-toolchain").is_file():
+        parser.error("run from the CRT checkout root")
+    volume = existing(args.volume)
+    free, ram = shutil.disk_usage(volume).free, memory()
+    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    print(f"HEAD={revision} volume={volume} free={mib(free)} available RAM={mib(ram)}", flush=True)
+    if free < args.min_free_mib * MIB or (ram or 0) < args.min_ram_mib * MIB:
+        parser.error("insufficient measured headroom, preserve existing state and choose larger scratch")
+    command = args.command
+    if command[:1] == ["--"]:
+        command = command[1:]
+    return measure(command, volume) if command else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Select the reference after exact checkout. Ambiguous history means build it."""
+import os
+import re
+import subprocess
+import sys
+
+FILES = {
+    "lean/CRT.lean", "lean/lean-toolchain", "LICENSE", "NOTICE",
+    "scripts/crt-reference", "scripts/lean-dev", "scripts/mathlib-cache-roots.txt",
+    ".github/workflows/reference.yml", ".github/workflows/lean.yml",
+    "scripts/crt-resources", "scripts/reference-needed", "scripts/ci-reference",
+}
+
+
+def relevant(path):
+    return (path in FILES or path.startswith(("lean/CRT/", "Explorations/", "docs/mathematics/"))
+            or (path.startswith("lean/lake") and path.count("/") == 1))
+
+
+def needed(event, base):
+    if event not in {"pull_request", "push"} or not re.fullmatch("[0-9a-f]{40}", base):
+        return True
+    try:
+        # Match the PR's merge-base comparison and the push's before/after pair.
+        # Inspect both sides of renames, including paths beyond the first 300.
+        if event == "push":
+            count = subprocess.check_output(["git", "rev-list", "--count", base + "..HEAD"])
+            if int(count) > 1000:
+                return True
+        span = base + ("...HEAD" if event == "pull_request" else "..HEAD")
+        paths = subprocess.check_output(["git", "diff", "--name-only", "-z", "--no-renames", span, "--"])
+    except subprocess.CalledProcessError:
+        print("Cannot establish changed paths, including reference.", file=sys.stderr)
+        return True
+    return any(relevant(os.fsdecode(p)) for p in paths.split(b"\0") if p)
+
+
+if __name__ == "__main__":
+    print("true" if needed(os.environ["GITHUB_EVENT_NAME"], os.environ["BASE_SHA"]) else "false")
