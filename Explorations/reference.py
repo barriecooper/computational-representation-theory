@@ -258,13 +258,13 @@ if mode == "full":
                    "Guided experiment", ""])
     start_page = Path("Explorations/cover.html").read_text() + start_page[start_page.index('<section class="lookup"'):]
 
-# Put the linked questions before incidental text matches.
-for name in sorted(entries, key=lambda n: n not in guides):
-    item = entries[name]
+for name, item in entries.items():
     module = owners[name]
     route = guides.get(name)
     search.append([name, item["docLink"], item["doc"], f'{item["kind"]} · {module}', signatures[name],
                    module, [route[0], route[1], repo + route[2]] if route else None])
+# Keep chapters in search, but rank direct question matches before incidental hits.
+search.sort(key=lambda row: row[0] not in guides)
 (site / "topics.json").write_text(json.dumps(search, ensure_ascii=False))
 shutil.copyfile("Explorations/topics.js", site / "topics.js")
 write_page("index", start_page + f"""
