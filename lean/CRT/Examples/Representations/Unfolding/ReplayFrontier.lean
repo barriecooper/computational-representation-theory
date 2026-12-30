@@ -1,9 +1,16 @@
 module
 
 public import CRT.Examples.Representations.Unfolding.ReplayChecks
+public import CRT.Execution.Observers.ReplayBounds
 public import CRT.Execution.Observers.ReplaySearch
 
-/-! # Bellman lower certificates for the complete work and storage frontier -/
+/-! # Bellman lower certificates for the complete work and storage frontier
+
+Import this module for the six-vertex network or the star family.
+For inequalities on a supplied plan alone, import
+`CRT.Execution.Observers.ReplayBounds`. Its `first_use` and `volume`
+remain available here together with the search interface.
+-/
 
 @[expose] public section
 
@@ -88,47 +95,9 @@ theorem lower (tight : Bool) (a : State) (u : Plan (Fin 6))
 end Incidence.ReplayChecks
 
 namespace Incidence.RootedPorts.Replay
-variable {V : Type} [DecidableEq V] {P : RootedPorts V} {s a t : Finset V} {u : Plan V}
 
-/-- The first allocation of a required output witnesses both a storage
-and a work bound, including when some operand positions coincide. -/
-theorem first_use (h : valid P s a u t = true) {v : V} (out : v ∈ t) (fresh : v ∉ a)
-    (d : Finset V) (parents : d ⊆ Finset.univ.image (P.operand v)) :
-    d.card + 1 ≤ high a u ∧ d.card + 1 ≤ a.card + u.length := by
-  induction u generalizing a with
-  | nil =>
-    simp [valid] at h
-    exact False.elim (fresh (h.symm ▸ out))
-  | cons x xs ih =>
-    obtain ⟨w,c⟩ := x
-    rw [valid,Bool.and_eq_true] at h
-    obtain ⟨_,_,inputs,sub,_⟩ := of_decide_eq_true h.1
-    rw [high,List.length_cons]
-    by_cases eq : v = w
-    · subst w
-      have bound : d ⊆ a := by
-        intro i hi
-        obtain ⟨j,_,rfl⟩ := Finset.mem_image.mp (parents hi)
-        exact inputs j
-      have := Finset.card_le_card bound
-      omega
-    have l := ih h.2 (fun hv => fresh ((Finset.mem_insert.mp (sub hv)).resolve_left eq))
-    have := (Finset.card_le_card sub).trans (Finset.card_insert_le _ _)
-    omega
-
-theorem volume (h : valid P s a u t = true) :
-    t.card ≤ a.card + u.length ∧ t.card ≤ max a.card (high a u) := by
-  induction u generalizing a with
-  | nil => simp [valid] at h; simp [h,high]
-  | cons x xs ih =>
-    obtain ⟨w,c⟩ := x
-    rw [valid,Bool.and_eq_true] at h
-    have l := ih h.2
-    have := (Finset.card_le_card (of_decide_eq_true h.1).2.2.2.1).trans
-      (Finset.card_insert_le _ _)
-    rw [high,List.length_cons]
-    omega
-
+/-- All sources feed a single join. Two output positions request the
+same value, so the terminal bank only needs one entry. -/
 def star (n : ℕ) : RootedPorts (Option (Fin n)) where
   arity v := match v with | none => n | some _ => 0
   operand v := match v with | none => some | some _ => Fin.elim0
@@ -137,6 +106,8 @@ def star (n : ℕ) : RootedPorts (Option (Fin n)) where
 
 variable {n : ℕ}
 
+/-- Load a chosen set of sources from an empty bank, keeping each
+until the end. Work equals the number of chosen sources. -/
 theorem sources (d : Finset (Fin n)) :
     ∃ u, valid (star n) Finset.univ ∅ u (d.image some) = true ∧
       high ∅ u ≤ d.card ∧ u.length = d.card := by
@@ -153,7 +124,10 @@ theorem sources (d : Finset (Fin n)) :
     exact max_le (by omega) (Nat.add_le_add_right Finset.card_image_le _)
 
 /-- A join of n inputs with duplicated output. The input cost is charged
-even at the peak, and the duplicate readout consumes no second slot. -/
+even at the peak, and the duplicate readout consumes no second slot.
+
+Exact simultaneous budgets for the star. The join needs every
+source in memory at once, even if recomputation is permitted. -/
 theorem star_frontier (n b k : ℕ) :
     (∃ u, valid (star n) Finset.univ ∅ u {none} = true ∧ high ∅ u ≤ b ∧ u.length ≤ k) ↔
       n+1 ≤ b ∧ n+1 ≤ k := by
@@ -178,9 +152,12 @@ end Incidence.RootedPorts.Replay
 namespace Incidence.ReplayChecks
 open RootedPorts RootedPorts.Replay
 
+/-- Six instructions suffice if four slots are available. -/
 def direct : Plan (Fin 6) :=
   [(0,{0}),(1,{0,1}),(2,{0,1,2}),(3,{0,2,3}),(4,{0,4}),(5,{5})]
 
+/-- On this network a fourth slot saves one computation. Neither
+trade-off follows from the size of the final bank alone. -/
 theorem frontier (b n : ℕ) :
     (∃ u, Feasible net Finset.univ b {5} u ∧ u.length ≤ n) ↔
       (3 ≤ b ∧ 7 ≤ n) ∨ (4 ≤ b ∧ 6 ≤ n) := by
