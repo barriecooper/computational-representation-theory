@@ -23,6 +23,9 @@ The `crt` Lake package exposes the aggregate [`CRT` import](lean/CRT.lean). The 
 | Coefficient deformation and replay | `CRT.Algebraic.Deformation` for the generic layer · [Coefficient jets](docs/mathematics/incidence/witness-coefficient-tangents.md), [joint replay](lean/CRT/Algebraic/Deformation/JointReplay.lean), [relative obstructions](lean/CRT/Algebraic/Deformation/RelativeObstruction.lean) |
 | General regular columns and character modules | `CRT.Homological.ProjectiveColumns`, `CRT.Homological.ColumnHom` |
 | Linearized quiver representations and homology | [Register quivers](lean/CRT/Algebraic/Deformation/Quivers/Transfer.lean), [diamond projective columns](lean/CRT/Homological/Quivers/Results/Diamond/ProjectiveColumns.lean), [quotient homology](lean/CRT/Homological/Quivers/Results/Diamond/QuotientHomology.lean) |
+| [Replay work and storage](lean/statements/incidence.md#work-and-storage-for-replay) · pebbling and recomputation | `CRT.Execution.Observers.ReplayBounds` for lower bounds, `CRT.Execution.Observers.ReplaySearch` for shortest plans under a peak limit |
+| [Which sensor can I afford?](lean/statements/incidence.md#stopped-innovations-and-expected-reads) · observation laws | `CRT.Algebraic.Observation.TiltDecision` for expected reads, `CRT.Algebraic.Observation.SensorChoice` for worst path |
+| [SAT on a supplied tree decomposition](lean/statements/boolean-sat.md#bounded-interface-sat-and-semantic-summaries) · treewidth and bag size | `CRT.SAT.Bounded.Cost` for work bounds |
 | Circuit equations and SAT | `CRT.Boolean.Circuits.Core`, `CRT.Boolean.Circuits.Tseitin`, `CRT.SAT.Bounded.Core` |
 | Generic observer, runner, scan, resources and staging | `CRT.Execution.Observers` or its individual leaf modules |
 | Selective erasure and its cost model | `CRT.Execution.Observers.EventErasure`, `CRT.Execution.Observers.EventErasureCost` |
