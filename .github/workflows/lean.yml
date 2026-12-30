@@ -18,11 +18,28 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:
+      REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+    outputs:
+      required: ${{ steps.paths.outputs.required }}
+      site: ${{ steps.site.outcome }}
+      archive: ${{ steps.archive.outcome }}
+      pages: ${{ steps.pages.outcome }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ env.REVISION }}
+          fetch-depth: 0
           persist-credentials: false
+      - name: Check revision and select the reference
+        id: paths
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$REVISION"
+          required=$(scripts/reference-needed)
+          echo "required=$required" >> "$GITHUB_OUTPUT"
+          echo "Reference required for $REVISION: $required"
       - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
         with:
           lake-package-directory: lean
@@ -32,9 +49,85 @@ jobs:
       - name: Fetch the Mathlib cache for the Lean imports
         run: scripts/crt-resources -- scripts/lean-dev cache
       - name: Build all modules and audit transitive axioms
-        env:
-          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
-          git rev-parse HEAD
-          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test "$(git rev-parse HEAD)" = "$REVISION"
           scripts/crt-resources -- scripts/lean-dev verify
+
+      # Keep site failures distinct from proof failures. The reference job
+      # requires positive outcomes for every applicable step below.
+      - name: Check labs and build the full site
+        id: site
+        if: steps.paths.outputs.required == 'true'
+        continue-on-error: true
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc
+          scripts/ci-reference
+      - name: Attach review archive
+        id: archive
+        if: steps.site.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reference-${{ env.REVISION }}
+          path: ${{ runner.temp }}/crt-reference.tar.gz
+          if-no-files-found: error
+          retention-days: 14
+      - name: Package verified main for Pages
+        id: pages
+        if: steps.archive.outcome == 'success' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: ${{ env.SITE }}
+
+  reference:
+    needs: verify
+    if: ${{ !cancelled() && needs.verify.outputs.required != 'false' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Check the reference results from the verified workspace
+        env:
+          VERIFIED: ${{ needs.verify.result }}
+          REQUIRED: ${{ needs.verify.outputs.required }}
+          SITE: ${{ needs.verify.outputs.site }}
+          ARCHIVE: ${{ needs.verify.outputs.archive }}
+          PAGES: ${{ needs.verify.outputs.pages }}
+        run: |
+          echo "See verify for the logs. Verification=$VERIFIED site=$SITE archive=$ARCHIVE pages=$PAGES"
+          test "$VERIFIED" = success
+          test "$REQUIRED" = true
+          test "$SITE" = success
+          test "$ARCHIVE" = success
+          if [[ $GITHUB_EVENT_NAME == push ]]; then test "$PAGES" = success; fi
+
+  deploy:
+    needs: [verify, reference]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.verify.result == 'success' && needs.reference.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: crt-pages
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pull-requests: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Require a merged PR at the current main tip
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" |
+            jq -e --arg sha "$GITHUB_SHA" 'any(.[]; .base.ref == "main" and .merged_at != null and .merge_commit_sha == $sha)'
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+      - name: Publish this run's artifact
+        id: publish
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""Local controls for the measurement wrapper and the checkout-free Pages gate."""
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+from textwrap import dedent
+
+
+def run(*args, status=0, **kwargs):
+    result = subprocess.run(args, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, **kwargs)
+    if result.returncode != status:
+        raise SystemExit(f"{args[0]} returned {result.returncode}, expected {status}\n{result.stdout}")
+    return result.stdout
+
+
+tool = "scripts/crt-resources"
+with TemporaryDirectory() as tmp:
+    missing = Path(tmp, "absent")
+    run(tool, "--volume", missing)
+    for flag in ("--min-free-mib", "--min-ram-mib"):
+        run(tool, "--volume", missing, flag, str(2**50), "--", "mkdir", missing, status=2)
+    if missing.exists():
+        raise SystemExit("A preflight created a path or ran a blocked command")
+
+output = run(tool, "--", sys.executable, "-c", """
+print('✔ [1/6] Built CRT.First (1s)')
+print('ℹ [2/6] Replayed CRT.Example')
+print('✖ [3/6] Building CRT.Failed')
+print('✔ [4/6] Built Mathlib.X (1s)')
+print('✔ [5/6] Built CRT (1s)')
+print('✔ [6/6] Built CRTExtra (1s)')
+raise SystemExit(17)
+""", status=17)
+if "Built records={'CRT': 2, 'Mathlib': 1}" not in output:
+    raise SystemExit(output)
+
+# Exercise the actual inline guard without credentials, a network call or deployment.
+workflow = Path(".github/workflows/reference.yml").read_text()
+gate = workflow.split("- name: Require successful Lean verification on this main push\n")[1]
+gate = dedent(gate.split("run: |\n", 1)[1].split("\n      - name:", 1)[0])
+if not gate.startswith("gh api ") or gate.count("jq -e") != 1:
+    raise SystemExit("Update the gate fixture for the new workflow structure")
+mock = """
+gh() {
+  test "$1" = api || return 1
+  test "$2" = "repos/example/crt/actions/workflows/lean.yml/runs?event=push&branch=main&head_sha=abc&per_page=1" || return 1
+  cat
+  exit "$API_EXIT"
+}
+"""
+success = dict(event="push", head_branch="main", head_sha="abc",
+               path=".github/workflows/lean.yml", status="completed", conclusion="success")
+
+
+def check(runs, expected, api_exit=0):
+    result = subprocess.run(
+        ["bash", "-eo", "pipefail", "-c", mock + gate],
+        input=json.dumps({"workflow_runs": runs}), text=True, capture_output=True,
+        env=dict(PATH=os.environ["PATH"], GITHUB_REPOSITORY="example/crt", GITHUB_SHA="abc",
+                 API_EXIT=str(api_exit)))
+    if (result.returncode == 0) != expected:
+        raise SystemExit(f"Unexpected gate result for {runs} API exit {api_exit}: {result.stderr}")
+
+
+check([success], True)
+check([], False)
+check([success], False, api_exit=1)
+for change in (dict(event="pull_request"), dict(head_branch="topic"), dict(head_sha="older"),
+               dict(path=".github/workflows/reference.yml"), dict(status="in_progress"),
+               dict(conclusion="failure"), dict(conclusion="cancelled"), dict(conclusion=None)):
+    check([{**success, **change}, success], False)
+print("Resource limits, counts, child failure and main verification guard passed.")
+
+# Use divergent history to check the PR merge base versus the push delta.
+selector = Path("scripts/reference-needed").resolve()
+with TemporaryDirectory() as tmp:
+    def git(*args):
+        return run("git", "-c", "user.name=Fixture", "-c", "user.email=test@example.invalid",
+                   *args, cwd=tmp).strip()
+
+    def commit(path):
+        p = Path(tmp, path)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text("fixture\n")
+        git("add", "-A")
+        git("commit", "-qm", "fixture")
+        return git("rev-parse", "HEAD")
+
+    def expect(event, base, value):
+        out = run(selector, cwd=tmp, env=dict(os.environ, GITHUB_EVENT_NAME=event, BASE_SHA=base))
+        if out.splitlines()[-1] != value:
+            raise SystemExit(f"Selection error: {event} {base} {out}")
+
+    git("init", "-q")
+    start = commit("README.md")
+    upstream = commit("lean/CRT/Test.lean")
+    git("checkout", "-q", "--detach", start)
+    prose = commit("docs/contributing/notes.md")
+    expect("pull_request", upstream, "false")
+    expect("push", upstream, "true")
+    expect("push", "0" * 40, "true")
+    expect("pull_request", "missing", "true")
+    previous = prose
+    for path in ("lean/CRT.lean", "lean/CRT/Test.lean", "lean/lean-toolchain", "lean/lakefile.toml",
+                 "Explorations/start.html", "docs/mathematics/new\nname.md", "scripts/lean-dev",
+                 "scripts/crt-reference", "scripts/mathlib-cache-roots.txt", ".github/workflows/reference.yml",
+                 ".github/workflows/lean.yml", "scripts/crt-resources", "scripts/ci-reference",
+                 "scripts/reference-needed", "LICENSE", "NOTICE"):
+        current = commit(path)
+        for event in ("pull_request", "push"):
+            expect(event, previous, "true")
+        previous = current
+    git("mv", "NOTICE", "old notice")
+    commit("more prose")
+    expect("pull_request", previous, "true")
+
+# The automatic result job has no checkout. Test its exact fail-closed shell code.
+automatic = Path(".github/workflows/lean.yml").read_text()
+gate = dedent(automatic.split("\n  reference:\n")[1].split("run: |\n", 1)[1].split("\n  deploy:")[0])
+passed = dict(VERIFIED="success", REQUIRED="true", SITE="success", ARCHIVE="success",
+              PAGES="skipped", GITHUB_EVENT_NAME="pull_request")
+run("bash", "-e", "-c", gate, env=passed)
+push = dict(passed, GITHUB_EVENT_NAME="push", PAGES="success")
+run("bash", "-e", "-c", gate, env=push)
+for key in ("VERIFIED", "REQUIRED", "SITE", "ARCHIVE", "PAGES"):
+    for value in ("failure", "skipped", ""):
+        run("bash", "-e", "-c", gate, status=1, env={**push, key: value})
+print("Path, rename, event, unknown base and separate reference result controls passed.")

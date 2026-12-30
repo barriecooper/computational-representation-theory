@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Run only after successful verification, in that same exact checkout.
+set -euo pipefail
+: "${RUNNER_TEMP:?}" "${GITHUB_ENV:?}"
+test "$(git rev-parse HEAD)" = "${REVISION:?}"
+Explorations/check.sh
+export PATH="${ELAN_HOME:-$HOME/.elan}/bin:$PATH"
+if (( $# )); then
+  tool=$(realpath "$1") # prebuilt local checkout for rehearsal
+else
+  tool=$(mktemp -d)
+  git clone --depth 1 --branch v4.36.0 https://github.com/leanprover/doc-gen4.git "$tool"
+fi
+test "$(git -C "$tool" rev-parse HEAD)" = b3ed25bf7905565f793c47f2a13737d742d96f14
+if (( ! $# )); then (cd "$tool" && lake build); fi
+mkdir "$RUNNER_TEMP/reference"
+TMPDIR="$RUNNER_TEMP/reference" scripts/crt-resources --volume "$RUNNER_TEMP" -- scripts/crt-reference "$tool/.lake/build/bin/doc-gen4" full
+sites=("$RUNNER_TEMP"/reference/*/doc)
+test "${#sites[@]}" = 1
+site=${sites[0]}
+test "$(jq -r .revision "$site/inventory.json")" = "$REVISION"
+test "$(du -sb "$site" | cut -f1)" -lt 1000000000
+test -z "$(find "$site" -type l -print -quit)"
+echo "SITE=$site" >> "$GITHUB_ENV"
+tar -C "$site/../preview" -chzf "$RUNNER_TEMP/crt-reference.tar.gz" computational-representation-theory
