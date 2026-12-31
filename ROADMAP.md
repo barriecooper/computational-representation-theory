@@ -185,7 +185,7 @@ For later answers and remaining questions, follow [temporal witnesses](docs/math
 
 ## Completed priorities at accepted scope
 
-- The concrete assignment and boundary-span comparison, charged gluing, the full-class connected $x^8$ gap and restricted radius-one cancellation and counting complete the earlier A–D sequence at its commissioned scopes. [A+B commission](#ab-commission) · [Connected gap](docs/evidence/README.md#connected-intrinsic-circuit-gap) · [Radius-one controls](docs/evidence/README.md#principal-eml-cancellation-and-finite-counting-on-the-radius-one-disk)
+- The concrete assignment and boundary-span comparison, charged gluing, the full-class connected $x^8$ gap and restricted radius-one cancellation and counting complete the earlier A–D sequence at its commissioned scopes. [Charged gluing](docs/evidence/README.md#compositional-representation-and-charged-gluing) · [Connected gap](docs/evidence/README.md#connected-intrinsic-circuit-gap) · [Radius-one controls](docs/evidence/README.md#principal-eml-cancellation-and-finite-counting-on-the-radius-one-disk)
 - Polynomial lifts, reciprocal comparisons and specialization controls remain available through their exact model and unit assumptions. [Transformation statements](lean/statements/transformations.md)
 
 ## Classical complexity programme
@@ -197,11 +197,3 @@ For later answers and remaining questions, follow [temporal witnesses](docs/math
 [#377](https://github.com/barriecooper/computational-representation-theory/issues/377) finds a [six versus seven separation](docs/mathematics/boolean-sat/chronological-defect.md#six-chronological-gates-versus-seven-parallel) for five quadratic outputs on six bits. [#379](https://github.com/barriecooper/computational-representation-theory/issues/379) proves both minima in Lean with [two translated wedge tests](docs/mathematics/boolean-sat/chronological-defect.md#two-tests-for-every-extension). [#381](https://github.com/barriecooper/computational-representation-theory/issues/381) compares [whole and translated tests](docs/mathematics/boolean-sat/quadratic-sharing.md#linear-tests-from-quadratic-equations) and gives [banks for every offset of one cubic pencil](docs/mathematics/boolean-sat/chronological-defect.md#all-offsets-of-this-ordered-cubic-pencil). [#383](https://github.com/barriecooper/computational-representation-theory/issues/383) measures the [gap by simultaneous lifts](docs/mathematics/boolean-sat/quadratic-sharing.md#measuring-disagreement-by-simultaneous-lifts). A [five-input plane](docs/mathematics/boolean-sat/chronological-defect.md#full-system-disagreement-on-five-inputs) separates the full tests while both AND minima are three. The least output dimension for a circuit saving and the general cubic case remain open.
 
 The checked sequence runs from Boolean circuits and Tseitin CNF through supplied-interface SAT, reusable observers and certified erasure to the bounded TM0 pilot. The integrated bounded Post library gives the checked machine-to-circuit construction and source-tariff checkpoint. General lower-bound proposals must address the relevant barriers and specify their witness model and uniformity. [Researcher direction](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7372778910) · [Reading paths](docs/mathematics/boolean-sat/README.md)
-
-## A+B commission
-
-The [original specification](https://github.com/barriecooper/computational-representation-theory/blob/1bf2363a34ed8c1101c9b4eb9e980af6cf5ccfff/ROADMAP.md#ab-commission) is historical. [PR #109](https://github.com/barriecooper/computational-representation-theory/pull/109) records the accepted scope.
-
-## Issue disposition
-
-Keep Issue #1 as the standing record. The [post-PR #105 disposition](https://github.com/barriecooper/computational-representation-theory/blob/1bf2363a34ed8c1101c9b4eb9e980af6cf5ccfff/ROADMAP.md#issue-disposition) explains the earlier #106 recommendation.

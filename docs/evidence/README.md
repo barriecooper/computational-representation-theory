@@ -408,7 +408,7 @@ Issue #125 recommends a bounded observer adapter over pinned Mathlib TM0 and a r
 
 ## Claim dependencies
 
-Certified theorems are recorded at their reviewed Lean scope and exact-head verification. Certified implications retain their named external premises. Paper arguments and partial formalisation are research evidence, with outstanding certification obligations recorded explicitly. [Researcher decision](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7438104768)
+Certified theorems are recorded at their reviewed Lean scope and exact-head verification. Certified implications retain their named external premises. Those premises need independent justification. Paper arguments and partial formalisation are research evidence, with outstanding certification obligations recorded explicitly. [Researcher decision](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7438104768)
 
 The [thematic statement references](../../lean/README.md) are the current declaration map. The sections below retain reviews, sources and the scope of individual investigations. The [earlier claim table](https://github.com/barriecooper/computational-representation-theory/blob/1bf2363a34ed8c1101c9b4eb9e980af6cf5ccfff/docs/evidence.md#claim-dependencies) preserves the original detailed dependency comparisons, including upstream pointed lifts, arithmetic fragments and prose status at that checkpoint.
 
@@ -663,7 +663,10 @@ Issue #108 starts from the accepted PR #107 merge `ee72c6f784f2c0d3db20f4ae70dc0
 PR #103 was accepted at reconstruction-only scope after review of head
 `be8c609f350c3c44b5dba7177593047ebce492aa` and merged as
 `98dbc5defbb0d5822a8ffa06c449e0ba07a1ca99`. Its $4n$ charge covers two
-compiled reconstruction directions with supplied determinants and reciprocals.
+ordered reconstructions with supplied determinants and reciprocals.
+The fibre comparison fixes a partition of independent pairs and requires
+all active determinants to be units. The chain maps compare the differential complexes
+evaluated at matching points on the two fibres.
 Optimized counts, a unified execution ledger, uncorrected weighted derivatives
 and coupled SCCs were deferred. [Certificates](../mathematics/transformations/reciprocal-partition-certification.md) ·
 [Review](https://github.com/barriecooper/computational-representation-theory/pull/103#issuecomment-7358072474) ·
@@ -689,7 +692,7 @@ and witness classes. Cyclic rescaling and row swap were deferred. [Review](https
 
 ### Connected intrinsic circuit gap
 
-Issue #110 starts from the accepted PR #109 merge `1a1c2eba035ad1996c46de3fe7b72adb1540455d`. The certificate uses all finite ranked DAGs in the approved multiplication, exponential and relational-logarithm model. It proves point and local costs two and global cost three for $x^8$ on the punctured plane. The direct identity and total polynomial controls are checked separately. The unbounded-family argument remains in prose. [Issue #110](https://github.com/barriecooper/computational-representation-theory/issues/110) · [Exact-head verification](https://github.com/barriecooper/computational-representation-theory/actions/runs/46996286797) · [Theorem map](../../lean/README.md#connected-multiplication-exponential-logarithm-gap)
+Issue #110 starts from the accepted PR #109 merge `1a1c2eba035ad1996c46de3fe7b72adb1540455d`. The certificate uses all finite ranked DAGs in the approved multiplication, exponential and relational-logarithm model. For $x^8$ on the punctured plane, the point cost and [local cost](../../lean/CRT/Analytic/MEL/Results/PowerEight.lean#L61) are both two. The [global cost](../../lean/CRT/Analytic/MEL/Results/PowerEight.lean#L39) is three. The direct identity and total polynomial controls are checked separately. The unbounded-family argument remains in prose. [Issue #110](https://github.com/barriecooper/computational-representation-theory/issues/110) · [Exact-head verification](https://github.com/barriecooper/computational-representation-theory/actions/runs/46996286797) · [Theorem map](../../lean/README.md#connected-multiplication-exponential-logarithm-gap)
 
 ### Principal EML cancellation and finite counting on the radius-one disk
 
@@ -722,32 +725,6 @@ segmentation, halt classification and event counts. Resource proofs give
 checked releases and prefix peak bounds. Staged transition proofs certify
 selective projection and erasure at a pure emission boundary.
 [Theorem map and evidence](../mathematics/execution/event-observer-laws.md)
-
-## Issue #129 documentation disposition
-
-The audit uses the [accepted PR #128 merge](https://github.com/barriecooper/computational-representation-theory/commit/1bf2363a34ed8c1101c9b4eb9e980af6cf5ccfff). The [mathematical topics](../mathematics/README.md) link statements at that scope and identify the witness class or external premise near each claim. Reachability of GitHub issue, review and archived source links depends on repository access.
-
-| Earlier location | Disposition and rationale |
-| --- | --- |
-| Root README, earlier paper outlines and full theorem map | Lead with the checked reading paths and split the declaration material by mathematical subject. Keep the former Lean section links as migration points. Replace the obsolete larger $x^8$ candidate with PR #111's exact local/global costs in the specified ranked DAG model. Add the checked Boolean, SAT, observer and bounded-machine paths. |
-| Presentations, folding, quantitative composition and deformation | Retain the original definitions, examples and arguments. Link exact concrete incidence and holomorphic results. General fibred extension, general morphisms and broader deformation interpretations remain prose or research questions. The connected template example retains its restricted class. |
-| Principal powers, bounded strips, global EML, recursion and effective multiplicity | Retain as supporting mathematical notes. Separate the checked disk threshold, fixed-budget exhaustion and restricted boundary results from global analytic arguments and the conditional multiplicity application. The older formalisation plan now identifies itself as a historical snapshot. |
-| Implicit and block lifts, reciprocal coarsening, relative Jacobians, contractions and specialization | Retain analytic correspondence and more general cost proposals as prose, and link the checked algebraic controls. Two ordered reconstructions use the $4n$ count on supplied data. The unit open and evaluated-complex scope constrain the transport. |
-| Boolean, bounded SAT, observer laws, erasure, machine foundation and TM0 notes | Retain statements, examples, source tariffs, benchmark data, failures and source attribution. Promote checked mathematics into the reading paths. External library source inspection, native measurements and future tableau transport carry distinct evidence. |
-| Evidence claim table, programme checkpoints and previous roadmap commissions | Consolidate the live statement map under Lean. Keep the earlier detailed table and historical decisions at immutable links in their original sections. Dated notebooks and substantive thematic notes remain in the tracked tree. The roadmap treats #106 as closed and #127 as accepted. |
-| Release inventory and methodology | Update the accepted revision, pin and audit evidence. Separate maintained source, revision-bound verification receipts, matched-pin prebuilt modules, proof replay and checked downstream installation. Keep public release, rights and independent packaging decisions explicit. |
-
-The open mathematical boundaries include the positive-power radius-one residual-order estimate, effective scalar synthesis and branch representation, the external multiplicity estimate and exact permanent witness transfer, general extension and deformation/KE claims, descriptive complexity and effective uniform generation. The next commissioned mathematical step is the external compatibility, trust and transport assessment. Independent observer packaging, certificate installation and public release remain proposals. A line and declaration check covers the primary paths, while the retained historical claims and external literature retain the evidence status of their sources.
-
-### Second pass after newcomer review
-
-Checked the status language in the destination notes against their corresponding statement pages and the historical evidence. The incidence, folding and quantitative notes now distinguish concrete checked gluing, descent and cost from categorical prose. The principal power notes distinguish fixed-disk and boundary theorems from the historical constructions. The programme now records finite cancellation and counting as checked, with the asymptotic derivation in prose. The implicit, block and specialization notes distinguish checked fixed algebraic controls from analytic germ and family arguments. The older global EML prose retains its own witness conventions. The erasure note now points to the accepted machine pilot and subsequent reuse gate. The [reviewed documentation revision](https://github.com/barriecooper/computational-representation-theory/tree/6ed0ff7ea6ed2559dc2b878aaaa1230fc3007068) preserves the prior wording.
-
-- **Mathematician.** Follow the README shared square to the gluing path, then the two- and three-gate constructions and their exact [local](../../lean/CRT/Analytic/MEL/Results/PowerEight.lean#L61) and [global](../../lean/CRT/Analytic/MEL/Results/PowerEight.lean#L39) cost statements.
-- **Lean user.** Follow the [checkout commands](../../lean/README.md#reproduce-the-verification), run the [Euclid example](../../lean/README.md#run-a-small-example), and use the [erasure API](../../lean/statements/execution.md#declared-support-and-erasure) to reach the checked countdown example. The Euclid code was also run from a new same-pin source consumer with the existing cache.
-- **Contributor.** Start at the [documentation guide](../README.md), follow the [contributor guide](../contributing/README.md) to the requirements for a correction or example and the commissioned review workflow. Independent use and rights are covered separately in the contributor guide.
-
-The second pass checked the named live claims and status boundaries. Historical proofs and external citations did not all receive independent review. Clean installation from distributed modules and independently replayed certificates remain release tests.
 
 ## Documentation path migration
 
