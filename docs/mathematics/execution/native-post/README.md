@@ -38,19 +38,18 @@ The ordinary pinned Lake build compiles all 27 Native Post theory and control mo
 
 ### Historical Issue #149 verification
 
-The retained producer checkout at `54ebe6fd8f3bcb540ffac3179e7d522a87bc10c6` has identical `lean/` and workflow contents at the #149 baseline. Its nine package checkouts were clean and matched the manifest. Using Lean 4.36.0 at `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`, the producer trace check found 6,119 jobs current in 4.299 seconds. The strict producer audit checked 5,111 declarations in 6.364 seconds. Source acquisition was a fresh checkout in the same thread, with the producer cache retained. Additional dependency compilation and cache reacquisition were both zero. Sampled free space stayed above 7,392,000 KiB, compared with the 235,000 KiB floor.
+The retained producer checkout at `54ebe6fd8f3bcb540ffac3179e7d522a87bc10c6` had the same `lean/` and workflow contents as the #149 baseline. Its nine packages matched the manifest. The producer audit checked 5,111 declarations under Lean 4.36.0.
 
-The nine fresh experiment compilations took 7.065, 40.023, 3.200, 1.882, 4.728, 2.006, 6.602, 1.841 and 3.364 seconds wall time in the archived compilation order. The compilation count includes the executable controls in the last module. All 26 transitive reports contained only the allowed `propext`, `Classical.choice` and `Quot.sound`. The final logs contained zero warnings. Intermediate checks fixed finite-index elaboration and explicit block projection, and the absent Mathlib size object was avoided by using core logarithms and `BitVec`. The final probes test the actual decoder and both edge positions.
+All 26 transitive reports from the nine experiment modules contained only the allowed `propext`, `Classical.choice` and `Quot.sound`. The final probes test the actual decoder and both edge positions.
 
 In that run construction plus counts took 1.545 ms for the empty instance and 85.550, 82.606 and 52.216 ms for the three revisit cases in table order. Serialization plus bit length took 0.583 ms for the empty case and 199.968, 211.407 and 152.840 ms for the revisit cases. These are single-run in-process samples on the retained cloud machine.
 
 ## Encoded-request continuation
 
-The original isolated-only and local-only instructions in Issue #151 are historical. Native Post now uses the standard library, build, audit and exact-head CI. Its remaining encoded bit-machine uniformity work is paused. [Integration and verification decision](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7413093762)
+Native Post uses the standard library, build, audit and exact-head CI. [Integration and verification decision](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7413093762)
 
-Issue #151 adds a checked request codec, the encoded SAT reduction and an observed clause/bit construction path with exact output erasure. [Encoded requests and charges](encoded-requests.md)
+The construction includes a checked request codec, the encoded SAT reduction and an observed clause/bit construction path with exact output erasure. [Encoded requests and charges](encoded-requests.md)
 
 ## Historical recommendation at Issue #149
 
-
-Continue the native experiment at the encoded table, length and fuel boundary, subject to researcher review. The direct window representation and observed sizes support that choice. Before a charged bound, choose the operation model and account for the actual indexing, finite-table, allocation, and bit-emission operations. Effective uniformity and the correspondence between circuit event features and the existing selectively erased observer packets also remain open. Keep the accepted Frontier proof as the independent reference. [Issue #149](https://github.com/barriecooper/computational-representation-theory/issues/149) · [Researcher transfer decision](https://github.com/barriecooper/computational-representation-theory/issues/143#issuecomment-7404263704)
+The direct window representation and observed sizes motivated extending the experiment to encoded tables, lengths and fuel. A charged bound had to specify the operation model and account for the actual indexing, finite-table, allocation, and bit-emission operations. Effective uniformity and the correspondence between circuit event features and the existing selectively erased observer packets also remain open. The Frontier proof supplies an independent reference. [Issue #149](https://github.com/barriecooper/computational-representation-theory/issues/149) · [Researcher transfer decision](https://github.com/barriecooper/computational-representation-theory/issues/143#issuecomment-7404263704)

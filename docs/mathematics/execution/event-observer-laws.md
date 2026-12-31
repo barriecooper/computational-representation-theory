@@ -31,13 +31,13 @@ The [observer framework](../../contributing/source-provenance.md#observer-instru
 
 A `StagedStep` shares the mathematical successor function between all variants. The full event is a separate, pure and total function of the endpoints. A projection witness supplies a smaller emitter and a checked equation for each reachable transition. The reduced path calls only that emitter. Complete erasure calls only the mathematical successor function and constructs no observed result pair. The proof covers deterministic fuelled transitions. The benchmark witness keeps even tags and skips construction of a 24-item snapshot. The selective path retains an optional tag and its observation state.
 
-Identity, empty and nested projections have witness constructors. Composition can reuse the first smaller emitter. Computing a minimal union of payload capabilities for product observers and deriving smaller emitters from a richer typed payload representation remain follow-up work. A bounded continuation would give each tag a typed payload family, make snapshots lazy at the designated emission boundary, and derive witnesses and product projections from explicit static support. Checking the output pair and auditing the native path would extend the current example. Effectful instrumentation and arbitrary Lean source transformation fall outside this fragment.
+Identity, empty and nested projections have witness constructors. Composition can reuse the first smaller emitter. The [support compiler](event-erasure.md) derives smaller emitters for two specified producers. Minimising payload requirements for arbitrary typed families of producers is a further problem. Effectful instrumentation and arbitrary Lean source transformation fall outside this fragment.
 
 ## Candidate extraction boundary
 
-The generic modules above have no graph, SAT or Mathlib imports. They can be consumed independently of the CRT root import. Keep SAT as a separate integration example and keep Euclid and the allocation traces as runnable controls. A fresh pinned consumer could import checked `EventObserver`, `EventExecution` and `EventScan` providers and prove a residual execution law for its own step or scan. Compare ordinary same-pin module imports with independently replayed certificates for selected providers and measure residual build and dependency closure sizes. Neither certificate replay nor downstream installation is evidenced by this commission.
+The generic modules above have no graph, SAT or Mathlib imports. They can be consumed independently of the CRT root import. Keep SAT as a separate integration example and keep Euclid and the allocation traces as runnable controls. A fresh pinned consumer could import checked `EventObserver`, `EventExecution` and `EventScan` providers and prove a residual execution law for its own step or scan. Compare ordinary same-pin module imports with independently replayed certificates for selected providers and measure residual build and dependency closure sizes. A local import alone establishes neither certificate replay nor downstream installation.
 
-For the next machine commission, first specify deterministic configurations and an event vocabulary, then certify tableau adjacency and the relationship between fuel and acceptance. Effective uniformity needs an explicit generator and a bound on its computation. The generic laws apply before those model-specific arguments.
+For a [bounded machine](bounded-tm0.md), first fix the configurations and events. Relating fuel to acceptance and checking adjacency of successive tableau rows require machine-specific arguments. Effective uniformity also requires an explicit generator with a bound on its computation.
 
 A fresh core-only consumer can check a residual theorem after the providers have
 been compiled. This example was checked against the standalone provider oleans.
@@ -69,9 +69,7 @@ lake build satbench
 .lake/build/bin/satbench --observer-comparison > ../docs/mathematics/execution/event-observer-benchmark.csv
 ```
 
-The focused and full builds took 4.4 s and 11.2 s on the warm module cache.
-The separate audit took 5.4 s and checked 4,677 declarations under the
-existing transitive axiom policy. Standalone builds of the six generic and
+Standalone builds of the six generic and
 example modules used only Lean's bundled libraries and a temporary
 `LEAN_PATH`. The dependency and toolchain pins matched the baseline.
 
@@ -80,12 +78,7 @@ quota, an 8 GiB memory limit, Lean 4.36.0 release and its bundled LLVM clang
 23.1.1. Each pair had two warmups and eight recorded monotonic-clock trials.
 The two variants ran first on four recorded trials each. The workload was
 bounded to the existing 19 SAT cases, a 100,000-step counter and a 10,000-step
-staged iteration with at most 24 snapshot entries per event. The native
-dependency compilation initially ended at link time because the benchmark
-import list changed during that build. A sequential retry with the cached
-dependencies built and linked in 5.2 s. The comparison execution took 1.7 s.
-The first native attempt took 4m28s. Development time by proof milestone
-was unmeasured.
+staged iteration with at most 24 snapshot entries per event. The comparison execution took 1.7 s.
 
 Across the 19 SAT cases, the median of the per-case median ratios was 2.34
 for no-op versus legacy decision (case range 1.78–3.60) and 1.03 for

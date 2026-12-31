@@ -9,9 +9,9 @@ Two computations can give the same answer and still differ in cost, in what they
 
 To compute $x^4$, a recipe that evaluates both copies of $(x\cdot x)$ separately and multiplies the results uses three multiplications. Store $u=x\cdot x$ once and compute $u\cdot u$ instead. Now there are two.
 
-Both recipes give $16$ at $x=2$. Looking at the answer alone hides the saving. Here we count multiplication steps. The time taken to multiply large numbers and the memory needed to store them are separate questions.
+Both recipes give $16$ at $x=2$. The count above leaves out the time needed to multiply large numbers and the memory needed to store them.
 
-[Try both recipes](https://barriecooper.github.io/computational-representation-theory/Sharing.html) and decide which receipts reveal the extra multiplication. The live experiment shows its revision. For a stable citation use the [version guide](docs/releases/README.md).
+[Try both calculations](https://barriecooper.github.io/computational-representation-theory/Sharing.html). Suppose you could see the answer but none of the intermediate values. What could you count to tell the two calculations apart?
 
 ## Explore the mathematics
 
@@ -29,4 +29,6 @@ Browse [open questions](docs/research/README.md), [verification evidence](docs/e
 
 ## Licence and citation
 
-[Apache-2.0](LICENSE) covers material the project is entitled to license under those terms. See the [source-provenance guide](docs/contributing/source-provenance.md) and [NOTICE](NOTICE) for adapted and historical material. When citing this AI-assisted research, give the exact release tag or commit and use the project’s [citation metadata](CITATION.cff).
+[Apache-2.0](LICENSE) covers material the project is entitled to license under those terms. See the [source-provenance guide](docs/contributing/source-provenance.md) and [NOTICE](NOTICE) for adapted and historical material.
+
+Use the [citation metadata](CITATION.cff) for this AI-assisted research. In [GitHub Releases](https://github.com/barriecooper/computational-representation-theory/releases), check that the source contains the result you used and cite that release’s tag. For later work, cite the full commit you checked. The live experiments show their own revision.

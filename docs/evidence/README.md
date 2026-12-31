@@ -1,12 +1,25 @@
 # Evidence index
 
-[Published versions and source revisions](../releases/README.md) · [Find the evidence](#find-the-evidence) · [Moved pages](#documentation-path-migration)
+Start with the [formal statements](../../lean/statements/README.md) to check the hypotheses of a result. Use the [verification procedure](../../lean/README.md#reproduce-the-verification) to check the library at your revision or [replay a sensor decision](#reproduce-the-sensor-decisions) with exact arithmetic.
+
+[Find the evidence](#find-the-evidence) · [Mathematical topics](../mathematics/README.md) · [Dated notebook](../research/notebook/README.md) · [Moved pages](#documentation-path-migration) · [Documentation guide](../README.md)
 
 ## Which revision was checked?
 
-- #470 reports on the #465 merge, before either sensor decision. [Release assessment at the #465 merge](2026-12-29-release-assessment.md) · [Reader tests](2026-12-29-release-discovery.md) · [Verification and consumer replay](2026-12-29-release-verification.md)
-- [#473](https://github.com/barriecooper/computational-representation-theory/issues/472#issuecomment-8215674820) repaired discovery, notation and search after both decisions.
-- [#474 qualification](https://github.com/barriecooper/computational-representation-theory/issues/474#issuecomment-8216846547) and [acceptance](https://github.com/barriecooper/computational-representation-theory/issues/474#issuecomment-8216929618) concern only `1c846a08371e38146ad7cac9d15c0948d1138b40`. Local checks passed. Hosted reference and deployment succeeded, but the merge Lean run was cancelled before the audit. The successful PR run was on another commit. Later changes require fresh verification and publication remains on hold.
+Match the tag in [GitHub Releases](https://github.com/barriecooper/computational-representation-theory/releases) to the source you used. The preparation notes for [v0.2.0](2026-12-14-release-preparation.md#review-history) and [v0.3.0](2026-12-17-release-preparation.md) describe candidate checks. The links below identify the published revisions and their verification.
+
+- [v0.3.0](https://github.com/barriecooper/computational-representation-theory/releases/tag/v0.3.0) · [Source `207d45cd973f179e93af8b7d27f4ea62c80fa0f1`](https://github.com/barriecooper/computational-representation-theory/tree/207d45cd973f179e93af8b7d27f4ea62c80fa0f1) · [Qualification](https://github.com/barriecooper/computational-representation-theory/issues/343#issuecomment-7825217295) · [Publication and verification](https://github.com/barriecooper/computational-representation-theory/issues/343#issuecomment-7825229331)
+- [v0.2.0](https://github.com/barriecooper/computational-representation-theory/releases/tag/v0.2.0) · [Source `db9f8f21bd62a3942136aaa361e4d5748a0ae25b`](https://github.com/barriecooper/computational-representation-theory/tree/db9f8f21bd62a3942136aaa361e4d5748a0ae25b) · [Version notes](../releases/v0.2.0.md) · [Verification](https://github.com/barriecooper/computational-representation-theory/issues/293#issuecomment-7703114825)
+- [v0.1.0](https://github.com/barriecooper/computational-representation-theory/releases/tag/v0.1.0) · [Source `d3b6a809ead184fd9f94f0b5578d6c726d546cdc`](https://github.com/barriecooper/computational-representation-theory/tree/d3b6a809ead184fd9f94f0b5578d6c726d546cdc) · [Verification on the identical reviewed tree](https://github.com/barriecooper/computational-representation-theory/actions/runs/48372284388) (merge run timed out)
+
+### Later commits
+
+Each assessment applies only to the linked revision.
+
+- [`8c09ca4`](https://github.com/barriecooper/computational-representation-theory/tree/8c09ca4a3c49880783de422fb28cbf0f9a7c8e25) · [Verification and reader tests](https://github.com/barriecooper/computational-representation-theory/issues/494#issuecomment-8255514916) · [Independent review](https://github.com/barriecooper/computational-representation-theory/issues/494#issuecomment-8255754698). The hosted checks and deployment passed. Desktop GitHub Preview rendered the 4,800 expressions in the ten files reviewed. This does not establish phone layout or reader comprehension.
+- [`fe44e2b`](https://github.com/barriecooper/computational-representation-theory/tree/fe44e2b94efa65e8e2291a2010d3eba9ed34f4fc) · [Assessment](https://github.com/barriecooper/computational-representation-theory/issues/491#issuecomment-8249183630) · [Review](https://github.com/barriecooper/computational-representation-theory/issues/491#issuecomment-8249285959). The build passed but [desktop Preview lost mathematics](https://github.com/barriecooper/computational-representation-theory/issues/244#issuecomment-8248918489). The later [guide split and search repairs](https://github.com/barriecooper/computational-representation-theory/pull/493#issuecomment-8255103220) address this revision’s reading problems.
+- [`1c846a0`](https://github.com/barriecooper/computational-representation-theory/tree/1c846a08371e38146ad7cac9d15c0948d1138b40) · [Discovery and notation corrections](https://github.com/barriecooper/computational-representation-theory/issues/472#issuecomment-8215674820) after both sensor decisions · [Qualification](https://github.com/barriecooper/computational-representation-theory/issues/474#issuecomment-8216846547) · [acceptance](https://github.com/barriecooper/computational-representation-theory/issues/474#issuecomment-8216929618). Local checks passed. Hosted reference and deployment succeeded, but the merge Lean run was cancelled before the audit. The successful PR run was on another commit.
+- [`9d8bd10`](https://github.com/barriecooper/computational-representation-theory/tree/9d8bd10535f5c427f92a885141c81e8efe1e5175) · Before either sensor decision · [Release assessment at the #465 merge](2026-12-29-release-assessment.md) · [Reader tests](2026-12-29-release-discovery.md) · [Verification and consumer replay](2026-12-29-release-verification.md)
 
 ## Reproduce the sensor decisions
 
@@ -75,8 +88,6 @@ Run these independent exact controls from the repository root. Follow each state
 
 [Conditioning and noise](../mathematics/incidence/probe-recovery.md#which-full-rank-measurement-survives-noise) · Run `python docs/mathematics/incidence/conditioning-check.py` to replay all twelve rows and both stencil distances.
 
-Use this page to check what a claim depends on, which revision was tested and which questions remain open. Start with the [formal statements](../../lean/statements/README.md) for hypotheses or the [verification procedure](../../lean/README.md#reproduce-the-verification) to rerun the checks.
-
 [Whole-orbit tariffs](../mathematics/incidence/probe-recovery.md#buying-whole-orbits) · Run `python3 docs/mathematics/incidence/tariff-check.py` for exact rank, duplicate, tie and shared-price controls.
 
 [Repeated standard copies](../mathematics/incidence/probe-recovery.md#when-two-free-orbits-see-the-same-directions) · Run `python3 docs/mathematics/incidence/plane-check.py` for exact rational ranks of thirteen designs including a complex isotropic seed.
@@ -84,8 +95,6 @@ Use this page to check what a claim depends on, which revision was tested and wh
 [Six-point observation comparison](../mathematics/incidence/probe-recovery.md#choosing-six-measurements-by-character) · Run `python docs/mathematics/incidence/cubic-check.py` for independent integer minors. [Issue #393](https://github.com/barriecooper/computational-representation-theory/issues/393) records the corrected prediction and verification checkpoints.
 
 [Relative Hodge comparison](2026-12-17-relative-hodge.md) records the restriction, deformation and transfer checkpoints for #322.
-
-[v0.3.0 preparation](2026-12-17-release-preparation.md) records the cutoff and proposed checks. [v0.3.0 passed qualification and was published](../releases/README.md#v030).
 
 ## Find the evidence
 
@@ -107,7 +116,6 @@ Use this page to check what a claim depends on, which revision was tested and wh
 - [Chronological defect](../mathematics/boolean-sat/chronological-defect.md) separates the Lean budget and feedback theorems, paper cubic and quartic reductions, and targeted controls including a [chronological obstruction to a common anchor](../mathematics/boolean-sat/chronological-defect.md#a-chronological-obstruction-to-the-local-criterion).
 
 - [Observer documentation pilot](2026-12-14-observer-docs.md) compares generated reference with manually maintained statements.
-- [v0.2.0 preparation and revision receipts](2026-12-14-release-preparation.md#review-history) cover candidate checks and downstream use. [v0.2.0 was tagged and published](../releases/README.md#earlier-releases).
 - **Product programs and modules** — [sequential weights](#sequential-weights-and-derived-specialization), [sharp height](#sharp-sequential-height-and-finite-jets), [regular pencils](#regular-pencils-and-sharp-approximation), [intrinsic jets](#intrinsic-jets-and-optimal-programs) and [generated algebras and reflection](#generated-algebras-and-lift-reflection).
 - **Local solutions** — [analytic cost](#connected-intrinsic-circuit-gap), [overlap](#higher-overlap-descent-and-cycle-repair), [penalties](#hodge-elimination-and-penalty-relations), [feedback](#feedback-and-finite-dynamics) and [dispatch](#computational-atlases-and-charged-dispatch).
 - **Execution** — [Boolean interfaces](#bounded-interface-sat-and-semantic-summaries), [observer erasure](#observer-directed-erasure) and [machine foundations](#machine-foundation-assessment).
@@ -151,8 +159,6 @@ and mixed border certificates use the Euclidean coefficient topology,
 and the full projected-box exact lower bound requires support for the
 competitor's degree bound. The height certificate uses raw slot magnitudes.
 [Mathematical scope](../mathematics/incidence/observable-geometry-and-resources.md#truncated-multiplication) · [Statements](../../lean/statements/incidence.md#truncated-multiplication) · [Issue #275](https://github.com/barriecooper/computational-representation-theory/issues/275)
-
-Use this record to trace checked claims to their accepted revisions and to distinguish source inspection, review and pinned verification. Browse the [mathematical topics](../mathematics/README.md) for exposition and the [research notebook](../research/notebook/README.md) for dated decisions. [Documentation guide](../README.md)
 
 Issue #277 checks two sharp height laws in the full coefficient norm and
 a necessary compact direction test in the mixed coefficient topology.
@@ -348,7 +354,7 @@ The reader wrote, “The central question is what gets lost when a computation i
 
 The reader found no broken links on the routes it tried. It flagged the unstated one-leg injectivity condition, the missing definition of permitted coefficient slots, the distinction between stored and output-reachable gates, the scope of the complex-analytic path argument and the abrupt use of “exceptional quotient” and “sink column.” The initial PR addressed those points and added a direct link to the gap evidence. Review then prompted a two-register transfer calculation, a diagram and a fuller explanation of the Diamond relation, and a clearer bridge from Boolean summaries to observer erasure.
 
-The revised text was checked against the mathematical notes, links and formula renderer. The independent reader saw the earlier draft. The revised introduction still awaits a fresh or human comprehension test. [Introduction](../mathematics/introduction.md) · [PR discussion](https://github.com/barriecooper/computational-representation-theory/pull/221)
+The revised text was checked against the mathematical notes, links and formula renderer. The independent reader saw the earlier draft. That review did not test comprehension of the revision. [Introduction](../mathematics/introduction.md) · [PR discussion](https://github.com/barriecooper/computational-representation-theory/pull/221)
 
 ## Integrated verification baseline
 
@@ -402,7 +408,7 @@ Issue #125 recommends a bounded observer adapter over pinned Mathlib TM0 and a r
 
 ## Claim dependencies
 
-Certified theorems are recorded at their reviewed Lean scope and exact-head verification. Certified implications retain their named external premises. Paper arguments and partial formalisation are research evidence, with outstanding certification obligations recorded explicitly. [Researcher decision](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7438104768)
+Certified theorems are recorded at their reviewed Lean scope and exact-head verification. Certified implications retain their named external premises. Those premises need independent justification. Paper arguments and partial formalisation are research evidence, with outstanding certification obligations recorded explicitly. [Researcher decision](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7438104768)
 
 The [thematic statement references](../../lean/README.md) are the current declaration map. The sections below retain reviews, sources and the scope of individual investigations. The [earlier claim table](https://github.com/barriecooper/computational-representation-theory/blob/1bf2363a34ed8c1101c9b4eb9e980af6cf5ccfff/docs/evidence.md#claim-dependencies) preserves the original detailed dependency comparisons, including upstream pointed lifts, arithmetic fragments and prose status at that checkpoint.
 
@@ -588,7 +594,6 @@ pinned Lean and Mathlib setup and were accepted independently at head
 external multiplicity estimate. [PR #77 acceptance](https://github.com/barriecooper/computational-representation-theory/issues/76#issuecomment-7339562277)
 [Issue #76](https://github.com/barriecooper/computational-representation-theory/issues/76)
 
-
 ### Radius-one boundary
 
 The accepted exploratory results give a uniform logarithmic upper bound for
@@ -619,7 +624,7 @@ principal-safe operand.
 Issue #98 provides Lean evidence for the fixed stored-budget exhaustion
 statement from PR #79. The table normalization and realization preserve
 the partial principal evaluator, and finiteness yields a single witness at
-the same budget. The PR #99 connector query returned no runs, but the GitHub run record verifies a successful pull-request check at head `1e5499ad7ed4a3187f62507e3d561e9d3c896645`. [Mathematical acceptance](https://github.com/barriecooper/computational-representation-theory/issues/98#issuecomment-7351739382) · [Exact-head CI](https://github.com/barriecooper/computational-representation-theory/actions/runs/46923231790) · [Exact Lean declarations](../../lean/README.md#finite-principal-eml-tables-and-concentric-exhaustion)
+the same budget. The GitHub run for PR #99 passed at head `1e5499ad7ed4a3187f62507e3d561e9d3c896645`. [Mathematical acceptance](https://github.com/barriecooper/computational-representation-theory/issues/98#issuecomment-7351739382) · [Exact-head CI](https://github.com/barriecooper/computational-representation-theory/actions/runs/46923231790) · [Exact Lean declarations](../../lean/README.md#finite-principal-eml-tables-and-concentric-exhaustion)
 
 ### Algebraic polynomial lift certification
 
@@ -630,7 +635,6 @@ PR #81 at head `29f483f55220ece2bf9f2e1c93aa07c0a7b0e4a5`, merged as
 `ab86c14326b2207b292598cf4588199a1e3308f0`. The analytic germ
 correspondence remains a reviewed mathematical argument.
 [Exact statements and scope](../../lean/README.md#algebraic-polynomial-lifts) · [PR #81 acceptance](https://github.com/barriecooper/computational-representation-theory/issues/80#issuecomment-7340209546)
-
 
 ### Ordered block polynomial lifts
 
@@ -659,7 +663,10 @@ Issue #108 starts from the accepted PR #107 merge `ee72c6f784f2c0d3db20f4ae70dc0
 PR #103 was accepted at reconstruction-only scope after review of head
 `be8c609f350c3c44b5dba7177593047ebce492aa` and merged as
 `98dbc5defbb0d5822a8ffa06c449e0ba07a1ca99`. Its $4n$ charge covers two
-compiled reconstruction directions with supplied determinants and reciprocals.
+ordered reconstructions with supplied determinants and reciprocals.
+The fibre comparison fixes a partition of independent pairs and requires
+all active determinants to be units. The chain maps compare the differential complexes
+evaluated at matching points on the two fibres.
 Optimized counts, a unified execution ledger, uncorrected weighted derivatives
 and coupled SCCs were deferred. [Certificates](../mathematics/transformations/reciprocal-partition-certification.md) ·
 [Review](https://github.com/barriecooper/computational-representation-theory/pull/103#issuecomment-7358072474) ·
@@ -685,7 +692,7 @@ and witness classes. Cyclic rescaling and row swap were deferred. [Review](https
 
 ### Connected intrinsic circuit gap
 
-Issue #110 starts from the accepted PR #109 merge `1a1c2eba035ad1996c46de3fe7b72adb1540455d`. The certificate uses all finite ranked DAGs in the approved multiplication, exponential and relational-logarithm model. It proves point and local costs two and global cost three for $x^8$ on the punctured plane. The direct identity and total polynomial controls are checked separately. The unbounded-family argument remains in prose. [Issue #110](https://github.com/barriecooper/computational-representation-theory/issues/110) · [Exact-head verification](https://github.com/barriecooper/computational-representation-theory/actions/runs/46996286797) · [Theorem map](../../lean/README.md#connected-multiplication-exponential-logarithm-gap)
+Issue #110 starts from the accepted PR #109 merge `1a1c2eba035ad1996c46de3fe7b72adb1540455d`. The certificate uses all finite ranked DAGs in the approved multiplication, exponential and relational-logarithm model. For $x^8$ on the punctured plane, the point cost and [local cost](../../lean/CRT/Analytic/MEL/Results/PowerEight.lean#L61) are both two. The [global cost](../../lean/CRT/Analytic/MEL/Results/PowerEight.lean#L39) is three. The direct identity and total polynomial controls are checked separately. The unbounded-family argument remains in prose. [Issue #110](https://github.com/barriecooper/computational-representation-theory/issues/110) · [Exact-head verification](https://github.com/barriecooper/computational-representation-theory/actions/runs/46996286797) · [Theorem map](../../lean/README.md#connected-multiplication-exponential-logarithm-gap)
 
 ### Principal EML cancellation and finite counting on the radius-one disk
 
@@ -719,32 +726,6 @@ checked releases and prefix peak bounds. Staged transition proofs certify
 selective projection and erasure at a pure emission boundary.
 [Theorem map and evidence](../mathematics/execution/event-observer-laws.md)
 
-## Issue #129 documentation disposition
-
-The audit uses the [accepted PR #128 merge](https://github.com/barriecooper/computational-representation-theory/commit/1bf2363a34ed8c1101c9b4eb9e980af6cf5ccfff). The [mathematical topics](../mathematics/README.md) link statements at that scope and identify the witness class or external premise near each claim. Reachability of GitHub issue, review and archived source links depends on repository access.
-
-| Earlier location | Disposition and rationale |
-| --- | --- |
-| Root README, earlier paper outlines and full theorem map | Lead with the checked reading paths and split the declaration material by mathematical subject. Keep the former Lean section links as migration points. Replace the obsolete larger $x^8$ candidate with PR #111's exact local/global costs in the specified ranked DAG model. Add the checked Boolean, SAT, observer and bounded-machine paths. |
-| Presentations, folding, quantitative composition and deformation | Retain the original definitions, examples and arguments. Link exact concrete incidence and holomorphic results. General fibred extension, general morphisms and broader deformation interpretations remain prose or research questions. The connected template example retains its restricted class. |
-| Principal powers, bounded strips, global EML, recursion and effective multiplicity | Retain as supporting mathematical notes. Separate the checked disk threshold, fixed-budget exhaustion and restricted boundary results from global analytic arguments and the conditional multiplicity application. The older formalisation plan now identifies itself as a historical snapshot. |
-| Implicit and block lifts, reciprocal coarsening, relative Jacobians, contractions and specialization | Retain analytic correspondence and more general cost proposals as prose, and link the checked algebraic controls. Two ordered reconstructions use the $4n$ count on supplied data. The unit open and evaluated-complex scope constrain the transport. |
-| Boolean, bounded SAT, observer laws, erasure, machine foundation and TM0 notes | Retain statements, examples, source tariffs, benchmark data, failures and source attribution. Promote checked mathematics into the reading paths. External library source inspection, native measurements and future tableau transport carry distinct evidence. |
-| Evidence claim table, programme checkpoints and previous roadmap commissions | Consolidate the live statement map under Lean. Keep the earlier detailed table and historical decisions at immutable links in their original sections. Dated notebooks and substantive thematic notes remain in the tracked tree. The roadmap treats #106 as closed and #127 as accepted. |
-| Release inventory and methodology | Update the accepted revision, pin and audit evidence. Separate maintained source, revision-bound verification receipts, matched-pin prebuilt modules, proof replay and checked downstream installation. Keep public release, rights and independent packaging decisions explicit. |
-
-The open mathematical boundaries include the positive-power radius-one residual-order estimate, effective scalar synthesis and branch representation, the external multiplicity estimate and exact permanent witness transfer, general extension and deformation/KE claims, descriptive complexity and effective uniform generation. The next commissioned mathematical step is the external compatibility, trust and transport assessment. Independent observer packaging, certificate installation and public release remain proposals. A line and declaration check covers the primary paths, while the retained historical claims and external literature retain the evidence status of their sources.
-
-### Second pass after newcomer review
-
-Checked the status language in the destination notes against their corresponding statement pages and the historical evidence. The incidence, folding and quantitative notes now distinguish concrete checked gluing, descent and cost from categorical prose. The principal power notes distinguish fixed-disk and boundary theorems from the historical constructions. The programme now records finite cancellation and counting as checked, with the asymptotic derivation in prose. The implicit, block and specialization notes distinguish checked fixed algebraic controls from analytic germ and family arguments. The older global EML prose retains its own witness conventions. The erasure note now points to the accepted machine pilot and subsequent reuse gate. The [reviewed documentation revision](https://github.com/barriecooper/computational-representation-theory/tree/6ed0ff7ea6ed2559dc2b878aaaa1230fc3007068) preserves the prior wording.
-
-- **Mathematician.** Follow the README shared square to the gluing path, then the two- and three-gate constructions and their exact [local](../../lean/CRT/Analytic/MEL/Results/PowerEight.lean#L61) and [global](../../lean/CRT/Analytic/MEL/Results/PowerEight.lean#L39) cost statements.
-- **Lean user.** Follow the [checkout commands](../../lean/README.md#reproduce-the-verification), run the [Euclid example](../../lean/README.md#run-a-small-example), and use the [erasure API](../../lean/statements/execution.md#declared-support-and-erasure) to reach the checked countdown example. The Euclid code was also run from a new same-pin source consumer with the existing cache.
-- **Contributor.** Start at the [documentation guide](../README.md), follow the [contributor guide](../contributing/README.md) to the requirements for a correction or example and the commissioned review workflow. Independent use and rights are covered separately in the contributor guide.
-
-The second pass checked the named live claims and status boundaries. Historical proofs and external citations did not all receive independent review. Clean installation from distributed modules and independently replayed certificates remain release tests.
-
 ## Documentation path migration
 
 The previous layout is preserved at the [immutable reviewed tree](https://github.com/barriecooper/computational-representation-theory/tree/2530c57f6bc934173e28fd4e15c1a6cfe8a64121/docs). To locate an old `docs/<filename>` link on the current branch, keep the filename and use the topic or area below. Headings within the moved notes have been retained.
@@ -763,7 +744,7 @@ The previous layout is preserved at the [immutable reviewed tree](https://github
 | `docs/paper-outlines.md` | Retired. Use the [mathematical topic folders](../mathematics/README.md) or the [immutable historical reading page](https://github.com/barriecooper/computational-representation-theory/blob/2530c57f6bc934173e28fd4e15c1a6cfe8a64121/docs/paper-outlines.md) for former anchors. |
 | `evidence.md` | This page, `docs/evidence/README.md` |
 
-The [old observer laws path](../event-observer-laws.md#source-provenance) preserves the attribution link named in the Lean source. The [Lean theorem-map anchors](../../lean/README.md#links-from-the-earlier-theorem-map) continue to lead to the statement references. Other outside links to current-branch paths may need the table above. Links to a specific commit remain readable at that commit with repository access.
+For the observer implementation, see [source provenance](../mathematics/execution/event-observer-laws.md#source-provenance) and [the exact source blobs](observer-sources.md). The [Lean theorem-map anchors](../../lean/README.md#links-from-the-earlier-theorem-map) continue to lead to the statement references. Other outside links to current-branch paths may need the table above. Links to a specific commit remain readable at that commit with repository access.
 
 ### Browse from the repository tree
 

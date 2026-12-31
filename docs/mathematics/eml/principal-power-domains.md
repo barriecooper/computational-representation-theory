@@ -2,7 +2,9 @@
 
 [Topic overview](README.md)
 
-This note addresses [Issue #29](https://github.com/barriecooper/computational-representation-theory/issues/29). Use direct EML with only the scalar $1$, no free affine wires, and holomorphic principal log off the nonpositive real axis. A circuit on an open domain must be defined at every reachable gate. The prose includes earlier constructions and exploratory boundary arguments. Lean checks the positive-power radius threshold, fixed-radius positive and radius-one inverse upper bounds, and the specific boundary cancellation and finite counting statements linked below. The optimal radius-one positive-power rate remains open. [Current Lean statements](../../../lean/statements/eml.md#principal-eml-periodicity-and-the-sharp-radius) Write $m=2^n$ with $n\ge1$ unless otherwise stated.
+This note addresses [Issue #29](https://github.com/barriecooper/computational-representation-theory/issues/29). Use direct EML with only the scalar $1$, no free affine wires, and holomorphic principal log off the nonpositive real axis. A circuit on an open domain must be defined at every reachable gate. The prose includes earlier constructions and exploratory boundary arguments. Lean checks the positive-power radius threshold, fixed-radius positive and radius-one inverse upper bounds, and the specific boundary cancellation and finite counting statements linked below. The optimal radius-one positive-power rate remains open. [Current Lean statements](../../../lean/statements/eml.md#principal-eml-periodicity-and-the-sharp-radius)
+
+Write $m=2^n$ with $n\ge1$ unless otherwise stated.
 
 ## A fast construction away from zero
 
@@ -33,7 +35,9 @@ Every shift, log and subtraction invoked in these steps meets the stated right-o
 
 ## The radius-one boundary
 
-This exploration under [Issue #78](https://github.com/barriecooper/computational-representation-theory/issues/78) starts from the [PR #77 merge](https://github.com/barriecooper/computational-representation-theory/commit/1e2e4e516e2c6ffd736a385232c5a297dacdc1fe) and its [independent review](https://github.com/barriecooper/computational-representation-theory/pull/77#issuecomment-7339414349). The researcher accepted the reviewed prose as a partial outcome. [PR #79 acceptance](https://github.com/barriecooper/computational-representation-theory/issues/78#issuecomment-7339849858) Set $U=D(1,1)$ and write $L=\mathop{\mathrm{Log}}z$. The uniform $O(n)$ upper bound above applies. The accepted logarithmic count on fixed smaller disks and the conditional multiplicity bound at an interior zero are recorded in the [Lean evidence](../../../lean/README.md#logarithmic-disk-power-bounds).
+Set $U=D(1,1)$ and write $L=\mathop{\mathrm{Log}}z$. The uniform $O(n)$ upper bound above applies. The accepted logarithmic count on fixed smaller disks and the conditional multiplicity bound at an interior zero are recorded in the [Lean evidence](../../../lean/README.md#logarithmic-disk-power-bounds).
+
+This exploration under [Issue #78](https://github.com/barriecooper/computational-representation-theory/issues/78) starts from the [PR #77 merge](https://github.com/barriecooper/computational-representation-theory/commit/1e2e4e516e2c6ffd736a385232c5a297dacdc1fe) and its [independent review](https://github.com/barriecooper/computational-representation-theory/pull/77#issuecomment-7339414349). The researcher accepted the reviewed prose as a partial outcome. [PR #79 acceptance](https://github.com/barriecooper/computational-representation-theory/issues/78#issuecomment-7339849858)
 
 ### Inverse powers and the principal cut
 

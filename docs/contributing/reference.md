@@ -1,8 +1,8 @@
 # Reading and publishing the CRT reference
 
-The [project address](https://barriecooper.github.io/computational-representation-theory/) serves one current build after first deployment. Check [#350](https://github.com/barriecooper/computational-representation-theory/issues/350) for publication evidence. Before publication use the [local instructions](../../Explorations/README.md#build-the-local-reference) or the Actions preview. Search for **cycle defect**, open the energy result, check strict positivity and follow the source range. The revision in the footer and inventory identifies the checkout for local edits.
+Search the [live reference](https://barriecooper.github.io/computational-representation-theory/) for **cycle defect**. Open the energy result, check the strict positivity assumption on lengths and follow the source link. For a stable citation copy the GitHub link with the full commit and line range.
 
-The last published revision can lag main. The [v0.3.0 release](https://github.com/barriecooper/computational-representation-theory/releases/tag/v0.3.0) predates these chapters and commentary. For a stable citation use the full GitHub blob link with line range. Module paths and topic results can change. Keep a copy of the archive and its SHA-256 for historical reading. No earlier Pages snapshots were found during preflight. Inventory existing paths before changing this policy and preserve or explicitly migrate published snapshots.
+The site serves one build and can lag main. Check the revision in the footer or inventory before comparing with a checkout. The [v0.3.0 release](https://github.com/barriecooper/computational-representation-theory/releases/tag/v0.3.0) predates the chapters and commentary. To read another revision, [build it locally](../../Explorations/README.md#build-the-local-reference) or use a matching Actions preview. Keep the archive and its SHA-256 for historical reading. Module paths and search results can change.
 
 ## Review an archive
 
@@ -19,12 +19,15 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory "$preview"
 
 Open [the local project path](http://127.0.0.1:8000/computational-representation-theory/). Only run trusted reviewed code. Treat PR artifacts as untrusted active content. Use an isolated browser profile. The [reader checks](../evidence/reference-comparison.md) describe optional browser automation. Rebuild an expired preview from its commit using that checkout's generator instructions.
 
-## First publication
+<a name="first-publication"></a>
+## Deployment safeguards
 
-1. Before merging, an administrator should create the **github-pages** environment under Settings → Environments. Allow only the main branch, require a human reviewer for deployment and disable bypass where available. Keep secrets out. Main had no protection at preflight. Require review in repository practice and consider a main ruleset requiring reviewed PRs and Lean verification. Preserve existing protections. The reference check can be skipped on unrelated PRs.
-2. Select **GitHub Actions** under Settings → Pages → Build and deployment → Source. Leave the domain unset. Confirm Actions allows the pinned official actions and Pages OIDC deployment. Do not select branch publishing. If a site now exists, reconcile its contents before proceeding.
+Before changing how the site is served, inventory existing paths and preserve or explicitly migrate published snapshots.
+
+1. An administrator should configure the **github-pages** environment under Settings → Environments. Allow only the main branch, require a human reviewer for deployment and disable bypass where available. Keep secrets out. Require review in repository practice and consider a main ruleset requiring reviewed PRs and Lean verification. Preserve existing protections. The reference check can be skipped on unrelated PRs.
+2. Select **GitHub Actions** under Settings → Pages → Build and deployment → Source. Leave the domain unset. Confirm Actions allows the pinned official actions and Pages OIDC deployment. Do not select branch publishing. Reconcile any existing site before switching sources.
 3. Review the PR preview and both checks on the exact candidate. After researcher merge, check the main SHA and approve only the matching deployment after verification. The merged-PR test confirms provenance. It cannot establish human review on its own.
-4. Inspect the deployment URL and inventory against the run SHA. Refresh a deep declaration URL, test topic and stock search, inspect network requests for missing assets, visit all chapters, edit instructions and pinned GitHub lines. Record the URL, run, commit, results and limitations on #350 before closure.
+4. Inspect the deployment URL and inventory against the run SHA. Refresh a deep declaration URL, test topic and stock search, inspect network requests for missing assets, visit all chapters, edit instructions and pinned GitHub lines. Record the URL, run, commit, results and limitations in the relevant deployment record.
 
 ## Operation and recovery
 

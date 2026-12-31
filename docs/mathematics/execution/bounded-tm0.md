@@ -44,8 +44,7 @@ step executes one Post write or move.
   from zero through T give T+1 potential rows.
 
 The adapter projection and the local read/frame invariants are separate
-certificate targets. Generic observer extraction, publication rights and
-granular proof replay remain separate projects.
+certificate targets.
 
 ## Four-step walk
 
@@ -99,11 +98,7 @@ reference-counting behaviour or native elapsed time.
 
 The integrated Native Post construction encodes the state, absolute head and symbols inside the finite window as one-hot wires. One circuit layer scans the current symbol, shares the selected action, and updates the named features. The checked simulation stutters after a terminal or missing row. The last decoder inspects status at the fuel cutoff without advancing the machine. Boolean word coordinates remain symbolic until the fixed-input CNF units are emitted. [Native circuit and SAT refinement](native-post/README.md)
 
-## Next decision
+<a name="next-decision"></a>
+## Comparing machine models
 
-Before commissioning tableau, CNF or uniform circuit generation, check the
-narrow target closures in CSLib/Frontier and legacy Complexitylib for actual
-compatibility and trust. Compare combined transitions with Post microsteps,
-output predicates with halted acceptance, local constraint arity, encodings,
-and explicit simulation and emission bounds. Keep descriptive complexity as
-a relational research lead. [Foundation assessment](../../research/machine-foundation-assessment.md)
+To reuse a tableau construction, compare its transition unit with a Post microstep and its output predicate with halted acceptance. Local constraint arity, input encoding, simulation and emission bounds can all change. Check the relevant dependency closure and trust assumptions for each library. Descriptive complexity offers a separate relational approach. [Foundation assessment](../../research/machine-foundation-assessment.md)

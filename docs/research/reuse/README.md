@@ -2,7 +2,7 @@
 
 [Question index](../../../lean/statements/README.md#find-a-result-by-question) · [Implementation and verification record](https://github.com/barriecooper/computational-representation-theory/issues/483) · [Prior audit](../library-audit/README.md)
 
-The baseline is 501e1046ed035688fdb4f3f8f740acf12016f416. Searches below start on the full reference. The three entry pages previously offered coefficient replay and the basic SAT module but missed these ordinary questions. The candidate adds the same routes to architecture, the Lean introduction and the statement index.
+Compare searches on the full reference before and after [three import routes were added](https://github.com/barriecooper/computational-representation-theory/issues/483#issuecomment-8234238214) to the architecture guide, Lean introduction and statement index. The counts below compare baseline `501e1046ed035688fdb4f3f8f740acf12016f416` with [the reviewed candidate](https://github.com/barriecooper/computational-representation-theory/issues/483#issuecomment-8233497774).
 
 | Question or search | Baseline result | Candidate result and defining import | Checked conclusion |
 |---|---|---|---|
@@ -12,13 +12,14 @@ The baseline is 501e1046ed035688fdb4f3f8f740acf12016f416. Searches below start o
 
 ## Standalone clients
 
-Check out the exact candidate from the Issue verification record. Its Git revision supplies the candidate pin, so there is no commit containing its own hash. Use Bash, Git, Python 3.12 and the pinned Lean toolchain. With prepared dependencies a warm client can use existing compatible artifacts. The connected recipe below may download and build missing dependencies. Check [space and compatibility](../../contributing/development-environment.md#space-and-warm-starts) first.
+For this comparison use a checkout of `848f8a4b91b71ae09192afe9f6dfeca103fbcfcf`. Use Bash, Git, Python 3.12 and the pinned Lean toolchain. With prepared dependencies a warm client can use existing compatible artifacts. The connected recipe below may download and build missing dependencies. Check [space and compatibility](../../contributing/development-environment.md#space-and-warm-starts) first.
 
 ```bash
 set -eu
 D="$PWD/docs/research/reuse"
 B=501e1046ed035688fdb4f3f8f740acf12016f416
 H=$(git rev-parse HEAD)
+test "$H" = 848f8a4b91b71ae09192afe9f6dfeca103fbcfcf
 out=$(mktemp -d)
 for rev in "$B" "$H"; do
   mkdir "$out/$rev"
@@ -43,4 +44,4 @@ From each matching, fully verified producer use the [audit recipe](../library-au
 
 Run `python3 scripts/check-discovery.py` and `python3 -B Explorations/test-imports.py`. Follow [the reference instructions](../../../Explorations/README.md#build-the-local-reference) for full, sharing and journey, then run the browser test on the full preview. Check both old ReplayFrontier bookmarks with scripting disabled. Each opens a link to the original name on ReplayBounds. The [old report](../library-audit/README.md) describes source ranges at its historical revision. Use that revision for its scratch cuts.
 
-For rollback before adoption, revert the extraction and associated discovery, client and reference changes together. Rebuild the original aggregate and site and run the old client at the restored sources. After publishing any new import or URL, keep a forwarding entry for users of that path or agree a migration before removing it.
+After publishing any new import or URL, keep a forwarding entry for users of that path or agree a migration before removing it.
