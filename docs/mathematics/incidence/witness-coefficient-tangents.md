@@ -1,10 +1,10 @@
 # Coefficient deformations of shared product witnesses
 
-See [conditioning and recovery](probe-reconstruction.md#which-full-rank-measurement-survives-noise) for the projected variation and the binary network diagnostic.
+See [conditioning and recovery](probe-recovery.md#which-full-rank-measurement-survives-noise) for the projected variation and the binary network diagnostic.
 
 A tuple of polynomials can have two minimum-cost shared programs with the same readout span and different first-order output variations. The distinction occurs at the coefficient points of the actual programs. [Issue #188](https://github.com/barriecooper/computational-representation-theory/issues/188)
 
-[Which two readings protect the mixed witness?](probe-reconstruction.md#which-two-readings-protect-the-mixed-witness) keeps the same diagnostic line. A joint bound on three coefficient edits makes a guard possible with two readings even though the unrestricted affine nuisance prevents recovery.
+[Which two readings protect the mixed witness?](near-silent-directions.md#which-two-readings-protect-the-mixed-witness) keeps the same diagnostic line. A joint bound on three coefficient edits makes a guard possible with two readings even though the unrestricted affine nuisance prevents recovery.
 
 ## The coefficient differential
 
@@ -52,7 +52,7 @@ Let $W=\mathop{\mathrm{span}}(1,x,y,x^2,xy)$. At either witness the readout vari
 
 Lean checks both inclusions of the image descriptions by expanding the actual slots and constructing directions for arbitrary coefficients in these row spaces. In the later row the cubic generators are $Rx$ and $Ry$. The coefficients of $x^3$ and $x^2y$ separate them by a triangular system. The earlier row at the mixed witness gains $y^2$ from the first left-operand direction. Coefficients of the remaining monomials prove independence. Counting all operand and readout slots gives $2(3+4)+2\cdot5=24$ and rank-nullity gives the kernel dimensions. The kernels are therefore not linearly isomorphic, so these two-term complexes cannot be quasi-isomorphic even after forgetting how their images sit in the same output space. The degree-four binary target has 15 monomials per component and dimension 30. Its two cokernel dimensions are 17 and 16. These dimension statements use the bounded target. [Checked rank and quotient calculations](../../../lean/CRT/Algebraic/Deformation/Results/MinimalRanks.lean)
 
-For an explicit calculation with this differential, see [choosing six measurements by character](probe-reconstruction.md#choosing-six-measurements-by-character). Two readout coefficients suffice to distinguish a missing representation from a poor choice of seed.
+For an explicit calculation with this differential, see [choosing six measurements by character](probe-recovery.md#choosing-six-measurements-by-character). Two readout coefficients suffice to distinguish a missing representation from a poor choice of seed.
 
 ## What can a finite batch detect?
 
@@ -164,7 +164,7 @@ With eight scalar readings, a known zero baseline and total Euclidean noise 0.1,
 
 ### Which paths are legal?
 
-In the [minimal construction](#exact-parameter-paths-at-the-minimal-witnesses), multiply $x+l(t)y$ by $x+h(t)y$, retain the other product $xy$, and subtract $(l+h)xy$ from the first product. Add readout slots $A(t)+L(t)y$. These are polynomials with $A,L,l$ zero at zero. Take $h=1$ and $l=q$ for the mixed witness. This realizes every polynomial $q$ vanishing at zero. For the square witness take $l=t$ and $h=bt$. Its quadratic response starts at second order, consistent with the [tangent obstruction](probe-reconstruction.md#a-network-diagnostic-without-symmetry). At step one the unit linear and unit quadratic paths agree, despite different derivatives. At a single positive step a slope change $s$ can be hidden by a curvature change $-s/t$ only when the allowed difference includes it.
+In the [minimal construction](#exact-parameter-paths-at-the-minimal-witnesses), multiply $x+l(t)y$ by $x+h(t)y$, retain the other product $xy$, and subtract $(l+h)xy$ from the first product. Add readout slots $A(t)+L(t)y$. These are polynomials with $A,L,l$ zero at zero. Take $h=1$ and $l=q$ for the mixed witness. This realizes every polynomial $q$ vanishing at zero. For the square witness take $l=t$ and $h=bt$. Its quadratic response starts at second order, consistent with the [tangent obstruction](probe-recovery.md#a-network-diagnostic-without-symmetry). At step one the unit linear and unit quadratic paths agree, despite different derivatives. At a single positive step a slope change $s$ can be hidden by a curvature change $-s/t$ only when the allowed difference includes it.
 
 At fixed positive step any desired affine adjustment is achieved by linear slot drift divided by that step. Opposite adjustments at opposite steps use the same drift. This proves reachability for the lower bounds even with a common path. Fixed gate count imposes no uniform slot cap. For example the moving mixed gate coefficient is bounded by $|c|T+BT^2+CT^3$ on the interval, and the compensating register coefficient moves by the same amount. A slot cap could exclude the affine corrections or large slopes. No such cap is assumed.
 

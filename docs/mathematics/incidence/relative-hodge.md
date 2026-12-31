@@ -1,12 +1,12 @@
 # What does a restriction cost?
 
-See [conditioning and recovery](probe-reconstruction.md#which-full-rank-measurement-survives-noise) for the projected variation and the binary network diagnostic.
+See [conditioning and recovery](probe-recovery.md#which-full-rank-measurement-survives-noise) for the projected variation and the binary network diagnostic.
 
 [Statements](../../../lean/statements/incidence.md#relative-hodge-comparison) · [Evidence](../../evidence/2026-12-17-relative-hodge.md)
 
 Can discarded corrections be replaced by allowed ones with the same response? This predicts both new harmonic classes and the part of an observation that pays for them.
 
-[Which monitor planes can a bank realize?](probe-reconstruction.md#which-monitor-planes-can-a-bank-realize) compares the bottom spectral subspace with kernels allowed by a shared multiplication budget. On fixed wires a strict improvement can require extra products.
+[Which monitor planes can a bank realize?](monitor-coupling.md#which-monitor-planes-can-a-bank-realize) compares the bottom spectral subspace with kernels allowed by a shared multiplication budget. On fixed wires a strict improvement can require extra products.
 
 ## Fix the observations
 
@@ -44,7 +44,7 @@ fixes $S$ and satisfies $dx-dRx=P_{E_S}dx$. For any competing $s\in S$ the squar
 
 ## Moving planes
 
-[Near-silent directions](probe-reconstruction.md#which-near-silent-directions-are-safe) use the nested loss identity to charge a shrinking kernel, then give a separate trace test that does not require a uniform active gain.
+[Near-silent directions](near-silent-directions.md#which-near-silent-directions-are-safe) use the nested loss identity to charge a shrinking kernel, then give a separate trace test that does not require a uniform active gain.
 
 For $\dim S=k$, $\dim E_S=\mathop{\mathrm{rank}}\nolimits d-k+\dim(S\cap\ker d)$. With the same positive active lower bound $c$ on two restrictions,
 

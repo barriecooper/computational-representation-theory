@@ -1,4 +1,5 @@
 """Run from the repository root with Python 3 and Pandoc. See docs/contributing."""
+import argparse
 from collections import Counter
 from functools import cache
 import json
@@ -33,13 +34,31 @@ def nodes(tree):
         yield from nodes(tree.get("c"))
 
 
+def parse(text):
+    return json.loads(subprocess.check_output(
+        ["pandoc", "-f", "gfm+sourcepos", "-t", "json"], input=text, text=True))["blocks"]
+
+
+def math_kind(kind, data):
+    if kind == "Math":
+        return data[0]["t"]
+    if kind == "CodeBlock" and "math" in data[0][1]:
+        return "FencedMath"
+
+
+def dense(count):
+    # Review growth beyond the dense comparison guides in #491. No client limit is known.
+    return count >= 800
+
+
 def check(doc, text, counts):
     # Source positions distinguish bare dollars from GitHub’s protected inline form.
-    blocks = json.loads(subprocess.check_output(
-        ["pandoc", "-f", "gfm+sourcepos", "-t", "json"], input=text, text=True))["blocks"]
+    blocks = parse(text)
     lines = text.splitlines()
     previous_star = None
     for kind, data in nodes(blocks):
+        if kind in ("Header", "Table", "Link"):
+            counts[kind] += 1
         if kind == "Link":
             _, label, (href, _) = data
             match = re.fullmatch(r"([^:?#]+\.lean)#L(\d+)(?:-L?(\d+))?", href)
@@ -50,7 +69,10 @@ def check(doc, text, counts):
                 issue = check_link(name, loc, source(doc.parent / match[1]))
                 if issue:
                     yield f"{href} {issue}"
-        elif kind == "Math" or (kind == "CodeBlock" and "math" in data[0][1]):
+        elif mode := math_kind(kind, data):
+            counts[mode] += 1
+            if re.search(r"\\(?:operatorname|[{}]|begin)|\^\*|\|", data[1]):
+                counts["inspect"] += 1
             counts["formulas"] += 1
             if re.search(r"\\operatorname(?![a-zA-Z])", data[1]):
                 yield f"unsupported macro in {data[1][:70]}"
@@ -94,16 +116,32 @@ Literal `$\operatorname{rank}$` and `$AA^*$ $A^*$`.
     assert sum("unsupported macro" in flag for flag in flags) == 2
     assert any("braces" in flag for flag in flags)
     assert any("adjoints" in flag for flag in flags)
-    assert not list(check(Path("good"), good, Counter()))
+    counts = Counter()
+    assert not list(check(Path("good"), good + "\n\n$$x$$\n\n```math\ny\n```", counts))
+    assert (counts["InlineMath"], counts["DisplayMath"], counts["FencedMath"]) == (4, 1, 1)
+    assert dense(1834) and dense(800) and not dense(732)
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--inventory", action="store_true", help="list counts per tracked Markdown file")
+    args = parser.parse_args()
     controls()
+    fields = "formulas InlineMath DisplayMath FencedMath bytes Link Header Table inspect".split()
+    if args.inventory:
+        print(*fields, "path")
     totals = Counter()
     for file in subprocess.check_output(["git", "ls-files", "*.md"], text=True).splitlines():
         totals["files"] += 1
-        for problem in check(Path(file), Path(file).read_text(), totals):
+        text = Path(file).read_text()
+        counts = Counter(bytes=len(text.encode()))
+        for problem in check(Path(file), text, counts):
             totals["flags"] += 1
             print(file, problem)
+        if args.inventory:
+            print(*(counts[key] for key in fields), file)
+        if dense(counts["formulas"]):
+            print(file, counts["formulas"], "formulas, review full GitHub Preview", file=sys.stderr)
+        totals.update(counts)
     print(dict(totals))
     sys.exit(bool(totals["flags"]))

@@ -21,21 +21,21 @@ Following [acceptance of #461](https://github.com/barriecooper/computational-rep
 
 Following [acceptance of #459](https://github.com/barriecooper/computational-representation-theory/issues/458#issuecomment-8184585341), [Issue #460](https://github.com/barriecooper/computational-representation-theory/issues/460) tests nonlinear sharing at a small dimension deficit. [Three ANDs per column](docs/mathematics/boolean-sat/quadratic-sharing.md#can-nonlinear-sharing-beat-three-ands-per-column) is exact at every width.
 
-[Redesign against calibration](docs/mathematics/incidence/probe-reconstruction.md#can-redesign-replace-tighter-calibration) forces an unsafe direction at the fixed-pin benchmark. The same cone certificate selects two readings of a marked minimum witness.
+[Redesign against calibration](docs/mathematics/incidence/near-silent-directions.md#can-redesign-replace-tighter-calibration) forces an unsafe direction at the fixed-pin benchmark. The same cone certificate selects two readings of a marked minimum witness.
 
-[Variational prices](docs/mathematics/incidence/probe-reconstruction.md#when-does-an-optimal-coupling-buy-a-program) give the sharp rectangular Schatten law. A coupling that reaches the relaxed optimum need not lift to the specified kernel.
+[Variational prices](docs/mathematics/incidence/monitor-coupling.md#when-does-an-optimal-coupling-buy-a-program) give the sharp rectangular Schatten law. A coupling that reaches the relaxed optimum need not lift to the specified kernel.
 
-[Independent caps](docs/mathematics/incidence/probe-reconstruction.md#where-does-instability-go-when-we-save-products) distinguish the cost on fixed wires from the operator price and predict a binary monitor’s raw range.
+[Independent caps](docs/mathematics/incidence/monitor-coupling.md#where-does-instability-go-when-we-save-products) distinguish the cost on fixed wires from the operator price and predict a binary monitor’s raw range.
 
-[Stable sharing](docs/mathematics/incidence/probe-reconstruction.md#how-much-leakage-can-sharing-tolerate) prices hidden leakage and tests the decision with finite phase readings.
+[Stable sharing](docs/mathematics/incidence/observer-sharing.md#how-much-leakage-can-sharing-tolerate) prices hidden leakage and tests the decision with finite phase readings.
 
-[Overlapping charts](docs/mathematics/incidence/probe-reconstruction.md#what-must-cross-an-overlap) can require extra products even when all shared outputs agree.
+[Overlapping charts](docs/mathematics/incidence/observer-sharing.md#what-must-cross-an-overlap) can require extra products even when all shared outputs agree.
 
-[Filtered observer changes](docs/mathematics/incidence/probe-reconstruction.md#which-local-observers-can-share-one-program) connect residual readings to shared quadratic computation.
+[Filtered observer changes](docs/mathematics/incidence/observer-sharing.md#which-local-observers-can-share-one-program) connect residual readings to shared quadratic computation.
 
-[Changing the observer](docs/mathematics/incidence/probe-reconstruction.md#what-does-changing-the-observer-cost) separates normal ambiguity from exact wire cost.
+[Changing the observer](docs/mathematics/incidence/observer-sharing.md#what-does-changing-the-observer-cost) separates normal ambiguity from exact wire cost.
 
-After [acceptance of #438](https://github.com/barriecooper/computational-representation-theory/issues/437#issuecomment-8138418020), [Issue #439](https://github.com/barriecooper/computational-representation-theory/issues/439) asks [when symmetry removes quadratic contamination](docs/mathematics/incidence/probe-reconstruction.md#can-symmetry-replace-a-reverse-step) at equal scalar cost.
+After [acceptance of #438](https://github.com/barriecooper/computational-representation-theory/issues/437#issuecomment-8138418020), [Issue #439](https://github.com/barriecooper/computational-representation-theory/issues/439) asks [when symmetry removes quadratic contamination](docs/mathematics/incidence/probe-recovery.md#can-symmetry-replace-a-reverse-step) at equal scalar cost.
 
 [The curvature price](docs/mathematics/incidence/witness-coefficient-tangents.md#what-does-unknown-curvature-cost) distinguishes paired and odd purchases in a marked two-product family.
 
@@ -67,7 +67,7 @@ Following [acceptance of #420](https://github.com/barriecooper/computational-rep
 
 [Issue 403](https://github.com/barriecooper/computational-representation-theory/issues/403) tests [finite network measurements](docs/mathematics/incidence/witness-coefficient-tangents.md#how-far-should-the-network-move).
 
-[Issue 401](https://github.com/barriecooper/computational-representation-theory/issues/401) compares full-rank designs by [absolute recovery error](docs/mathematics/incidence/probe-reconstruction.md#which-full-rank-measurement-survives-noise).
+[Issue 401](https://github.com/barriecooper/computational-representation-theory/issues/401) compares full-rank designs by [absolute recovery error](docs/mathematics/incidence/probe-recovery.md#which-full-rank-measurement-survives-noise).
 
 [v0.3.0](https://github.com/barriecooper/computational-representation-theory/releases/tag/v0.3.0) took #340 as the mathematical cutoff. The [approved sequence](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7822901759) led to the [verified generated reference](https://github.com/barriecooper/computational-representation-theory/issues/350#issuecomment-7917010474) alongside the authored route. Following #372, the [then approved priorities](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7942990935) began with [#373](https://github.com/barriecooper/computational-representation-theory/issues/373) on [second-order repair](docs/mathematics/incidence/repair-budget.md#what-if-the-first-normal-motion-vanishes) and the [emerging spectrum](docs/mathematics/incidence/relative-hodge.md#which-eigenvalues-emerge). After #374, [#375](https://github.com/barriecooper/computational-representation-theory/issues/375) tests [sharing across several roots](docs/mathematics/incidence/feedback.md#can-several-roots-share-one-implementation) by orbit unions, hitting sets and supported join-tree choices.
 
@@ -75,7 +75,7 @@ Following [acceptance of #420](https://github.com/barriecooper/computational-rep
 
 [Issue #337](https://github.com/barriecooper/computational-representation-theory/issues/337) settles the [cyclic Boolean test](docs/mathematics/incidence/boolean-moments.md) proposed after [#336](docs/mathematics/incidence/port-rows.md). With semantic support, identified literals and repeated full pairs account for all signed obstructions for unary and binary constraints.
 
-[Issue #393](https://github.com/barriecooper/computational-representation-theory/issues/393) compares [equal-budget observations](docs/mathematics/incidence/probe-reconstruction.md#choosing-six-measurements-by-character). Characters bound rank before sampling. Seed values decide whether permitted probes reach that bound. [Repeated standard copies](docs/mathematics/incidence/probe-reconstruction.md#when-two-free-orbits-see-the-same-directions) (#395) show why two disjoint free orbits can supply exactly the same constraints. [Buying whole orbits](docs/mathematics/incidence/probe-reconstruction.md#buying-whole-orbits) (#397) compares greedy guarantees with exact selection under shared costs.
+[Issue #393](https://github.com/barriecooper/computational-representation-theory/issues/393) compares [equal-budget observations](docs/mathematics/incidence/probe-recovery.md#choosing-six-measurements-by-character). Characters bound rank before sampling. Seed values decide whether permitted probes reach that bound. [Repeated standard copies](docs/mathematics/incidence/probe-recovery.md#when-two-free-orbits-see-the-same-directions) (#395) show why two disjoint free orbits can supply exactly the same constraints. [Buying whole orbits](docs/mathematics/incidence/probe-recovery.md#buying-whole-orbits) (#397) compares greedy guarantees with exact selection under shared costs.
 
 [Issue #333](https://github.com/barriecooper/computational-representation-theory/issues/333) connects [presentations and ordered diagram maps](docs/mathematics/incidence/probe-presentations.md). Probe lifts allow arrow recovery without a split identity. A recovered projector can fail even the test for a span of substitutions. On reachable diagrams preservation of one decides lifting among boundary-preserving intertwiners. The earlier join-tree comparison takes up the proposed span problem for diagrams with unreachable vertices.
 

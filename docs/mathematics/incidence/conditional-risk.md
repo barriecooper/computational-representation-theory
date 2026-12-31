@@ -2,7 +2,7 @@
 
 **With five units to spend, buy the full data if decoding is free. If each read and the answer cost one unit, buy the noisy bit instead.** With six fair signs and metered reads, the best squared loss is one for the full data and only three quarters for the noisy bit. Both decisions are unique. With nine units, buy both packages and make no error.
 
-[Checked results and reader](../../../lean/statements/incidence.md#conditional-risk-and-sensor-choice) · [Exact replay](sensor-check.py) · [Three thresholds](probe-reconstruction.md#three-thresholds-for-a-target) · [Issue #467](https://github.com/barriecooper/computational-representation-theory/issues/467)
+[Checked results and reader](../../../lean/statements/incidence.md#conditional-risk-and-sensor-choice) · [Exact replay](sensor-check.py) · [Three thresholds](observer-sharing.md#three-thresholds-for-a-target) · [Issue #467](https://github.com/barriecooper/computational-representation-theory/issues/467)
 
 ## What the supplier sells
 
@@ -58,7 +58,7 @@ L_q-L_o=(a_q-a_o)-G.
 
 Buy the finer of these two when the gain exceeds the added approximation cost, and the coarser when it falls short. Equality gives a tie. The checked theorem requires witnesses and lower bounds. No minimizer is inferred for an empty or nonclosed class. In the sensor menu the exhibited readers attain all prices.
 
-A simulation preserving every old prediction within the same budget forces $L_q\le L_o$. For instance, under CRT's [product tariff](probe-reconstruction.md#three-thresholds-for-a-target), suppose the new presentation can produce every old wire jointly for a cost covered by the purchase discount. The shared conversion theorem appends an old product program, paying for the conversion once. The [checked transfer](../../../lean/CRT/Algebraic/Observation/PurchaseRisk.lean) embeds the resulting scalar real predictions into the new menu. It uses the promised image and the original complex product model. The coordinate tariff has its own simulation by address substitution.
+A simulation preserving every old prediction within the same budget forces $L_q\le L_o$. For instance, under CRT's [product tariff](observer-sharing.md#three-thresholds-for-a-target), suppose the new presentation can produce every old wire jointly for a cost covered by the purchase discount. The shared conversion theorem appends an old product program, paying for the conversion once. The [checked transfer](../../../lean/CRT/Algebraic/Observation/PurchaseRisk.lean) embeds the resulting scalar real predictions into the new menu. It uses the promised image and the original complex product model. The coordinate tariff has its own simulation by address substitution.
 
 ## All adaptive readers and all purchases
 

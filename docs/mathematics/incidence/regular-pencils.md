@@ -579,7 +579,7 @@ $10^{-12}$, can we guarantee every low coefficient to $2\cdot10^{-8}$?
 The smallest permitted radius costs $0.002$ in worst error, even with
 an unrestricted decoder. Here is how to choose the best radius.
 
-**Which uncertainty set?** As in [repeated observation](probe-reconstruction.md#what-changes-when-errors-can-repeat), a joint Euclidean budget and a box give different adversaries. Here the tail and measurement error vary independently within the specified sets. At two arbitrary nodes the hidden quadratic term affects **both** interpolation rows. Reducing the square modulo the node polynomial gives slope equal to the node sum and constant equal to minus the node product. Only opposite nodes cancel the slope contribution. Keep this term even with noiseless readings. See the [arbitrary row test](#a-row-test-for-arbitrary-measurements) before transferring a Fourier optimum.
+**Which uncertainty set?** As in [repeated observation](probe-recovery.md#what-changes-when-errors-can-repeat), a joint Euclidean budget and a box give different adversaries. Here the tail and measurement error vary independently within the specified sets. At two arbitrary nodes the hidden quadratic term affects **both** interpolation rows. Reducing the square modulo the node polynomial gives slope equal to the node sum and constant equal to minus the node product. Only opposite nodes cancel the slope contribution. Keep this term even with noiseless readings. See the [arbitrary row test](#a-row-test-for-arbitrary-measurements) before transferring a Fourier optimum.
 
 ### What is observed?
 
@@ -590,7 +590,7 @@ An estimator receives just the labelled values $y_j=p(r\omega_j)+e_j$
 for the full set of nth roots of unity, $0\lt r\le1$, $|e_j|\le\delta$.
 All other arithmetic is exact. Its loss is the largest absolute error
 among the first $n$ coefficients. Factors, previous registers and noise
-are unavailable. This is a [fixed target](probe-reconstruction.md#what-does-robust-recovery-cost)
+are unavailable. This is a [fixed target](probe-recovery.md#what-does-robust-recovery-cost)
 with nuisance terms. A Euclidean inverse bound for a fully observed
 signal would miss both the nuisance and the choice of error norm.
 
