@@ -102,3 +102,34 @@ if full:
     assert "codespaces.new" not in article and "@proof(" not in article and "@repo/" not in article
     for route in re.findall(r'href="([^"]+/blob/[^"]+)"', article):
         assert route.startswith(repo) and Path(route[len(repo):].split("#")[0]).is_file(), route
+
+# Old chapter bookmarks and edit routes also work on a direct, script-free visit.
+bookmarks = {
+    "Feedback": ["can-a-loop-be-solved"],
+    "Sharing": ["1--does-the-answer-count-the-work", "two-machines-for-the-fourth-power",
+                "predict-then-edit", "build-a-sixth-power", "can-a-cleverer-witness-use-one-product"],
+    "Cycle": ["2--do-three-rises-make-a-height", "change-the-mark",
+              "a-second-closing-test", "change-the-price-instead"],
+    "Diamond": ["3--what-did-a-zero-path-sum-forget", "test-a-smaller-coefficient",
+                "follow-the-lost-coordinate", "back-to-computation"],
+}
+for name, ids in bookmarks.items():
+    path = site / (name + ".html")
+    assert path.exists() == (name == "Sharing" or "CRT.Execution.Feedback.Delayed" in inventory["generated"])
+    if not path.exists():
+        continue
+    assert set(ids) <= anchors[path], name
+    article = path.read_text()
+    assert article.index("<h1") < article.index('class="bench"') < article.index("codespaces.new")
+    assert article.count("codespaces.new") == 1
+    assert "can cost money" in article and "Main can move" in article
+    assert f"<code>{revision}</code>" in article and "Recover this revision" in article
+    assert "<!-- try:" not in article
+    for neighbor in {"Feedback": ["Sharing"], "Sharing": ["Cycle"],
+                     "Cycle": ["Sharing", "Diamond"], "Diamond": ["Cycle"]}[name]:
+        target = neighbor + ".html"
+        if not (site / target).exists():
+            target = repo + "Explorations/" + neighbor + ".md"
+        assert f'href="{target}"' in article.split("<main>")[1], (name, target)
+    for route in re.findall(r'href="([^"]+/blob/[^"]+)"', article):
+        assert route.startswith(repo) and Path(route[len(repo):].split("#")[0]).is_file(), route

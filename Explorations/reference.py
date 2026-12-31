@@ -185,8 +185,12 @@ nav = " · ".join(f'<a href="{p}.html">{p}</a>' for p in pages)
 def write_page(name, article):
     flag = mode == "full" and name in {"index", "Sensors"}
     styles = '<link rel="stylesheet" href="sensors.css">' if flag else ""
+    if name in pages:
+        styles = '<link rel="stylesheet" href="investigate.css"><script defer src="investigate.js"></script>'
     title = "When would you pay for less information?" if name == "Sensors" else name
     menu = f'<a href="index.html">CRT reference</a> · {nav} · {edit}'
+    if name in pages:
+        menu = f'<a href="index.html">CRT reference</a><a href="index.html#query">Search</a>{nav}'
     if flag:
         menu = ('<a class="brand" href="index.html">Computational representation theory</a>'
                 '<a href="index.html#query">Search</a><a href="index.html#chapters">Chapters</a>')
@@ -217,7 +221,7 @@ def resolve(match):
         return f'<a href="{path[:-3]}.html">{label}</a>'
     dest = (Path("Explorations") / path.split("#")[0]).resolve().relative_to(Path.cwd())
     if mode == "sharing" and path == "Cycle.md":
-        return label
+        return f'<a href="{repo}{dest}">{label} on GitHub</a>'
     if not dest.exists():
         raise FileNotFoundError(path)
     if path.endswith(".lean"):
@@ -232,6 +236,13 @@ def resolve(match):
     return f'<a href="{repo}{dest}{fragment}">{label}</a>'
 
 
+for asset in ("investigate.css", "investigate.js"):
+    shutil.copyfile("Explorations/" + asset, site / asset)
+
+follow = {"Feedback": ("equilibrium_iff_one_tick", "close a loop"),
+          "Sharing": ("quadratic_tuple_iff_shared_factors", "share multiplications"),
+          "Cycle": ("harmonic_energy", "repair cost"),
+          "Diamond": ("lifts_iff", "lift a solution")}
 search = []
 for page in pages:
     article = subprocess.check_output(["pandoc", "-f", "gfm", "-t", "html", "--wrap=none",
@@ -244,7 +255,15 @@ At <a href="https://github.com/codespaces">Your codespaces</a> use the ⋯ menu 
 <p>Choose <strong>{page}.lean</strong> in the editor tabs or under Explorations.
 Compare its first line with <code>{revision}</code>. Main can move and resumed files can be older.
 <a href="{repo}Explorations/README.md#match-a-revision">Recover this revision</a>.</p></aside>"""
-    write_page(page, editor + re.sub(r'<a href="([^"]+)">([^<]+)</a>', resolve, article))
+    article = re.sub(r'<a href="([^"]+)">([^<]+)</a>', resolve, article)
+    article = re.sub(r'<!-- try:([a-z]+) -->', r'<section id="\1" class="bench" hidden></section>', article)
+    # Send the reader to the existing question index only for included declarations.
+    suffix, phrase = follow[page]
+    if any(name.endswith("." + suffix) for name in guides):
+        article += f'<p>Find the defining import · <a href="index.html?q={phrase.replace(" ", "+")}#query">{phrase}</a></p>'
+    note = ("<p class='limits'>The controls use local JavaScript to illustrate the calculations. "
+            "Lean checks the linked mathematical statements. It does not check this display.</p>")
+    write_page(page, f'<div class="series">Investigation · {page}</div>' + article + note + editor)
     search.append([page, page + ".html", unescape(re.sub("<[^>]+>", " ", article)), "Exploration", ""])
 # The guided experiment needs neither a Lean template nor a Codespace.
 start_page = Path("Explorations/start.html").read_text()
@@ -277,6 +296,8 @@ shutil.copyfile("Explorations/topics.js", site / "topics.js")
 write_page("index", start_page + f"""
 <h2 id="chapters">Read a calculation or change it</h2>
 <p>Start with {nav}. Predict the outcome before reading each table.
+The experiments work here without an editor. For lookup try short phrases such as
+<strong>repair cost</strong> or <strong>share multiplications</strong> in the full reference.
 Follow a theorem to its assumptions and use its source link to see the proof.
 To run your own Lean example, check out <code>{revision}</code>
 and follow <strong>{edit}</strong>. The chapters and updated commentary postdate v0.3.0.</p>

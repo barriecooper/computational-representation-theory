@@ -1,36 +1,80 @@
 # 3 · What did a zero path sum forget?
 
-In the [cycle](Cycle.md) we summed differences. Now multiply weights along paths and add the two contributions to the same matrix entry. Both routes start at 0 and end at 3.
+Two routes carry a signal from 0 to 3. The meter adds their contributions and reads zero. Did a wire fail? Would you bet that you can still send a signal from 2 to 3?
 
-| Path | First arrow | Second arrow | Contribution |
-| --- | ---: | ---: | ---: |
-| 0 → 1 → 3 | 1 | 1 | 1 |
-| 0 → 2 → 3 | 1 | −a | −a |
+    Upper   0 ─1→ 1 ─ 1→ 3
+    Lower   0 ─1→ 2 ─−a→ 3
 
-The combined entry in row 3, column 0 is 1 − a. Look separately at row 3, column 2 for the last arrow of the lower path. At a = 1 the paths cancel while the arrow survives. At a = 0 the arrow disappears while the sum survives.
+The labels along each route are multipliers. Start with a = 1. Try 0 next, then 1/8. Keep the factor −a on the last arrow for now. Can you choose a number to send on that arrow so the receiver gets exactly 1?
+
+<!-- try:paths -->
+
+## What can you send?
+
+You have ten independent input knobs. Four mean “stay at this vertex”, four select single arrows, and two select whole two-step paths. Give each knob a coefficient. Multiply it by the weights along its path, then record the contribution at **(end, start)** in a table. Add contributions landing in the same cell. Staying put has weight one. Each experiment starts with all unused knobs at zero.
+
+Call the upper path P and the lower one Q. Their products are 1 × 1 and 1 × (−a). Both feed (3,0). Turn both knobs to one and the cell reads **1 − a**. Turn the upper knob to a instead and the cell reads **a − a = 0** for every a. That second experiment is the weighted relation aP + Q. It tells you little about the last arrow alone. To test that, turn just the 2 → 3 knob to one and watch **(3,2)**.
+
+| a | P + Q | aP + Q | Last arrow −a |
+|---|---|---|---|
+| 1 | 0 | 0 | −1 |
+| 0 | 1 | 0 | 0 |
+| 1/8 | 7/8 | 0 | −1/8 |
+
+At one, two live routes cancel. You can still reach the endpoint cell using P alone. At zero, 2 → 3 really does vanish, yet the upper path keeps delivering one.
+
+## Count what remains accessible
+
+Which table entries can you set independently? Fix a and allow arbitrary complex coefficients. Here is the whole table of possible positions. A dot means there is no path. The star marks the arrow under investigation.
+
+| End ↓ / Start → | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| 0 | stay | · | · | · |
+| 1 | arrow | stay | · | · |
+| 2 | arrow | · | stay | · |
+| 3 | P or Q | arrow | ★ | stay |
+
+Four diagonal entries come from staying put. Each of four arrows has its own cell. The two paths supply just **one** further position. No other cell can appear by addition. Conversely each listed position with a nonzero weight can be set to one by dividing by that weight, independently of the others.
+
+This collection of reachable tables is the **image**. Its dimension is 4 + 4 + 1 = **9** for nonzero a, even at cancellation. At zero the star disappears and 4 + 3 + 1 = **8** remain. The numerical tests below use rational values inside this complex model.
 
 ## Test a smaller coefficient
 
-Use [action](../lean/CRT/Homological/Quivers/Results/Diamond/PathAlgebra.lean) to display the four [arrow matrices](Diamond.lean.in). Add `1/8` to the parameter list in your [saved copy](README.md). Predict the next row. The relation column tests a times the upper path plus the lower path.
+Ask for one particular table, a single 1 in the starred cell and zeros everywhere else. Call it the **terminal unit**. Any input producing it is an exact lift. Could a clever mixture of paths keep the input small?
 
-| Parameter | Image dimension | Sum | Relation | Last arrow |
-|---|---:|---:|---:|---:|
-| 1 | 9 | 0 | 0 | −1 |
-| 0 | 8 | 1 | 0 | 0 |
-| 1/8 | 9 | 7/8 | 0 | −1/8 |
+Only the terminal arrow reaches (3,2). If its coefficient is u, every lift must solve **−au = 1**. For nonzero a, choosing u = −1/a and turning off all other knobs works. Every solution has that same coordinate, however much you mix elsewhere.
 
-At one eighth both the sum and the last arrow survive. Could recovering a fixed unit entry nevertheless become expensive?
+| a | Required u | Magnitude |
+|---|---|---|
+| 1 | −1 | 1 |
+| 1/2 | −2 | 2 |
+| 1/4 | −4 | 4 |
+| 1/8 | −8 | 8 |
+| 0 | Impossible | No lift |
 
-The samples use rational weights. The complex statements [actual_sum_relation_iff](../lean/CRT/Homological/Quivers/Results/Diamond/PathAlgebra.lean) and [terminal_unit_in_image](../lean/CRT/Homological/Quivers/Results/Diamond/MetricSpecialization.lean) characterize cancellation at one and availability of the terminal matrix unit away from zero. The marked unit has a single 1 at (3, 2).
+The price **1/|a|** grows before the dimension drops. This is the size of a marked coefficient in fixed coordinates. Changing the input unit changes its numerical size. For instance if one dial step sends two old units, the dial reading halves. This calculation predicts no running time.
+
+**Change one assumption.** In the experiment move −a to 0 → 2, leaving 2 → 3 with weight 1. Both path tests are unchanged. At zero it is now the first lower arrow that disappears. The terminal unit costs one. An endpoint sum cannot diagnose the location of the failure.
 
 ## Follow the lost coordinate
 
-Specializing the family quotient at zero still leaves two coordinates in the right column. Passing instead to the image at zero identifies (0, 1) and (0, 0). The proof `collision` uses [compareRight_eq_iff](../lean/CRT/Homological/Quivers/Results/Diamond/QuotientHomology.lean) to show exactly where this happens. The [column complex](../docs/mathematics/incidence/diamond-column-homology.md) keeps track of the defect. Degree two of the extended complex and degree one of the separate metric sink complex use different indexing.
+At zero compare two inputs that stay at 2 with coefficient zero. One sends coefficient 1 on the last arrow, the other sends 0. As pairs these are (0,1) and (0,0). They are distinct yet produce identical zero tables. That collision explains why the order of two operations matters.
 
-In the chosen Hermitian matrix coordinates the image rank falls from nine to eight. The orthogonal projection retains the terminal unit at one and sends it to zero at zero, as [exceptional_terminal_projection](../lean/CRT/Homological/Quivers/Results/Diamond/MetricSpecialization.lean) shows. Before the drop, producing the unit forces the terminal coefficient u to satisfy −a times u = 1. At a = 1/2 this costs magnitude two. At a = 1/4 it costs four. [terminal_preimage_size](../lean/CRT/Homological/Quivers/Results/Diamond/MetricSpecialization.lean) quantifies over **every exact lift of that unit** for nonzero complex a. The coordinate norm depends on the framing. It gives no running time. At zero there is no such lift to price.
+<details>
+<summary>What survives specialization, quotient and homology?</summary>
 
-Import `CRT.Homological.Quivers.Results.Diamond.MetricDefect` and `CRT.Homological.Quivers.Results.Diamond.MetricSpecialization`. See [specialization and sensitivity](../docs/mathematics/incidence/diamond-specialization.md#hermitian-image-projections-and-inverse-sensitivity).
+First **identify** inputs differing by a multiple of the known relation aP + Q. This quotient keeps four stay, four arrow and one path coordinate. Now specialize, meaning set a to zero. The relation becomes Q alone. It does not identify the two arrow inputs above. If you instead take the actual matrix image at zero, both Q and the terminal arrow vanish. The map comparing the two constructions loses the arrow direction.
+
+With the usual complex inner product on matrix entries, perpendicular projection onto the reachable tables keeps the terminal unit at one and sends it to zero at zero. The [column complex](../docs/mathematics/incidence/diamond-column-homology.md) records what fails. Consecutive maps compose to zero. Homology counts what the next map kills after removing what the previous map supplied. In the extended complex degree one is exact and the sink survives in degree two. A separate metric sink complex places the class in degree one, with perpendicular representative 1. These are different index conventions for the two calculations.
+
+</details>
+
+Using [action](../lean/CRT/Homological/Quivers/Results/Diamond/PathAlgebra.lean), display the four [arrow matrices](Diamond.lean.in) in an [editable copy](README.md). Add 1/8 to the parameter list. Check the dimension and both sums. Compare the alternate weights at the end of the file.
+
+See [actual_sum_relation_iff](../lean/CRT/Homological/Quivers/Results/Diamond/PathAlgebra.lean), [terminal_unit_in_image](../lean/CRT/Homological/Quivers/Results/Diamond/MetricSpecialization.lean), [terminal_preimage_size](../lean/CRT/Homological/Quivers/Results/Diamond/MetricSpecialization.lean), [compareRight_eq_iff](../lean/CRT/Homological/Quivers/Results/Diamond/QuotientHomology.lean) and [exceptional_terminal_projection](../lean/CRT/Homological/Quivers/Results/Diamond/MetricSpecialization.lean). Import `CRT.Homological.Quivers.Results.Diamond.MetricDefect` and `CRT.Homological.Quivers.Results.Diamond.MetricSpecialization`. For [specialization and sensitivity](../docs/mathematics/incidence/diamond-specialization.md#hermitian-image-projections-and-inverse-sensitivity) distinguish an exact lift here from the separate **lift a solution** search route about a parameter expansion.
 
 ## Back to computation
 
-A blank event can still be counted. Compatible differences can recover heights up to a constant. Even a recoverable matrix entry can demand large coefficients. Each answer depends on the chosen observation and price. What additional data would let independently chosen local computations agree internally, and how many stored operations would reconstruction cost? These are [open questions about local prices](../docs/mathematics/incidence/folding-and-sections.md#what-a-local-price-buys).
+A blank event still counts. The [cycle](Cycle.md) loses an absolute height. Here an entire arrow can be lost, or remain accessible only at a high coefficient price. Each conclusion depends on what we observe and what we charge.
+
+**Research question.** For several vanishing arrows, how much about marked recovery costs could the collisions at zero alone predict? A related [open question about local prices](../docs/mathematics/incidence/folding-and-sections.md#what-a-local-price-buys) asks what extra data makes local computations agree internally and what reconstruction costs.
