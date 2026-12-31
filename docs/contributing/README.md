@@ -47,11 +47,9 @@ Write documentation in the defining Lean file in the same PR as the code. A read
 | Audit regression fixtures | The pinned toolchain checks the production audit against disposable Lean sources. The suite accepts an explicit theorem premise and a newly imported source, and rejects direct and transitive forbidden axioms, an omitted source, a stale imported artifact and an out-of-layout tracked source. Fixtures stay outside normal imports. |
 | Revision and repetition | Hosted CI checks the requested head and calls the same `scripts/lean-dev verify` used locally. That result records the hosted run. An independent rebuild records the independently checked revision, cache state and commands. |
 
-See [verification by revision](../evidence/README.md#find-the-evidence) for the later audit scope.
+See [verification by revision](../evidence/README.md#which-revision-was-checked) for the scope of individual checks. [Environment provenance](https://github.com/barriecooper/computational-representation-theory/issues/235) is separate.
 
-**Historical consolidation checkpoint.** At that baseline, 279 source modules under CRT plus the root were audited, covering 12,631 declarations, of which 2,083 were private. The two benchmarks and the audit source account for the other three tracked Lean files. The audit checks a trust policy over the CRT declarations and their proof dependencies. Assessment of hypothesis strength, circularity, nonvacuity and the fidelity of an informal interpretation uses the semantic review above.
-
-For reuse in a formalisation template, trial a named claim and semantic-bridge record, an isolated audit fixture with both acceptance and rejection cases, and a check that a newly supplied source reaches the intended verification target. For the formalisation study, record tool-assisted proof checks, hypothesis review and independent reproduction as separate observations. Include a degenerate case and a known-negative example when the claim warrants them. These are proposals for separate review. Environment provenance remains tracked in [Issue #235](https://github.com/barriecooper/computational-representation-theory/issues/235).
+The audit checks a trust policy over the CRT declarations and their proof dependencies. Assessment of hypothesis strength, circularity, nonvacuity and the fidelity of an informal interpretation uses the semantic review above.
 
 ### Closing a commission
 
@@ -69,9 +67,9 @@ Give each document an audience and purpose. Introduce concepts before the reader
 
 Keep the [mathematical introduction](../mathematics/introduction.md) stable. Revise it infrequently when a change improves the reader’s path through the ideas. Use the mathematical overview, thematic notes, statement index and evidence index to record new results.
 
-Maintain each result in one thematic note. Use the introduction for the motivating argument, the overview for connections between subjects and the directory for links. When a result changes, update its explanation and check existing routes to it. Add a glossary entry only when a term needs clarification. Keep version history in release notes and revision-specific checks in evidence. Preserve meaningful anchors when consolidating pages.
+Maintain each result in one thematic note. Use the introduction for the motivating argument, the overview for connections between subjects and the directory for links. When a result changes, update its explanation and check existing routes to it. Add a glossary entry only when a term needs clarification. Keep version history in [GitHub Releases](https://github.com/barriecooper/computational-representation-theory/releases) and revision-specific checks in evidence. Preserve meaningful anchors when consolidating pages.
 
-Before review, follow the intended entry routes and check that each deeper link adds detail. Verify formulas, first uses, model assumptions and exact statement links. For example, follow the guide to a release preparation record. Can a reader tell which commit was actually published? Compare the answer with the tag, qualification receipt and GitHub Release. A link can resolve while still describing a completed check as pending.
+Before review, follow the intended entry routes and check that each deeper link adds detail. Verify formulas, first uses, model assumptions and exact statement links. For example, follow a release preparation record from the evidence index. Can a reader tell which commit was actually published? Compare the answer with the tag, qualification receipt and GitHub Release. A link can resolve while still describing a completed check as pending.
 
 ### Check the reading routes locally
 

@@ -1,6 +1,6 @@
 # Lean development environment
 
-[Issue #233](https://github.com/barriecooper/computational-representation-theory/issues/233) commissions this repository-owned configuration. The [Lean toolchain](../../lean/lean-toolchain) and [Lake manifest](../../lean/lake-manifest.json) specify the dependencies. [Mathlib cache roots](../../scripts/mathlib-cache-roots.txt) are shared by local setup and hosted CI. When Lean imports change, check whether their transitive dependencies are covered by these roots, update the shared list as needed, and verify acquisition and build from fresh state.
+The [Lean toolchain](../../lean/lean-toolchain) and [Lake manifest](../../lean/lake-manifest.json) specify the dependencies. [Mathlib cache roots](../../scripts/mathlib-cache-roots.txt) are shared by local setup and hosted CI. When Lean imports change, check whether their transitive dependencies are covered by these roots, update the shared list as needed, and verify acquisition and build from fresh state. [Configuration background](https://github.com/barriecooper/computational-representation-theory/issues/233)
 
 ## Linux quick start
 
@@ -42,7 +42,7 @@ For a pinned task, configure the mount to the task commit before installation, c
 
 ## Retry the automatic bootstrap independently
 
-The initial blank Codex test received HTTP 403 from Elan’s release metadata endpoint, `https://release.lean-lang.org`. The minimal proposed allowlist addition is exactly `release.lean-lang.org`, subject to researcher approval. Retain the package-manager preset and the existing `cache.mathlib.org` grant. The successful steps used GitHub for the package clones and releases, including the `release-assets.githubusercontent.com` redirect, and `cache.mathlib.org` for the Mathlib cache. No additional denied host was observed during the isolated run with a preinstalled Lean release. End-to-end automatic installation under the proposed policy and independent fresh Codex verification are pending.
+The initial blank Codex test received HTTP 403 from Elan’s release metadata endpoint, `https://release.lean-lang.org`. The minimal proposed allowlist addition is exactly `release.lean-lang.org`, subject to researcher approval. Retain the package-manager preset and the existing `cache.mathlib.org` grant. The successful steps used GitHub for the package clones and releases, including the `release-assets.githubusercontent.com` redirect, and `cache.mathlib.org` for the Mathlib cache. No additional denied host was observed during the isolated run with a preinstalled Lean release. That run did not establish automatic installation under the proposed policy or independent verification in a fresh Codex environment.
 
 In a disposable Linux x86_64 Codex environment, mount the exact PR head at the standard path with an empty `lean/.lake`. Apply the proposed host grant only after approval. Run the following in the install phase, with `EXPECTED_PR_HEAD` set to the full reviewed SHA. Choose unused state paths, persist those settings into the task environment, and run the final two commands in a separate task shell.
 

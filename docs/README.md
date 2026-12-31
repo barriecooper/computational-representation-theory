@@ -8,7 +8,7 @@
 
 - [Mathematics at a glance](mathematics/overview.md) compares reusable theory and selected results. The [mathematical topic directory](mathematics/README.md) routes readers to detailed examples and exact statements.
 - [Terminology index](mathematics/terminology.md) supports lookup and distinguishes meanings across models.
-- [Research priorities](../ROADMAP.md#current-priority) distinguish the agreed work from proposed investigations.
+- [Research priorities](../ROADMAP.md#current-priority) link to the researcher’s decisions and distinguish them from proposed investigations.
 - [Research](research/README.md) contains the programme, open investigations and dated notebooks.
 - [Evidence](evidence/README.md) records claim dependencies, verification history and source provenance. Benchmark data sit with the mathematics that uses them.
 - [Contributing](contributing/README.md) explains corrections, examples, independent use, review and release rights.
@@ -16,8 +16,8 @@
 
 A checked statement refers to a Lean result at the documented pins. A conditional checked statement takes an explicit premise. Reviewed prose has mathematical review at the recorded scope. Exploratory notes preserve proposed arguments, controls and questions. Blocked and superseded work stays available with its original context.
 
-## Cite what you used
+## Which version am I reading?
 
-Check the source for the tag in [GitHub Releases](https://github.com/barriecooper/computational-representation-theory/releases). The sensor decisions and live experiments came after v0.3.0. For later work cite the full commit, using the revision shown on the experiment if that is what you used.
+For published versions see [GitHub Releases](https://github.com/barriecooper/computational-representation-theory/releases). The sensor decisions and live experiments came after v0.3.0. The revision on a live page can differ from the one you’re reading here. [How to cite a result](../README.md#licence-and-citation)
 
 [Repository home](../README.md) · [Find a moved page](evidence/README.md#documentation-path-migration)

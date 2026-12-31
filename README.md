@@ -9,9 +9,9 @@ Two computations can give the same answer and still differ in cost, in what they
 
 To compute $x^4$, a recipe that evaluates both copies of $(x\cdot x)$ separately and multiplies the results uses three multiplications. Store $u=x\cdot x$ once and compute $u\cdot u$ instead. Now there are two.
 
-Both recipes give $16$ at $x=2$. [Try both calculations](https://barriecooper.github.io/computational-representation-theory/Sharing.html). Suppose you could see the answer but none of the intermediate values. What could you count to tell the two calculations apart?
+Both recipes give $16$ at $x=2$. Here we count multiplications. The time taken to multiply large numbers and the memory needed to store them are separate questions.
 
-Counting multiplications tells us how many steps we saved. The time taken to multiply large numbers and the memory needed to store them are separate questions.
+[Try both calculations](https://barriecooper.github.io/computational-representation-theory/Sharing.html). Suppose you could see the answer but none of the intermediate values. What could you count to tell the two calculations apart?
 
 ## Explore the mathematics
 

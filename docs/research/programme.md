@@ -1,6 +1,6 @@
 # Mathematical research programme
 
-For the agreed order of work follow the [current priority](../../ROADMAP.md#current-priority). For research questions compare the [outcomes and open predictions](#outcomes-and-open-predictions) with the [remaining directions](#what-remains-open).
+Compare [predictions with their outcomes](#outcomes-and-open-predictions), or start with an [open question](#what-remains-open). The [claim and evidence index](../evidence/README.md#claim-dependencies) distinguishes established statements, reviewed revisions and external results.
 
 The [metered sensor result](../mathematics/incidence/conditional-risk.md) and [expected-read comparison](../mathematics/incidence/stopped-risk.md) distinguish a purchase from the history of one execution. The successive answers along that history determine which events a reader can distinguish at each step. This growing family of observable events is a filtration. Competing purchases need not give nested observations. A probability law is extra data. [Proof boundaries and controls](../evidence/README.md#reproduce-the-sensor-decisions)
 
@@ -26,7 +26,7 @@ The [metered sensor result](../mathematics/incidence/conditional-risk.md) and [e
 
 [Filtered observer changes](../mathematics/incidence/observer-sharing.md#which-local-observers-can-share-one-program) connect the normal residual to a shared product dictionary. Independent chart blocks synchronize scalar outputs at the maximum local price. Tuples can need the sum. The next structural question is which dependent direction sets still permit efficient optimal joint completion.
 
-[Robust observation prices](../mathematics/incidence/probe-recovery.md#what-does-robust-recovery-cost) connect repeated simple types to a lower bound for arbitrary bounded real readings. The same least directions force radial counts without forcing particular angles. The [approved shift](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-8112110347) pauses feedback optimisation, including the indexed-access question below.
+[Robust observation prices](../mathematics/incidence/probe-recovery.md#what-does-robust-recovery-cost) connect repeated simple types to a lower bound for arbitrary bounded real readings. The same least directions force radial counts without forcing particular angles.
 
 [Choosing a section solver](../mathematics/incidence/feedback.md#which-section-solver-fits) now covers tree purchase, cyclic bags, sparse support, automatic recognition, selection and reuse. A tree in each state fibre suffices for agreement. A common uniform tree can be recognised without enumerating all graphs. For fixed visible boundaries, tariff changes preserve actual scans. The crossover depends on the setup premium and cumulative savings.
 
@@ -34,19 +34,17 @@ The [metered sensor result](../mathematics/incidence/conditional-risk.md) and [e
 
 [Research overview](README.md)
 
-This is the canonical account of the research questions and mathematical design. The [roadmap](../../ROADMAP.md#current-priority) records the agreed sequence. The researcher’s decisions were recorded on 1 December 2026 and migrated from [study issue #6](https://github.com/barriecooper/ai-assisted-formalisation-study/issues/6) to [project issue #1](https://github.com/barriecooper/computational-representation-theory/issues/1), which preserves the decision history. The proposed constructions, examples and conjectural directions below are research material. The [claim and evidence index](../evidence/README.md#claim-dependencies) records established statements, reviewed revisions and external results.
-
 ## What remains open
 
-These are research directions awaiting selection. The [publication sequence](../../ROADMAP.md#current-priority) governs current work.
+These questions are research proposals. The [roadmap](../../ROADMAP.md#current-priority) links the decisions about which to pursue.
 
 * **Probability.** The [finite experiment](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-8203389799) prices reads under an explicit law. What changes if we [price randomness](https://github.com/barriecooper/computational-representation-theory/pull/471#issuecomment-8204042846) as well? A free lottery over trees says nothing about the cost of sampling its seed.
 * **Geometry.** Compare intrinsic geometry of the represented object with extrinsic geometry of a chosen presentation. Which mesh energy survives refinement? How do deformed diagram ideals affect the comparison? These [proposals](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-8195569666) require explicit maps and metrics. A shared quadratic expression alone supplies no transfer theorem.
 
 * **Observation.** [Bounded slots](../mathematics/incidence/witness-coefficient-tangents.md#what-if-the-moving-slots-are-bounded) change the optimal spatial allocation in the marked family. The distinction between fractional mass and integer counts matters when the intercept binds. [Moving the site](../mathematics/incidence/witness-coefficient-tangents.md#when-should-the-sample-locations-move) beats every rounding on the fractional support with six queries. A threshold count certifies the global optimum there. With eight readings an odd count wins at zero curvature. [Counting signs](../mathematics/incidence/witness-coefficient-tangents.md#what-does-unknown-curvature-cost) prices cancellation and explains when pairing becomes globally optimal. A broader question is which other nuisance columns admit simultaneous envelope and row certificates.
 * **Primary actions.** Several cyclic components may compete for the same spare vertices. A useful test must distinguish failure of one chart from failure of the unrestricted border budget.
-* **Boolean pairs.** Which other pairs admit a choice of raw rows that constrains the common isotropic dimension? Test where the proof fails without the closed two-dimensional orbits. A general perimeter inequality would still leave the strict common-part example.
-* **Feedback.** Recognition beyond trees and indexed endpoint access remain open. An improvement must charge construction and lookup and specify whether it preserves first ties and decoded functions. Further optimisation stays paused.
+* **Boolean pairs.** Can earlier products ever reduce the [parallel AND minimum](../mathematics/boolean-sat/quadratic-sharing.md#when-can-a-pair-save-a-product) for two outputs? Which other pairs admit a choice of raw rows that constrains the common isotropic dimension? Test where the proof fails without the closed two-dimensional orbits. A general perimeter inequality would still leave the strict common-part example.
+* **Feedback.** Recognition beyond trees and indexed endpoint access remain open. An improvement must charge construction and lookup and specify whether it preserves first ties and decoded functions.
 
 ## Research strategy
 
@@ -183,6 +181,8 @@ produces a reusable theorem or changes the framework.
 * [Issue #399](https://github.com/barriecooper/computational-representation-theory/issues/399) settles the [size-ten lower bound](../mathematics/incidence/regular-pencils.md#eight-minors-instead-of-a-large-matrix) by a graded argument and extends separation to every even size from ten. A remaining test is whether an action passing every graded bound can fail paired approximation. Seek independent evidence of failure before treating that test as sufficient. The exact negative costs and quantitative height remain separate questions.
 
 ## Researcher decisions and provenance
+
+The initial decisions of 1 December 2026 moved from [study issue #6](https://github.com/barriecooper/ai-assisted-formalisation-study/issues/6) to [project issue #1](https://github.com/barriecooper/computational-representation-theory/issues/1). Later decisions include the [change of emphasis from feedback optimisation to observation](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-8112110347).
 
 [Issue #314](https://github.com/barriecooper/computational-representation-theory/issues/314) called for explicit tests following the arithmetic and forest results. See the [interface prediction and outcomes](#from-forest-folds-to-a-transfer-test).
 Following EML theory PR #58 and closure of #49/#54, researcher and ChatGPT discussed the next mathematical programme. Researcher explicitly agreed: graphs and observable functions equally central; general extension theory encompassing internal and observable extension; algebraic and analytic examples in parallel; cycles in definitions, initial theorems for DAGs; both local and global complexity important; related categories and morphisms connecting graphs, representations, functions and extensions; categorical (co)limits, pullbacks and filtrations should be natural. Computability and complexity are fundamental design criteria, not retrospective decorations. Presentation-first vs graph-first and weighted morphisms remain undecided. Permanent/P vs NP opportunities should be pursued when concrete, not dominate structural research. External certificate uncertainty does not block this programme.
