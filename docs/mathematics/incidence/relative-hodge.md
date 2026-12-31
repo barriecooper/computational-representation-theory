@@ -97,7 +97,7 @@ For [common sections](common-sections.md), changing an extension may change both
 
 ## Source comparison and next test
 
-These scope comparisons use the [original lead](https://github.com/barriecooper/computational-representation-theory/issues/258#issuecomment-7635311001) and [project notes](../comparisons.md). Direct PDF requests returned HTTP 403. No new page-level source verification is claimed.
+These scope comparisons use the [original lead](https://github.com/barriecooper/computational-representation-theory/issues/258#issuecomment-7635311001) and [project notes](../comparisons.md).The references give context for the comparison. Their individual passages have not been verified here.
 
 * [Hansen and Ghrist](https://arxiv.org/abs/1808.01513) motivate metric cochains and cellular sheaf Laplacians. Replacing stalks or restrictions can change the outgoing map or observation metric, breaking the fixed-space hypothesis.
 * [Arnold, Falk and Winther](https://arxiv.org/abs/0906.4325) motivate bounded commuting projections onto subcomplexes. Fixing the entire observation space yields the explicit obstruction and approximate retraction above. Uniform estimates over discretizations would need uniform conditioning.

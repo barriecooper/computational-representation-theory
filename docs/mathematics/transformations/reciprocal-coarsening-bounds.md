@@ -411,13 +411,11 @@ product rule acts on specified shared wires, scalar arithmetic is
 charged, and the result includes evaluation and preparation of specific
 rectangular maps over commutative rings. Baur–Strassen also count
 additions and scalar multiplications in Theorem 2, still for a
-scalar function and its partials over a field. Direct shell PDF
-retrieval returned HTTP 403. The web index supplied the
-Baur–Strassen text and the batched implementation passage, which
-also identifies the section of Montgomery's original paper.
+scalar function and its partials over a field. The batched implementation
+passage below identifies the relevant section of Montgomery’s original paper.
 [Montgomery, original reference](https://doi.org/10.1090/S0025-5718-1987-0866113-7) · [Bos, Kleinjung, Niederhagen and Schwabe, §3.3](https://eprint.iacr.org/2010/077.pdf#page=6) · [Baur–Strassen, primary text](https://web.vu.lt/mif/s.jukna/tropical/Baur-Strassen.pdf)
 
-The researcher accepted the reviewed independent-pair theorem with
+The independent-pair theorem assumes
 the given fixed boundary, explicit partition, determinant-unit
 promise and ring-operation model. The exact pointwise contraction
 exhibits the required witness and the proof supplies its programs
@@ -425,6 +423,6 @@ uniformly. Extending it to coupled SCCs would require bounding
 cross-block derivative and Schur work in the chosen sparse encoding,
 including pivot admissibility and fill. No such extension is used
 here. The unsuccessful ambient-conjugacy and nonunit controls
-delimit the two loci on which the results apply. The accepted arguments are prose using PR #87's verified block identities.
+delimit the two loci on which the results apply. The paper argument uses the verified block identities from PR #87.
 [Re-review](https://github.com/barriecooper/computational-representation-theory/pull/91#issuecomment-7348801619) · [Acceptance](https://github.com/barriecooper/computational-representation-theory/issues/90#issuecomment-7348945915)
 [Transformations reading path](README.md)

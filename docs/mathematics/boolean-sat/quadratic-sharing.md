@@ -70,7 +70,7 @@ Unbounded XOR over a finite set expands into a binary tree, including a direct w
 
 ### Comparing the two examples
 
-The same [replay](circuit-check.py) uses the five one-based supports transcribed in the reviewer record. On 100000 CRT returns 00001 and the transcription returns 00000. Form all 31 nonempty sums in each case and evaluate their polar tables on basis pairs. Each list contains 31 distinct nonzero tables. The spans share just one nonzero table in these coordinates. Count rank by taking the binary logarithm of the size of the row span.
+The same [replay](circuit-check.py) uses the five one-based supports in the [source transcription](https://github.com/barriecooper/computational-representation-theory/issues/423#issuecomment-8121026317). On 100000 CRT returns 00001 and the transcription returns 00000. Form all 31 nonempty sums in each case and evaluate their polar tables on basis pairs. Each list contains 31 distinct nonzero tables. The spans share just one nonzero table in these coordinates. Count rank by taking the binary logarithm of the size of the row span.
 
 | Source | Rank 2 | Rank 4 | Rank 6 |
 | --- | ---: | ---: | ---: |
@@ -154,7 +154,7 @@ More generally if all three polar maps are nondegenerate and a nonzero shared ta
 
 Run `python3 docs/mathematics/boolean-sat/pair-check.py`. The [independent replay](pair-check.py) evaluates zero through three columns, affine offsets, dependent pairs and all six ordered bases for one column. It checks the image example, minimizes over six-bit alternating tables for the indicated pencil and extracts the ANF on each of 255 hyperplanes by binary Möbius inversion. These are finite controls. The linked Lean theorems establish the dimension-independent bounds.
 
-The [source record](https://github.com/barriecooper/computational-representation-theory/issues/425) also describes [Obuchi’s one-sided inequality and block test](https://github.com/ObuchiYuki/small-open-problems/tree/main/problems/one-sided-circuits-quadratic-pairs), a failed unrestricted proof step and a reference to an ANIMA six-variable one-layer result. The arguments here use no external build. The numerical maximum attributed to Theorem 4.5 is separate from the pair equality attributed to Theorem 4.6. Journal wording, the original decomposition assumptions, external proofs, priority and present openness are unverified here.
+The [source record](https://github.com/barriecooper/computational-representation-theory/issues/425) also describes [Obuchi’s one-sided inequality and block test](https://github.com/ObuchiYuki/small-open-problems/tree/main/problems/one-sided-circuits-quadratic-pairs), a failed unrestricted proof step and a reference to an ANIMA six-variable one-layer result. The numerical maximum attributed to Theorem 4.5 is separate from the pair equality attributed to Theorem 4.6. Journal wording, the original decomposition assumptions, external proofs, priority and present openness are unverified here.
 
 ## How much does a cubic pencil cost?
 
@@ -489,6 +489,8 @@ In a formal polynomial ring the terms of degree above two form an ideal, so disc
 
 Run `python3 -B docs/mathematics/boolean-sat/pencil-check.py`. The [reader control](pencil-check.py) independently reduces binary polynomial products and replays the nine-gate masks on all 4,096 inputs. It checks the selection example, a 37-column evaluation matrix with four hidden coefficients, nonlocal cancellation and the Walsh branch conflict. The construction for $j$ columns generates $3j$ gates in linear time and storage in indexed instructions, with a logarithmic number of bits per index. Row replay takes linear work and at most linear storage in bits for wires. Full truth-table replay takes $2^{4j}$ rows, streamed here. Dense bit masks in the fixed example would require quadratic bit storage if scaled up. To construct the proof slice for a given independent prefix, test at most sixteen choices by binary elimination on eight rows of length $4j$, linear work and storage in $j$ for this fixed cut. Enumerating both choices per index at a variable cut would be exponential in the cut length. The small rank checks use binary elimination. No exclusion depends on enumerating circuits.
 
+The lower bounds above allow arbitrary intermediate degrees. To see why this matters, return to the general comparison. What prevents a circuit from beating the parallel price as soon as it reuses one product?
+
 ## Why an independent quadratic gate flattens
 
 The key [Lean argument](../../../lean/CRT/Boolean/Quadratic/Cells.lean) concerns actual functions. Suppose $f,g,h=fg$ are quadratic (degree at most two), and $h$ is independent of the earlier store modulo affine terms. The four joint fibre indicators are
@@ -502,6 +504,8 @@ All four are non-affine since $f,g$ are available. For each indicator choose dir
 This proves more than membership in a span. Replace each independent gate by that single parallel product. A dependent gate adds no class and can be padded by zero. [The trace induction](../../../lean/CRT/Boolean/Quadratic/Programs.lean) preserves the full available space. If $s=d$, dimension forces that space to equal $A$, so every register is quadratic even without a degree restriction on the program. Thus $s=d$ exactly when the wedges **in** $A$ span it. If there are no nonzero such wedges, the first useful gate supplies a wedge outside $A$. At budget $d+1$ this accounts for all possible extra dimensions, again forcing quadratic registers. See [the two threshold theorems](../../../lean/CRT/Boolean/Quadratic/Frontier.lean).
 
 ## What is being measured
+
+The preceding reduction lets us compare circuits in the space of polar forms. A spanning question remains. Which parts of that space can a single parallel product supply?
 
 [Code](../../../lean/CRT/Boolean/Quadratic/Code.lean) stores each AND once in chronological order. A wire starts with a binary linear functional plus a constant and adds selected earlier registers. Any linear functional on coordinate inputs is an XOR of selected bits by expansion in the coordinate basis. A conditional coefficient is a fixed bit of the program. The evaluator uses binary multiplication and addition, with the AND row of CRT's Boolean interpreter and XOR checked in Cells. The existing ranked DAG charges all non-input gates and lacks a primitive XOR. Expanding XOR there as AND/OR/NOT would change the budget. This narrow adapter preserves truth values without identifying the two counts. There is no claim of a full native Post compiler or a running time bound.
 
@@ -608,6 +612,8 @@ Run `python3 docs/mathematics/boolean-sat/five-inputs.py` with Python 3.10 or ne
 Together the computations through five inputs and the [two six-input examples](#comparing-the-two-examples) locate the first input size for a saving, subject to the finite exclusions. The output dimension is a separate question. Free affine readout reduces dimension two to a pair, so a lower bound of three independent classes remains conditional on pair equality. For CRT’s map, [`Separation.six_vs_seven`](../../../lean/CRT/Boolean/Quadratic/Separation.lean) proves both exact minima. [Two translated wedge tests](chronological-defect.md#two-tests-for-every-extension) exclude every change of parallel basis.
 
 ## Marked incidence
+
+The small-input exclusions concern all programs. A different use of the same polar data starts with one chosen subspace and asks how it can move.
 
 For each form, its evaluation on pairs of basis vectors of $U$ is its pairing with their Plücker bivectors. Equivalently every contraction of the volume multivector by the form vanishes (expand in a basis of $U$, with the condition empty below dimension two). These linear incidence equations cut the common isotropic locus on the Grassmannian. [Incidence](../../../lean/CRT/Boolean/Quadratic/Incidence.lean) checks graph representatives of maps from $U$ to $V/U$, existence and independence of lifts, and the coefficient
 $B(φu,v)+B(u,φv)+D(u,v)$
