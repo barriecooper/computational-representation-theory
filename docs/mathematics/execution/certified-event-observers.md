@@ -40,10 +40,10 @@ for each of the six counters. The three transported bounds apply directly to
 the new interpreter. Generic product and projection fold laws are in
 `EventObserver.lean`. The native control also compares the count/trace
 product against separate counts, separate traces and the chronological fold.
-These are concrete controls. General fusion and trace replay for the SAT
-runner remain follow-up proof work.
+The comparison tests these inputs. For general fusion and ordered replay on the SAT kernel, see `tableWith_product` and `tableWith_replay` in the [observer laws](event-observer-laws.md#imports-and-laws).
 
-## Reuse in later commissions
+<a name="reuse-in-later-commissions"></a>
+## Where to observe a computation
 
 - **Boolean circuits.** Place events at the ranked evaluation steps. Preserve
   the existing assignment invariants and distinguish dynamic evaluation
@@ -62,15 +62,10 @@ runner remain follow-up proof work.
   and bit costs. The symbolic polynomial denotation over complex scalars
   supplies no executable scalar timing model.
 
-## Follow-up observer theory
+<a name="follow-up-observer-theory"></a>
+## What the laws measure
 
-Prove runner fusion and observer morphism laws for updates that commute with
-event interpretation, including replay from arbitrary incoming observer state.
-For transition systems, specify segmented execution across fuel boundaries
-and track halting separately from fuel exhaustion. State resource semantics
-with explicit allocation, release and peak usage. Keep IO timing separate
-from pure resource observations. A future benchmark can balance the order of
-old and new runs to test sensitivity to fixed-order effects.
+The [generic laws](event-observer-laws.md#imports-and-laws) transport updates along observer morphisms, allow replay from an arbitrary incoming state and compose segments of a fuelled execution. Halting and fuel exhaustion are distinct. Allocation, release and peak usage have explicit resource semantics. The native benchmark below measures elapsed time separately. Alternating the order of the old and new runs would test sensitivity to fixed-order effects.
 
 ## Native benchmark
 
@@ -110,10 +105,3 @@ decreased from 36.24 ms to 30.88 ms. The no-op path still has measurable
 overhead. This comparison measures the full traversal and does not isolate
 the cost of event dispatch. All answers, six operation counters and three
 storage fields matched the archived Issue #117 CSV row for row.
-
-After the review revision, warm-cache wall times were 8.151 s for the focused
-build, 6.873 s for the full build, 3.262 s for the standalone audit, 4.585 s
-for the incremental native build and 2.135 s for the executable run. The audit
-covered 4,390 declarations. Earlier in this worktree, the first full build
-and the first native build took 91.665 s and 237.074 s respectively.
-Development time by milestone was not measured.
