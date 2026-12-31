@@ -1,8 +1,38 @@
 # Evidence index
 
-Start with the [formal statements](../../lean/statements/README.md) to check the hypotheses of a result. Use the [verification procedure](../../lean/README.md#reproduce-the-verification) to check the library at your revision or [replay a sensor decision](#reproduce-the-sensor-decisions) with exact arithmetic.
+To check a result, match the mathematical claim to a declaration, the declaration to a revision and the revision to its verification. A replay can test a proposed witness without ruling out a cheaper one.
 
-[Find the evidence](#find-the-evidence) · [Mathematical topics](../mathematics/README.md) · [Dated notebook](../research/notebook/README.md) · [Moved pages](#documentation-path-migration) · [Documentation guide](../README.md)
+For example, **can two gates compute the eighth power?** The [joint statement](../../lean/CRT/Analytic/MEL/Results/PowerEight.lean#L68) distinguishes local from global computation. The [verification record](#connected-intrinsic-circuit-gap) identifies the circuit class, the checked commit and how to reproduce it. For a calculation with two different kinds of evidence, compare the [Boolean circuit replay and minimality theorem](#boolean-costs).
+
+[Find the evidence](#find-the-evidence) · [Which revision?](#which-revision-was-checked) · [Reproduce a sensor decision](#reproduce-the-sensor-decisions) · [Verification commands](../../lean/README.md#reproduce-the-verification) · [Moved pages](../README.md#documentation-path-migration)
+
+## Claim dependencies
+
+Certified theorems are recorded at their reviewed Lean scope and exact-head verification. Certified implications retain their named external premises. Those premises need independent justification. Paper arguments and partial formalisation are research evidence, with outstanding certification obligations recorded explicitly. [Researcher decision](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7438104768)
+
+The [thematic statement references](../../lean/README.md) are the current declaration map. The sections below retain reviews, sources and the scope of individual investigations. The [earlier claim table](https://github.com/barriecooper/computational-representation-theory/blob/1bf2363a34ed8c1101c9b4eb9e980af6cf5ccfff/docs/evidence.md#claim-dependencies) preserves the original detailed dependency comparisons, including upstream pointed lifts, arithmetic fragments and prose status at that checkpoint.
+
+## Find the evidence
+
+- **Observation and controls** — [sensor decisions](#reproduce-the-sensor-decisions), [Boolean costs](#boolean-costs), [replay commands](#further-checks-on-working-results) and [recovery from arbitrary nodes](#arbitrary-node-recovery).
+- **Product programs and modules** — [sequential weights](#sequential-weights-and-derived-specialization), [sharp height](#sharp-sequential-height-and-finite-jets), [regular pencils](#regular-pencils-and-sharp-approximation), [intrinsic jets](#intrinsic-jets-and-optimal-programs) and [generated algebras and reflection](#generated-algebras-and-lift-reflection).
+- **Local solutions** — [analytic cost](#connected-intrinsic-circuit-gap), [overlap](#higher-overlap-descent-and-cycle-repair), [penalties](#hodge-elimination-and-penalty-relations), [feedback](#feedback-and-finite-dynamics) and [dispatch](#computational-atlases-and-charged-dispatch).
+- **Execution** — [Boolean interfaces](#bounded-interface-sat-and-semantic-summaries), [observer erasure](#observer-directed-erasure) and [machine foundations](#machine-foundation-assessment).
+- **Scope and history** — [claim dependencies](#claim-dependencies), [conditional results](#conditional-and-exploratory-material), [source provenance](../contributing/source-provenance.md) and [moved pages](../README.md#documentation-path-migration).
+- **Transformations** — [implicit presentations](#regular-implicit-differential-presentations), [ordered lifts](#ordered-block-polynomial-lifts), [reciprocal reconstruction](#reciprocal-partition-scope) and [specialisation](#polynomial-specialization-controls).
+
+### Evidence for individual comparisons
+
+- [Signed rows of ordered substitutions](2026-12-17-port-rows.md) records the tree criterion, shared-pair separation and recovered probe comparison.
+- [Counting summands](2026-12-17-summands.md) traces the composition rank, actual diamond comparison and ordered repair theorem.
+- [#386](https://github.com/barriecooper/computational-representation-theory/issues/386) checks the [tied scalar](../mathematics/incidence/common-sections.md#the-tied-scalar) and [diagonal comparison](../mathematics/boolean-sat/quadratic-sharing.md#which-discrepancies-occur-on-the-diagonal) in Lean. The shear, inconsistent triple and independent axes delimit the quantifiers.
+- [Common sections](../mathematics/incidence/common-sections.md) compares the [prediction](https://github.com/barriecooper/computational-representation-theory/issues/320#issuecomment-7785998939) with [checked results](../../lean/statements/incidence.md#common-sections) on free and tied gains before and after elimination. The presented-algebra classification is a paper argument.
+- [Interface defects and analytic transfer](2026-12-16-interface-defect.md) traces exactness, symmetry and weighted repair to the checked comparisons.
+- [Forest jets and replay](2026-12-16-forest-jets.md) records the two-product classification, simulation certificates and measured shortest-plan search.
+- [Semantic descent and replay](2026-12-16-semantic-descent.md) records the checked comparisons and their scope.
+- [Operand incidence](../mathematics/incidence/operand-incidence.md) covers checked renaming, forest descent, schedule optimization, graph compression and residual tangents. [Schedule measurements](operand-schedules.md) give a reproducible interpreter probe.
+- [Chronological defect](../mathematics/boolean-sat/chronological-defect.md) separates the Lean budget and feedback theorems, paper cubic and quartic reductions, and targeted controls including a [chronological obstruction to a common anchor](../mathematics/boolean-sat/chronological-defect.md#a-chronological-obstruction-to-the-local-criterion).
+- [Observer documentation pilot](2026-12-14-observer-docs.md) compares generated reference with manually maintained statements.
 
 ## Which revision was checked?
 
@@ -16,10 +46,15 @@ Match the tag in [GitHub Releases](https://github.com/barriecooper/computational
 
 Each assessment applies only to the linked revision.
 
+- [`0265a17`](https://github.com/barriecooper/computational-representation-theory/tree/0265a17267cf6c2e5e7ffa4a178d64dfe41e5b04) · [Build, audit and discovery](https://github.com/barriecooper/computational-representation-theory/issues/497#issuecomment-8264620489) · [Independent review](https://github.com/barriecooper/computational-representation-theory/issues/497#issuecomment-8264777432). Desktop Preview covered seven pages. The live reference served a different revision during that review.
 - [`8c09ca4`](https://github.com/barriecooper/computational-representation-theory/tree/8c09ca4a3c49880783de422fb28cbf0f9a7c8e25) · [Verification and reader tests](https://github.com/barriecooper/computational-representation-theory/issues/494#issuecomment-8255514916) · [Independent review](https://github.com/barriecooper/computational-representation-theory/issues/494#issuecomment-8255754698). The hosted checks and deployment passed. Desktop GitHub Preview rendered the 4,800 expressions in the ten files reviewed. This does not establish phone layout or reader comprehension.
 - [`fe44e2b`](https://github.com/barriecooper/computational-representation-theory/tree/fe44e2b94efa65e8e2291a2010d3eba9ed34f4fc) · [Assessment](https://github.com/barriecooper/computational-representation-theory/issues/491#issuecomment-8249183630) · [Review](https://github.com/barriecooper/computational-representation-theory/issues/491#issuecomment-8249285959). The build passed but [desktop Preview lost mathematics](https://github.com/barriecooper/computational-representation-theory/issues/244#issuecomment-8248918489). The later [guide split and search repairs](https://github.com/barriecooper/computational-representation-theory/pull/493#issuecomment-8255103220) address this revision’s reading problems.
 - [`1c846a0`](https://github.com/barriecooper/computational-representation-theory/tree/1c846a08371e38146ad7cac9d15c0948d1138b40) · [Discovery and notation corrections](https://github.com/barriecooper/computational-representation-theory/issues/472#issuecomment-8215674820) after both sensor decisions · [Qualification](https://github.com/barriecooper/computational-representation-theory/issues/474#issuecomment-8216846547) · [acceptance](https://github.com/barriecooper/computational-representation-theory/issues/474#issuecomment-8216929618). Local checks passed. Hosted reference and deployment succeeded, but the merge Lean run was cancelled before the audit. The successful PR run was on another commit.
 - [`9d8bd10`](https://github.com/barriecooper/computational-representation-theory/tree/9d8bd10535f5c427f92a885141c81e8efe1e5175) · Before either sensor decision · [Release assessment at the #465 merge](2026-12-29-release-assessment.md) · [Reader tests](2026-12-29-release-discovery.md) · [Verification and consumer replay](2026-12-29-release-verification.md)
+
+## Integrated verification baseline
+
+The [accepted PR #204 head](https://github.com/barriecooper/computational-representation-theory/commit/df983d80929cb4a3db198569dc82307da8c86933), integrated in [main revision d4983caa](https://github.com/barriecooper/computational-representation-theory/commit/d4983caa537846819ef8a4218e498a5d65a1324e), includes the five mathematical topics indexed here. Its [Lean verification run](https://github.com/barriecooper/computational-representation-theory/actions/runs/48007990558) is a receipt for that exact PR head. Use the topical records for individual claims and the [Lean guide](../../lean/README.md#use-a-module-from-another-lean-project) for same-pin downstream use.
 
 ## Reproduce the sensor decisions
 
@@ -27,6 +62,19 @@ Run these independent exact controls from the repository root. Follow each state
 
 - **Worst path.** [Quarter-error comparison](../mathematics/incidence/conditional-risk.md) · [Statements and reader](../../lean/statements/incidence.md#conditional-risk-and-sensor-choice) · [#468 review](https://github.com/barriecooper/computational-representation-theory/pull/468#issuecomment-8203273940) · [Acceptance](https://github.com/barriecooper/computational-representation-theory/issues/467#issuecomment-8203385500). Use `import CRT.Algebraic.Observation.SensorRecoding` and run `python3 -B docs/mathematics/incidence/sensor-check.py`. Check `Incidence.Transcript.Parity.reversal` with free decoding and then with a unit charge for emission and another for every query on the longest path.
 - **Expected reads.** [Changing the law](../mathematics/incidence/stopped-risk.md) · [Statements and reader](../../lean/statements/incidence.md#stopped-innovations-and-expected-reads) · [#471 review](https://github.com/barriecooper/computational-representation-theory/pull/471#issuecomment-8204042846) · [Acceptance](https://github.com/barriecooper/computational-representation-theory/issues/469#issuecomment-8204717629). Use `import CRT.Algebraic.Observation.TiltDecision` and run `python3 -B docs/mathematics/incidence/stopping-check.py`. Compare `Incidence.Transcript.Parity.Tilt.switch` at relative disagreement weight 7/17 (both single purchases optimal with a free independent lottery) with `Tilt.withoutSeed` at 5/11 (only noisy wins with a fixed tree). Lean checks the finite stopping and risk results. The entropy minimisation argument is prose.
+
+## Boolean costs
+
+**Two six-input examples.** [Yuki Obuchi’s earlier result](../mathematics/boolean-sat/quadratic-sharing.md#do-quadratic-outputs-always-admit-an-optimal-one-layer-circuit) and CRT’s distinct map have five quadratic Boolean outputs. With free XOR the minimum is six shared binary ANDs unrestricted and seven in one layer.
+
+* **Replay.** Run `python3 -B docs/mathematics/boolean-sat/circuit-check.py` at the repository root. The [script](../mathematics/boolean-sat/circuit-check.py) checks the two CRT listings on all 64 assignments. Among 31 nonzero polar combinations, ranks 2, 4 and 6 occur 3, 20 and 8 times for CRT and 3, 16 and 12 times for the [transcribed supports](https://github.com/barriecooper/computational-representation-theory/issues/423#issuecomment-8121026317). The [affine obstruction](../mathematics/boolean-sat/quadratic-sharing.md#comparing-the-two-examples) is a paper deduction.
+* **Optimality.** At [the reviewed revision](https://github.com/barriecooper/computational-representation-theory/tree/f5c84c84d70927559955c16bbe663086fabb1d8a), use the [pinned verification procedure](https://github.com/barriecooper/computational-representation-theory/blob/f5c84c84d70927559955c16bbe663086fabb1d8a/lean/README.md#reproduce-the-verification), import `CRT.Boolean.Quadratic.CircuitGap` and check [`Incidence.BooleanQuadratic.XAG.circuit_gap`](../../lean/CRT/Boolean/Quadratic/CircuitGap.lean#L17). The [two least counts](https://github.com/barriecooper/computational-representation-theory/blob/f5c84c84d70927559955c16bbe663086fabb1d8a/lean/CRT/Boolean/Quadratic/CircuitGap.lean#L17-L19) include attainment and universal lower bounds for CRT’s map. [Verification and acceptance](https://github.com/barriecooper/computational-representation-theory/issues/423#issuecomment-8121652897). This theorem does not certify the external development, the rank comparison or equality for pairs.
+
+[Cubic pencils](../mathematics/boolean-sat/quadratic-sharing.md#how-much-does-a-cubic-pencil-cost) · [Lean proof map](../../lean/statements/boolean-sat.md#cubic-pencils-on-binary-pins) · Run `python3 -B docs/mathematics/boolean-sat/cubic-check.py` for [block and geometry checks](../mathematics/boolean-sat/cubic-check.py). Test all 64 single and 4,096 paired inputs, then classify the common isotropic spaces among 2,825 subspaces. Geometric equality is attainable. [Simultaneous restrictions](../mathematics/boolean-sat/quadratic-sharing.md#why-two-cubic-columns-need-nine-ands) prove the exact ordered minimum nine on twelve pins in Lean. The replay compares 64 indexed extension cases and both radical calculations on all 81 slices of a counterexample grid. The exact unrestricted 24-pin cost remains between 16 and 18.
+
+[Three ANDs per column](../mathematics/boolean-sat/quadratic-sharing.md#can-nonlinear-sharing-beat-three-ands-per-column) · [Lean proof map](../../lean/statements/boolean-sat.md#the-exact-column-price) · Run `python3 -B docs/mathematics/boolean-sat/pencil-check.py` for [binary controls](../mathematics/boolean-sat/pencil-check.py). Replay 4,096 and 65,536 rows of the three- and four-column witnesses, 20,160 dependent row lists and all 67 subspaces on four bits. Lean gives the lower bound for every ordered realization.
+
+[Pair controls](../mathematics/boolean-sat/quadratic-sharing.md#when-can-a-pair-save-a-product) check block sums, complements, a strict perimeter bound and the [hyperplane obstruction](../mathematics/boolean-sat/pair-check.py).
 
 ## Further checks on working results
 
@@ -45,16 +93,6 @@ Run these independent exact controls from the repository root. Follow each state
 [Filtered changes](../mathematics/incidence/observer-sharing.md#which-local-observers-can-share-one-program) · Run `python3 docs/mathematics/incidence/observer-sharing.py` for the [rank and parity controls](../mathematics/incidence/observer-sharing.py). [Proof boundaries](../../lean/statements/incidence.md#filtered-observer-changes) distinguish the Lean budget tests from the orthogonality certificate and its paper extension.
 
 [Observer changes](../mathematics/incidence/observer-sharing.md#what-does-changing-the-observer-cost) · Run `python3 docs/mathematics/incidence/observer-check.py`. The [exact controls](../mathematics/incidence/observer-check.py) check 125 symmetric normal differences on a two-dimensional source and four power chains, including tangent noise and collisions. The [proof map](../../lean/statements/incidence.md#changing-the-observer) separates finite controls from all-program and all-estimator bounds.
-
-### Boolean costs
-
-[Cubic pencils](../mathematics/boolean-sat/quadratic-sharing.md#how-much-does-a-cubic-pencil-cost) · [Lean proof map](../../lean/statements/boolean-sat.md#cubic-pencils-on-binary-pins) · Run `python3 -B docs/mathematics/boolean-sat/cubic-check.py` for [block and geometry checks](../mathematics/boolean-sat/cubic-check.py). Test all 64 single and 4,096 paired inputs, then classify the common isotropic spaces among 2,825 subspaces. Geometric equality is attainable. [Simultaneous restrictions](../mathematics/boolean-sat/quadratic-sharing.md#why-two-cubic-columns-need-nine-ands) prove the exact ordered minimum nine on twelve pins in Lean. The replay compares 64 indexed extension cases and both radical calculations on all 81 slices of a counterexample grid. The exact unrestricted 24-pin cost remains between 16 and 18.
-
-[Three ANDs per column](../mathematics/boolean-sat/quadratic-sharing.md#can-nonlinear-sharing-beat-three-ands-per-column) · [Lean proof map](../../lean/statements/boolean-sat.md#the-exact-column-price) · Run `python3 -B docs/mathematics/boolean-sat/pencil-check.py` for [binary controls](../mathematics/boolean-sat/pencil-check.py). Replay 4,096 and 65,536 rows of the three- and four-column witnesses, 20,160 dependent row lists and all 67 subspaces on four bits. Lean gives the lower bound for every ordered realization.
-
-[Pair controls](../mathematics/boolean-sat/quadratic-sharing.md#when-can-a-pair-save-a-product) check block sums, complements, a strict perimeter bound and the [hyperplane obstruction](../mathematics/boolean-sat/pair-check.py).
-
-[Circuit replay](../mathematics/boolean-sat/quadratic-sharing.md#do-quadratic-outputs-always-admit-an-optimal-one-layer-circuit) checks two explicit shared circuits on all 64 rows with [circuit-check.py](../mathematics/boolean-sat/circuit-check.py). Lean supplies the lower bounds. The same replay [distinguishes the Obuchi transcription](../mathematics/boolean-sat/quadratic-sharing.md#comparing-the-two-examples) by rank counts. For the checked result use `import CRT.Boolean.Quadratic.CircuitGap` and inspect `Incidence.BooleanQuadratic.XAG.circuit_gap` in the [statement reference](../../lean/statements/boolean-sat.md).
 
 ### Further incidence controls
 
@@ -95,31 +133,6 @@ Run these independent exact controls from the repository root. Follow each state
 [Six-point observation comparison](../mathematics/incidence/probe-recovery.md#choosing-six-measurements-by-character) · Run `python docs/mathematics/incidence/cubic-check.py` for independent integer minors. [Issue #393](https://github.com/barriecooper/computational-representation-theory/issues/393) records the corrected prediction and verification checkpoints.
 
 [Relative Hodge comparison](2026-12-17-relative-hodge.md) records the restriction, deformation and transfer checkpoints for #322.
-
-## Find the evidence
-
-- [Signed rows of ordered substitutions](2026-12-17-port-rows.md) records the tree criterion, shared-pair separation and recovered probe comparison.
-
-- [Counting summands](2026-12-17-summands.md) traces the composition rank, actual diamond comparison and ordered repair theorem.
-
-- [#386](https://github.com/barriecooper/computational-representation-theory/issues/386) checks the [tied scalar](../mathematics/incidence/common-sections.md#the-tied-scalar) and [diagonal comparison](../mathematics/boolean-sat/quadratic-sharing.md#which-discrepancies-occur-on-the-diagonal) in Lean. The shear, inconsistent triple and independent axes delimit the quantifiers.
-- [Common sections](../mathematics/incidence/common-sections.md) compares the [prediction](https://github.com/barriecooper/computational-representation-theory/issues/320#issuecomment-7785998939) with [checked results](../../lean/statements/incidence.md#common-sections) on free and tied gains before and after elimination. The presented-algebra classification is a paper argument.
-
-- [Interface defects and analytic transfer](2026-12-16-interface-defect.md) traces exactness, symmetry and weighted repair to the checked comparisons.
-
-- [Forest jets and replay](2026-12-16-forest-jets.md) records the two-product classification, simulation certificates and measured shortest-plan search.
-
-- [Semantic descent and replay](2026-12-16-semantic-descent.md) records the checked comparisons and their scope.
-
-- [Operand incidence](../mathematics/incidence/operand-incidence.md) covers checked renaming, forest descent, schedule optimization, graph compression and residual tangents. [Schedule measurements](operand-schedules.md) give a reproducible interpreter probe.
-
-- [Chronological defect](../mathematics/boolean-sat/chronological-defect.md) separates the Lean budget and feedback theorems, paper cubic and quartic reductions, and targeted controls including a [chronological obstruction to a common anchor](../mathematics/boolean-sat/chronological-defect.md#a-chronological-obstruction-to-the-local-criterion).
-
-- [Observer documentation pilot](2026-12-14-observer-docs.md) compares generated reference with manually maintained statements.
-- **Product programs and modules** — [sequential weights](#sequential-weights-and-derived-specialization), [sharp height](#sharp-sequential-height-and-finite-jets), [regular pencils](#regular-pencils-and-sharp-approximation), [intrinsic jets](#intrinsic-jets-and-optimal-programs) and [generated algebras and reflection](#generated-algebras-and-lift-reflection).
-- **Local solutions** — [analytic cost](#connected-intrinsic-circuit-gap), [overlap](#higher-overlap-descent-and-cycle-repair), [penalties](#hodge-elimination-and-penalty-relations), [feedback](#feedback-and-finite-dynamics) and [dispatch](#computational-atlases-and-charged-dispatch).
-- **Execution** — [Boolean interfaces](#bounded-interface-sat-and-semantic-summaries), [observer erasure](#observer-directed-erasure) and [machine foundations](#machine-foundation-assessment).
-- **Scope and history** — [claim dependencies](#claim-dependencies), [conditional results](#conditional-and-exploratory-material), [source provenance](../contributing/source-provenance.md) and [moved pages](#documentation-path-migration).
 
 ## Arbitrary node recovery
 
@@ -346,145 +359,6 @@ Issue #225 uses the actual quotient and expanded presentations for the Boolean c
 
 [Activated continuation](https://github.com/barriecooper/computational-representation-theory/issues/225#issuecomment-7600595187)
 
-## Cold-reader check for the mathematical introduction
-
-For Issue #220, a fresh agent read the draft that became PR #221's initial head `582d379`. It received only the root README path and questions. It was told to follow reader-facing links and skip issue discussions, repository history, notebooks and prepared answers. The questions asked it to reconstruct the central problem, connect the examples, distinguish the circuit and cost models, separate established and open claims, find a reusable theorem and its evidence, and suggest a next question.
-
-The reader wrote, “The central question is what gets lost when a computation is identified with its output.” It distinguished the winding obstruction for one logarithm witness from the checked exclusion of every two-gate circuit in the stated class. It reached `Pushout.assignmentEquiv` through the gluing example and found the exact-head receipt for the connected circuit gap through the topic page. It asked whether the path relations induced on an interface can characterize acyclic gluing and identified the existing two-arrow counterexample.
-
-The reader found no broken links on the routes it tried. It flagged the unstated one-leg injectivity condition, the missing definition of permitted coefficient slots, the distinction between stored and output-reachable gates, the scope of the complex-analytic path argument and the abrupt use of “exceptional quotient” and “sink column.” The initial PR addressed those points and added a direct link to the gap evidence. Review then prompted a two-register transfer calculation, a diagram and a fuller explanation of the Diamond relation, and a clearer bridge from Boolean summaries to observer erasure.
-
-The revised text was checked against the mathematical notes, links and formula renderer. The independent reader saw the earlier draft. That review did not test comprehension of the revision. [Introduction](../mathematics/introduction.md) · [PR discussion](https://github.com/barriecooper/computational-representation-theory/pull/221)
-
-## Integrated verification baseline
-
-The [accepted PR #204 head](https://github.com/barriecooper/computational-representation-theory/commit/df983d80929cb4a3db198569dc82307da8c86933), integrated in [main revision d4983caa](https://github.com/barriecooper/computational-representation-theory/commit/d4983caa537846819ef8a4218e498a5d65a1324e), includes the five mathematical topics indexed here. Its [Lean verification run](https://github.com/barriecooper/computational-representation-theory/actions/runs/48007990558) is a receipt for that exact PR head. Use the topical records for individual claims and the [Lean guide](../../lean/README.md#use-a-module-from-another-lean-project) for same-pin downstream use.
-
-## Compact affine boundary summaries
-
-Issue #163 checks dense affine elimination with lifting, quadratic summary bounds and a matched witness-fiber comparison. [Calibration, controls and literature](../mathematics/boolean-sat/affine-row-calibration.md)
-
-Issue #161 checks least-slot canonicality, the exact relation count and fixed-length bit bounds, and the strict inclusion into affine relations. [Statements and controls](../mathematics/boolean-sat/affine-summary-classification.md)
-
-Issue #159 checks executable construction, membership, witness reconstruction, projection and composition for the boundary restrictions of binary graph difference solutions. The compact root-and-offset bit format has a checked exact length and round trip. [Statements, counts and controls](../mathematics/boolean-sat/affine-boundary-summaries.md)
-
-## Affine interface obstructions
-
-Issue #157 identifies the actual affine polynomial Jacobian with the graph coboundary. The glued residual class is the negative of the interface connecting class. Two simultaneously scaled edge rows give a checked rank drop at zero and a parameter-torsion class over the base ring. [Statements, controls and specialization scope](../mathematics/transformations/affine-jacobian-comparison.md)
-
-Issue #154 checks the affine graph constraint model, its vertices-only incidence pushout, and the choice-independent mismatch class. The interface quotient is linearly isomorphic to the global classes that restrict to zero on both pieces. The parallel-edge and path checks compute compatibility on the stated control shapes. [Theorems and controls](../mathematics/incidence/affine-interface.md)
-
-## Machine foundation assessment
-
-The external comparison entries below describe the trials at their recorded pins. For the library in the standard build see [native Post](../mathematics/execution/native-post/README.md#what-is-checked) and the [encoded request](../mathematics/execution/native-post/README.md#encoded-request-continuation).
-
-Issue #151 certifies the canonical input round trip, encoded reduction and actual output length bound. The observed reduction agrees with the accepted decoder and generator, and its total word/record charge is polynomial for every input stream. Native Post is included in the standard Lake build and coverage-checked axiom audit. Bit-machine simulation, symbolic uniformity and the observer proofs are deferred under the strategic pause. [Encoded reduction](../mathematics/execution/native-post/encoded-requests.md) · [Construction-cost evidence](../mathematics/execution/native-post/construction-cost.md)
-
-Issue #154 checks an executable shared-prefix join, its vertex and occurrence pushout comparison, the assignment pullback and exact stored-cost discounts. [Shared-prefix evidence and controls](../mathematics/execution/native-post/shared-prefix.md)
-
-Issue #149 checks a shared native Post layer against the existing interpreter and composes it to a legal-acceptance theorem for the actual fixed CNF and encoded bitstring. The experiment records matching controls, checked representation bounds and the remaining encoded-input and charged-construction goals. [Native construction and verification](../mathematics/execution/native-post/README.md)
-
-Issue #147 compares a native bounded Post layer, selective Frontier reuse and continued development of the accepted executable Frontier representation. The recommendation is a native first layer for researcher approval, with the accepted semantics and numbering results retained as reference evidence. [Architecture assessment](../research/machine-to-circuit-architecture.md)
-
-The concrete generator now has a checked SAT theorem on its output bitstring. Arbitrary numbering preserves the named tableau features, including halted blocks, and the exact wire count. The proof validates the actual operand order and the emitted formula bounds. [Validation and reproduction](../research/machine-foundation-validation.md#numbering-invariance-and-concrete-generator)
-
-The Issue #143 continuation checks the actual Frontier gate list and output through a parameterized executable enumerator at Frontier's numbering. A separate computable numbering has checked action lookup, completed attribute-fold invariance and a control showing why pointwise wire equality cannot be assumed. The encoded SAT interpretation now recovers the declared wire count from the bitstring. [Validation and reproduction](../research/machine-foundation-validation.md#explicit-numbering-checkpoint)
-
-Issue #143 adds actual fixed-input clauses, certified decoding of the ordered clauses emitted by the bit writer, and polynomial per-length size bounds. Its executable gate-code conversion rejects malformed arities, references and output indices. A finite indexed table decodes to the same compiled transitions. At the PR #144 checkpoint the link from those transitions to effective tableau gate enumeration was open. [Validation and reproduction](../research/machine-foundation-validation.md#effective-representation-checkpoint)
-
-Issue #141 composes the actual transported tableau with local Tseitin CNF. Fixed-input agreement gives existence and uniqueness on the declared wires exactly for bounded legal acceptance. The emitted formula alone characterizes acceptance of some input of the specified length. The audit also covers closed polynomial clause and literal bounds and the specified framing arithmetic. [Validation and reproduction](../research/machine-foundation-validation.md#local-tseitin-composition)
-
-Issue #139 transports well-formed Frontier gate lists and the actual writable machine tableau to the local ordered Boolean circuit. The same wire numbering preserves all rows and ordered operand occurrences, and the checked correspondence identifies the selected local output with bounded legal acceptance. [Validation and reproduction](../research/machine-foundation-validation.md#ordered-tableau-circuit-transport)
-
-The researcher accepted PR #138 for Issue #137, which checks writable bidirectional transport for all Boolean-coded bounded TM0 tables. The isolated experiment checks real input copying and rewinding, one action per legal Post microstep, the first halted horizon and the actual tableau acceptance wire. [Validation and reproduction](../research/machine-foundation-validation.md#writable-bidirectional-transport)
-
-The researcher accepted PR #136 for Issue #135, which checks one external step per legal right-moving Post microstep and exact acceptance at the padded Frontier tableau horizon for arbitrary Boolean input and local fuel. The isolated audit covers the transport, the tableau root, finite acceptance and cutoff controls, and a live machine whose tableau output is true. [Validation and reproduction](../research/machine-foundation-validation.md#restricted-multitape-transport)
-
-Issue #131 checks a concrete same-pin CSLib single-tape to local TM0 transport, including the exact and insufficient fuel boundaries and both terminal outcomes. Both legacy tableau satisfiability equivalences passed a same-pin axiom audit. In the follow-up, standard Lake cache restoration let the project-pin Frontier build reach a concrete CSLib probability prerequisite failure. The subsequent disposable one-lemma trial built Frontier’s `Tableau.Correct` and audited `evalOutput_gates` at the project pin with the three allowed axioms. Adjacent CNF roots and effective generation remain unaudited. [Validation and reproduction](../research/machine-foundation-validation.md) · [Issue #131](https://github.com/barriecooper/computational-representation-theory/issues/131)
-
-Issue #127 adds a finite table over pinned Mathlib TM0, bounded legal acceptance, certified observer selection and absolute tape-window invariance. The operational tariff separates transition, probe and instrumentation work. [Pilot evidence](../mathematics/execution/bounded-tm0.md) · [Issue #127](https://github.com/barriecooper/computational-representation-theory/issues/127)
-
-Issue #125 recommends a bounded observer adapter over pinned Mathlib TM0 and a review of CSLib/Frontier for later tableau transport. The pinned Mathlib executable smoke check passed. External Cook–Levin and uniform generation declarations have source evidence, with compatibility and transitive trust checks pending any adoption. Researcher approval precedes implementation. [Assessment](../research/machine-foundation-assessment.md) · [Issue #125](https://github.com/barriecooper/computational-representation-theory/issues/125)
-
-## Claim dependencies
-
-Certified theorems are recorded at their reviewed Lean scope and exact-head verification. Certified implications retain their named external premises. Those premises need independent justification. Paper arguments and partial formalisation are research evidence, with outstanding certification obligations recorded explicitly. [Researcher decision](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7438104768)
-
-The [thematic statement references](../../lean/README.md) are the current declaration map. The sections below retain reviews, sources and the scope of individual investigations. The [earlier claim table](https://github.com/barriecooper/computational-representation-theory/blob/1bf2363a34ed8c1101c9b4eb9e980af6cf5ccfff/docs/evidence.md#claim-dependencies) preserves the original detailed dependency comparisons, including upstream pointed lifts, arithmetic fragments and prose status at that checkpoint.
-
-## Observer-directed erasure
-
-Issue #123 supplies a checked comparison between a shared staged execution and a runner derived from finite support. The costed interpreter recovers the compiled single and product results with source-level tariffs tied to the emission branches, including zero instrumentation for empty support. Native controls and extraction limits are recorded with the theorem map. [Issue #123 evidence](../mathematics/execution/event-erasure.md)
-
-## Certified external results
-
-The earlier EML repositories require separate access. The source notes below describe the external results used in the mathematical arguments and distinguish them from proofs in this library.
-
-[EML theory PR #58](https://github.com/barriecooper/eml-theory/pull/58) consolidates previously certified results and reports a successful Lean build and transitive axiom audit. See the pinned [complexity bridge](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/docs/complexity-bridges.md), [pointed germ results](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/docs/pointed-germs.md) and [analytic jet results](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/docs/analytic-jets.md) for scope and hypotheses. The evidence here is the upstream verification record.
-
-## Conditional and exploratory material
-
-- [EML theory #24](https://github.com/barriecooper/eml-theory/issues/24) tracks independent verification and adaptation of external arithmetic complexity results. The permanent lower-bound transfer has an external hypothesis whose verification remains blocked.
-- [EML theory #39](https://github.com/barriecooper/eml-theory/issues/39) records exploratory representation and deformation directions. The quiver classification comparison is an analogy.
-- The [original EML project](https://github.com/barriecooper/eml-project) is a source of earlier work on witness fibres, congruence certificates, syzygies and bounded rewrite searches. Check the specific result and hypotheses before using it.
-- The [programme](../research/programme.md#complexity-bridges-and-literature) records broader literature leads outside the focused audit below. Its proposed constructions and questions record candidates for future proof, counterexample or reformulation. A project proof should identify its hypotheses and evidence, with unformalised arguments distinguished from formal verification.
-
-## Acknowledgements
-
-This work was supported in part by a grant of access to OpenAI models through the ChatGPT for Academic Researchers program.
-
-## Methodology and template provenance
-
-The [AI-assisted formalisation study](https://github.com/barriecooper/ai-assisted-formalisation-study) is retained for methodology, including its [methodology notebook commission](https://github.com/barriecooper/ai-assisted-formalisation-study/issues/5), and for the migration history recorded in the [research notebook](../research/notebook/2026-12-01.md).
-
-The project’s [initial commit](https://github.com/barriecooper/computational-representation-theory/commit/955b69a2d2f36465c24d5f50e2fa641c1581fada) and the [AI math formalisation template revision `32dedb79c7c9388ee28f90f188caa11dec7fe4a9`](https://github.com/barriecooper/ai-math-formalisation-template/tree/32dedb79c7c9388ee28f90f188caa11dec7fe4a9) share tree `532144299f9c52ee4af5b6d0b7748e00026fdc8f`. The [public upstream template](https://github.com/barriecooper/ai-math-formalisation-template) supplied the original methodology and workflow materials. The inherited generic guides were retired in Issue #129. The repository retains the adapted Issue and PR templates and records operative project policy in [AGENTS.md](../../AGENTS.md). The pinned tree contains no licence or notice file. Publication and licence selection require researcher approval.
-
-## Foundational literature audit
-
-The following sources were read for the scope of the [foundational note](../mathematics/incidence/presentations-and-gluing.md).
-
-- Brendan Fong, *Decorated Cospans*, arXiv v3, §3 and the graph example in §5. The construction puts a decoration on a cospan apex and composes by pushout with a lax monoidal rule for the decorations. Here the ordered incidence structure is already in the apex, and a fixed model evaluates the whole presentation. [Author preprint](https://arxiv.org/pdf/1502.00872v3)
-- John C. Baez and Kenny Courser, *Structured Cospans*, arXiv v3, §2 and §5 (open graphs). Their diagrams have boundary objects inserted by a functor and compose by pushout. The discrete-vertex boundary embedding in this note is an instance of that setup. Applying the contravariant representation functor gives the corresponding pullback composition of spans. The occurrence-count identity is a separate componentwise calculation in the chosen syntax. [Author preprint](https://arxiv.org/pdf/1911.04630v3)
-- Víctor Dalmau, Phokion G. Kolaitis and Moshe Y. Vardi, *Constraint Satisfaction, Bounded Treewidth, and Finite-Variable Logics* (CP 2002), §§1–3. They formulate CSP as existence of a relational homomorphism and study bounded treewidth through finite-variable logic and Datalog. The set-valued representation in this note recovers homomorphisms for ordinary relations, with separate occurrence records retained for cost. The note's bag recurrence is the direct bounded-primal-width comparison with a supplied decomposition. [Author-hosted paper](https://www.cs.rice.edu/~vardi/papers/cp02.pdf)
-- *The Stacks Project*, Categories §4.14, gives the Hom characterisations of limits and colimits and their determination by Yoneda. The generalised-assignment proof uses these universal properties to establish the finite-colimit comparison, including the span pullback, for the incidence diagrams here. [Limits and colimits](https://stacks.math.columbia.edu/tag/002D)
-
-## Folding and term graphs
-
-The upstream binary, single-output
-[`DAG.unfoldAt`, `DAG.fold_unfoldAt` and `DAG.occurrenceTags_unfoldAt`](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/lean/Formalisation/Circuit.lean)
-and [`DAG.evalPointed_unfold`](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/lean/Formalisation/PointedEvaluation.lean)
-provide tree and semantic comparisons. These pinned sources require access to the earlier EML repository.
-
-- The upstream pointed EML result `DAG.evalPointed_unfold` compares optional output germs for a finite binary DAG at its designated output. The variable and constant germs share a base point, and each tree copy uses its source vertex's prescribed lift. `DAG.evalPointed_unfoldAt_of_compatibleGerms` gives the compatible state entry at each reachable vertex, and `DAG.pointedRegular_iff_unfold_defined` preserves definedness at the output. For a particular EML circuit, `sharingTree_attains_new_germ` certifies that independently lifted copies can attain an output germ excluded by shared lifts. These results concern pointed germ evaluation and the reachable cone. The equaliser of incidence representations and its section consequence are the unformalised proofs in this repository. [Pinned upstream proof summary](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/docs/pointed-germs.md#pointed-eml)
-- Grabmayer and Rochel, *Term Graph Representations for Cyclic Lambda-Terms*, §2, define rooted term graphs by labels and ordered successor lists, with homomorphisms preserving the root, labels and successors. The source map for a single-output unfolding has the corresponding successor-preservation property when gates are encoded as labelled vertices. Here the incidence syntax also keeps explicit boundaries and occurrence witnesses, and coherence is tested in a chosen semantic model. Canonical sharing and bisimulation collapse are outside the present argument. [Author preprint](https://arxiv.org/pdf/1308.1034v3)
-
-## Quantitative sources
-
-- Chen, Kayal and Wigderson, *Partial Derivatives in Arithmetic Complexity and Beyond*, §1.2 and Example 1.2, give the formal-degree rules and the repeated-squaring example in an edge-count model. The [quantitative note](../mathematics/incidence/quantitative-composition.md) gives the exact binary operation-count version and counts variable occurrences in formulas directly. [Author-hosted survey](https://www.math.ias.edu/~avi/PUBLICATIONS/MYPAPERS/CKW11/CKW11.pdf)
-- Brent, *The Parallel Evaluation of General Arithmetic Expressions*, §2, counts terminal parse-tree nodes, explicitly assigning distinct symbols to repeated occurrences for the count. His results concern parallel evaluation time and allow division in part of the paper. Here the lower bound is on formula size for division-free formal polynomial computation. [Author-hosted paper](https://maths-people.anu.edu.au/~brent/pd/rpb022.pdf)
-- The Stacks Project, Sheaves §6.29, computes a colimit of sheaves by sheafifying the presheaf colimit and records that sheafification preserves colimits. The note applies this to nested observable subpresheaves and identifies their sections using local witnesses. [Limits and colimits of sheaves](https://stacks.math.columbia.edu/tag/009E)
-- The polynomial examples use the polynomial identity principle and, on connected open subsets of the complex plane, the holomorphic identity theorem. The strict gaps in the note are for the stated disconnected domains and total polynomial gate class. [Identity theorem lecture notes](https://people.math.osu.edu/gautam.42/Previous-Teaching/CA/Notes/Lecture10.pdf)
-
-## Deformation sources
-
-- The Stacks Project describes conormal sheaves of immersions and the associated exact sequences of differentials. This is the algebro-geometric background for the linearisation. The equation-by-equation Jacobian calculation in the [deformation note](../mathematics/incidence/deformation-and-obstruction.md) concerns a chosen analytic or polynomial system and its first-order lifts. [Conormal sheaf](https://stacks.math.columbia.edu/tag/01R1) · [Exact sequences of differentials and conormal sheaves](https://stacks.math.columbia.edu/tag/06BB)
-- Hatcher, *Algebraic Topology*, §1.3, Proposition 1.33, gives the covering-space lifting criterion for path-connected, locally path-connected domains. The subgroups for squaring and exponential give the winding criteria, and holomorphic local inverses give the analytic lifts. [Author's text](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf#page=70)
-- Chevalley's theorem gives constructibility for the images of the finite-type coefficient maps used here. The dimension estimate follows from the coordinate rings of the fixed-topology closures. [Chevalley's theorem](https://stacks.math.columbia.edu/tag/054K)
-- The normalised EML calculation develops the candidate family recorded in [EML theory #39](https://github.com/barriecooper/eml-theory/issues/39). Its fixed-syntax specialisation and the connected-domain gate lower bound are unformalised arguments in this repository. The [pinned upstream notes](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/docs/pointed-germs.md#pointed-eml) cover pointed evaluation with prescribed lifts and provide background for the regular EML comparison.
-
-## Checkpoint sources
-
-- The Hilbert basis theorem supplies stabilisation of the derivative ideals. Gabrielov, *Multiplicity of a Zero of an Analytic Function on a Trajectory of a Vector Field*, Theorems 2–3, studies multiplicity by iterated derivatives and gives quantitative estimates for polynomial fields. The checkpoint applies the elementary stabilisation argument to a circuit-derived vector field. It does not use Gabrielov's numerical estimate or make a novelty claim. [Hilbert basis theorem](https://stacks.math.columbia.edu/tag/00FN) · [Author preprint](https://arxiv.org/pdf/math/9702229)
-- The normalised parameter jet computation uses the elementary exponential and logarithm series. The [source audit for formalisation](../research/formalisation-readiness.md#source-audit-and-dependency-direction) identifies the exact upstream declaration and library revisions checked and their scope. Broader analytic-algebraic complexity and effective multiplicity literature await review.
-
-## Maximal MEL power domains
-
-Issue #173 checks the following unconditional results for the full stored-gate class. For powers of degree greater than four, exact two-gate cost on a connected punctured open is equivalent to a coordinate log. The principal slit is maximal at this budget. Lean also checks two explicit incomparable rotated slits, agreement of the actual fixed circuit assignments on the right half-plane, disagreement of the internal log wire at $-1$, and directed unions with the same connected seed and normalized branches. A centered circle obstructs a coordinate log, giving exact cost three for $z^8$ on connected punctured opens that contain one. The paper note treats the stronger gate-shape claim, general cut and covering-space descriptions, shifted annulus obstruction and transfer from domains with arbitrarily large circles. The checked annulus control has an actual three-gate assignment with a log wire that cannot extend to the whole plane. The exterior extension and cost equality remain paper arguments without an independence premise. Its general arithmetic and iterated-squaring conclusions use the existing explicit independence premise. [Research note](../mathematics/eml/maximal-mel-domains.md) · [Lean statement index](../../lean/statements/incidence.md#maximal-mel-power-domains)
-
-The three-gate continuation checks unconditional same-circuit extension for polynomial readouts on every connected punctured open without a coordinate log. It certifies the degree-eight bound and arithmetic extraction there under the original univariate independence premise. The associated cost of $z^{16}$ is either two on log domains or four on log-free domains under that premise. A checked four-gate polynomial-readout assignment on a connected annulus fails same-circuit extension. [Rigidity and sharpness](../mathematics/eml/maximal-mel-domains.md#three-gate-rigidity-and-a-four-gate-obstruction)
-
-For the shifted powers $(z-a)^m$ with $a=2\pi i$, Lean checks the four-gate annulus family with zero reachable multiplications and an unconditional failure of same-assignment extension and zero-product arithmetic extraction for nonlinear readouts. Under the existing premise, annulus cost is exactly four above degree eight. At $m=2^n$ the punctured-plane cost lies between $n$ and $n+2$, yielding an unbounded additive gap. The finite upper construction is unconditional. [Shifted-power evidence](../mathematics/eml/maximal-mel-domains.md#shifted-powers-give-an-unbounded-annulus-to-global-cost-gap)
-
 ## Witness coefficient tangents
 
 Issue #188 checks dual-number evaluation of actual indexed product blocks, the coefficient differential and quotient lift criterion, exact one-product images, polynomial parameter lifts, and the two-product minimum-cost distinction. It also checks the commuting square and residual transport for selection or repetition of readouts. The linked note records the paper and checked scope and provides literature calibration. [Mathematical evidence](../mathematics/incidence/witness-coefficient-tangents.md) · [Statement index](../../lean/statements/incidence.md#witness-coefficient-tangents) · [Commission](https://github.com/barriecooper/computational-representation-theory/issues/188)
@@ -528,233 +402,6 @@ Lean checks a shared composition budget of `k+t` for a supplied coordinate block
 ## Projective product cancellation
 
 The joint product program gives exact costs of `r` for `(H Xᵢ)` with nonzero homogeneous linear `H` and zero for `(Xᵢ)`. The checked cancellation theorem constructs a division-free shared program of at most `(t+d+q) * ((d+1)*(d+2)/2)` products from a joint divisor and numerator program and quotients of degree at most `d`. The sharper homogeneous count, chart transition comparison and residual base point on the projective plane are paper arguments. [Evidence and scope](../mathematics/incidence/projective-product-cancellation.md) · [Statements](../../lean/statements/incidence.md#projective-product-programs)
-
-## Multivariate MEL arithmetic extraction
-
-Issue #170 checks the existence of a shared multivariate affine-form product program under the explicit univariate independence premise. Lean also checks the multivariate implication, unconditional extension of the given reachable torus assignment, the degree transfer and the dense program tariff formulas. The ordinary binary expansion and homogeneous consequences are paper results. [Theorem and exact cost model](../mathematics/eml/multivariate-mel-arithmetic.md) · [Lean statements](../../lean/statements/incidence.md#multivariate-mel-independence-and-extension)
-
-## Global MEL arithmetic extraction
-
-Issue #168 uses the classical normalized coefficient augmentation to extract a shared product-of-affine-forms program from an actual polynomial MEL witness. Lean checks the instruction bound under the explicit independence premise and separates the ordinary arithmetic allowance from nonuniform coefficient choice. [Proof and evidence](../mathematics/eml/global-mel-arithmetic-extraction.md)
-
-## Global MEL degree filtration
-
-Issue #165 applies polynomial-coefficient exponential independence to the span of earlier entire wire values in the actual ranked MEL class. The follow-up Lean proof checks the degree bound and global iterated-squaring minima with independence as an explicit premise. It checks branch extension and local costs unconditionally. PR #111 remains the unconditional finite global case. The external input is the one-variable polynomial-coefficient form stated by Eremenko and Rubel on p. 2402. Henson, Rubel and Singer, Theorem 1.1, give its normalized finite-sum normal form. [Proof and premise ledger](../mathematics/eml/global-mel-degree-filtration.md) · [Independence statement](https://www.math.purdue.edu/~eremenko/dvi/rubel.pdf#page=2) · [Normal form](https://singer.math.ncsu.edu/papers/Henson_Rubel_Singer.pdf#page=3)
-
-## Effective multiplicity sources
-
-- Gabrielov, *Multiplicity of a Zero of an Analytic Function on a Trajectory of a Vector Field*, Theorem 3 and equation (7), bounds the finite order of a polynomial restricted to a trajectory through a nonsingular point of a polynomial vector field over the complex numbers. The degree parameter for the polynomial is at least the ambient dimension minus one. [Author preprint](https://arxiv.org/pdf/math/9702229)
-- Binyamini, *Multiplicity Estimates: A Morse-theoretic Approach*, §1.2.2 and Corollary 1, equations (3)–(4), places Gabrielov's estimate alongside the refined degree-based bound for finite multiplicity at a nonsingular point. The [effective multiplicity note](../mathematics/eml/effective-multiplicity-and-eml.md#explicit-bounds) instantiates both estimates with the circuit-derived coordinate counts, using the refined estimate for its table. These bounds do not require an effective encoding of the complex initial point. [Author preprint, v2](https://arxiv.org/pdf/1406.1858v2)
-- The pinned EML arithmetic compiler checks its output germ, definedness at all stored vertices and exact gate count. The local power construction in this repository uses its one-multiplication case at specified input germs. The surrounding log construction, substitution, passage to a common open neighbourhood and new global bounds are unformalised project arguments. [Pinned compiler source](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/lean/Formalisation/PointedArithmeticCompiler.lean)
-
-## Global EML sources
-
-- Brownawell, *The Algebraic Independence of Certain Exponential Functions*, Theorem 1 and the discussion on pp. 968–969, give the finite-order coefficient version of exponential independence. At order zero this includes polynomial coefficients and implies the one-variable statement for entire exponents distinct modulo constants. The introduction attributes the polynomial-coefficient form to Narasimhan. The circuit proof uses that form, including the constant exponent zero. [Primary source](https://doi.org/10.4153/CJM-1976-094-9)
-- Liao and Ye, *On Solutions to Nonhomogeneous Algebraic Differential Equations and Their Application*, Lemma 2.2, state the corresponding Borel lemma with entire coefficients and a degree threshold for exponent differences. At threshold zero it gives the same comparison of polynomial coefficients in the proof. [Published article](https://doi.org/10.1017/S1446788714000305)
-- The pinned EML notes record the cost-one period family and the pointed constant elimination procedure. The subtraction source supplies a 16-gate pointed difference gadget. In the project construction it operates on closed constant inputs, so its reachable pointed values give a global constant witness. The exact integer and global polynomial arguments are project proofs. [Pinned scalar notes](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/docs/pointed-germs.md#eliminating-scalar-labels) · [Pinned subtraction source](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/lean/Formalisation/PointedSubtraction.lean)
-
-## Recursion and branch sources
-
-- Brownawell's primary paper, pp. 968–969 and Theorem 1 at order zero, states exponential independence over polynomial coefficients for exponents distinct modulo constants, including in several variables. The [global recursion note](../mathematics/eml/global-eml-recursion-and-branch-cost.md) also gives an affine-line reduction to the one-variable case and checks entire extension independently of the theorem. [Primary source](https://doi.org/10.4153/CJM-1976-094-9)
-- The pinned scalar notes identify the intrinsic constant-one field, record the lift choice for the cost-one period family and distinguish scalar construction from encoding. The pinned subtraction proof specifies the reachable lift values used to check the index payload of the closed integer gadget. The classification, the principal integer family and the finite-alphabet count in this repository are unformalised. [Pinned scalar notes](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/docs/pointed-germs.md#intrinsic-constant-one-scalars) · [Pinned subtraction source](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/lean/Formalisation/PointedSubtraction.lean)
-
-## Principal power sources
-
-- The pinned EML multiplication implementation selects which input to shift using its base value, and stores all three subtraction corrections. The subtraction source tests the minuend for zero and uses an exceptional shift before its chosen log. These definitions locate the right-operand zero for the pinned circuit. The new uniform-disk construction has a separate unformalised proof. [Pinned multiplication](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/lean/Formalisation/PointedMultiplication.lean) · [Pinned arithmetic gadgets](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/lean/Formalisation/PointedArithmeticGadgets.lean)
-- The finite global comparison uses Binyamini’s nonsingular complex trajectory bound with finite multiplicity, as instantiated in the [effective multiplicity note](../mathematics/eml/effective-multiplicity-and-eml.md#explicit-bounds). The infinite direct EML comparison uses Brownawell’s exponential independence with polynomial coefficients, as applied in the [global obstruction](../mathematics/eml/global-eml-and-integer-exponents.md#global-polynomial-obstruction). Neither result is a bit-complexity bound for evaluation.
-
-## Bounded strip and local multiplicity sources
-
-- Binyamini’s *Multiplicity Estimates: A Morse-theoretic Approach*, Corollary 1, bounds finite order on a nonsingular complex polynomial trajectory, with polynomial degree parameter at least the ambient dimension minus one. The [bounded-strip note](../mathematics/eml/bounded-strip-polynomials.md#local-multiplicity-bound-at-zero) uses the same degree and dimension bounds as the global multiplicity calculation, but applies them to a trajectory germ at zero. Each reciprocal coordinate is defined locally by nonvanishing of the right operand. [Primary preprint, v2](https://arxiv.org/pdf/1406.1858v2)
-
-## Regular implicit differential presentations
-
-- The researcher accepted the exploratory prose on regular square polynomial systems in [PR #61](https://github.com/barriecooper/computational-representation-theory/pull/61), merged at [477f7f5](https://github.com/barriecooper/computational-representation-theory/commit/477f7f59eca036bcc6bbf9405c8cb5952e4a0cb1). The [accepted note](../mathematics/transformations/regular-implicit-differential-presentations.md) covers local germ correspondence, reciprocal and inverse lifts, and the regular serial gluing case.
-
-- The [SCC block lift](../mathematics/transformations/block-differential-lifts.md) under [Issue #62](https://github.com/barriecooper/computational-representation-theory/issues/62) is reviewed prose covering regular lifts, degree bounds and examples for a specified pairing. [PR #63 exact reviewed head](https://github.com/barriecooper/computational-representation-theory/commit/6be27974544551cc705c1e6d519dbe23fcf5b386) · [Independent review](https://github.com/barriecooper/computational-representation-theory/pull/63#issuecomment-7328512171) · [Accepted merge](https://github.com/barriecooper/computational-representation-theory/commit/608cc566f65f6c0fb00e2c3de83a32cf80dd9ad3)
-- The [admissible coarsening and resource-profile note](../mathematics/transformations/admissible-block-coarsenings.md) under [Issue #64](https://github.com/barriecooper/computational-representation-theory/issues/64) is accepted exploratory prose on acyclic SCC quotients, mixed lift bounds and dimension–degree trade-offs. [PR #65 accepted head](https://github.com/barriecooper/computational-representation-theory/commit/3cb31cdd46c1854fb1388d9c22f68253ed005ec5) · [Independent review](https://github.com/barriecooper/computational-representation-theory/pull/65#issuecomment-7328785009) · [Researcher acceptance](https://github.com/barriecooper/computational-representation-theory/issues/64#issuecomment-7328871472) · [Merge](https://github.com/barriecooper/computational-representation-theory/commit/f9ee8190d61c65ca377718117486f0203e893c46)
-- The [regular deformation and specialization note](../research/regular-deformation-and-specialization.md) covers joint regular germs, raw field specialization and dimension–degree budgets for specified construction families. The researcher accepted the amended prose, with reported symbolic checks not independently rerun. [Issue #66](https://github.com/barriecooper/computational-representation-theory/issues/66) · [PR #67 accepted head](https://github.com/barriecooper/computational-representation-theory/commit/a596d5ac80178f4cd54ecbec3da3486c995e43b4) · [Review 7329221815](https://github.com/barriecooper/computational-representation-theory/pull/67#issuecomment-7329221815) · [Researcher acceptance](https://github.com/barriecooper/computational-representation-theory/issues/66#issuecomment-7329249947) · [Merge](https://github.com/barriecooper/computational-representation-theory/commit/d55915eb002074c4c982096aff9d6caad1bfc856)
-
-- The [singular limits note](../research/singular-limits-and-observables.md) uses continuity of the residual and consistency identities, the classical removable singularity theorem and Cauchy formula, and the affine localization kernel calculation for scheme-theoretic closure. The researcher accepted the reviewed exploratory prose. [PR #69 accepted head](https://github.com/barriecooper/computational-representation-theory/commit/5a293d1a6a528a538cf1401d06aefb4de74babec) · [Independent review](https://github.com/barriecooper/computational-representation-theory/pull/69#issuecomment-7329371654) · [Researcher acceptance](https://github.com/barriecooper/computational-representation-theory/issues/68#issuecomment-7329449375) · [Merge](https://github.com/barriecooper/computational-representation-theory/commit/35714ea95f8ccfee0a98f7d0fdd3104c4d8546c5) [Issue #68](https://github.com/barriecooper/computational-representation-theory/issues/68)
-- The [representation morphisms note](../research/representation-morphisms.md) establishes the exploratory comparison of regular maps on consistent loci and their compatibility with specialization under the relative-locus hypotheses. The researcher accepted the reviewed prose. [PR #71 accepted head](https://github.com/barriecooper/computational-representation-theory/commit/1d7bb8d93456218ee6e6fa573d887c134b563056) · [Independent review](https://github.com/barriecooper/computational-representation-theory/pull/71#issuecomment-7329568313) · [Researcher acceptance](https://github.com/barriecooper/computational-representation-theory/issues/70#issuecomment-7329649128) · [Merge](https://github.com/barriecooper/computational-representation-theory/commit/bd79c33c85c283df39a5b3924447d3f60c691335)
-
-- The [bounded-cost and border complexity note](../research/bounded-cost-and-border-complexity.md) covers budgeted type images, closure controls, pointed constructible tests, rational jets and KE approximation with regularity and branch hypotheses. The Waring example concerns its specified algebraic presentation class. The researcher accepted the exploratory prose of [PR #73 at its reviewed head](https://github.com/barriecooper/computational-representation-theory/commit/c22839169475ee3f39d64c24dd12c91b8b675b46). The review independently retrieved the scalar documentation and left its Lean proofs and the reported checks unaudited. The scalar link now identifies the revision verified during Issue #74. The exact revision retrieved during the historical review is unrecorded. [Independent review](https://github.com/barriecooper/computational-representation-theory/pull/73#issuecomment-7329939443) · [Acceptance](https://github.com/barriecooper/computational-representation-theory/issues/72#issuecomment-7330002076) · [Merge](https://github.com/barriecooper/computational-representation-theory/commit/b51cdef8d3626a6f84df5fb55a46db61a322dcf4)
-
-### Logarithmic principal EML disk-power bounds
-
-The [upper theorem](../../lean/CRT/Analytic/EML/Results/LogDiskPower.lean) provides a
-uniform circuit on each disk of radius below one, with universal logarithmic
-coefficient 44 in the stored count. The
-[lower theorems](../../lean/CRT/Analytic/EML/LogBound.lean) give the
-reachable and stored lower bounds near zero conditional on
-`PolynomialMultiplicityEstimate`. These results are locally checked on the
-pinned Lean and Mathlib setup and were accepted independently at head
-`87f68256dd853349d995d75aa1d35d81deab51ba`, merged as
-`1e2e4e516e2c6ffd736a385232c5a297dacdc1fe`. The lower bound retains the
-external multiplicity estimate. [PR #77 acceptance](https://github.com/barriecooper/computational-representation-theory/issues/76#issuecomment-7339562277)
-[Issue #76](https://github.com/barriecooper/computational-representation-theory/issues/76)
-
-### Radius-one boundary
-
-The accepted exploratory results give a uniform logarithmic upper bound for
-inverse powers, a pure-final-exponential obstruction for positive powers above
-two, a cancellation bound, and exhaustion and most-index counting results.
-The optimal positive-power count remains open. PR #79 was accepted at head
-`6da15416e11944beb26b632020c783e61cf187ee` and merged as
-`bca34a9241997d4bd9ceb307c07c80d626940703`.
-[Boundary argument](../mathematics/eml/principal-power-domains.md#the-radius-one-boundary) · [PR #79 acceptance](https://github.com/barriecooper/computational-representation-theory/issues/78#issuecomment-7339849858)
-
-PR #95 checks the uniform logarithmic inverse-power upper bound for
-`(z ^ (2 ^ n))⁻¹` on the full radius-one disk with scalar one.
-[Theorem `exists_diskInversePower_log_upper`](../../lean/CRT/Analytic/EML/Results/LogDiskPower.lean#L183) ·
-[PR #95](https://github.com/barriecooper/computational-representation-theory/pull/95) ·
-[Passing CI](https://github.com/barriecooper/computational-representation-theory/actions/runs/46913756891) ·
-[Researcher acceptance](https://github.com/barriecooper/computational-representation-theory/issues/94#issuecomment-7350549467)
-
-PR #97 checks the two-sided boundary estimate, the lower bound for the
-exponential of any reachable wire's real part, and the obstruction for
-powers above two with a final right wire of value one. The inverse-square
-control checks that exact inverse-quadratic growth is possible for a
-principal-safe operand.
-[Exact Lean declarations](../../lean/README.md#radius-one-boundary-growth) ·
-[PR #97](https://github.com/barriecooper/computational-representation-theory/pull/97) ·
-[Passing head CI](https://github.com/barriecooper/computational-representation-theory/actions/runs/46918162661) ·
-[Researcher acceptance at merge cc1e02f](https://github.com/barriecooper/computational-representation-theory/issues/96#issuecomment-7351192542)
-
-Issue #98 provides Lean evidence for the fixed stored-budget exhaustion
-statement from PR #79. The table normalization and realization preserve
-the partial principal evaluator, and finiteness yields a single witness at
-the same budget. The GitHub run for PR #99 passed at head `1e5499ad7ed4a3187f62507e3d561e9d3c896645`. [Mathematical acceptance](https://github.com/barriecooper/computational-representation-theory/issues/98#issuecomment-7351739382) · [Exact-head CI](https://github.com/barriecooper/computational-representation-theory/actions/runs/46923231790) · [Exact Lean declarations](../../lean/README.md#finite-principal-eml-tables-and-concentric-exhaustion)
-
-### Algebraic polynomial lift certification
-
-The fixed square residual track checks the ambient derivation and both defect
-identities, the evaluated inverse-locus consequence, both dimension and degree
-profiles, and affine controls on the pinned toolchain. The researcher accepted
-PR #81 at head `29f483f55220ece2bf9f2e1c93aa07c0a7b0e4a5`, merged as
-`ab86c14326b2207b292598cf4588199a1e3308f0`. The analytic germ
-correspondence remains a reviewed mathematical argument.
-[Exact statements and scope](../../lean/README.md#algebraic-polynomial-lifts) · [PR #81 acceptance](https://github.com/barriecooper/computational-representation-theory/issues/80#issuecomment-7340209546)
-
-### Ordered block polynomial lifts
-
-Issue #82 checks the mixed block field for a supplied parent order and explicit
-residual support. The Lean statements give its ambient defect identities,
-evaluated consistency, coordinate count and raw degree recurrence. The
-six-pair comparison uses the reviewed group degree formulas as labels.
-The exact degree of the expanded reciprocal update is also checked in Lean.
-The researcher accepted the revised head `915a17b73d008e1c88d5c9fc9ef2db69b9d47ef9`
-as a partial certification of M4. The expression-to-field identification
-and the exact inverse-group cubic lower bound remain reviewed prose.
-Constant-pivot substitution and analytic germ correspondence remain outside
-the checked scope. [Re-review](https://github.com/barriecooper/computational-representation-theory/pull/83#issuecomment-7340760882) · [Acceptance](https://github.com/barriecooper/computational-representation-theory/issues/82#issuecomment-7340947890) · [CI](https://github.com/barriecooper/computational-representation-theory/actions/runs/46849526434)
-[Statement index](../../lean/README.md#ordered-block-polynomial-lifts) · [Issue #82](https://github.com/barriecooper/computational-representation-theory/issues/82)
-
-## Section extension and local–global cost
-
-Issue #100 adds checked evidence for boundary transport, coherent assignment descent, holomorphic gluing and the punctured-plane logarithm obstruction. It checks intrinsic cost in fixed witness classes, including disconnected polynomial examples and the connected two-template gap. At the PR #101 baseline, the larger connected circuit example and general sheafification were reviewed prose. PR #111 subsequently certified the full-class connected $x^8$ gap. General sheafification remains prose. [Later certification](#connected-intrinsic-circuit-gap) · [Declaration index](../../lean/README.md#sections-and-intrinsic-localglobal-cost) · [PR #101 reviewed head `a5faf163b01ea1e3f11e03833776c59713ad94d8`](https://github.com/barriecooper/computational-representation-theory/commit/a5faf163b01ea1e3f11e03833776c59713ad94d8) · [Exact-head CI](https://github.com/barriecooper/computational-representation-theory/actions/runs/46949067913) · [Researcher acceptance](https://github.com/barriecooper/computational-representation-theory/issues/100#issuecomment-7356473264)
-
-## Compositional representation and charged gluing
-
-Issue #108 starts from the accepted PR #107 merge `ee72c6f784f2c0d3db20f4ae70dc0b2ec98bb3d8`. The submitted comparison uses a shared input and paired outputs. Its arithmetic instance checks operand-indexed execution on both pushouts. Each schedule instruction corresponds bijectively to a charged occurrence and has the stated operand value, operation choice and tag. Sharing saves one multiplication, with the addition count unchanged. The focused execution and count revision responds to the [PR #109 review](https://github.com/barriecooper/computational-representation-theory/pull/109#issuecomment-7361663375). The domain theorem reuses a total polynomial circuit across a nonempty open overlap. The logarithm controls retain the fixed witness class and distinguish compatibility of internal states from agreement of observations. [Declaration and dependency map](../../lean/README.md#compositional-representation-and-charged-gluing) · [Issue #108](https://github.com/barriecooper/computational-representation-theory/issues/108) · [PR #107](https://github.com/barriecooper/computational-representation-theory/pull/107)
-
-## Reciprocal partition scope
-
-PR #103 was accepted at reconstruction-only scope after review of head
-`be8c609f350c3c44b5dba7177593047ebce492aa` and merged as
-`98dbc5defbb0d5822a8ffa06c449e0ba07a1ca99`. Its $4n$ charge covers two
-ordered reconstructions with supplied determinants and reciprocals.
-The fibre comparison fixes a partition of independent pairs and requires
-all active determinants to be units. The chain maps compare the differential complexes
-evaluated at matching points on the two fibres.
-Optimized counts, a unified execution ledger, uncorrected weighted derivatives
-and coupled SCCs were deferred. [Certificates](../mathematics/transformations/reciprocal-partition-certification.md) ·
-[Review](https://github.com/barriecooper/computational-representation-theory/pull/103#issuecomment-7358072474) ·
-[Exact-head CI](https://github.com/barriecooper/computational-representation-theory/actions/runs/46964084018) ·
-[Researcher acceptance](https://github.com/barriecooper/computational-representation-theory/issues/102#issuecomment-7358162559)
-
-## Polynomial specialization controls
-
-The [Issue #104 declaration index](../mathematics/transformations/specialization-certification.md) records
-the checked entrywise base-change identities, the scaled and duplicated row
-obstructions, the localization and observable comparison, and the
-reciprocal-required and observable witness classes. The
-[accepted PR #103 evidence](../mathematics/transformations/reciprocal-partition-certification.md) covers
-the independent-pair reconstruction budget used as the preceding baseline.
-
-PR #105 was accepted at reviewed head
-`e4782c0aa3eaaabf49acd961278147ec7732d5c7` and merged as
-`f5986ad0ed1f85243d005fa70a6f9c6534c745f2`. The pinned transitive audit
-reported 3,240 declarations. The scope fixes presentations, evaluation data
-and witness classes. Cyclic rescaling and row swap were deferred. [Review](https://github.com/barriecooper/computational-representation-theory/pull/105#issuecomment-7358612904) ·
-[Exact-head CI 46967710687](https://github.com/barriecooper/computational-representation-theory/actions/runs/46967710687) ·
-[Researcher acceptance](https://github.com/barriecooper/computational-representation-theory/issues/104#issuecomment-7358686104)
-
-### Connected intrinsic circuit gap
-
-Issue #110 starts from the accepted PR #109 merge `1a1c2eba035ad1996c46de3fe7b72adb1540455d`. The certificate uses all finite ranked DAGs in the approved multiplication, exponential and relational-logarithm model. For $x^8$ on the punctured plane, the point cost and [local cost](../../lean/CRT/Analytic/MEL/Results/PowerEight.lean#L61) are both two. The [global cost](../../lean/CRT/Analytic/MEL/Results/PowerEight.lean#L39) is three. The direct identity and total polynomial controls are checked separately. The unbounded-family argument remains in prose. [Issue #110](https://github.com/barriecooper/computational-representation-theory/issues/110) · [Exact-head verification](https://github.com/barriecooper/computational-representation-theory/actions/runs/46996286797) · [Theorem map](../../lean/README.md#connected-multiplication-exponential-logarithm-gap)
-
-### Principal EML cancellation and finite counting on the radius-one disk
-
-Issue #112 starts from the accepted PR #111 merge
-`c797b8ba600b4f2b1dfa9984749b019042d65b16`. The checked evidence gives
-real-radius final-gate bounds, convergence of the relative cancellation
-ratio above degree two, a pure-exponential square witness and the
-finite most-index inequality for the full stored-budget class. The
-asymptotic consequence is derived in prose. The analytic counterexample
-shows why the growth estimates alone cannot bound nonzero cancellation
-order. A bound using the stored syntax remains open.
-[Issue #112](https://github.com/barriecooper/computational-representation-theory/issues/112) ·
-[Theorem map](../../lean/README.md#radius-one-boundary-growth) ·
-[Investigation record](../research/notebook/2026-12-03.md)
-
-## Boolean circuits and Tseitin translation
-
-Issue #114 uses baseline `dc7693f0a3e22c745f6b9a657ddd31859053f053`. The checked bridge covers all stored Boolean wires, ordered ports, incidence witnesses, exact charged gate execution, CNF satisfaction and equisatisfiability. The binary-length calculation is a prose consequence of the checked emitted-list sizes. The complexity of effective uniform families and machine-model translations remains a separate milestone. [Issue #114](https://github.com/barriecooper/computational-representation-theory/issues/114) · [Theorem map](../../lean/README.md#boolean-circuits-and-tseitin-cnf) · [Model and costs](../mathematics/boolean-sat/boolean-circuits.md)
-
-## Bounded-interface SAT and semantic summaries
-
-Issue #117 uses finite owned clauses on a supplied decomposition. The checked results cover the recurrence, executable bottom-up decision, loop capacities, observer agreement and universal bounds on actual observer counts, exact-summary bits and accepting rectangles for compact equality. The [theorem map](../../lean/README.md#bounded-interface-sat-and-semantic-summaries) links to the declarations. The [technical and empirical record](../mathematics/boolean-sat/bounded-interface-sat.md) gives the encoding assumptions, operation boundaries, controls and conditional transformation consequence. [Commission](https://github.com/barriecooper/computational-representation-theory/issues/117)
-Issue #119 adds the shared execution kernel, exact counter equality and transported bounds. The [observer record](../mathematics/execution/certified-event-observers.md) documents both sources, the compatibility check, storage scope and native timings. [Commission](https://github.com/barriecooper/computational-representation-theory/issues/119)
-
-## Compositional event observation
-
-Issue #121 checks observer transport, product fusion and trace replay for the
-fuelled runner and actual SAT kernel. The generic transition results include
-segmentation, halt classification and event counts. Resource proofs give
-checked releases and prefix peak bounds. Staged transition proofs certify
-selective projection and erasure at a pure emission boundary.
-[Theorem map and evidence](../mathematics/execution/event-observer-laws.md)
-
-## Documentation path migration
-
-The previous layout is preserved at the [immutable reviewed tree](https://github.com/barriecooper/computational-representation-theory/tree/2530c57f6bc934173e28fd4e15c1a6cfe8a64121/docs). To locate an old `docs/<filename>` link on the current branch, keep the filename and use the topic or area below. Headings within the moved notes have been retained.
-
-| Former pages | Current folder |
-| --- | --- |
-| Presentations and gluing, folding and sections, quantitative composition, deformation and obstruction | [Incidence](../mathematics/incidence/README.md) |
-| Principal powers, bounded strips, multiplicity, global EML and parameter jets | [EML](../mathematics/eml/README.md) |
-| Implicit and block lifts, coarsenings, contractions, reciprocal certificates, relative Jacobians, witnessed equivalence and checked specialization | [Transformations](../mathematics/transformations/README.md) |
-| Boolean circuits, bounded-interface SAT and both `bounded-*.csv` files | [Boolean circuits and SAT](../mathematics/boolean-sat/README.md) |
-| Certified observers, observer laws, erasure and bounded TM0, with the three `event-*.csv` files | [Execution](../mathematics/execution/README.md) |
-| Programme, readiness and foundation assessments, exploratory regular deformation, singular limits, morphisms and border complexity | [Research](../research/README.md) |
-| `docs/notebook/<date>.md` | [Research notebooks](../research/notebook/README.md), under `docs/research/notebook/` |
-| Release readiness | [Contributing](../contributing/README.md) |
-| Generic methodology, walkthrough, setup, review, completion report and fictional workflow examples | Retired. Local operating rules are in [AGENTS.md](../../AGENTS.md) and [Contributing](../contributing/README.md). |
-| `docs/paper-outlines.md` | Retired. Use the [mathematical topic folders](../mathematics/README.md) or the [immutable historical reading page](https://github.com/barriecooper/computational-representation-theory/blob/2530c57f6bc934173e28fd4e15c1a6cfe8a64121/docs/paper-outlines.md) for former anchors. |
-| `evidence.md` | This page, `docs/evidence/README.md` |
-
-For the observer implementation, see [source provenance](../mathematics/execution/event-observer-laws.md#source-provenance) and [the exact source blobs](observer-sources.md). The [Lean theorem-map anchors](../../lean/README.md#links-from-the-earlier-theorem-map) continue to lead to the statement references. Other outside links to current-branch paths may need the table above. Links to a specific commit remain readable at that commit with repository access.
-
-### Browse from the repository tree
-
-- A mathematician can open [Mathematics](../mathematics/README.md), choose [EML](../mathematics/eml/README.md), and read the two- and three-gate (x^8) constructions in the folder landing page. Its direct Lean links give the local and global declarations.
-- A Lean user can open [`lean/`](../../lean/README.md), run the [Euclid example](../../lean/README.md#run-a-small-example), and browse [`lean/statements/`](../../lean/statements/README.md) for the implementation and controls. The same-pin source consumer procedure is unchanged.
-- A contributor can open [`docs/contributing/`](../contributing/README.md) and find the correction, example and extension workflow alongside the review and rights guidance.
-
-## Example scope
-
-The topic introductions lead from small onboarding calculations to checked theorem demonstrations: shared circuit versus unfolding, the full-class connected gap and principal disk bounds, reciprocal reconstruction and specialization, and the SAT join and fixed-cut rectangle bound. The Euclid consumer is a core-only smoke test. The matched countdown is a synthetic producer-cost control, and the four-step TM0 walk exercises fuel and tape boundaries. These controls provide no application performance claim. A richer selective SAT case study would require a separate bounded commission with matched observers and measured or justified producer cost. [Researcher clarification](https://github.com/barriecooper/computational-representation-theory/pull/130#issuecomment-7387440008)
 
 ## Observable geometry and realization resources
 
@@ -873,3 +520,340 @@ compatible maps on presentations under the stated hypotheses.
 [Finite rational pivots](../mathematics/incidence/observable-geometry-and-resources.md#finite-rational-pivot-covers)
 have a sharp cover count within the fixed linear class.
 [Proof index](../../lean/statements/incidence.md#generated-algebras-and-lift-reflection)
+
+## Section extension and local–global cost
+
+Issue #100 adds checked evidence for boundary transport, coherent assignment descent, holomorphic gluing and the punctured-plane logarithm obstruction. It checks intrinsic cost in fixed witness classes, including disconnected polynomial examples and the connected two-template gap. At the PR #101 baseline, the larger connected circuit example and general sheafification were reviewed prose. PR #111 subsequently certified the full-class connected $x^8$ gap. General sheafification remains prose. [Later certification](#connected-intrinsic-circuit-gap) · [Declaration index](../../lean/README.md#sections-and-intrinsic-localglobal-cost) · [PR #101 reviewed head `a5faf163b01ea1e3f11e03833776c59713ad94d8`](https://github.com/barriecooper/computational-representation-theory/commit/a5faf163b01ea1e3f11e03833776c59713ad94d8) · [Exact-head CI](https://github.com/barriecooper/computational-representation-theory/actions/runs/46949067913) · [Researcher acceptance](https://github.com/barriecooper/computational-representation-theory/issues/100#issuecomment-7356473264)
+
+## Compositional representation and charged gluing
+
+Issue #108 starts from the accepted PR #107 merge `ee72c6f784f2c0d3db20f4ae70dc0b2ec98bb3d8`. The submitted comparison uses a shared input and paired outputs. Its arithmetic instance checks operand-indexed execution on both pushouts. Each schedule instruction corresponds bijectively to a charged occurrence and has the stated operand value, operation choice and tag. Sharing saves one multiplication, with the addition count unchanged. The focused execution and count revision responds to the [PR #109 review](https://github.com/barriecooper/computational-representation-theory/pull/109#issuecomment-7361663375). The domain theorem reuses a total polynomial circuit across a nonempty open overlap. The logarithm controls retain the fixed witness class and distinguish compatibility of internal states from agreement of observations. [Declaration and dependency map](../../lean/README.md#compositional-representation-and-charged-gluing) · [Issue #108](https://github.com/barriecooper/computational-representation-theory/issues/108) · [PR #107](https://github.com/barriecooper/computational-representation-theory/pull/107)
+
+## Connected intrinsic circuit gap
+
+The certificate uses all finite ranked DAGs in the approved multiplication, exponential and relational-logarithm model. For $x^8$ on the punctured plane, the point cost and [local cost](../../lean/CRT/Analytic/MEL/Results/PowerEight.lean#L61) are both two. The [global cost](../../lean/CRT/Analytic/MEL/Results/PowerEight.lean#L39) is three. The direct identity and total polynomial controls are checked separately. The [joint declaration](https://github.com/barriecooper/computational-representation-theory/blob/863bcaab5adcc7a7f749e12d08913f0b072d91af/lean/Incidence/MulExpLog.lean#L550-L554) is unconditional. For the wider family distinguish the [independence premise](#global-mel-degree-filtration).
+
+The [successful verification](https://github.com/barriecooper/computational-representation-theory/actions/runs/46996286797) is for [PR #111 at `863bcaa`](https://github.com/barriecooper/computational-representation-theory/tree/863bcaab5adcc7a7f749e12d08913f0b072d91af). To repeat it use that checkout and its [verification instructions](https://github.com/barriecooper/computational-representation-theory/blob/863bcaab5adcc7a7f749e12d08913f0b072d91af/lean/README.md#L185-L191). For the current imports and declarations see the [theorem map](../../lean/statements/incidence.md#connected-multiplication-exponential-logarithm-gap). [Issue #110](https://github.com/barriecooper/computational-representation-theory/issues/110)
+
+## Maximal MEL power domains
+
+Issue #173 checks the following unconditional results for the full stored-gate class. For powers of degree greater than four, exact two-gate cost on a connected punctured open is equivalent to a coordinate log. The principal slit is maximal at this budget. Lean also checks two explicit incomparable rotated slits, agreement of the actual fixed circuit assignments on the right half-plane, disagreement of the internal log wire at $-1$, and directed unions with the same connected seed and normalized branches. A centered circle obstructs a coordinate log, giving exact cost three for $z^8$ on connected punctured opens that contain one. The paper note treats the stronger gate-shape claim, general cut and covering-space descriptions, shifted annulus obstruction and transfer from domains with arbitrarily large circles. The checked annulus control has an actual three-gate assignment with a log wire that cannot extend to the whole plane. The exterior extension and cost equality remain paper arguments without an independence premise. Its general arithmetic and iterated-squaring conclusions use the existing explicit independence premise. [Research note](../mathematics/eml/maximal-mel-domains.md) · [Lean statement index](../../lean/statements/incidence.md#maximal-mel-power-domains)
+
+The three-gate continuation checks unconditional same-circuit extension for polynomial readouts on every connected punctured open without a coordinate log. It certifies the degree-eight bound and arithmetic extraction there under the original univariate independence premise. The associated cost of $z^{16}$ is either two on log domains or four on log-free domains under that premise. A checked four-gate polynomial-readout assignment on a connected annulus fails same-circuit extension. [Rigidity and sharpness](../mathematics/eml/maximal-mel-domains.md#three-gate-rigidity-and-a-four-gate-obstruction)
+
+For the shifted powers $(z-a)^m$ with $a=2\pi i$, Lean checks the four-gate annulus family with zero reachable multiplications and an unconditional failure of same-assignment extension and zero-product arithmetic extraction for nonlinear readouts. Under the existing premise, annulus cost is exactly four above degree eight. At $m=2^n$ the punctured-plane cost lies between $n$ and $n+2$, yielding an unbounded additive gap. The finite upper construction is unconditional. [Shifted-power evidence](../mathematics/eml/maximal-mel-domains.md#shifted-powers-give-an-unbounded-annulus-to-global-cost-gap)
+
+## Multivariate MEL arithmetic extraction
+
+Issue #170 checks the existence of a shared multivariate affine-form product program under the explicit univariate independence premise. Lean also checks the multivariate implication, unconditional extension of the given reachable torus assignment, the degree transfer and the dense program tariff formulas. The ordinary binary expansion and homogeneous consequences are paper results. [Theorem and exact cost model](../mathematics/eml/multivariate-mel-arithmetic.md) · [Lean statements](../../lean/statements/incidence.md#multivariate-mel-independence-and-extension)
+
+## Global MEL arithmetic extraction
+
+Issue #168 uses the classical normalized coefficient augmentation to extract a shared product-of-affine-forms program from an actual polynomial MEL witness. Lean checks the instruction bound under the explicit independence premise and separates the ordinary arithmetic allowance from nonuniform coefficient choice. [Proof and evidence](../mathematics/eml/global-mel-arithmetic-extraction.md)
+
+## Global MEL degree filtration
+
+Issue #165 applies polynomial-coefficient exponential independence to the span of earlier entire wire values in the actual ranked MEL class. The follow-up Lean proof checks the degree bound and global iterated-squaring minima with independence as an explicit premise. It checks branch extension and local costs unconditionally. PR #111 remains the unconditional finite global case. The external input is the one-variable polynomial-coefficient form stated by Eremenko and Rubel on p. 2402. Henson, Rubel and Singer, Theorem 1.1, give its normalized finite-sum normal form. [Proof and premise ledger](../mathematics/eml/global-mel-degree-filtration.md) · [Independence statement](https://www.math.purdue.edu/~eremenko/dvi/rubel.pdf#page=2) · [Normal form](https://singer.math.ncsu.edu/papers/Henson_Rubel_Singer.pdf#page=3)
+
+## Effective multiplicity sources
+
+- Gabrielov, *Multiplicity of a Zero of an Analytic Function on a Trajectory of a Vector Field*, Theorem 3 and equation (7), bounds the finite order of a polynomial restricted to a trajectory through a nonsingular point of a polynomial vector field over the complex numbers. The degree parameter for the polynomial is at least the ambient dimension minus one. [Author preprint](https://arxiv.org/pdf/math/9702229)
+- Binyamini, *Multiplicity Estimates: A Morse-theoretic Approach*, §1.2.2 and Corollary 1, equations (3)–(4), places Gabrielov's estimate alongside the refined degree-based bound for finite multiplicity at a nonsingular point. The [effective multiplicity note](../mathematics/eml/effective-multiplicity-and-eml.md#explicit-bounds) instantiates both estimates with the circuit-derived coordinate counts, using the refined estimate for its table. These bounds do not require an effective encoding of the complex initial point. [Author preprint, v2](https://arxiv.org/pdf/1406.1858v2)
+- The pinned EML arithmetic compiler checks its output germ, definedness at all stored vertices and exact gate count. The local power construction in this repository uses its one-multiplication case at specified input germs. The surrounding log construction, substitution, passage to a common open neighbourhood and new global bounds are unformalised project arguments. [Pinned compiler source](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/lean/Formalisation/PointedArithmeticCompiler.lean)
+
+## Global EML sources
+
+- Brownawell, *The Algebraic Independence of Certain Exponential Functions*, Theorem 1 and the discussion on pp. 968–969, give the finite-order coefficient version of exponential independence. At order zero this includes polynomial coefficients and implies the one-variable statement for entire exponents distinct modulo constants. The introduction attributes the polynomial-coefficient form to Narasimhan. The circuit proof uses that form, including the constant exponent zero. [Primary source](https://doi.org/10.4153/CJM-1976-094-9)
+- Liao and Ye, *On Solutions to Nonhomogeneous Algebraic Differential Equations and Their Application*, Lemma 2.2, state the corresponding Borel lemma with entire coefficients and a degree threshold for exponent differences. At threshold zero it gives the same comparison of polynomial coefficients in the proof. [Published article](https://doi.org/10.1017/S1446788714000305)
+- The pinned EML notes record the cost-one period family and the pointed constant elimination procedure. The subtraction source supplies a 16-gate pointed difference gadget. In the project construction it operates on closed constant inputs, so its reachable pointed values give a global constant witness. The exact integer and global polynomial arguments are project proofs. [Pinned scalar notes](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/docs/pointed-germs.md#eliminating-scalar-labels) · [Pinned subtraction source](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/lean/Formalisation/PointedSubtraction.lean)
+
+## Recursion and branch sources
+
+- Brownawell's primary paper, pp. 968–969 and Theorem 1 at order zero, states exponential independence over polynomial coefficients for exponents distinct modulo constants, including in several variables. The [global recursion note](../mathematics/eml/global-eml-recursion-and-branch-cost.md) also gives an affine-line reduction to the one-variable case and checks entire extension independently of the theorem. [Primary source](https://doi.org/10.4153/CJM-1976-094-9)
+- The pinned scalar notes identify the intrinsic constant-one field, record the lift choice for the cost-one period family and distinguish scalar construction from encoding. The pinned subtraction proof specifies the reachable lift values used to check the index payload of the closed integer gadget. The classification, the principal integer family and the finite-alphabet count in this repository are unformalised. [Pinned scalar notes](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/docs/pointed-germs.md#intrinsic-constant-one-scalars) · [Pinned subtraction source](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/lean/Formalisation/PointedSubtraction.lean)
+
+## Principal power sources
+
+- The pinned EML multiplication implementation selects which input to shift using its base value, and stores all three subtraction corrections. The subtraction source tests the minuend for zero and uses an exceptional shift before its chosen log. These definitions locate the right-operand zero for the pinned circuit. The new uniform-disk construction has a separate unformalised proof. [Pinned multiplication](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/lean/Formalisation/PointedMultiplication.lean) · [Pinned arithmetic gadgets](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/lean/Formalisation/PointedArithmeticGadgets.lean)
+- The finite global comparison uses Binyamini’s nonsingular complex trajectory bound with finite multiplicity, as instantiated in the [effective multiplicity note](../mathematics/eml/effective-multiplicity-and-eml.md#explicit-bounds). The infinite direct EML comparison uses Brownawell’s exponential independence with polynomial coefficients, as applied in the [global obstruction](../mathematics/eml/global-eml-and-integer-exponents.md#global-polynomial-obstruction). Neither result is a bit-complexity bound for evaluation.
+
+## Bounded strip and local multiplicity sources
+
+- Binyamini’s *Multiplicity Estimates: A Morse-theoretic Approach*, Corollary 1, bounds finite order on a nonsingular complex polynomial trajectory, with polynomial degree parameter at least the ambient dimension minus one. The [bounded-strip note](../mathematics/eml/bounded-strip-polynomials.md#local-multiplicity-bound-at-zero) uses the same degree and dimension bounds as the global multiplicity calculation, but applies them to a trajectory germ at zero. Each reciprocal coordinate is defined locally by nonvanishing of the right operand. [Primary preprint, v2](https://arxiv.org/pdf/1406.1858v2)
+
+## Logarithmic principal EML disk-power bounds
+
+The [upper theorem](../../lean/CRT/Analytic/EML/Results/LogDiskPower.lean) provides a
+uniform circuit on each disk of radius below one, with universal logarithmic
+coefficient 44 in the stored count. The
+[lower theorems](../../lean/CRT/Analytic/EML/LogBound.lean) give the
+reachable and stored lower bounds near zero conditional on
+`PolynomialMultiplicityEstimate`. These results are locally checked on the
+pinned Lean and Mathlib setup and were accepted independently at head
+`87f68256dd853349d995d75aa1d35d81deab51ba`, merged as
+`1e2e4e516e2c6ffd736a385232c5a297dacdc1fe`. The lower bound retains the
+external multiplicity estimate. [PR #77 acceptance](https://github.com/barriecooper/computational-representation-theory/issues/76#issuecomment-7339562277)
+[Issue #76](https://github.com/barriecooper/computational-representation-theory/issues/76)
+
+## Radius-one boundary
+
+The accepted exploratory results give a uniform logarithmic upper bound for
+inverse powers, a pure-final-exponential obstruction for positive powers above
+two, a cancellation bound, and exhaustion and most-index counting results.
+The optimal positive-power count remains open. PR #79 was accepted at head
+`6da15416e11944beb26b632020c783e61cf187ee` and merged as
+`bca34a9241997d4bd9ceb307c07c80d626940703`.
+[Boundary argument](../mathematics/eml/principal-power-domains.md#the-radius-one-boundary) · [PR #79 acceptance](https://github.com/barriecooper/computational-representation-theory/issues/78#issuecomment-7339849858)
+
+PR #95 checks the uniform logarithmic inverse-power upper bound for
+`(z ^ (2 ^ n))⁻¹` on the full radius-one disk with scalar one.
+[Theorem `exists_diskInversePower_log_upper`](../../lean/CRT/Analytic/EML/Results/LogDiskPower.lean#L183) ·
+[PR #95](https://github.com/barriecooper/computational-representation-theory/pull/95) ·
+[Passing CI](https://github.com/barriecooper/computational-representation-theory/actions/runs/46913756891) ·
+[Researcher acceptance](https://github.com/barriecooper/computational-representation-theory/issues/94#issuecomment-7350549467)
+
+PR #97 checks the two-sided boundary estimate, the lower bound for the
+exponential of any reachable wire's real part, and the obstruction for
+powers above two with a final right wire of value one. The inverse-square
+control checks that exact inverse-quadratic growth is possible for a
+principal-safe operand.
+[Exact Lean declarations](../../lean/README.md#radius-one-boundary-growth) ·
+[PR #97](https://github.com/barriecooper/computational-representation-theory/pull/97) ·
+[Passing head CI](https://github.com/barriecooper/computational-representation-theory/actions/runs/46918162661) ·
+[Researcher acceptance at merge cc1e02f](https://github.com/barriecooper/computational-representation-theory/issues/96#issuecomment-7351192542)
+
+Issue #98 provides Lean evidence for the fixed stored-budget exhaustion
+statement from PR #79. The table normalization and realization preserve
+the partial principal evaluator, and finiteness yields a single witness at
+the same budget. The GitHub run for PR #99 passed at head `1e5499ad7ed4a3187f62507e3d561e9d3c896645`. [Mathematical acceptance](https://github.com/barriecooper/computational-representation-theory/issues/98#issuecomment-7351739382) · [Exact-head CI](https://github.com/barriecooper/computational-representation-theory/actions/runs/46923231790) · [Exact Lean declarations](../../lean/README.md#finite-principal-eml-tables-and-concentric-exhaustion)
+
+## Principal EML cancellation and finite counting on the radius-one disk
+
+Issue #112 starts from the accepted PR #111 merge
+`c797b8ba600b4f2b1dfa9984749b019042d65b16`. The checked evidence gives
+real-radius final-gate bounds, convergence of the relative cancellation
+ratio above degree two, a pure-exponential square witness and the
+finite most-index inequality for the full stored-budget class. The
+asymptotic consequence is derived in prose. The analytic counterexample
+shows why the growth estimates alone cannot bound nonzero cancellation
+order. A bound using the stored syntax remains open.
+[Issue #112](https://github.com/barriecooper/computational-representation-theory/issues/112) ·
+[Theorem map](../../lean/README.md#radius-one-boundary-growth) ·
+[Investigation record](../research/notebook/2026-12-03.md)
+
+## Regular implicit differential presentations
+
+- The researcher accepted the exploratory prose on regular square polynomial systems in [PR #61](https://github.com/barriecooper/computational-representation-theory/pull/61), merged at [477f7f5](https://github.com/barriecooper/computational-representation-theory/commit/477f7f59eca036bcc6bbf9405c8cb5952e4a0cb1). The [accepted note](../mathematics/transformations/regular-implicit-differential-presentations.md) covers local germ correspondence, reciprocal and inverse lifts, and the regular serial gluing case.
+
+- The [SCC block lift](../mathematics/transformations/block-differential-lifts.md) under [Issue #62](https://github.com/barriecooper/computational-representation-theory/issues/62) is reviewed prose covering regular lifts, degree bounds and examples for a specified pairing. [PR #63 exact reviewed head](https://github.com/barriecooper/computational-representation-theory/commit/6be27974544551cc705c1e6d519dbe23fcf5b386) · [Independent review](https://github.com/barriecooper/computational-representation-theory/pull/63#issuecomment-7328512171) · [Accepted merge](https://github.com/barriecooper/computational-representation-theory/commit/608cc566f65f6c0fb00e2c3de83a32cf80dd9ad3)
+- The [admissible coarsening and resource-profile note](../mathematics/transformations/admissible-block-coarsenings.md) under [Issue #64](https://github.com/barriecooper/computational-representation-theory/issues/64) is accepted exploratory prose on acyclic SCC quotients, mixed lift bounds and dimension–degree trade-offs. [PR #65 accepted head](https://github.com/barriecooper/computational-representation-theory/commit/3cb31cdd46c1854fb1388d9c22f68253ed005ec5) · [Independent review](https://github.com/barriecooper/computational-representation-theory/pull/65#issuecomment-7328785009) · [Researcher acceptance](https://github.com/barriecooper/computational-representation-theory/issues/64#issuecomment-7328871472) · [Merge](https://github.com/barriecooper/computational-representation-theory/commit/f9ee8190d61c65ca377718117486f0203e893c46)
+- The [regular deformation and specialization note](../research/regular-deformation-and-specialization.md) covers joint regular germs, raw field specialization and dimension–degree budgets for specified construction families. The researcher accepted the amended prose, with reported symbolic checks not independently rerun. [Issue #66](https://github.com/barriecooper/computational-representation-theory/issues/66) · [PR #67 accepted head](https://github.com/barriecooper/computational-representation-theory/commit/a596d5ac80178f4cd54ecbec3da3486c995e43b4) · [Review 7329221815](https://github.com/barriecooper/computational-representation-theory/pull/67#issuecomment-7329221815) · [Researcher acceptance](https://github.com/barriecooper/computational-representation-theory/issues/66#issuecomment-7329249947) · [Merge](https://github.com/barriecooper/computational-representation-theory/commit/d55915eb002074c4c982096aff9d6caad1bfc856)
+
+- The [singular limits note](../research/singular-limits-and-observables.md) uses continuity of the residual and consistency identities, the classical removable singularity theorem and Cauchy formula, and the affine localization kernel calculation for scheme-theoretic closure. The researcher accepted the reviewed exploratory prose. [PR #69 accepted head](https://github.com/barriecooper/computational-representation-theory/commit/5a293d1a6a528a538cf1401d06aefb4de74babec) · [Independent review](https://github.com/barriecooper/computational-representation-theory/pull/69#issuecomment-7329371654) · [Researcher acceptance](https://github.com/barriecooper/computational-representation-theory/issues/68#issuecomment-7329449375) · [Merge](https://github.com/barriecooper/computational-representation-theory/commit/35714ea95f8ccfee0a98f7d0fdd3104c4d8546c5) [Issue #68](https://github.com/barriecooper/computational-representation-theory/issues/68)
+- The [representation morphisms note](../research/representation-morphisms.md) establishes the exploratory comparison of regular maps on consistent loci and their compatibility with specialization under the relative-locus hypotheses. The researcher accepted the reviewed prose. [PR #71 accepted head](https://github.com/barriecooper/computational-representation-theory/commit/1d7bb8d93456218ee6e6fa573d887c134b563056) · [Independent review](https://github.com/barriecooper/computational-representation-theory/pull/71#issuecomment-7329568313) · [Researcher acceptance](https://github.com/barriecooper/computational-representation-theory/issues/70#issuecomment-7329649128) · [Merge](https://github.com/barriecooper/computational-representation-theory/commit/bd79c33c85c283df39a5b3924447d3f60c691335)
+
+- The [bounded-cost and border complexity note](../research/bounded-cost-and-border-complexity.md) covers budgeted type images, closure controls, pointed constructible tests, rational jets and KE approximation with regularity and branch hypotheses. The Waring example concerns its specified algebraic presentation class. The researcher accepted the exploratory prose of [PR #73 at its reviewed head](https://github.com/barriecooper/computational-representation-theory/commit/c22839169475ee3f39d64c24dd12c91b8b675b46). The review independently retrieved the scalar documentation and left its Lean proofs and the reported checks unaudited. The scalar link now identifies the revision verified during Issue #74. The exact revision retrieved during the historical review is unrecorded. [Independent review](https://github.com/barriecooper/computational-representation-theory/pull/73#issuecomment-7329939443) · [Acceptance](https://github.com/barriecooper/computational-representation-theory/issues/72#issuecomment-7330002076) · [Merge](https://github.com/barriecooper/computational-representation-theory/commit/b51cdef8d3626a6f84df5fb55a46db61a322dcf4)
+
+### Algebraic polynomial lift certification
+
+The fixed square residual track checks the ambient derivation and both defect
+identities, the evaluated inverse-locus consequence, both dimension and degree
+profiles, and affine controls on the pinned toolchain. The researcher accepted
+PR #81 at head `29f483f55220ece2bf9f2e1c93aa07c0a7b0e4a5`, merged as
+`ab86c14326b2207b292598cf4588199a1e3308f0`. The analytic germ
+correspondence remains a reviewed mathematical argument.
+[Exact statements and scope](../../lean/README.md#algebraic-polynomial-lifts) · [PR #81 acceptance](https://github.com/barriecooper/computational-representation-theory/issues/80#issuecomment-7340209546)
+
+### Ordered block polynomial lifts
+
+Issue #82 checks the mixed block field for a supplied parent order and explicit
+residual support. The Lean statements give its ambient defect identities,
+evaluated consistency, coordinate count and raw degree recurrence. The
+six-pair comparison uses the reviewed group degree formulas as labels.
+The exact degree of the expanded reciprocal update is also checked in Lean.
+The researcher accepted the revised head `915a17b73d008e1c88d5c9fc9ef2db69b9d47ef9`
+as a partial certification of M4. The expression-to-field identification
+and the exact inverse-group cubic lower bound remain reviewed prose.
+Constant-pivot substitution and analytic germ correspondence remain outside
+the checked scope. [Re-review](https://github.com/barriecooper/computational-representation-theory/pull/83#issuecomment-7340760882) · [Acceptance](https://github.com/barriecooper/computational-representation-theory/issues/82#issuecomment-7340947890) · [CI](https://github.com/barriecooper/computational-representation-theory/actions/runs/46849526434)
+[Statement index](../../lean/README.md#ordered-block-polynomial-lifts) · [Issue #82](https://github.com/barriecooper/computational-representation-theory/issues/82)
+
+## Reciprocal partition scope
+
+PR #103 was accepted at reconstruction-only scope after review of head
+`be8c609f350c3c44b5dba7177593047ebce492aa` and merged as
+`98dbc5defbb0d5822a8ffa06c449e0ba07a1ca99`. Its $4n$ charge covers two
+ordered reconstructions with supplied determinants and reciprocals.
+The fibre comparison fixes a partition of independent pairs and requires
+all active determinants to be units. The chain maps compare the differential complexes
+evaluated at matching points on the two fibres.
+Optimized counts, a unified execution ledger, uncorrected weighted derivatives
+and coupled SCCs were deferred. [Certificates](../mathematics/transformations/reciprocal-partition-certification.md) ·
+[Review](https://github.com/barriecooper/computational-representation-theory/pull/103#issuecomment-7358072474) ·
+[Exact-head CI](https://github.com/barriecooper/computational-representation-theory/actions/runs/46964084018) ·
+[Researcher acceptance](https://github.com/barriecooper/computational-representation-theory/issues/102#issuecomment-7358162559)
+
+## Polynomial specialization controls
+
+The [Issue #104 declaration index](../mathematics/transformations/specialization-certification.md) records
+the checked entrywise base-change identities, the scaled and duplicated row
+obstructions, the localization and observable comparison, and the
+reciprocal-required and observable witness classes. The
+[accepted PR #103 evidence](../mathematics/transformations/reciprocal-partition-certification.md) covers
+the independent-pair reconstruction budget used as the preceding baseline.
+
+PR #105 was accepted at reviewed head
+`e4782c0aa3eaaabf49acd961278147ec7732d5c7` and merged as
+`f5986ad0ed1f85243d005fa70a6f9c6534c745f2`. The pinned transitive audit
+reported 3,240 declarations. The scope fixes presentations, evaluation data
+and witness classes. Cyclic rescaling and row swap were deferred. [Review](https://github.com/barriecooper/computational-representation-theory/pull/105#issuecomment-7358612904) ·
+[Exact-head CI 46967710687](https://github.com/barriecooper/computational-representation-theory/actions/runs/46967710687) ·
+[Researcher acceptance](https://github.com/barriecooper/computational-representation-theory/issues/104#issuecomment-7358686104)
+
+## Boolean circuits and Tseitin translation
+
+Issue #114 uses baseline `dc7693f0a3e22c745f6b9a657ddd31859053f053`. The checked bridge covers all stored Boolean wires, ordered ports, incidence witnesses, exact charged gate execution, CNF satisfaction and equisatisfiability. The binary-length calculation is a prose consequence of the checked emitted-list sizes. The complexity of effective uniform families and machine-model translations remains a separate milestone. [Issue #114](https://github.com/barriecooper/computational-representation-theory/issues/114) · [Theorem map](../../lean/README.md#boolean-circuits-and-tseitin-cnf) · [Model and costs](../mathematics/boolean-sat/boolean-circuits.md)
+
+## Bounded-interface SAT and semantic summaries
+
+Issue #117 uses finite owned clauses on a supplied decomposition. The checked results cover the recurrence, executable bottom-up decision, loop capacities, observer agreement and universal bounds on actual observer counts, exact-summary bits and accepting rectangles for compact equality. The [theorem map](../../lean/README.md#bounded-interface-sat-and-semantic-summaries) links to the declarations. The [technical and empirical record](../mathematics/boolean-sat/bounded-interface-sat.md) gives the encoding assumptions, operation boundaries, controls and conditional transformation consequence. [Commission](https://github.com/barriecooper/computational-representation-theory/issues/117)
+Issue #119 adds the shared execution kernel, exact counter equality and transported bounds. The [observer record](../mathematics/execution/certified-event-observers.md) documents both sources, the compatibility check, storage scope and native timings. [Commission](https://github.com/barriecooper/computational-representation-theory/issues/119)
+
+## Compositional event observation
+
+Issue #121 checks observer transport, product fusion and trace replay for the
+fuelled runner and actual SAT kernel. The generic transition results include
+segmentation, halt classification and event counts. Resource proofs give
+checked releases and prefix peak bounds. Staged transition proofs certify
+selective projection and erasure at a pure emission boundary.
+[Theorem map and evidence](../mathematics/execution/event-observer-laws.md)
+
+## Compact affine boundary summaries
+
+Issue #163 checks dense affine elimination with lifting, quadratic summary bounds and a matched witness-fiber comparison. [Calibration, controls and literature](../mathematics/boolean-sat/affine-row-calibration.md)
+
+Issue #161 checks least-slot canonicality, the exact relation count and fixed-length bit bounds, and the strict inclusion into affine relations. [Statements and controls](../mathematics/boolean-sat/affine-summary-classification.md)
+
+Issue #159 checks executable construction, membership, witness reconstruction, projection and composition for the boundary restrictions of binary graph difference solutions. The compact root-and-offset bit format has a checked exact length and round trip. [Statements, counts and controls](../mathematics/boolean-sat/affine-boundary-summaries.md)
+
+## Affine interface obstructions
+
+Issue #157 identifies the actual affine polynomial Jacobian with the graph coboundary. The glued residual class is the negative of the interface connecting class. Two simultaneously scaled edge rows give a checked rank drop at zero and a parameter-torsion class over the base ring. [Statements, controls and specialization scope](../mathematics/transformations/affine-jacobian-comparison.md)
+
+Issue #154 checks the affine graph constraint model, its vertices-only incidence pushout, and the choice-independent mismatch class. The interface quotient is linearly isomorphic to the global classes that restrict to zero on both pieces. The parallel-edge and path checks compute compatibility on the stated control shapes. [Theorems and controls](../mathematics/incidence/affine-interface.md)
+
+## Observer-directed erasure
+
+Issue #123 supplies a checked comparison between a shared staged execution and a runner derived from finite support. The costed interpreter recovers the compiled single and product results with source-level tariffs tied to the emission branches, including zero instrumentation for empty support. Native controls and extraction limits are recorded with the theorem map. [Issue #123 evidence](../mathematics/execution/event-erasure.md)
+
+## Machine foundation assessment
+
+The external comparison entries below describe the trials at their recorded pins. For the library in the standard build see [native Post](../mathematics/execution/native-post/README.md#what-is-checked) and the [encoded request](../mathematics/execution/native-post/README.md#encoded-request-continuation).
+
+Issue #151 certifies the canonical input round trip, encoded reduction and actual output length bound. The observed reduction agrees with the accepted decoder and generator, and its total word/record charge is polynomial for every input stream. Native Post is included in the standard Lake build and coverage-checked axiom audit. Bit-machine simulation, symbolic uniformity and the observer proofs are deferred under the strategic pause. [Encoded reduction](../mathematics/execution/native-post/encoded-requests.md) · [Construction-cost evidence](../mathematics/execution/native-post/construction-cost.md)
+
+Issue #154 checks an executable shared-prefix join, its vertex and occurrence pushout comparison, the assignment pullback and exact stored-cost discounts. [Shared-prefix evidence and controls](../mathematics/execution/native-post/shared-prefix.md)
+
+Issue #149 checks a shared native Post layer against the existing interpreter and composes it to a legal-acceptance theorem for the actual fixed CNF and encoded bitstring. The experiment records matching controls, checked representation bounds and the remaining encoded-input and charged-construction goals. [Native construction and verification](../mathematics/execution/native-post/README.md)
+
+Issue #147 compares a native bounded Post layer, selective Frontier reuse and continued development of the accepted executable Frontier representation. The assessment explains the choice of the native layer and the role of the earlier semantics and numbering results. [Architecture assessment](../research/machine-to-circuit-architecture.md)
+
+The concrete generator now has a checked SAT theorem on its output bitstring. Arbitrary numbering preserves the named tableau features, including halted blocks, and the exact wire count. The proof validates the actual operand order and the emitted formula bounds. [Validation and reproduction](../research/machine-foundation-validation.md#numbering-invariance-and-concrete-generator)
+
+The Issue #143 continuation checks the actual Frontier gate list and output through a parameterized executable enumerator at Frontier's numbering. A separate computable numbering has checked action lookup, completed attribute-fold invariance and a control showing why pointwise wire equality cannot be assumed. The encoded SAT interpretation now recovers the declared wire count from the bitstring. [Validation and reproduction](../research/machine-foundation-validation.md#explicit-numbering-checkpoint)
+
+Issue #143 adds actual fixed-input clauses, certified decoding of the ordered clauses emitted by the bit writer, and polynomial per-length size bounds. Its executable gate-code conversion rejects malformed arities, references and output indices. A finite indexed table decodes to the same compiled transitions. At the PR #144 checkpoint the link from those transitions to effective tableau gate enumeration was open. [Validation and reproduction](../research/machine-foundation-validation.md#effective-representation-checkpoint)
+
+Issue #141 composes the actual transported tableau with local Tseitin CNF. Fixed-input agreement gives existence and uniqueness on the declared wires exactly for bounded legal acceptance. The emitted formula alone characterizes acceptance of some input of the specified length. The audit also covers closed polynomial clause and literal bounds and the specified framing arithmetic. [Validation and reproduction](../research/machine-foundation-validation.md#local-tseitin-composition)
+
+Issue #139 transports well-formed Frontier gate lists and the actual writable machine tableau to the local ordered Boolean circuit. The same wire numbering preserves all rows and ordered operand occurrences, and the checked correspondence identifies the selected local output with bounded legal acceptance. [Validation and reproduction](../research/machine-foundation-validation.md#ordered-tableau-circuit-transport)
+
+The researcher accepted PR #138 for Issue #137, which checks writable bidirectional transport for all Boolean-coded bounded TM0 tables. The isolated experiment checks real input copying and rewinding, one action per legal Post microstep, the first halted horizon and the actual tableau acceptance wire. [Validation and reproduction](../research/machine-foundation-validation.md#writable-bidirectional-transport)
+
+The researcher accepted PR #136 for Issue #135, which checks one external step per legal right-moving Post microstep and exact acceptance at the padded Frontier tableau horizon for arbitrary Boolean input and local fuel. The isolated audit covers the transport, the tableau root, finite acceptance and cutoff controls, and a live machine whose tableau output is true. [Validation and reproduction](../research/machine-foundation-validation.md#restricted-multitape-transport)
+
+Issue #131 checks a concrete same-pin CSLib single-tape to local TM0 transport, including the exact and insufficient fuel boundaries and both terminal outcomes. Both legacy tableau satisfiability equivalences passed a same-pin axiom audit. In the follow-up, standard Lake cache restoration let the project-pin Frontier build reach a concrete CSLib probability prerequisite failure. The subsequent disposable one-lemma trial built Frontier’s `Tableau.Correct` and audited `evalOutput_gates` at the project pin with the three allowed axioms. Adjacent CNF roots and effective generation remain unaudited. [Validation and reproduction](../research/machine-foundation-validation.md) · [Issue #131](https://github.com/barriecooper/computational-representation-theory/issues/131)
+
+Issue #127 adds a finite table over pinned Mathlib TM0, bounded legal acceptance, certified observer selection and absolute tape-window invariance. The operational tariff separates transition, probe and instrumentation work. [Pilot evidence](../mathematics/execution/bounded-tm0.md) · [Issue #127](https://github.com/barriecooper/computational-representation-theory/issues/127)
+
+The initial study in #125 proposed a bounded observer adapter over pinned Mathlib TM0 and a review of CSLib/Frontier for later tableau transport. The pinned Mathlib executable smoke check passed. External Cook–Levin and uniform generation declarations have source evidence, with compatibility and transitive trust checks pending any adoption. [Assessment](../research/machine-foundation-assessment.md) · [Issue #125](https://github.com/barriecooper/computational-representation-theory/issues/125)
+
+## Example scope
+
+The Euclid consumer checks core imports. The matched countdown isolates synthetic producer costs. The four-step TM0 walk tests fuel and tape boundaries. None measures application performance. A selective SAT comparison would need matched observers and measured or justified producer cost. [Researcher clarification](https://github.com/barriecooper/computational-representation-theory/pull/130#issuecomment-7387440008)
+
+## Cold-reader check for the mathematical introduction
+
+For Issue #220, a fresh agent read the draft that became PR #221's initial head `582d379`. It received only the root README path and questions. It was told to follow reader-facing links and skip issue discussions, repository history, notebooks and prepared answers. The questions asked it to reconstruct the central problem, connect the examples, distinguish the circuit and cost models, separate established and open claims, find a reusable theorem and its evidence, and suggest a next question.
+
+The reader wrote, “The central question is what gets lost when a computation is identified with its output.” It distinguished the winding obstruction for one logarithm witness from the checked exclusion of every two-gate circuit in the stated class. It reached `Pushout.assignmentEquiv` through the gluing example and found the exact-head receipt for the connected circuit gap through the topic page. It asked whether the path relations induced on an interface can characterize acyclic gluing and identified the existing two-arrow counterexample.
+
+The reader found no broken links on the routes it tried. It flagged the unstated one-leg injectivity condition, the missing definition of permitted coefficient slots, the distinction between stored and output-reachable gates, the scope of the complex-analytic path argument and the abrupt use of “exceptional quotient” and “sink column.” The initial PR addressed those points and added a direct link to the gap evidence. Review then prompted a two-register transfer calculation, a diagram and a fuller explanation of the Diamond relation, and a clearer bridge from Boolean summaries to observer erasure.
+
+The revised text was checked against the mathematical notes, links and formula renderer. The independent reader saw the earlier draft. That review did not test comprehension of the revision. [Introduction](../mathematics/introduction.md) · [PR discussion](https://github.com/barriecooper/computational-representation-theory/pull/221)
+
+## Certified external results
+
+The earlier EML repositories require separate access. The source notes below describe the external results used in the mathematical arguments and distinguish them from proofs in this library.
+
+[EML theory PR #58](https://github.com/barriecooper/eml-theory/pull/58) consolidates previously certified results and reports a successful Lean build and transitive axiom audit. See the pinned [complexity bridge](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/docs/complexity-bridges.md), [pointed germ results](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/docs/pointed-germs.md) and [analytic jet results](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/docs/analytic-jets.md) for scope and hypotheses. The evidence here is the upstream verification record.
+
+## Conditional and exploratory material
+
+- [EML theory #24](https://github.com/barriecooper/eml-theory/issues/24) tracks independent verification and adaptation of external arithmetic complexity results. The permanent lower-bound transfer has an external hypothesis whose verification remains blocked.
+- [EML theory #39](https://github.com/barriecooper/eml-theory/issues/39) records exploratory representation and deformation directions. The quiver classification comparison is an analogy.
+- The [original EML project](https://github.com/barriecooper/eml-project) is a source of earlier work on witness fibres, congruence certificates, syzygies and bounded rewrite searches. Check the specific result and hypotheses before using it.
+- The [programme](../research/programme.md#complexity-bridges-and-literature) distinguishes transfer theorems from comparisons that still need a map or cost bound.
+
+## Foundational literature audit
+
+The following sources were read for the scope of the [foundational note](../mathematics/incidence/presentations-and-gluing.md).
+
+- Brendan Fong, *Decorated Cospans*, arXiv v3, §3 and the graph example in §5. The construction puts a decoration on a cospan apex and composes by pushout with a lax monoidal rule for the decorations. Here the ordered incidence structure is already in the apex, and a fixed model evaluates the whole presentation. [Author preprint](https://arxiv.org/pdf/1502.00872v3)
+- John C. Baez and Kenny Courser, *Structured Cospans*, arXiv v3, §2 and §5 (open graphs). Their diagrams have boundary objects inserted by a functor and compose by pushout. The discrete-vertex boundary embedding in this note is an instance of that setup. Applying the contravariant representation functor gives the corresponding pullback composition of spans. The occurrence-count identity is a separate componentwise calculation in the chosen syntax. [Author preprint](https://arxiv.org/pdf/1911.04630v3)
+- Víctor Dalmau, Phokion G. Kolaitis and Moshe Y. Vardi, *Constraint Satisfaction, Bounded Treewidth, and Finite-Variable Logics* (CP 2002), §§1–3. They formulate CSP as existence of a relational homomorphism and study bounded treewidth through finite-variable logic and Datalog. The set-valued representation in this note recovers homomorphisms for ordinary relations, with separate occurrence records retained for cost. The note's bag recurrence is the direct bounded-primal-width comparison with a supplied decomposition. [Author-hosted paper](https://www.cs.rice.edu/~vardi/papers/cp02.pdf)
+- *The Stacks Project*, Categories §4.14, gives the Hom characterisations of limits and colimits and their determination by Yoneda. The generalised-assignment proof uses these universal properties to establish the finite-colimit comparison, including the span pullback, for the incidence diagrams here. [Limits and colimits](https://stacks.math.columbia.edu/tag/002D)
+
+## Folding and term graphs
+
+The upstream binary, single-output
+[`DAG.unfoldAt`, `DAG.fold_unfoldAt` and `DAG.occurrenceTags_unfoldAt`](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/lean/Formalisation/Circuit.lean)
+and [`DAG.evalPointed_unfold`](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/lean/Formalisation/PointedEvaluation.lean)
+provide tree and semantic comparisons. These pinned sources require access to the earlier EML repository.
+
+- The upstream pointed EML result `DAG.evalPointed_unfold` compares optional output germs for a finite binary DAG at its designated output. The variable and constant germs share a base point, and each tree copy uses its source vertex's prescribed lift. `DAG.evalPointed_unfoldAt_of_compatibleGerms` gives the compatible state entry at each reachable vertex, and `DAG.pointedRegular_iff_unfold_defined` preserves definedness at the output. For a particular EML circuit, `sharingTree_attains_new_germ` certifies that independently lifted copies can attain an output germ excluded by shared lifts. These results concern pointed germ evaluation and the reachable cone. The equaliser of incidence representations and its section consequence are the unformalised proofs in this repository. [Pinned upstream proof summary](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/docs/pointed-germs.md#pointed-eml)
+- Grabmayer and Rochel, *Term Graph Representations for Cyclic Lambda-Terms*, §2, define rooted term graphs by labels and ordered successor lists, with homomorphisms preserving the root, labels and successors. The source map for a single-output unfolding has the corresponding successor-preservation property when gates are encoded as labelled vertices. Here the incidence syntax also keeps explicit boundaries and occurrence witnesses, and coherence is tested in a chosen semantic model. Canonical sharing and bisimulation collapse are outside the present argument. [Author preprint](https://arxiv.org/pdf/1308.1034v3)
+
+## Quantitative sources
+
+- Chen, Kayal and Wigderson, *Partial Derivatives in Arithmetic Complexity and Beyond*, §1.2 and Example 1.2, give the formal-degree rules and the repeated-squaring example in an edge-count model. The [quantitative note](../mathematics/incidence/quantitative-composition.md) gives the exact binary operation-count version and counts variable occurrences in formulas directly. [Author-hosted survey](https://www.math.ias.edu/~avi/PUBLICATIONS/MYPAPERS/CKW11/CKW11.pdf)
+- Brent, *The Parallel Evaluation of General Arithmetic Expressions*, §2, counts terminal parse-tree nodes, explicitly assigning distinct symbols to repeated occurrences for the count. His results concern parallel evaluation time and allow division in part of the paper. Here the lower bound is on formula size for division-free formal polynomial computation. [Author-hosted paper](https://maths-people.anu.edu.au/~brent/pd/rpb022.pdf)
+- The Stacks Project, Sheaves §6.29, computes a colimit of sheaves by sheafifying the presheaf colimit and records that sheafification preserves colimits. The note applies this to nested observable subpresheaves and identifies their sections using local witnesses. [Limits and colimits of sheaves](https://stacks.math.columbia.edu/tag/009E)
+- The polynomial examples use the polynomial identity principle and, on connected open subsets of the complex plane, the holomorphic identity theorem. The strict gaps in the note are for the stated disconnected domains and total polynomial gate class. [Identity theorem lecture notes](https://people.math.osu.edu/gautam.42/Previous-Teaching/CA/Notes/Lecture10.pdf)
+
+## Deformation sources
+
+- The Stacks Project describes conormal sheaves of immersions and the associated exact sequences of differentials. This is the algebro-geometric background for the linearisation. The equation-by-equation Jacobian calculation in the [deformation note](../mathematics/incidence/deformation-and-obstruction.md) concerns a chosen analytic or polynomial system and its first-order lifts. [Conormal sheaf](https://stacks.math.columbia.edu/tag/01R1) · [Exact sequences of differentials and conormal sheaves](https://stacks.math.columbia.edu/tag/06BB)
+- Hatcher, *Algebraic Topology*, §1.3, Proposition 1.33, gives the covering-space lifting criterion for path-connected, locally path-connected domains. The subgroups for squaring and exponential give the winding criteria, and holomorphic local inverses give the analytic lifts. [Author's text](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf#page=70)
+- Chevalley's theorem gives constructibility for the images of the finite-type coefficient maps used here. The dimension estimate follows from the coordinate rings of the fixed-topology closures. [Chevalley's theorem](https://stacks.math.columbia.edu/tag/054K)
+- The normalised EML calculation develops the candidate family recorded in [EML theory #39](https://github.com/barriecooper/eml-theory/issues/39). Its fixed-syntax specialisation and the connected-domain gate lower bound are unformalised arguments in this repository. The [pinned upstream notes](https://github.com/barriecooper/eml-theory/blob/ef17fcf2b2177ddc542d16a4a453faa1a0a774bc/docs/pointed-germs.md#pointed-eml) cover pointed evaluation with prescribed lifts and provide background for the regular EML comparison.
+
+## Checkpoint sources
+
+- The Hilbert basis theorem supplies stabilisation of the derivative ideals. Gabrielov, *Multiplicity of a Zero of an Analytic Function on a Trajectory of a Vector Field*, Theorems 2–3, studies multiplicity by iterated derivatives and gives quantitative estimates for polynomial fields. The checkpoint applies the elementary stabilisation argument to a circuit-derived vector field. It does not use Gabrielov's numerical estimate or make a novelty claim. [Hilbert basis theorem](https://stacks.math.columbia.edu/tag/00FN) · [Author preprint](https://arxiv.org/pdf/math/9702229)
+- The normalised parameter jet computation uses the elementary exponential and logarithm series. The [source audit for formalisation](../research/formalisation-readiness.md#source-audit-and-dependency-direction) identifies the exact upstream declaration and library revisions checked and their scope. Broader analytic-algebraic complexity and effective multiplicity literature await review.
+
+## Acknowledgements
+
+This work was supported in part by a grant of access to OpenAI models through the ChatGPT for Academic Researchers program.
+
+## Methodology and template provenance
+
+The [AI-assisted formalisation study](https://github.com/barriecooper/ai-assisted-formalisation-study) is retained for methodology, including its [methodology notebook commission](https://github.com/barriecooper/ai-assisted-formalisation-study/issues/5), and for the migration history recorded in the [research notebook](../research/notebook/2026-12-01.md).
+
+The project’s [initial commit](https://github.com/barriecooper/computational-representation-theory/commit/955b69a2d2f36465c24d5f50e2fa641c1581fada) and the [AI math formalisation template revision `32dedb79c7c9388ee28f90f188caa11dec7fe4a9`](https://github.com/barriecooper/ai-math-formalisation-template/tree/32dedb79c7c9388ee28f90f188caa11dec7fe4a9) share tree `532144299f9c52ee4af5b6d0b7748e00026fdc8f`. The [public upstream template](https://github.com/barriecooper/ai-math-formalisation-template) supplied the original methodology and workflow materials. The inherited generic guides were retired in Issue #129. The repository retains the adapted Issue and PR templates and records operative project policy in [AGENTS.md](../../AGENTS.md). The pinned tree contains no licence or notice file. Publication and licence selection require researcher approval.
+
+<a name="documentation-path-migration"></a>
+<a name="browse-from-the-repository-tree"></a>
+
+[Find a moved file](../README.md#documentation-path-migration) · [Browse by topic](../README.md#find-a-result) · [Observer source provenance](../mathematics/execution/event-observer-laws.md#source-provenance) · [Exact source blobs](observer-sources.md) · [Earlier theorem map](../../lean/README.md#links-from-the-earlier-theorem-map)
