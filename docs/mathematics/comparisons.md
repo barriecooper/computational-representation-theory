@@ -95,5 +95,5 @@ any originality to the singular construction.
 [Provenance](../contributing/source-provenance.md) and the
 [research notebook](../research/notebook/README.md) preserve the distinction
 between sources, AI-assisted development, informal reasoning and checked
-declarations. The [predictions](../research/programme.md#predictions-to-test-next)
-remain open.
+declarations. Compare the [predictions and their outcomes](../research/programme.md#outcomes-and-open-predictions)
+with the [questions still open](../research/programme.md#what-remains-open).
