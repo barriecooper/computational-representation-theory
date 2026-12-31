@@ -1,6 +1,6 @@
 # Boolean circuits and bounded-interface SAT
 
-Count shared ANDs with free affine operations. [Five outputs on six bits](quadratic-sharing.md#do-quadratic-outputs-always-admit-an-optimal-one-layer-circuit) cost six in order and seven in parallel. Whether any **pair** saves an AND remains open. [Proof status and replays](../../evidence/README.md#boolean-costs)
+Yuki Obuchi gave the earlier [six-input example](quadratic-sharing.md#do-quadratic-outputs-always-admit-an-optimal-one-layer-circuit). With free affine operations, five quadratic Boolean outputs cost six shared ANDs unrestricted and seven in one layer. CRT proves both minima for a [different example](quadratic-sharing.md#comparing-the-two-examples). Whether any **pair** saves an AND remains open. [Proof status and replays](../../evidence/README.md#boolean-costs)
 
 [Two cubic columns](quadratic-sharing.md#why-two-cubic-columns-need-nine-ands) See why the same suffix must work on every restriction. Two six-bit columns cost nine ANDs in either model.
 
@@ -11,8 +11,6 @@ Count shared ANDs with free affine operations. [Five outputs on six bits](quadra
 [Why nine ANDs?](quadratic-sharing.md#why-do-three-columns-require-nine-ands) A different twelve-bit pair uses three four-bit columns. An independent slice rules out eight gates even when nonlinear wires cancel at readout.
 
 [Quadratic pairs](quadratic-sharing.md#when-can-a-pair-save-a-product) compares scalar prices, protected substitutions and locally replaceable products.
-
-[Source comparison](quadratic-sharing.md#comparing-the-two-examples) distinguishes the six-bit example from the transcription of Obuchi’s example.
 
 [Quadratic Boolean sharing](quadratic-sharing.md) studies the AND-only cost with free affine readout, including normalization of unrestricted chronological programs.
 

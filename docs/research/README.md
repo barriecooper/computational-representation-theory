@@ -2,7 +2,7 @@
 
 ## Open questions
 
-Can [two quadratic Boolean outputs](../mathematics/boolean-sat/quadratic-sharing.md#when-can-a-pair-save-a-product) ever use fewer AND gates by feeding one product into another? Five outputs can. The general pair question remains open.
+Can [two quadratic Boolean outputs](../mathematics/boolean-sat/quadratic-sharing.md#when-can-a-pair-save-a-product) ever use fewer AND gates by feeding one product into another? [Five outputs can](../mathematics/boolean-sat/quadratic-sharing.md#do-quadratic-outputs-always-admit-an-optimal-one-layer-circuit). The general pair question remains open.
 
 Can one split a joint computation into smaller independent actions and recombine them without extra cost? Can one repair a small local error with a bounded change of state? Compare [predictions with their outcomes](programme.md#outcomes-and-open-predictions), including [second-order repair](programme.md#second-order-repair). The [open questions](programme.md#what-remains-open) are research leads. For the researcher’s decisions follow the [roadmap](../../ROADMAP.md#current-priority). [How to contribute](../contributing/README.md)
 

@@ -41,7 +41,7 @@ Guess the **middle** receipt at 2. Square, multiply by x, then square the cube t
 
 Change the rules. Work with bits. Write + for XOR (equal bits cancel) and multiplication for AND. Now x² = x. XOR, constants and copying are free. Charge each stored AND once. In a parallel bank every AND must take affine combinations of the **original bits**. A chronological machine may also use earlier ANDs.
 
-Suppose all five requested answers use terms of degree at most two. Why ever make a four-bit product? It can appear inside two useful calculations and vanish when you combine them. Here is a case where the freedom to do this saves a gate even against the best parallel bank.
+Suppose all five requested answers use terms of degree at most two. Why ever make a four-bit product? It can appear inside two useful calculations and vanish when you combine them. [Yuki Obuchi’s earlier example](../docs/mathematics/boolean-sat/quadratic-sharing.md#do-quadratic-outputs-always-admit-an-optimal-one-layer-circuit) has minimum six with sharing in sequence and seven in parallel. Can you see where the saving comes from in [CRT’s different example](../docs/mathematics/boolean-sat/quadratic-sharing.md#comparing-the-two-examples)?
 
 On independent bits x, y, z, a, b, c store three products and form two free sums.
 
