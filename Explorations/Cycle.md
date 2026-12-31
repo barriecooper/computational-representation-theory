@@ -14,7 +14,7 @@ In [Sharing](Sharing.md), a receipt count could hide the values. Here one specif
 | −2 | 1 | 0, 1, 3 | −3 |
 | 0 | 3 | 0, 1, 3 | −3 |
 
-On any closed walk each height appears once with each sign. The rises must sum to zero. Conversely, just adding the first two rises constructs a solution whenever the sum is zero. This running sum is what **integrating** the rises means here.
+On a closed walk each visit contributes the height once with each sign, so the heights cancel even when we revisit a corner. The rises must sum to zero. Conversely, just adding the first two rises constructs a solution whenever the sum is zero. This running sum is what **integrating** the rises means here.
 
 ## A second closing test
 

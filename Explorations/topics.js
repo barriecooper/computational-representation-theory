@@ -42,10 +42,17 @@ function words(text) {
   return text.match(/[\p{L}\p{N}_]+/gu) || [];
 }
 
+// Match these questions to the existing ranked searches, including both cycle prices.
+const aliases = new Map([
+  ["how much does repair cost", "repair cost"],
+  ["can two outputs share multiplications", "share multiplications"]
+]);
+
 function render() {
   hits.replaceChildren();
   pager.hidden = true;
-  const text = query.value.trim().toLowerCase();
+  const input = query.value.trim().toLowerCase();
+  const text = aliases.get(input.replace(/\?$/, "")) ?? input;
   if (!text) {
     statusLine.textContent = "Search by a phenomenon or browse the reading paths below.";
     return;

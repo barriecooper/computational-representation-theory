@@ -11,6 +11,8 @@ To compute $x^4$, a recipe that evaluates both copies of $(x\cdot x)$ separately
 
 Both recipes give $16$ at $x=2$. Looking at the answer alone hides the saving. Here we count multiplication steps. The time taken to multiply large numbers and the memory needed to store them are separate questions.
 
+[Try both recipes](https://barriecooper.github.io/computational-representation-theory/Sharing.html) and decide which receipts reveal the extra multiplication. The live experiment shows its revision. For a stable citation use the [version guide](docs/releases/README.md).
+
 ## Explore the mathematics
 
 - [One function, many ways to compute it](docs/mathematics/introduction.md) follows a few examples from sharing work to changing a computation.

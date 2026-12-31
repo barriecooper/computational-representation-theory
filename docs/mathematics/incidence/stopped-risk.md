@@ -4,7 +4,9 @@
 
 [Checked results and reader](../../../lean/statements/incidence.md#stopped-innovations-and-expected-reads) · [Exact replay](stopping-check.py) · [Worst-path comparison](conditional-risk.md) · [Issue #469](https://github.com/barriecooper/computational-representation-theory/issues/469)
 
-Here $q$ is the relative weight of a disagreement. Give both packages the same price and allow an independent lottery within the chosen package. These are the **best** losses across all legal readers.
+[Try the live experiment](https://barriecooper.github.io/computational-representation-theory/Sensors.html) or read the [experiment source](../../../Explorations/Sensors.html) at this revision. Check the revision on the live page before comparing results.
+
+Here $q$ gives the odds of a sign error, with agreement weighted one. The only permitted estimates are 0, ±½ and ±1. Give both packages the same price and allow an independent lottery within the chosen package. These are the **best** losses across all legal readers.
 
 | Relative weight | Fine data | Noisy sign | Optimal purchase |
 | --- | --- | --- | --- |
@@ -12,6 +14,8 @@ Here $q$ is the relative weight of a disagreement. Give both packages the same p
 | 7/17 | 5/6 | 5/6 | Either |
 | 5/11 | 5/6 | 7/8 | Fine |
 | 1 (counting) | 5/6 | 1 | Fine |
+
+**Why the tie depends on rounding.** At odds 7/17 the error probability is 7/24. The conditional mean has the observed sign and magnitude 1 − 2(7/24) = 5/12. The nearest allowed answer is half the sign, with loss 5/4 − 5/12 = 5/6. As an explanatory comparison, allowing any real answer would give loss 1 − (5/12)² = 119/144 by returning that mean. The scan lottery still costs 120/144 in loss, so the tie would disappear.
 
 At $q=5/11$ even the best deterministic fine reader loses to the noisy sign. We can therefore test two separate changes. Vary the law down the table. Then keep one row and withdraw the independent seed.
 
