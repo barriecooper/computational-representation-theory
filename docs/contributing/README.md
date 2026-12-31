@@ -69,6 +69,8 @@ Keep the [mathematical introduction](../mathematics/introduction.md) stable. Rev
 
 Maintain each result in one thematic note. Use the introduction for the motivating argument, the overview for connections between subjects and the directory for links. When a result changes, update its explanation and check existing routes to it. Add a glossary entry only when a term needs clarification. Keep version history in [GitHub Releases](https://github.com/barriecooper/computational-representation-theory/releases) and revision-specific checks in evidence. Preserve meaningful anchors when consolidating pages.
 
+[Git history is part of the publication record](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-8259466585). Remove superseded text when it no longer helps readers. Link the earlier commit if its wording matters. Keep evidence, provenance and live obligations accessible, and repair links to anything you move or remove.
+
 Before review, follow the intended entry routes and check that each deeper link adds detail. Verify formulas, first uses, model assumptions and exact statement links. For example, follow a release preparation record from the evidence index. Can a reader tell which commit was actually published? Compare the answer with the tag, qualification receipt and GitHub Release. A link can resolve while still describing a completed check as pending.
 
 ### Check the reading routes locally

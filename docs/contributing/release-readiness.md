@@ -25,8 +25,6 @@ Start with established Lean community mechanisms. Test pinned Lake source depend
 
 ## Candidate checks
 
-The historical post-PR #128 baseline was `1bf2363a34ed8c1101c9b4eb9e980af6cf5ccfff`. Review revision `9dbeee54faf163af3d42cebbe1a6323b6776df49` passed the exact-head Lean workflow and reported 5,111 audited Incidence declarations under the three-standard-axiom policy. These counts describe that review alone. The [workflow](reference.md#operation-and-recovery) verifies every PR head. [Revision report](https://github.com/barriecooper/computational-representation-theory/issues/127#issuecomment-7385236641) · [CI](https://github.com/barriecooper/computational-representation-theory/actions/runs/47152480795)
-
 Before releasing an approved candidate, run the pinned build and audit from a clean checkout at its exact revision. Verify source links, examples, dependencies, cache access and proposed downstream imports. Inspect the intended public surface, including issue and PR history, notebooks, linked records, author metadata and release assets. Check rights and contributor consent for prose, code and artifacts, review third-party licences and required notices, and clear credentials, personal or confidential material before opening access. Identify links that require private access and provide sufficient standalone context for the public exposition. Visibility, licensing, history and release actions require explicit decisions. [Earlier readiness inventory](https://github.com/barriecooper/computational-representation-theory/blob/1bf2363a34ed8c1101c9b4eb9e980af6cf5ccfff/docs/release-readiness.md)
 
 ## Research discovery acceptance

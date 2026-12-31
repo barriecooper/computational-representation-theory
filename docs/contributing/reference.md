@@ -22,7 +22,7 @@ Open [the local project path](http://127.0.0.1:8000/computational-representation
 <a name="first-publication"></a>
 ## Deployment safeguards
 
-[Original deployment record](https://github.com/barriecooper/computational-representation-theory/issues/350#issuecomment-7917010474). Before changing how the site is served, inventory existing paths and preserve or explicitly migrate published snapshots.
+Before changing how the site is served, inventory existing paths and preserve or explicitly migrate published snapshots.
 
 1. An administrator should configure the **github-pages** environment under Settings → Environments. Allow only the main branch, require a human reviewer for deployment and disable bypass where available. Keep secrets out. Require review in repository practice and consider a main ruleset requiring reviewed PRs and Lean verification. Preserve existing protections. The reference check can be skipped on unrelated PRs.
 2. Select **GitHub Actions** under Settings → Pages → Build and deployment → Source. Leave the domain unset. Confirm Actions allows the pinned official actions and Pages OIDC deployment. Do not select branch publishing. Reconcile any existing site before switching sources.

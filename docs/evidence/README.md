@@ -6,7 +6,15 @@ Start with the [formal statements](../../lean/statements/README.md) to check the
 
 ## Which revision was checked?
 
-For a release, match the tag in [GitHub Releases](https://github.com/barriecooper/computational-representation-theory/releases) to its [source and verification](../releases/README.md). The following checks concern **later commits**. Each applies only to the revision linked.
+Match the tag in [GitHub Releases](https://github.com/barriecooper/computational-representation-theory/releases) to the source you used. The preparation notes for [v0.2.0](2026-12-14-release-preparation.md#review-history) and [v0.3.0](2026-12-17-release-preparation.md) describe candidate checks. The links below identify the published revisions and their verification.
+
+- [v0.3.0](https://github.com/barriecooper/computational-representation-theory/releases/tag/v0.3.0) · [Source `207d45cd973f179e93af8b7d27f4ea62c80fa0f1`](https://github.com/barriecooper/computational-representation-theory/tree/207d45cd973f179e93af8b7d27f4ea62c80fa0f1) · [Qualification](https://github.com/barriecooper/computational-representation-theory/issues/343#issuecomment-7825217295) · [Publication and verification](https://github.com/barriecooper/computational-representation-theory/issues/343#issuecomment-7825229331)
+- [v0.2.0](https://github.com/barriecooper/computational-representation-theory/releases/tag/v0.2.0) · [Source `db9f8f21bd62a3942136aaa361e4d5748a0ae25b`](https://github.com/barriecooper/computational-representation-theory/tree/db9f8f21bd62a3942136aaa361e4d5748a0ae25b) · [Version notes](../releases/v0.2.0.md) · [Verification](https://github.com/barriecooper/computational-representation-theory/issues/293#issuecomment-7703114825)
+- [v0.1.0](https://github.com/barriecooper/computational-representation-theory/releases/tag/v0.1.0) · [Source `d3b6a809ead184fd9f94f0b5578d6c726d546cdc`](https://github.com/barriecooper/computational-representation-theory/tree/d3b6a809ead184fd9f94f0b5578d6c726d546cdc) · [Verification on the identical reviewed tree](https://github.com/barriecooper/computational-representation-theory/actions/runs/48372284388) (merge run timed out)
+
+### Later commits
+
+Each assessment applies only to the linked revision.
 
 - [`8c09ca4`](https://github.com/barriecooper/computational-representation-theory/tree/8c09ca4a3c49880783de422fb28cbf0f9a7c8e25) · [Verification and reader tests](https://github.com/barriecooper/computational-representation-theory/issues/494#issuecomment-8255514916) · [Independent review](https://github.com/barriecooper/computational-representation-theory/issues/494#issuecomment-8255754698). The hosted checks and deployment passed. Desktop GitHub Preview rendered the 4,800 expressions in the ten files reviewed. This does not establish phone layout or reader comprehension.
 - [`fe44e2b`](https://github.com/barriecooper/computational-representation-theory/tree/fe44e2b94efa65e8e2291a2010d3eba9ed34f4fc) · [Assessment](https://github.com/barriecooper/computational-representation-theory/issues/491#issuecomment-8249183630) · [Review](https://github.com/barriecooper/computational-representation-theory/issues/491#issuecomment-8249285959). The build passed but [desktop Preview lost mathematics](https://github.com/barriecooper/computational-representation-theory/issues/244#issuecomment-8248918489). The later [guide split and search repairs](https://github.com/barriecooper/computational-representation-theory/pull/493#issuecomment-8255103220) address this revision’s reading problems.
@@ -89,11 +97,6 @@ Run these independent exact controls from the repository root. Follow each state
 [Relative Hodge comparison](2026-12-17-relative-hodge.md) records the restriction, deformation and transfer checkpoints for #322.
 
 ## Find the evidence
-
-The preparation notes describe proposed checks at the time. For the outcomes see the [release verification links](../releases/README.md).
-
-- [Comparison through the mathematical cutoff for v0.3.0](2026-12-17-release-preparation.md) · [Published v0.3.0](https://github.com/barriecooper/computational-representation-theory/releases/tag/v0.3.0)
-- [Candidate checks and downstream use for v0.2.0](2026-12-14-release-preparation.md#review-history) · [Published v0.2.0](https://github.com/barriecooper/computational-representation-theory/releases/tag/v0.2.0)
 
 - [Signed rows of ordered substitutions](2026-12-17-port-rows.md) records the tree criterion, shared-pair separation and recovered probe comparison.
 
@@ -764,7 +767,7 @@ The previous layout is preserved at the [immutable reviewed tree](https://github
 | `docs/paper-outlines.md` | Retired. Use the [mathematical topic folders](../mathematics/README.md) or the [immutable historical reading page](https://github.com/barriecooper/computational-representation-theory/blob/2530c57f6bc934173e28fd4e15c1a6cfe8a64121/docs/paper-outlines.md) for former anchors. |
 | `evidence.md` | This page, `docs/evidence/README.md` |
 
-The [old observer laws path](../event-observer-laws.md#source-provenance) preserves the attribution link named in the Lean source. The [Lean theorem-map anchors](../../lean/README.md#links-from-the-earlier-theorem-map) continue to lead to the statement references. Other outside links to current-branch paths may need the table above. Links to a specific commit remain readable at that commit with repository access.
+For the observer implementation, see [source provenance](../mathematics/execution/event-observer-laws.md#source-provenance) and [the exact source blobs](observer-sources.md). The [Lean theorem-map anchors](../../lean/README.md#links-from-the-earlier-theorem-map) continue to lead to the statement references. Other outside links to current-branch paths may need the table above. Links to a specific commit remain readable at that commit with repository access.
 
 ### Browse from the repository tree
 

@@ -14,10 +14,10 @@
 - [Contributing](contributing/README.md) explains corrections, examples, independent use, review and release rights.
 - [Lean quick start](../lean/README.md) covers building, running an example and using a module from another project. The [statement reference](../lean/README.md#statement-reference) gives the exact hypotheses and declarations.
 
-A checked statement refers to a Lean result at the documented pins. A conditional checked statement takes an explicit premise. Reviewed prose has mathematical review at the recorded scope. Exploratory notes preserve proposed arguments, controls and questions. Blocked and superseded work stays available with its original context.
+A checked statement refers to a Lean result at the documented pins. A conditional checked statement takes an explicit premise. Reviewed prose has mathematical review at the recorded scope. Exploratory notes preserve proposed arguments, controls and questions. Earlier versions of these pages are available in Git history.
 
 ## Which version am I reading?
 
-For published versions see [GitHub Releases](https://github.com/barriecooper/computational-representation-theory/releases). The sensor decisions and live experiments came after v0.3.0. The revision on a live page can differ from the one you’re reading here. [How to cite a result](../README.md#licence-and-citation)
+For published versions see [GitHub Releases](https://github.com/barriecooper/computational-representation-theory/releases). [Check the exact source and verification](evidence/README.md#which-revision-was-checked) for the version you used. The sensor decisions and live experiments came after v0.3.0. The revision on a live page can differ from the one you’re reading here. [How to cite a result](../README.md#licence-and-citation)
 
 [Repository home](../README.md) · [Find a moved page](evidence/README.md#documentation-path-migration)
