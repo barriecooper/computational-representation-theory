@@ -12,7 +12,7 @@ Fix analytic input arcs $h_i(t)$ near zero and functions $f_i$ holomorphic near 
 
 ## Two polynomial tables
 
-Write $[\,\cdot\,]_{\le n}$ for Taylor truncation. Form
+Write $`[\,\cdot\,]_{\le n}`$ for Taylor truncation. Form
 
 $$
 H_i=[h_i]_{\le n},\qquad P_i=[z\mapsto f_i(c_i+z)]_{\le n}.
@@ -47,9 +47,9 @@ The shift of the output polynomial is exactly [the polynomial arc increment](../
 
 **Minimum repair.** [JetRepair](../../../lean/CRT/Analytic/EML/JetRepair.lean) projects a requested $Cy$ onto the image of $CA$ restricted to $\ker D$ for a finite-dimensional input space. The residual $r$ is attained by analytic arcs. Every feasible increment $b$ satisfies
 
-$$
+```math
 \|C(y-b)\|^2=\|r\|^2+\|C(y-b)-r\|^2.
-$$
+```
 
 An injective output embedding makes zero residual a feasibility test. Alternatively, keep the output exact and minimize the interface error first, then an injectively weighted input cost among all minimizers. The theorem `two_prices` supplies a simultaneous witness. These are prices for a marked bank of functions. No claim minimizes over all circuit implementations.
 

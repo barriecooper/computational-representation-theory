@@ -73,7 +73,7 @@ x(P_n(v)) & n < \mathop{\mathrm{arity}}\nolimits_P(v),\\
 \end{cases}
 ```
 
-Here $P_n(v)$ is operand $n$. A substitution $f:P\to Q$ on vertices $V\to W$ gives the contravariant pullback $f^*x=x\circ f$. Pullback preserves identities, reverses composition and satisfies $f^*D^Q_n=D^P_n f^*$. The boundary condition is separate. Counts agree and output $j$ of the result reads output $j$ of the argument.
+Here $P_n(v)$ is operand $n$. A substitution $f:P\to Q$ on vertices $V\to W$ gives the contravariant pullback $f^*x=x\circ f$. Pullback preserves identities, reverses composition and satisfies $`f^*D^Q_n=D^P_n f^*`$. The boundary condition is separate. Counts agree and output $j$ of the result reads output $j$ of the argument.
 
 **Single-arrow test.** A linear map $b:k^W\to k^V$ is a pullback precisely when it intertwines all these operators, preserves the boundary and each row is an evaluation $x\mapsto x(w)$. To see sufficiency choose the vertex $w=f(v)$ for each row. Applying commutation to the constant one detects the presence of each port and thus the exact arity. Applying it to arbitrary functions identifies the operand vertices, since indicators separate points. The output equations follow by the same separation. Uniqueness gives faithfulness.
 

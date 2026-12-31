@@ -22,7 +22,7 @@ $$
 F_v=x_v-p_v(a_v,b_v,(x_{s(v,i)})_i).
 $$
 
-Both external arrays are independent per vertex. Global parameters require tying their directions. A nullary rule can read its input. Dual evaluation gives the constant and linear coefficients, and substitution gives the chain rule. Differentiate before tying ports. The [gain row](../../../lean/CRT/Algebraic/Deformation/Feedback.lean) for $kxx$ contributes $2kx\,dx+x^2\,dk$ to the gate value, including in characteristic two. Pulling back base and direction commutes with the residual and Jacobian off shell. At a solution the dual solutions form the Jacobian kernel.
+Both external arrays are independent per vertex. Global parameters require tying their directions. A nullary rule can read its input. Dual evaluation gives the constant and linear coefficients, and substitution gives the chain rule. Differentiate before tying ports. The [gain row](../../../lean/CRT/Algebraic/Deformation/Feedback.lean) for $kxx$ contributes $`2kx\,dx+x^2\,dk`$ to the gate value, including in characteristic two. Pulling back base and direction commutes with the residual and Jacobian off shell. At a solution the dual solutions form the Jacobian kernel.
 
 Well-founded dependencies give unique nonlinear and linear responses for any fixed external data and residual forcing by recursion over predecessors. No ranking or finite vertex enumeration is required. Write $T$ for the fixed-external internal Jacobian and $O$ for ordered readout. Then $T$ is invertible. The [augmented cokernel](../../../lean/CRT/Algebraic/Deformation/BoundaryResponse.lean) is explicitly the output bank via
 
@@ -65,9 +65,9 @@ The observer sees exactly the recorded final cardinality and the maximum of inco
 
 [Strict example](../../../lean/CRT/Examples/Representations/Unfolding/ReplayChecks.lean) uses $0\to1$, $1\to2,3$, $(2,3)\to4$, $(4,0)\to5$. The final join forces source 0 to stay live through both branches under once-only execution. The optimum is four. Replay computes $0,1,2,3,4,0,5$ with successive retained sets
 
-$$
+```math
 \{0\},\{1\},\{1,2\},\{2,3\},\{4\},\{4,0\},\{5\}.
-$$
+```
 
 The peak is three. Every vertex is needed. Dead-code elimination cannot explain this separation.
 

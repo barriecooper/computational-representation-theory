@@ -57,9 +57,9 @@ More generally, let $a,b,c,d$ now denote polynomial families of the four high en
 
 For the approaching output $(x^2,x+s^2x^3)$ with velocity $(x^3,x^4)$ every two-product implementation satisfies
 
-$$
+```math
 |s|^2\,|d_0|\,|k|=1.
-$$
+```
 
 Thus at least one magnitude reaches $1/|s|$. The checked `arc` and `moving` attain equality in both, using the last product $s x^3$ and its variation $x^4/s$. This controls one readout slot and one internal coefficient. It does not estimate the height of the whole stored program, the norm of all its direction slots or a replay peak.
 

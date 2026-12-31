@@ -81,7 +81,14 @@ def check(doc, text, counts):
             if len(children) != 1 or children[0]["t"] != "Math":
                 continue
             mode, tex = children[0]["c"]
-            if mode["t"] != "InlineMath":
+            if mode["t"] == "DisplayMath":
+                pos = dict(attrs[2])["data-pos"]
+                # Multiline expressions can have several semicolon-separated ranges.
+                start = int(pos.split(":")[0])
+                end = int(pos.rsplit("-", 1)[1].split(":")[0])
+                if ((start > 1 and lines[start-2].strip()) or
+                        (end < len(lines) and lines[end].strip())):
+                    yield f"line {start} separate display math from prose with blank lines"
                 continue
             row, col = map(int, dict(attrs[2])["data-pos"].split("-")[0].split(":"))
             if lines[row-1].startswith("$`", col-1):
@@ -119,6 +126,9 @@ Literal `$\operatorname{rank}$` and `$AA^*$ $A^*$`.
     counts = Counter()
     assert not list(check(Path("good"), good + "\n\n$$x$$\n\n```math\ny\n```", counts))
     assert (counts["InlineMath"], counts["DisplayMath"], counts["FencedMath"]) == (4, 1, 1)
+    joined = "Budget\n$$\np(A)\n$$\nwith a hypothesis"
+    assert any("separate display" in p for p in check(Path("bad"), joined, Counter()))
+    assert not list(check(Path("code"), "```text\n" + joined + "\n```", Counter()))
     assert dense(1834) and dense(800) and not dense(732)
 
 
