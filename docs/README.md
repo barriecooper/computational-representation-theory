@@ -1,10 +1,11 @@
 # Documentation guide
 
-For a stable citation use [v0.3.0](https://github.com/barriecooper/computational-representation-theory/releases/tag/v0.3.0) at [`207d45cd973f179e93af8b7d27f4ea62c80fa0f1`](https://github.com/barriecooper/computational-representation-theory/tree/207d45cd973f179e93af8b7d27f4ea62c80fa0f1). The [version guide](releases/README.md) links qualification, publication and earlier releases. These pages follow the working tree and include later results.
+[Why share a square?](mathematics/introduction.md) Start with two ways to compute the same power and ask what changes when you reuse a result.
 
-[Which sensor would you buy?](https://barriecooper.github.io/computational-representation-theory/Sensors.html) Spend five units, then change how reads are charged. The live experiment shows its own revision and can be newer than the stable release.
+[Which sensor would you buy?](https://barriecooper.github.io/computational-representation-theory/Sensors.html) Spend five units. When reads are charged on average, two purchases can tie. Would they still tie if you could report **any** estimate? [Work through the rounding step](mathematics/incidence/stopped-risk.md) or [reproduce the comparisons](evidence/README.md#reproduce-the-sensor-decisions).
 
-- [Mathematical introduction](mathematics/introduction.md) develops the motivation and ideas from elementary examples.
+## Find a result
+
 - [Mathematics at a glance](mathematics/overview.md) compares reusable theory and selected results. The [mathematical topic directory](mathematics/README.md) routes readers to detailed examples and exact statements.
 - [Terminology index](mathematics/terminology.md) supports lookup and distinguishes meanings across models.
 - [Research priorities](../ROADMAP.md#current-priority) distinguish the agreed work from proposed investigations.
@@ -14,5 +15,9 @@ For a stable citation use [v0.3.0](https://github.com/barriecooper/computational
 - [Lean quick start](../lean/README.md) covers building, running an example and using a module from another project. The [statement reference](../lean/README.md#statement-reference) gives the exact hypotheses and declarations.
 
 A checked statement refers to a Lean result at the documented pins. A conditional checked statement takes an explicit premise. Reviewed prose has mathematical review at the recorded scope. Exploratory notes preserve proposed arguments, controls and questions. Blocked and superseded work stays available with its original context.
+
+## Cite what you used
+
+Check the source for the tag in [GitHub Releases](https://github.com/barriecooper/computational-representation-theory/releases). The sensor decisions and live experiments came after v0.3.0. For later work cite the full commit, using the revision shown on the experiment if that is what you used.
 
 [Repository home](../README.md) · [Find a moved page](evidence/README.md#documentation-path-migration)
