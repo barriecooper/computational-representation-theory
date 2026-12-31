@@ -125,5 +125,11 @@ for name, ids in bookmarks.items():
     assert "can cost money" in article and "Main can move" in article
     assert f"<code>{revision}</code>" in article and "Recover this revision" in article
     assert "<!-- try:" not in article
+    for neighbor in {"Feedback": ["Sharing"], "Sharing": ["Cycle"],
+                     "Cycle": ["Sharing", "Diamond"], "Diamond": ["Cycle"]}[name]:
+        target = neighbor + ".html"
+        if not (site / target).exists():
+            target = repo + "Explorations/" + neighbor + ".md"
+        assert f'href="{target}"' in article.split("<main>")[1], (name, target)
     for route in re.findall(r'href="([^"]+/blob/[^"]+)"', article):
         assert route.startswith(repo) and Path(route[len(repo):].split("#")[0]).is_file(), route

@@ -6,7 +6,7 @@ A surveyor walks **0 → 1 → 2 → 0**. Up one, up two, down two. Can you put 
 
 ## Change the mark
 
-Starting at zero, the first two rises force heights 0, 1, 3. The closing edge must fall by three. Start at five instead and the heights become 5, 6, 8. You still need −3. Differences forget a common additive constant. Once you choose the start, there is no other freedom.
+In [Sharing](Sharing.md), a receipt count could hide the values. Here one specific piece of information is missing. Starting at zero, the first two rises force heights 0, 1, 3. The closing edge must fall by three. Start at five instead and the heights become 5, 6, 8. You still need −3. Differences forget a common additive constant. Once you choose the start, there is no other freedom.
 
 | Last rise c | Total 3 + c | Heights from 0 | Required last rise |
 |---|---|---|---|
