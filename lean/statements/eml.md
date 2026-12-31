@@ -105,9 +105,10 @@ whose imaginary part has magnitude less than one. The gate count includes
 
 ## Closed constant-one scalars
 
-[Issue #46](https://github.com/barriecooper/computational-representation-theory/issues/46)
-commissions [scalar synthesis](../CRT/Analytic/EML/Scalars.lean) with
-one scalar leaf under `scalarOne`, accepted in [PR #47](https://github.com/barriecooper/computational-representation-theory/pull/47). The `Closed` predicate rules out
+The [construction for closed scalars](../CRT/Analytic/EML/Scalars.lean) uses one scalar leaf under `scalarOne`.
+[Issue #46](https://github.com/barriecooper/computational-representation-theory/issues/46) · [PR #47](https://github.com/barriecooper/computational-representation-theory/pull/47)
+
+The `Closed` predicate rules out
 coordinate vertices throughout the stored graph. Each representation
 theorem uses the same valuation for every complex input.
 
@@ -182,8 +183,7 @@ and in-circuit sign testing remain outside the certified scope.
 
 ## Principal EML disk powers
 
-[Issue #50](https://github.com/barriecooper/computational-representation-theory/issues/50)
-commissions the [disk-power construction](../CRT/Analytic/EML/Results/DiskPower.lean).
+[Disk-power construction](../CRT/Analytic/EML/Results/DiskPower.lean) · [Issue #50](https://github.com/barriecooper/computational-representation-theory/issues/50)
 For every real $0<r\le\pi$ and natural $n$, `diskPower` constructs one
 finite principal EML DAG with fixed valuation `scalarOne`. Its output
 is defined throughout the open disk $`\|z-1\|<r`$ and equals $z^{2^n}$ there.

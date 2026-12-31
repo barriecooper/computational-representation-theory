@@ -38,7 +38,7 @@ The ordinary pinned Lake build compiles all 27 Native Post theory and control mo
 
 ### Historical Issue #149 verification
 
-The retained producer checkout at `54ebe6fd8f3bcb540ffac3179e7d522a87bc10c6` has identical `lean/` and workflow contents at the #149 baseline. Its nine packages matched the manifest. The producer audit checked 5,111 declarations under Lean 4.36.0.
+The retained producer checkout at `54ebe6fd8f3bcb540ffac3179e7d522a87bc10c6` had the same `lean/` and workflow contents as the #149 baseline. Its nine packages matched the manifest. The producer audit checked 5,111 declarations under Lean 4.36.0.
 
 All 26 transitive reports from the nine experiment modules contained only the allowed `propext`, `Classical.choice` and `Quot.sound`. The final probes test the actual decoder and both edge positions.
 

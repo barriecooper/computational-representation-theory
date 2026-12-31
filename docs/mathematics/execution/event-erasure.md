@@ -79,8 +79,6 @@ lake env lean Audit.lean
 lake env lean SATBenchmark.lean
 ```
 
-The original native run took 1.5 s.
-
-The cost-linkage revision requested in the [PR review](https://github.com/barriecooper/computational-representation-theory/pull/124#pullrequestreview-6170746019) adds the operational evaluator, compiled dispatch laws, and matched counter control. The recorded counter run took 0.09 s. Generated benchmark C places both counter calls between clock reads. The costed interpreter is a Lean source-level model.
+The original native run took 1.5 s. The [matched counter control](https://github.com/barriecooper/computational-representation-theory/pull/124#pullrequestreview-6170746019) took 0.09 s after the addition of the operational evaluator and compiled dispatch laws. Generated benchmark C places both counter calls between clock reads. The costed interpreter is a Lean source-level model.
 
 [Issue #123](https://github.com/barriecooper/computational-representation-theory/issues/123) used baseline `2faab16b20b5a62de5b1bddb69dc8047c8a6893a`. The staged transition, optional projection, runner and product laws are reused from [Issue #121](event-observer-laws.md). The support interface, generated emitters, cost model and countdown experiment were added for that comparison.

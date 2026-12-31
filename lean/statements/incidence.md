@@ -180,9 +180,8 @@ In [Affine](../CRT/Algebraic/Affine/BlockIncidence.lean), `BlockPlane` and `Bloc
 
 ## Incidence quotient and coherence
 
-Issue [#14](https://github.com/barriecooper/computational-representation-theory/issues/14)
-commissioned this pilot against baseline `292c231529505d93fa18b5e7b791ce3988b20933`.
-The researcher accepted the pilot in [PR #17](https://github.com/barriecooper/computational-representation-theory/pull/17).
+Ports are ordered and each vertex and occurrence sort is finite.
+Pilot [#14](https://github.com/barriecooper/computational-representation-theory/issues/14) · Baseline `292c231529505d93fa18b5e7b791ce3988b20933` · [Acceptance in PR #17](https://github.com/barriecooper/computational-representation-theory/pull/17)
 
 | Declarations | Baseline and classification |
 | --- | --- |
@@ -201,10 +200,8 @@ statements in the baseline are outside its scope.
 
 ## Concrete pushouts and assignment gluing
 
-[Issue #19](https://github.com/barriecooper/computational-representation-theory/issues/19)
-commissions the following Lean results against the accepted pilot at
-`228ecd6a35a657d0a993fe5a668bdc1ac2964902`. The proof scope is finite
-presentations and arbitrary type-valued targets.
+These results apply to finite presentations and arbitrary type-valued targets.
+[Issue #19](https://github.com/barriecooper/computational-representation-theory/issues/19) · Pilot baseline `228ecd6a35a657d0a993fe5a668bdc1ac2964902`
 
 | Checked declarations | Prose statement and classification |
 | --- | --- |
@@ -230,8 +227,8 @@ The arithmetic count charges one addition or multiplication per occurrence in th
 
 ## Weighted stored cost
 
-The commission uses the baseline that includes the accepted pushout and
-global recursion revisions. [Issue #24](https://github.com/barriecooper/computational-representation-theory/issues/24)
+Each occurrence is charged once, even when several ports refer to one vertex.
+The baseline includes the pushout and global recursion results. [Issue #24](https://github.com/barriecooper/computational-representation-theory/issues/24)
 · [Baseline `8a9bf09`](https://github.com/barriecooper/computational-representation-theory/commit/8a9bf0936bc09bb6b7ce806245a75c990707c0ef)
 · [PR #22](https://github.com/barriecooper/computational-representation-theory/pull/22)
 · [Pushout merge `7ef956a`](https://github.com/barriecooper/computational-representation-theory/commit/7ef956ac558ac92d97be66cf4bc446789620957f)
@@ -239,8 +236,7 @@ global recursion revisions. [Issue #24](https://github.com/barriecooper/computat
 
 - `Weights` and `storedCost` specialize the stored cost definition to
   natural-number weights and sum over the finite vertex sorts and occurrence
-  labels. Each occurrence contributes once even when its ordered ports
-  repeat a vertex. [Lean](../CRT/Foundations/Presentations/Cost.lean) · [Stored cost under gluing](https://github.com/barriecooper/computational-representation-theory/blob/8a9bf0936bc09bb6b7ce806245a75c990707c0ef/docs/presentations-and-gluing.md#stored-cost-under-gluing)
+  labels. [Lean](../CRT/Foundations/Presentations/Cost.lean) · [Stored cost under gluing](https://github.com/barriecooper/computational-representation-theory/blob/8a9bf0936bc09bb6b7ce806245a75c990707c0ef/docs/presentations-and-gluing.md#stored-cost-under-gluing)
 - `storedCost_le_of_surjective` verifies the quotient cost inequality.
   [Lean](../CRT/Foundations/Presentations/Cost.lean) · [Folding and finite unfolding](https://github.com/barriecooper/computational-representation-theory/blob/8a9bf0936bc09bb6b7ce806245a75c990707c0ef/docs/folding-and-sections.md#folding-and-finite-unfolding)
 - `Pushout.storedCost_le` uses the surjective quotient map from each
@@ -310,10 +306,7 @@ are documented in the [claim dependencies](../../docs/evidence/README.md#claim-d
 The [examples](../CRT/Examples/Representations/Unfolding/UnfoldingExamples.lean) include a witness
 incompatibility even when vertex assignments coincide.
 
-The claim dependencies link the accepted head, review and CI. The
-[analytic plan](../../docs/research/formalisation-readiness.md) proposes a separate
-domain semantics and leaves changes to pins and audit coverage for explicit
-approval.
+For the proposed domain semantics see the historical [analytic plan](../../docs/research/formalisation-readiness.md).
 
 ## Sections and intrinsic local–global cost
 
