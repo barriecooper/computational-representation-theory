@@ -1,0 +1,510 @@
+# Reconstructing a map from measurements
+
+[Question map](probe-reconstruction.md) · [Next · Observer changes](observer-sharing.md)
+
+A probe is a test object. If we know how maps from the probes behave, can we recover a map on the whole object? Start with a finite splitting over a field. The [shear](#a-map-lost-twice) shows what fails when we keep too little. Later we choose measurements on complex vector spaces and ask what still works in noise.
+
+[Checked reconstruction](../../../lean/statements/incidence.md#probe-reconstruction) · [Evidence](../../evidence/2026-12-17-probes.md) · [Origins of the Yoneda argument](near-silent-directions.md#sources-and-scope). The paper extensions and finite controls have their own hypotheses. A splitting gives no general sampling guarantee.
+
+## A finite identity in place of sums
+
+Work over a field $k$ in a linear category $C$. Use a small family $P_i$ with **every** ambient arrow between probes. Lean takes small Hom spaces and allows larger object universes. Put $h_X(i)=C(P_i,X)$, contravariant by precomposition. Full linear Yoneda takes all objects when size permits. An arrow between old objects is recovered by evaluating its natural transformation on the source identity. Linearizing an ordinary diagram category first freely spans each Hom over $k$ and extends composition bilinearly. That changes the arrows. Extending a realization linearly can further identify combinations with the same action. Neither step supplies execution or cost semantics for sums.
+
+A resolution consists of finitely many rows $r_j:X\to P_{t_j}$ and columns $c_j:P_{t_j}\to X$ with $\sum_j c_j r_j=1_X$. This expresses a retract in the additive hull, including repeated labels. For a linear natural family $b:h_X\to h_Y$ set
+
+```math
+g=\sum_j b_{t_j}(c_j)r_j,\qquad
+gf=\sum_j b_i(c_j r_j f)=b_i(f)\quad(f:P_i\to X).
+```
+
+The middle step uses naturality for $r_j f$. Conversely postcomposition by $g$ returns $g$ under recovery. Only the source needs a resolution. This checked inverse works without choosing a sum object in $C$.
+
+## Which images are diagrams?
+
+On an available finite biproduct $A$, take $r_j c_l$ equal to the identity on the diagonal and zero off it. Then $h_A$ is the sum of representables by the columns formula $f\mapsto(r_j f)_j$ with inverse $(u_j)\mapsto\sum c_j u_j$. Both commute with precomposition by associativity and distributivity. For $e^2=e$ the pointwise range equals $`\{f:ef=f\}`$ and precomposition preserves it. In coordinates the projector has entries $r_j e c_l$. For **resolved** $A,Y$, this image is naturally isomorphic to $h_Y$ iff there are $q:A\to Y$ and $s:Y\to A$ with $sq=e$, $qs=1_Y$. Indeed recover inclusion and projection through the proposed isomorphism, then use faithfulness on each source. The converse sends $f$ to $sf$ with inverse $u\mapsto qu$. With full Yoneda this tests every old candidate. With restricted probes an unresolved summand invisible to all probes can be added without changing a presheaf.
+
+**Paper extension to missing sums.** In the additive hull use finite lists and rectangular matrices. A formal projector $E$ on a list of probes has image represented by a resolved old $Y$ exactly when there are old arrows $s_i:Y\to P_i$, $q_j:P_j\to Y$ satisfying
+
+```math
+s_i q_j=E_{ij},\qquad \sum_i q_i s_i=1_Y .
+```
+
+Here indices denote occurrences. Apply the preceding recovery argument to each inclusion component out of $Y$ and Yoneda to each projection component out of a representable. Conversely those equations give the natural inverse maps. For all old candidates one can use the full presheaves on $C$. Splitting every such formal projector gives the Karoubi completion of the additive hull of the probes, realized as retracts of finite sums of representables. General linear presheaves can be larger, as an infinite-dimensional vector space over the one-object category $k$ shows.
+
+## Balanced reconstruction
+
+For a covariant linear realization $F$, form the direct sum over all probes of $C(P_i,X)\otimes_k F(P_i)$. Divide by the span of
+
+```math
+(fa)\otimes v-f\otimes F(a)v,\qquad
+a:P_i\to P_l,\quad f:P_l\to X,\quad v\in F(P_i).
+```
+
+The terms occupy slots $i,l$ respectively. This coend represents balanced bilinear families by linear extension and quotient descent. Evaluation sends $[f,v]$ to $F(f)v$. Its inverse on a resolved object is
+
+```math
+x\longmapsto\sum_j[c_j,F(r_j)x].
+```
+
+Evaluation of this sum gives $x$. In the other order slide each $r_j f$ to obtain $\sum_j[c_j r_j f,v]=[f,v]$. Thus the inverse is independent of the resolution. Postcomposition on generators commutes with evaluation and hence with the inverses between resolved objects. Only the expansion is finite. The restricted Hom presheaf can have infinite support.
+
+In [#330's action category](summands.md) objects carry indexed operators and arrows are all simultaneous intertwiners. The realization forgets the operators. The block identities supply the resolution. For finitely many orthogonal bricks, cross maps vanish and every endomorphism is scalar, so tensor bilinearity already enforces every slide. Flipping factors identifies the coend with the old tensor sum even before resolution. With a presentation its evaluation is therefore an isomorphism. No inner product enters.
+
+## A map lost twice
+
+Use the actual shear block $B$ with $N(x,y)=(0,x)$ and the zero-action line $L$. Every map $L\to B$ lands in the bottom axis. The head $B\to L$, $(x,y)\mapsto x$, is surjective but has no intertwining section. Line probes see the head as zero and their evaluation misses $(1,0)$. Using $B$ itself resolves $B$. Omitting balances now leaves the nonzero raw tensor
+
+```math
+N\otimes(1,0)-1_B\otimes(0,1)
+```
+
+in the evaluation kernel. For example apply the functional taking the second coordinate of $a(1,0)$ times the first coordinate of $v$ on $a\otimes v$. The slide for $N$ kills this tensor. Meanwhile the vector projector onto the first coordinate fails to commute with $N$. It has no intertwiner lift.
+
+For a less full diagram realization a projector requires an **idempotent** preimage and a splitting by allowed arrows through an old object. For a specified target splitting require those arrows to realize the specified maps up to an isomorphism of the splitting object. A lift of a linear map alone need not be idempotent without faithfulness. Even an intertwiner splitting needs a separate diagram lift.
+
+## What multiplicities remember
+
+This part only needs a preadditive category. For each probe $W$ supply a surjection $\rho:\mathop{\mathrm{End}}\nolimits(W)\to D$ of unital rings to a division ring detecting units by nonzero residue. Use operator multiplication. Thus the kernel consists of the nonunits and is the Jacobson radical. Define $\mathop{\mathrm{rad}}\nolimits(X,Y)$ by invertibility of $1_X-gf$ for every $g:Y\to X$. The swap identity gives inverse $1+f(1-gf)^{-1}g$ for $1-fg$. Together with factoring out a unit in the addition test, this gives the two-sided additive ideal laws.
+
+The checked model of the quotient is the image of the test map
+
+```math
+C(W,X)\longrightarrow D^{C(X,W)},\qquad
+f\longmapsto (g\mapsto\rho(gf)).
+```
+
+Its kernel is exactly the radical. If any residue is nonzero then $gf$ is invertible and changing $g$ makes $gf=1$. Conversely zero tests give residue one for every $1-gf$. Precomposition acts on the **right** by $\rho(a)$, implemented as left scalars over $D^{\mathrm{op}}$. Postcomposition $f\mapsto bf$ on classes is evaluation at $gb$ on tests. It preserves identities and composition. Write the space as $M_W(X)$.
+
+Assume distinct labels have only radical maps between them. For resolved $X$ and arbitrary $Y$, the checked surjectivity and equality criterion give
+
+```math
+C(X,Y)/\mathop{\mathrm{rad}}\nolimits(X,Y)
+\ \cong\ \prod_i\mathop{\mathrm{Hom}}\nolimits_{D_i}(M_{P_i}(X),M_{P_i}(Y)).
+```
+
+Indeed choose lifts $b_j:P_{t_j}\to Y$ of the prescribed images of $[c_j]$. The arrow $\sum b_j r_j$ realizes every matrix since $r_j f$ is either radical or acts by a residue scalar. Conversely a map inducing zero takes each $c_j$ into the radical, so expansion by the rows makes the map radical. This kernel argument needs no separation. The same expansion shows that matching columns span each space and labels outside the finite resolution give zero. The quotient identification is natural by the action laws. Choosing lifts or bases upstairs has no such guarantee.
+
+**Essential image (paper deduction).** With finite sums, the resolved subcategory modulo the radical realizes exactly the finite-support families of finite-dimensional right spaces up to isomorphism. Each probe gives one regular right module at its own label by surjectivity of the residue, and zero elsewhere. The construction preserves biproducts by the inclusion and projection equations. Take as many copies as the dimensions of the requested spaces. Without sums restrict to families actually attained.
+
+For a small Hom-finite additive idempotent-complete $k$-linear category take one representative per indecomposable isomorphism class. Here is why the hypotheses suffice. Nontrivial splitting strictly decreases finite endomorphism dimension on each child by the diagonal corner embeddings. Thus decomposition terminates. For an indecomposable, an endomorphism has minimal polynomial a power of $t$ or prime to $t$, since mixed factors would give a nontrivial polynomial idempotent by Chinese remaindering. It is nilpotent or invertible. For a nonunit $a$, every $ba$ is a nonunit by finite dimensionality, hence $1-ba$ is invertible by a finite series. This puts every nonunit in the radical and gives the division quotient. Between distinct representatives a composite cannot be a unit since a split inclusion into an indecomposable is an isomorphism. These deductions need no finite-length assumption on an ambient abelian category. Lean takes residues, separation and resolutions as data.
+
+For complex simultaneous actions `agree` identifies the kernel in [the earlier pairing](summands.md) with this categorical test via units of the commutant. The actual quotient carries postcomposition and its complex dimension counts matching indecomposable blocks. Only this comparison uses the earlier normalized trace and split scalar result. In general keep right division dimension. Upstairs one balances right Hom against the left action of the entire endomorphism ring on $F(W)$, together with cross relations. Downstairs a tensor over $D$ requires a left $D$-module. On the shear $N$ is radical but $F(N)\ne0$, so this action cannot descend. The radical quotient forgets a map needed even to impose the displayed balance.
+
+## Which repairs survive?
+
+Let $d:H\to E$ be linear and $S$ an allowed subspace. A particular attainable discrepancy $d(h)$ stays attainable iff $h\in S+\ker d$, by subtracting a permitted lift. Consequently
+
+```math
+d(S)=d(H)\quad\Longleftrightarrow\quad S+\ker d=H .
+```
+
+The checked criterion works over commutative rings. For [ordered endpoint blocks](summands.md), let $T$ cut a correction into cells and $R_p$ cut a discrepancy. Then $R_p d=d_p T_p$ and the rows jointly detect equality. A discrepancy $z$ is permitted exactly when **one** tuple $u\in T(S)$ solves $d_p u_p=R_p z$ for every pair. Separate solvability suffices for all $z$ precisely under the displayed criterion. Projecting $T(S)$ to individual cells can erase sharing.
+
+More generally transport requires invertible changes on corrections and errors intertwining the differential and carrying the whole allowed subspace. A coend isomorphism on objects alone gives none of these policy data. Corrections can be arbitrary linear maps, beyond the intertwiner category. Equal images give equal residual-only infima in fixed error charts. Budgets require comparing images of balls with the actual norms. For $d(x,y)=x$ and $S$ the diagonal, Euclidean minimum lift cost increases from $|x|$ to $\sqrt{2}|x|$. See [#326's bounded comparison](repair-budget.md). The second-order question there remains open. No gate or all-witness bound follows.
+
+## Choosing six measurements by character
+
+Suppose six scalar readings cost the same however we place them. Can their symmetry rule out a design before we evaluate anything? For the [coefficient differential](witness-coefficient-tangents.md#what-can-a-finite-batch-detect), **yes**. Two triples must miss an alternating change. Six points in one free orbit have room for it, yet the seed still matters.
+
+### What the character predicts
+
+Let a finite group act linearly on finite-dimensional complex spaces $V,W$. Choose any finite family of pairwise inequivalent simple representations $S_i$. Write $d_i=\dim S_i$. Count copies by the dimension of the space of equivariant maps from the simple. For the source this is
+
+```math
+m_i=\dim\mathrm{Hom}_G(S_i,V)
+=\frac{1}{|G|}\sum_{g\in G}\chi_V(g)\chi_{S_i}(g^{-1}).
+```
+
+Use $n_i$ for the corresponding target count. An equivariant observation $T$ acts on each space of copies by postcomposition $B_i(f)=T\circ f$. Then
+
+```math
+\dim\ker T\ \geq\ \sum_i d_i\max(m_i-n_i,0).
+```
+
+One missing type suffices. If $\sum_i d_i m_i=\dim V$, the exact nullity is $\sum_i d_i\dim\ker B_i$, and some intertwiner attains the lower bound. No target exhaustion is required.
+
+Here is why. Evaluate a column of maps on a chosen basis of each simple and add the results. Maschke splitting and Schur's lemma make those columns independent. Indeed a nonzero simple embedding splits, and composing with a retraction kills other types and gives scalars on its own type. Testing a putative relation this way separates the basis coefficients. The kernel therefore contains independent columns built from the block kernels. Rank-nullity on each block gives the inequality. Exhaustion makes evaluation an isomorphism, so these columns give the whole kernel. We can then transport any prescribed blocks back to the source, choosing injections or surjections for maximum rank. The bases and the maximizing maps involve choices. The postcomposition maps and their ranks are intrinsic.
+
+This is classical complex representation theory, formalised in `Incidence.Spectrum`. In [the residue calculation](#what-multiplicities-remember) of #331, passage to the quotient could lose a radical arrow. Here the full blocks retain the map, while the character alone forgets its blocks. With trivial actions as in the [common-section comparison](common-sections.md), the deficit reduces to ordinary dimension counting. Neither a projector nor an abstract optimal intertwiner supplies permission to alter a marked program.
+
+### Where to put the probes
+
+Set $z=-x-y$ and let $S_3$ permute the three coordinates by inverse indexing. Use the sign and symmetric polynomials
+
+```math
+D=(x-y)(y-z)(z-x),\qquad P=xyz.
+```
+
+The [marked program](../../../lean/CRT/Algebraic/Observation/CubicProgram.lean) computes the first two factors of $D$ as one product, multiplies by the third, then computes $xy$ and multiplies by $z$. It reads $P$ at baseline. Hold every operand fixed and vary the final coefficients of registers 2 and 0 in newest-first order. Optionally vary the constant too. Applying the existing `J` and evaluating gives $a+bD+cP$, with $a=0$ for the original pair. The coefficient action changes $b$ by the sign and fixes the other entries. The polynomial image carries the corresponding pullback action by the cubic transformation laws. Independence follows from joint detection below, so no invisible quotient is needed. There is no assumed action on the ordered multiplication stages.
+
+| Character | Identity | Swap | Three-cycle |
+| --- | ---: | ---: | ---: |
+| Class size | 1 | 3 | 2 |
+| Trivial | 1 | 1 | 1 |
+| Sign | 1 | −1 | 1 |
+| Sum-zero plane | 2 | 0 | −1 |
+| Two natural triples | 6 | 2 | 0 |
+| Regular | 6 | 0 | 0 |
+| Original pair | 2 | 0 | 2 |
+| With constant | 3 | 1 | 3 |
+
+A permutation trace counts fixed positions. One triple gives 3, 1, 0. Removing its constant line gives the plane. In the regular action only the identity fixes anything. For example the sign count for two triples is $(6-3\cdot2+2\cdot0)/6=0$. For a free orbit it is $6/6=1$. Pairing with all three rows gives respectively $(2,0,2)$ and $(1,1,2)$ in trivial, sign, plane order. The sources give $(1,1,0)$ and $(2,1,0)$.
+
+At scale $s=1,2$ the permutations of $(s,s,-2s)$ give three distinct positions, indexed by the exceptional coordinate. Its stabiliser fixes that index. The values $P=-2s^3$ distinguish the triples and $D=0$ throughout. In fact **every** intertwiner from the original pair to this target kills the nonzero direction $(1,0)$ by the missing sign type.
+
+For seed $v$, a batch indexed by group elements reads $a+b \mathrm{sgn}(g)D(v)+cP(v)$. Relabelling acts by left translation on indices. Subtract the swap reading from the identity reading to get $2bD(v)$. Their mean gives $a+cP(v)$. Thus the sign direction survives exactly when the coordinates are distinct, which makes the orbit free. A collision fixes a transposition. On the original pair full detection requires both $D(v)$ and $P(v)$ nonzero.
+
+| Six readings | Seed values (D, P) | Raw rank ceiling | Character ceiling | Attained |
+| --- | --- | --- | --- | --- |
+| Two triples | (0, −2), (0, −16) | 2 / 3 | 1 / 2 | 1 / 2 |
+| Orbit of (1, 2, −3) | (20, −6) | 2 / 3 | 2 / 2 | 2 / 2 |
+| Orbit of (0, 1, −1) | (2, 0) | 2 / 3 | 2 / 2 | 1 / 2 |
+
+Entries give original / enlarged ranks. The supplied original predictions hold. Our [extra prediction](https://github.com/barriecooper/computational-representation-theory/issues/393#issuecomment-7973868084) underestimated the enlarged control. Although its symmetric cubic vanishes, its constant and alternating columns remain independent. The equal-character control isolates a seed failure.
+
+**Selection rule.** For complete group batches on the enlarged slice, require some nonzero alternating value and two distinct symmetric values. Otherwise the sign is lost or the constant cancels the single symmetric value. Conversely two distinct rows $(1,P(v))$ separate the trivial copies and one contrast recovers the sign. One orbit always fails. The two free examples together suffice. Repeating a location adds no information. This minimum counts orbits under the stated rule, with no claim of minimum scalar cost across mixed designs.
+
+The core bounds, sharpness, tables, actions on slots and readings, kernel tests, attained ranks and selection rule are [Lean results](../../../lean/statements/incidence.md#probe-reconstruction). The pullback interpretation and collision converse here are paper deductions. [Integer minors](cubic-check.py) independently replay the examples. This is a design decision for one slice. The [network audit](https://github.com/barriecooper/computational-representation-theory/issues/387#issuecomment-7959536964) uses a 25-point grid for a different recovery question. Smaller proposed designs need their own restrictions checked. No network symmetry, global identifiability, conditioning or runtime conclusion follows.
+
+## When two free orbits see the same directions
+
+A six-point orbit can determine four coefficients out of six. A second disjoint orbit can add either two or **zero**. [Issue #395](https://github.com/barriecooper/computational-representation-theory/issues/395) asks how to choose before building the observation matrix.
+
+### Restrict the seeds first
+
+Let a finite group act on a finite-dimensional complex source $V$. A seed functional $L_i$ gives the readings $L_i(g^{-1}v)$ with left translation on the group index. For a simple $S$ of dimension $d$ use the small map
+
+```math
+B: \mathrm{Hom}_G(S,V) \longrightarrow \prod_i S^{\ast},\qquad
+f \longmapsto (L_i \circ f)_i .
+```
+
+At the identity these are precisely the restrictions of the sampled copy. Conversely every reading on that copy is obtained by applying the corresponding restriction to $g^{-1}s$. Thus the kernel of the induced block is exactly the kernel of $B$. [SeedStack](../../../lean/CRT/Algebraic/Observation/SeedStack.lean) proves this and sums the nullities weighted by simple dimensions when the source character counts exhaust the dimension. For $m$ copies alone, nullity is $d(m-\mathrm{rank}(B))$ and rank is $d \mathrm{rank}(B)$ by rank-nullity. Choosing copy inclusions as a basis and a basis of the simple writes each seed as a block with $d$ rows and $m$ columns. Changing bases preserves rank.
+
+Any subgroup fixing the functional forces its rows into the fixed dual space. For equivariant point evaluations the point stabiliser is one such subgroup. The functional can have more symmetry, for example the zero functional is fixed by the entire group. [SeedGain](../../../lean/CRT/Algebraic/Observation/SeedGain.lean) proves the sum of these fixed dimensions must reach the multiplicity even for a single selected type. For unrestricted functionals on a direct sum of copies, one may prescribe each restriction separately and fill successive rows with distinct coordinate covectors on the multiplicity space. This paper construction reaches the smaller of $m$ and the total row capacity, also for prescribed invariance under each seed's subgroup by using bases of its fixed dual.
+
+For a restricted pool, take the sum of the allowed row spaces. Full recovery on that type is possible exactly when the sum fills the multiplicity dual, provided the selected seeds may be taken together. Indeed the annihilator is the intersection of their kernels. For an old stack $A$ and proposed stack $B$, the checked theorem `marginal` computes the gain as the rank of $B$ restricted to the kernel of $A$. Dually this is the dimension of the new rows modulo the old ones. Repeating an index can increase nominal capacity but contributes zero gain. These are linear algebra deductions and a selection test, without a claim that greedy selection minimises cost.
+
+### A marked six-dimensional differential
+
+Use the standard permutation plane $x+y+z=0$ and three independent coefficient vectors $a,b,c$ in that plane. Put $Q=x^2+y^2+z^2$ and subtract $Q/3$ from each squared coordinate to obtain $w$. The reading is
+
+```math
+a\cdot v+b\cdot w(v)+Q(v)c\cdot v .
+```
+
+The bilinear dot product has Gram matrix with diagonal 2 and off-diagonal 1 in the first two coordinates, hence determinant 3. There is no conjugation. The [marked program](../../../lean/CRT/Algebraic/Observation/PlaneFeatures.lean) stores the three squares, then $Qx,Qy$. Its final affine form varies only along the specified six directions. The common centring term cancels against the zero-sum coefficient. The linear and cubic terms use the dependent third coordinate. The formula follows from the [coefficient differential](witness-coefficient-tangents.md#the-coefficient-differential). Simultaneous permutation preserves the readings. Only the slice needs this action, and the successful design proves independence already before evaluation.
+
+The three inclusions give independent intertwiners and character pairing counts exactly three. [Design.loss](../../../lean/CRT/Algebraic/Observation/PlaneBudget.lean) specialises the stack theorem. Via the invertible Gram matrix the seed columns are $v,w,Qv$. [PlaneRows](../../../lean/CRT/Algebraic/Observation/PlaneRows.lean) also checks the kernel directly by four permutations. The first minor is $D/3$ in the alternating convention above. A free seed therefore supplies the rows $(1,0,Q)$ and $(0,1,0)$ up to row operations. Its invisible coefficients are $(-Qc,0,c)$. Another point kills this entire plane precisely when it is nonzero and has different quadratic value. The origin contributes nothing.
+
+For $(s,s,-2s)$ the centred square equals $-sv$. Each nonzero scale supplies the row $(1,-s,6s^2)$. Three distinct nonzero scales suffice by interpolation. Any two scales admit a nonzero quadratic vanishing at both, even if zero is also sampled. [PlaneDesign](../../../lean/CRT/Algebraic/Observation/PlaneDesign.lean) checks these arguments, including arbitrary extra labels.
+
+| Representatives | Distinct points | Standard copies in target | Stacked rank | Actual rank |
+| --- | ---: | ---: | ---: | ---: |
+| A = (1,2,−3) | 6 | 2 | 2 | 4 |
+| A and −A | 12 | 4 | 2 | 4 |
+| A and (0,1,−1) | 12 | 4 | 3 | 6 |
+| One triple at scale 1 | 3 | 1 | 1 | 2 |
+| A and that triple | 9 | 3 | 3 | 6 |
+| Triples at scales 1, 2, 3 | 9 | 3 | 3 | 6 |
+
+The two free pairs have identical target characters and identical individual ranks. Negation changes the unordered coordinate set but preserves 14 as the quadratic value. The replacement has value 2. The mixed design uses 14 and 6. The table combines the checked selection, rank and character results with rank-nullity and the following orbit count.
+
+**Distinct-point cost.** On paper, delete the origin and keep one representative per orbit. This preserves injectivity because translating a representative merely permutes its readings. Three distinct coordinates give six permutations. Otherwise a nonzero point has a unique repeated value and three possible exceptional positions. Hence distinct orbits are counted exactly once in the reduced budget of six per free representative and three per scale. The checked `budget` theorem requires at least nine points, or twelve with free seeds only. The mixed and free pairs attain these bounds. Three triples tie the mixed point minimum but use three batches instead of two. Sampling all group indices costs six readings per batch even for a triple. Arbitrary scalar linear probes need only six independent readings by dimension. None of these counts measures execution time, conditioning or global identifiability.
+
+[Exact replay](plane-check.py) enumerates permutations and expands each Eisenstein entry into its rational multiplication matrix, doubling rank. In particular the free point consisting of the three cube roots of unity has quadratic value zero. It still gives rank four, unchanged by adding the origin, and gives six with a nonzero triple. This complex control is independent computational evidence. The [statement index](../../../lean/statements/incidence.md#probe-reconstruction) separates the Lean results. The next section tests restrictions on which seeds can be selected together.
+
+## Buying whole orbits
+
+[Issue #397](https://github.com/barriecooper/computational-representation-theory/issues/397) asks for the cheapest full recovery on the marked slice above. Maximising rank under a spending cap is a different objective. Here an offer is a labelled batch. Identical readings can have different labels, prices or permissions.
+
+### Why the price scan works for triples
+
+For a subset $S$ of the pool let $K_S$ be the simultaneous kernel and $r(S)$ the actual observed rank. [BatchRank](../../../lean/CRT/Algebraic/Observation/BatchRank.lean) gives zero at the empty set, monotonicity, submodularity and the exact increment
+
+```math
+r(S \cup \{i\})-r(S)=\mathrm{rank}(F_i|_{K_S}).
+```
+
+Here $F_i$ is the whole batch. As more offers are taken, the kernel shrinks, so gains decrease weakly. For complete scalar orbits, `weighted` computes this rank as the sum of the seed stack ranks multiplied by their respective simple dimensions under source exhaustion. Repeated labels and zero readings need no exception. These statements hold on the full subset lattice even if only some combinations are permitted.
+
+On one isotypic component divide by the simple dimension. If every singleton now has rank at most one, this is a linear matroid. A nonzero batch row space is a line, so choose one spanning row for it and use zero for a loop. The resulting vector family has exactly these subset ranks. [BatchGreedy](../../../lean/CRT/Algebraic/Observation/BatchGreedy.lean) checks exchange and the following certificate with natural prices.
+
+Scan the independently available offers by increasing price, accepting precisely positive gains. Each acceptance adds one. A skipped offer stays dependent on the final purchases no dearer than itself by diminishing returns. These two scan invariants give the cardinality and prefix hypotheses of `complete` and `cheapest`. Thus the purchases span the pool. At every price threshold a spanning competitor needs at least as many purchases above it, since its cheap rows lie in the span of the cheap accepted rows. Sum those counts over integer thresholds to compare costs. Ties may be scanned in any order. Full recovery requires that the pool itself span the source.
+
+[TripleOffers](../../../lean/CRT/Algebraic/Observation/TripleOffers.lean) checks that on repeated-coordinate offers the original differential has exactly twice the scalar row rank on **every** subset. This transfers the price rule to complete triples. A free batch can supply two multiplicity directions. The rank function is then a representable polymatroid on offers. Selling its rows separately would change the permitted purchases.
+
+### A strict greedy failure
+
+Take A and B at scales 1 and 2. Let C be the free seed $(-2,-11,13)/7$. Its entries sum to zero, are pairwise distinct and have squared sum $294/49=6$. This equals the value on A, while B has value 24. The character counts alone would allow AC to recover all three copies. The blind coefficients $(-6z,0,z)$ survive for every plane vector $z$.
+
+| Purchased labels | Multiplicity rank | Actual rank | Additive bill |
+| --- | ---: | ---: | ---: |
+| Empty | 0 | 0 | 0 |
+| A | 1 | 2 | 2 |
+| B | 1 | 2 | 4 |
+| C | 2 | 4 | 5 |
+| AB | 2 | 4 | 6 |
+| AC | 2 | 4 | 7 |
+| BC | 3 | 6 | 9 |
+| ABC | 3 | 6 | 11 |
+
+The initial gains per price are $1/2,1/4,2/5$. After A the remaining ratios are $1/4,1/5$. Thus density greedy strictly buys A then B and still needs C. [OrbitTariffs](../../../lean/CRT/Algebraic/Observation/OrbitTariffs.lean) checks the actual ranks, comparisons, blind direction and optimum. Under distinct-point prices 3, 3, 6 the first choice is a three-way tie. A forces B next, B first allows either A or C, and C first forces B. ABC and BAC cost 12 while BC and CB cost 9. This tie analysis is a paper calculation independently replayed below.
+
+### A guarantee despite overlap
+
+For independently available offers and positive additive prices, density greedy costs at most three halves of any spanning comparison list on this plane. [PlaneDensity](../../../lean/CRT/Algebraic/Observation/PlaneDensity.lean) uses the exact factor two and the dual plane dimension. [DensityCover](../../../lean/CRT/Algebraic/Observation/DensityCover.lean) proves the underlying two-row bound. The checked scan relation compares cross products and requires positive gain until the pool rank is reached. Such a move exists whenever that rank is still missing, since otherwise every remaining label stays redundant.
+
+Order a comparison cover once. After each greedy prefix charge each comparison item by its price multiplied by 0, 2 or 3 according as it adds zero, one or two units **after its predecessors** and the prefix. The charge drops telescope. If its residual contribution falls from $x$ to $y$, the weight falls by at least $2(x-y)/x$ for positive $x$. The greedy price per unit is at most this comparison item's price divided by $x$. Summing the drops in contribution gives exactly the new greedy gain because the comparison list spans. Thus the potential pays twice every greedy price and starts at most three times the comparison bill.
+
+This is the two-unit case of the classical harmonic bound for integer submodular cover. Compare [Wolsey, An analysis of the greedy algorithm for the submodular set covering problem](https://research.dial.uclouvain.be/entities/publication/a81e631b-bc8e-46b6-8630-dce8b3469c16). The linked record returned HTTP 403 here. No external theorem or novelty assertion enters the proof.
+
+### Exact selection with permissions
+
+Rotate each repeated-coordinate seed to put its exceptional coordinate last. This only permutes the group indices of a complete batch. Keep the original labels, prices and permissions, even for duplicates. The origin is allowed. [OrbitCertificate](../../../lean/CRT/Algebraic/Observation/OrbitCertificate.lean) proves the following test on this reduced interface.
+
+1. Enumerate unordered pairs containing a free point and a nonzero point with different quadratic value. Either order may witness the test.
+2. Enumerate triples of distinct nonzero repeated-coordinate scales.
+3. Keep permitted candidates and compare their actual prices. An empty list certifies infeasibility. Otherwise the least price is optimal, and all tied candidates can be retained.
+
+Indeed a successful set with a free seed contains a qualifying pair by `select`. Without one, the two-root obstruction forces three distinct nonzero scales. Each candidate works by the converse or interpolation. No proper subset works. These give exactly the inclusion-minimal successes. The checked `affordable` equivalence is at every inclusive budget. It requires permission to survive deletion and cost never to rise on deletion. Supersets may tie when extra labels are free. A prerequisite or a rebate for adding an item can invalidate this reduction.
+
+There are at most $\binom{n}{2}+\binom{n}{3}$ candidates on $n$ labels. This counts subsets only. Rotation, deduplication, arithmetic, equality, permission tests and pricing have separate costs. Lean gives a classical certificate over complex inputs. Enumeration is executable with decidable exact data as in the rational replay.
+
+**Shared resource test.** Add D at scale 3 with price 6. Suppose a protocol needs calibration permissions activated once per campaign. A uses keys 6 and 7, B uses 8 through 11, C uses 0 through 4 and D uses 0 through 5. The union tariff preserves all singleton prices. Under independent billing BC is optimal at 9 even in the larger pool. Under union billing CD costs 6 and BC still costs 9. Any successful set must contain two of B, C, D since AB, AC and AD all fail. This proves the lower bounds by monotonicity. Lean checks both optima and union monotonicity. As in [shared retained states](https://github.com/barriecooper/computational-representation-theory/issues/375), the counted object is a union. Here it consists of permissions. No reuse of arithmetic at different input points is assumed.
+
+[Exact replay](tariff-check.py) builds the actual rational point readings from permutations. It checks all 64 subsets after adding a rotated duplicate and the origin, all 4096 rank comparisons for submodularity, the tied point-price paths and the two optima. The [statement index](../../../lean/statements/incidence.md#probe-reconstruction) links the general results and transfers.
+
+## Which full-rank measurement survives noise?
+
+Two batches can cost the same, recover all six coefficients exactly, and differ by a factor of 58 in worst-case error. In the [marked differential](#a-marked-six-dimensional-differential), take all permutations of $(0,1,-1)$ and its multiple by $r$, with $0\lt r\le2$. Retain both labels even at coincidence. Use the sum of squared moduli of twelve readings and the sum of three **ambient** plane norms squared. For example $(1,1,-2)$ costs six squared units.
+
+If data error has norm at most one and coefficient error must be at most one, choose $r=2$ over $r=1.01$. Both have rank six and cost two free batches. Only the first guarantees the tolerance, even allowing nonlinear reconstruction.
+
+### How to measure a copy
+
+Let $T:V\to W$ intertwine finite-dimensional unitary complex representations of a finite group. Taking adjoints and replacing the group element by its inverse makes $T^*$ equivariant. For copies $f,g:S\to V$ of a simple of dimension $d$, Schur's lemma gives
+
+```math
+f^*g=[f,g]I_S,\qquad
+[f,g]=\frac{1}{d}\sum_j\langle f e_j,g e_j\rangle
+     =\langle f u,g u\rangle
+```
+
+for an orthonormal basis and any unit vector $u$. Thus unit copies are precisely isometric embeddings. The block $Bf=T^*Tf$ is positive since $[f,Bg]=[Tf,Tg]$. Use the conjugate Gram matrix of postcomposition in orthonormal copy coordinates. A nonorthogonal chart needs both metric matrices.
+
+Evaluate one copy per basis direction and sum. Cross terms vanish between inequivalent types by Schur and between different directions of one type by the scalar identity. Source and output energies are sums of $[f,f]$ and $[f,Bf]$ respectively. This gives an isometry onto the represented subspace. Equality of counted and actual source dimensions makes it onto. Then the extreme squared gains are the extreme block eigenvalues over nonempty types. Each level contributes its block multiplicity times $d$, by counting kernels after shifting by that level. Zero recovers the earlier nullity formula. A partial list still gives trial directions and upper bounds for least gain. A global floor needs control of omitted types.
+
+For scalar seeds $L_i$ put $\ell_i=L_i f$. Summing sample pairings over labels gives an invariant form by reindexing. Its diagonal on unit vectors is constant. Sum over the simple basis to compute that constant. Every group translate of the basis remains orthonormal, so Parseval gives
+
+```math
+d\sum_{i,g}|\ell_i(g^{-1}u)|^2=|G|\sum_i\|\ell_i^*1\|^2.
+```
+
+The Riesz vector has the ordinary dual norm by Cauchy–Schwarz with equality in its direction for a nonzero functional. Polarization gives the stack Gram times $|G|/d$. Averaging over the group divides by $|G|$. Counting distinct points once divides each seed term by its stabiliser size. For weighted readings sum weights on repeated points first. Arbitrary weights can break invariance and couple types.
+
+### From gain to error
+
+Write $E=(\ker T)^\perp$. On nonzero $E$ compactness gives a unit minimizer of gain $\sigma\gt 0$. For every $x\in E$ and every $y$ within $\delta\ge0$ of $Tx$, project $y$ onto the range and invert there. Contraction gives error at most $\delta/\sigma$. At zero data both opposite minimizers scaled by that radius are possible. The triangle inequality forces at least that error on one for every rule. This proves exact absolute minimax error. A relative condition number also involves the largest gain.
+
+If $E$ is zero, output zero with zero loss. On the original source a nonzero kernel gives least gain zero and unbounded error even without noise, by scaling invisible inputs. At coincidence the least positive gain is two although the full least gain is zero.
+
+### Why the rate is quadratic
+
+The centered square $(-2,1,1)/3$ is perpendicular to the unit-scale seed and has squared norm $2/3$. Linear and cubic covectors are parallel with ratio two. Scaling gives powers one, two and three. The factor $6/2$ predicts the square channel $2(1+r^4)$ and the following block, each repeated twice.
+
+```math
+B_{11}=6(1+r^2),\quad B_{12}=B_{21}=12(1+r^4),\quad B_{22}=24(1+r^6).
+```
+
+An independent Lean expansion through the five-product witness, its allowed slice and labelled observations gives
+
+```math
+6\|a+2c\|^2+6r^2\|a+2r^2c\|^2+2(1+r^4)\|b\|^2.
+```
+
+The block determinant is $144r^2(r^2-1)^2$. At one the large level is 60, the blind plane is $(-2z,0,z)$ and rank falls from six to four. Dividing by the large level gives **48/5 per disappearing level**, correcting the proposed 96/5, which counts both. With $h=r-1$ the determinant has relative linear term $3h$ after removing the quadratic zero and the large level has relative term $156h/60$. The relative correction $0.4h$ predicts slightly better recovery above coincidence than just below.
+
+For the checked squeeze put $D=2r(r^2-1)$ and $C=\max(1+r^2+4(1+r^6),3D^2)$. The first term is the unscaled trace and the second protects the square channel. A sum of squares for the adjugate bound and trial plane $(-2rz,0,z)$ give
+
+```math
+\frac{6D^2}{C}\le \sigma_{\min}^2
+\le\frac{24(r-1)^2(1+r^4)}{1+4r^2}.
+```
+
+Both sides divided by the squared gap tend to $48/5$. Write $p$ for the six linear readings of $z$. On the blind plane the derivative is $(0,4p)$. Its diagonal half lies in the old range and the remainder $(-2p,2p)$ is orthogonal to every old reading. This gives squared norm $48\lVert z\rVert^2$ for source cost $5\lVert z\rVert^2$. Observation splits at first order and energy at second order. The nonzero projection rules out tangential second repair.
+
+The [real ordered comparison](relative-hodge.md) obtains frames from Mathlib. For source dimension $n$, ascending zero-based index $i$ reads decreasing singular index $n-1-i$, retaining source zeros for wide maps. The complex calculation proves the squeeze and projection directly. There is no checked field conversion here. On paper a complex orthonormal eigenbasis gives two real directions per vector by adjoining its imaginary multiple, so each complex double level counts four times over the reals.
+
+### A network diagnostic without symmetry
+
+For the [binary witnesses](witness-coefficient-tangents.md), restrict first-output tangents to $(0,y)$. The square gate derivative contains a factor of the first coordinate, both baseline registers vanish, and only an affine readout survives. Constant and input readout slots supply any intercept and slope. The mixed witness has an actual lift of $y^2$. Measure at $0,h,2h$ with $0\lt h\le1$. The contrast $(1,-2,1)$ annihilates affine nuisance and returns $2h^2$ per unit quadratic coefficient.
+
+The nearest residual for the quadratic is $h^2(1,-2,1)/3$. Its norm is $d_h=2h^2/\sqrt{6}$. Divide the contrast by $2h^2$ for coefficient error at most $\delta/d_h$. Opposite coefficients with the best affine corrections attain the lower bound. For binary discrimination of zero versus one with arbitrary nuisance, the closed noise tubes are disjoint exactly for $2\delta\lt d_h$. At equality the midpoint is ambiguous. At $h=1$ and $h=0.1$ the distances differ by a factor of 100. With radius 0.01 on $[0,2]$ only the separated stencil guarantees discrimination. The earlier one-quarter threshold used componentwise errors at unit spacing. These are measured first variations. Finite parameter steps need independent control of higher terms and noise after differencing.
+
+### Evidence and scope
+
+Run [the SymPy replay](conditioning-check.py) with Python and SymPy 1.14. It constructs rows in an orthonormal ambient basis, checks the full Gram matrix exactly, then fits the stencil by least squares. The [preregistered comparison](https://github.com/barriecooper/computational-representation-theory/issues/401#issuecomment-8092505210) survives.
+
+| Scale | Rank | Least squared gain | Worst error for unit noise |
+|---|---:|---:|---:|
+| 0.99 | 6 | 0.000955801 | 32.35 |
+| 1 | 4 | 0 | unbounded on the original source |
+| 1.01 | 6 | 0.000963483 | 32.22 |
+| 2 | 6 | 3.267090491 | 0.5532 |
+
+The [checked statements](../../../lean/statements/incidence.md#conditioning-and-recovery) cover Schur reduction, labelled stack energy, orthogonal synthesis, shifted multiplicities, minimax recovery, real ordering, the complex squeeze and projection, and the network responses with coefficient bounds. Dual norm interpretation, polarization, weight changes, eigenvalue expansion, realification, affine slot sufficiency and binary tube interpretation are paper arguments. The raw comparison is experimental. The unitary identities and minimax principle are classical. The transfer to these marked measurements and the resulting decisions are the application.
+
+## What does robust recovery cost?
+
+Two complete batches can determine all six coefficients exactly. With total Euclidean noise of radius $12\sqrt{2}$ and required coefficient error at most one, even **110 batches fail**. Buying 98 at scale one and 13 at scale two works. If a seller instead offers individual bounded real readings, the same design still wins at **666 readings**, even against buyers who can choose every angle separately.
+
+[Lean statement guide](../../../lean/statements/incidence.md#robust-observation-prices) · [Exact replay](robust-check.py)
+
+### Fix the signal before shopping
+
+Let $X$ be the whole finite-dimensional signal space with a fixed inner product. A subspace can serve as X if signals are restricted to it in advance. No unknown nuisance component outside X is allowed in this model. An offer is a labelled linear map $D_i$ with a fixed data metric and a price. A purchase is a permitted finite set of labels. Distinct labels can buy identical maps, each charged once. The stacked observation has squared norm equal to the sum of squared output norms.
+
+For every signal x and all data y with $\lVert y-Dx\rVert\le\delta$, require $\lVert F(y)-x\rVert\le\varepsilon$. The estimator F may be arbitrary. With positive radii the [exact test](../../../lean/CRT/Algebraic/Observation/FixedRisk.lean) is
+
+```math
+\sum_{i\in S}\lVert D_i x\rVert^2\ge\tau\lVert x\rVert^2
+\quad\text{for every }x,\qquad \tau=(\delta/\varepsilon)^2.
+```
+
+The [earlier minimax calculation](#from-gain-to-error) applies after proving injectivity on X. A nonzero kernel would allow arbitrarily large opposite signals producing the same data. For an injective stack the least singular direction gives opposite signals whose noisy observations both equal zero. Projection onto the range followed by inversion attains the matching bound. Using each stack's own kernel complement instead would let an empty purchase change the question.
+
+The zero space needs only the constant zero estimator. With zero noise, injectivity is necessary and sufficient for any finite nonnegative tolerance. With positive noise and zero tolerance only the zero space works. We exclude negative radii. [RobustMarket](../../../lean/CRT/Algebraic/Observation/RobustMarket.lean) gives an inclusive budget test and a least feasible price or infeasibility for a finite pool. Permission can depend on the entire set. Ordinary tariffs are nonnegative, although the finite minimum argument even allows signed costs. There are at most $2^N$ subsets of N labels. This is a mathematical decision criterion over real forms, with no claim of an executable real comparison oracle.
+
+### What makes a purchase impossible?
+
+For complete equivariant offers use fixed unitary actions and a separated list of simple types. For each simple choose one unit vector e. Vary f over **all** maps intertwining that simple with the source, including arbitrary combinations of repeated copies. [unitBlocks](../../../lean/CRT/Algebraic/Observation/PurchaseBlocks.lean) replaces x by f(e) in the test above. The inequality is necessary on each listed type. It is sufficient when the simple dimensions times their multiplicities sum to the source dimension. Schur's lemma makes evaluation at one unit vector sufficient, and orthogonal synthesis sums the result over a basis of each simple. Thus the purchased Gram forms add on each multiplicity space. A simple of dimension d repeats its levels d times. Keeping only the separate diagonal copy tests could miss cancellation. All group labels, including stabilizer repetitions, enter a complete batch. An arbitrary subset of scalar readings need not be equivariant.
+
+A failure certificate needs much less. Pick test signals $z_j$ and nonnegative weights $w_j$ satisfying $\sum_j w_j\lVert z_j\rVert^2=1$. Score offer i by $q_i=\sum_j w_j\lVert D_i z_j\rVert^2$. Every successful purchase has total score at least the floor, even if the test directions span only a small part of X. Thus a strict upper bound on all affordable permitted scores excludes every estimator. With nonnegative allowances and rate, a [price certificate](../../../lean/CRT/Algebraic/Observation/FramePrice.lean) follows without subset enumeration.
+
+```math
+q_i\le a_i+\lambda p_i
+\quad\Longrightarrow\quad
+\tau\le\sum_i a_i+\lambda B
+\quad\text{for any successful budget }B.
+```
+
+One can charge the entire score of each free label to its allowance. Positive rate and equality at a feasible permitted design certify its least price. For m tests the additive certificate uses m evaluations per offer, plus the primal gain check. This argument uses neither deletion of redundant rank witnesses nor diminishing returns of the weakest level.
+
+### Why these two radii?
+
+Use the [marked differential](#a-marked-six-dimensional-differential). The complex signal consists of three zero-sum triples a, b, c. [PlaneRisk](../../../lean/CRT/Algebraic/Observation/PlaneRisk.lean) embeds all six coordinates into nine ambient coordinates once and for all. Each plane uses the metric of the triple, whose chart matrix has diagonal entries 2 and off-diagonal entries 1. At a real scale between zero and two, a unit-price batch reads all six permutations of the seed $(0,s,-s)$. The [energy identity](../../../lean/CRT/Algebraic/Observation/PlaneEnergy.lean) gives
+
+```math
+6s^2\lVert a+2s^2 c\rVert^2+2s^4\lVert b\rVert^2.
+```
+
+Test $(-6u,0,u)$ for unit u. With $x=s^2$, the squared response per unit signal energy is $24x(x-3)^2/37$. Since $4-x(x-3)^2=(4-x)(x-1)^2$, every scale contributes at most $96/37$, with equality only at one or two. [RayDual](../../../lean/CRT/Algebraic/Observation/RayDual.lean) therefore requires at least $111k$ batches for squared floor $288k$, for every positive integer k.
+
+At $98k$ and $13k$ copies respectively, the linear and cubic block divided by k has rows (900, 3672) and (3672, 22320). The quadratic level is 612. Subtracting the required floor times the source energy leaves exactly
+
+```math
+k\left(612\lVert a+6c\rVert^2+324\lVert b\rVert^2\right).
+```
+
+This [completion](../../../lean/CRT/Algebraic/Observation/RayPrimal.lean) proves attainability for complex signals. Equality in the dual bound forces every batch to be a contact. Perturb the first component to $(-6+h)u$. The excess is a nonnegative quadratic in h vanishing at zero, so its linear coefficient vanishes. With m small and l large batches the resulting equation is $-96m+192l+6912k=0$ using a plane vector of squared length two. Together with the total it [forces the allocation](../../../lean/CRT/Algebraic/Observation/RayEquality.lean). [batchPrice](../../../lean/CRT/Algebraic/Observation/RayPrice.lean) applies to a labelled pool containing a permitted copy of this design even when other scales are available. No integer interpolation between these budgets is assumed.
+
+### Why can individual angles do no better?
+
+Now charge one per scalar reading. Allow **any fixed finite list** of real plane points v with squared ambient length $q\le8$. The marked formula uses a bilinear dot product. Only on real points can we identify its quadratic with the Hermitian squared length in this argument. Test the same weak combination along the two perpendicular triples (0,1,−1) and (2,−1,−1), normalizing the signals by their respective lengths and giving each half the weight. [RealProbe](../../../lean/CRT/Algebraic/Observation/RealProbe.lean) computes the score directly from the five-product readout.
+
+```math
+\frac{q(q-6)^2}{74}\le\frac{16}{37},
+\qquad 32-q(q-6)^2=(8-q)(q-2)^2.
+```
+
+The two directions remove the angle from the score. No symmetry of the competitor was used. [scalarPrice](../../../lean/CRT/Algebraic/Observation/ScalarPrice.lean) proves that exactly the budgets at least $666k$ work at the stated floor. Moreover [radialCounts](../../../lean/CRT/Algebraic/Observation/ScalarEquality.lean) forces $588k$ readings at squared radius two and $78k$ at eight. This uses the same perturbation after taking the angular trace. The proof does not determine individual angles or address complex probe placement or adaptive designs.
+
+**Which designs are covered?** A marked list of orbit offers fixes the available batches. The radial lower bound here also tests arbitrary real directions subject to the stated bounds. It does not force a unique angular placement. For a different question, estimating only the low coefficients in the presence of an unknown tail, [the inverse row test](regular-pencils.md#a-row-test-for-arbitrary-measurements) separates nuisance and reading error. A full-signal Gram floor alone would miss the target restriction.
+
+### What changes when errors can repeat?
+
+Double the complete 111-batch design. Under one radius-24 ball and tolerance one, the floor rises from 288 to 576 and the verdict changes from failure to success. Under independent absolute bounds of 24 per reading, the adversary can erase both signs of the same weak signal on both copies. In general [repeatBox](../../../lean/CRT/Algebraic/Observation/RepeatNoise.lean) proves equivalence for any nonempty collection of identical repeats. Ignore the extras in one direction and repeat the same corrupted data in the other. These deterministic conventions have different uncertainty sets.
+
+**Independent replay.** [robust-check.py](robust-check.py) evaluates each chronological register, perturbs the final readout and builds the source form by polarization. It checks the degree-six generalized characteristic polynomial at seven exact values and verifies the six eigenvectors. The levels are 288, 612 and 22932, each twice. The designs with counts (1,1) and (97,13) both have rank six yet fail the floor 288. The reduced shifted two-by-two determinant in the latter case is −58752. Rational off-ray tests and the repeated-error example check the normalization. These finite controls supplement the continuum proofs.
+
+**Context.** The lower frame inequality, E-optimal design criterion, least-eigenspace test and invariant averaging are established methods. Compare Kiefer, *Optimum Experimental Designs* (1959) and *General Equivalence Theory for Optimum Designs (Approximate Theory)* (1974), and Pukelsheim and Studden, *E-optimal designs for polynomial regression* (1993). The transfer here starts with the allowed differential of a fixed program, fixes the inherited source metric, and certifies exact integer purchases against the specified competitors. Changing coordinates without transporting the metric can change the answer.
+
+## Can symmetry replace a reverse step?
+
+Buy one forward reading from each of three channels. With $\omega$ a nonreal cube root of unity, the noiseless outputs at input $z=c$ are
+
+```math
+F_j(z)=\omega^j z+\kappa\omega^{2j}z^2,\qquad j=0,1,2.
+```
+
+Multiply reading $j$ by $\omega^{-j}$ and average. The linear terms agree and the quadratic terms sum to zero. With one joint Euclidean noise ball of radius $\sqrt3$, the worst absolute error is one. For $|c|\le2$ and $|\kappa|\le1$, **even three signed readings from one channel cannot guarantee error below 1.01**. The distinction is access to different phases. Here is how to predict it and how to tell when it disappears.
+
+### What survives a change of path?
+
+Take finite-dimensional complex representations of a finite group, with a fixed base point translated to zero. Use a holomorphic second jet, or simply a polynomial, with equivariant observer $F$ and invariant Hermitian metrics. Average positive forms over the group if the metric is a design choice. A prescribed noise metric must actually be checked. With the constant removed, write $F(z)=Lz+Q(z,z)+o(\Vert z\Vert^2)$ where $Q$ is symmetric and equals half the second differential. For real time and $z(t)=tv+t^2a+o(t^2)$ the first two coefficients are
+
+```math
+Lv,\qquad La+Q(v,v).
+```
+
+Thus acceleration is $2a$. For the exact quadratic map on the truncated path the remaining terms are $2t^3Q(v,a)+t^4Q(a,a)$. Substituting $t=s+\lambda s^2$ adds $\lambda Lv$ to the second coefficient. The class of $Q(v,v)$ modulo the image of $L$ survives both choices. Orthogonal projection gives its minimum-norm representative. For an immersion with a Euclidean ambient metric this is half the normal acceleration. With a kernel there need not even be a well-defined form on observed velocities. For example $F(x,y)=(x,y^2)$ distinguishes lifts of the same first coefficient at second order.
+
+The mesh and action constrain which maps are allowed. They do not supply an embedding, a metric, an evolution law, a sampling operator or a preferred lift. The [repair calculation](#which-repairs-survive) also discards an image, for a different purpose. The [eight-reading experiment](witness-coefficient-tangents.md#what-does-unknown-curvature-cost) has spatial terms $tcy^2$ and $t^2by^2$ proportional at a common step. No spatial projection there separates them. That coefficient describes a chosen path. Unrestricted $a$ likewise adds the entire velocity image to the nuisance at a common nonzero step. Distinct step sizes can change the stacked images. Higher-order remainders require their own bounds before a jet prediction becomes a finite-step guarantee.
+
+### Which copies must be observed?
+
+After sampling, let $L:W\to Y$ denote the actual velocity map and $N$ the linear span of unwanted observations. In characteristic zero, polarization gives the span of $Q(v,v)$ as the image of the induced map from $\mathrm{Sym}^2 W$. Include all permitted acceleration images and other drift. With $P$ orthogonal projection onto $N^\perp$, a linear decoder satisfying $DL=I$ and $DN=0$ exists exactly when $PL$ is injective. Indeed such a decoder factors through the quotient. Conversely invert there on the velocity image and extend linearly.
+
+For nonzero $W$ and injective $PL$ the least gain and optimal amplification are
+
+```math
+\sigma^2=\lambda_{\min}(L^*PL),\qquad \|D\|_{\min}=1/\sigma.
+```
+
+The projected least-squares inverse achieves the bound. A unit minimizing direction forces it by applying the decoder to its projected image. For arbitrary additive nuisance and unrestricted velocities, noise radius $\delta$ gives exact error $\delta/\sigma$ even against nonlinear decoders. Cancel the tangent-to-nuisance component with an allowed nuisance vector and use opposite velocities of length $\delta/\sigma$ along that direction, cancelling the residual with noise. If injectivity fails, scale a hidden velocity arbitrarily. A zero velocity space costs zero, as does zero noise in the injective case. These lower bounds require the stated freedoms. A bounded or tied family can have much smaller risk.
+
+Equivariance at the fixed point makes $L$ and the symmetric-square map intertwiners by comparing coefficients and polarizing. For a character $\chi$ of $W$, the symmetric-square character at $g$ is $(\chi(g)^2+\chi(g^2))/2$ by summing unordered eigenvalue products. Use the character inner product to locate possible common types. If $L$ is injective and the nuisance has disjoint types, Schur's lemma gives separation and invariant metrics make the two images orthogonal. For a cyclic eigenline of weight one the square has weight two. This predicts a forward contrast before optimizing any steps.
+
+With overlap write the actual maps on the copies of each simple $U$ as $A_U,B_U$ for velocity and nuisance. Test
+
+```math
+\mathrm{rank}[B_U\ A_U]-\mathrm{rank}(B_U)=\dim\mathrm{Hom}_G(U,W).
+```
+
+Indeed the projected map on that block is the identity on $U$ tensored with the projected copy map. Its kernel dimension contributes $\dim U$ times the copy nullity. Take the smallest eigenvalue over the projected copy Grams in orthonormal copy coordinates, using the [copy metrics](#how-to-measure-a-copy). For two identical output characters, place velocity at $(1,0)$ and nuisance at $(0,1)$, $(1,0)$ or $(2,1)$. The squared gains are one, zero and one fifth with identical character data. This occurs for genuine quadratic jets already with trivial actions on a scalar source and $Q(z,z)=z^2$ times the specified column.
+
+Check sampling separately. A complete orbit at a common step carries the shift action. Restricting to a subgroup requires decomposing again. A lone channel has no such cyclic shift and both columns can coincide. A partial list or unequal step assignment requires a new intertwining check or direct Gram computation. The [network stencil](#a-network-diagnostic-without-symmetry) illustrates why rank alone cannot price that loss.
+
+### Which lists reach the floor?
+
+Mark a complex input wire prepared at $z=tc$ by the experiment, a fixed phase multiplier, a square gate and an affine readout with shared unknown weight $\kappa$. The input and intermediate wires are inaccessible. Equivalently fan out the input and its square with the displayed phase weights. Rotation by $\omega$ shifts channel $j$ to $j+1$ modulo $q$ because $\omega^q=1$. For a primitive root and odd $q\ge3$ these are distinct channels. The proof of cancellation needs only a nontrivial unit root. The parameter is invariant under rotation, fixed within a hypothesis and free to change between hypotheses.
+
+Charge one preparation and one scalar complex read for each of $n$ predetermined queries, including repeats. A negative real step needs reverse access and costs a full reading. Zero baseline is known algebraically and costs no query. Generating the whole orbit has no discount. A device supporting arbitrary phase preparation on one channel can emulate the orbit at the same scalar cost. A device exposing internal wires or charging for a whole array at once defines another experiment.
+
+Put $x_i=t_i\omega^{j_i}$ with $0\lt |t_i|\le1$, and $r=\delta/\sqrt n$ with $0\lt r\lt S$, $K\gt0$. The observation is $x_ic+\kappa(x_ic)^2$ plus noise with squared norm at most $nr^2$, for $|c|\le S$, $|\kappa|\le K$. Every decoder pays at least $r$ since $c=\pm r$, $\kappa=0$ can both give zero data. The floor is attainable exactly when
+
+```math
+|t_i|=1\quad\text{for every }i,\qquad
+\sum_i t_i^3\omega^{j_i}=0.
+```
+
+The sum is the column correlation $\sum_i\overline{x_i}x_i^2$. At unit magnitude it equals $u=\sum_i x_i$. Use $\sum_i\overline{x_i}y_i/n$ on the raw data $y$. Its norm is $1/\sqrt n$ and the quadratic response vanishes. In the independent relaxation the squared projected gain at unit magnitudes is $n-|u|^2/n$. The [fixed-list minimax construction](witness-coefficient-tangents.md#price-one-list-first) also prices bounded independent discs of radii $S,KS^2$ and the joint ball. This gives an upper bound for the tied model. To prove necessity we must return to actual gates.
+
+Set $d=\kappa c$ and $E(d)=\sum_i |x_i(1+x_id)|^2$. A short step gives $E(0)\lt n$. Otherwise if $u\ne0$, take $d=-h\overline u$ with $h=\min(Kr/|u|,1/n)$. Then
+
+```math
+E(d)=n+n|d|^2+2\Re(ud)=n-(2h-nh^2)|u|^2\lt n.
+```
+
+In either case choose $r\lt s\le S$ sufficiently close to $r$ that $s^2 E(d)\le nr^2$. Use $(c,\kappa)=(s,d/s)$ and $(-s,-d/s)$. Each uses one legal shared weight, the signals are opposite, and a single noise vector per hypothesis cancels the entire list. The common output forces error at least $s$. If $K=0$ the moment constraint disappears. At $r\ge S$ zero decoding already attains $S$ by the same opposite-input test. At zero noise the strict perturbation argument does not apply.
+
+### What does symmetry save?
+
+A forward full orbit sums to zero by the geometric series. For three channels the sole real relation among $1,\omega,\omega^2$ is their sum, by taking imaginary parts after eliminating $\omega^2$. Hence forward counts must agree. With signed access the positive counts minus negative counts must agree across channels. A missing channel defeats any nonempty forward purchase at the floor. Repeating complete orbits works. One opposite pair works even on one channel, and so do repeated pairs at any even budget. Signed multichannel access always includes the forward choices.
+
+For odd $n=q$ on one channel absorb its unit phase into $c$. Even the closed cube of real steps including zero has no balanced unit list by parity. At each list the strict inequality $s^2E(d)\lt nr^2$ holds at $s=r$ for some $|d|\le Kr$. This union of open sets contains the product of the singleton radius and the compact cube. The tube lemma gives one larger $s\le S$ valid for the entire cube with a list-dependent $d$. Thus even the infimum over signed single-channel schedules exceeds the floor.
+
+For the opening example let $H=3-\sum t_i^2$. If $H\ge1/4$ use $d=0$. Otherwise $1-|t|^3\le3(1-t^2)/2$ gives $|\sum t_i^3|\ge1-3H/2\gt1/2$ by rounding to three signs. Choose $d$ of magnitude $1/6$ opposite that real sum. The cross term saves at least $1/6$ and the quartic term costs at most $3/36$. Thus $1.01^2 E(d)\lt3$ in both cases. At equal cost the three phases avoid reverse access and the odd-budget loss. The comparison does not price an extra phase generator.
+
+Run `python3 phase-check.py` here for [exact rational controls](phase-check.py). The script computes in the cubic-root field, evaluates both opposite gate arrays for losing lists and tests saturating noise for winning ones. Six of 27 ordered forward triples and twelve of 216 signed triples win. This finite replay includes short steps and two full orbits. Checking one list with supplied phases and applying the row each take linear arithmetic in the list length. The control enumerates only the displayed bounded grids. See the [theorem and proof status table](../../../lean/statements/incidence.md#equivariant-jet-experiments).
