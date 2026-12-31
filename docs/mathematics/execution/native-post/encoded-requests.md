@@ -47,6 +47,6 @@ The retained producer was `54ebe6fd8f3bcb540ffac3179e7d522a87bc10c6`. Its `lean/
 
 A redundant dependent circuit-equality assertion exhausted elaboration heartbeats in the fresh replay. The public symbolic constructor uses the table, length and fuel directly. The affected dependency suffix was replayed from that point after removing the redundant assertion. At that revision the experimental path fell outside the Lean workflow filter. The researcher subsequently accepted and merged [PR #152](https://github.com/barriecooper/computational-representation-theory/pull/152).
 
-All 16 strict checks passed, with 48 allowed-only transitive reports and zero warnings. Free space was 7,380,656 KiB before replay and 7,372,472 KiB after. The small matched request took 4.419 ms in-process for encoded reduction and length measurement. The three revisit samples took 699.192, 674.818 and 717.569 ms in table order. These intervals include the decoding and graph construction of that revision and exclude the subsequent bit equality and status checks.
+All 16 strict checks passed, with 48 allowed-only transitive reports and zero warnings. The small matched request took 4.419 ms in-process for encoded reduction and length measurement. The three revisit samples took 699.192, 674.818 and 717.569 ms in table order. These intervals include the decoding and graph construction of that revision and exclude the subsequent bit equality and status checks.
 
-[Issue #151](https://github.com/barriecooper/computational-representation-theory/issues/151) continues from accepted merge `64440743b99a96822479f242d67c7187a5396139`.
+[Issue #151](https://github.com/barriecooper/computational-representation-theory/issues/151) used baseline `64440743b99a96822479f242d67c7187a5396139`.

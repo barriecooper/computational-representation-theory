@@ -63,12 +63,12 @@ There is a serial gluing case with an explicit comparison. Suppose $F(x,y)=0$ an
 | Claim | Dependencies | Status |
 | --- | --- | --- |
 | Local branch and trajectory correspondence | Holomorphic implicit function and ODE theorems, adjugate identity, scalar linear uniqueness | Reviewed prose proof at the regular germ scope |
-| State and degree bounds, inverse lift | Determinant expansion, product rule, matrix linear uniqueness | Prose derivations, pending review |
-| Restriction, observables and serial gluing | Regular graph correspondence, block determinant, chain rule | Proved for the stated case |
+| State and degree bounds, inverse lift | Determinant expansion, product rule, matrix linear uniqueness | Prose derivations here, without a review claim. See the [checked fixed polynomial case](../../../lean/statements/transformations.md#algebraic-polynomial-lifts) for its hypotheses |
+| Restriction, observables and serial gluing | Regular graph correspondence, block determinant, chain rule | Prose proof for the stated case |
 | General incidence transformations, cyclic analytic closure and global extension | Admissible morphisms, closure hypotheses and continuation data | Open beyond the cases described |
 
 ## Next questions
 
-The proposed [block differential lift note](block-differential-lifts.md) studies strongly connected components, degree propagation, expanded monomials and shared arithmetic circuits. For selective formalisation, the scalar reciprocal invariant and the fold are small targets once approved. The vector-field construction requires determinant and differentiation lemmas and the germ correspondence requires local analytic existence results.
+The [block differential lift note](block-differential-lifts.md) studies strongly connected components, degree propagation, expanded monomials and shared arithmetic circuits. The vector-field construction requires determinant and differentiation lemmas and the germ correspondence requires local analytic existence results.
 
 Other open directions include changing charts or parametrisation at singular limits, tracking uniform regularity under deformation, and specifying which topology and resource bounds a KE density question uses. Fixed-graph parameter limits and growing presentations give different approximation questions. A representation category needs explicit choices about observable-preserving maps, witness sharing and regularity under gluing before its compositional structure can be tested.

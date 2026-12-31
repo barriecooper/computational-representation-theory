@@ -2,9 +2,7 @@
 
 [Topic overview](README.md)
 
-[Issue #102](https://github.com/barriecooper/computational-representation-theory/issues/102) follows accepted PR #101 at baseline `acdaab507cdce6771d98c3bf9ef4bfd94b68f518`. The accepted PR's [CI run 46949067913](https://github.com/barriecooper/computational-representation-theory/actions/runs/46949067913) passed at PR head `a5faf163b01ea1e3f11e03833776c59713ad94d8`. The baseline built under Lean 4.36.0 and the existing pinned Mathlib revision and passed the transitive axiom audit for 2,177 declarations.
-
-The certificates use commutative rings and the independent pairs and reciprocal rows of [PR #91](reciprocal-coarsening-bounds.md). All statements about evaluated derivatives use dual numbers with the original coefficient ring embedded in degree zero. The clock, pair coordinates and their reading are carried by the coordinate projections in the polynomial substitutions. Only active pairs and active groups carry reciprocal equations. An evaluator using a group selector must supply membership of each active pair in its selected group.
+The certificates use commutative rings and the independent pairs and reciprocal rows of the [independent-pair calculation](reciprocal-coarsening-bounds.md). All statements about evaluated derivatives use dual numbers with the original coefficient ring embedded in degree zero. The clock, pair coordinates and their reading are carried by the coordinate projections in the polynomial substitutions. Only active pairs and active groups carry reciprocal equations. An evaluator using a group selector must supply membership of each active pair in its selected group.
 
 | Milestone | Checked in Lean | Remaining research or verification |
 | --- | --- | --- |
@@ -20,7 +18,7 @@ At the Issue #102 baseline, the connected $x^8$ example was reviewed prose. PR #
 
 ## Verification commands
 
-Run from `lean/` with Lean 4.36.0:
+Run from `lean/` with Lean 4.36.0. The two Git checks compare with the [original baseline for #102](https://github.com/barriecooper/computational-representation-theory/issues/102) after the [PR #101 check](https://github.com/barriecooper/computational-representation-theory/actions/runs/46949067913).
 
 ```sh
 lake build CRT.Transformations.Reciprocal.Partition

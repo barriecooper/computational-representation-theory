@@ -2,7 +2,7 @@
 
 [Topic overview](README.md)
 
-[Issue #104](https://github.com/barriecooper/computational-representation-theory/issues/104) starts at accepted PR #103, merge commit `98dbc5defbb0d5822a8ffa06c449e0ba07a1ca99`. The fixed presentations come from the [relative Jacobian](relative-jacobian-complexes.md), [contraction](presentation-contraction-composition.md), [singular-limit](../../research/singular-limits-and-observables.md) and [witnessed budget](witnessed-presentation-equivalence.md) notes.
+A square can extend to zero even when a witness requiring a reciprocal cannot. The fixed presentations come from the [relative Jacobian](relative-jacobian-complexes.md), [contraction](presentation-contraction-composition.md), [singular-limit](../../research/singular-limits-and-observables.md) and [witnessed budget](witnessed-presentation-equivalence.md) notes.
 
 | Milestone | Lean declarations in module [CRT.Transformations.Specialization](../../../lean/CRT/Transformations/Specialization.lean) |
 | --- | --- |
@@ -20,9 +20,7 @@ The witness cost counts execution of the chosen square schedule. It assumes a su
 
 ## Verification
 
-The baseline build audited 3,119 Incidence declarations. The focused and full builds for Issue #104 passed, and the explicit transitive audit checked 3,240 declarations using the existing axiom allowlist. The pin and whitespace checks passed.
-
-From `lean/` under the existing Lean 4.36.0 and Mathlib pins:
+Run from `lean/` with the Lean 4.36.0 and Mathlib pins. The Git checks compare with the [baseline for #104](https://github.com/barriecooper/computational-representation-theory/issues/104), the merge of PR #103.
 
 ```sh
 lake build CRT.Transformations.Specialization
