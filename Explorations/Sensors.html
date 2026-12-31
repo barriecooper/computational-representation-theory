@@ -40,7 +40,7 @@
   <div id="options" hidden>
     <label class="seed"><input type="checkbox" id="seed"> Allow a free independent lottery after purchase</label>
     <fieldset>
-      <legend>Disagreement weight <i>q</i> (agreement weighs 1)</legend>
+      <legend>Error odds <i>q</i> (agreement weighs 1)</legend>
       <label><input type="radio" name="weight" value="1/3" checked>1/3</label>
       <label><input type="radio" name="weight" value="7/17">7/17</label>
       <label><input type="radio" name="weight" value="5/11">5/11</label>
@@ -132,7 +132,7 @@
   <p class="equation">Chance of error = q / (1 + q).</p>
   <p>So our original ¼ error corresponds to <i>q</i> = 1/3. The coin patterns stay equally likely. The average noise sign is <b>ρ = (1 − q)/(1 + q)</b>. Seeing <i>C</i> still leaves those noise odds unchanged. Since <i>Y</i> = <i>C</i> × <i>N</i>, its conditional average is ρ<i>C</i>. Expand the square and use <i>Y</i>² = 1. The average loss of an answer <i>a</i> given this reading is</p>
   <p class="equation">1 − ρ² + (a − ρC)².</p>
-  <p>Use the closest legal code. In the direction of the observed sign, round the magnitude to 0 below ¼, to ½ between ¼ and ¾, and to 1 above ¾. At a boundary either adjacent code works. Every nonzero noisy estimate in the table uses the half-sign.</p>
+  <p>The only estimates allowed are 0, ±½ and ±1. Use the closest legal code. In the direction of the observed sign, round the magnitude to 0 below ¼, to ½ between ¼ and ¾, and to 1 above ¾. At a boundary either adjacent code works. Every nonzero noisy estimate in the table uses the half-sign.</p>
   <table id="outcomes">
     <caption>Best losses with one read on average and a free lottery</caption>
     <thead><tr><th scope="col">q</th><th scope="col">Error</th><th scope="col">Fine</th><th scope="col">Noisy</th><th scope="col">Winner</th></tr></thead>
@@ -144,6 +144,7 @@
     </tbody>
   </table>
   <p>Returning half the observed sign costs 5/4 − ρ in average loss. Equating this to 5/6 gives ρ = 5/12, or <strong>q = 7/17</strong>. As q increases, ρ falls. Each positive code gets worse (loss 1 + a² − 2aρ for magnitude a), and zero always loses 1. So below that weight noisy wins, above it fine wins. At equality either purchase works. You still cannot afford both.</p>
+  <p><strong>What if any real answer were allowed?</strong> At error odds 7/17 the conditional mean has magnitude 5/12. Under this changed rule, returning it would give loss 1 − (5/12)² = 119/144, beating the lottery’s 120/144. This comparison illustrates why the five allowed estimates matter.</p>
   <p>At <b>5/11</b> the ideal magnitude is 3/8. Rounding to ½ gives loss 7/8, worse than the scan lottery. Now withdraw the independent seed. Fine returns to loss 1 and noisy wins again. At <i>q</i> = 1 all states have equal weight. With no seed both single purchases then tie free abstention at loss 1.</p>
   <a class="try" data-rule="switch" href="#experiment" hidden>Try 5/11, then turn off the lottery ↑</a>
 </section>

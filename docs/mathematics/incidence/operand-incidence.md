@@ -62,9 +62,11 @@ For a once-only execution including dead code, $x,y$ come first in either order.
 ## Exact space under a fixed execution policy
 
 Choose a finite work set $S$ containing every output and closed under operands. The [schedule model](../../../lean/CRT/Execution/Observers/Schedule.lean) permits the entire stored graph, the reachable cone or intermediate closed choices. For a pending set $R⊆S$, the live frontier is
-$$
+
+```math
 L_S(R)=\{u∈S\setminus R: u\text{ is an output or supplies some }v∈R\}.
-$$
+```
+
 Remove a vertex from $R$ only when all its operands are outside $R$. The prefix is then a dependency ideal. The next live set is contained in the old one plus the newly computed vertex. The observer allocates one slot first, then releases the difference. [Prefix accounting](../../../lean/CRT/Execution/Observers/Frontier.lean) proves the live count after every such pair. The final count is the number of distinct output vertices. Repeated operands cost one slot. The peak is the maximum of $|L_S(R)|+1$ over nonempty suffixes, zero for empty work. It is at most $|S|$ and at least one plus the number of distinct operands of each scheduled vertex.
 
 This is a directed vertex separation calculation restricted to topological orders with additional retention of finished outputs. In pebbling language a vertex is placed once with predecessors present, before clearing unneeded pebbles. Free input access, overwriting, recomputation, multiple values per slot and different output release rules would change the comparison. There is no claim about a minimum across those models.
@@ -90,17 +92,21 @@ The optimizer returns $x,y,d,u,v,w$ on the shared square. The least-ready rule g
 [OperandGraph](../../../lean/CRT/Algebraic/Affine/OperandGraph.lean) maps ordered ports to the existing directed multigraph and binary endpoint [Diagram](../../../lean/CRT/Foundations/Presentations/Syntax.lean). A supplied binary marking partitions the edge occurrences. With finite vertices this is definitionally the diagram of the existing graph presentation. This view differs from the gate presentation, where one occurrence relates the result and all operands together.
 
 In the full forest each consumer path $p$ contributes a copy of every incoming edge $e$. For a potential $z$ on stored vertices, pull back by forgetting paths. Every copy has the same endpoint difference, so `fold_energy` gives
-$$
+
+```math
 Q_{\rm forest}(z\circ\pi)=\sum_{e=(v,i)}\left(\sum_{p\in P(v)} w_{e,p}\right)(z_v-z_{\mathrm{operand}(v,i)})^2.
-$$
+```
+
 This holds for arbitrary real weights and supplied finite enumerations. Unit weights give the consumer multiplicity per port, zero on unused edges. The projection can miss unused vertices. Identifying only the leaves also preserves this value on pulled-back potentials by endpoint substitution. Aggregating conductances is distinct from charging once per stored gate.
 
 For arbitrary incidence maps [FoldCompression](../../../lean/CRT/Algebraic/Affine/FoldCompression.lean) sums both vertex masses and edge conductances over fibres using the existing `pushMass`. Here $T$ pulls a coarse potential back to the fine vertices. Endpoint compatibility gives $B_f T=T_E B_c$, where $B$ takes endpoint differences and $T_E$ pulls back edge signals. The bilinear identity follows even with zero or signed edge weights.
 
-For strictly positive fine masses, the mass adjoint $T^*$ averages over each vertex fibre, with zero on empty fibres. The checked operator identity is
-$$
+For strictly positive fine masses, the mass adjoint $`T^*`$ averages over each vertex fibre, with zero on empty fibres. The checked operator identity is
+
+```math
 L_c=T^* L_f T.
-$$
+```
+
 An unused coarse vertex gets zero mass and a zero row by the explicit zero-division convention of the real-valued implementation. The coarse pairing can be degenerate there. On the image of the fold each block has positive mass. For a given $y$, equality $L_f Ty=T L_c y$ holds exactly when $L_f Ty$ is itself a pullback. A checked counterexample identifies an isolated vertex with the source of a unit edge. The endpoint difference is shared under pullback, while the isolated copy feels zero force. Even a surjection with positive weights can therefore fail to intertwine.
 
 Rayleigh quotients agree on pulled-back potentials of positive squared mass. A supplied Poincaré bound on the fine mean-zero space restricts to the coarse mean-zero space. This is conditional. For instance, extra disconnected positive-mass components can prevent a positive bound after removing only global constants. No spectral ordering of arbitrary unrelated graphs follows.
@@ -108,9 +114,11 @@ Rayleigh quotients agree on pulled-back potentials of positive squared mass. A s
 ### Gate residuals
 
 The stored endpoint differences are $u-x,u-y,v-u,v-u,w-v,w-u,d-x,d-y$. The [semantic calculation](../../../lean/CRT/Algebraic/Deformation/SharedResidual.lean) instead uses the reachable equations $u=x+y$, $v=ku^2$, $w=v+u$. For the original coefficient $k=1$ the linearized residuals are
-$$
+
+```math
 δu-δx-δy,\qquad δv-2uδu,\qquad δw-δv-δu.
-$$
+```
+
 The formal derivative is checked by dual numbers at the specified base values. Varying the product coefficient adds $-u^2δk$ in the middle row while incidence stays fixed. The concrete expanded system has four separate copies of $x,y,u$, one each for the two product ports, the direct addend and the second output. On copied base points and directions its Jacobian is the row duplication of the shared Jacobian. Summing row weights therefore preserves the entire residual bilinear form. At a compatible base point with positive weights, vanishing penalty on copied directions is equivalent to membership in the shared linearized kernel.
 
 This calculation explicitly indexes the four uses. [Generic scalar rows](semantic-descent.md) now cover arbitrary ordered polynomial gate systems and weighted repair. A general compiler from arbitrary labelled path presentations to these residual matrices remains open. Linearized compatibility alone does not imply integrability at singular points. Real positivity has no automatic counterpart over finite fields.

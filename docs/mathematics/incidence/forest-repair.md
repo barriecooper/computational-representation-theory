@@ -36,21 +36,21 @@ The [budget comparison](repair-budget.md#three-actual-banks) uses the eliminated
 
 Use positive finite real row weights. Copying a coarse forcing by $j$ sums weights over its fibres on the coarse side. Let $J$ be the fine response, $L$ the tied response in fine coordinates and $\mathop{\mathrm{im}}\nolimits L\subseteq\mathop{\mathrm{im}}\nolimits J$. Let $r$ be the residual after optimal tied repair. [RepairGain](../../../lean/CRT/Algebraic/Deformation/RepairGain.lean) projects $r$ to a unique response $d$ in the fine image. It lies perpendicular to the tied image. The new residual is $r-d$ and
 
-$$
+```math
 \|r\|_w^2-\|r-d\|_w^2=\|d\|_w^2.
-$$
+```
 
 Thus one forcing gains nothing exactly when $r$ annihilates every fine response. With covered rows and compatible copying, uniform equality is equivalent to weighted averaging of the fine image into the coarse image. [GainBound](../../../lean/CRT/Algebraic/Deformation/GainBound.lean) proves this via `average_range_iff`. Empty fibres have zero aggregate weight and must be removed before treating the coarse pairing as positive definite.
 
-For $c\ge0$, improvement is at most $c\|r\|_w^2$ exactly when every fine response $v$ perpendicular to the tied image satisfies
+For $c\ge0$, improvement is at most $`c\|r\|_w^2`$ exactly when every fine response $v$ perpendicular to the tied image satisfies
 
-$$
+```math
 |\langle v,r\rangle_w|^2\le c\|v\|_w^2\|r\|_w^2.
-$$
+```
 
-The reverse implication tests $v=d$. This squared correlation formulation includes zero vectors. Independently choose positive direction masses $m$. If $\|Jx\|_w\ge\sigma\|x\|_m$ on the mass-orthogonal complement of the kernel for $\sigma>0$, a minimum-energy lift of $d$ has squared norm at most $\|r\|_w^2/\sigma^2$. No uniform gap across witnesses is assumed.
+The reverse implication tests $v=d$. This squared correlation formulation includes zero vectors. Independently choose positive direction masses $m$. If $`\|Jx\|_w\ge\sigma\|x\|_m`$ on the mass-orthogonal complement of the kernel for $\sigma>0$, a minimum-energy lift of $d$ has squared norm at most $`\|r\|_w^2/\sigma^2`$. No uniform gap across witnesses is assumed.
 
-[SquareForest](../../../lean/CRT/Examples/Representations/Unfolding/SquareForest.lean) computes the response of $m$ copies of $kx^2$ as $x^2\,dk_j+2kx\,dx$. At unit input and fixed input direction zero, independent gains give the identity, tied gains the diagonal. For one output they coincide. With two outputs, target $(1,0)$ and weights $a,b>0$, choose the tied gain $a/(a+b)$. The checked gain removes exactly $ab/(a+b)$. [ArithmeticBridge](../../../lean/CRT/Examples/Representations/Unfolding/ArithmeticBridge.lean) also identifies the unit gain request with the sampled square in [SlotEnergy](../../../lean/CRT/Algebraic/Deformation/Results/SlotEnergy.lean). That redundant-product example has a different parameter bank and minimum direction energy $|a^{-1}|^2$ for nonzero readout coefficient $a$.
+[SquareForest](../../../lean/CRT/Examples/Representations/Unfolding/SquareForest.lean) computes the response of $m$ copies of $kx^2$ as $`x^2\,dk_j+2kx\,dx`$. At unit input and fixed input direction zero, independent gains give the identity, tied gains the diagonal. For one output they coincide. With two outputs, target $(1,0)$ and weights $a,b>0$, choose the tied gain $a/(a+b)$. The checked gain removes exactly $ab/(a+b)$. [ArithmeticBridge](../../../lean/CRT/Examples/Representations/Unfolding/ArithmeticBridge.lean) also identifies the unit gain request with the sampled square in [SlotEnergy](../../../lean/CRT/Algebraic/Deformation/Results/SlotEnergy.lean). That redundant-product example has a different parameter bank and minimum direction energy $|a^{-1}|^2$ for nonzero readout coefficient $a$.
 
 ## One arithmetic witness under three storage policies
 

@@ -2,21 +2,23 @@
 
 This topic studies typed constraints, how their solutions combine and when a specified solution extends. The [shared square in the introduction](../introduction.md#what-must-agree-when-computations-meet) gives the concrete gluing example.
 
-[Can energy change which sensor to buy?](stopped-risk.md) Keep prices fixed and change the probability of disagreement. Compare stopping after one read with buying a chance to finish a scan.
+[Can energy change which sensor to buy?](stopped-risk.md) [Try the live experiment](https://barriecooper.github.io/computational-representation-theory/Sensors.html) at the revision shown there. Keep prices fixed and change the probability of disagreement. Compare stopping after one read with buying a chance to finish a scan.
 
 [When should we buy less information?](conditional-risk.md) Compare a noisy bit with the complete data. Find the budget at which reading both becomes the unique best purchase.
 
-[Can redesign replace tighter calibration?](probe-reconstruction.md#can-redesign-replace-tighter-calibration) Follow the obstruction from one kernel vector to every three-product completion. Test the certificate on a different sensor choice.
+[What do probes recover?](probe-reconstruction.md) Choose a question about reconstruction, sharing, coupling or calibration.
 
-[Which near-silent directions are safe?](probe-reconstruction.md#which-near-silent-directions-are-safe) Compare a selected plane, a spectral band and every small response. Test a four-wire purchase from noisy measurements.
+[Can redesign replace tighter calibration?](near-silent-directions.md#can-redesign-replace-tighter-calibration) Follow the obstruction from one kernel vector to every three-product completion. Test the certificate on a different sensor choice.
 
-[When does an optimal coupling buy a program?](probe-reconstruction.md#when-does-an-optimal-coupling-buy-a-program) Pair singular directions to price every Schatten norm. Test whether an inexpensive plane can be the kernel of a bank on the available wires.
+[Which near-silent directions are safe?](near-silent-directions.md#which-near-silent-directions-are-safe) Compare a selected plane, a spectral band and every small response. Test a four-wire purchase from noisy measurements.
 
-[Where does instability go when we save products?](probe-reconstruction.md#where-does-instability-go-when-we-save-products) Compare two sensor limits on a marked binary network. A perfectly centered interaction can still overload a raw channel.
+[When does an optimal coupling buy a program?](monitor-coupling.md#when-does-an-optimal-coupling-buy-a-program) Pair singular directions to price every Schatten norm. Test whether an inexpensive plane can be the kernel of a bank on the available wires.
 
-[How much leakage can sharing tolerate?](probe-reconstruction.md#how-much-leakage-can-sharing-tolerate) Use sixty scalar readings to decide whether one product suffices, and see what changes when the shared quadratic is only approximately zero.
+[Where does instability go when we save products?](monitor-coupling.md#where-does-instability-go-when-we-save-products) Compare two sensor limits on a marked binary network. A perfectly centered interaction can still overload a raw channel.
 
-[Sharing on overlaps](probe-reconstruction.md#what-must-cross-an-overlap) explains why changing one private probe doubles the bill and how to calculate the price of a whole family.
+[How much leakage can sharing tolerate?](observer-sharing.md#how-much-leakage-can-sharing-tolerate) Use sixty scalar readings to decide whether one product suffices, and see what changes when the shared quadratic is only approximately zero.
+
+[Sharing on overlaps](observer-sharing.md#what-must-cross-an-overlap) explains why changing one private probe doubles the bill and how to calculate the price of a whole family.
 
 [Relative Hodge comparison](relative-hodge.md) predicts the additional harmonic modes and squared error created by graph contraction and parameter sharing.
 
@@ -61,11 +63,11 @@ The two affine charts of the plane blow-up and the weighted sign-quotient compar
 
 Two minimum-cost two-product programs with the same nonzero output tuple have equal readout spans and different first-order coefficient images. At their marked coefficient points the square and mixed witnesses have differential ranks 13 and 14, with kernel dimensions 11 and 10. The checked declarations `binaryWitness_rank` and `binaryWitness_kernel_finrank` concern actual coefficient variation, with product instructions as the witness cost. They can distinguish transformations preserving the coefficient complexes even though the observables agree. The linearized register quiver alone agrees on the pair. [Minimal programs and precise statements](witness-coefficient-tangents.md#two-minimal-programs-with-nonzero-outputs) · [Lean rank calculation](../../../lean/CRT/Algebraic/Deformation/Results/MinimalRanks.lean#L328) · [Register path transfer](register-quiver-transfer.md) · [Joint replay](joint-replay-obstructions.md)
 
-[Sharing one observer](probe-reconstruction.md#which-local-observers-can-share-one-program) gives the exact price of a moving window, a tuple of local corrections and a test for when independent charts can share every multiplication.
+[Sharing one observer](observer-sharing.md#which-local-observers-can-share-one-program) gives the exact price of a moving window, a tuple of local corrections and a test for when independent charts can share every multiplication.
 
-[Changing the observer](probe-reconstruction.md#what-does-changing-the-observer-cost) classifies quadratic information and prices the difference between reading a power and manufacturing it.
+[Changing the observer](observer-sharing.md#what-does-changing-the-observer-cost) classifies quadratic information and prices the difference between reading a power and manufacturing it.
 
-[Buying a forward orbit](probe-reconstruction.md#can-symmetry-replace-a-reverse-step) compares equal scalar budgets, including an odd budget where a single signed channel falls short.
+[Buying a forward orbit](probe-recovery.md#can-symmetry-replace-a-reverse-step) compares equal scalar budgets, including an odd budget where a single signed channel falls short.
 
 [Buying eight readings](witness-coefficient-tangents.md#what-does-unknown-curvature-cost) explains when to split the signs, when to pair them and how to [check the switch](curvature.js).
 

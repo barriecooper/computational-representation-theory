@@ -77,7 +77,7 @@ The first two modules use `Incidence.Tables`. The adapters use `Incidence.Rooted
 
 ## Probe reconstruction
 
-[Account](../../docs/mathematics/incidence/probe-reconstruction.md) · [Evidence](../../docs/evidence/2026-12-17-probes.md)
+[Account](../../docs/mathematics/incidence/probe-recovery.md) · [Evidence](../../docs/evidence/2026-12-17-probes.md)
 
 | Declarations | Scope |
 | --- | --- |
@@ -100,7 +100,7 @@ The first two modules use `Incidence.Tables`. The adapters use `Incidence.Rooted
 
 `import CRT.Algebraic.Observation.SimpleColumns` for `Incidence.Spectrum.multiplicity`. For finite-dimensional complex representations of a finite group, average the target character at each group element times the test character at its inverse. This gives the dimension of the intertwiner space. An irreducible test turns that dimension into a copy count. For [general operators](#summands-and-ordered-repairs), why expect an intertwiner to split?
 
-[Worked calculation](../../docs/mathematics/incidence/probe-reconstruction.md#choosing-six-measurements-by-character) · Search under `Incidence.Spectrum` and `Incidence.Three`.
+[Worked calculation](../../docs/mathematics/incidence/probe-recovery.md#choosing-six-measurements-by-character) · Search under `Incidence.Spectrum` and `Incidence.Three`.
 
 | Declarations | Scope |
 | --- | --- |
@@ -1056,7 +1056,7 @@ open Incidence.BilinearTensor.Branch
 
 ## Conditioning and recovery
 
-[Proof guide and decisions](../../docs/mathematics/incidence/probe-reconstruction.md#which-full-rank-measurement-survives-noise) · [Independent replay](../../docs/mathematics/incidence/conditioning-check.py)
+[Proof guide and decisions](../../docs/mathematics/incidence/probe-recovery.md#which-full-rank-measurement-survives-noise) · [Independent replay](../../docs/mathematics/incidence/conditioning-check.py)
 
 Import `CRT` and use `#check Incidence.Spectrum.stackEnergy` or search by declaration in the generated reference. The following names are relative to `Incidence`.
 
@@ -1138,7 +1138,7 @@ python3 docs/mathematics/incidence/radius-check.py
 
 ## Robust observation prices
 
-[Worked example, costs and assumptions](../../docs/mathematics/incidence/probe-reconstruction.md#what-does-robust-recovery-cost) · [Raw replay](../../docs/mathematics/incidence/robust-check.py)
+[Worked example, costs and assumptions](../../docs/mathematics/incidence/probe-recovery.md#what-does-robust-recovery-cost) · [Raw replay](../../docs/mathematics/incidence/robust-check.py)
 
 Names below are relative to Incidence.
 
@@ -1169,7 +1169,7 @@ Expect `(111, 666, true, true)`. The arithmetic checks the two dual totals. The 
 
 ## Pricing the entire cone
 
-[Issue #456](https://github.com/barriecooper/computational-representation-theory/issues/456) · [Proof and decisions](../../docs/mathematics/incidence/probe-reconstruction.md#can-redesign-replace-tighter-calibration) · [Independent checks](../../docs/mathematics/incidence/guard-check.py)
+[Issue #456](https://github.com/barriecooper/computational-representation-theory/issues/456) · [Proof and decisions](../../docs/mathematics/incidence/near-silent-directions.md#can-redesign-replace-tighter-calibration) · [Independent checks](../../docs/mathematics/incidence/guard-check.py)
 
 Start at `Incidence.Pure.Monitor.threeSlot`. The quantifier over programs is implicit. Supply the polar identity, then a purported all-field contract, to derive a contradiction.
 
@@ -1213,7 +1213,7 @@ example (u v w : ℂ) (unit : slotMass u v w = 1) (obs : ℝ)
 
 ## Near-silent directions
 
-[Derivation and accounts](../../docs/mathematics/incidence/probe-reconstruction.md#which-near-silent-directions-are-safe) · [Issue #454](https://github.com/barriecooper/computational-representation-theory/issues/454) · [Independent controls](../../docs/mathematics/incidence/quiet-check.py)
+[Derivation and accounts](../../docs/mathematics/incidence/near-silent-directions.md#which-near-silent-directions-are-safe) · [Issue #454](https://github.com/barriecooper/computational-representation-theory/issues/454) · [Independent controls](../../docs/mathematics/incidence/quiet-check.py)
 
 Start at `Incidence.Pure.Monitor.Decision.buy` for the four-wire purchase. The general transfer lemmas live in `Incidence.Quiet`. Every row below denotes checked Lean results at the stated hypotheses. In the band interface the parameter is a **squared** cutoff. `Contract` uses the gain itself. The whole-cone test plus an injected plane makes retention explicit.
 
@@ -1265,7 +1265,7 @@ example {p : TupleProgram 8 3 Unit} {y : (Fin 8 → ℂ) → Fin 9 → ℂ}
 
 ## Variational prices
 
-[Proof, cost and design](../../docs/mathematics/incidence/probe-reconstruction.md#when-does-an-optimal-coupling-buy-a-program) · [Issue #452](https://github.com/barriecooper/computational-representation-theory/issues/452) · [Replay](../../docs/mathematics/incidence/variational-check.py)
+[Proof, cost and design](../../docs/mathematics/incidence/monitor-coupling.md#when-does-an-optimal-coupling-buy-a-program) · [Issue #452](https://github.com/barriecooper/computational-representation-theory/issues/452) · [Replay](../../docs/mathematics/incidence/variational-check.py)
 
 Start at `Incidence.Pure.Kernel.rectangularPrice`. For finite positive $p$ set $q=p/2$. The checked minimum is the product of the two sums of singular values to power $p$, which is the norm product raised to $p$ when $p\ge1$. The theorem uses the active list of the actual mixed matrix. Only the first row below uses independent arbitrary port predicates.
 
@@ -1316,7 +1316,7 @@ example : IsLeast {r | Attained (quarter 2) (adapter (quarter 2) (3/5) (4/5)) 2 
 
 ## Independent response caps
 
-[Derivation and binary decision](../../docs/mathematics/incidence/probe-reconstruction.md#where-does-instability-go-when-we-save-products) · [Dot's lead and reviewer control](https://github.com/barriecooper/computational-representation-theory/issues/450#issuecomment-8156145274) · [Independent replay](../../docs/mathematics/incidence/redistribution.py)
+[Derivation and binary decision](../../docs/mathematics/incidence/monitor-coupling.md#where-does-instability-go-when-we-save-products) · [Dot's lead and reviewer control](https://github.com/barriecooper/computational-representation-theory/issues/450#issuecomment-8156145274) · [Independent replay](../../docs/mathematics/incidence/redistribution.py)
 
 The new declarations are in `Incidence.Pure` and `Incidence.BinaryMeter`. Lean uses equal port sizes in the block interface. A cap is on a polar entry, so a diagonal cap is twice the corresponding square coefficient limit.
 
@@ -1355,7 +1355,7 @@ example : ¬ ∃ p : TupleProgram 4 1 Unit, Pass 5 (1/4) 2 p ∧
 
 ## Stable sharing
 
-[Worked decision and proof](../../docs/mathematics/incidence/probe-reconstruction.md#how-much-leakage-can-sharing-tolerate) · [Issue #448](https://github.com/barriecooper/computational-representation-theory/issues/448)
+[Worked decision and proof](../../docs/mathematics/incidence/observer-sharing.md#how-much-leakage-can-sharing-tolerate) · [Issue #448](https://github.com/barriecooper/computational-representation-theory/issues/448)
 
 | Step | Verified result and model |
 | --- | --- |
@@ -1389,7 +1389,7 @@ example : (∃ p : TupleProgram 6 2 Unit, Survey 3 5 p (1/16) (1/4)) ∧
 
 ## Overlap budgets
 
-[How to use the separator test](../../docs/mathematics/incidence/probe-reconstruction.md#what-must-cross-an-overlap) · [Issue #445](https://github.com/barriecooper/computational-representation-theory/issues/445)
+[How to use the separator test](../../docs/mathematics/incidence/observer-sharing.md#what-must-cross-an-overlap) · [Issue #445](https://github.com/barriecooper/computational-representation-theory/issues/445)
 
 | Question | Evidence and assumptions |
 | --- | --- |
@@ -1420,7 +1420,7 @@ example :
 
 ## Filtered observer changes
 
-[Local data and global cost](../../docs/mathematics/incidence/probe-reconstruction.md#which-local-observers-can-share-one-program) · [Exact controls](../../docs/mathematics/incidence/observer-sharing.py)
+[Local data and global cost](../../docs/mathematics/incidence/observer-sharing.md#which-local-observers-can-share-one-program) · [Exact controls](../../docs/mathematics/incidence/observer-sharing.py)
 
 All names below are in `Incidence.Radial`. The budget counts products in one complex affine register bank. Correctness in `Buys` is exact along the lines. In `Changes` only the prescribed jet is tested.
 
@@ -1486,9 +1486,9 @@ example : (law 6).Best target (menu 6 .metered 10) 0 := by
 **Which sensor can I afford?** The target is the product of independent fair signs. Buy access to the individual signs and error bit, or to the product flipped by that independent bit, before observing. At five units one package costs three, emission costs one and each executed query costs one. Both packages already cost six. The supplier provides the noisy bit upstream. Under squared loss the metered reader must emit zero, a half sign or a full sign.
 
 - For at most one read on **every path**, use [`Incidence.Transcript.Parity.wins_iff`](../CRT/Algebraic/Observation/SensorChoice.lean#L132) with the metered mode in `CRT.Algebraic.Observation.SensorChoice` with flip probability one quarter. A rare long scan still breaks the cap.
-- For one read **on average**, `import CRT.Algebraic.Observation.TiltDecision`. Supply at least two target signs, disagreement odds q with `0 < q ≤ 1`, a policy and a purchase to [`Incidence.Transcript.Parity.Tilt.decision`](../CRT/Algebraic/Observation/TiltDecision.lean#L47-L55). An independent free seed may mix trees within the chosen package. [`Tilt.switch`](../CRT/Algebraic/Observation/TiltDecision.lean#L95) specializes to six signs. At disagreement odds one to two the [checked client](../../docs/research/library-audit/client/Choice.lean.in) finds a lottery tie at twelve and a fine-reader win at eight. Without the seed only noisy wins at eight.
+- For one read **on average**, `import CRT.Algebraic.Observation.TiltDecision`. Supply at least two target signs, disagreement odds q with `0 < q ≤ 1`, a policy and a purchase to [`Incidence.Transcript.Parity.Tilt.decision`](../CRT/Algebraic/Observation/TiltDecision.lean#L47-L55). An independent free seed may mix trees within the chosen package. [`Tilt.switch`](../CRT/Algebraic/Observation/TiltDecision.lean#L95) specializes to six signs. At error odds 7/17, half the observed sign and the scan lottery tie at loss 5/6 with these five allowed estimates. At disagreement odds one to two the [checked client](../../docs/research/library-audit/client/Choice.lean.in) finds a lottery tie at twelve and a fine-reader win at eight. Without the seed only noisy wins at eight.
 
-The [Python checks](../../docs/evidence/README.md#reproduce-the-sensor-decisions) independently optimize small instances. The [interactive experiment](../../Explorations/sensors.js) displays the six-sign calculation. A wrong answer loses that cross-check or display. The Lean purchase results above still hold under their stated laws and policies.
+The [Python checks](../../docs/evidence/README.md#reproduce-the-sensor-decisions) independently optimize small instances. The [live experiment](https://barriecooper.github.io/computational-representation-theory/Sensors.html) displays the six-sign calculation. Check its revision against the [source](../../Explorations/Sensors.html) and [display logic](../../Explorations/sensors.js). A wrong answer loses that cross-check or display. The Lean purchase results above still hold under their stated laws and policies.
 
 [Can energy change which sensor to buy?](../../docs/mathematics/incidence/stopped-risk.md) · [Exact stopping replay](../../docs/mathematics/incidence/stopping-check.py)
 
@@ -1524,7 +1524,7 @@ example : Tilt.gain ⟨5/11, by norm_num, by norm_num⟩ = 1/8 := by
 
 ## Changing the observer
 
-[Mixed restriction and wire prices](../../docs/mathematics/incidence/probe-reconstruction.md#what-does-changing-the-observer-cost) · [Exact replay](../../docs/mathematics/incidence/observer-check.py)
+[Mixed restriction and wire prices](../../docs/mathematics/incidence/observer-sharing.md#what-does-changing-the-observer-cost) · [Exact replay](../../docs/mathematics/incidence/observer-check.py)
 
 | Claim | Verification scope |
 | --- | --- |
@@ -1547,7 +1547,7 @@ import CRT.Algebraic.Observation.AlignedWire
 
 ## Equivariant jet experiments
 
-[Derivation and purchases](../../docs/mathematics/incidence/probe-reconstruction.md#can-symmetry-replace-a-reverse-step) · [Independent arithmetic](../../docs/mathematics/incidence/phase-check.py)
+[Derivation and purchases](../../docs/mathematics/incidence/probe-recovery.md#can-symmetry-replace-a-reverse-step) · [Independent arithmetic](../../docs/mathematics/incidence/phase-check.py)
 
 | Question | Source and status |
 | --- | --- |

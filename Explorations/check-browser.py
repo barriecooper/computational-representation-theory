@@ -150,10 +150,36 @@ def check_imports(browser, width):
         assert first.locator("p").first.inner_text() and first.locator("code").count() == 1
         tab.fill("#query", name)
         assert tab.locator("#hits li").count() == 1 and first.locator("a").first.inner_text() == name
-    # Reader probes, not promises of natural-language ranking.
-    for probe in ("How much does repair cost?", "Can two outputs share multiplications?"):
+    # Keep the original question through a keyboard round trip to each declaration.
+    repair = "How much does repair cost?"
+    sharing = "Can two outputs share multiplications?"
+    for probe, rank, suffix, owner, hypothesis, section in [
+        (repair, 0, "Cycle.harmonic_energy", "Affine.CycleHarmonic",
+         "positive lengths", "quadratic-overlap-energy-and-relation-limits"),
+        (repair, 1, "Cycle.weighted_repair_iff", "Affine.WeightedRepair",
+         "positive lengths", "restricted-overlap-and-weighted-subdivision"),
+        (sharing, 0, "ProductWitnessTangent.quadratic_tuple_iff_shared_factors",
+         "Deformation.Lifting.QuadraticRank", "products of linear forms",
+         "bounded-height-shared-quadratic-forms-and-slice-equations"),
+    ]:
         tab.fill("#query", probe)
-        print(width, probe, tab.locator("#hits li > a:first-child").all_text_contents()[:3])
+        row = tab.locator("#hits li").nth(rank)
+        result = row.locator("a").first
+        name = result.inner_text(timeout=3000)
+        assert name.endswith("." + suffix), (probe, name)
+        assert hypothesis in row.locator("p").first.inner_text()
+        assert row.locator("code").inner_text() == "import CRT.Algebraic." + owner
+        guide = row.locator("a").last.get_attribute("href")
+        assert guide.endswith(f"/blob/{revision}/lean/statements/incidence.md#{section}")
+        assert tab.evaluate("document.documentElement.scrollWidth") == width
+        result.press("Enter")
+        tab.wait_for_selector(":target")
+        assert tab.locator(":target").get_attribute("id") == name
+        assert tab.locator(f'.route a[href="{guide}"]').count() == 1
+        tab.go_back()
+        tab.wait_for_selector("#hits code")
+        assert tab.input_value("#query") == probe
+        print(width, probe, name)
     tab.fill("#query", "repair cost")
     prices = tab.locator("#hits li > a:first-child").all_text_contents()[:2]
     assert {p.split(".")[-1] for p in prices} == {"weighted_repair_iff", "harmonic_energy"}, prices
@@ -303,6 +329,12 @@ def check_sensors(browser, width, cases, scripts):
     assert tab.get_by_text("Tilt.switch", exact=True).get_attribute("href").endswith(
         "#Incidence.Transcript.Parity.Tilt.switch")
     assert revision in tab.inner_text("footer")
+    odds = Fraction(7, 17)
+    mean = (1 - odds) / (1 + odds)
+    unrestricted = 1 - mean**2
+    assert unrestricted == Fraction(119, 144) < Fraction(5, 4) - mean == Fraction(5, 6)
+    article = tab.inner_text(".sensors")
+    assert "0, ±½ and ±1" in article and str(unrestricted) in article
     expected = []
     for rule, weight, seed, (fine, noisy) in cases:
         if seed:

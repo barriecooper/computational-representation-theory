@@ -2,6 +2,8 @@
 
 For a stable citation use [v0.3.0](https://github.com/barriecooper/computational-representation-theory/releases/tag/v0.3.0) at [`207d45cd973f179e93af8b7d27f4ea62c80fa0f1`](https://github.com/barriecooper/computational-representation-theory/tree/207d45cd973f179e93af8b7d27f4ea62c80fa0f1). The [version guide](releases/README.md) links qualification, publication and earlier releases. These pages follow the working tree and include later results.
 
+[Which sensor would you buy?](https://barriecooper.github.io/computational-representation-theory/Sensors.html) Spend five units, then change how reads are charged. The live experiment shows its own revision and can be newer than the stable release.
+
 - [Mathematical introduction](mathematics/introduction.md) develops the motivation and ideas from elementary examples.
 - [Mathematics at a glance](mathematics/overview.md) compares reusable theory and selected results. The [mathematical topic directory](mathematics/README.md) routes readers to detailed examples and exact statements.
 - [Terminology index](mathematics/terminology.md) supports lookup and distinguishes meanings across models.

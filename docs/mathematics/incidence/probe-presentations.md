@@ -2,7 +2,7 @@
 
 A quotient without a section can still carry enough information to recover every map out of it. Conversely, even perfect recovery of linear maps can produce a projector that no diagram substitution realizes. The two tests concern different Hom spaces.
 
-[Statements](../../../lean/statements/incidence.md#presentations-and-port-maps) · [Evidence](../../evidence/2026-12-17-presentations.md) · [Split case](probe-reconstruction.md)
+[Statements](../../../lean/statements/incidence.md#presentations-and-port-maps) · [Evidence](../../evidence/2026-12-17-presentations.md) · [Split case](probe-recovery.md)
 
 | Question | Decisive test here |
 | --- | --- |
@@ -13,7 +13,7 @@ A quotient without a section can still carry enough information to recover every
 
 ## Recovering arrows without a section
 
-Use the same full probes $P_i$ in a linear category over a field $k$ as in [split reconstruction](probe-reconstruction.md). Let $h_X(i)=C(P_i,X)$. Suppose $A,B$ have finite split probe identities and consider
+Use the same full probes $P_i$ in a linear category over a field $k$ as in [split reconstruction](probe-recovery.md). Let $h_X(i)=C(P_i,X)$. Suppose $A,B$ have finite split probe identities and consider
 
 ```math
 A\xrightarrow{d}B\xrightarrow{q}X\longrightarrow 0.
@@ -29,7 +29,7 @@ Detection on $A$ gives $bd=0$. Hence $b=gq$ uniquely. For $f=qu$ from a probe, $
 
 ## What balanced evaluation preserves
 
-For a covariant linear realization $F$ let $E(X)$ be the [balanced coend](probe-reconstruction.md#balanced-reconstruction) with generators $[f,v]$ and evaluation $\epsilon_X[f,v]=F(f)v$. Assume only that $B$ is resolved and the probe lifts exist. Then
+For a covariant linear realization $F$ let $E(X)$ be the [balanced coend](probe-recovery.md#balanced-reconstruction) with generators $[f,v]$ and evaluation $\epsilon_X[f,v]=F(f)v$. Assume only that $B$ is resolved and the probe lifts exist. Then
 
 ```math
 \mathop{\mathrm{im}}\nolimits\epsilon_X=\mathop{\mathrm{im}}\nolimits F(q).
@@ -51,7 +51,7 @@ Thus evaluation is injective exactly when $\ker F(q)\subseteq\mathop{\mathrm{im}
 
 ## The same nonsplit presentation, two realizations
 
-Take the [shear](probe-reconstruction.md#a-map-lost-twice) $B=\mathbb C^2$ with $N(x,y)=(0,x)$ and the line $L$ with zero action. Use the single full probe $B$. The sequence is
+Take the [shear](probe-recovery.md#a-map-lost-twice) $B=\mathbb C^2$ with $N(x,y)=(0,x)$ and the line $L$ with zero action. Use the single full probe $B$. The sequence is
 
 ```math
 B\xrightarrow{N} B\xrightarrow{q} L\longrightarrow0,\qquad q(x,y)=x .
@@ -73,7 +73,7 @@ x(P_n(v)) & n < \mathop{\mathrm{arity}}\nolimits_P(v),\\
 \end{cases}
 ```
 
-Here $P_n(v)$ is operand $n$. A substitution $f:P\to Q$ on vertices $V\to W$ gives the contravariant pullback $f^*x=x\circ f$. Pullback preserves identities, reverses composition and satisfies $f^*D^Q_n=D^P_n f^*$. The boundary condition is separate. Counts agree and output $j$ of the result reads output $j$ of the argument.
+Here $P_n(v)$ is operand $n$. A substitution $f:P\to Q$ on vertices $V\to W$ gives the contravariant pullback $f^*x=x\circ f$. Pullback preserves identities, reverses composition and satisfies $`f^*D^Q_n=D^P_n f^*`$. The boundary condition is separate. Counts agree and output $j$ of the result reads output $j$ of the argument.
 
 **Single-arrow test.** A linear map $b:k^W\to k^V$ is a pullback precisely when it intertwines all these operators, preserves the boundary and each row is an evaluation $x\mapsto x(w)$. To see sufficiency choose the vertex $w=f(v)$ for each row. Applying commutation to the constant one detects the presence of each port and thus the exact arity. Applying it to arbitrary functions identifies the operand vertices, since indicators separate points. The output equations follow by the same separation. Uniqueness gives faithfulness.
 
@@ -87,7 +87,7 @@ Take two disjoint unary edges $r_i\to l_i$ in consumer-to-operand order, $i=0,1$
 
 Every pullback maps one to one, hence every linear combination maps one to a **constant**. The projector produces the component indicator. It fails even membership in the linear span, before any question of lifting idempotence or splitting. On the same diagram the substitution folding both components onto component one is idempotent and splits through the retained edge. Its pullback duplicates that component instead of zeroing the other one.
 
-For finite vertices over $\mathbb C$ the operators define an actual [simultaneous action](../../../lean/CRT/Representations/Summands/ActionProbes.lean). Use the full singleton probe given by the source action $Q$ of the linear map. The comparison sends $f$ to postcomposition by $f^*$ on probe maps. The split inverse of #332 recovers every intertwiner here. `observed_iff` and `recovered_without_lift` test membership of the **recovered family** in the substitution image. The presentation theorem likewise recovers arrows of its specified linear category. Bare substitutions need not even contain a zero map on functions. Free linearization enlarges the syntax and maps into the span tested above. Neither construction assigns an execution cost to a linear combination. Passing further to [residue matrices](probe-reconstruction.md#what-multiplicities-remember) forgets radical maps.
+For finite vertices over $\mathbb C$ the operators define an actual [simultaneous action](../../../lean/CRT/Representations/Summands/ActionProbes.lean). Use the full singleton probe given by the source action $Q$ of the linear map. The comparison sends $f$ to postcomposition by $f^*$ on probe maps. The split inverse of #332 recovers every intertwiner here. `observed_iff` and `recovered_without_lift` test membership of the **recovered family** in the substitution image. The presentation theorem likewise recovers arrows of its specified linear category. Bare substitutions need not even contain a zero map on functions. Free linearization enlarges the syntax and maps into the span tested above. Neither construction assigns an execution cost to a linear combination. Passing further to [residue matrices](probe-recovery.md#what-multiplicities-remember) forgets radical maps.
 
 ## Between single maps and intertwiners
 

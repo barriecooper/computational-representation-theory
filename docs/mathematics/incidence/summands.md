@@ -4,7 +4,7 @@ How many copies of a [four-register diamond](diamond-quiver-invariants.md) occur
 
 [Checked statements](../../../lean/statements/incidence.md#summands-and-ordered-repairs) · [Evidence and limits](../../evidence/2026-12-17-summands.md)
 
-[Reconstruction by probes](probe-reconstruction.md) derives brick evaluation from a balanced sum, makes the count functorial modulo the radical and tests tied corrections in the ordered coordinates.
+[Reconstruction by probes](probe-recovery.md) derives brick evaluation from a balanced sum, makes the count functorial modulo the radical and tests tied corrections in the ordered coordinates.
 
 ## Read a diamond from arrow equations
 

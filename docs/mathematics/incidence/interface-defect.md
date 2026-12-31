@@ -65,7 +65,7 @@ When matching reads only $u$, projection to $u$ and restoration by $x=-J^{-1}Nu$
 A compatible projector splits the obstruction test. For an action on a two-stage problem, the first observation must be autonomous. The second may depend on the first. [StagedAction](../../../lean/CRT/Algebraic/Deformation/StagedAction.lean) induces the action on the new classes by setting the first signal to zero.
 
 * With a finite group over a field in which its order is invertible, averaging gives a fixed matched lift for invariant forcing whenever a matched lift exists. [SignalAction](../../../lean/CRT/Algebraic/Deformation/SignalAction.lean) derives the action on solved signals from decorated maps, a fixed base and compatible slots, policy and observer. [EquivariantSection](../../../lean/CRT/Algebraic/Deformation/EquivariantSection.lean) averages conjugates of one linear section to split the successive sequence for the **whole group**. In characteristic two swapping coordinates preserves the sum, but a fixed pair cannot sum to one. See [InterfaceSymmetry](../../../lean/CRT/Algebraic/Deformation/InterfaceSymmetry.lean).
-* For one complex endomorphism and finite-dimensional new classes, the section exists exactly when the inclusion reflects [socle depth](diamond-specialization.md#reflection-detects-splitting). For each scalar $z$ and eigenvector in the new space, membership after inclusion in the image of the $m$th power of the shifted action must imply membership before inclusion. It suffices to test through the dimension of the new space.
+* For one complex endomorphism and finite-dimensional new classes, the section exists exactly when the inclusion reflects [socle depth](diamond-specialization.md#reflection-detects-splitting). For each scalar $z$ and eigenvector in the new space, membership after inclusion in the image of the shifted action raised to power $m$ must imply membership before inclusion. It suffices to test through the dimension of the new space.
 * [ShearDefect](../../../lean/CRT/Algebraic/Deformation/ShearDefect.lean) gives a failure for any injective local operator intertwining $(a,b)\mapsto(0,a)$ with an output action. Test the first coordinate and then the second. The action on the first defect is zero. Any lift of its unit class has first coordinate one and therefore maps to a nonzero second class. The sequence splits linearly but admits no intertwining section. This endomorphism is nilpotent. It is outside the finite group argument.
 
 For several endomorphisms even reflection for **every element of the generated algebra** can miss joint failure. [Common sections](common-sections.md) derives the single correction equation, proves rigidity for reachable observations and realizes the failure for internal signals with tied gains. The distinction survives internal elimination.
@@ -76,16 +76,16 @@ These are actions on correction spaces. A [generated-algebra idempotent](regular
 
 Use finite-dimensional real or complex inner product spaces for the correction variables. Put the chosen metric on the observed interface, absorbing weights into the linear map if needed. [InterfaceMetric](../../../lean/CRT/Algebraic/Deformation/InterfaceMetric.lean) applies the existing [harmonic representative](../../../lean/CRT/Algebraic/Deformation/Lifting/OverlapHodge.lean) to $Dx$. It gives an attained signal $r$ such that for every $Av=Ax$,
 
-$$
+```math
 \|Dv\|^2=\|r\|^2+\|Dv-r\|^2 .
-$$
+```
 
-Thus $r=0$ exactly for a match. For a comparison with signal map $S$, [MetricComparison](../../../lean/CRT/Algebraic/Deformation/MetricComparison.lean) gives $\|Sr\|^2=\|r'\|^2+\|Sr-r'\|^2$ for the target optimum $r'$. A bound on $S$ over attainable signals descends to the optimum. Even an isometry preserves the minimum exactly only when $Sr=r'$.
+Thus $r=0$ exactly for a match. For a comparison with signal map $S$, [MetricComparison](../../../lean/CRT/Algebraic/Deformation/MetricComparison.lean) gives $`\|Sr\|^2=\|r'\|^2+\|Sr-r'\|^2`$ for the target optimum $r'$. A bound on $S$ over attainable signals descends to the optimum. Even an isometry preserves the minimum exactly only when $Sr=r'$.
 
-Price the direction separately by $\|Cu\|^2$. An injective cost embedding gives a unique minimizer, fixed by every fibre-preserving isometry. Adding matching leaves its price unchanged exactly when this minimizer matches already. For feasible nested constraints, let $u,v,w$ minimize the local, first-stage and fully matched prices. [StagedPrice](../../../lean/CRT/Algebraic/Deformation/StagedPrice.lean) proves
+Price the direction separately by $`\|Cu\|^2`$. An injective cost embedding gives a unique minimizer, fixed by every fibre-preserving isometry. Adding matching leaves its price unchanged exactly when this minimizer matches already. For feasible nested constraints, let $u,v,w$ minimize the local, first-stage and fully matched prices. [StagedPrice](../../../lean/CRT/Algebraic/Deformation/StagedPrice.lean) proves
 
-$$
+```math
 \|Cw\|^2=\|Cu\|^2+\|C(v-u)\|^2+\|C(w-v)\|^2.
-$$
+```
 
 These increments can depend on the order. For an idempotent $P$ compatible with both maps and with $CPX$ orthogonal to $C(1-P)X$, [SplitPrice](../../../lean/CRT/Algebraic/Deformation/SplitPrice.lean) proves optimality exactly componentwise and adds the two squared prices. The proof completes a competitor with the unchanged complementary component. Compare [Schur elimination](../../../lean/CRT/Algebraic/Deformation/Lifting/SchurEnergy.lean), which minimizes over internal variables, and [repair gain](forest-repair.md#quantitative-loss), which relaxes ties. None of these norms counts gates, storage or execution steps.

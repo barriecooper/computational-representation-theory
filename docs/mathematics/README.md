@@ -42,6 +42,6 @@
 
 ## Observations and bounded machines
 
-[Choosing a sensor](incidence/conditional-risk.md) · [Expected reads and the six-sign switch](incidence/stopped-risk.md) · [Fixed-pin guards](incidence/probe-reconstruction.md#can-redesign-replace-tighter-calibration)
+[Choosing a sensor](incidence/conditional-risk.md) · [Expected reads and the six-sign switch](incidence/stopped-risk.md) · [Fixed-pin guards](incidence/near-silent-directions.md#can-redesign-replace-tighter-calibration)
 
 [Selective erasure in a countdown](execution/event-erasure.md#matched-occurrence-counter-control) · [Bounded Turing machine](execution/bounded-tm0.md#four-step-walk) · [Native Post construction](execution/native-post/README.md)
