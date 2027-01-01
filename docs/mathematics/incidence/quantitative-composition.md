@@ -1,8 +1,10 @@
 # Quantitative composition and local–global cost
 
-[Topic overview](README.md)
+[Topic overview](README.md) · [From a witness to a minimum](../../research/programme.md#from-a-witness-to-a-minimum)
 
-This note develops stage 3 of the [research programme](../../research/programme.md). Lean checks the ordered unfolding counts, finite-budget cuts and the indicated total polynomial controls. The checked charged gluing comparison requires compatible witnesses and explicit cost hypotheses. General cost presheaf and sheaf claims remain prose. [Checked gluing](../../../lean/statements/incidence.md#compositional-representation-and-charged-gluing) · [Checked unfolding](../../../lean/statements/incidence.md#ordered-operand-dags-and-unfolding-counts) Gate counts refer to the indicated exact arithmetic model or the fixed weighted incidence syntax.
+Unfolding a deterministic arithmetic circuit preserves its outputs. How many times must we pay for each gate in the resulting forest? Counting paths answers this for a given unfolding. To compare minima across a cut we must also know which witnesses fit together and what their combination costs.
+
+Gate counts use the indicated exact arithmetic model or fixed weighted incidence syntax. Lean checks the [ordered unfolding counts](../../../lean/statements/incidence.md#ordered-operand-dags-and-unfolding-counts), finite-budget cuts and the indicated total polynomial controls. The [charged gluing comparison](../../../lean/statements/incidence.md#compositional-representation-and-charged-gluing) requires compatible witnesses and explicit cost hypotheses. General cost presheaf and sheaf claims remain in prose.
 
 ## Exact unfolding counts
 

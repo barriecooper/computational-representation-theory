@@ -1,8 +1,10 @@
 # Coherent folding, sections and extension
 
-[Topic overview](README.md)
+[Topic overview](README.md) · [Sections and extension](../../research/programme.md#sections-and-extension)
 
-This note develops stage 2 of the [research programme](../../research/programme.md), using the finite incidence presentations of the [foundational note](presentations-and-gluing.md). Lean checks the concrete finite fold and assignment descent, boundary restriction and transport, and compatible holomorphic gluing. General sheafification and the category of extensions remain prose. [Checked section statements](../../../lean/statements/incidence.md#sections-and-intrinsic-localglobal-cost) The chosen domains and admissible cost class are specified below.
+Unfolding a shared calculation gives each use its own copy. When can we fold the copies back together? For [finite incidence presentations](presentations-and-gluing.md), an assignment must agree on every pair of copies of the same item. For sections over a domain, we also have to see how the choices fit together as the input varies.
+
+Lean checks the concrete finite fold and assignment descent, boundary restriction and transport, and compatible holomorphic gluing. The [checked section statements](../../../lean/statements/incidence.md#sections-and-intrinsic-localglobal-cost) use the domains and admissible cost classes specified below. General sheafification and the category of extensions remain in prose.
 
 ## Folding and finite unfolding
 
