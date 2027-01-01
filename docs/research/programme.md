@@ -215,7 +215,7 @@ What if the uncertainty is itself measured by an energy? On a [weighted path](..
 
 ## What remains open
 
-The same distinction between *possible* and *purchasable* observations leads back to the opening question. A family of sensors ordered by price need not give nested information. Along one execution the events distinguishable from successive answers form a filtration. A probability law on those events is additional data. Under the [expected-read model](../mathematics/incidence/stopped-risk.md) a free lottery can spend six reads on one run in six. What if we also [price randomness](https://github.com/barriecooper/computational-representation-theory/pull/471#issuecomment-8204042846)? The answer would have to describe how the seed is supplied and charge for obtaining it.
+The same distinction between *possible* and *purchasable* observations leads back to the opening question. A family of sensors ordered by price need not give nested information. Along one execution the events distinguishable from successive answers form a filtration. A probability law on those events is additional data. Under the [expected-read model](../mathematics/incidence/stopped-risk.md) a free lottery can spend six reads on one run in six. What if we also [price randomness](https://github.com/barriecooper/computational-representation-theory/pull/471#issuecomment-8204042846)? Any decision using at most a fixed number of independent fair bits has dyadic probability, so it cannot toss the exact one-sixth coin using those bits alone. What approximation is best at each cap? What changes if the number of bits is bounded only in expectation?
 
 Other questions ask exactly where the comparison breaks.
 

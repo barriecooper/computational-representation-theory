@@ -83,7 +83,7 @@ For one read copy the nearer pin. The sharp price is $\min(a,b)$. If the zero br
 
 ### Reconstructing an optimal placement
 
-For $n$ edges install the endpoints and at most $m$ interior pins before any query. Let $G(i,j)$ be the maximum interior price for the chosen read cap in a gap from $i$ to $j$, taking zero on an empty interior. For a proposed nonnegative threshold $B$ mark a gap usable if $G(i,j)\le B$. With zero gaps left only $n$ can finish. With $d+1$ left a site $i<n$ can finish exactly if some $j$ with $i<j\le n$ makes a usable gap and can finish with $d$ left. Test 0 with $m+1$ gaps and retain a successful successor at each step.
+For $n$ positive, install the endpoints of the $n$-edge path and at most $m$ interior pins before any query. Let $G(i,j)$ be the maximum interior price for the chosen read cap in a gap from $i$ to $j$, taking zero on an empty interior. For a proposed nonnegative squared error threshold $B$ mark a gap usable if $G(i,j)\le B$. With zero gaps left only $n$ can finish. With $d+1$ left a site $i<n$ can finish exactly if some $j$ with $i<j\le n$ makes a usable gap and can finish with $d$ left. Test 0 with $m+1$ gaps and retain a successful successor at each step.
 
 For necessity, sort a competing installation. Each consecutive pair must pass the test by the local lower bounds. For sufficiency, the successor chain is a single installation. Interior charts give the upper bounds and every pin can answer itself. This is the equivalence in `placement`. For exactly $m\le n-1$ extra sensors split gaps as needed, ignoring the added sensors if necessary. The zero-edge case needs only the sole site.
 
@@ -134,7 +134,7 @@ Before solving the six-edge graph, the reduced conductances predict a winner. Wi
 | A, h | $(A+4h)/5$ | $2/5$ | $k=t/2$ |
 | A, k | $(2A+3k)/5$ | $3/5$ | $h=2t/3$ |
 
-Take $t$ equal to the square root of the corresponding price and lift the private midpoints. The opposite signs hide from both reads. Completing squares gives the matching upper bounds. Each reader uses two addresses and two stored weights, paying five evaluator units, or six with one query test. [The Lean decision](../../../lean/CRT/Algebraic/Observation/SharedPins.lean#L129) bounds every legal adaptive competitor. The rational solver also checks the full graph directly.
+Take $t$ equal to the square root of the corresponding price and lift the private midpoints. The opposite signs hide from both reads. Completing squares gives the matching upper bounds. With the weights stored as two fractions, each reader pays for two reads, two multiplications and one addition. The one-row scan costs six including its query test. [The Lean decision](../../../lean/CRT/Algebraic/Observation/SharedPins.lean#L129) bounds every legal adaptive competitor. The rational solver also checks the full graph directly.
 
 ### Which eliminations commute?
 
