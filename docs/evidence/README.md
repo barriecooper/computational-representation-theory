@@ -56,6 +56,14 @@ Each assessment applies only to the linked revision.
 
 The [accepted PR #204 head](https://github.com/barriecooper/computational-representation-theory/commit/df983d80929cb4a3db198569dc82307da8c86933), integrated in [main revision d4983caa](https://github.com/barriecooper/computational-representation-theory/commit/d4983caa537846819ef8a4218e498a5d65a1324e), includes the five mathematical topics indexed here. Its [Lean verification run](https://github.com/barriecooper/computational-representation-theory/actions/runs/48007990558) is a receipt for that exact PR head. Use the topical records for individual claims and the [Lean guide](../../lean/README.md#use-a-module-from-another-lean-project) for same-pin downstream use.
 
+## Mesh access
+
+[Guide and client](../mathematics/incidence/mesh-access.md) · [Statements](../../lean/statements/incidence.md#access-and-recovery) · [Predictions](https://github.com/barriecooper/computational-representation-theory/issues/509#issuecomment-8284753015) · [Verification record](https://github.com/barriecooper/computational-representation-theory/issues/509)
+
+Run `python3 -B docs/mathematics/incidence/mesh-check.py`. The [independent replay](../mathematics/incidence/mesh-check.py) builds adjacency and uses breadth-first distances. At level four the two extreme columns are seven steps apart. Check a parent estimate with fractions, the single-layer seam and radial depth ten. At request (8,3) the four bits 1101 in transmission order open (6,3), the sample at (7,3) incurs error one and work is 33. At (10,3) the final port needs sixteen scan comparisons. Dropping the high bit opens (3,3), beyond the combined radius.
+
+These cases test mechanisms. The Lean bounds quantify over placements and deterministic readers. The packet cost concerns a specified program. Smooth lengths, physical embedding and the hardware model are separate arguments.
+
 ## Moving dependencies
 
 [Which frame?](../mathematics/incidence/moving-frame.md) · [Statements and client](../../lean/statements/incidence.md#moving-dependencies) · [Exact replay](../mathematics/incidence/frame-check.py)

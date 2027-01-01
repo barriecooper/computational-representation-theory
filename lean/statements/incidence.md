@@ -1479,6 +1479,27 @@ Use the module names below under `CRT.Algebraic.Observation`. Import `HeatDecisi
 * **HeatModes and HeatAccuracy.** [`physical`](../CRT/Algebraic/Observation/HeatModes.lean#L79) and [`faithful`](../CRT/Algebraic/Observation/HeatModes.lean#L118) justify switching to the mean after the halfway report. [`sharp`](../CRT/Algebraic/Observation/HeatAccuracy.lean#L52) gives the exact worst error of one step per half against two per half.
 * **HeatDispatch and HeatDecision.** [`receipt`](../CRT/Algebraic/Observation/HeatDispatch.lean#L56) records the selected output and events. [`delivered`](../CRT/Algebraic/Observation/HeatDispatch.lean#L71) certifies each valid plan. [`common_min`](../CRT/Algebraic/Observation/HeatDecision.lean#L33), [`table_min`](../CRT/Algebraic/Observation/HeatDecision.lean#L56), [`affordable`](../CRT/Algebraic/Observation/HeatDecision.lean#L76) and [`break_even`](../CRT/Algebraic/Observation/HeatDecision.lean#L91) give attainment, the budget test and the switch for these two schedule classes.
 
+## Access and recovery
+
+[Guide and client](../../docs/mathematics/incidence/mesh-access.md) · [Evidence](../../docs/evidence/README.md#mesh-access)
+
+Use namespace `Incidence.Access` and import `CRT.Algebraic.Observation.RingCharge` for the client. Import `CRT.Algebraic.Observation.MeshTransfer` or `CRT.Algebraic.Observation.PhysicalAccess` separately for the controls.
+
+| Declaration | Scope |
+| --- | --- |
+| [`closeRead`](../CRT/Algebraic/Observation/ReachableRead.lean#L81) | Replay the zero branch. Use `oneRead` for the exact single-query criterion. |
+| [`radius`](../CRT/Algebraic/Observation/AccessCover.lean#L25) | Attained finite optimum. See `install`, `transfer` and `count` for arbitrary requests. |
+| [`budget`](../CRT/Algebraic/Observation/ServiceWalk.lean#L125) | `Graph.budget` splits paths. `Graph.compare` uses edge simulations and a lift. |
+| [`upper`](../CRT/Algebraic/Observation/StripAtlas.lean#L112) | Prefix cover including the last requested column. |
+| [`lower`](../CRT/Algebraic/Observation/StripGrowth.lean#L97) | Horizontal displacement controls every placement. |
+| [`radial`](../CRT/Algebraic/Observation/RingAtlas.lean#L44) | Depth projection with both seam directions. |
+| [`contrast`](../CRT/Algebraic/Observation/RingService.lean#L88) | Same movement and accuracy, four sectors against the strip. |
+| [`corner`](../CRT/Algebraic/Observation/MeshTransfer.lean#L99) | Forward shift with separating variation. See also `Ring.change` and `jumpThreshold`. |
+| [`shallow`](../CRT/Algebraic/Observation/PhysicalAccess.lean#L52) | Supply local parent bounds for `Strip.physical` and `Ring.physical`. |
+| [`binary`](../CRT/Algebraic/Observation/BinaryService.lean#L31) | Exact alphabet criterion with unrestricted encoding. |
+| [`execute`](../CRT/Algebraic/Observation/RingPacket.lean#L118) | Decode the start and serve the request. |
+| [`charged`](../CRT/Algebraic/Observation/RingCharge.lean#L85) | Simultaneous error and work. `overhead` gives the three-bit comparison. |
+
 ## Moving dependencies
 
 [What does a change of frame cost?](../../docs/mathematics/incidence/moving-frame.md) · [Search and replay](../../docs/evidence/README.md#moving-dependencies)
