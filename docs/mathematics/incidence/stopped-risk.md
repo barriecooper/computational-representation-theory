@@ -1,5 +1,7 @@
 # Can energy change which sensor to buy?
 
+The lottery here has a free independent seed. [Pricing the random bits](fair-bits.md) changes the attainable risks.
+
 **Yes.** Suppose you can fund one read on average. You could always read a supplied noisy sign. Or you could occasionally read all six target signs and otherwise return zero. The second plan uses exactly one read on average if you scan one time in six. Which plan has lower expected squared loss?
 
 [Checked results and reader](../../../lean/statements/incidence.md#stopped-innovations-and-expected-reads) · [Exact replay](stopping-check.py) · [Worst-path comparison](conditional-risk.md) · [Issue #469](https://github.com/barriecooper/computational-representation-theory/issues/469)

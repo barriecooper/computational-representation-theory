@@ -8,6 +8,8 @@ Consider [transport along different routes](incidence/transport.md). For any rev
 
 What would it cost to fix the connection? With separately editable chords and a fixed tree, count the independent scalar channels needed to correct each map. Project the differences onto what the affordable tests can see. Their ranks add up to the least repair cost. The first budget at which this sum is positive buys evidence of disagreement in the specified comparison menu. A square with a delayed read illustrates the threshold.
 
+[What does randomness cost?](incidence/fair-bits.md) With a fixed cap on independent fair draws, any adaptive reader is a uniform list of deterministic readers for purposes of expected reads and risk. The actual draw bill depends on when it stops. If gain requires completing a costly task, matching the best free lottery can force a specific probability of even starting. For six signs, two bits can tie a noisy sensor and three can beat it. Recovering the free lottery’s full performance requires unbounded worst-case draws but just two in expectation.
+
 Start with [sharing](#can-two-computations-share-work), try [buying information](#which-sensor-should-we-buy), then ask [which changes are possible](#what-does-it-cost-to-keep-a-repair-direction). In each case specify what we keep, what we may do with it and what we pay for.
 
 ## Can two computations share work?
@@ -31,6 +33,8 @@ What if only the **average** number of reads must be at most one? A fixed decisi
 Keep the same five predictions (0, ±½ and ±1). Now increase the odds q of disagreement (probability of disagreement divided by probability of agreement). At both settings below, half the observed sign remains the allowed prediction nearest to the conditional mean. It costs 1/4 in squared error on agreement and 9/4 on disagreement.
 
 At odds **7/17** the best noisy prediction is half the sign. It ties the fine lottery at loss 5/6. Allowing any real answer would give the noisy reader [119/144 by returning the conditional mean](incidence/stopped-risk.md). At **5/11** the noisy loss rises to 7/8 and the fine package wins. Withdraw the seed at those same odds and the noisy package wins again. [Changing the law](incidence/stopped-risk.md) derives the switch. The finite stopping and purchase results are checked in Lean. Selecting the law by entropy minimisation is a prose argument. [Imports, reviews and replays](../evidence/README.md#reproduce-the-sensor-decisions)
+
+At the same 5/11 odds, give the reader a capped supply of fresh fair bits. Two allow a tie. Three permit a strict fine win by stopping early on some observed signs. [The intermediate cap](incidence/fair-bits.md#the-intermediate-cap) explains why the error coordinate cannot do better at two.
 
 Without a probability law, a bound on variation can still guide the purchase. On a [line with unequal resistances](incidence/grounded-recovery.md), changing one edge moves the best installation for two reads. Even a reader that chooses the next address after seeing the first value cannot improve the bound. Charging for finding the right pair can change the choice again.
 

@@ -1565,6 +1565,18 @@ example : (law 6).Best target (menu 6 .metered 10) 0 := by
 #check manufacture
 ```
 
+## Paid randomness
+
+[Theory and hypotheses](../../docs/mathematics/incidence/fair-bits.md) · [Numerical controls](../../docs/evidence/README.md#paid-randomness)
+
+Use the following modules under `CRT.Algebraic.Observation`. Import `MixedCell`, `TapeFrontier` and `LazySixth` for the whole result.
+
+* **FairTape and MixedCell.** Open `Incidence.Transcript.Fair.Plan`. [`replay`](../CRT/Algebraic/Observation/FairTape.lean#L83), [`implement`](../CRT/Algebraic/Observation/FairTape.lean#L110) and [`menu`](../CRT/Algebraic/Observation/FairTape.lean#L145) give the exact slot criterion for arbitrary Boolean interfaces. [`drawPrice`](../CRT/Algebraic/Observation/FairTape.lean#L132) prices the actual coin. [`halves`](../CRT/Algebraic/Observation/MixedCell.lean#L56) and [`unchanged`](../CRT/Algebraic/Observation/MixedCell.lean#L70) work at a history-dependent request.
+* **TapeAccounting.** Open `Incidence.Transcript.Parity.Paid`. [`path`](../CRT/Algebraic/Observation/TapeAccounting.lean#L33) and [`realize`](../CRT/Algebraic/Observation/TapeAccounting.lean#L49) identify deterministic tape families with mixed readers for evaluation. [`stopped`](../CRT/Algebraic/Observation/TapeAccounting.lean#L133) and [`band`](../CRT/Algebraic/Observation/TapeAccounting.lean#L140) use the previous stopped posterior. [`rigid`](../CRT/Algebraic/Observation/TapeAccounting.lean#L154) isolates the completion argument and [`gap`](../CRT/Algebraic/Observation/TapeAccounting.lean#L163) bounds the finite shortfall.
+* **PrefixScan, SecondQuery and TapeLottery.** [`gate`](../CRT/Algebraic/Observation/PrefixScan.lean#L98) supplies the adaptive branch. [`second`](../CRT/Algebraic/Observation/SecondQuery.lean#L80) covers even an error-first query. [`match_iff`](../CRT/Algebraic/Observation/TapeLottery.lean#L51), [`two`](../CRT/Algebraic/Observation/TapeLottery.lean#L65) and [`three`](../CRT/Algebraic/Observation/TapeLottery.lean#L81) compare exact free performance, the sharp intermediate result and the improving witness.
+* **TapeFrontier and BitPurchase.** [`shorten`](../CRT/Algebraic/Observation/TapeFrontier.lean#L31) and [`frontier`](../CRT/Algebraic/Observation/TapeFrontier.lean#L83) justify finite optimisation. [`noisy`](../CRT/Algebraic/Observation/BitPurchase.lean#L27), [`switch`](../CRT/Algebraic/Observation/BitPurchase.lean#L48) and [`strict`](../CRT/Algebraic/Observation/BitPurchase.lean#L78) compare purchases. Totals before normalisation use one slot per tape.
+* **DrawPrice and LazySixth.** [`saving`](../CRT/Algebraic/Observation/DrawPrice.lean#L104) and [`necessity`](../CRT/Algebraic/Observation/DrawPrice.lean#L144) bound actual draw prices even for varying finite cutoffs. [`scaled`](../CRT/Algebraic/Observation/LazySixth.lean#L56), [`truncation`](../CRT/Algebraic/Observation/LazySixth.lean#L66), [`limits`](../CRT/Algebraic/Observation/LazySixth.lean#L96) and [`allowance`](../CRT/Algebraic/Observation/LazySixth.lean#L136) attain the least combined bill while retaining the separate read cap. See the guide for the infinite execution bridge.
+
 ## Stopped innovations and expected reads
 
 **Which sensor can I afford?** The target is the product of independent fair signs. Buy access to the individual signs and error bit, or to the product flipped by that independent bit, before observing. At five units one package costs three, emission costs one and each executed query costs one. Both packages already cost six. The supplier provides the noisy bit upstream. Under squared loss the metered reader must emit zero, a half sign or a full sign.
