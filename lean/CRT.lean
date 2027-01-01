@@ -289,6 +289,9 @@ public import CRT.Algebraic.Observation.Completion
 public import CRT.Algebraic.Observation.ExpectedReads
 public import CRT.Algebraic.Observation.CodedSensor
 public import CRT.Algebraic.Observation.TiltDecision
+public import CRT.Algebraic.Observation.PrefixScan
+public import CRT.Algebraic.Observation.SecondQuery
+public import CRT.Algebraic.Observation.TapeLottery
 public import CRT.Algebraic.Observation.TapeAccounting
 public import CRT.Algebraic.Observation.FairTape
 public import CRT.Algebraic.Observation.PowerWire
