@@ -257,6 +257,10 @@ public import CRT.Algebraic.Observation.ReadHistory
 public import CRT.Algebraic.Observation.DirichletTrace
 public import CRT.Algebraic.Observation.GroundedRadius
 public import CRT.Algebraic.Observation.RealReader
+public import CRT.Algebraic.Observation.RingService
+public import CRT.Algebraic.Observation.RingAtlas
+public import CRT.Algebraic.Observation.StripGrowth
+public import CRT.Algebraic.Observation.StripAtlas
 public import CRT.Algebraic.Observation.ServiceWalk
 public import CRT.Algebraic.Observation.AccessCover
 public import CRT.Algebraic.Observation.ReachableRead
