@@ -101,6 +101,8 @@ The table defines a total approximation on the query set times the ball. Rows ar
 
 ## Which changes of mesh are invisible?
 
+For the static question we minimise over unread temperatures. [Advancing heat](heat-atlas.md) instead starts from the actual temperatures. The two operations can disagree after one step.
+
 An old site $i$ becomes $e(i)$ under a strictly increasing injection starting at zero and ending at the refined endpoint. Restrict a fine field by reading those coordinates. If their resistance coordinates agree up to a common translation, the trace is exactly the old energy. On every refined segment the drop bound gives one inequality and interpolation attains equality. Concatenate these lifts at their shared endpoints. Every old unit-ball field therefore has a fine realization and every fine field projects into the old ball. With transported query, installed set and read prices, the same transcripts and decisions are attainable. [Subdivision and target tests](../../../lean/CRT/Algebraic/Observation/ResistanceRefinement.lean) separate this assertion from changing the legal questions.
 
 * Replace the length-6 edge by lengths 1, 2 and 3. The four old edges now occupy six edges. With the extra pin at old site 1 the worst old two-read error remains $2/3$. Admit the new midpoint as a query and it costs $3/2$.
