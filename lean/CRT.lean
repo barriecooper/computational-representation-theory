@@ -257,6 +257,7 @@ public import CRT.Algebraic.Observation.ReadHistory
 public import CRT.Algebraic.Observation.DirichletTrace
 public import CRT.Algebraic.Observation.GroundedRadius
 public import CRT.Algebraic.Observation.RealReader
+public import CRT.Algebraic.Observation.RingCharge
 public import CRT.Algebraic.Observation.RingPacket
 public import CRT.Algebraic.Observation.BinaryService
 public import CRT.Algebraic.Observation.MeshTransfer
