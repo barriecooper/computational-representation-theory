@@ -2,6 +2,8 @@
 
 Suppose two calculations give the same answer on every input. Can we substitute one for the other? It depends on what the next step needs. A shared intermediate value may save work. A single recorded bit may hide the inputs yet make a prediction cheaper. Even two programs with the same price can react differently when we adjust them.
 
+How far can one observation reach? To [recover a value anywhere](incidence/mesh-access.md), first find where the reader can go. Then include every query close enough to a reachable site in the metric controlling field variation. For arbitrary Lipschitz fields a successful adaptive strategy must read at least one such site even when all replies are zero. Covering the queries this way predicts a change of design between a boundary strip and a punctured disk. Choosing a starting point adds a separate communication cost.
+
 Consider [transport along different routes](incidence/transport.md). For any reversible linear connection on a graph, the loop differences tell us exactly what a route-independent message must forget. To keep computing, it must also forget every future image of those differences. If the required observations see even one such image, no reusable message can satisfy both demands.
 
 What would it cost to fix the connection? With separately editable chords and a fixed tree, count the independent scalar channels needed to correct each map. Project the differences onto what the affordable tests can see. Their ranks add up to the least repair cost. The first budget at which this sum is positive buys evidence of disagreement in the specified comparison menu. A square with a delayed read illustrates the threshold.

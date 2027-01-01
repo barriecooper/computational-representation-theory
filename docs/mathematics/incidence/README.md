@@ -6,6 +6,8 @@ This topic studies typed constraints, how their solutions combine and when a spe
 
 [Can we forget a vertex and still advance the heat?](heat-atlas.md) Test a static reduction against later temperatures and find the job mix that pays for a schedule table.
 
+[Which geometry sets the price of a read?](mesh-access.md) Compare two meshes with the same inward depth. Decide whether sixteen starts suffice and follow the bits to the sampled address.
+
 [When does the route matter?](transport.md) Decide which messages can survive every update and how many correction channels an affordable observation forces.
 
 [Does it pay to follow a moving dependency?](moving-frame.md) Transport compatible choices across incidence covers. For one predecessor per site, count which charges survive renaming. For the open shift, find how much moving access the budget forces.
