@@ -33,6 +33,29 @@ def rename : Hom (network (drag e d)).toDiagram (network d).toDiagram where
     generalize i.val = j
     cases j <;> simp [slot, drag]
 
+/-- Send gates back with the inverse addresses. The two diagrams still
+use their own predecessor maps. -/
+def unrename : Hom (network d).toDiagram (network (drag e d)).toDiagram where
+  vertex _ := e.symm
+  occurrence _ := e.symm
+  port _ i x := by
+    change e.symm (slot d x i.val) = slot (drag e d) (e.symm x) i.val
+    generalize i.val = j
+    cases j <;> simp [slot,drag]
+    exact congrArg d (e.apply_symm_apply x).symm
+
+/-- Complete matching families in the two frames correspond, for every
+model of the two-port syntax, with arbitrary covers on either side. -/
+def exchange {J : Type} (C : SiteCover (network d) I)
+    (D : SiteCover (network (drag e d)) J) (M : Model sig) :
+    C.Matching M ≃ D.Matching M where
+  toFun := C.carry D (rename e d)
+  invFun := D.carry C (unrename e d)
+  left_inv := C.back D (rename e d) (unrename e d) (by
+    apply Hom.ext_components <;> funext _ x <;> exact e.apply_symm_apply x)
+  right_inv := D.back C (unrename e d) (rename e d) (by
+    apply Hom.ext_components <;> funext _ y <;> exact e.symm_apply_apply y)
+
 /-- Transport the entire destination chart, including its exposed predecessor. -/
 def parent (o : X → I) :
     (cover d o).Refinement (cover (drag e d) (o ∘ e)) (rename e d) where
@@ -72,6 +95,21 @@ theorem unchanged [Fintype I] (o : X → I) :
   · exact fun _ _ _ _ a => e.injective a
   · intro x hx
     exact ⟨e.symm x, (h _).mpr (by simpa using hx), e.apply_symm_apply x⟩
+
+/-- A read-only relabelling with both indices already available preserves
+any cap on slots per owner and any total interface budget. Charging a
+serial adapter instead adds its address work once. -/
+theorem planBudget [Fintype I] (o : X → I) (slots fees work extra : ℕ)
+    (h : ∀ i, (univ.filter fun x => o x = i).card ≤ slots)
+    (b : price d o ≤ fees) :
+    (∀ i, (univ.filter fun y => (o ∘ e) y = i).card ≤ slots) ∧
+    (show SiteCover.Resources from (slots,price (drag e d) (o ∘ e),work + extra)) ≤
+      SiteCover.serial (slots,fees,work) (0,0,extra) := by
+  constructor
+  · intro i
+    exact (recount e (fun x => o x = i)).le.trans (h i)
+  · rw [unchanged]
+    exact ⟨le_max_left .., b, le_rfl⟩
 
 end Incidence.OwnerCost
 
