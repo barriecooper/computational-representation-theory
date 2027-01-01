@@ -168,10 +168,13 @@ private theorem leading (o : Site n → I) (i : I) (a b : Finset (Fin n))
     · simp [*,Fin.le_def] at l; omega
   · exact Or.inr eq
 
-private theorem local_bound (o : Site n → I) (r : Rectangles o) (cap : Fits o)
-    (k : ℕ) (size : n = k*k) (i : I) :
+/-- Only this owner's complete fibre must be rectangular. Other charts
+can follow a different coordinate system, even along the two leading sides. -/
+theorem fibre_bound (o : Site n → I) (cap : Fits o)
+    (k : ℕ) (size : n = k*k) (i : I)
+    (r : ∃ a b : Finset (Fin n), cells o i = a ×ˢ b) :
     2*(cells o i).card ≤ k * (((starts prev o).filter fun x => o x = i).card + 1) := by
-  obtain ⟨a,b,ab⟩ := r i
+  obtain ⟨a,b,ab⟩ := r
   by_cases ha : a.Nonempty
   · by_cases hb : b.Nonempty
     · have lo := Nat.add_le_add_right (card_le_card (leading o i a b ab ha hb)) 1
@@ -186,7 +189,7 @@ private theorem local_bound (o : Site n → I) (r : Rectangles o) (cap : Fits o)
 tile side, including setups of unused labels, with no contiguity condition. -/
 theorem rectangular_lower [Fintype I] (o : Site n → I) (r : Rectangles o) (cap : Fits o)
     (k : ℕ) (pos : 0 < k) (size : n = k*k) : 2*k*n ≤ price prev o := by
-  have h := sum_le_sum (s := univ) (fun i _ => local_bound o r cap k size i)
+  have h := sum_le_sum (s := univ) (fun i _ => fibre_bound o cap k size i (r i))
   unfold cells at h
   rw [← mul_sum,← mul_sum, sum_add_distrib, ← total, ← total,card_univ,
     Fintype.card_prod,Fintype.card_fin,sum_const,card_univ] at h
@@ -243,7 +246,8 @@ theorem tile_onto (pos : 0 < k) : Function.Surjective (tile pos) := by
   intro i
   exact ⟨(base pos i.1,base pos i.2),Prod.ext (block_base pos _) (block_base pos _)⟩
 
-private theorem before (pos : 0 < k) (x : Fin (k*k))
+/-- Except at a block base the preceding index stays in the same block. -/
+theorem before (pos : 0 < k) (x : Fin (k*k))
     (hx : x ∉ univ.image (base pos)) :
     0 < x.val ∧ (x.val - 1) / k = x.val / k := by
   have ne : x.val / k * k ≠ x.val := fun e =>
