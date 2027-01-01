@@ -98,6 +98,8 @@ theorem Graph.adjoint_pairing [DecidableEq V] (mass : V → ℝ) (w : E → ℝ)
       change _ = w i * (u (G.target i) - u (G.source i)) * e i
       ring
 
+/-- Positive mass-normalised stiffness operator. Heat evolution uses its
+negative, restricted to the free rows after fixing boundary data. -/
 def Graph.laplacian [DecidableEq V] (mass : V → ℝ) (w : E → ℝ) (u : V → ℝ) : V → ℝ :=
   G.incidenceAdjoint mass w (G.deltaOver u)
 
