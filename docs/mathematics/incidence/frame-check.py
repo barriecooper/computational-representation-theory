@@ -159,6 +159,9 @@ def execute(k, q):
         assert price < 2*k*n
         assert price+point > 2*k*n+3*n*n
         assert price+stream < 2*k*n+n+2*n*n
+    if k == 3 and q in (1, 3):
+        bills = price, price+point, price+stream
+        assert bills == ((41, 338, 158) if q == 1 else (54, 297, 225))
     return price, volume
 
 
