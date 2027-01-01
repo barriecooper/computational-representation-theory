@@ -289,6 +289,7 @@ public import CRT.Algebraic.Observation.Completion
 public import CRT.Algebraic.Observation.ExpectedReads
 public import CRT.Algebraic.Observation.CodedSensor
 public import CRT.Algebraic.Observation.TiltDecision
+public import CRT.Algebraic.Observation.FairTape
 public import CRT.Algebraic.Observation.PowerWire
 public import CRT.Algebraic.Observation.WireNoise
 public import CRT.Algebraic.Observation.AlignedWire
