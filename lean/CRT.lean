@@ -63,6 +63,7 @@ public import CRT.Representations.Feedback.ChargedControls
 public import CRT.Representations.Feedback.MessagePrice
 public import CRT.Representations.Feedback.ForcedMessage
 public import CRT.Representations.Feedback.PersistentMessage
+public import CRT.Representations.Feedback.WalkDefect
 public import CRT.Representations.Feedback.LinearMessage
 public import CRT.Representations.Feedback.ChartTransport
 public import CRT.Representations.Feedback.MovingFrame
