@@ -2,6 +2,8 @@
 
 This topic studies typed constraints, how their solutions combine and when a specified solution extends. The [shared square in the introduction](../introduction.md#what-must-agree-when-computations-meet) gives the concrete gluing example.
 
+[Where should we install the third sensor?](grounded-recovery.md) Predict the effect of changing one resistance and test what survives elimination of a shared state.
+
 [Can energy change which sensor to buy?](stopped-risk.md) [Try the live experiment](https://barriecooper.github.io/computational-representation-theory/Sensors.html) at the revision shown there. Keep prices fixed and change the probability of disagreement. Compare stopping after one read with buying a chance to finish a scan.
 
 [When should we buy less information?](conditional-risk.md) Compare a noisy bit with the complete data. Find the budget at which reading both becomes the unique best purchase.

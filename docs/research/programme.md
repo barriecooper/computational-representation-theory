@@ -60,6 +60,8 @@ Here the identity wire solves the observable problem globally. The presentation 
 
 This is the gap between the image of global sections and sections that are locally in the image. Branch differences on overlaps give a concrete obstruction to making the local choices agree. For a square root away from zero the differences are signs instead of additive periods. In a tower of such choices even the next lifting problem can depend on the preceding lift. These overlaps are in the input domain. A complex built from vertices and edges of the computation has a different base.
 
+Suppose the local assignments do glue. Can the maps that witness them be transported within a budget? For [maps of presentations](representation-morphisms.md#objects-and-maps), ask which universal properties survive when a morphism must carry compatible witnesses at a specified cost. Even if a unique mediating map exists on the assignments, what does constructing it on the witnesses cost?
+
 ### Maximal solutions in filtrations
 
 How far can a choice extend while its cost stays bounded? A maximal domain can have incomparable rivals. For two gates with multiplication, exponential and relational logarithm (MEL), the [power-domain classification](../mathematics/eml/maximal-mel-domains.md) gives maximal slit domains for powers above four. The exterior-domain argument remains on paper, including the boundary zero-count step. Gluing a chain of consistent sections on its union need not produce a single finite program when the presentation changes along the chain.
@@ -93,6 +95,8 @@ Substituting one polynomial prefix into another transports its marked directions
 Folding copies poses the converse problem. [Coherent variations](../mathematics/incidence/replay-and-fold-transport.md) on the copies descend, while a difference between copies can be invisible at the output. Even if averaging responses preserves the coarse image, simulating a [deletion policy](../mathematics/incidence/operand-incidence.md) across the fold requires its own cost argument.
 
 For the [powered charts](../mathematics/incidence/powered-chart-obstruction-gluing.md) the tangent comparison gives a finite-dimensional quotient measuring overlap obstructions. For full compatible targets with local lifts already supplied, injectivity on the Laurent overlap forces the states to agree. Neither conclusion constructs a lift of an arbitrary target.
+
+This suggests comparing three obstruction tests. An affine graph tests consistency around cycles, analytic descent compares branches on overlaps, and a based deformation complex tests lifts at a chosen witness. On which domains and under which maps are their obstructions functorial? What is preserved, distorted or forgotten? When does vanishing suffice for a lift, and what does computing or certifying the test cost? Seek comparison theorems where the hypotheses match. The tests may live in different theories, and an obstruction at one witness alone gives no lower bound over every redesign.
 
 ### From forest folds to a transfer test
 
@@ -206,6 +210,8 @@ With [bounded moving slots](../mathematics/incidence/witness-coefficient-tangent
 Symmetry suggests another way to cancel a nuisance term. In [equivariant experiments](../mathematics/incidence/probe-recovery.md#can-symmetry-replace-a-reverse-step) a complete forward orbit reaches the noise floor where one signed channel can suffer a uniform loss at odd budget. The [character bound](../mathematics/incidence/probe-recovery.md#choosing-six-measurements-by-character) measures abstract capacity. The [permitted seeds](../mathematics/incidence/probe-recovery.md#when-two-free-orbits-see-the-same-directions) determine which copies are actually seen. Even a successful rank prediction may miss conditioning.
 
 For [noisy truncated multiplication](../mathematics/incidence/regular-pencils.md#which-fourier-radius-survives-noise) one row of an inverse matrix specifies how to combine noisy samples to recover a coefficient. Its norm controls error amplification. [Arbitrary nodes](../mathematics/incidence/regular-pencils.md#can-other-nodes-beat-the-fourier-grid) on one common circle cannot beat regular angles under the stated caps, yet unequal radii can beat that budget.
+
+What if the uncertainty is itself measured by an energy? On a [weighted path](../mathematics/incidence/grounded-recovery.md), eliminating unread vertices predicts where to put a third sensor. Making one edge longer moves the unique two-read optimum. A single read leaves a tie. Subdivision preserves the minimum energy on the old sites, but a new query can see more, and a slower selector can leave too little time to use both readings. The distinction between visible information and the cost of a particular representation now affects a purchase.
 
 ## What remains open
 

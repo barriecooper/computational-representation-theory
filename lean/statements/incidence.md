@@ -1442,6 +1442,19 @@ example : Fits (window 9 5) 3 ∧ ¬Fits (window 9 5) 2 := by
   decide
 ```
 
+## Where to install a sensor
+
+[Decision and proofs](../../docs/mathematics/incidence/grounded-recovery.md) · [Independent checks](../../docs/evidence/README.md#grounded-recovery)
+
+Use `Incidence.Dirichlet`. Import `CRT.Algebraic.Observation.FivePins` for the five-site result, `CRT.Algebraic.Observation.ResistanceRefinement` for subdivision and `CRT.Algebraic.Observation.SharedPins` for the two-bag decision. The field has arbitrary constant offset. Each read costs one, including the first.
+
+* [`split`](../CRT/Algebraic/Observation/DirichletTrace.lean#L31) projects invisible gradients. [`Split.universal`](../CRT/Algebraic/Observation/DirichletTrace.lean#L69) and [`trace_comp`](../CRT/Algebraic/Observation/DirichletTrace.lean#L82) concern attainable data. [`trace_zero`](../CRT/Algebraic/Observation/GroundedRadius.lean#L37) identifies the nullspace.
+* [`network`](../CRT/Algebraic/Observation/GroundedRadius.lean#L149) gives equal attained extrema for positive conductances, edgewise connectivity and a nonempty observed set. [`grounded`](../CRT/Algebraic/Observation/GroundedRadius.lean#L60) requires a movable target and no moving invisible null field. Compare [`unbounded`](../CRT/Algebraic/Observation/GroundedRadius.lean#L134), [`increment`](../CRT/Algebraic/Observation/ResistanceRefinement.lean#L24) and [`improves`](../CRT/Algebraic/Observation/ResistanceRefinement.lean#L37).
+* [`Reader.replay`](../CRT/Algebraic/Observation/RealReader.lean#L40) keeps the whole transcript. [`Reader.affordable`](../CRT/Algebraic/Observation/RealReader.lean#L103) gives equivalent adaptive and fixed-list error caps for a linear gradient into a finite-dimensional real inner product space.
+* [`Path.graph`](../CRT/Algebraic/Observation/SeriesPath.lean#L30) uses one edge per successive pair. [`Path.tent_spec`](../CRT/Algebraic/Observation/SeriesPath.lean#L103), [`Path.observed`](../CRT/Algebraic/Observation/PinDesign.lean#L34), [`Path.one`](../CRT/Algebraic/Observation/PinDesign.lean#L102) and [`Path.two`](../CRT/Algebraic/Observation/PinDesign.lean#L70) give the extremal field and sharp prices. Natural indices outside the finite prefix need no data.
+* [`Path.placement`](../CRT/Algebraic/Observation/GapPlacement.lean#L115) uses a positive read budget, nonnegative cap and a sorted layout with at most the given number of gaps. [`Path.forecast`](../CRT/Algebraic/Observation/FivePins.lean#L80) gives all twelve optima. [`Path.hit`](../CRT/Algebraic/Observation/PinChart.lean#L55) prices a specified successful scan. [`Path.transport`](../CRT/Algebraic/Observation/GapPlacement.lean#L40) keeps the old query and [`Path.subdivision`](../CRT/Algebraic/Observation/ResistanceRefinement.lean#L114) realizes the minimum for every old field.
+* [`Separator.glue`](../CRT/Algebraic/Observation/SharedPins.lean#L20) assumes attained private minima conditional on one shared state. [`Separator.compatible`](../CRT/Algebraic/Observation/SharedPins.lean#L44) tests simultaneous attainment. [`Separator.private_trace`](../CRT/Algebraic/Observation/SharedPins.lean#L88), [`Separator.decision`](../CRT/Algebraic/Observation/SharedPins.lean#L129) and [`Separator.interface`](../CRT/Algebraic/Observation/SharedPins.lean#L188) concern a six-edge graph with two private midpoints. The transfer requires all installed addresses and the target to be retained.
+
 ## Conditional risk and sensor choice
 
 `import CRT.Algebraic.Observation.SensorChoice`. With at least one fair sign and independent flip probability one quarter, `Incidence.Transcript.Parity.wins_iff` characterizes all winning purchases including ties. The purchase must fit and its best remaining score must reach the frontier. Metered mode caps each path. Free mode permits arbitrary decoding. To allow rare long scans at a mean charge use the [expected reads theorem](#stopped-innovations-and-expected-reads).

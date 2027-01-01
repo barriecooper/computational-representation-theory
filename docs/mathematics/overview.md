@@ -26,6 +26,8 @@ Keep the same five predictions (0, ±½ and ±1). Now increase the odds q of dis
 
 At odds **7/17** the best noisy prediction is half the sign. It ties the fine lottery at loss 5/6. Allowing any real answer would give the noisy reader [119/144 by returning the conditional mean](incidence/stopped-risk.md). At **5/11** the noisy loss rises to 7/8 and the fine package wins. Withdraw the seed at those same odds and the noisy package wins again. [Changing the law](incidence/stopped-risk.md) derives the switch. The finite stopping and purchase results are checked in Lean. Selecting the law by entropy minimisation is a prose argument. [Imports, reviews and replays](../evidence/README.md#reproduce-the-sensor-decisions)
 
+Without a probability law, a bound on variation can still guide the purchase. On a [line with unequal resistances](incidence/grounded-recovery.md), changing one edge moves the best installation for two reads. Even a reader that chooses the next address after seeing the first value cannot improve the bound. Charging for finding the right pair can change the choice again.
+
 The distinction between what a record contains and what an allowed operation can extract also matters in algebra. Start by specifying how much of a product we want to retain.
 
 ## How many products does multiplication need?

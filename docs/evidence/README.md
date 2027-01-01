@@ -14,7 +14,7 @@ The [thematic statement references](../../lean/README.md) are the current declar
 
 ## Find the evidence
 
-- **Observation and controls** — [sensor decisions](#reproduce-the-sensor-decisions), [Boolean costs](#boolean-costs), [replay commands](#further-checks-on-working-results) and [recovery from arbitrary nodes](#arbitrary-node-recovery).
+- **Observation and controls** — [grounded recovery](#grounded-recovery), [sensor decisions](#reproduce-the-sensor-decisions), [Boolean costs](#boolean-costs), [replay commands](#further-checks-on-working-results) and [recovery from arbitrary nodes](#arbitrary-node-recovery).
 - **Product programs and modules** — [sequential weights](#sequential-weights-and-derived-specialization), [sharp height](#sharp-sequential-height-and-finite-jets), [regular pencils](#regular-pencils-and-sharp-approximation), [intrinsic jets](#intrinsic-jets-and-optimal-programs) and [generated algebras and reflection](#generated-algebras-and-lift-reflection).
 - **Local solutions** — [analytic cost](#connected-intrinsic-circuit-gap), [overlap](#higher-overlap-descent-and-cycle-repair), [penalties](#hodge-elimination-and-penalty-relations), [feedback](#feedback-and-finite-dynamics) and [dispatch](#computational-atlases-and-charged-dispatch).
 - **Execution** — [Boolean interfaces](#bounded-interface-sat-and-semantic-summaries), [observer erasure](#observer-directed-erasure) and [machine foundations](#machine-foundation-assessment).
@@ -55,6 +55,14 @@ Each assessment applies only to the linked revision.
 ## Integrated verification baseline
 
 The [accepted PR #204 head](https://github.com/barriecooper/computational-representation-theory/commit/df983d80929cb4a3db198569dc82307da8c86933), integrated in [main revision d4983caa](https://github.com/barriecooper/computational-representation-theory/commit/d4983caa537846819ef8a4218e498a5d65a1324e), includes the five mathematical topics indexed here. Its [Lean verification run](https://github.com/barriecooper/computational-representation-theory/actions/runs/48007990558) is a receipt for that exact PR head. Use the topical records for individual claims and the [Lean guide](../../lean/README.md#use-a-module-from-another-lean-project) for same-pin downstream use.
+
+## Grounded recovery
+
+[Placement and two shared vertices](../mathematics/incidence/grounded-recovery.md) · [Statements](../../lean/statements/incidence.md#where-to-install-a-sensor) · [Predictions](https://github.com/barriecooper/computational-representation-theory/issues/501#issuecomment-8276001762) · [Proof and verification record](https://github.com/barriecooper/computational-representation-theory/issues/501)
+
+Run `python3 -B docs/mathematics/incidence/pin-check.py` from the root. The [rational solver](../mathematics/incidence/pin-check.py) injects unit current on the unreduced graph. It checks current balance, energy, actual first-hit traces on a sample field, the twelve prices, 30 transported query comparisons, changed tariffs, both separator choices and an ambient probe. For paths of one to five edges of lengths 1 or 3, all 516 combinations of ordered lengths, read limits and installation counts compare an optimal reconstructed placement with exhaustive search.
+
+Lean proves the all-reader bounds, path recurrence, trace under subdivision and joint-interface decision. The electrical interpretation, bottleneck algorithm analysis, restricted total-work comparison and changing the ambient probe or address prices are paper arguments with finite controls. The solver enumerates fixed read sets. The zero-execution proof justifies that reduction. These guarantees concern worst-case fields, independently of the probability model below.
 
 ## Reproduce the sensor decisions
 
