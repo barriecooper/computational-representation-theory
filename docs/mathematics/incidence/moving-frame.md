@@ -1,5 +1,9 @@
 # What does it cost to follow a moving dependency?
 
+When we change coordinates, which affordable computations can we keep? For [arbitrary incidence covers](#what-must-the-new-charts-carry), a map preserving labelled ports carries complete matching choices by pullback. Transfers compose across different covers and invert when the diagram maps are inverse. To carry a budget we must still price the implementation. For [finite systems with one predecessor per site](#what-does-renaming-preserve), we can derive two of the costs. A bijective change of address transports ownership with exactly the same local occupancy and incoming requests.
+
+A rectangle can cease to be a rectangle. How much access to another frame must we buy to meet a communication budget? The [quantitative answer](#which-regions-can-we-afford) here is specific to the **open diagonal shift**. On a grid of side $n=k^2$ with $k$ a positive integer, each owner has room for $n$ sites in one rectangular fibre. For $0\le M\le n^2$ moving accesses, the least setup and entry price lies between $2(n^2-M)/k$ and that amount plus $5n$. The proof needs both a lower bound on the exposed sides of a stationary region and a cheap way to cover the rest.
+
 On a nine by nine grid, each site copies the value one step back in space and time. Both starting sides supply fresh inputs. Each chart has room for nine sites. Should we group sites into square tiles, or follow the motion?
 
 Suppose at most 54 of the 81 sites can use moving coordinates. Tile the first three rows and follow the motion on the last six. Compare three bills for exactly the same tagged history.
@@ -29,6 +33,8 @@ T_f(x)=\mathrm{split}_D\bigl((\mathrm{join}_C x)\circ f\bigr).
 
 For each input require that pullback sends admissible complete assignments to admissible assignments with the same readout. This includes the boundary value at each transported input. For equivalence check the inverse too. A choice of witness used across inputs must satisfy any shared implementation condition across those inputs. This construction alone is offline. For online use check that the map and its selector use only available data and that continuation respects prefixes. In the shift below, time is unchanged and every proper read is from the preceding row. No lookahead is needed.
 
+[SiteCover.stages](../../../lean/CRT/Representations/Feedback/ChartTransport.lean#L37) uses the join after split law at the middle diagram. [SiteCover.back](../../../lean/CRT/Representations/Feedback/ChartTransport.lean#L45) also uses split after join on the original matching family. A one-sided inverse on syntax gives the corresponding round trip. A port map need not have either inverse.
+
 ### Which filtration?
 
 At a resource vector keep **all** legal implementations with their compatible witnesses that fit componentwise. Relaxing a bound retains each old witness. It does not force a new optimum to refine an old one. At side four even the four square tiles and the four moving columns cut across one another.
@@ -41,7 +47,15 @@ For local slots, interface charge and coordinate work, serial stages with releas
 
 Count retained state in each simultaneous live set. Persistent tables have their own storage bound. Charge a shared build once, and count both tables if both stay live. Sequential maps compose monotonically by associativity of maximum and addition. [ChartTransport](../../../lean/CRT/Representations/Feedback/ChartTransport.lean) keeps admissibility, readout and the implementation inequality explicit. For parallel work or unreleased scratch one needs a different peak calculation.
 
+In particular, [SiteCover.affordable](../../../lean/CRT/Representations/Feedback/ChartTransport.lean#L73) takes the comparison of the new run with the old run plus the adapter **as a premise**. It propagates a bound for a specified witness. Finding the chart, moving copies, retaining working data and computing the new addresses still have to be costed. An optimum over rival covers needs another argument.
+
 At fixed capacity we will vary the pair $(M,B)$ of moving volume and interface allowance. This filtration of plans differs from the information revealed by the successive answers of **one** reader. A menu of affordable plans supplies neither a joint transcript nor a probability law. Existence at each cutoff also leaves open whether a chosen plan extends. Compare [compatible histories](../../../lean/CRT/Representations/Feedback/History.lean).
+
+## What does renaming preserve?
+
+Give each site one predecessor, with a self read marking an input. Let $e$ be any bijection from new to old sites. Put the same label on the owner of each transported destination. Use $e^{-1}de$ for the new predecessor and $o\circ e$ for ownership. [OwnerCost.exchange](../../../lean/CRT/Representations/Feedback/MovingFrame.lean#L49) directly uses the general transfer and round trip with the two port maps. For destination charts, [parent](../../../lean/CRT/Representations/Feedback/MovingFrame.lean#L60) places each exposed read in the right old chart. The local pull agrees with global redistribution by [local_carry](../../../lean/CRT/Representations/Feedback/ChartTransport.lean#L31).
+
+The price proof is separate. Equality with the predecessor and inequality of the two owners are both invariant. Hence $e$ restricts to a bijection of paid destinations. It also restricts to a bijection on each owned fibre. Retain all provisioned labels, so even idle setups agree. [unchanged](../../../lean/CRT/Representations/Feedback/MovingFrame.lean#L86) and [planBudget](../../../lean/CRT/Representations/Feedback/MovingFrame.lean#L102) prove these price and capacity claims by counting. They use the same resource convention as the general comparison. They do not obtain the counts from that comparison. The separate work increment in the budget is supplied by the adapter designer. Supplied coordinates allow zero increment. A bijection need not preserve a specified product structure on addresses.
 
 ## Does the seam join two paths?
 
@@ -49,7 +63,7 @@ Write $n=k^2$ with $k$ a positive integer. Space $i$ and time $t$ run from zero 
 
 Encode by $u=(i-t)\bmod n$, retaining $t$. The inverse $e$ adds time modulo $n$. Conjugate the predecessor $d$ to $e^{-1}de$. There is an external word exactly when $t=0$ or $(u+t)\bmod n=0$. Else the new read is at $(u,t-1)$. At side four column 3 starts at $(3,0)$ in old coordinates and **starts again** at $(0,1)$. Their input addresses are 7 and 3. Wrapping the read would identify two free words.
 
-For any owner map $o$, transport it to $o\circ e$. Both ports and their transient copies go to the corresponding parent chart. The value and tag pulled back to the encoded address are precisely the originals. Each fibre retains its cardinality. Every external or inter-owner read corresponds bijectively, even on the seam. Hence with coordinates supplied the image has exactly the same slot and interface bounds. Independently converting a full request and its output by modular subtraction and addition costs two extra word operations per site. One-way conversion costs one. These are implementations of the budget map, with no optimality assertion.
+Apply this renaming to the shift. [restore](../../../lean/CRT/Representations/Feedback/MovingFrame.lean#L154) uses the actual parent map, naturality of assembly and recovery of a tagged history. The value and tag pulled back to the encoded address are precisely the originals. The general count still applies at the seam. Independently converting a full request and its output by modular subtraction and addition costs two extra word operations per site. One-way conversion costs one. These are implementations of the budget map, with no optimality assertion.
 
 ### Which regions can we afford?
 
@@ -84,6 +98,12 @@ Sum over the stationary fibres. They hold at least $n^2-M$ sites. The count surv
 The first suffix row includes a possible reset. Count it once. The total is $2nq+3n-s-1$. The proof in Lean bounds it above by $2nq+3n$ using a union of four sets of entries. The exact count here uses disjoint rows and corners. Rounding leaves fewer than $kn$ unused moving accesses, so $2nq<L+2n$. In particular $1\le q\le k-2$ gives a strict saving against **every** stationary plan while a moving-only plan is infeasible at the volume used.
 
 **Inverse decision.** If $B$ suffices then $kB+2M\ge 2n^2$. Conversely, meeting that inequality suffices at $B+5n$. Thus along growing squares, linear communication is possible exactly when $n^2-M=O(n^{3/2})$. In fact any particular plan costing at most $Cn$ must serve all but at most $Ckn/2$ sites in moving coordinates. The finite statement leaves a band of width $5n$ in the budget, significant near full access.
+
+### Which part could transfer to a different diagram?
+
+[necessary](../../../lean/CRT/Representations/Feedback/MixedShift.lean#L35) sums [fibre_bound](../../../lean/CRT/Representations/Feedback/SharpShift.lean#L173) over the stationary contribution and uses the earlier unrestricted bound. Each proper predecessor decreases **both** indices, the whole product belongs to its owner and one setup covers the shared corner. A vertical dependency alone need not expose the least spatial column. The lower bound would then need a new estimate on how many separately charged entries every admissible stationary fibre has per owned site.
+
+For the other direction [sandwich](../../../lean/CRT/Representations/Feedback/ShiftFrontier.lean#L57) invokes [slabPrice](../../../lean/CRT/Representations/Feedback/ShiftSlab.lean#L163). The proof counts entries directly using the constancy of the cyclic label on proper steps. Only the interface and open spatial boundary can start new segments in the suffix. Exporting the leading term also needs efficient stationary tiles and a capacity-respecting cover in the new frame whose cuts and starts, including the switch, cost only order $n$. A straightening of one edge direction supplies neither that bound for a branching stencil nor the stationary lower bound. The coordinate formula in the mixed fibre test uses the decoder. No general transport lemma supplies this optimisation.
 
 **Why the remainder matters.** At side four the first strict improvement comes at eight moving sites. Keep two tiles for the first two times, then combine columns of equal parity into two owners of four sites each. Pay 8 for tiles, 2 column setups, 4 interface words and 1 seam word. Separate columns cost 17 in total. [Exact cover search](frame-check.py) gives 15 and rules out any saving with seven accesses. The general construction targets the leading term.
 

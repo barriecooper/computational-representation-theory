@@ -84,6 +84,8 @@ Local choices of logarithm let a ranked circuit compute $z^8$ in two gates near 
 
 A collection of recipes covering a domain is an **atlas**. Using it requires choosing a valid recipe for the input. [Rational equations](incidence/observable-geometry-and-resources.md#finite-rational-pivot-covers) separate the number of charts from the work of validating a choice and [controlling error](incidence/folding-and-sections.md#sequential-error-and-precision-sensitive-dispatch).
 
+Can a change of coordinates make a computation cheaper? [Transport across covers](incidence/moving-frame.md#what-must-the-new-charts-carry) carries every compatible choice along maps that preserve the labelled ports. The general budget comparison needs a price for implementing the map. For a finite system with one predecessor per site, renaming the sites and their owners preserves local occupancy and the count of incoming words. Requiring rectangular regions changes the question. For the [open diagonal shift](incidence/moving-frame.md#which-regions-can-we-afford), counting where a dependency enters a rectangle gives a bound at every size on how much moving access a communication budget forces.
+
 ## How much disagreement is unavoidable?
 
 On a cycle, a nonzero total discrepancy prevents exact matching. For total discrepancy $s$ and positive edge lengths summing to $L$, the [smallest possible maximum discrepancy per unit length](incidence/folding-and-sections.md#restricted-graph-sections-and-uniform-subdivision) is $|s|/L$. Refining a graph can preserve the obstruction while changing its measured size. [Energy and elimination](incidence/folding-and-sections.md#finite-dimensional-hodge-and-schur-comparisons) explain how stability depends on the metric and the constraints.
