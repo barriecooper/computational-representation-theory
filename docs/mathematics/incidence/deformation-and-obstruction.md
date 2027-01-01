@@ -1,8 +1,10 @@
 # Deformation, obstructions and bounded-cost loci
 
-[Topic overview](README.md)
+[Topic overview](README.md) · [Deformation in the research programme](../../research/programme.md#deformation-and-obstruction)
 
-This note develops stage 4 of the [research programme](../../research/programme.md). The connected circuit gap has a Lean proof. The other arguments in this note remain in prose. The quantitative examples specify the operations, domains and costs they use.
+A family of solutions gives a solution at each parameter. Can a solution at one parameter be extended to a family nearby? Even when the stored cost of each presentation stays fixed, the set of presentations that admit a solution can vary with the parameter.
+
+Lean proves the connected circuit gap. The other arguments here are on paper. Each quantitative example specifies its operations, domains and costs.
 
 ## Relative representations
 

@@ -37,7 +37,7 @@ Every shift, log and subtraction invoked in these steps meets the stated right-o
 
 Set $U=D(1,1)$ and write $L=\mathop{\mathrm{Log}}z$. The uniform $O(n)$ upper bound above applies. The accepted logarithmic count on fixed smaller disks and the conditional multiplicity bound at an interior zero are recorded in the [Lean evidence](../../../lean/README.md#logarithmic-disk-power-bounds).
 
-This exploration under [Issue #78](https://github.com/barriecooper/computational-representation-theory/issues/78) starts from the [PR #77 merge](https://github.com/barriecooper/computational-representation-theory/commit/1e2e4e516e2c6ffd736a385232c5a297dacdc1fe) and its [independent review](https://github.com/barriecooper/computational-representation-theory/pull/77#issuecomment-7339414349). The researcher accepted the reviewed prose as a partial outcome. [PR #79 acceptance](https://github.com/barriecooper/computational-representation-theory/issues/78#issuecomment-7339849858)
+At the boundary the same shift has different consequences for positive and inverse powers. The [original argument](https://github.com/barriecooper/computational-representation-theory/issues/78) was [reviewed as a partial result](https://github.com/barriecooper/computational-representation-theory/issues/78#issuecomment-7339849858). The checked bounds below specify which cases have Lean proofs.
 
 ### Inverse powers and the principal cut
 

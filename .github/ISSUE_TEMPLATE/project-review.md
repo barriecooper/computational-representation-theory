@@ -9,7 +9,7 @@ about: Assess a milestone and propose focused follow-up work
 State the milestone, mathematical objectives, and material to assess.
 
 ## Research contribution
-Apply the [programme checkpoints](https://github.com/barriecooper/computational-representation-theory/blob/main/docs/research/programme.md#commission-and-review). Assess the general question and reusable result against the original aim. Recommend the next priority and explain why.
+Apply the [programme checkpoints](https://github.com/barriecooper/computational-representation-theory/blob/main/docs/contributing/README.md#commission-and-review). Assess the general question and reusable result against the original aim. Recommend the next priority and explain why.
 Distinguish infrastructure, explanation, prediction and transfer as relevant. Separate known from new and marked from all-witness claims. Give cross-model hypotheses and a falsifiable prediction or explain why transfer is outside scope. State each example’s purpose and when to stop adding cases.
 
 ## Acceptance criteria

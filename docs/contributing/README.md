@@ -10,9 +10,21 @@ For a new mathematical direction or formalisation, agree the model, scope and st
 
 For consequential work, use the [context recovery record](../../AGENTS.md#recover-context-before-work). In independent review, follow its sources and compare the actual diff and decisions with the approved scope and evidence. Identify any discrepancy even if the author confirms reading the instructions.
 
-Apply the [programme checkpoints](../research/programme.md#commission-and-review) in the Issue and revisit them in independent review. Compare predictions with outcomes, check any claimed bridge and record the next priority and rationale at closeout. For exploratory work, name the uncertainty the investigation should resolve. For maintenance, explain which research activity benefits and mark irrelevant mathematical questions as such.
+Apply the [programme checkpoints](#commission-and-review) in the Issue and revisit them in independent review. Compare predictions with outcomes, check any claimed bridge and record the next priority and rationale at closeout. For exploratory work, name the uncertainty the investigation should resolve. For maintenance, explain which research activity benefits and mark irrelevant mathematical questions as such.
 
 Independent work can use a separate repository. The [same-pin source example](../../lean/README.md#use-a-module-from-another-lean-project) shows how to import a selected module when you have source access and permission. Access and redistribution rights are separate decisions. [Release readiness and rights](release-readiness.md)
+
+### Commission and review
+
+Answer briefly in the Issue before implementation and revisit against evidence in review. Exploration can start with competing conjectures or a missing mechanism. Cite an existing answer when unchanged.
+
+1. **Question and mechanism.** What general question motivates the work? Which reusable construction, theorem or counterexample would change our understanding? Separate prior results from the proposed advance and one marked implementation from every witness at a stated budget.
+2. **Contribution.** Infrastructure enables a test. Explanation identifies why an effect occurs. Prediction states a consequence and a possible refutation before testing. Transfer specifies what carries between settings. Identify the intended contribution and what was achieved. No task owes all four, and filling in these answers cannot establish explanatory power.
+3. **Bridge.** Distinguish shared vocabulary, reuse of a method and a theorem predicting a target result from source data. For the last, give the map, preserved hypotheses, target prediction and failure test. Otherwise say why cross-model transfer is outside scope.
+4. **Examples and exit.** Which example discovers a mechanism, refutes a claim, tests sharpness or validates a necessary step? Stop adding cases once that purpose is met. Set a stopping condition even without examples.
+5. **Decision.** At closeout record what to pursue, revise, defer or stop next and why, including when no PR results. At substantive milestones and release reviews, synthesise what now explains or predicts more across the programme and revisit priorities.
+
+[Standing decision](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7783369802) · [Deliberate forgetting](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7407600216) · [Explanatory synthesis](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7682570263) · [Symmetry and decomposition](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7709723983) · [Witness scope](https://github.com/barriecooper/computational-representation-theory/issues/1#issuecomment-7712177654)
 
 ### Semantic and hypothesis review
 

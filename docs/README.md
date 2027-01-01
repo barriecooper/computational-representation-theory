@@ -20,4 +20,22 @@ A checked statement refers to a Lean result at the documented pins. A conditiona
 
 For published versions see [GitHub Releases](https://github.com/barriecooper/computational-representation-theory/releases). [Check the exact source and verification](evidence/README.md#which-revision-was-checked) for the version you used. The sensor decisions and live experiments came after v0.3.0. The revision on a live page can differ from the one you’re reading here. [How to cite a result](../README.md#licence-and-citation)
 
-[Repository home](../README.md) · [Find a moved page](evidence/README.md#documentation-path-migration)
+[Repository home](../README.md) · [Find a moved page](#documentation-path-migration)
+
+## Documentation path migration
+
+For an old `docs/<filename>` link, look for the filename in the corresponding folder. If the page has since changed, consult the [reviewed tree](https://github.com/barriecooper/computational-representation-theory/tree/2530c57f6bc934173e28fd4e15c1a6cfe8a64121/docs) or the revision cited with the result.
+
+| Former pages | Current folder |
+| --- | --- |
+| Presentations and gluing, folding and sections, quantitative composition, deformation and obstruction | [Incidence](mathematics/incidence/README.md) |
+| Principal powers, bounded strips, multiplicity, global EML and parameter jets | [EML](mathematics/eml/README.md) |
+| Implicit and block lifts, coarsenings, contractions, reciprocal certificates, relative Jacobians, witnessed equivalence and checked specialization | [Transformations](mathematics/transformations/README.md) |
+| Boolean circuits, bounded-interface SAT and both `bounded-*.csv` files | [Boolean circuits and SAT](mathematics/boolean-sat/README.md) |
+| Certified observers, observer laws, erasure and bounded TM0, with the three `event-*.csv` files | [Execution](mathematics/execution/README.md) |
+| Programme, readiness and foundation assessments, exploratory regular deformation, singular limits, morphisms and border complexity | [Research](research/README.md) |
+| `docs/notebook/<date>.md` | [Research notebooks](research/notebook/README.md), under `docs/research/notebook/` |
+| Release readiness | [Contributing](contributing/README.md) |
+| Generic methodology, walkthrough, setup, review, completion report and fictional workflow examples | Retired. Local operating rules are in [AGENTS.md](../AGENTS.md) and [Contributing](contributing/README.md). |
+| `docs/paper-outlines.md` | Retired. Use the [mathematical topic folders](mathematics/README.md) or the [immutable historical reading page](https://github.com/barriecooper/computational-representation-theory/blob/2530c57f6bc934173e28fd4e15c1a6cfe8a64121/docs/paper-outlines.md) for former anchors. |
+| `evidence.md` | [Evidence index](evidence/README.md) |

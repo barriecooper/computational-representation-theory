@@ -16,7 +16,9 @@ example {V W : Type} [AddCommGroup V] [Module F V] [AddCommGroup W] [Module F W]
 
 [Pair comparison](../../docs/mathematics/boolean-sat/quadratic-sharing.md#when-can-a-pair-save-a-product) · [adapted_complement](../CRT/Boolean/Quadratic/PairGeometry.lean) · [budget](../CRT/Boolean/Quadratic/PairCost.lean) · [rigid](../CRT/Boolean/Quadratic/Rigidity.lean) · [local_bound](../CRT/Boolean/Quadratic/PairRestriction.lean) · [circuit_comparison](../CRT/Boolean/Quadratic/PairFrontier.lean) · [Blocks.bounds](../CRT/Boolean/Quadratic/PairBlocks.lean)
 
-[Conventional optimum](../../docs/mathematics/boolean-sat/quadratic-sharing.md#do-quadratic-outputs-always-admit-an-optimal-one-layer-circuit) · [XAG.exact_iff](../CRT/Boolean/Quadratic/XAG.lean) · [XAG.coordinates](../CRT/Boolean/Quadratic/Transport.lean) · [XAG.circuit_gap and family](../CRT/Boolean/Quadratic/CircuitGap.lean)
+[Yuki Obuchi’s earlier example](../../docs/mathematics/boolean-sat/quadratic-sharing.md#do-quadratic-outputs-always-admit-an-optimal-one-layer-circuit) has six inputs and five quadratic Boolean outputs. With free XOR, the unrestricted minimum is six ANDs and the one-layer minimum seven. For [CRT’s distinct map](../../docs/mathematics/boolean-sat/quadratic-sharing.md#comparing-the-two-examples), [`Separation.six_vs_seven`](../CRT/Boolean/Quadratic/Separation.lean#L515) proves both least counts for traces. [`XAG.circuit_gap`](../CRT/Boolean/Quadratic/CircuitGap.lean#L17) transfers both to shared ordered circuits. The rank comparison uses finite replay and a paper argument. General pair equality remains open here.
+
+[XAG.exact_iff](../CRT/Boolean/Quadratic/XAG.lean) · [XAG.coordinates](../CRT/Boolean/Quadratic/Transport.lean) · [XAG.circuit_gap and family](../CRT/Boolean/Quadratic/CircuitGap.lean)
 
 [Quadratic AND complexity and shared wedge covers](../../docs/mathematics/boolean-sat/quadratic-sharing.md) · [Proof modules](../CRT/Boolean/Quadratic)
 

@@ -1,8 +1,10 @@
 # Finite presentations, representation spaces and gluing
 
-[Topic overview](README.md)
+[Topic overview](README.md) · [Computations and their observations](../../research/programme.md#computations-and-their-observations)
 
-This note addresses the first stage of the [research programme](../../research/programme.md). The concrete finite incidence, type-valued assignment and weighted gluing results have Lean counterparts. The broader categorical formulation and feedback discussion remain prose. [Checked incidence statements](../../../lean/statements/incidence.md#concrete-pushouts-and-assignment-gluing) They concern a fixed signature and a fixed semantic model. The choices of syntax, morphisms and cost are working choices for this note.
+When two diagrams share an interface, which pairs of states give a state of the glued diagram? Fix a signature and a semantic model. Gluing identifies wires and occurrences, so a pair of assignments must agree on the interface. For the finite presentations below, that agreement also suffices.
+
+The [checked incidence statements](../../../lean/statements/incidence.md#concrete-pushouts-and-assignment-gluing) cover concrete finite incidence, type-valued assignments and weighted gluing. The broader categorical formulation and feedback discussion are paper arguments. The choices of syntax, morphisms and cost are specific to this account.
 
 ## Presentations and maps
 
