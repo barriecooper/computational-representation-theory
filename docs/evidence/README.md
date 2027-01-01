@@ -14,7 +14,7 @@ The [thematic statement references](../../lean/README.md) are the current declar
 
 ## Find the evidence
 
-- **Observation and controls** — [grounded recovery](#grounded-recovery), [sensor decisions](#reproduce-the-sensor-decisions), [Boolean costs](#boolean-costs), [replay commands](#further-checks-on-working-results) and [recovery from arbitrary nodes](#arbitrary-node-recovery).
+- **Observation and controls** — [grounded recovery](#grounded-recovery), [heat schedules](#heat-schedules), [sensor decisions](#reproduce-the-sensor-decisions), [Boolean costs](#boolean-costs), [replay commands](#further-checks-on-working-results) and [recovery from arbitrary nodes](#arbitrary-node-recovery).
 - **Product programs and modules** — [sequential weights](#sequential-weights-and-derived-specialization), [sharp height](#sharp-sequential-height-and-finite-jets), [regular pencils](#regular-pencils-and-sharp-approximation), [intrinsic jets](#intrinsic-jets-and-optimal-programs) and [generated algebras and reflection](#generated-algebras-and-lift-reflection).
 - **Local solutions** — [analytic cost](#connected-intrinsic-circuit-gap), [overlap](#higher-overlap-descent-and-cycle-repair), [penalties](#hodge-elimination-and-penalty-relations), [feedback](#feedback-and-finite-dynamics) and [dispatch](#computational-atlases-and-charged-dispatch).
 - **Execution** — [Boolean interfaces](#bounded-interface-sat-and-semantic-summaries), [observer erasure](#observer-directed-erasure) and [machine foundations](#machine-foundation-assessment).
@@ -63,6 +63,14 @@ The [accepted PR #204 head](https://github.com/barriecooper/computational-repres
 Run `python3 -B docs/mathematics/incidence/pin-check.py` from the root. The [rational solver](../mathematics/incidence/pin-check.py) injects unit current on the unreduced graph. It checks current balance, energy, actual first-hit traces on a sample field, the twelve prices, 30 transported query comparisons, changed tariffs, both separator choices and an ambient probe. For paths of one to five edges of lengths 1 or 3, all 516 combinations of ordered lengths, read limits and installation counts compare an optimal reconstructed placement with exhaustive search.
 
 Lean proves the all-reader bounds, path recurrence, trace under subdivision and joint-interface decision. The electrical interpretation, bottleneck algorithm analysis, restricted total-work comparison and changing the ambient probe or address prices are paper arguments with finite controls. The solver enumerates fixed read sets. The zero-execution proof justifies that reduction. These guarantees concern worst-case fields, independently of the probability model below.
+
+## Heat schedules
+
+[Why elimination can fail](../mathematics/incidence/heat-atlas.md) · [Statements](../../lean/statements/incidence.md#heat-on-variable-meshes) · [Checked sources](https://github.com/barriecooper/computational-representation-theory/tree/cb9202c7ef2b67e41e21616997b8496b1f3e2bb0/lean/CRT/Algebraic/Observation) · [Verification record](https://github.com/barriecooper/computational-representation-theory/issues/503)
+
+Run `python3 -B docs/mathematics/incidence/heat-check.py` from the root. The [rational replay](../mathematics/incidence/heat-check.py) assembles edge fluxes independently of the two-mode stencil. It tests equality and failure of the order bound, hidden pulses, a harmonic input, a reflected mesh, changed masses and six perturbed updates. On four symmetric meshes the measured worst errors on the nine mode samples agree with the sharp formula. The common and best split invoices are 154 and 158, 220 and 220, then 187 and 171.
+
+The uniform result uses Lean proofs over real initial data and a specified four-step reference. The chart tariff prices the selected evaluation and setup. The operation log checks the interpretation on examples. It supplies no bound on machine arithmetic or continuum error.
 
 ## Reproduce the sensor decisions
 

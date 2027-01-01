@@ -28,6 +28,8 @@ At odds **7/17** the best noisy prediction is half the sign. It ties the fine lo
 
 Without a probability law, a bound on variation can still guide the purchase. On a [line with unequal resistances](incidence/grounded-recovery.md), changing one edge moves the best installation for two reads. Even a reader that chooses the next address after seeing the first value cannot improve the bound. Charging for finding the right pair can change the choice again.
 
+What if the temperature on the line evolves? A hidden vertex can leave the least energy unchanged and still alter the next reading. On a symmetric mesh a program can keep only the mean once it has reported both temperatures. [Heat on variable meshes](incidence/heat-atlas.md) shows when the saved steps cover the price of choosing a schedule.
+
 The distinction between what a record contains and what an allowed operation can extract also matters in algebra. Start by specifying how much of a product we want to retain.
 
 ## How many products does multiplication need?
