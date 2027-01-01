@@ -242,6 +242,16 @@ public import CRT.Algebraic.Observation.SensorRecoding
 public import CRT.Algebraic.Observation.Disagreement
 public import CRT.Algebraic.Observation.StoppedInnovation
 public import CRT.Algebraic.Observation.ReadHistory
+public import CRT.Algebraic.Observation.DirichletTrace
+public import CRT.Algebraic.Observation.GroundedRadius
+public import CRT.Algebraic.Observation.RealReader
+public import CRT.Algebraic.Observation.SeriesPath
+public import CRT.Algebraic.Observation.PinDesign
+public import CRT.Algebraic.Observation.GapPlacement
+public import CRT.Algebraic.Observation.ResistanceRefinement
+public import CRT.Algebraic.Observation.FivePins
+public import CRT.Algebraic.Observation.PinChart
+public import CRT.Algebraic.Observation.SharedPins
 public import CRT.Algebraic.Observation.ParityHistory
 public import CRT.Algebraic.Observation.Completion
 public import CRT.Algebraic.Observation.ExpectedReads

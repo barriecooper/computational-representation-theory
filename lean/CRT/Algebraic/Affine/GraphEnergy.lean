@@ -64,6 +64,7 @@ theorem pairing_pythagoras {I : Type} [Fintype I] (w x y : I → ℝ) (h : pairi
 
 variable {V E : Type} [Fintype V] [Fintype E] (G : Graph V E)
 
+/-- Sum the squared signed rises with conductance weights, once per edge. -/
 def Graph.energy (conductance : E → ℝ) (x : V → ℝ) : ℝ :=
   pairing conductance (G.deltaOver x) (G.deltaOver x)
 
