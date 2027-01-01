@@ -156,3 +156,52 @@ theorem decision : IsLeast (options 2) (2/5) ∧ IsLeast (options 3) (3/5) := by
       exact ht.symm.trans_le (adversary _ rfl rfl e hr)
 
 end Incidence.Dirichlet.Separator
+
+namespace Incidence.Dirichlet
+
+/-- Simulate each new legal field by an old legal one matching all
+installed values and the query. The old log then proves legality on
+the new field too, without assuming the reader is nonadaptive. -/
+theorem Reader.simulate {V : Type} {E F : (V → ℝ) → ℝ} {S : Set V}
+    {v : V} {k : ℕ} {b : ℝ} {t : Reader V}
+    (same : ∀ y, F y ≤ 1 → ∃ x, E x ≤ 1 ∧ x v = y v ∧ ∀ i ∈ S, y i = x i)
+    (legal : t.Legal E S k) (good : t.Good E v b) :
+    t.Legal F S k ∧ t.Good F v b := by
+  have info (y : V → ℝ) (hy : F y ≤ 1) :
+      ((t.reads y).length ≤ k ∧ ∀ i ∈ t.reads y, i ∈ S) ∧
+      ((t.run y).2 - y v)^2 ≤ b := by
+    obtain ⟨x, hx, hv, eq⟩ := same y hy
+    have tr := t.replay x y (fun i hi => eq i ((legal x hx).2 i hi))
+    unfold Reader.reads
+    rw [tr, ← hv]
+    exact ⟨legal x hx, good x hx⟩
+  exact ⟨fun y h => (info y h).1, fun y h => (info y h).2⟩
+
+namespace Separator
+
+/-- Keep the same address space while forgetting both private values.
+Probes at those addresses no longer represent the original network. -/
+def reduced (x : ℕ → ℝ) := core (x 0) (x 1) (x 2) (x 3)
+
+/-- The joint reduction transfers every adaptive budget and guarantee,
+provided *both* installation and target lie on the retained interface. -/
+theorem interface (S : Set ℕ) (v k : ℕ) (b : ℝ) (t : Reader ℕ)
+    (hs : ∀ i ∈ S, i < 4) (hv : v < 4) :
+    (t.Legal full S k ∧ t.Good full v b) ↔
+    (t.Legal reduced S k ∧ t.Good reduced v b) := by
+  constructor
+  · rintro ⟨a,g⟩
+    refine Reader.simulate ?_ a g
+    intro y hy
+    let z := lift (y 0) (y 1) (y 2) (y 3)
+    have keep (i : ℕ) (h : i < 4) : z i = y i := by
+      have : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by omega
+      rcases this with rfl | rfl | rfl | rfl <;> rfl
+    refine ⟨z, ?_, keep v hv, fun i hi => (keep i (hs i hi)).symm⟩
+    rw [losses]
+    simpa [z, lift, reduced] using hy
+  · rintro ⟨a,g⟩
+    exact Reader.simulate (fun y hy => ⟨y, base y hy, rfl, fun _ _ => rfl⟩) a g
+
+end Separator
+end Incidence.Dirichlet
