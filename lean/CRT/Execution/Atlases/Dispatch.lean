@@ -3,12 +3,20 @@ module
 public import CRT.Execution.Observers.EventObserver
 public import CRT.Complexity.SectionProfiles
 
+/-!
+# Charged first-hit selection
+
+Give each chart a test and an evaluator. Read `dispatch_hit_cost` for
+the exact price of a successful scan and `storage` for shared data.
+-/
+
 @[expose] public section
 
 namespace Incidence.AtlasDispatch
 
 open Set
 
+/-- A test and its successful branch, with separate work and storage tariffs. -/
 structure Chart (A B : Type) where
   test : A → Bool
   eval : A → B
@@ -17,11 +25,13 @@ structure Chart (A B : Type) where
   testStorage : ℕ
   evalStorage : ℕ
 
+/-- The dispatch trace records each Boolean result and the selected evaluator. -/
 inductive Event where
   | tested (accepted : Bool) (charge : ℕ)
   | evaluated (charge : ℕ)
   deriving DecidableEq, Repr
 
+/-- Work assigned to this recorded step. -/
 def Event.charge : Event → ℕ
   | .tested _ k => k
   | .evaluated k => k
@@ -39,6 +49,7 @@ def dispatch (x : A) : List (Chart A B) → Option B × List Event
       let next := dispatch x cs
       (next.1, .tested false c.testCharge :: next.2)
 
+/-- Sum recorded charges, including failed attempts. -/
 def cost (run : Option B × List Event) : ℕ := (run.2.map Event.charge).sum
 
 abbrev chargeObserver : Instrumentation.EventObserver Event :=
@@ -148,6 +159,7 @@ theorem dispatch_hit (x : A) (pre : List (Chart A B)) (hit : Chart A B)
   | cons c cs ih =>
     simp [dispatch, h c (List.mem_cons_self ..), ih (fun d hd => h d (List.mem_cons_of_mem _ hd))]
 
+/-- Every earlier test contributes, even if all charts give equal answers. -/
 theorem dispatch_hit_cost (x : A) (pre : List (Chart A B)) (hit : Chart A B)
     (suffix : List (Chart A B)) (h : ∀ c ∈ pre, c.test x = false)
     (hh : hit.test x = true) :
@@ -182,6 +194,7 @@ theorem event_count_le (x : A) (cs : List (Chart A B)) :
   | nil => simp [dispatch]
   | cons c cs ih => cases h : c.test x <;> simp [dispatch, h]; omega
 
+/-- Counts of exclusive test and evaluation data, selector and shared data. -/
 structure Storage where
   tests : ℕ
   evaluators : ℕ
