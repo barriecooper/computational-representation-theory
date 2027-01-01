@@ -64,6 +64,13 @@ public import CRT.Representations.Feedback.MessagePrice
 public import CRT.Representations.Feedback.ForcedMessage
 public import CRT.Representations.Feedback.PersistentMessage
 public import CRT.Representations.Feedback.LinearMessage
+public import CRT.Representations.Feedback.ChartTransport
+public import CRT.Representations.Feedback.MovingFrame
+public import CRT.Representations.Feedback.MixedShift
+public import CRT.Representations.Feedback.ShiftSlab
+public import CRT.Representations.Feedback.ShiftFrontier
+public import CRT.Representations.Feedback.ShiftSelector
+public import CRT.Representations.Feedback.ShiftCorner
 public import CRT.Representations.Feedback.SharpShift
 public import CRT.Representations.Feedback.OverlapShift
 public import CRT.Representations.Feedback.ShiftBands

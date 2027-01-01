@@ -6,6 +6,8 @@ This topic studies typed constraints, how their solutions combine and when a spe
 
 [Can we forget a vertex and still advance the heat?](heat-atlas.md) Test a static reduction against later temperatures and find the job mix that pays for a schedule table.
 
+[Does it pay to follow a moving dependency?](moving-frame.md) Transport compatible choices across incidence covers. For one predecessor per site, count which charges survive renaming. For the open shift, find how much moving access the budget forces.
+
 [Can energy change which sensor to buy?](stopped-risk.md) [Try the live experiment](https://barriecooper.github.io/computational-representation-theory/Sensors.html) at the revision shown there. Keep prices fixed and change the probability of disagreement. Compare stopping after one read with buying a chance to finish a scan.
 
 [When should we buy less information?](conditional-risk.md) Compare a noisy bit with the complete data. Find the budget at which reading both becomes the unique best purchase.

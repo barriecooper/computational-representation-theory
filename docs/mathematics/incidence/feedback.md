@@ -137,6 +137,8 @@ Joyal, Street and Verity's traced monoidal categories provide a comparison for c
 
 A gate may want different chunks of time from its neighbour, even a subsequence. Can following a dependency across gates save communication when a global solution already exists? The [researcher’s design decision](https://github.com/barriecooper/computational-representation-theory/issues/361) is to allow arbitrary regions of the product space from the start.
 
+If charts can instead choose their own coordinates, [what does it cost to follow the motion?](moving-frame.md)
+
 ### Which data have to agree?
 
 Start with any [finite incidence presentation](../../../lean/CRT/Foundations/Presentations/Syntax.lean). A chart selects vertices and occurrences. Include every port of every selected occurrence, copying boundary vertices as needed. Select one owner among the copies of each vertex and each occurrence. There is no connectedness condition. Regions can be empty, overlap, or repeat an entire constraint. Even a gate without ports needs an owner.
