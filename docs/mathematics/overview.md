@@ -2,6 +2,10 @@
 
 Suppose two calculations give the same answer on every input. Can we substitute one for the other? It depends on what the next step needs. A shared intermediate value may save work. A single recorded bit may hide the inputs yet make a prediction cheaper. Even two programs with the same price can react differently when we adjust them.
 
+Consider [transport along different routes](incidence/transport.md). For any reversible linear connection on a graph, the loop differences tell us exactly what a route-independent message must forget. To keep computing, it must also forget every future image of those differences. If the required observations see even one such image, no reusable message can satisfy both demands.
+
+What would it cost to fix the connection? With separately editable chords and a fixed tree, count the independent scalar channels needed to correct each map. Project the differences onto what the affordable tests can see. Their ranks add up to the least repair cost. The first budget at which this sum is positive buys evidence of disagreement in the specified comparison menu. A square with a delayed read illustrates the threshold.
+
 Start with [sharing](#can-two-computations-share-work), try [buying information](#which-sensor-should-we-buy), then ask [which changes are possible](#what-does-it-cost-to-keep-a-repair-direction). In each case specify what we keep, what we may do with it and what we pay for.
 
 ## Can two computations share work?

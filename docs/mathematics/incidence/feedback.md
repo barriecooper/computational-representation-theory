@@ -416,6 +416,8 @@ Run `python3 docs/mathematics/incidence/safety-check.py` for the [independent re
 
 ## How much must a receiver remember?
 
+The [route independence test](transport.md) adds a second constraint to the message problem below. Can the message forget every difference between paths while still supporting the promised updates?
+
 A receiver sees the first coordinate of a state $(u,v)$. Tomorrow the state shifts to $(v,v)$, plus a publicly known forcing vector. Can we send just one field element today?
 
 - If only today matters, send $u$.
