@@ -49,14 +49,14 @@ The triangle inequality gives $e_{j+1}\le g e_j+d+t$. Starting with an error at 
 
 ## Which lengths determine the step?
 
-Write the positions as $p_0<\cdots<p_n$ with edge lengths $h_i=p_{i+1}-p_i$. For unit diffusivity take one directed difference per edge, $(Du)_i=u_{i+1}-u_i$. With endpoint values fixed at zero, use
+Write the positions as $p_0<\cdots<p_n$ with edge lengths $h_i=p_{i+1}-p_i$. For unit diffusivity take one directed difference per edge, $`(Du)_i=u_{i+1}-u_i`$. With endpoint values fixed at zero, use
 
 ```math
 Q(u)=\sum_{i=0}^{n-1}\frac{(u_{i+1}-u_i)^2}{h_i},
 \qquad K=D^\top\mathrm{diag}(1/h_i)D.
 ```
 
-The derivative of $Q/2$ in a free direction $v$ is $v^\top Ku$. Restrict to the interior rows after inserting zero endpoints. With positive diagonal masses $M$, the negative gradient for the mass pairing is $-M^{-1}Ku$. The mass-lumped piecewise linear element assigns each end half the length of each incident edge. Indeed the element mass matrix is $h\begin{pmatrix}2&1\\1&2\end{pmatrix}/6$ and its row sums are $h/2$. Lump before eliminating the fixed ends.
+The derivative of $Q/2$ in a free direction $v$ is $v^\top Ku$. Restrict to the interior rows after inserting zero endpoints. With positive diagonal masses $M$, the negative gradient for the mass pairing is $-M^{-1}Ku$. The mass-lumped piecewise linear element assigns each end half the length of each incident edge. Indeed the element mass matrix is a two by two matrix with diagonal entries $h/3$ and off-diagonal entries $h/6$ and its row sums are $h/2$. Lump before eliminating the fixed ends.
 
 At a free vertex with left and right lengths $a,b$, mass $m$ and consecutive values $l,u,r$, forward Euler at time increment $\tau$ gives
 
