@@ -254,6 +254,9 @@ public import CRT.Algebraic.Observation.TransportError
 public import CRT.Algebraic.Observation.HeatStep
 public import CRT.Algebraic.Observation.SplitHeat
 public import CRT.Algebraic.Observation.HeatModes
+public import CRT.Algebraic.Observation.HeatAccuracy
+public import CRT.Algebraic.Observation.HeatDispatch
+public import CRT.Algebraic.Observation.HeatDecision
 public import CRT.Algebraic.Observation.FivePins
 public import CRT.Algebraic.Observation.PinChart
 public import CRT.Algebraic.Observation.SharedPins
