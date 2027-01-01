@@ -74,6 +74,14 @@ Run `python3 -B docs/mathematics/incidence/pin-check.py` from the root. The [rat
 
 Lean proves the all-reader bounds, path recurrence, trace under subdivision and joint-interface decision. The electrical interpretation, bottleneck algorithm analysis, restricted total-work comparison and changing the ambient probe or address prices are paper arguments with finite controls. The solver enumerates fixed read sets. The zero-execution proof justifies that reduction. These guarantees concern worst-case fields, independently of the probability model below.
 
+## Route comparisons
+
+[Transport and repair](../mathematics/incidence/transport.md) · [Statements](../../lean/statements/incidence.md#path-independent-messages) · [Verification record](https://github.com/barriecooper/computational-representation-theory/issues/507)
+
+Run `python3 -B docs/mathematics/incidence/transport-check.py` from the root. The [independent control](../mathematics/incidence/transport-check.py) executes both branches over the two-element field. Check the first trace at 16 for input (1,0), then replace both reads and comparison by a joint test to reach 11. A separate two-block calculation compares three visible channels with six full-state channels across three independently charged copies. Cheap parallel arrows exhibit the limit of pricing just the fundamental loops.
+
+The [Lean client](../../lean/CRT/Examples/Feedback/TransportSquare.lean) builds actual walks. Its threshold holds over every field. The universal exclusion of cheaper experiments uses the priced kernel theorem. The joint-test alternative and two-block example are separate deductions.
+
 ## Heat schedules
 
 [Why elimination can fail](../mathematics/incidence/heat-atlas.md) · [Statements](../../lean/statements/incidence.md#heat-on-variable-meshes) · [Checked sources](https://github.com/barriecooper/computational-representation-theory/tree/cb9202c7ef2b67e41e21616997b8496b1f3e2bb0/lean/CRT/Algebraic/Observation) · [Verification record](https://github.com/barriecooper/computational-representation-theory/issues/503)
