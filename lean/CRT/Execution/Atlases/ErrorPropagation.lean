@@ -2,6 +2,14 @@ module
 
 public import CRT.Execution.Atlases.Dyadic
 
+/-!
+# Composing approximation errors
+
+Read an envelope from input to output. Use `accumulate` for a sequence
+of estimates or `run_error` when a common invariant also certifies the
+first-hit evaluator at each stage.
+-/
+
 @[expose] public section
 
 namespace Incidence.AtlasDispatch.ErrorPropagation
@@ -14,16 +22,21 @@ structure Envelope where
   gain : NNReal
   defect : NNReal
 
+/-- Upper bound at a given incoming error. -/
 def Envelope.apply (a : Envelope) (e : ℝ) : ℝ := (a.gain : ℝ) * e + a.defect
 
+/-- An exact unit-gain pass through. -/
 def Envelope.identity : Envelope := ⟨1, 0⟩
 
+/-- Propagate the first defect through the second gain. -/
 def Envelope.then (a b : Envelope) : Envelope :=
   ⟨b.gain * a.gain, b.gain * a.defect + b.defect⟩
 
+/-- Increasing the incoming allowance cannot tighten the output bound. -/
 theorem Envelope.monotone (a : Envelope) : Monotone a.apply :=
   fun _ _ h => add_le_add (mul_le_mul_of_nonneg_left h a.gain.property) (le_rfl : (a.defect : ℝ) ≤ a.defect)
 
+/-- The composite bound is successive application in execution order. -/
 theorem Envelope.apply_then (a b : Envelope) (e : ℝ) :
     (a.then b).apply e = b.apply (a.apply e) := by
   simp [Envelope.apply, Envelope.then]
@@ -38,20 +51,24 @@ theorem Envelope.identity_then (a : Envelope) : identity.then a = a := by
   cases a
   simp [identity, Envelope.then]
 
+/-- A final exact pass leaves the certificate unchanged. -/
 theorem Envelope.then_identity (a : Envelope) : a.then identity = a := by
   cases a
   simp [identity, Envelope.then]
 
+/-- Combine an execution-ordered list into one gain and defect. -/
 def accumulate : List Envelope → Envelope
   | [] => Envelope.identity
   | a :: as => a.then (accumulate as)
 
+/-- Splitting a run at an interface preserves its accumulated envelope. -/
 theorem accumulate_append (as bs : List Envelope) :
     accumulate (as ++ bs) = (accumulate as).then (accumulate bs) := by
   induction as with
   | nil => simp [accumulate, Envelope.identity_then]
   | cons a as ih => simp [accumulate, ih, Envelope.then_assoc]
 
+/-- The incoming error is multiplied by every gain. -/
 theorem gain_product (as : List Envelope) :
     (accumulate as).gain = (as.map Envelope.gain).prod := by
   induction as with
@@ -64,6 +81,7 @@ def defectTerms : List Envelope → List NNReal
   | [] => []
   | a :: as => (as.map Envelope.gain).prod * a.defect :: defectTerms as
 
+/-- The final additive allowance is the sum of propagated defects. -/
 theorem defect_sum (as : List Envelope) :
     (accumulate as).defect = (defectTerms as).sum := by
   induction as with
@@ -92,6 +110,7 @@ theorem series_error [PseudoMetricSpace B] [PseudoMetricSpace C]
       unfold Envelope.apply
       linarith)
 
+/-- A scan approximating a single target map in a common state space. -/
 structure Stage (X : Type) where
   charts : List (Chart X X)
   exactMap : X → X
@@ -137,6 +156,7 @@ theorem dispatch_invariant {X : Type} {cs : List (Chart X X)} {x : X} {D : Set X
       have he : c.eval x = y := by simpa [dispatch, ht] using h
       exact he ▸ closed c (List.mem_cons_self ..) ht
 
+/-- Valid stages preserve the domain and meet both the envelope and work bound. -/
 theorem run_error {X : Type} [PseudoMetricSpace X] {D : Set X} (ss : List (Stage X))
     (valid : ∀ s ∈ ss, s.Valid D) {x ideal : X} (hx : x ∈ D) (hi : ideal ∈ D)
     (incoming : ℝ) (hinc : dist x ideal ≤ incoming) :

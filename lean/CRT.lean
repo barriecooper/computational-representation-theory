@@ -249,6 +249,8 @@ public import CRT.Algebraic.Observation.SeriesPath
 public import CRT.Algebraic.Observation.PinDesign
 public import CRT.Algebraic.Observation.GapPlacement
 public import CRT.Algebraic.Observation.ResistanceRefinement
+public import CRT.Algebraic.Observation.FutureState
+public import CRT.Algebraic.Observation.TransportError
 public import CRT.Algebraic.Observation.FivePins
 public import CRT.Algebraic.Observation.PinChart
 public import CRT.Algebraic.Observation.SharedPins
