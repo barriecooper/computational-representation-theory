@@ -1467,6 +1467,39 @@ Use the module names below under `CRT.Algebraic.Observation`. Import `HeatDecisi
 * **HeatModes and HeatAccuracy.** [`physical`](../CRT/Algebraic/Observation/HeatModes.lean#L79) and [`faithful`](../CRT/Algebraic/Observation/HeatModes.lean#L118) justify switching to the mean after the halfway report. [`sharp`](../CRT/Algebraic/Observation/HeatAccuracy.lean#L52) gives the exact worst error of one step per half against two per half.
 * **HeatDispatch and HeatDecision.** [`receipt`](../CRT/Algebraic/Observation/HeatDispatch.lean#L56) records the selected output and events. [`delivered`](../CRT/Algebraic/Observation/HeatDispatch.lean#L71) certifies each valid plan. [`common_min`](../CRT/Algebraic/Observation/HeatDecision.lean#L33), [`table_min`](../CRT/Algebraic/Observation/HeatDecision.lean#L56), [`affordable`](../CRT/Algebraic/Observation/HeatDecision.lean#L76) and [`break_even`](../CRT/Algebraic/Observation/HeatDecision.lean#L91) give attainment, the budget test and the switch for these two schedule classes.
 
+## Moving dependencies
+
+[What does a change of frame cost?](../../docs/mathematics/incidence/moving-frame.md) · [Search and replay](../../docs/evidence/README.md#moving-dependencies)
+
+Use `CRT.Representations.Feedback` for the imports. The budget ranges over finite owner types and complete rectangular fibres, with arbitrary gaps. Each owner chooses one frame. The cap counts sites served in the moving frame.
+
+* [`SiteCover.carry`](../CRT/Representations/Feedback/ChartTransport.lean#L23) redistributes matching witnesses. [`affordable`](../CRT/Representations/Feedback/ChartTransport.lean#L73) requires input and readout compatibility and an implementation bound. [`OwnerCost.exchange`](../CRT/Representations/Feedback/MovingFrame.lean#L49) gives the inverse for a renamed dependency. [`planBudget`](../CRT/Representations/Feedback/MovingFrame.lean#L102) preserves slot and entry caps.
+* In `Incidence.DiagonalShift`, [`vertical`](../CRT/Representations/Feedback/MovingFrame.lean#L131) identifies both fresh starts. [`restore`](../CRT/Representations/Feedback/MovingFrame.lean#L154) recovers arbitrary words and tags.
+* [`necessary`](../CRT/Representations/Feedback/MixedShift.lean#L35) charges stationary rims. [`validSlab`](../CRT/Representations/Feedback/ShiftSlab.lean#L65) and [`slabPrice`](../CRT/Representations/Feedback/ShiftSlab.lean#L163) give the competitor. [`extremes`](../CRT/Representations/Feedback/ShiftFrontier.lean#L39) proves the endpoints and [`sandwich`](../CRT/Representations/Feedback/ShiftFrontier.lean#L57) gives a uniform five-side allowance.
+* [`paid`](../CRT/Representations/Feedback/MixedShift.lean#L66) covers every rival under a unit toll. [`lookupTrace`](../CRT/Representations/Feedback/ShiftSelector.lean#L54), [`reversal`](../CRT/Representations/Feedback/ShiftSelector.lean#L92) and [`rowSaving`](../CRT/Representations/Feedback/ShiftSelector.lean#L103) compare specified implementations. [`indexed`](../CRT/Representations/Feedback/ShiftCorner.lean#L48) and [`escape`](../CRT/Representations/Feedback/ShiftCorner.lean#L98) contrast lookup with predecessor steps.
+
+Try the three decisions in a client.
+
+```lean
+import CRT.Representations.Feedback.ShiftSelector
+import CRT.Representations.Feedback.ShiftCorner
+
+open Incidence Incidence.DiagonalShift Incidence.OwnerCost
+
+example : Possible 4 16 11 ∧ ¬ Possible 4 0 15 := by
+  exact ⟨((extremes (k := 2) (by decide) 11).2).mpr (by decide),
+    fun h => (by decide : ¬2*2*(2*2) ≤ 15) ((extremes (k := 2) (by decide) 15).1.mp h)⟩
+
+example (p : 0 < 3) :
+    price prev (slab p 1) < price prev (tile p) ∧
+    price prev (tile p) + work p 9 < price prev (slab p 1) + work p 3 :=
+  reversal p 1 (by decide) (by decide)
+
+example : ¬ ∀ x : Site 9, traceBack x 7 = source x := by
+  rw [escape 8 7]
+  decide
+```
+
 ## Conditional risk and sensor choice
 
 `import CRT.Algebraic.Observation.SensorChoice`. With at least one fair sign and independent flip probability one quarter, `Incidence.Transcript.Parity.wins_iff` characterizes all winning purchases including ties. The purchase must fit and its best remaining score must reach the frontier. Metered mode caps each path. Free mode permits arbitrary decoding. To allow rare long scans at a mean charge use the [expected reads theorem](#stopped-innovations-and-expected-reads).

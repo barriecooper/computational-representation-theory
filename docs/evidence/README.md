@@ -14,7 +14,7 @@ The [thematic statement references](../../lean/README.md) are the current declar
 
 ## Find the evidence
 
-- **Observation and controls** — [grounded recovery](#grounded-recovery), [heat schedules](#heat-schedules), [sensor decisions](#reproduce-the-sensor-decisions), [Boolean costs](#boolean-costs), [replay commands](#further-checks-on-working-results) and [recovery from arbitrary nodes](#arbitrary-node-recovery).
+- **Observation and controls** — [grounded recovery](#grounded-recovery), [heat schedules](#heat-schedules), [moving dependencies](#moving-dependencies), [sensor decisions](#reproduce-the-sensor-decisions), [Boolean costs](#boolean-costs), [replay commands](#further-checks-on-working-results) and [recovery from arbitrary nodes](#arbitrary-node-recovery).
 - **Product programs and modules** — [sequential weights](#sequential-weights-and-derived-specialization), [sharp height](#sharp-sequential-height-and-finite-jets), [regular pencils](#regular-pencils-and-sharp-approximation), [intrinsic jets](#intrinsic-jets-and-optimal-programs) and [generated algebras and reflection](#generated-algebras-and-lift-reflection).
 - **Local solutions** — [analytic cost](#connected-intrinsic-circuit-gap), [overlap](#higher-overlap-descent-and-cycle-repair), [penalties](#hodge-elimination-and-penalty-relations), [feedback](#feedback-and-finite-dynamics) and [dispatch](#computational-atlases-and-charged-dispatch).
 - **Execution** — [Boolean interfaces](#bounded-interface-sat-and-semantic-summaries), [observer erasure](#observer-directed-erasure) and [machine foundations](#machine-foundation-assessment).
@@ -55,6 +55,16 @@ Each assessment applies only to the linked revision.
 ## Integrated verification baseline
 
 The [accepted PR #204 head](https://github.com/barriecooper/computational-representation-theory/commit/df983d80929cb4a3db198569dc82307da8c86933), integrated in [main revision d4983caa](https://github.com/barriecooper/computational-representation-theory/commit/d4983caa537846819ef8a4218e498a5d65a1324e), includes the five mathematical topics indexed here. Its [Lean verification run](https://github.com/barriecooper/computational-representation-theory/actions/runs/48007990558) is a receipt for that exact PR head. Use the topical records for individual claims and the [Lean guide](../../lean/README.md#use-a-module-from-another-lean-project) for same-pin downstream use.
+
+## Moving dependencies
+
+[Which frame?](../mathematics/incidence/moving-frame.md) · [Statements and client](../../lean/statements/incidence.md#moving-dependencies) · [Exact replay](../mathematics/incidence/frame-check.py)
+
+Run `python3 -B docs/mathematics/incidence/frame-check.py` from the root. At sides one and four form every nonempty product of subsets of the two axes in either frame up to capacity, including gaps. Decode to actual sites. Its local cost is one plus the number of destinations with no predecessor inside. That number is independent of the other owners. Every partition has exactly one next fibre covering the first uncovered site. Removing it gives the same subproblem on the remainder. Memoise by remaining mask, retaining the least price and a witness for **each exact volume**. Renaming labels is immaterial and dropping idle ones only lowers price.
+
+At side four there are 280 oriented candidates and 5,640 visited masks. At caps 0–7 the minimum is 16, at 8–10 it is 15, at 11–13 it is 14 and at 14, 15 and 16 it is 13, 12 and 11 respectively. At side one both orientations cost 2. Replay the winning histories with distinct boundary inputs and varying tags. A periodic read at the seam fails.
+
+The remaining tests sweep 44 slabs and 8,780 caps for k from 1 to 8. They compare two incremental scans to direct addresses, the exact entry count to a forward execution, both paid decisions and the dyadic ratio using rational arithmetic. Only the two small sides use exhaustive optimisation. Lean proves the general inequalities, complete transfer, first-hit charges, modular steps, row tally comparison and neighbour cutoff. The exact slab count, streaming implementation costs, physical interpretation and small search are separate arguments or controls.
 
 ## Grounded recovery
 

@@ -104,4 +104,17 @@ theorem cheaper (q : Fin k) (a : 0 < q.val) (b : q.val + 2 ≤ k) :
   refine ⟨by omega,by omega,(slabPrice p q).trans_lt ?_⟩
   nlinarith [Nat.mul_le_mul_left (k*k) b]
 
+include p in
+/-- No constant interface inflation transports all moving plans back
+to stationary rectangles at unchanged capacity. For any proposed factor
+c take k = 2c + 1. This even rules out an unrelated stationary replacement. -/
+theorem obstruction (c : ℕ) (large : 3*c < 2*k) :
+    Possible (k*k) ((k*k)*(k*k)) (3*(k*k)-1) ∧
+    ¬Possible (k*k) 0 (c*(3*(k*k)-1)) := by
+  rw [(extremes p _).2,(extremes p _).1]
+  refine ⟨le_rfl,not_le.mpr ?_⟩
+  have h := Nat.mul_lt_mul_of_pos_right large (Nat.mul_pos p p)
+  exact lt_of_le_of_lt (Nat.mul_le_mul_left c (Nat.sub_le _ 1))
+    (by simpa [Nat.mul_assoc,Nat.mul_left_comm,Nat.mul_comm] using h)
+
 end Incidence.DiagonalShift
