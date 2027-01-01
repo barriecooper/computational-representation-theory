@@ -250,6 +250,7 @@ public import CRT.Algebraic.Observation.PinDesign
 public import CRT.Algebraic.Observation.GapPlacement
 public import CRT.Algebraic.Observation.FivePins
 public import CRT.Algebraic.Observation.PinChart
+public import CRT.Algebraic.Observation.SharedPins
 public import CRT.Algebraic.Observation.ParityHistory
 public import CRT.Algebraic.Observation.Completion
 public import CRT.Algebraic.Observation.ExpectedReads
