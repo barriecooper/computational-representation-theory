@@ -257,6 +257,8 @@ public import CRT.Algebraic.Observation.ReadHistory
 public import CRT.Algebraic.Observation.DirichletTrace
 public import CRT.Algebraic.Observation.GroundedRadius
 public import CRT.Algebraic.Observation.RealReader
+public import CRT.Algebraic.Observation.MeshTransfer
+public import CRT.Algebraic.Observation.PhysicalAccess
 public import CRT.Algebraic.Observation.RingService
 public import CRT.Algebraic.Observation.RingAtlas
 public import CRT.Algebraic.Observation.StripGrowth

@@ -40,7 +40,8 @@ theorem sym (x y : Cell N) (h : Edge x y) : Edge y x := by
   unfold Edge at *
   grind
 
-private theorem up (x : Cell N) (h : 0 < x.level) : ∃ y, Child y x := by
+/-- A nonroot cell has its unique dyadic parent inside the cutoff. -/
+theorem up (x : Cell N) (h : 0 < x.level) : ∃ y, Child y x := by
   have e : x.level = x.level-1+1 := by omega
   have bound := x.inside
   rw [e,pow_succ] at bound
