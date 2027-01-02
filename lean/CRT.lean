@@ -290,6 +290,10 @@ public import CRT.Algebraic.Observation.ExpectedReads
 public import CRT.Algebraic.Observation.CodedSensor
 public import CRT.Algebraic.Observation.TiltDecision
 public import CRT.Algebraic.Observation.MixedCell
+public import CRT.Algebraic.Observation.PrefixRights
+public import CRT.Algebraic.Observation.MixedStopping
+public import CRT.Algebraic.Observation.CausalCharge
+public import CRT.Algebraic.Observation.CausalBlock
 public import CRT.Algebraic.Observation.DrawPrice
 public import CRT.Algebraic.Observation.LazySixth
 public import CRT.Algebraic.Observation.TapeFrontier
