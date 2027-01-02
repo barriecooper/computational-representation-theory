@@ -280,6 +280,8 @@ Each of the nested cuts must spend a dimension. A cheaper step cannot be recover
 
 [Issue #464](https://github.com/barriecooper/computational-representation-theory/issues/464) · [Lean proof map](../../../lean/statements/boolean-sat.md#cubic-pencils-on-binary-pins) · [Replay](cubic-check.py)
 
+The [wire quotient comparison](../incidence/wire-quotients.md#the-one-column-cubic-pair) varies one cubic column and asks which states its two polars hide in every diagram. The gate bound below needs a single compatible space across restrictions.
+
 **Every binary quadratic pair on $n=2s+4$ inputs with three nonsingular scalar polars costs at least $s+5$ shared ANDs when $s\ge4$.** This puts the cost at least three above the individual scalar price. There is no hypothesis on the turn. At $s=4$ the [nine-product bank](#a-shared-upper-bound-and-independent-checks) attains the bound. For $j\ge3$ the earlier cubic bound $4j$ is already at least $3j+3$.
 
 ### One suffix for all slices

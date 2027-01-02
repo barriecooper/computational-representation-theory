@@ -1,5 +1,22 @@
 module
 
+public import CRT.Representations.Diagrams.Ambient
+public import CRT.Representations.Diagrams.Closing
+public import CRT.Representations.Diagrams.Completeness
+public import CRT.Representations.Diagrams.Cubic
+public import CRT.Representations.Diagrams.CubicLift
+public import CRT.Representations.Diagrams.Descent
+public import CRT.Representations.Diagrams.Enlargement
+public import CRT.Representations.Diagrams.Gate
+public import CRT.Representations.Diagrams.Ideal
+public import CRT.Representations.Diagrams.Installation
+public import CRT.Representations.Diagrams.Jet
+public import CRT.Representations.Diagrams.Moving
+public import CRT.Representations.Diagrams.Radical
+public import CRT.Representations.Diagrams.Separation
+public import CRT.Representations.Diagrams.Specialization
+public import CRT.Representations.Diagrams.Syntax
+public import CRT.Representations.Diagrams.TwoReadings
 public import CRT.Representations.Feedback.ChargedRunner
 public import CRT.Representations.Feedback.ChargedImage
 public import CRT.Representations.Feedback.LinearLift

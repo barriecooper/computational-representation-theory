@@ -9,6 +9,7 @@ Open a question for the assumptions and defining import. The last link on each l
 <!-- import-questions -->
 ### Maps, characters and summands
 
+- [When can a wire quotient preserve every scalar context?](incidence.md#wire-quotients) On a finite-dimensional target, all preparations and a zero common radical separate tensor diagrams. [`complete`](../CRT/Representations/Diagrams/Completeness.lean#L43-L46)
 - [Which linear maps come from whole diagram substitutions?](incidence.md#signed-gluing-of-port-rows) For equal output counts and a join tree, test a diagram map for membership in the linear span using support and joint overlaps. [`image_iff`](../CRT/Representations/Morphisms/PortImage.lean#L102-L105)
 - [What can a group character tell me?](incidence.md#character-bounds-and-permitted-measurements) For a finite group over the complex numbers, pairing with an irreducible character gives its multiplicity. [`multiplicity`](../CRT/Algebraic/Observation/SimpleColumns.lean#L34-L37)
 - [Can the same character hide different product costs?](incidence.md#equal-traces-and-different-budgets) Faithful square-zero radical actions can agree on every trace and characteristic polynomial yet differ in limiting cost. [`separation`](../CRT/Algebraic/Deformation/Lifting/PrimarySeparation.lean#L76-L86)

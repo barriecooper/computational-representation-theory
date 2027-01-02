@@ -14,7 +14,7 @@ The [thematic statement references](../../lean/README.md) are the current declar
 
 ## Find the evidence
 
-- **Observation and controls** — [grounded recovery](#grounded-recovery), [heat schedules](#heat-schedules), [moving dependencies](#moving-dependencies), [sensor decisions](#reproduce-the-sensor-decisions), [Boolean costs](#boolean-costs), [replay commands](#further-checks-on-working-results) and [recovery from arbitrary nodes](#arbitrary-node-recovery).
+- **Observation and controls** — [wire quotients](#wire-quotients), [grounded recovery](#grounded-recovery), [heat schedules](#heat-schedules), [moving dependencies](#moving-dependencies), [sensor decisions](#reproduce-the-sensor-decisions), [Boolean costs](#boolean-costs), [replay commands](#further-checks-on-working-results) and [recovery from arbitrary nodes](#arbitrary-node-recovery).
 - **Product programs and modules** — [sequential weights](#sequential-weights-and-derived-specialization), [sharp height](#sharp-sequential-height-and-finite-jets), [regular pencils](#regular-pencils-and-sharp-approximation), [intrinsic jets](#intrinsic-jets-and-optimal-programs) and [generated algebras and reflection](#generated-algebras-and-lift-reflection).
 - **Local solutions** — [analytic cost](#connected-intrinsic-circuit-gap), [overlap](#higher-overlap-descent-and-cycle-repair), [penalties](#hodge-elimination-and-penalty-relations), [feedback](#feedback-and-finite-dynamics) and [dispatch](#computational-atlases-and-charged-dispatch).
 - **Execution** — [Boolean interfaces](#bounded-interface-sat-and-semantic-summaries), [observer erasure](#observer-directed-erasure) and [machine foundations](#machine-foundation-assessment).
@@ -97,6 +97,14 @@ The [Lean client](../../lean/CRT/Examples/Feedback/TransportSquare.lean) builds 
 Run `python3 -B docs/mathematics/incidence/heat-check.py` from the root. The [rational replay](../mathematics/incidence/heat-check.py) assembles edge fluxes independently of the two-mode stencil. It tests equality and failure of the order bound, hidden pulses, a harmonic input, a reflected mesh, changed masses and six perturbed updates. On four symmetric meshes the measured worst errors on the nine mode samples agree with the sharp formula. The common and best split invoices are 154 and 158, 220 and 220, then 187 and 171.
 
 The uniform result uses Lean proofs over real initial data and a specified four-step reference. The chart tariff prices the selected evaluation and setup. The operation log checks the interpretation on examples. It supplies no bound on machine arithmetic or continuum error.
+
+## Wire quotients
+
+[General argument and checked client](../mathematics/incidence/wire-quotients.md) · [Lean statements](../../lean/statements/incidence.md#wire-quotients) · [Commission and verification](https://github.com/barriecooper/computational-representation-theory/issues/515)
+
+Run `python3 -B docs/mathematics/incidence/wire-check.py` from the root. The [independent binary replay](../mathematics/incidence/wire-check.py) evaluates the two quadratic tables on 64 states and forms polar values by differences. The first radical has sizes one at parameter one and four at zero. Intersecting with the twist leaves two states at zero. Using coefficient pairs modulo the square of the parameter, the same first x probe detects all 64 corrections to the first y state. A separate linear test admits two repairs. The infinitesimal has no inverse.
+
+In the split plane, the replay checks all eight installation plans against actual transcripts. The three nonzero binary states cost 2, 3 and 2 individually to expose. The minimum joint cost is 5. Dropping the second coordinate from the cheapest basis hides the second pin. These controls test the interpretation. The general bounds and diagram closure are proved in Lean.
 
 ## Causal refinement
 

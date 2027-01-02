@@ -20,6 +20,8 @@ This topic studies typed constraints, how their solutions combine and when a spe
 
 [When should we buy less information?](conditional-risk.md) Compare a noisy bit with the complete data. Find the budget at which reading both becomes the unique best purchase.
 
+[When can we throw part of a wire away?](wire-quotients.md) Test every scalar context by compressing the wires. Compare installing a new probe with moving a hidden direction through a deformation.
+
 [What do probes recover?](probe-reconstruction.md) Choose a question about reconstruction, sharing, coupling or calibration.
 
 [Can redesign replace tighter calibration?](near-silent-directions.md#can-redesign-replace-tighter-calibration) Follow the obstruction from one kernel vector to every three-product completion. Test the certificate on a different sensor choice.
