@@ -98,6 +98,14 @@ Run `python3 -B docs/mathematics/incidence/heat-check.py` from the root. The [ra
 
 The uniform result uses Lean proofs over real initial data and a specified four-step reference. The chart tariff prices the selected evaluation and setup. The operation log checks the interpretation on examples. It supplies no bound on machine arithmetic or continuum error.
 
+## Causal refinement
+
+[Guide and client](../mathematics/incidence/causal-refinement.md) · [Statements](../../lean/statements/incidence.md#causal-refinement) · [Initial predictions](https://github.com/barriecooper/computational-representation-theory/issues/513#issuecomment-8306761323) · [Verification record](https://github.com/barriecooper/computational-representation-theory/issues/513)
+
+Run `python3 -B docs/mathematics/incidence/flag-check.py`. The [rational replay](../mathematics/incidence/flag-check.py) normalises the odds on each flag history, executes selected readers over signs and two-bit tapes, charges only visited instructions and compares ordered logs after removing the extra flag. At odds one to three the direct score is 115/32 and the calibrated blind score 467/128. The unpriced split is 9/256 plus 12/256. At fair flips the asymmetric score is 961/256 and the lazy lottery costs 963/256. The replay checks the endpoints of the sufficient interval too.
+
+The rare-cell control uses masses 2⁻⁴, 2⁻⁴⁰ and 2⁻¹²⁰. Conditioning on a particular fair draw halves the mass of each event. In every case the posterior changes by one while total variation is half the original rare mass. These are controls on chosen paths and laws. The all-reader bounds, sharp blind prices at the two laws and interval comparison use the Lean proofs.
+
 ## Paid randomness
 
 [Why the start matters](../mathematics/incidence/fair-bits.md) · [Lean statements](../../lean/statements/incidence.md#paid-randomness) · [Verification record](https://github.com/barriecooper/computational-representation-theory/issues/511)

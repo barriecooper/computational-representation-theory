@@ -1565,6 +1565,34 @@ example : (law 6).Best target (menu 6 .metered 10) 0 := by
 #check manufacture
 ```
 
+## Causal refinement
+
+[Guide and checked client](../../docs/mathematics/incidence/causal-refinement.md) · [Evidence](../../docs/evidence/README.md#causal-refinement)
+
+Use `Incidence.Transcript.Law` for projection, allocation and density. Use `Incidence.Transcript.Fair` for the execution bridge and its `Reliability` namespace for purchases. Import `CRT.Algebraic.Observation.BlindPrice` for both decisions. Add `PrefixRights` and `QueryLottery` under the same module prefix for legal prefixes and grid implementation.
+
+| Declaration | Scope |
+| --- | --- |
+| [`parse`](../CRT/Algebraic/Observation/CausalBlock.lean#L46) | Recover the reply and tail. See Adapter.run and boundary for execution. |
+| [`decode`](../CRT/Algebraic/Observation/CausalCharge.lean#L31) | Recover the old stopped record. Use budget for realised invoices. |
+| [`permitted`](../CRT/Algebraic/Observation/PrefixRights.lean#L39) | Compose instruction permissions at the decoded boundaries. |
+| [`account`](../CRT/Algebraic/Observation/MixedStopping.lean#L78) | Actual prefix variation. Adapter.gain compares the two stopped means. |
+| [`allocate`](../CRT/Algebraic/Observation/QueryThreshold.lean#L83) | Construct a fractional optimum including a partly funded tie. |
+| [`matched`](../CRT/Algebraic/Observation/AllocationGain.lean#L79) | Split the value. Use optimum for a separate competitor bound. |
+| [`path`](../CRT/Algebraic/Observation/LastQuery.lean#L60) | Execute a continuation tree. See before, predictable and grid. |
+| [`floor`](../CRT/Algebraic/Observation/ChoiceRisk.lean#L50) | Lower bound even with private randomisation of stop outputs. |
+| [`realise`](../CRT/Algebraic/Observation/QueryLottery.lean#L52) | Buy any dyadic grid point at full depth. |
+| [`oscillation`](../CRT/Algebraic/Observation/ReachedDensity.lean#L62) | Conditional likelihood and posterior change on reached cells. |
+| [`margin`](../CRT/Algebraic/Observation/TiltMargin.lean#L99) | Transfer over the expanded competing menu. See Density.energy for uniform posterior bounds. |
+| [`flagPost`](../CRT/Algebraic/Observation/ReliabilityLaw.lean#L80) | Compute both posteriors and the variance under a conditional tilt. |
+| [`emulation`](../CRT/Algebraic/Observation/FlagProtocol.lean#L72) | Replay blind decisions. See strict and both path invoices. |
+| [`constantFloor`](../CRT/Algebraic/Observation/QueryInvoice.lean#L63) | Bound every allocation under constant residual variance. |
+| [`asymmetricBill`](../CRT/Algebraic/Observation/PriceWitness.lean#L53) | Compare direct service, the lazy lottery and sign-dependent stopping. |
+| [`buyBlind`](../CRT/Algebraic/Observation/FlagDecision.lean#L64) | Stable interval. See buyFlag and optimalFlag for the other law. |
+| [`splitValue`](../CRT/Algebraic/Observation/FlagValue.lean#L38) | Evaluate the matched identity. See posteriorBand and replayGain. |
+| [`chargedFloor`](../CRT/Algebraic/Observation/SignSaving.lean#L66) | Any positive feasible blind purchase needs a paid root. |
+| [`bestReliableBlind`](../CRT/Algebraic/Observation/BlindPrice.lean#L36) | The calibrated asymmetric strategy attains the blind minimum. |
+
 ## Paid randomness
 
 [Theory and hypotheses](../../docs/mathematics/incidence/fair-bits.md) · [Numerical controls](../../docs/evidence/README.md#paid-randomness)
