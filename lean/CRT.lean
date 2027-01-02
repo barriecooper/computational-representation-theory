@@ -290,6 +290,10 @@ public import CRT.Algebraic.Observation.ExpectedReads
 public import CRT.Algebraic.Observation.CodedSensor
 public import CRT.Algebraic.Observation.TiltDecision
 public import CRT.Algebraic.Observation.MixedCell
+public import CRT.Algebraic.Observation.QueryLottery
+public import CRT.Algebraic.Observation.BlindPrice
+public import CRT.Algebraic.Observation.FlagValue
+public import CRT.Algebraic.Observation.SignSaving
 public import CRT.Algebraic.Observation.FlagDecision
 public import CRT.Algebraic.Observation.PriceWitness
 public import CRT.Algebraic.Observation.QueryInvoice
