@@ -98,6 +98,19 @@ Run `python3 -B docs/mathematics/incidence/heat-check.py` from the root. The [ra
 
 The uniform result uses Lean proofs over real initial data and a specified four-step reference. The chart tariff prices the selected evaluation and setup. The operation log checks the interpretation on examples. It supplies no bound on machine arithmetic or continuum error.
 
+## Paid randomness
+
+[Why the start matters](../mathematics/incidence/fair-bits.md) · [Lean statements](../../lean/statements/incidence.md#paid-randomness) · [Verification record](https://github.com/barriecooper/computational-representation-theory/issues/511)
+
+Run `python3 -B docs/mathematics/incidence/fair-bits-check.py`. The [exact replay](../mathematics/incidence/fair-bits-check.py) keeps the error query. An unread target sign splits the mass equally. After querying the error, its branch factor scales every future bill and gain. Before completion zero is the best code, afterwards a full sign is exact. Remove known addresses, retain nondominated pairs at every cell and combine two copies at each extra bit. Discarding a more expensive pair with no higher gain is safe under addition. The eight-tape upper spending limit is safe throughout because all charges are nonnegative.
+
+| Disagreement odds | Noisy gain | No bits | One bit | Two bits | Three bits |
+| --- | --- | --- | --- | --- | --- |
+| 5/11 | 1/8 | 0 | 15/256 | 1/8 | 143/1024 |
+| 7/17 | 1/6 | 0 | 49/768 | 1/8 | 433/3072 |
+
+These are rational program results. Lean proves the finite threshold test and purchase decisions. The simple three-bit witness gives 17/128, strictly below both three-bit entries. Separate trace checks execute that gate and truncate the lazy sampler at 0, 3, 8 and 12. At 12 the acceptance probability is 341/2048 and mean draw count 4095/2048. The extension from finite limits to arbitrary almost surely terminating controllers is a paper argument.
+
 ## Reproduce the sensor decisions
 
 Run these independent exact controls from the repository root. Follow each statement link for a Lean example at the project pins. Both compare purchases made before observing six fair independent signs, with squared loss and a five-unit budget. The coarse product sign is supplied upstream. Metered estimates are restricted to 0, ±½ and ±1. The parameter q gives the odds of a sign error.
