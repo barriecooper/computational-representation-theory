@@ -290,6 +290,8 @@ public import CRT.Algebraic.Observation.ExpectedReads
 public import CRT.Algebraic.Observation.CodedSensor
 public import CRT.Algebraic.Observation.TiltDecision
 public import CRT.Algebraic.Observation.MixedCell
+public import CRT.Algebraic.Observation.TiltMargin
+public import CRT.Algebraic.Observation.ReachedDensity
 public import CRT.Algebraic.Observation.ChoiceRisk
 public import CRT.Algebraic.Observation.LastQuery
 public import CRT.Algebraic.Observation.AllocationGain
