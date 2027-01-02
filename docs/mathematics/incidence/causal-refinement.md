@@ -154,7 +154,28 @@ The interval is sufficient. The fixed blind witness there uses the zero stop cod
 This external-style client tests the purchase comparisons against arbitrary depth and obtains a paid grid implementation.
 
 ```lean
-8307065051
+import CRT.Algebraic.Observation.BlindPrice
+import CRT.Algebraic.Observation.PrefixRights
+import CRT.Algebraic.Observation.QueryLottery
+
+open Incidence.Transcript.Fair Reliability
+
+example {n : ℕ} (P : Bool → Choice Code n) (ok : fits reliable blind P) :
+    score reliable (1/32) flag direct < score reliable 0 blind P :=
+  buyFlag.2 n P ok
+
+example {n : ℕ} (P : Bool × Bool → Choice Code n) (ok : fits fair flag P) :
+    score fair 0 blind asymmetric < score fair (1/32) flag P :=
+  atFair.2 n P ok
+
+example : ∃ C : Choice Code 2, C.frequency = 1/4 ∧ C.coins = 2 := by
+  obtain ⟨C,h,k,_⟩ := Choice.realise (d := 2) none exactCode 1 (by decide)
+  exact ⟨C,by norm_num at h k ⊢; exact ⟨h,k⟩⟩
+#print axioms buyBlind
+#print axioms bestReliableBlind
+#print axioms replayGain
+#print axioms Choice.realise
+#print axioms Adapter.permitted
 ```
 
 ## What is checked and what transfers?
